@@ -1,0 +1,70 @@
+# The world. Do not edit: region files add [place ...] blocks of their own.
+#
+# grid: one page of the atlas is two characters, its land and its zone.
+#   land: ~ sea  p plains  c coast  f forest  F deep forest  h hills  m mountains
+#         d desert  s swamp  n snow  b blank (the Pale)  l lake
+#   zone: picks the encounters (enc <zone> = ...) and the region.
+#     a Tamsin Vale 1-4        b Caldermark 3-8          c the north march 7-11
+#     t Thornwald 10-15        T deep Thornwald 14-18
+#     g Brannoch foothills 10-14   G high Brannoch 14-18
+#     q Qasreth 10-14          Q deep desert 14-18
+#     e Tidewrit Coast 18-22   i the Sable Isles 21-26   o open sea 20-26
+#     m Gloamfen 18-22         M deep fen 22-26
+#     n snow marches 36-40     w the Pale 40-45          x Colophon 45+
+# Columns 0..13, rows 0..9.
+
+[world recto]
+name = Aumeren
+seed = 1199
+enc a = enc_tamsin
+enc b = enc_caldermark
+enc c = enc_northmarch
+enc t = enc_thornwald
+enc T = enc_thornwald_deep
+enc g = enc_brannoch
+enc G = enc_brannoch_high
+enc q = enc_qasreth
+enc Q = enc_qasreth_deep
+enc e = enc_coast
+enc i = enc_isles
+enc o = enc_sea
+enc m = enc_gloamfen
+enc M = enc_gloamfen_deep
+enc n = enc_snow
+enc w = enc_pale
+enc x = enc_colophon
+grid:
+~o ~o nn bw bw bw mx mx bw bw nn ~o ~o ~o
+~o FT FT nn nn nn bw bw nn nn mG mG ~o ~o
+~o FT FT ft hc hc nn nn hc hg mG mG hg ~o
+~o ft FT ft pc pc pc hc hg mG mg hg ce ~o
+~o ft ft pb pb pb pb pb hg hg pe ce ce ~o
+~o pt lb pa pa pb pb pb pb pe pe ce ~o ~i
+~o sm sm pa pb pb lb pb pe ce ce ~o ci ~i
+~o sM sm sm pq dq dq dq dq ce ~o ci ~i ~i
+~o sM sM sm dq dq dQ dQ dq dq ~o ~i ci ~o
+~o ~o sM ~o dq dQ dQ dQ dq ~o ~o ~o ~o ~o
+
+# The Verso: the same land from beneath. Its zones are the same letters.
+[world verso]
+name = The Verso
+side = verso
+like = recto
+seed = 1199
+enc a = enc_verso
+enc b = enc_verso
+enc c = enc_verso
+enc t = enc_verso
+enc T = enc_verso_deep
+enc g = enc_verso
+enc G = enc_verso_deep
+enc q = enc_verso
+enc Q = enc_verso_deep
+enc e = enc_verso
+enc i = enc_verso_deep
+enc o = enc_verso_deep
+enc m = enc_verso
+enc M = enc_verso_deep
+enc n = enc_verso_deep
+enc w = enc_verso_deep
+enc x = enc_verso_deep

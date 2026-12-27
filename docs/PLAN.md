@@ -1,0 +1,147 @@
+# Build plan
+
+How Inksaga is built, written so that many Claude sessions can work on it at once
+without stepping on each other: **every fact lives in one file, every file has one
+owner, and a program (`inkcheck`) says whether the pieces fit.**
+
+## 1. What the device gives, and what the game does with it
+
+eros is a PocketBook InkPad Lite: a 9.7" e-ink panel (825x1200, 150 dpi, 16 greys),
+touch, two page keys and Home, a front light with warmth, an accelerometer, a
+clock, a battery; no sound, no colour, and a panel that takes an eighth of a
+second to turn a pixel. A turn-based game of reading and choosing is what such a
+panel is good at. The design leans on it:
+
+| The device | The game |
+|---|---|
+| Touch, drawn strokes | **Glyph-casting.** Spells are cast by drawing their glyph with a finger over the enemy; a fair hand is stronger (illuminated), the size of the glyph picks the spell's tier, a stroke across a foe is a sword cut. Menus do the same for those who prefer them |
+| | **Rubbing.** Scribble over a wall and hidden ghost-text shows through, as in a pencil rubbing |
+| | Tap a tile and the party walks there; tap a person to talk |
+| Accelerometer | **The Verso.** At a thin place, turn the reader upside down and the party passes through the page; the game is then played with the reader held the other way up, the world in negative |
+| Page keys | Page forward: next line of dialogue, confirm, repeat last battle orders. Page back: cancel, open the journal. The story is read like a book |
+| Sixteen greys, crisp pixels | 16x16 pixel art at x3 and x4, a serif face for the story |
+| A slow panel | The world is shown a **page** (17x15 tiles) at a time and turns like a page at its edge; only what moves is redrawn; battles are still pictures |
+| Front light | The lamp: dims in caves, flares with lightning, warms by a hearth (optional) |
+| Clock | Day and night follow the real clock (inns shift it); the **real moon** swells Dusk and Leaf magic when full and Dawn when new |
+| Battery, sleep | Saved at every door; low battery is "the lamp is low" and saves; sleep and wake resume |
+
+## 2. Architecture
+
+```
+src/data.rs     blocks of key = value with one raw section   (the file format)
+src/script.rs   the dialogue and event language: parser and a resumable Vm
+src/db.rs       typed content: heroes, spells, items, monsters, maps, world...
+src/world.rs    maps at run time; generators (dungeons, the world), paths
+src/check.rs    cross-reference and reachability checks      (inkcheck)
+src/gfx.rs      sprites as text, blitting, windows, type
+src/state.rs    what a save file holds
+src/battle.rs   the rules of a fight (pure: no drawing)
+src/glyph.rs    reading a drawn stroke as a glyph
+src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a Canvas
+src/main.rs     the RosieApp that feeds the game from the device
+```
+
+The game proper never touches the device: `Game::input` and `Game::paint` are
+plain functions, so the simulator, the tests and a bot that plays the whole main
+quest all run the same code.
+
+Rules that keep it sound:
+- **Numbers are central.** Monster statistics come from level and role
+  (`monster_stats`), hero growth from one table, damage from two formulas.
+  Content names levels, not hit points.
+- **Content is data.** No region's dialogue or map is Rust.
+- **inkcheck is the gate.** A reference to something that does not exist, a map
+  one cannot cross, a quest stage nobody defined: all errors.
+
+## 3. Who owns what
+
+| Owner | Files | Contents |
+|---|---|---|
+| engine | `src/`, `data/world/atlas.db`, `data/db/heroes.db`, `data/db/spells.db`, `docs/` | |
+| systems | `data/db/items.db`, `data/db/monsters.db`, `data/db/encounters_world.db` | all common items, all 157 monsters, the encounter table of every world zone |
+| tiles-out | `data/sprites/tiles_out.spr`, `data/db/themes_out.db` | `common` and outdoor themes |
+| tiles-in | `data/sprites/tiles_in.spr`, `data/db/themes_in.db` | indoor and dungeon themes |
+| people | `data/sprites/chars.spr` | map sprites of everyone |
+| faces | `data/sprites/faces.spr`, `icons.spr` | portraits, icons, effects |
+| monsters a/b/c | `data/sprites/mon_a.spr` .. | BESTIARY.md's sprites |
+| region writers | `data/maps/<region>*.map`, `data/script/<region>*.ink`, `data/world/<region>.db` | towns, interiors, dungeons, people, quests, places |
+
+### Regions, prefixes and places
+
+Ids carry their region's prefix. Places on the atlas (column, row):
+
+| Writer | Quires | Prefixes | Places (page) |
+|---|---|---|---|
+| cal | 0, 1 | `hlm` `brf` `hcl` `bar` `gry` `cal` | hollowmere (3,5) brindleford (5,5) highcalder (6,4) barrowdowns (4,4) greywatch (5,2) aumras_rest (7,5) |
+| thorn | 2 | `msw` `ilv` `thw` | mosswater (3,3) ilvanwy (2,2) weeping_glade (2,3) hollow_root (1,1) moving_paths (1,3) |
+| deep | 3 | `cdf` `grv` `dph` | cinderfoot (8,3) gravenhold (10,2) cinder_mines (9,3) |
+| qas | 4 | `tmr` `zah` `slt` `qas` | tamar (5,7) zahirat (6,8) saltreach (8,8) singing_dunes (6,9) first_tomb (7,9) |
+| coast | 5 | `psb` `gul` `isl` | port_sable (11,5) gullsworth (10,6) lantern_rock (12,6) corsairs_rest (11,7) wreckers_teeth (12,8) merrowdeep (13,6) |
+| fen | 6 | `pdw` `mab` `fen` | puddlewick (2,7) moon_abbey (1,8) sunken_library (2,9) |
+| fall | 7, 8 | `fal` `vrs` `ast` | (Highcalder again) and on the verso: lamptown (6,4) asterane (6,5) unsent_archive (3,5) deep_margin (6,8) and more |
+| pale | 9, 10 | `lst` `asm` `pal` `col` | lastlight (5,1) ashen_monastery (7,1) white_road (6,1) frozen_sentence (8,0) colophon (6,0) |
+| guilds | all | `gld` `cmp` `tom` | guild halls, companion quests, Old Tom, superbosses, bounties |
+
+Town map ids other writers may warp to: `hlm_village` `brf_town` `hcl_city`
+`msw_hamlet` `ilv_city` `cdf_town` `grv_city` `tmr_oasis` `zah_city` `slt_town`
+`psb_city` `gul_town` `pdw_town` `mab_abbey` `lst_town` `asm_monastery`
+`ast_city` `vrs_lamptown`.
+
+**Guild doors.** The guilds writer owns the guild interiors; the town's writer
+puts the door on the town map and nothing more:
+
+| Town map | Symbol | Line |
+|---|---|---|
+| `brf_town` `hcl_city` `ilv_city` `grv_city` `zah_city` `psb_city` `pdw_town` `lst_town` | `L` | `L = warp gld_lodge_<prefix> A on +` (the Wayfarers' Lodge; `<prefix>` is the town map's own, e.g. `gld_lodge_brf`) |
+| `hcl_city` `psb_city` `zah_city` | `M` | `M = warp gld_den_<prefix> A on +` (a shabby door: the Marginals) |
+| `hcl_city` | `G` | `G = warp gld_lamplit A on +` (the Lamplit Order's guild hall, beside the Athenaeum) |
+
+and the guild interior's door leads back with `warp <town map> L` (or `M`, `G`).
+
+### Shared flags (set by one writer, read by all)
+
+`osric_taken` `corwin_joined` `saffi_joined` `pryce_exposed` `has_writ`
+`elowen_joined` `plume_leaf` `jars_smashed` `jars_kept` `brakka_joined`
+`plume_stone` `moot_swayed` `saffi_revealed` `plume_dawn` `library_saved`
+`library_burned` `nib_joined` `has_ship` `plume_tides` `plume_dusk`
+`knows_asterane` `plumes_lost` `aldric_dead` `hesper_erased` `isolde_spared`
+`mari_joined` `crown_taken` `met_oblivar` `dele_dead` `knows_origin`
+`tom_named`, the number `allies`, and `chapter` (0..10, set by `title` scenes).
+`has_ship` lets the party sail the sea on the world map.
+
+Whoever gives the party a Plume also writes `run plume_check` right after (the
+fall writer owns that script: when all five are held it begins Quire 7).
+
+### Common items every writer may use (systems defines them)
+
+Remedies: `travel_bread` `tincture` `salve` `draught` `sovereign_remedy`
+`ink_vial` `ink_flask` `well_water` `smelling_salts` `phoenix_quill` `antidote`
+`eyewash` `lozenge` `strong_tea` `burn_balm` `panacea` `camp_kit`.
+Thrown: `spark_stone` `fire_flask` `frost_flask` `smoke_bomb`.
+Seeds (permanent +1): `seed_might` `seed_guard` `seed_wit` `seed_will`
+`seed_haste` `seed_luck` `seed_life` `seed_ink`.
+Gear by class and tier 1..10 (a tier suits level 5t-4): `sword_1`..`sword_10`,
+`knife_`, `staff_`, `bow_`, `maul_`, armour `heavy_`, `light_`, `robe_`.
+Charms: `ring_might` `ring_guard` `ring_wit` `ring_will` `boots_swift`
+`lucky_coin` `ember_ward` `rime_ward` `storm_ward` `stone_ward` `leaf_ward`
+`dawn_ward` `dusk_ward` `blank_ward` `wakeful_pin` `clear_lens` `iron_tongue`.
+Loot to sell: `old_coin` `gemstone` `silver_ingot` `gold_ingot`.
+Shops by region: Caldermark tiers 1-2 (Highcalder 3); Thornwald, Deepholds,
+Qasreth 3-4; coast and fen 5-6; the Verso 7; Lastlight 8-9; tier 10 is found.
+A region's own things (quest items, a famous local blade) go in its own files.
+
+## 4. Order of work
+
+1. Engine core: formats, checker, generators. **(done first, so content can be checked)**
+2. In parallel: art; systems; nine region writers; and the engine's game layer
+   (field, dialogue, battle, menus, saves, device).
+3. Join: inkcheck clean over everything; sprites fill in; a bot walks the main quest.
+4. Balance by simulation (thousands of fights per level band), then by play.
+5. Package for the store.
+
+## 5. Size
+
+Ten Quires, eighteen towns, about forty dungeons, 157 monsters, seven companions,
+three guild lines, three endings. A main quest of roughly thirty hours comes from
+about 250 dungeon floors' worth of walking and fighting, some 150,000 words of
+dialogue, and levels 1 to 55.

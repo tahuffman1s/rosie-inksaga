@@ -1,0 +1,25 @@
+[package]
+name = "inksaga"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Inksaga: The Palimpsest Crown. A turn-based RPG for Rosie on eros"
+default-run = "inksaga"
+
+[dependencies]
+rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282de03305866478ff157df71527a096cf5774" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1

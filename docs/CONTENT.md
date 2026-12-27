@@ -1,0 +1,356 @@
+# Content guide: how the game's data is written
+
+Everything the game contains is text under `data/`. `cargo run --bin inkcheck`
+reads all of it and reports every broken reference; **content is not done until
+inkcheck reports 0 errors** for your files (`inkcheck only script/yourfile`
+filters the messages by file prefix). Read `WORLD.md` and `STORY.md` first.
+
+```
+data/db/       heroes, spells, items, monsters, shops, encounters, themes   (*.db)
+data/maps/     drawn maps and dungeon descriptions                           (*.map)
+data/script/   people, dialogue, quests, events                              (*.ink)
+data/world/    the world atlas and its places                                (*.db)
+data/sprites/  art (see ART.md)                                              (*.spr)
+```
+
+The extension does not matter to the game; any block may be in any file. Keep one
+region or subject to a file, and prefix your ids so they cannot collide with
+another file's (`brf_` for Brindleford, and so on).
+
+## Blocks
+
+```text
+# a comment (only at the start of a line, only outside script: and grid:)
+[kind id]
+key = value
+script:
+  raw lines up to the next [block]
+```
+
+An id is lowercase letters, digits and `_` (sprites also use `.`). A block has at
+most one raw section (`script:` or `grid:`), and it comes last.
+
+## People
+
+```text
+[npc brf_innkeeper]
+name = Hobb Tanner
+sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l
+face = face.hesper             # optional portrait; most people have none
+move = wander                  # optional: strolls a little. Default: stands
+script:
+  brf_innkeeper: Welcome to the Speckled Hen. Mind the step. Everyone minds the step.
+  choice
+    "A room for the night."
+      inn 10
+    "What's the news?"
+      brf_innkeeper: Bridge is shut. Sergeant wants a writ. I want a holiday.
+    "Nothing."
+```
+
+Generic sprites to use for people (all exist as `char.<name>`): `villager_m`
+`villager_f` `child_m` `child_f` `elder_m` `elder_f` `farmer` `merchant`
+`innkeeper` `smith` `guard` `knight` `noble_m` `noble_f` `scholar` `mage`
+`priest` `monk` `sailor` `pirate` `thief` `bard` `sylvar_m` `sylvar_f`
+`sylvar_warden` `dvarrin_m` `dvarrin_f` `dvarrin_guard` `murkin_a` `murkin_b`
+`serrak` `merrow` `qasrethi_m` `qasrethi_f` `qasrethi_guard` `redactor` `faded`
+`ghost` `dog` `cat` `chicken` `horse` `frog` `crow`. Named people with sprites of
+their own: `wren corwin saffi elowen brakka nib mari isolde osric hesper rosalind
+aldric pryce vael dele lacuna sallow aelin dorrin nasrin marisol ferrun glub
+oblivar tom`. The same have portraits `face.<id>`.
+
+A person stands on a map because a map names them (`A = npc brf_innkeeper`). A
+person exists only where a map puts them; to move someone as the story moves,
+define two people (`osric_home`, `osric_verso`) or give the map line a condition.
+
+## The script language
+
+Indent with **two spaces**; deeper lines belong to the line above. One statement
+a line.
+
+### Speaking
+
+```text
+brf_innkeeper: Text to the end of the line.      an [npc] or [hero] id, then colon, then the words
+corwin: I've had worse.                          a party member speaks (only write this if `party corwin`)
+"Voice from the well": Who am I?                 a name of the moment, in quotes
+* The lamp gutters. Narration, in italics.
+```
+
+- Keep a line under about 280 characters; the game pages longer ones itself, but
+  short lines read better on the page. Several lines by the same speaker are fine.
+- `{wren}` in a text is the hero's name (the player may rename the hero).
+  Always write `{wren}`, never "Wren", in spoken text and narration.
+- Plain text only: no markup. Use real typographic care: "double quotes" inside
+  speech are fine.
+- Party members interject **only under** `if party <id>`.
+
+### Choosing
+
+```text
+choice
+  "Kind answer."
+    statements
+  "Wry answer."
+    statements
+  "Only if you have it." if has royal_writ
+    statements
+```
+
+Two to five answers. An answer with a false condition is not shown. After the
+chosen answer's statements the script goes on below the choice. Wren's own voice
+is these answers: offer **kind / wry / blunt** tempers where it matters.
+
+### Deciding
+
+```text
+if q.mq01 >= 30 and !brf_bridge_open
+  ...
+elif has oil 2 or party corwin
+  ...
+else
+  ...
+```
+
+A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
+
+| Term | True when |
+|---|---|
+| `name` / `!name` / `not name` | the variable is not 0 / is 0 |
+| `name >= 3` (also `== != < <= >`) | comparison with a number |
+| `q.<quest> >= 20` | a quest's stage (0 not begun, 100 done) |
+| `has <item>` / `has <item> 3` | carrying one / at least 3 |
+| `party <hero>` | the hero is in the active party |
+| `rep.<faction> >= 10` | standing with a faction |
+| `gold >= 100`, `level >= 12` | money; the hero's level |
+| `night`, `day`, `hour >= 18` | the clock (the device's real time, shifted by rests) |
+| `fullmoon`, `newmoon`, `moon == 4` | the real moon's phase, 0 new .. 4 full .. 7 |
+| `verso` | the party is on the back of the page |
+| `won` | the last `battle` was won |
+| `rand < 50` | a new number 0..99 each time it is read |
+
+Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
+
+### Doing
+
+| Statement | Effect |
+|---|---|
+| `set name` / `set name 3` | set a variable (default 1). Prefix yours: `brf_paid_slate` |
+| `add name 1` / `add name -1` | add to a variable |
+| `give item` / `give item 3` | the party receives it (a note is shown) |
+| `take item` / `take item 3` | remove it |
+| `gold 50` / `gold -10` | receive or pay money |
+| `xp 120` | experience to everyone |
+| `quest id 10` | set a quest's stage; the journal shows that stage's text. `100` completes it |
+| `join corwin` / `leave corwin` | a hero joins or leaves the company |
+| `battle quillboar quillboar blot` | a fight with one to six monsters. Then test `won` |
+| `battle dele_1 noflee` | a fight one cannot run from |
+| `battle isolde_1 noflee nolose` | losing does not end the game; the script goes on with `won` 0 |
+| `shop brf_general` | open a shop |
+| `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
+| `heal` | heal everyone, free |
+| `save` | write the save file |
+| `warp map_id A` / `warp map_id 12,7` | go to a map, at a symbol or at x,y |
+| `flip map_id A` | go through the page (Recto to Verso or back) to that spot |
+| `learn saffi ember2` | a hero learns a spell |
+| `rep lodge 5` | standing with a faction, plus or minus |
+| `tile map_id B %` | change the tile at a symbol or x,y for good (here: to a blank stain) |
+| `run script_id` | run a `[script]`, then go on |
+| `title "Quire One" "The King's Peace"` | a chapter card |
+| `fx flash` | an effect: `flash shake dark light blank page` |
+| `time 60` | pass game time, in minutes |
+| `name wren` | let the player name the hero |
+| `party` | open the party chooser (who walks, who waits) |
+| `ending 1` | play an ending (1 Stet, 2 Rewrite, 3 Palimpsest) and the credits |
+| `end` | stop this script now |
+
+A battle that is lost ends the game (back to the last save) unless it says
+`nolose`. Without `noflee` the player may run; test `won` if it matters:
+
+```text
+battle toll_bully toll_bully
+if won
+  set brf_bullies_beaten
+```
+
+### Quests
+
+```text
+[quest brf_slate]
+name = A Knight's Slate
+kind = side                 # main side guild companion bounty
+region = Caldermark
+level = 4
+stage 10 = Ser Corwin owes the Speckled Hen 40 gold. Pay it, or deal with the men leaning on him.
+stage 20 = Tell Hobb the slate is settled.
+```
+
+`quest brf_slate 10` begins it; each stage's text is what the journal shows while
+the quest is at that stage; `quest brf_slate 100` completes it. Give rewards
+(`gold`, `give`, `xp`, `rep`) in the script next to the `quest id 100`.
+Every stage used in a script must be listed in the quest. **Every quest must be
+completable**: think through how the player reaches each stage.
+
+### Scripts on their own
+
+```text
+[script brf_bridge_scene]
+script:
+  ...
+```
+
+Run by `run`, by a map's `trigger`, by `enter =` of a map, or by a rubbing.
+`[script start]` begins a new game; the Caldermark writer owns it (nobody else writes one).
+
+## Maps
+
+```text
+[map brf_town]
+name = Brindleford
+theme = village
+kind = town                 # town field dungeon interior
+world = brindleford         # the place on the world map one comes out at when walking off the edge
+encounters = -              # an [encounters] id, or - for none
+level = 4
+dark = 0                    # 0 daylight, 1 dim (lamp radius 4), 2 black (lamp radius 2)
+floor = .                   # the tile under people and things (default .)
+enter = brf_first_visit     # optional script run each time the map is entered
+A = mark                                  # where the world map's place arrives (entry = A)
+B = warp brf_inn A                        # a doorway: stepping on it goes there
+C = npc brf_toll_sergeant
+D = npc brf_corwin_drunk if !corwin_joined
+E = chest tincture 2
+F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
+G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time)
+H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
+I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
+grid:
+tttttttttttttttttt
+t....rrrr..:.....t
+t....#+##..:..C..t
+...
+```
+
+- The grid is rows of tile characters (ART.md has the table) with your symbols
+  (`A`-`Z`, `0`-`9`) where things stand. All rows the same length. A symbol may
+  appear several times (a wide doorway: three `B`s).
+- A thing stands on the map's `floor` tile. If it should stand on something else,
+  say so: `B = warp brf_inn A on +` (a doorway on a door tile), `G = trigger x on :`.
+- ` if <condition>` at the end makes a thing exist only while the condition holds.
+- **Sizes.** The screen shows a page of **17 x 15** tiles. Make a map's width a
+  multiple of 17 and its height a multiple of 15 where you can: interiors 17x15
+  (one page; small rooms sit in the middle surrounded by void spaces), towns
+  34x30 (four pages) or 51x30, a capital up to 51x45. Walking off the screen edge
+  turns the page, so **do not put anything important on a page seam** and give
+  each page something to see.
+- **Ways in and out.** A town (`world = <place>`) is left by walking off any edge
+  of the map: keep at least one road reaching an edge. An interior is left by its
+  door: `B = warp brf_town D on +`, and the town has `D = warp brf_inn B on +` at the
+  building's door. Arriving on a warp does not trigger it.
+- People, chests, signs and rubbings block the way; triggers, warps, marks and
+  thin places do not. Do not stand a person in a doorway or a one-tile corridor.
+- inkcheck walks every map: everything must be reachable, and every warp must
+  lead to a spot that exists.
+- Build towns like 16-bit towns: houses are a block of `r` roof rows over a row of
+  `#`/`v` wall with a `+` door (`rrrr` / `rrrr` / `#+v#`), roads `:` joining the
+  doors, a square with a well `w`, lamps `l`, fences `f`, trees and flowers, water.
+
+### Dungeons are generated
+
+```text
+[dungeon barrows]
+name = The Barrowdowns
+theme = ruin
+gen = rooms                 # rooms (halls and corridors) cave (grown caverns) maze (hedge or shelving maze) grove (open wild land)
+floors = 3
+size = 2 2                  # pages wide and high, each floor (1..4 a side)
+level = 6
+encounters = enc_barrows
+seed = 11                   # any number; change it for a different layout
+dark = 1
+world = barrowdowns         # the place its first way in comes out at (or: up = map_id SYMBOL)
+down = other_map A          # optional: the last floor's way on leads there
+f1 = chest tincture 2
+f2 = rub glyph_barrow_stone
+f3 = npc barrow_king_shade  # the first npc or trigger of a floor stands at its far end
+f3 = chest old_crown
+```
+
+Its floors are maps named `barrows_1` .. `barrows_3`; warp into one with
+`warp barrows_1 <` (the way in is the symbol `<`, the way on `>`). A `trigger` on
+a floor guards every way into the last room; an `npc` stands at the far end (a
+boss you walk up to). Look at any floor with `inkcheck map barrows_2`.
+
+### Encounters
+
+```text
+[encounters enc_barrows]
+rate = 80                   # chance per step in tenths of a per cent (80 = 8 %); 60-110 is normal
+group = 4 barrow_wight
+group = 3 unread_letter unread_letter
+group = 2 palimpsest_knight grave_moth
+group = 1 barrow_wight barrow_wight unread_letter
+```
+
+`group = weight monsters...` (one to six). In dungeons every step can meet a
+group; in towns none; on `field` maps and the world only off the road (not on
+`:` `=` `+`). Use the monsters of your region's level band (BESTIARY.md).
+Monsters are a few levels stronger where the party is far above them, so do not
+over-tune.
+
+## The world map
+
+`data/world/atlas.db` holds the world (do not edit it) and each region file adds
+its **places**:
+
+```text
+[place brindleford]
+name = Brindleford
+world = recto               # recto or verso
+page = 5 5                  # which page of the atlas (column, row), from 0
+at = 8 7                    # where on that page (x 1..15, y 1..13); default the middle
+map = brf_town              # the map one enters...
+entry = A                   # ...and the symbol one arrives at
+icon = town                 # town city village cave ruin tower keep port abbey stone camp forest peak
+road = hollowmere highcalder     # roads are drawn from here to these places
+if = has_writ               # optional: the place is only there while this holds
+```
+
+For a dungeon, `map = barrows_1` and `entry = <`.
+
+## Shops and items
+
+```text
+[shop brf_general]
+name = Tanner's Sundries
+items = tincture salve lamp_oil sling_stones travel_bread
+```
+
+Items are in `data/db/items*.db` (see the file for what exists; region files may
+add their own quest items and local specialities):
+
+```text
+[item old_crown]
+name = Crown of the Barrow King
+kind = key                  # use weapon armor charm key tome loot
+price = 0                   # what a shop asks; selling gives half; 0 cannot be sold
+desc = Green with age. It hums when the moon is full.
+```
+
+Kinds: `use` (consumable: `use = heal 60`, `mp 30`, `revive 25`, `cure poison`,
+`cure all`, `elixir`, `tent`, `cast <spell>`, `stat atk 1`), `weapon` and `armor`
+(`class = sword`, numbers `atk = 12`, ...), `charm` (accessory: any numbers,
+`resist = ember`), `key` (story things), `tome` (`use = learn <spell>` or
+`use = read <script>`), `loot` (only to sell).
+
+## Style rules for writing
+
+- Every named person has a want, a worry and a way of talking. No one says
+  "Welcome, traveller" unless they are being sarcastic.
+- People react to the story: use `if` on the main quest's stage and on flags
+  (`osric_taken`, `pryce_exposed`, `aldric_dead`, ...) so towns change as the world does.
+- The Fading is felt in small things: an empty chair nobody can explain, a
+  song with a missing verse, a dog waiting at a white patch of ground.
+- Humour is dry and comes from character. No modern slang, no fourth wall,
+  except that the page, ink and margins are real things in this world.
+- Sidequests should have a turn in them and, where possible, two ways to end.

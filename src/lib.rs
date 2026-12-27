@@ -1,0 +1,11 @@
+//! Inksaga: The Palimpsest Crown. A turn-based RPG for Rosie on eros.
+//!
+//! The game itself ([`game`]) knows nothing of the device: it takes inputs and paints a
+//! canvas, so the same code runs on the panel, in the simulator and in tests.
+
+pub mod check;
+pub mod data;
+pub mod db;
+pub mod gfx;
+pub mod script;
+pub mod world;

@@ -1,0 +1,1267 @@
+# Spells and skills. A glyph is what the player draws; tier is how large (1 small .. 3 large).
+# Those without a glyph are the monsters' own.
+
+[spell ember1]
+name = Kindle Bolt
+school = ember
+glyph = caret
+tier = 1
+cost = 4
+power = 120
+target = foe
+kind = dmg
+desc = A dart of flame. Small caret.
+
+[spell ember2]
+name = Wildfire
+school = ember
+glyph = caret
+tier = 2
+cost = 11
+power = 105
+target = foes
+kind = dmg
+desc = Fire that runs along the whole line. Medium caret.
+
+[spell ember3]
+name = Inferno
+school = ember
+glyph = caret
+tier = 3
+cost = 24
+power = 330
+target = foe
+kind = dmg
+status = burn:50
+desc = The sentence that ends in ash. Large caret.
+
+[spell rime1]
+name = Frostwrit
+school = rime
+glyph = vee
+tier = 1
+cost = 4
+power = 115
+target = foe
+kind = dmg
+status = slow:20
+desc = A word in frost.
+
+[spell rime2]
+name = Hoarfall
+school = rime
+glyph = vee
+tier = 2
+cost = 12
+power = 105
+target = foes
+kind = dmg
+desc = Cold that settles on all of them.
+
+[spell rime3]
+name = Deep Winter
+school = rime
+glyph = vee
+tier = 3
+cost = 25
+power = 300
+target = foe
+kind = dmg
+status = stun:35
+desc = The ink freezes in the well.
+
+[spell storm1]
+name = Spark
+school = storm
+glyph = zig
+tier = 1
+cost = 5
+power = 130
+target = foe
+kind = dmg
+desc = Fast, bright, rude.
+
+[spell storm2]
+name = Chain Lightning
+school = storm
+glyph = zig
+tier = 2
+cost = 13
+power = 115
+target = foes
+kind = dmg
+desc = It leaps from one to the next.
+
+[spell storm3]
+name = Thunderclause
+school = storm
+glyph = zig
+tier = 3
+cost = 27
+power = 350
+target = foe
+kind = dmg
+desc = A subordinate clause with a very loud verb.
+
+[spell annotate]
+name = Annotate
+school = dawn
+glyph = check
+tier = 1
+cost = 3
+power = 0
+target = foe
+kind = scan
+buff = def -20 4
+desc = Reads the foe: weaknesses, health; and lowers its guard.
+
+[spell dampen]
+name = Dampen
+school = rime
+glyph = wave
+tier = 1
+cost = 8
+power = 0
+target = foes
+kind = debuff
+buff = res -30 4
+desc = Their resistance to magic thins.
+
+[spell meteor]
+name = Falling Star
+school = ember
+glyph = star
+tier = 1
+cost = 40
+power = 260
+target = foes
+kind = dmg
+desc = Saffi has never done this outside a classroom.
+
+[spell leaf1]
+name = Mend
+school = leaf
+glyph = circle
+tier = 1
+cost = 4
+power = 120
+target = ally
+kind = heal
+desc = Closes a wound. Small circle.
+
+[spell leaf2]
+name = Bloom
+school = leaf
+glyph = circle
+tier = 2
+cost = 12
+power = 110
+target = allies
+kind = heal
+desc = Heals the whole company. Medium circle.
+
+[spell leaf3]
+name = Renew
+school = leaf
+glyph = circle
+tier = 3
+cost = 22
+power = 420
+target = ally
+kind = heal
+desc = Makes one whole again. Large circle.
+
+[spell dawn1]
+name = Glint
+school = dawn
+glyph = triangle
+tier = 1
+cost = 4
+power = 115
+target = foe
+kind = dmg
+status = blind:25
+desc = A shard of morning.
+
+[spell dawn2]
+name = Daybreak
+school = dawn
+glyph = triangle
+tier = 2
+cost = 13
+power = 110
+target = foes
+kind = dmg
+desc = Light over all of them.
+
+[spell dawn3]
+name = Sunlance
+school = dawn
+glyph = triangle
+tier = 3
+cost = 26
+power = 340
+target = foe
+kind = dmg
+desc = Noon, in a line.
+
+[spell aimed_shot]
+name = Aimed Shot
+school = tech
+glyph = hook
+tier = 1
+cost = 3
+power = 170
+target = foe
+kind = dmg
+phys = yes
+desc = One arrow, placed.
+
+[spell volley]
+name = Volley
+school = tech
+glyph = hook
+tier = 2
+cost = 9
+power = 95
+target = foes
+kind = dmg
+phys = yes
+desc = An arrow for each.
+
+[spell heartseeker]
+name = Heartseeker
+school = tech
+glyph = hook
+tier = 3
+cost = 18
+power = 340
+target = foe
+kind = dmg
+phys = yes
+desc = The arrow that knows where it is going.
+
+[spell cleanse]
+name = Cleanse
+school = leaf
+glyph = wave
+tier = 1
+cost = 5
+power = 0
+target = ally
+kind = cure
+status = all
+desc = Takes away what ails one ally.
+
+[spell purify]
+name = Purify
+school = leaf
+glyph = wave
+tier = 2
+cost = 14
+power = 0
+target = allies
+kind = cure
+status = all
+desc = Takes away what ails everyone.
+
+[spell regrow]
+name = Regrow
+school = leaf
+glyph = loop
+tier = 1
+cost = 8
+power = 0
+target = ally
+kind = status
+status = regen:100
+desc = Health returns a little every round.
+
+[spell rekindle]
+name = Rekindle
+school = leaf
+glyph = star
+tier = 1
+cost = 18
+power = 40
+target = ally
+kind = revive
+desc = Calls a fallen ally back.
+
+[spell kindle]
+name = Kindle
+school = ember
+glyph = caret
+tier = 1
+cost = 2
+power = 100
+target = foe
+kind = dmg
+desc = The lamplighter's glyph. A caret: up, and down.
+
+[spell mend]
+name = Mend
+school = leaf
+glyph = circle
+tier = 1
+cost = 4
+power = 100
+target = ally
+kind = heal
+desc = Osric taught it for burnt fingers.
+
+[spell quick_cut]
+name = Quick Cut
+school = tech
+glyph = arrow
+tier = 1
+cost = 3
+power = 75
+target = foe
+kind = dmg
+phys = yes
+hits = 2
+desc = Two cuts with the quill-knife.
+
+[spell stet]
+name = Stet
+school = dawn
+glyph = check
+tier = 1
+cost = 8
+power = 0
+target = allies
+kind = buff
+buff = def 30 4
+desc = "Let it stand." The company holds firmer.
+
+[spell lantern]
+name = Lantern
+school = dawn
+glyph = ell
+tier = 1
+cost = 7
+power = 170
+target = foe
+kind = dmg
+status = blind:60
+desc = Light in the eyes.
+
+[spell illuminate]
+name = Illuminate
+school = dawn
+glyph = star
+tier = 1
+cost = 14
+power = 0
+target = allies
+kind = buff
+buff = atk 25 4
+desc = Everyone strikes and scrives in a fairer hand.
+
+[spell strike_out]
+name = Strike Out
+school = blank
+glyph = eight
+tier = 1
+cost = 10
+power = 200
+target = foe
+kind = dmg
+desc = A line through the thing. Small figure of eight.
+
+[spell redact]
+name = Redact
+school = blank
+glyph = eight
+tier = 2
+cost = 22
+power = 150
+target = foes
+kind = dmg
+desc = Lines through all of them. Medium figure of eight.
+
+[spell rewrite]
+name = Rewrite
+school = blank
+glyph = eight
+tier = 3
+cost = 40
+power = 480
+target = foe
+kind = dmg
+desc = The sentence is taken back and written again, better.
+
+[spell shield_bash]
+name = Shield Bash
+school = tech
+glyph = arrow
+tier = 1
+cost = 3
+power = 120
+target = foe
+kind = dmg
+phys = yes
+status = stun:40
+desc = The armour does the work.
+
+[spell bulwark]
+name = Bulwark
+school = stone
+glyph = square
+tier = 1
+cost = 5
+power = 0
+target = self
+kind = buff
+buff = def 60 4
+desc = Corwin sets his feet.
+
+[spell hold_the_line]
+name = Hold the Line
+school = stone
+glyph = square
+tier = 2
+cost = 16
+power = 0
+target = allies
+kind = status
+status = protect:100
+desc = Blows land softer on everyone.
+
+[spell taunt]
+name = Old Soldier's Insult
+school = tech
+glyph = check
+tier = 1
+cost = 4
+power = 0
+target = self
+kind = status
+status = taunt:100
+desc = They come for him and nobody else.
+
+[spell cleave]
+name = Cleave
+school = tech
+glyph = ell
+tier = 1
+cost = 8
+power = 100
+target = foes
+kind = dmg
+phys = yes
+desc = One swing for all of them.
+
+[spell old_oath]
+name = Old Oath
+school = leaf
+glyph = hook
+tier = 1
+cost = 9
+power = 160
+target = self
+kind = heal
+status = regen:100
+desc = A promise remembered. Heals and steadies.
+
+[spell last_stand]
+name = Last Stand
+school = tech
+glyph = star
+tier = 1
+cost = 20
+power = 380
+target = foe
+kind = dmg
+phys = yes
+desc = I've had worse.
+
+[spell stonefist]
+name = Stonefist
+school = stone
+glyph = square
+tier = 1
+cost = 3
+power = 160
+target = foe
+kind = dmg
+phys = yes
+desc = A rebuttal.
+
+[spell rockslide]
+name = Rockslide
+school = stone
+glyph = square
+tier = 2
+cost = 12
+power = 115
+target = foes
+kind = dmg
+phys = yes
+desc = A longer rebuttal.
+
+[spell verdict]
+name = Mountain's Verdict
+school = stone
+glyph = square
+tier = 3
+cost = 26
+power = 400
+target = foe
+kind = dmg
+phys = yes
+status = stun:30
+desc = Case closed.
+
+[spell sunder]
+name = Sunder
+school = tech
+glyph = arrow
+tier = 1
+cost = 5
+power = 130
+target = foe
+kind = dmg
+phys = yes
+buff = def -35 4
+desc = Breaks armour.
+
+[spell rune_edge]
+name = Rune of Edge
+school = stone
+glyph = check
+tier = 1
+cost = 7
+power = 0
+target = ally
+kind = buff
+buff = atk 45 4
+desc = Carved on a weapon: it bites deeper.
+
+[spell rune_ward]
+name = Rune of Ward
+school = stone
+glyph = loop
+tier = 1
+cost = 14
+power = 0
+target = allies
+kind = buff
+buff = def 35 4
+desc = Carved in the air: everyone hardens.
+
+[spell tinker]
+name = Tinker
+school = tech
+glyph = hook
+tier = 1
+cost = 6
+power = 140
+target = ally
+kind = heal
+status = all
+desc = Fixes an ally with the right tool and enough shouting.
+
+[spell steal]
+name = Redistribute
+school = tech
+glyph = hook
+tier = 1
+cost = 2
+power = 0
+target = foe
+kind = steal
+desc = Nib relieves a foe of an unattended sparkle.
+
+[spell backstab]
+name = Backstab
+school = tech
+glyph = arrow
+tier = 1
+cost = 5
+power = 210
+target = foe
+kind = dmg
+phys = yes
+desc = From an unexpected lily.
+
+[spell mudsling]
+name = Mudsling
+school = tech
+glyph = wave
+tier = 1
+cost = 6
+power = 60
+target = foes
+kind = dmg
+phys = yes
+status = blind:60
+desc = Mud in every eye.
+
+[spell hop]
+name = Hop
+school = storm
+glyph = zig
+tier = 1
+cost = 6
+power = 0
+target = self
+kind = status
+status = haste:100
+desc = Nib goes twice as often.
+
+[spell big_hop]
+name = Everybody Hop
+school = storm
+glyph = zig
+tier = 2
+cost = 20
+power = 0
+target = allies
+kind = status
+status = haste:100
+desc = Everyone goes faster.
+
+[spell lullaby]
+name = Marsh Lullaby
+school = dusk
+glyph = loop
+tier = 1
+cost = 9
+power = 0
+target = foes
+kind = status
+status = sleep:55
+desc = A very silly, very sleepy song.
+
+[spell pocket_sand]
+name = Pocket Sand
+school = tech
+glyph = check
+tier = 1
+cost = 5
+power = 80
+target = foe
+kind = dmg
+phys = yes
+status = slow:80
+desc = Slows a foe.
+
+[spell jackpot]
+name = Jackpot
+school = tech
+glyph = star
+tier = 1
+cost = 16
+power = 300
+target = foe
+kind = dmg
+phys = yes
+desc = Luck, thrown hard. Stronger the luckier Nib is.
+
+[spell dusk1]
+name = Hush
+school = dusk
+glyph = spiral
+tier = 1
+cost = 5
+power = 125
+target = foe
+kind = dmg
+status = silence:30
+desc = A small dark.
+
+[spell dusk2]
+name = Nightfall
+school = dusk
+glyph = spiral
+tier = 2
+cost = 14
+power = 115
+target = foes
+kind = dmg
+desc = Evening comes for all of them.
+
+[spell dusk3]
+name = Eclipse
+school = dusk
+glyph = spiral
+tier = 3
+cost = 28
+power = 360
+target = foe
+kind = dmg
+desc = The lamp of the moon, put out.
+
+[spell blank1]
+name = Fade
+school = blank
+glyph = eight
+tier = 1
+cost = 9
+power = 180
+target = foe
+kind = dmg
+desc = A little erasure. Mari dislikes this.
+
+[spell blank2]
+name = Unwrite
+school = blank
+glyph = eight
+tier = 2
+cost = 24
+power = 150
+target = foes
+kind = dmg
+desc = What Asterane learned too well.
+
+[spell blank3]
+name = Lacuna
+school = blank
+glyph = eight
+tier = 3
+cost = 36
+power = 0
+target = foe
+kind = status
+status = doom:100
+desc = Leaves a hole where the foe will have been.
+
+[spell slow_time]
+name = Slow Time
+school = dusk
+glyph = wave
+tier = 1
+cost = 10
+power = 0
+target = foes
+kind = status
+status = slow:75
+desc = Their moments stretch.
+
+[spell hasten]
+name = Hasten
+school = dawn
+glyph = zig
+tier = 1
+cost = 12
+power = 0
+target = allies
+kind = status
+status = haste:100
+desc = The company's moments shorten.
+
+[spell remember]
+name = Remember
+school = leaf
+glyph = circle
+tier = 1
+cost = 16
+power = 60
+target = ally
+kind = revive
+desc = You are not gone while someone remembers you.
+
+[spell still]
+name = Still
+school = dusk
+glyph = check
+tier = 1
+cost = 8
+power = 0
+target = foe
+kind = status
+status = stun:85
+desc = One foe stops mid-word.
+
+[spell strike_through]
+name = Strike Through
+school = tech
+glyph = arrow
+tier = 1
+cost = 5
+power = 200
+target = foe
+kind = dmg
+phys = yes
+status = silence:60
+desc = A line through a name.
+
+[spell dark_edge]
+name = Dark Edge
+school = dusk
+glyph = spiral
+tier = 1
+cost = 8
+power = 170
+target = foe
+kind = drain
+phys = yes
+desc = Takes what it cuts.
+
+[spell sweep]
+name = Sweep
+school = tech
+glyph = ell
+tier = 1
+cost = 9
+power = 110
+target = foes
+kind = dmg
+phys = yes
+desc = All of them, at the knee.
+
+[spell iron_vow]
+name = Iron Vow
+school = stone
+glyph = square
+tier = 1
+cost = 8
+power = 0
+target = self
+kind = buff
+buff = def 70 4
+desc = She does not move.
+
+[spell name_cut]
+name = Name-Cut
+school = blank
+glyph = eight
+tier = 1
+cost = 26
+power = 0
+target = foe
+kind = status
+status = doom:100
+desc = The foe has three rounds left to be anything.
+
+[spell bite]
+name = Bite
+school = tech
+cost = 0
+power = 110
+target = foe
+kind = dmg
+phys = yes
+desc = 
+
+[spell claw]
+name = Claw
+school = tech
+cost = 0
+power = 95
+target = foe
+kind = dmg
+phys = yes
+hits = 2
+desc = 
+
+[spell slam]
+name = Slam
+school = tech
+cost = 0
+power = 150
+target = foe
+kind = dmg
+phys = yes
+desc = 
+
+[spell gore]
+name = Gore
+school = tech
+cost = 0
+power = 170
+target = foe
+kind = dmg
+phys = yes
+desc = 
+
+[spell sting]
+name = Sting
+school = tech
+cost = 0
+power = 90
+target = foe
+kind = dmg
+phys = yes
+status = poison:60
+desc = 
+
+[spell web]
+name = Web
+school = tech
+cost = 0
+power = 60
+target = foe
+kind = dmg
+phys = yes
+status = slow:80
+desc = 
+
+[spell trample]
+name = Trample
+school = tech
+cost = 0
+power = 95
+target = foes
+kind = dmg
+phys = yes
+desc = 
+
+[spell rend]
+name = Rend
+school = tech
+cost = 0
+power = 130
+target = foe
+kind = dmg
+phys = yes
+buff = def -25 3
+desc = 
+
+[spell stun_blow]
+name = Stunning Blow
+school = tech
+cost = 0
+power = 120
+target = foe
+kind = dmg
+phys = yes
+status = stun:45
+desc = 
+
+[spell volley_m]
+name = Volley
+school = tech
+cost = 0
+power = 85
+target = foes
+kind = dmg
+phys = yes
+desc = 
+
+[spell crush]
+name = Crush
+school = tech
+cost = 0
+power = 210
+target = foe
+kind = dmg
+phys = yes
+desc = 
+
+[spell flurry]
+name = Flurry
+school = tech
+cost = 0
+power = 70
+target = foe
+kind = dmg
+phys = yes
+hits = 3
+desc = 
+
+[spell sweep_m]
+name = Great Sweep
+school = tech
+cost = 0
+power = 125
+target = foes
+kind = dmg
+phys = yes
+desc = 
+
+[spell devour]
+name = Devour
+school = tech
+cost = 0
+power = 260
+target = foe
+kind = dmg
+phys = yes
+desc = 
+
+[spell ink_spit]
+name = Ink Spit
+school = dusk
+cost = 0
+power = 90
+target = foe
+kind = dmg
+status = blind:60
+desc = 
+
+[spell ember_breath]
+name = Ember Breath
+school = ember
+cost = 0
+power = 110
+target = foes
+kind = dmg
+status = burn:30
+desc = 
+
+[spell frost_breath]
+name = Frost Breath
+school = rime
+cost = 0
+power = 110
+target = foes
+kind = dmg
+status = slow:30
+desc = 
+
+[spell quake]
+name = Quake
+school = stone
+cost = 0
+power = 120
+target = foes
+kind = dmg
+desc = 
+
+[spell thunder]
+name = Thunder
+school = storm
+cost = 0
+power = 160
+target = foe
+kind = dmg
+desc = 
+
+[spell shadow_bolt]
+name = Shadow Bolt
+school = dusk
+cost = 0
+power = 150
+target = foe
+kind = dmg
+desc = 
+
+[spell sun_ray]
+name = Sun Ray
+school = dawn
+cost = 0
+power = 150
+target = foe
+kind = dmg
+desc = 
+
+[spell thorn_burst]
+name = Thorn Burst
+school = leaf
+cost = 0
+power = 110
+target = foes
+kind = dmg
+status = poison:30
+desc = 
+
+[spell fire_bolt]
+name = Fire Bolt
+school = ember
+cost = 0
+power = 150
+target = foe
+kind = dmg
+desc = 
+
+[spell ice_shard]
+name = Ice Shard
+school = rime
+cost = 0
+power = 150
+target = foe
+kind = dmg
+desc = 
+
+[spell erase]
+name = Erase
+school = blank
+cost = 0
+power = 170
+target = foe
+kind = dmg
+desc = 
+
+[spell white_out]
+name = White Out
+school = blank
+cost = 0
+power = 120
+target = foes
+kind = dmg
+desc = 
+
+[spell forget]
+name = Forget
+school = dusk
+cost = 0
+power = 80
+target = foe
+kind = dmg
+status = silence:70
+desc = 
+
+[spell lull]
+name = Lull
+school = dusk
+cost = 0
+power = 0
+target = foes
+kind = status
+status = sleep:45
+desc = 
+
+[spell screech]
+name = Screech
+school = storm
+cost = 0
+power = 60
+target = foes
+kind = dmg
+status = silence:35
+desc = 
+
+[spell howl]
+name = Howl
+school = tech
+cost = 0
+power = 0
+target = self
+kind = buff
+buff = atk 40 4
+desc = 
+
+[spell harden]
+name = Harden
+school = stone
+cost = 0
+power = 0
+target = self
+kind = buff
+buff = def 60 4
+desc = 
+
+[spell heal_self]
+name = Knit
+school = leaf
+cost = 0
+power = 220
+target = self
+kind = heal
+desc = 
+
+[spell heal_all_m]
+name = Chorus of Mending
+school = leaf
+cost = 0
+power = 120
+target = allies
+kind = heal
+desc = 
+
+[spell drain_m]
+name = Drain
+school = dusk
+cost = 0
+power = 130
+target = foe
+kind = drain
+desc = 
+
+[spell doom_m]
+name = Strike the Name
+school = blank
+cost = 0
+power = 0
+target = foe
+kind = status
+status = doom:70
+desc = 
+
+[spell poison_cloud]
+name = Miasma
+school = leaf
+cost = 0
+power = 50
+target = foes
+kind = dmg
+status = poison:60
+desc = 
+
+[spell curse]
+name = Curse
+school = dusk
+cost = 0
+power = 0
+target = foe
+kind = debuff
+buff = atk -30 4
+desc = 
+
+[spell weaken]
+name = Unpick
+school = blank
+cost = 0
+power = 0
+target = foes
+kind = debuff
+buff = def -30 4
+desc = 
+
+[spell tidal]
+name = Tidal Wave
+school = rime
+cost = 0
+power = 170
+target = foes
+kind = dmg
+desc = 
+
+[spell meteor_m]
+name = Starfall
+school = ember
+cost = 0
+power = 190
+target = foes
+kind = dmg
+desc = 
+
+[spell judgement]
+name = Judgement
+school = dawn
+cost = 0
+power = 220
+target = foes
+kind = dmg
+desc = 
+
+[spell oblivion]
+name = Oblivion
+school = blank
+cost = 0
+power = 260
+target = foes
+kind = dmg
+desc = 
+
+[spell haste_m]
+name = Quicken
+school = storm
+cost = 0
+power = 0
+target = self
+kind = status
+status = haste:100
+desc = 
+
+[spell flee_m]
+name = Scurry Off
+school = tech
+cost = 0
+power = 0
+target = self
+kind = flee
+desc = 

@@ -1,0 +1,820 @@
+//! Everything the game is made of, read from the data files: heroes, spells, items,
+//! monsters, shops, people, quests, scripts, maps and the world. Read once at start.
+
+use crate::data::{parse_blocks, words, Block};
+use crate::script::{self, parse_cond, Cond};
+use std::collections::BTreeMap;
+
+pub const STATS: [&str; 8] = ["hp", "mp", "atk", "def", "mag", "res", "spd", "lck"];
+pub const SCHOOLS: [&str; 9] = ["ember", "rime", "storm", "stone", "leaf", "dawn", "dusk", "blank", "tech"];
+pub const STATUSES: [&str; 13] = ["poison", "sleep", "silence", "blind", "stun", "burn", "regen", "haste", "slow", "protect", "shell", "doom", "taunt"];
+pub const FACTIONS: [(&str, &str); 9] = [
+    ("crown", "The Crown of Caldermark"),
+    ("lamplit", "The Lamplit Order"),
+    ("lodge", "The Wayfarers' Lodge"),
+    ("marginals", "The Marginals"),
+    ("wardens", "The Thornwardens"),
+    ("graven", "The Graven Guild"),
+    ("calligarchy", "The Calligarchy"),
+    ("flag", "The Blotted Flag"),
+    ("monks", "The Ashen Monks"),
+];
+pub const GLYPHS: [&str; 16] = [
+    "line", "caret", "vee", "zig", "square", "circle", "triangle", "spiral", "wave", "check", "arrow", "ell", "loop", "eight", "star", "hook",
+];
+
+#[derive(Clone, Debug, Default)]
+pub struct HeroDef {
+    pub id: String,
+    pub name: String,
+    pub title: String,
+    pub sprite: String,
+    pub face: String,
+    /// Base and growth per level (in tenths) for each of [`STATS`].
+    pub base: [i32; 8],
+    pub grow: [i32; 8],
+    pub classes: Vec<String>,
+    pub start: Vec<String>,
+    pub learn: Vec<(i32, String)>,
+    pub level: i32,
+    pub desc: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum Target {
+    #[default]
+    Foe,
+    Foes,
+    Ally,
+    Allies,
+    Slf,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Spell {
+    pub id: String,
+    pub name: String,
+    pub school: String,
+    pub glyph: String,
+    pub tier: i32,
+    pub cost: i32,
+    pub power: i32,
+    pub target: Target,
+    /// dmg heal status buff debuff revive steal cure drain flee scan
+    pub kind: String,
+    /// Uses attack against defence (a blow), not magic against resistance.
+    pub phys: bool,
+    pub hits: i32,
+    /// A status it lays on, and the chance in per cent.
+    pub status: Option<(String, i32)>,
+    /// A stat it raises or lowers: stat, per cent, rounds.
+    pub buff: Option<(String, i32, i32)>,
+    pub desc: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Item {
+    pub id: String,
+    pub name: String,
+    /// use weapon armor charm key tome loot
+    pub kind: String,
+    pub class: String,
+    pub price: i32,
+    pub stats: [i32; 8],
+    pub use_: Option<(String, String)>,
+    pub element: String,
+    pub status: Option<(String, i32)>,
+    pub resist: Vec<String>,
+    pub icon: String,
+    pub desc: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Monster {
+    pub id: String,
+    pub name: String,
+    pub sprite: String,
+    pub level: i32,
+    pub role: String,
+    pub family: String,
+    pub weak: Vec<String>,
+    pub resist: Vec<String>,
+    pub immune: Vec<String>,
+    pub skills: Vec<(String, i32)>,
+    pub drops: Vec<(String, i32)>,
+    pub steal: Option<String>,
+    pub boss: bool,
+    /// hp atk def mag res spd, then xp and gold.
+    pub stats: [i32; 8],
+    pub desc: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Npc {
+    pub id: String,
+    pub name: String,
+    pub sprite: String,
+    pub face: String,
+    pub wander: bool,
+    pub script: Option<script::Block>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Quest {
+    pub id: String,
+    pub name: String,
+    pub kind: String,
+    pub region: String,
+    pub level: i32,
+    pub stages: Vec<(i32, String)>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Shop {
+    pub id: String,
+    pub name: String,
+    pub items: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Encounters {
+    pub id: String,
+    /// Chance of a fight per step, in tenths of a per cent.
+    pub rate: i32,
+    pub groups: Vec<(i32, Vec<String>)>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum EntKind {
+    Npc(String),
+    Warp { map: String, to: String },
+    Chest { item: String, n: i32 },
+    Sign(String),
+    Trigger { script: String, once: bool },
+    /// A thin place: the way to the other side of the page.
+    Thin { map: String, to: String },
+    /// Something hidden that a rubbing shows.
+    Rub { script: String },
+    /// A named spot and nothing else (where a warp arrives).
+    Mark,
+}
+
+#[derive(Clone, Debug)]
+pub struct EntDef {
+    pub sym: char,
+    pub kind: EntKind,
+    pub cond: Option<Cond>,
+    /// The tile under it, if not the map's floor.
+    pub under: Option<char>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct MapDef {
+    pub id: String,
+    pub name: String,
+    pub theme: String,
+    /// town field dungeon interior world
+    pub kind: String,
+    pub verso: bool,
+    pub dark: i32,
+    pub enc: Option<String>,
+    pub level: i32,
+    pub floor: char,
+    /// The place on the world map one comes out at when walking off the edge.
+    pub world: Option<String>,
+    pub enter: Option<String>,
+    pub ents: Vec<EntDef>,
+    pub grid: Vec<Vec<char>>,
+    pub at: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct DungeonDef {
+    pub id: String,
+    pub name: String,
+    pub theme: String,
+    /// rooms cave maze grove
+    pub gen: String,
+    pub floors: i32,
+    pub size: (i32, i32),
+    pub level: i32,
+    pub enc: Option<String>,
+    pub seed: u32,
+    pub dark: i32,
+    pub verso: bool,
+    pub world: Option<String>,
+    /// Where the stairs up of the first floor lead, if not to the world.
+    pub up: Option<(String, String)>,
+    /// Where the way on from the last floor leads, if anywhere.
+    pub down: Option<(String, String)>,
+    /// Things put on a floor: floor (1-based) and the entity.
+    pub ents: Vec<(i32, EntDef)>,
+    pub at: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Place {
+    pub id: String,
+    pub name: String,
+    pub world: String,
+    pub page: (i32, i32),
+    pub at: (i32, i32),
+    pub map: String,
+    pub entry: String,
+    pub icon: String,
+    pub cond: Option<Cond>,
+    pub roads: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct WorldDef {
+    pub id: String,
+    pub name: String,
+    pub verso: bool,
+    pub atlas: Vec<Vec<char>>,
+    /// The zone of each page: a letter that picks its encounters and its name.
+    pub zones: Vec<Vec<char>>,
+    /// Encounters by zone character.
+    pub enc: BTreeMap<char, String>,
+    pub seed: u32,
+    /// The world whose land this one shares.
+    pub like: Option<String>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Theme {
+    pub id: String,
+    /// Tile character to the names of its sprites (variants).
+    pub tiles: BTreeMap<char, Vec<String>>,
+    /// The battle backdrop: sprite names for sky and ground.
+    pub sky: String,
+    pub ground: String,
+}
+
+#[derive(Default)]
+pub struct Db {
+    pub heroes: BTreeMap<String, HeroDef>,
+    pub spells: BTreeMap<String, Spell>,
+    pub items: BTreeMap<String, Item>,
+    pub monsters: BTreeMap<String, Monster>,
+    pub npcs: BTreeMap<String, Npc>,
+    pub quests: BTreeMap<String, Quest>,
+    pub shops: BTreeMap<String, Shop>,
+    pub scripts: BTreeMap<String, script::Block>,
+    pub encounters: BTreeMap<String, Encounters>,
+    pub maps: BTreeMap<String, MapDef>,
+    pub dungeons: BTreeMap<String, DungeonDef>,
+    pub places: BTreeMap<String, Place>,
+    pub worlds: BTreeMap<String, WorldDef>,
+    pub themes: BTreeMap<String, Theme>,
+    pub templates: BTreeMap<String, MapDef>,
+    /// Where each block was defined (for messages).
+    pub origin: BTreeMap<String, String>,
+}
+
+fn list(s: &str) -> Vec<String> {
+    s.split_whitespace().map(|x| x.to_string()).collect()
+}
+
+fn pairs(s: &str, default: i32, errs: &mut Vec<String>, at: &str) -> Vec<(String, i32)> {
+    s.split_whitespace()
+        .map(|x| match x.split_once(':') {
+            Some((a, n)) => (
+                a.to_string(),
+                n.parse().unwrap_or_else(|_| {
+                    errs.push(format!("{at}: bad number in {x:?}"));
+                    default
+                }),
+            ),
+            None => (x.to_string(), default),
+        })
+        .collect()
+}
+
+/// Monster statistics from level and role; a block's own numbers go over them.
+pub fn monster_stats(level: i32, role: &str, boss: bool) -> [i32; 8] {
+    let l = level as f32;
+    let mut hp = 10.0 + 7.0 * l + 0.25 * l * l;
+    let mut atk = 6.0 + 2.6 * l;
+    let mut def = 3.0 + 1.9 * l;
+    let mut mag = 5.0 + 2.5 * l;
+    let mut res = 3.0 + 1.8 * l;
+    let mut spd = 5.0 + 1.2 * l;
+    let mut xp = 4.0 + 1.5 * l + 0.22 * l * l;
+    let mut gold = 3.0 + 2.0 * l;
+    let m: [f32; 8] = match role {
+        "brute" => [1.25, 1.25, 1.0, 0.7, 0.8, 0.85, 1.1, 1.0],
+        "tank" => [1.4, 0.9, 1.5, 0.8, 1.2, 0.7, 1.1, 1.0],
+        "swift" => [0.8, 1.05, 0.85, 0.9, 0.9, 1.45, 1.0, 1.0],
+        "caster" => [0.85, 0.75, 0.8, 1.3, 1.3, 1.0, 1.1, 1.1],
+        "minion" => [0.55, 0.85, 0.8, 0.85, 0.8, 1.0, 0.55, 0.5],
+        "elite" => [1.9, 1.2, 1.2, 1.2, 1.2, 1.1, 2.4, 2.5],
+        _ => [1.0; 8],
+    };
+    for (v, k) in [&mut hp, &mut atk, &mut def, &mut mag, &mut res, &mut spd, &mut xp, &mut gold].into_iter().zip(m) {
+        *v *= k;
+    }
+    if boss {
+        hp *= 7.0;
+        atk *= 1.2;
+        mag *= 1.2;
+        def *= 1.1;
+        res *= 1.1;
+        xp *= 9.0;
+        gold *= 8.0;
+    }
+    [hp, atk, def, mag, res, spd, xp, gold].map(|v| v.round().max(1.0) as i32)
+}
+
+/// One entity line of a map: `npc id`, `warp map SYM`, `chest item [n]`, `sign "text"`,
+/// `trigger script [once]`, `thin map SYM`, `rub script`, `mark`; then ` on <tile>` and
+/// ` if <condition>` may follow.
+pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
+    let (value, cond) = match value.split_once(" if ") {
+        Some((v, c)) if !v.trim_start().starts_with("sign") => (v.trim(), Some(parse_cond(c)?)),
+        _ => (value, None),
+    };
+    let mut w = words(value);
+    let mut under = None;
+    if w.len() >= 2 && w[w.len() - 2] == "on" && w[0] != "sign" {
+        let t = w.pop().unwrap();
+        w.pop();
+        let mut cs = t.chars();
+        under = match (cs.next(), cs.next()) {
+            (Some(c), None) => Some(c),
+            _ => return Err(format!("`on` takes one tile character, got {t:?}")),
+        };
+    }
+    let a = |i: usize| w.get(i).cloned().ok_or_else(|| format!("`{}` needs more words", w[0]));
+    let kind = match w.first().map(|s| s.as_str()) {
+        Some("npc") => EntKind::Npc(a(1)?),
+        Some("warp" | "door") => EntKind::Warp { map: a(1)?, to: a(2)? },
+        Some("chest") => EntKind::Chest { item: a(1)?, n: w.get(2).map_or(Ok(1), |n| n.parse().map_err(|_| format!("bad count {n:?}")))? },
+        Some("sign") => EntKind::Sign(a(1)?),
+        Some("trigger") => EntKind::Trigger { script: a(1)?, once: w.get(2).is_some_and(|x| x == "once") },
+        Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
+        Some("rub") => EntKind::Rub { script: a(1)? },
+        Some("mark") => EntKind::Mark,
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
+    };
+    Ok(EntDef { sym, kind, cond, under })
+}
+
+fn is_sym(k: &str) -> Option<char> {
+    let mut cs = k.chars();
+    match (cs.next(), cs.next()) {
+        (Some(c), None) if c.is_ascii_uppercase() || c.is_ascii_digit() => Some(c),
+        _ => None,
+    }
+}
+
+fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
+    let at = b.at();
+    let mut m = MapDef {
+        id: b.id.clone(),
+        name: b.str("name", &b.id),
+        theme: b.str("theme", "village"),
+        kind: b.str("kind", "town"),
+        verso: b.get("side") == Some("verso"),
+        dark: b.int("dark", 0),
+        enc: b.get("encounters").filter(|e| *e != "-").map(|s| s.to_string()),
+        level: b.int("level", 1),
+        floor: b.get("floor").and_then(|f| f.chars().next()).unwrap_or('.'),
+        world: b.get("world").map(|s| s.to_string()),
+        enter: b.get("enter").map(|s| s.to_string()),
+        at: at.clone(),
+        ..Default::default()
+    };
+    for (k, v) in &b.props {
+        if let Some(sym) = is_sym(k) {
+            match parse_ent(sym, v) {
+                Ok(e) => m.ents.push(e),
+                Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+            }
+        }
+    }
+    if let Some(rows) = b.raw_named("grid") {
+        let rows: Vec<&(usize, String)> = rows.iter().filter(|(_, r)| !r.is_empty()).collect();
+        let w = rows.iter().map(|(_, r)| r.chars().count()).max().unwrap_or(0);
+        let first = rows.first().map_or(0, |(_, r)| r.chars().count());
+        for (n, row) in rows {
+            let mut r: Vec<char> = row.chars().collect();
+            // Spaces at the end of a row are void and may be left out; anything else is a slip.
+            if r.len() != first {
+                errs.push(format!("warning: {}:{n}: this row is {} wide, the first is {first}", b.file, r.len()));
+            }
+            r.resize(w, ' ');
+            m.grid.push(r);
+        }
+    }
+    m
+}
+
+impl Db {
+    /// Read everything. The second value lists what is wrong with the files themselves
+    /// (cross-references are [`crate::check`]'s).
+    pub fn load(files: &[(String, String)]) -> (Db, Vec<String>) {
+        let mut db = Db::default();
+        let mut errs = Vec::new();
+        for (path, text) in files {
+            if path.ends_with(".spr") {
+                continue;
+            }
+            for b in parse_blocks(path, text, &mut errs) {
+                db.add(&b, &mut errs);
+            }
+        }
+        // A world that is like another has its land.
+        let likes: Vec<(String, String)> = db.worlds.values().filter_map(|w| w.like.clone().map(|l| (w.id.clone(), l))).collect();
+        for (id, like) in likes {
+            match db.worlds.get(&like).map(|o| (o.atlas.clone(), o.zones.clone())) {
+                Some((atlas, zones)) => {
+                    let w = db.worlds.get_mut(&id).unwrap();
+                    w.atlas = atlas;
+                    w.zones = zones;
+                }
+                None => errs.push(format!("[world {id}]: like = {like}: no such world")),
+            }
+        }
+        (db, errs)
+    }
+
+    fn add(&mut self, b: &Block, errs: &mut Vec<String>) {
+        let at = b.at();
+        let key = format!("{} {}", b.kind, b.id);
+        if let Some(prev) = self.origin.insert(key, at.clone()) {
+            errs.push(format!("{at}: defined before at {prev}"));
+            return;
+        }
+        let script = |errs: &mut Vec<String>| {
+            b.raw_named("script").and_then(|lines| match script::parse(lines) {
+                Ok(s) => Some(s),
+                Err(es) => {
+                    errs.extend(es.into_iter().map(|e| format!("{}: {e}", b.file)));
+                    None
+                }
+            })
+        };
+        let stats8 = |errs: &mut Vec<String>| {
+            let mut s = [0; 8];
+            for (i, k) in STATS.iter().enumerate() {
+                if let Some(v) = b.get(k) {
+                    s[i] = v.parse().unwrap_or_else(|_| {
+                        errs.push(format!("{at}: {k} = {v}: not a number"));
+                        0
+                    });
+                }
+            }
+            s
+        };
+        let id = b.id.clone();
+        match b.kind.as_str() {
+            "hero" => {
+                let mut h = HeroDef {
+                    id: id.clone(),
+                    name: b.str("name", &id),
+                    title: b.str("title", ""),
+                    sprite: b.str("sprite", &format!("char.{id}")),
+                    face: b.str("face", &format!("face.{id}")),
+                    classes: list(b.get("equip").unwrap_or("")),
+                    start: list(b.get("start").unwrap_or("")),
+                    level: b.int("level", 1),
+                    desc: b.str("desc", ""),
+                    ..Default::default()
+                };
+                for (i, k) in STATS.iter().enumerate() {
+                    let v = list(b.get(k).unwrap_or(""));
+                    match (v.first().and_then(|x| x.parse::<i32>().ok()), v.get(1).and_then(|x| x.parse::<f32>().ok())) {
+                        (Some(base), Some(grow)) => {
+                            h.base[i] = base;
+                            h.grow[i] = (grow * 10.0).round() as i32;
+                        }
+                        _ => errs.push(format!("{at}: {k} needs a base and a growth per level, like `{k} = 30 9.5`")),
+                    }
+                }
+                for l in b.all("learn") {
+                    let w = list(l);
+                    match (w.first().and_then(|x| x.parse().ok()), w.get(1)) {
+                        (Some(lv), Some(sp)) => h.learn.push((lv, sp.clone())),
+                        _ => errs.push(format!("{at}: learn = {l}: expected `level spell`")),
+                    }
+                }
+                self.heroes.insert(id, h);
+            }
+            "spell" => {
+                let target = match b.get("target").unwrap_or("foe") {
+                    "foe" => Target::Foe,
+                    "foes" => Target::Foes,
+                    "ally" => Target::Ally,
+                    "allies" => Target::Allies,
+                    "self" => Target::Slf,
+                    t => {
+                        errs.push(format!("{at}: target = {t}: one of foe foes ally allies self"));
+                        Target::Foe
+                    }
+                };
+                let status = b.get("status").map(|s| pairs(s, 100, errs, &at)).and_then(|mut v| v.pop());
+                let buff = b.get("buff").and_then(|s| {
+                    let w: Vec<&str> = s.split_whitespace().collect();
+                    match (w.first(), w.get(1).and_then(|x| x.parse().ok()), w.get(2).and_then(|x| x.parse().ok())) {
+                        (Some(st), Some(pct), Some(rounds)) => Some((st.to_string(), pct, rounds)),
+                        _ => {
+                            errs.push(format!("{at}: buff = {s}: expected `stat percent rounds`"));
+                            None
+                        }
+                    }
+                });
+                self.spells.insert(
+                    id.clone(),
+                    Spell {
+                        id,
+                        name: b.str("name", &b.id),
+                        school: b.str("school", "tech"),
+                        glyph: b.str("glyph", ""),
+                        tier: b.int("tier", 1),
+                        cost: b.int("cost", 0),
+                        power: b.int("power", 100),
+                        target,
+                        kind: b.str("kind", "dmg"),
+                        phys: b.flag("phys"),
+                        hits: b.int("hits", 1),
+                        status,
+                        buff,
+                        desc: b.str("desc", ""),
+                    },
+                );
+            }
+            "item" => {
+                let use_ = b.get("use").map(|u| {
+                    let (a, r) = u.split_once(' ').unwrap_or((u, ""));
+                    (a.to_string(), r.trim().to_string())
+                });
+                let status = b.get("status").map(|s| pairs(s, 100, errs, &at)).and_then(|mut v| v.pop());
+                self.items.insert(
+                    id.clone(),
+                    Item {
+                        id,
+                        name: b.str("name", &b.id),
+                        kind: b.str("kind", "use"),
+                        class: b.str("class", ""),
+                        price: b.int("price", 0),
+                        stats: stats8(errs),
+                        use_,
+                        element: b.str("element", ""),
+                        status,
+                        resist: list(b.get("resist").unwrap_or("")),
+                        icon: b.str("icon", ""),
+                        desc: b.str("desc", ""),
+                    },
+                );
+            }
+            "monster" => {
+                let level = b.int("level", 1);
+                let role = b.str("role", "normal");
+                let boss = b.flag("boss");
+                let mut stats = monster_stats(level, &role, boss);
+                for (i, k) in ["hp", "atk", "def", "mag", "res", "spd", "xp", "gold"].iter().enumerate() {
+                    if let Some(v) = b.get(k) {
+                        match v.parse() {
+                            Ok(n) => stats[i] = n,
+                            Err(_) => errs.push(format!("{at}: {k} = {v}: not a number")),
+                        }
+                    }
+                }
+                self.monsters.insert(
+                    id.clone(),
+                    Monster {
+                        id: id.clone(),
+                        name: b.str("name", &b.id),
+                        sprite: b.str("sprite", &format!("mon.{id}")),
+                        level,
+                        role,
+                        family: b.str("family", "beast"),
+                        weak: list(b.get("weak").unwrap_or("")),
+                        resist: list(b.get("resist").unwrap_or("")),
+                        immune: list(b.get("immune").unwrap_or("")),
+                        skills: pairs(b.get("skills").unwrap_or(""), 1, errs, &at),
+                        drops: pairs(b.get("drops").unwrap_or(""), 10, errs, &at),
+                        steal: b.get("steal").map(|s| s.to_string()),
+                        boss,
+                        stats,
+                        desc: b.str("desc", ""),
+                    },
+                );
+            }
+            "npc" => {
+                let n = Npc {
+                    id: id.clone(),
+                    name: b.str("name", &b.id),
+                    sprite: b.str("sprite", "char.villager"),
+                    face: b.str("face", ""),
+                    wander: b.get("move") == Some("wander"),
+                    script: script(errs),
+                };
+                self.npcs.insert(id, n);
+            }
+            "script" => {
+                if let Some(s) = script(errs) {
+                    self.scripts.insert(id, s);
+                } else if b.raw_named("script").is_none() {
+                    errs.push(format!("{at}: no `script:` section"));
+                }
+            }
+            "quest" => {
+                let mut q = Quest { id: id.clone(), name: b.str("name", &b.id), kind: b.str("kind", "side"), region: b.str("region", ""), level: b.int("level", 1), stages: Vec::new() };
+                for (k, v) in &b.props {
+                    if let Some(n) = k.strip_prefix("stage ") {
+                        match n.trim().parse() {
+                            Ok(n) => q.stages.push((n, v.clone())),
+                            Err(_) => errs.push(format!("{at}: {k}: the stage must be a number")),
+                        }
+                    }
+                }
+                q.stages.sort();
+                self.quests.insert(id, q);
+            }
+            "shop" => {
+                self.shops.insert(id.clone(), Shop { id, name: b.str("name", "Shop"), items: list(b.get("items").unwrap_or("")) });
+            }
+            "encounters" => {
+                let mut e = Encounters { id: id.clone(), rate: b.int("rate", 80), groups: Vec::new() };
+                for g in b.all("group") {
+                    let w = list(g);
+                    match w.first().and_then(|x| x.parse().ok()) {
+                        Some(weight) if w.len() > 1 && w.len() <= 7 => e.groups.push((weight, w[1..].to_vec())),
+                        _ => errs.push(format!("{at}: group = {g}: expected `weight monster [monster ...]` (at most six)")),
+                    }
+                }
+                self.encounters.insert(id, e);
+            }
+            "map" => {
+                let m = parse_map(b, errs);
+                self.maps.insert(id, m);
+            }
+            "template" => {
+                let m = parse_map(b, errs);
+                self.templates.insert(id, m);
+            }
+            "dungeon" => {
+                let two = |k: &str| {
+                    let w = list(b.get(k).unwrap_or(""));
+                    (w.first().cloned(), w.get(1).cloned())
+                };
+                let size = two("size");
+                let link = |k: &str| match two(k) {
+                    (Some(a), Some(b)) => Some((a, b)),
+                    _ => None,
+                };
+                let mut d = DungeonDef {
+                    id: id.clone(),
+                    name: b.str("name", &b.id),
+                    theme: b.str("theme", "cave"),
+                    gen: b.str("gen", "rooms"),
+                    floors: b.int("floors", 1),
+                    size: (size.0.and_then(|x| x.parse().ok()).unwrap_or(2), size.1.and_then(|x| x.parse().ok()).unwrap_or(2)),
+                    level: b.int("level", 1),
+                    enc: b.get("encounters").filter(|e| *e != "-").map(|s| s.to_string()),
+                    seed: b.int("seed", 1) as u32,
+                    dark: b.int("dark", 1),
+                    verso: b.get("side") == Some("verso"),
+                    world: b.get("world").map(|s| s.to_string()),
+                    up: link("up"),
+                    down: link("down"),
+                    ents: Vec::new(),
+                    at: at.clone(),
+                };
+                let mut sym = b'a';
+                for (k, v) in &b.props {
+                    if let Some(n) = k.strip_prefix('f').and_then(|n| n.parse::<i32>().ok()) {
+                        // Things on generated floors get private symbols.
+                        match parse_ent(sym as char, v) {
+                            Ok(e) => d.ents.push((n, e)),
+                            Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+                        }
+                        sym = if sym == b'z' { b'a' } else { sym + 1 };
+                    }
+                }
+                self.dungeons.insert(id, d);
+            }
+            "place" => {
+                let two = |k: &str, errs: &mut Vec<String>| {
+                    let w = list(b.get(k).unwrap_or(""));
+                    match (w.first().and_then(|x| x.parse().ok()), w.get(1).and_then(|x| x.parse().ok())) {
+                        (Some(a), Some(b)) => (a, b),
+                        _ => {
+                            errs.push(format!("{at}: {k} needs two numbers"));
+                            (0, 0)
+                        }
+                    }
+                };
+                let cond = b.get("if").and_then(|c| match parse_cond(c) {
+                    Ok(c) => Some(c),
+                    Err(e) => {
+                        errs.push(format!("{at}: if: {e}"));
+                        None
+                    }
+                });
+                let p = Place {
+                    id: id.clone(),
+                    name: b.str("name", &b.id),
+                    world: b.str("world", "recto"),
+                    page: two("page", errs),
+                    at: if b.get("at").is_some() { two("at", errs) } else { (8, 7) },
+                    map: b.str("map", ""),
+                    entry: b.str("entry", "A"),
+                    icon: b.str("icon", "town"),
+                    cond,
+                    roads: list(b.get("road").unwrap_or("")),
+                };
+                self.places.insert(id, p);
+            }
+            "world" => {
+                let mut w = WorldDef { id: id.clone(), name: b.str("name", &b.id), verso: b.get("side") == Some("verso"), seed: b.int("seed", 1) as u32, like: b.get("like").map(|s| s.to_string()), ..Default::default() };
+                for (k, v) in &b.props {
+                    if let Some(c) = k.strip_prefix("enc ").and_then(|c| c.chars().next()) {
+                        w.enc.insert(c, v.clone());
+                    }
+                }
+                if let Some(rows) = b.raw_named("grid") {
+                    // A page is two characters, its land and its zone: `pa pa fb ~~`.
+                    for (n, r) in rows.iter().filter(|(_, r)| !r.trim().is_empty()) {
+                        let cells: Vec<Vec<char>> = r.split_whitespace().map(|c| c.chars().collect()).collect();
+                        if cells.iter().any(|c| c.len() != 2) {
+                            errs.push(format!("{}:{n}: a page of the atlas is two characters, land and zone", b.file));
+                        }
+                        w.atlas.push(cells.iter().map(|c| c[0]).collect());
+                        w.zones.push(cells.iter().map(|c| c.get(1).copied().unwrap_or('~')).collect());
+                    }
+                }
+                self.worlds.insert(id, w);
+            }
+            "theme" => {
+                let mut t = Theme { id: id.clone(), sky: b.str("sky", ""), ground: b.str("ground_bg", ""), ..Default::default() };
+                for (k, v) in &b.props {
+                    if matches!(k.as_str(), "sky" | "ground_bg") {
+                        continue;
+                    }
+                    match TILE_NAMES.iter().find(|(_, n)| n == k) {
+                        Some((c, _)) => {
+                            t.tiles.insert(*c, list(v));
+                        }
+                        None => errs.push(format!("{at}: {k}: no such tile name")),
+                    }
+                }
+                self.themes.insert(id, t);
+            }
+            other => errs.push(format!("{at}: unknown kind of block {other:?}")),
+        }
+    }
+}
+
+/// The tile characters of a map and the names themes call them by.
+pub const TILE_NAMES: [(char, &str); 42] = [
+    ('.', "ground"),
+    (',', "detail"),
+    (':', "road"),
+    ('=', "bridge"),
+    ('#', "wall"),
+    ('^', "peak"),
+    ('t', "tree"),
+    ('y', "bush"),
+    ('~', "water"),
+    ('-', "shallows"),
+    ('"', "grass"),
+    ('o', "boulder"),
+    ('_', "floor"),
+    ('+', "door"),
+    ('|', "pillar"),
+    ('*', "flowers"),
+    ('%', "blank"),
+    ('<', "up"),
+    ('>', "down"),
+    ('w', "well"),
+    ('s', "sign"),
+    ('b', "bed"),
+    ('c', "counter"),
+    ('h', "hearth"),
+    ('k', "shelf"),
+    ('m', "table"),
+    ('q', "stool"),
+    ('u', "barrel"),
+    ('v', "window"),
+    ('l', "lamp"),
+    ('g', "grave"),
+    ('a', "altar"),
+    ('i', "statue"),
+    ('f', "fence"),
+    ('r', "roof"),
+    ('d', "cave"),
+    ('x', "crate"),
+    ('p', "pot"),
+    ('j', "jars"),
+    ('n', "anvil"),
+    ('z', "rubble"),
+    (' ', "void"),
+];
+
+/// Can one walk on this tile? (`~` is for boats.)
+pub fn walkable(ch: char) -> bool {
+    matches!(ch, '.' | ',' | ':' | '=' | '"' | '_' | '+' | '*' | '-' | '<' | '>' | 'd' | 'q')
+}
