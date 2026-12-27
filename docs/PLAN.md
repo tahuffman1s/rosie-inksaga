@@ -38,8 +38,15 @@ src/state.rs    what a save file holds
 src/battle.rs   the rules of a fight (pure: no drawing)
 src/glyph.rs    reading a drawn stroke as a glyph
 src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a Canvas
+src/panel.rs    what moves, as Tusche's dots; which tiles changed
 src/main.rs     the RosieApp that feeds the game from the device
 ```
+
+On the panel: still screens (dialogue, menus, a battle between its steps) go through
+the SDK's refresh planner. What moves (a step on the map, ink under the finger) goes
+through the SDK's `GameScreen`: only the changed 48 px tiles, at once, in the quick mode,
+their greys as dots of Tusche's pattern fixed to the screen; when the picture has stood
+still for a second those tiles are sent once more in their greys.
 
 The game proper never touches the device: `Game::input` and `Game::paint` are
 plain functions, so the simulator, the tests and a bot that plays the whole main

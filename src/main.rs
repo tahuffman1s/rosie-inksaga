@@ -1,9 +1,11 @@
 //! Inksaga on the device: feeds the game from the panel's touches and keys, shows its
 //! picture, and lends it the clock, the lamp and the accelerometer.
 
-use inksaga::game::{Dirty, Game, Input};
-use inksaga::{data, db::Db, gfx::Sprites};
-use rosie_app::rosie_platform::{Key, TouchPhase};
+use inksaga::game::{Dirty, Game, Input, H, VIEW, W};
+use inksaga::{data, db::Db, gfx::Sprites, panel};
+use rosie_app::game::{GameScreen, Options, Quality};
+use rosie_app::rosie_platform::{Key, Rect, TouchPhase};
+use rosie_app::rosie_ui::canvas::Canvas;
 use rosie_app::rosie_ui::refresh::Change;
 use rosie_app::rosie_ui::widget::{parts, El, ElExt};
 use rosie_app::{run, Ctx, Flow, RosieApp, Touch};
@@ -26,6 +28,17 @@ struct App {
     rest: Option<[f32; 3]>,
     last_accel: Instant,
     last_play: Instant,
+    /// The picture as the panel was last asked to show it, and while something moves:
+    /// the moving part of the screen in the display's mode for games.
+    sent: Canvas,
+    moving: Option<GameScreen>,
+    /// The game's own last picture (greys), to see which tiles a step changed.
+    clean: Vec<u8>,
+    /// The last picture the ordinary refresh was given.
+    planned: Vec<u8>,
+    started: Instant,
+    /// The simulator's clock is its script's, not the wall's: its ticks are counted here.
+    sim_ms: u64,
 }
 
 impl App {
@@ -82,6 +95,71 @@ impl App {
         la > 5.0 && lr > 5.0 && dot < -0.6 * la * lr
     }
 
+    fn now_ms(&self) -> u64 {
+        self.started.elapsed().as_millis() as u64 + self.sim_ms
+    }
+
+    /// Where the map and the battlefield are on the panel (the other end of it when the
+    /// reader is held upside down).
+    fn view_on_panel(&self) -> Rect {
+        if self.game.upside_down {
+            Rect::new(W - VIEW.x - VIEW.w as i32, H - VIEW.y - VIEW.h as i32, VIEW.w, VIEW.h)
+        } else {
+            VIEW
+        }
+    }
+
+    /// Send what is due of the moving part: quick as dots, at rest in its greys.
+    /// `at_ms` later than now brings the rest forward.
+    fn show_moving(&mut self, cx: &mut Ctx, at_ms: u64) {
+        let Some(screen) = self.moving.as_mut() else { return };
+        let frame = self.game.frame();
+        let w = W as usize;
+        screen.show(cx, &mut self.sent, at_ms, |c, r, q| panel::copy_part(&mut c.pixels, &frame, w, r, q == Quality::Quick));
+    }
+
+    /// A step, or ink under the finger: only the tiles that changed go out, at once,
+    /// in the panel's quick mode, and are cleaned when the picture has stood still.
+    fn show_quick(&mut self, cx: &mut Ctx) {
+        let area = self.view_on_panel();
+        let now = self.now_ms();
+        let frame = self.game.frame();
+        let screen = self.moving.get_or_insert_with(|| GameScreen::open(cx, area, 48, Options::default()));
+        // Against the picture as it is, not as its dots: the canvas holds what was sent.
+        for r in panel::changed_tiles(&self.clean, &frame, W as usize, area, 48) {
+            screen.changed(r, now);
+        }
+        self.clean = frame;
+        self.show_moving(cx, now);
+    }
+
+    /// Something other than a step is to be shown: first bring what moved to rest in its
+    /// greys, and leave the mode for games. The ordinary refresh that follows sends what
+    /// differs from the last picture it sent; where the new picture is the same as that
+    /// one but the panel has something else (ink that was drawn and is gone again), the
+    /// tile is put right here.
+    fn settle(&mut self, cx: &mut Ctx) {
+        if self.moving.is_none() {
+            return;
+        }
+        let area = self.view_on_panel();
+        let now = self.now_ms();
+        let frame = self.game.frame();
+        let theirs = panel::changed_tiles(&self.planned, &frame, W as usize, area, 48);
+        let ours: Vec<Rect> = panel::changed_tiles(&self.sent.pixels, &frame, W as usize, area, 48).into_iter().filter(|r| !theirs.contains(r)).collect();
+        if let Some(screen) = self.moving.as_mut() {
+            for r in ours {
+                screen.changed(r, now);
+            }
+        }
+        self.clean = frame;
+        self.show_moving(cx, now);
+        self.show_moving(cx, now + 60_000);
+        if let Some(s) = self.moving.take() {
+            s.close(cx);
+        }
+    }
+
     fn restore_light(&mut self, cx: &mut Ctx) {
         if let (Some((b, w)), Some(l)) = (self.light, cx.platform_mut().light.as_mut()) {
             let _ = l.set(b, w);
@@ -93,7 +171,11 @@ impl RosieApp for App {
     type Msg = Msg;
 
     fn view(&mut self, _: &Ctx) -> El<Msg> {
-        parts::raw(Rc::new(self.game.frame()), inksaga::game::W as u32, inksaga::game::H as u32).el()
+        let frame = self.game.frame();
+        self.sent.pixels.copy_from_slice(&frame);
+        self.clean.clone_from(&frame);
+        self.planned.clone_from(&frame);
+        parts::raw(Rc::new(frame), W as u32, H as u32).el()
     }
 
     fn update(&mut self, msg: Msg, cx: &mut Ctx) -> Flow {
@@ -108,9 +190,16 @@ impl RosieApp for App {
         self.lamp(cx);
         let d = std::mem::replace(&mut self.game.dirty, Dirty::None);
         if d == Dirty::None {
+            let now = self.now_ms();
+            self.show_moving(cx, now);
             return Flow::Stay;
         }
         self.game.paint();
+        if d == Dirty::Quick {
+            self.show_quick(cx);
+            return Flow::Stay;
+        }
+        self.settle(cx);
         if d == Dirty::Full {
             cx.request_full_refresh();
         }
@@ -168,11 +257,13 @@ impl RosieApp for App {
             Key::PageBack | Key::Back | Key::Menu => Some(Msg::In(if flip && key == Key::PageBack { Input::Forward } else { Input::Back })),
             Key::Home => {
                 self.game.write_save();
+                self.settle(cx);
                 self.restore_light(cx);
                 None
             }
             Key::Power => {
                 self.game.write_save();
+                self.settle(cx);
                 None
             }
             _ => None,
@@ -180,15 +271,31 @@ impl RosieApp for App {
     }
 
     fn tick(&mut self, cx: &mut Ctx) -> Option<Msg> {
+        if cx.env().platform == "sim" {
+            self.sim_ms += self.tick_every().map_or(0, |d| d.as_millis() as u64);
+        }
         if self.turned(cx) {
             self.rest = None;
             return Some(Msg::In(Input::Flipped));
         }
-        self.game.wants_tick().then_some(Msg::In(Input::Tick))
+        if self.game.wants_tick() {
+            return Some(Msg::In(Input::Tick));
+        }
+        // Nothing moves any more: what was sent quick comes to rest in its greys.
+        if self.moving.is_some() {
+            let now = self.now_ms();
+            self.show_moving(cx, now);
+            if self.moving.as_ref().is_some_and(|s| s.at_rest()) {
+                if let Some(s) = self.moving.take() {
+                    s.close(cx);
+                }
+            }
+        }
+        None
     }
 
     fn tick_every(&self) -> Option<Duration> {
-        Some(Duration::from_millis(if self.game.wants_tick() { 140 } else { 700 }))
+        Some(Duration::from_millis(if self.game.wants_tick() { 140 } else if self.moving.is_some() { 100 } else { 700 }))
     }
 }
 
@@ -201,5 +308,5 @@ fn main() {
     }
     let dir = std::env::var_os("ROSIE_APP_DATA").map(std::path::PathBuf::from);
     let game = Game::new(Rc::new(db), Rc::new(sprites), dir);
-    run(App { game, stroke: Vec::new(), finger: None, light: None, dimmed: 0, rest: None, last_accel: Instant::now(), last_play: Instant::now() })
+    run(App { game, stroke: Vec::new(), finger: None, light: None, dimmed: 0, rest: None, last_accel: Instant::now(), last_play: Instant::now(), sent: Canvas::new(W as u32, H as u32), moving: None, clean: vec![255; (W * H) as usize], planned: vec![255; (W * H) as usize], started: Instant::now(), sim_ms: 0 })
 }
