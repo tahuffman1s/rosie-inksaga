@@ -469,24 +469,36 @@ pub fn dungeon(d: &DungeonDef, n: i32) -> Map {
     };
     m.set(entry.0, entry.1, '.');
     let dist = flood(&m, entry);
-    let far = |m: &Map, dist: &[i32], taken: &[(i32, i32)]| -> (i32, i32) {
-        // The farthest open tile that keeps away from what is placed already.
-        let mut best = (-1, entry);
+    // The farthest open tile that keeps away from what is placed already, and where a
+    // thing can stand without shutting anything off (`walls`: what stands already).
+    let far = |m: &Map, dist: &[i32], taken: &[(i32, i32)], walls: &[(i32, i32)]| -> (i32, i32) {
+        let mut cands: Vec<(i32, (i32, i32))> = Vec::new();
         for &(x, y) in &open {
             let dd = dist[(y * m.w + x) as usize];
             let near = taken.iter().map(|&(tx, ty)| (tx - x).abs() + (ty - y).abs()).min().unwrap_or(99);
-            let score = dd.min(near * 3);
-            if dd > 0 && score > best.0 && m.tile(x, y) == '.' {
-                best = (score, (x, y));
+            if dd > 0 && near > 1 && m.tile(x, y) == '.' {
+                cands.push((dd.min(near * 3), (x, y)));
             }
         }
-        best.1
+        cands.sort_by(|a, b| b.0.cmp(&a.0));
+        let total = (0..m.w * m.h).filter(|&i| walkable(m.tiles[i as usize])).count();
+        for (_, at) in cands.into_iter().take(60) {
+            let mut t = m.clone();
+            for &(wx, wy) in walls.iter().chain([&at]) {
+                t.set(wx, wy, '#');
+            }
+            let seen = reach(&t, entry, false).iter().filter(|s| **s).count();
+            if seen == total - walls.len() - 1 {
+                return at;
+            }
+        }
+        entry
     };
     let mut taken = vec![entry];
     // The end: the far room's centre, or the farthest tile.
     let end = match rooms.iter().max_by_key(|r| dist[(r.centre().1 * w + r.centre().0) as usize]) {
         Some(r) => r.centre(),
-        None => far(&m, &dist, &taken),
+        None => far(&m, &dist, &taken, &[]),
     };
     let end_room = rooms.iter().find(|r| r.centre() == end).copied();
     taken.push(end);
@@ -548,19 +560,47 @@ pub fn dungeon(d: &DungeonDef, n: i32) -> Map {
             }
         }
     }
+    let stands = |k: &EntKind| matches!(k, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_));
+    let mut walls: Vec<(i32, i32)> = m.ents.iter().filter(|e| stands(&e.kind)).map(|e| (e.x, e.y)).collect();
     for e in things {
-        let at = far(&m, &dist, &taken);
+        let at = far(&m, &dist, &taken, &walls);
+        if at == entry {
+            // Nowhere it could stand: better left out than in the way.
+            continue;
+        }
         taken.push(at);
+        if stands(&e.kind) {
+            walls.push(at);
+        }
         place(&mut m, e, at);
     }
     // Things lying about in rooms: never in a doorway, never where something stands.
     if !rooms.is_empty() {
         for r in &rooms {
             for (x, y) in [(r.x, r.y), (r.x + r.w - 1, r.y), (r.x, r.y + r.h - 1), (r.x + r.w - 1, r.y + r.h - 1)] {
-                if rng.chance(30) && m.tile(x, y) == '.' && !taken.contains(&(x, y)) && m.ents.iter().all(|e| (e.x, e.y) != (x, y)) {
+                // A corner that a corridor comes in at is a way through, not a corner.
+                let outside_open = [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| {
+                    let (nx, ny) = (x + dx, y + dy);
+                    let in_room = nx >= r.x && nx < r.x + r.w && ny >= r.y && ny < r.y + r.h;
+                    !in_room && walkable(m.tile(nx, ny))
+                });
+                if !outside_open && rng.chance(30) && m.tile(x, y) == '.' && !taken.contains(&(x, y)) && m.ents.iter().all(|e| (e.x, e.y) != (x, y)) {
                     // A corner blocks nothing if both its inner neighbours stay open.
                     m.set(x, y, ['|', 'u', 'z', 'x'][rng.below(4) as usize]);
                 }
+            }
+        }
+    }
+    // A scrap of floor that the furniture has cut off is no floor.
+    {
+        let mut t = m.clone();
+        for e in m.ents.iter().filter(|e| matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_))) {
+            t.set(e.x, e.y, '#');
+        }
+        let seen = reach(&t, entry, false);
+        for i in 0..(w * h) as usize {
+            if walkable(t.tiles[i]) && !seen[i] && m.ents.iter().all(|e| (e.y * w + e.x) as usize != i) {
+                m.tiles[i] = if outside { 't' } else { '#' };
             }
         }
     }
@@ -859,4 +899,57 @@ pub fn reach(m: &Map, from: (i32, i32), sail: bool) -> Vec<bool> {
         }
     }
     seen
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::parse_ent;
+
+    /// Whatever the seed, every floor can be crossed and everything on it reached.
+    #[test]
+    fn every_dungeon_can_be_walked() {
+        let mut bad = Vec::new();
+        for gen in ["rooms", "cave", "maze", "grove"] {
+            for seed in 1..=120u32 {
+                let d = DungeonDef {
+                    id: "t".into(),
+                    name: "T".into(),
+                    theme: "cave".into(),
+                    gen: gen.into(),
+                    floors: 2,
+                    size: (2 + (seed % 2) as i32, 2),
+                    level: 1,
+                    seed,
+                    world: Some("x".into()),
+                    ents: vec![
+                        (1, parse_ent('a', "chest tincture").unwrap()),
+                        (1, parse_ent('b', "chest salve").unwrap()),
+                        (1, parse_ent('c', "rub x").unwrap()),
+                        (2, parse_ent('d', "npc boss").unwrap()),
+                        (2, parse_ent('e', "chest salve").unwrap()),
+                        (2, parse_ent('f', "sign \"x\"").unwrap()),
+                    ],
+                    ..Default::default()
+                };
+                for n in 1..=2 {
+                    let mut m = dungeon(&d, n);
+                    // What stands in the way stands in the way.
+                    let solid: Vec<(i32, i32)> = m.ents.iter().filter(|e| matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_))).map(|e| (e.x, e.y)).collect();
+                    for &(x, y) in &solid {
+                        m.set(x, y, '#');
+                    }
+                    let start = m.find('<').unwrap();
+                    let seen = reach(&m, start, false);
+                    let open = (0..m.w * m.h).filter(|&i| walkable(m.tiles[i as usize])).count();
+                    let got = seen.iter().filter(|s| **s).count();
+                    let near = |x: i32, y: i32| [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| m.inside(x + dx, y + dy) && seen[((y + dy) * m.w + x + dx) as usize]);
+                    if got != open || solid.iter().any(|&(x, y)| !near(x, y)) || m.ents.len() < 3 {
+                        bad.push(format!("{gen} seed {seed} floor {n}: {got} of {open} open tiles reached"));
+                    }
+                }
+            }
+        }
+        assert!(bad.is_empty(), "{} floors cannot be walked:\n{}", bad.len(), bad[..bad.len().min(12)].join("\n"));
+    }
 }

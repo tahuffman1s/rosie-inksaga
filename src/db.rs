@@ -334,8 +334,13 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some((v, c)) if !v.trim_start().starts_with("sign") => (v.trim(), Some(parse_cond(c)?)),
         _ => (value, None),
     };
+    // `on "` (tall grass): the quote is a tile here, not the start of a string.
+    let (value, grass) = match value.trim_end().strip_suffix(" on \"") {
+        Some(v) if !v.trim_start().starts_with("sign") => (v, true),
+        _ => (value, false),
+    };
     let mut w = words(value);
-    let mut under = None;
+    let mut under = if grass { Some('"') } else { None };
     if w.len() >= 2 && w[w.len() - 2] == "on" && w[0] != "sign" {
         let t = w.pop().unwrap();
         w.pop();
@@ -394,13 +399,16 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
         }
     }
     if let Some(rows) = b.raw_named("grid") {
-        let rows: Vec<&(usize, String)> = rows.iter().filter(|(_, r)| !r.is_empty()).collect();
+        // Blank rows inside a grid are rows of void; those before and after it are nothing.
+        let first_row = rows.iter().position(|(_, r)| !r.is_empty()).unwrap_or(0);
+        let last_row = rows.iter().rposition(|(_, r)| !r.is_empty()).map_or(0, |i| i + 1);
+        let rows: Vec<&(usize, String)> = rows[first_row..last_row.max(first_row)].iter().collect();
         let w = rows.iter().map(|(_, r)| r.chars().count()).max().unwrap_or(0);
         let first = rows.first().map_or(0, |(_, r)| r.chars().count());
         for (n, row) in rows {
             let mut r: Vec<char> = row.chars().collect();
             // Spaces at the end of a row are void and may be left out; anything else is a slip.
-            if r.len() != first {
+            if r.len() != first && !r.is_empty() {
                 errs.push(format!("warning: {}:{n}: this row is {} wide, the first is {first}", b.file, r.len()));
             }
             r.resize(w, ' ');
