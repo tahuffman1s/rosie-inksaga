@@ -133,7 +133,7 @@ pub fn blit(c: &mut Canvas, s: &Sprite, x: i32, y: i32, scale: i32, f: Blit) {
                 v = 0;
             }
             if f.pale {
-                v = 136 + v / 2 - (v / 2) % 17;
+                v = (136 + (v as u16 / 34) * 17).min(255) as u8;
             }
             if f.invert {
                 v = 255 - v;

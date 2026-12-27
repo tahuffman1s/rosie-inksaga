@@ -737,7 +737,7 @@ impl Db {
                 }
                 if let Some(rows) = b.raw_named("grid") {
                     // A page is two characters, its land and its zone: `pa pa fb ~~`.
-                    for (n, r) in rows.iter().filter(|(_, r)| !r.trim().is_empty()) {
+                    for (n, r) in rows.iter().filter(|(_, r)| !r.trim().is_empty() && !r.trim_start().starts_with('#')) {
                         let cells: Vec<Vec<char>> = r.split_whitespace().map(|c| c.chars().collect()).collect();
                         if cells.iter().any(|c| c.len() != 2) {
                             errs.push(format!("{}:{n}: a page of the atlas is two characters, land and zone", b.file));

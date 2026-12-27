@@ -1,0 +1,844 @@
+//! The rules of a fight. Nothing here draws: a round takes the heroes' orders and gives
+//! back a list of things that happened, which the screen plays one by one.
+
+use crate::db::{monster_stats, Db, Spell, Target};
+use crate::state::Save;
+use crate::world::Rng;
+
+#[derive(Clone, Debug)]
+pub struct Fighter {
+    pub name: String,
+    /// The hero's id, or the monster's.
+    pub id: String,
+    pub hero: bool,
+    pub sprite: String,
+    pub level: i32,
+    /// hp mp atk def mag res spd lck
+    pub stats: [i32; 8],
+    pub hp: i32,
+    pub mp: i32,
+    pub status: Vec<(String, i32)>,
+    /// A stat changed by per cent for some rounds.
+    pub buffs: Vec<(usize, i32, i32)>,
+    pub weak: Vec<String>,
+    pub resist: Vec<String>,
+    pub immune: Vec<String>,
+    pub skills: Vec<(String, i32)>,
+    pub boss: bool,
+    pub guard: bool,
+    /// Its weaknesses and health are known (Annotate).
+    pub scanned: bool,
+    pub stolen: bool,
+    pub fled: bool,
+    pub element: String,
+    pub on_hit: Option<(String, i32)>,
+}
+
+impl Fighter {
+    pub fn alive(&self) -> bool {
+        self.hp > 0 && !self.fled
+    }
+    pub fn has(&self, status: &str) -> bool {
+        self.status.iter().any(|(s, _)| s == status)
+    }
+    pub fn stat(&self, i: usize) -> i32 {
+        let pct: i32 = self.buffs.iter().filter(|(s, _, _)| *s == i).map(|(_, p, _)| *p).sum();
+        let mut v = self.stats[i] * (100 + pct.clamp(-70, 150)) / 100;
+        if i == 6 {
+            if self.has("haste") {
+                v = v * 16 / 10;
+            }
+            if self.has("slow") {
+                v = v * 6 / 10;
+            }
+        }
+        v.max(1)
+    }
+    pub fn max_hp(&self) -> i32 {
+        self.stats[0]
+    }
+    pub fn max_mp(&self) -> i32 {
+        self.stats[1]
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Action {
+    Attack { target: usize },
+    /// `fair`: how well the glyph was drawn, 0 (from the list) to 100.
+    Cast { spell: String, target: usize, fair: i32 },
+    Item { item: String, target: usize },
+    Guard,
+    Flee,
+}
+
+/// One thing that happened, for the screen to show.
+#[derive(Clone, Debug, Default)]
+pub struct Step {
+    pub text: String,
+    /// Who it happened to: hero side?, index.
+    pub who: Option<(bool, usize)>,
+    /// Health lost (or gained, negative).
+    pub amount: Option<i32>,
+    pub fx: String,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Outcome {
+    Going,
+    Won,
+    Lost,
+    Fled,
+}
+
+pub struct Battle {
+    pub heroes: Vec<Fighter>,
+    pub foes: Vec<Fighter>,
+    pub round: i32,
+    pub rng: Rng,
+    pub noflee: bool,
+    pub moon: i32,
+    pub outcome: Outcome,
+    /// Things stolen during the fight.
+    pub loot: Vec<String>,
+}
+
+fn status_rounds(s: &str) -> i32 {
+    match s {
+        "stun" => 1,
+        "sleep" => 3,
+        "poison" => 5,
+        "doom" => 3,
+        "taunt" => 3,
+        _ => 4,
+    }
+}
+
+fn status_word(s: &str) -> &'static str {
+    match s {
+        "poison" => "is poisoned",
+        "sleep" => "falls asleep",
+        "silence" => "is struck dumb",
+        "blind" => "is blinded",
+        "stun" => "is stunned",
+        "burn" => "is burning",
+        "regen" => "begins to mend",
+        "haste" => "quickens",
+        "slow" => "is slowed",
+        "protect" => "is shielded from blows",
+        "shell" => "is shielded from magic",
+        "doom" => "has three rounds left",
+        "taunt" => "draws every eye",
+        _ => "is changed",
+    }
+}
+
+impl Battle {
+    pub fn new(db: &Db, save: &Save, mons: &[String], noflee: bool, moon: i32, seed: u64) -> Battle {
+        let mut heroes = Vec::new();
+        for h in save.active() {
+            let stats = h.stats(db);
+            let weapon = h.weapon.as_ref().and_then(|w| db.items.get(w));
+            heroes.push(Fighter {
+                name: h.name.clone(),
+                id: h.id.clone(),
+                hero: true,
+                sprite: db.heroes.get(&h.id).map(|d| d.face.clone()).unwrap_or_default(),
+                level: h.level,
+                stats,
+                hp: h.hp.min(stats[0]),
+                mp: h.mp.min(stats[1]),
+                status: Vec::new(),
+                buffs: Vec::new(),
+                weak: Vec::new(),
+                resist: h.worn().iter().filter_map(|i| db.items.get(*i)).flat_map(|i| i.resist.clone()).collect(),
+                immune: Vec::new(),
+                skills: h.spells.iter().map(|s| (s.clone(), 1)).collect(),
+                boss: false,
+                guard: false,
+                scanned: true,
+                stolen: false,
+                fled: false,
+                element: weapon.map(|w| w.element.clone()).unwrap_or_default(),
+                on_hit: weapon.and_then(|w| w.status.clone()),
+            });
+        }
+        let party_level = save.avg_level();
+        let mut foes = Vec::new();
+        let mut names: std::collections::HashMap<String, i32> = std::collections::HashMap::new();
+        for id in mons {
+            let Some(m) = db.monsters.get(id) else { continue };
+            // A foe far below the company is a little stronger than written.
+            let up = (party_level - m.level - 2).clamp(0, if m.boss { 8 } else { 6 });
+            let (a, b) = (monster_stats(m.level, &m.role, m.boss), monster_stats(m.level + up, &m.role, m.boss));
+            let scaled: Vec<i32> = (0..8).map(|i| (m.stats[i] as i64 * b[i] as i64 / a[i].max(1) as i64) as i32).collect();
+            let n = names.entry(m.name.clone()).or_insert(0);
+            *n += 1;
+            let many = mons.iter().filter(|x| db.monsters.get(*x).is_some_and(|o| o.name == m.name)).count() > 1;
+            foes.push(Fighter {
+                name: if many { format!("{} {}", m.name, (b'A' + (*n - 1) as u8) as char) } else { m.name.clone() },
+                id: m.id.clone(),
+                hero: false,
+                sprite: m.sprite.clone(),
+                level: m.level + up,
+                // hp, (xp), atk, def, mag, res, spd, (gold): see `xp_gold`.
+                stats: [scaled[0], 999, scaled[1], scaled[2], scaled[3], scaled[4], scaled[5], 5 + m.level / 4],
+                hp: scaled[0],
+                mp: 999,
+                status: Vec::new(),
+                buffs: Vec::new(),
+                weak: m.weak.clone(),
+                resist: m.resist.clone(),
+                immune: m.immune.clone(),
+                skills: m.skills.clone(),
+                boss: m.boss,
+                guard: false,
+                scanned: save.seen.contains(&format!("scan.{}", m.id)),
+                stolen: false,
+                fled: false,
+                element: String::new(),
+                on_hit: None,
+            });
+        }
+        Battle { heroes, foes, round: 0, rng: Rng::new(seed | 1), noflee, moon, outcome: Outcome::Going, loot: Vec::new() }
+    }
+
+    fn side(&self, hero: bool) -> &Vec<Fighter> {
+        if hero {
+            &self.heroes
+        } else {
+            &self.foes
+        }
+    }
+    fn get(&mut self, who: (bool, usize)) -> &mut Fighter {
+        if who.0 {
+            &mut self.heroes[who.1]
+        } else {
+            &mut self.foes[who.1]
+        }
+    }
+
+    /// The first living fighter of a side at or after `i`, wrapping.
+    fn living_from(&self, hero: bool, i: usize) -> Option<usize> {
+        let s = self.side(hero);
+        (0..s.len()).map(|k| (i + k) % s.len().max(1)).find(|&k| s[k].alive())
+    }
+
+    fn moon_bonus(&self, school: &str) -> i32 {
+        match (self.moon, school) {
+            (4, "dusk" | "leaf") | (0, "dawn") => 120,
+            (3 | 5, "dusk" | "leaf") | (1 | 7, "dawn") => 110,
+            _ => 100,
+        }
+    }
+
+    fn apply_status(&mut self, who: (bool, usize), status: &str, chance: i32, steps: &mut Vec<Step>) {
+        if status == "ko" {
+            return;
+        }
+        let roll = self.rng.below(100);
+        let t = self.get(who);
+        if !t.alive() {
+            return;
+        }
+        let good = matches!(status, "regen" | "haste" | "protect" | "shell" | "taunt");
+        if !good {
+            if t.immune.iter().any(|s| s == status) || t.resist.iter().any(|s| s == status) {
+                steps.push(Step { text: format!("{} shrugs it off.", t.name), who: Some(who), ..Default::default() });
+                return;
+            }
+            let chance = if t.boss { chance / 2 } else { chance };
+            if roll >= chance {
+                return;
+            }
+        }
+        // Quick and slow undo each other.
+        let undo = match status {
+            "haste" => "slow",
+            "slow" => "haste",
+            _ => "",
+        };
+        if t.has(undo) {
+            t.status.retain(|(s, _)| s != undo);
+        }
+        t.status.retain(|(s, _)| s != status);
+        t.status.push((status.to_string(), status_rounds(status)));
+        steps.push(Step { text: format!("{} {}.", t.name, status_word(status)), who: Some(who), fx: if good { "buff".into() } else { "debuff".into() }, ..Default::default() });
+    }
+
+    fn hurt(&mut self, who: (bool, usize), dmg: i32, steps: &mut Vec<Step>, text: String, fx: &str) {
+        let t = self.get(who);
+        t.hp = (t.hp - dmg).max(0);
+        // A blow wakes a sleeper.
+        t.status.retain(|(s, _)| s != "sleep");
+        let name = t.name.clone();
+        let dead = t.hp == 0;
+        let hero = t.hero;
+        steps.push(Step { text, who: Some(who), amount: Some(dmg), fx: fx.to_string() });
+        if dead {
+            steps.push(Step { text: if hero { format!("{name} falls.") } else { format!("{name} is unwritten.") }, who: Some(who), fx: "fall".into(), ..Default::default() });
+        }
+    }
+
+    /// The damage of a blow or a spell from `a` to `t`.
+    fn damage(&mut self, a: &Fighter, t: &Fighter, power: i32, phys: bool, school: &str, fair: i32) -> (i32, bool, &'static str) {
+        let (atk, def) = if phys { (a.stat(2), t.stat(3)) } else { (a.stat(4), t.stat(5)) };
+        let mut d = atk as i64 * atk as i64 * power as i64 / ((atk + def).max(1) as i64 * 100);
+        d = d * self.rng.range(90, 110) as i64 / 100;
+        // A fair hand.
+        d = d * (100 + fair * 30 / 100) as i64 / 100;
+        let mut note = "";
+        if !school.is_empty() && school != "tech" {
+            if t.weak.iter().any(|w| w == school) {
+                d = d * 3 / 2;
+                note = " It strikes true!";
+            } else if t.resist.iter().any(|w| w == school) {
+                d /= 2;
+                note = " It is turned aside.";
+            }
+            d = d * self.moon_bonus(school) as i64 / 100;
+        }
+        let crit = phys && self.rng.below(100) < (4 + a.stat(7) / 4).min(40);
+        if crit {
+            d = d * 3 / 2;
+        }
+        if t.guard {
+            d /= 2;
+        }
+        if (phys && t.has("protect")) || (!phys && t.has("shell")) {
+            d = d * 2 / 3;
+        }
+        ((d as i32).max(1), crit, note)
+    }
+
+    fn attack(&mut self, me: (bool, usize), target: usize, steps: &mut Vec<Step>) {
+        let Some(ti) = self.living_from(!me.0, target) else { return };
+        let a = self.get(me).clone();
+        let t = self.side(!me.0)[ti].clone();
+        if a.has("blind") && self.rng.chance(50) {
+            steps.push(Step { text: format!("{} strikes at {} and misses.", a.name, t.name), who: Some((!me.0, ti)), fx: "miss".into(), ..Default::default() });
+            return;
+        }
+        let (d, crit, note) = self.damage(&a, &t, 100, true, &a.element, 0);
+        let text = format!("{} {} {}.{}{}", a.name, if a.hero { "strikes" } else { "attacks" }, t.name, if crit { " A telling blow!" } else { "" }, note);
+        self.hurt((!me.0, ti), d, steps, text, "slash");
+        if let Some((st, ch)) = a.on_hit.clone() {
+            self.apply_status((!me.0, ti), &st, ch, steps);
+        }
+    }
+
+    fn cast(&mut self, db: &Db, me: (bool, usize), sp: &Spell, target: usize, fair: i32, free: bool, steps: &mut Vec<Step>) {
+        let a = self.get(me).clone();
+        if !free {
+            if a.has("silence") && sp.school != "tech" {
+                steps.push(Step { text: format!("{} is struck dumb and cannot scrive.", a.name), who: Some(me), ..Default::default() });
+                return;
+            }
+            if a.mp < sp.cost {
+                steps.push(Step { text: format!("{} has not the Ink for {}.", a.name, sp.name), who: Some(me), ..Default::default() });
+                return;
+            }
+            self.get(me).mp -= sp.cost;
+        }
+        let foes_side = !me.0;
+        let targets: Vec<(bool, usize)> = match sp.target {
+            Target::Foe => self.living_from(foes_side, target).map(|i| (foes_side, i)).into_iter().collect(),
+            Target::Foes => (0..self.side(foes_side).len()).filter(|&i| self.side(foes_side)[i].alive()).map(|i| (foes_side, i)).collect(),
+            Target::Ally => {
+                let n = self.side(me.0).len();
+                let i = target.min(n.saturating_sub(1));
+                // The fallen can only be called back, not mended.
+                if sp.kind == "revive" || self.side(me.0)[i].alive() {
+                    vec![(me.0, i)]
+                } else {
+                    self.living_from(me.0, i).map(|i| (me.0, i)).into_iter().collect()
+                }
+            }
+            Target::Allies => (0..self.side(me.0).len()).filter(|&i| sp.kind == "revive" || self.side(me.0)[i].alive()).map(|i| (me.0, i)).collect(),
+            Target::Slf => vec![me],
+        };
+        let fair_word = if fair >= 85 { " An illuminated hand!" } else if fair >= 60 { " A fair hand." } else { "" };
+        let verb = if sp.school == "tech" || !a.hero { "uses" } else { "scrives" };
+        steps.push(Step { text: format!("{} {verb} {}.{fair_word}", a.name, sp.name), who: Some(me), fx: sp.school.clone(), ..Default::default() });
+        for who in targets {
+            let t = self.get(who).clone();
+            match sp.kind.as_str() {
+                "dmg" | "drain" => {
+                    if !t.alive() {
+                        continue;
+                    }
+                    let mut total = 0;
+                    for _ in 0..sp.hits.max(1) {
+                        if sp.phys && a.has("blind") && self.rng.chance(50) {
+                            steps.push(Step { text: format!("It misses {}.", t.name), who: Some(who), fx: "miss".into(), ..Default::default() });
+                            continue;
+                        }
+                        let mut power = sp.power;
+                        if sp.id == "jackpot" {
+                            power += a.stat(7) * 2;
+                        }
+                        let (d, crit, note) = self.damage(&a, &t, power, sp.phys, &sp.school, fair);
+                        total += d;
+                        let text = format!("{} takes {d}.{}{note}", t.name, if crit { " A telling blow!" } else { "" });
+                        self.hurt(who, d, steps, text, &sp.school);
+                        if !self.get(who).alive() {
+                            break;
+                        }
+                    }
+                    if sp.kind == "drain" && total > 0 {
+                        let m = self.get(me);
+                        let heal = (total / 2).min(m.max_hp() - m.hp);
+                        m.hp += heal;
+                        steps.push(Step { text: format!("{} drinks {heal} of it.", a.name), who: Some(me), amount: Some(-heal), fx: "heal".into() });
+                    }
+                    if let Some((st, ch)) = &sp.status {
+                        self.apply_status(who, st, *ch, steps);
+                    }
+                    if let Some((stat, pct, rounds)) = &sp.buff {
+                        self.buff(who, stat, *pct, *rounds, steps);
+                    }
+                }
+                "heal" => {
+                    if !t.alive() {
+                        continue;
+                    }
+                    let mut h = a.stat(4) * sp.power / 100 + a.level * 2 + sp.power / 6;
+                    h = h * self.moon_bonus(&sp.school) / 100 * (100 + fair * 30 / 100) / 100;
+                    let tm = self.get(who);
+                    let h = h.min(tm.max_hp() - tm.hp);
+                    tm.hp += h;
+                    steps.push(Step { text: format!("{} recovers {h}.", t.name), who: Some(who), amount: Some(-h), fx: "heal".into() });
+                    if let Some((st, ch)) = &sp.status {
+                        if st == "all" {
+                            self.get(who).status.retain(|(s, _)| matches!(s.as_str(), "regen" | "haste" | "protect" | "shell" | "taunt"));
+                        } else {
+                            self.apply_status(who, st, *ch, steps);
+                        }
+                    }
+                }
+                "mp" => {
+                    let tm = self.get(who);
+                    let h = sp.power.min(tm.max_mp() - tm.mp);
+                    tm.mp += h;
+                    steps.push(Step { text: format!("{} recovers {h} Ink.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                }
+                "revive" => {
+                    let tm = self.get(who);
+                    if tm.hp > 0 {
+                        steps.push(Step { text: format!("{} has no need of it.", t.name), who: Some(who), ..Default::default() });
+                    } else {
+                        tm.hp = (tm.max_hp() * sp.power.clamp(1, 100) / 100).max(1);
+                        tm.status.clear();
+                        steps.push(Step { text: format!("{} is called back.", t.name), who: Some(who), amount: Some(-self.get(who).hp), fx: "heal".into() });
+                    }
+                }
+                "status" => {
+                    if let Some((st, ch)) = &sp.status {
+                        let before = steps.len();
+                        self.apply_status(who, st, *ch, steps);
+                        if steps.len() == before && t.alive() {
+                            steps.push(Step { text: format!("It does not take on {}.", t.name), who: Some(who), fx: "miss".into(), ..Default::default() });
+                        }
+                    }
+                }
+                "buff" | "debuff" | "scan" => {
+                    if sp.kind == "scan" {
+                        let tm = self.get(who);
+                        tm.scanned = true;
+                        let weak = if tm.weak.is_empty() { "nothing".to_string() } else { tm.weak.join(", ") };
+                        steps.push(Step { text: format!("{}: {} of {} health. Weak to {weak}.", tm.name, tm.hp, tm.max_hp()), who: Some(who), fx: "scan".into(), ..Default::default() });
+                    }
+                    if let Some((stat, pct, rounds)) = &sp.buff {
+                        self.buff(who, stat, *pct, *rounds, steps);
+                    }
+                    if let Some((st, ch)) = &sp.status {
+                        self.apply_status(who, st, *ch, steps);
+                    }
+                }
+                "cure" => {
+                    let tm = self.get(who);
+                    let n = tm.status.len();
+                    tm.status.retain(|(s, _)| matches!(s.as_str(), "regen" | "haste" | "protect" | "shell" | "taunt"));
+                    tm.buffs.retain(|(_, p, _)| *p > 0);
+                    let text = if tm.status.len() < n { format!("{} is made clean.", t.name) } else { format!("{} had nothing to cure.", t.name) };
+                    steps.push(Step { text, who: Some(who), fx: "heal".into(), ..Default::default() });
+                }
+                "steal" => {
+                    let item = db.monsters.get(&t.id).and_then(|m| m.steal.clone());
+                    let luck = 35 + a.stat(7) / 2;
+                    let stolen = self.get(who).stolen;
+                    let roll = self.rng.below(100);
+                    match item {
+                        Some(it) if !stolen && roll < luck => {
+                            self.get(who).stolen = true;
+                            let name = db.items.get(&it).map_or(it.clone(), |i| i.name.clone());
+                            self.loot.push(it);
+                            steps.push(Step { text: format!("{} relieves {} of a {name}.", a.name, t.name), who: Some(who), ..Default::default() });
+                        }
+                        Some(_) if !stolen => steps.push(Step { text: format!("{} fumbles it.", a.name), who: Some(who), fx: "miss".into(), ..Default::default() }),
+                        _ => steps.push(Step { text: format!("{} has nothing worth the trouble.", t.name), who: Some(who), ..Default::default() }),
+                    }
+                }
+                "flee" => {
+                    if a.hero {
+                        self.try_flee(steps, true);
+                    } else {
+                        self.get(me).fled = true;
+                        steps.push(Step { text: format!("{} scurries off.", a.name), who: Some(me), fx: "fall".into(), ..Default::default() });
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    fn buff(&mut self, who: (bool, usize), stat: &str, pct: i32, rounds: i32, steps: &mut Vec<Step>) {
+        let Some(i) = crate::db::STATS.iter().position(|s| *s == stat) else { return };
+        let t = self.get(who);
+        if !t.alive() {
+            return;
+        }
+        if pct < 0 && t.boss && t.buffs.iter().any(|(s, p, _)| *s == i && *p < 0) {
+            return;
+        }
+        t.buffs.retain(|(s, p, _)| !(*s == i && (*p > 0) == (pct > 0)));
+        t.buffs.push((i, pct, rounds));
+        let word = match stat {
+            "atk" => "strength",
+            "def" => "guard",
+            "mag" => "scrivening",
+            "res" => "resistance",
+            "spd" => "speed",
+            _ => stat,
+        };
+        steps.push(Step { text: format!("{}'s {word} {}.", t.name, if pct > 0 { "rises" } else { "falls" }), who: Some(who), fx: if pct > 0 { "buff".into() } else { "debuff".into() }, ..Default::default() });
+    }
+
+    fn try_flee(&mut self, steps: &mut Vec<Step>, sure: bool) {
+        if self.noflee {
+            steps.push(Step { text: "There is no running from this.".into(), ..Default::default() });
+            return;
+        }
+        let ours: i32 = self.heroes.iter().filter(|h| h.alive()).map(|h| h.stat(6)).max().unwrap_or(1);
+        let theirs: i32 = self.foes.iter().filter(|h| h.alive()).map(|h| h.stat(6)).max().unwrap_or(1);
+        let chance = (55 + (ours - theirs) * 2 + self.round * 10).clamp(25, 95);
+        if sure || self.rng.below(100) < chance {
+            self.outcome = Outcome::Fled;
+            steps.push(Step { text: "The company gets away.".into(), ..Default::default() });
+        } else {
+            steps.push(Step { text: "They cannot get away!".into(), ..Default::default() });
+        }
+    }
+
+    fn check_end(&mut self) {
+        if self.outcome != Outcome::Going {
+            return;
+        }
+        if self.foes.iter().all(|f| !f.alive()) {
+            self.outcome = Outcome::Won;
+        } else if self.heroes.iter().all(|f| !f.alive()) {
+            self.outcome = Outcome::Lost;
+        }
+    }
+
+    /// What a monster does this round.
+    fn monster_action(&mut self, db: &Db, i: usize) -> Action {
+        let f = &self.foes[i];
+        let taunt = self.heroes.iter().position(|h| h.alive() && h.has("taunt"));
+        let living: Vec<usize> = (0..self.heroes.len()).filter(|&k| self.heroes[k].alive()).collect();
+        let target = taunt.unwrap_or_else(|| living.get(self.rng.below(living.len() as i32) as usize).copied().unwrap_or(0));
+        let use_skill = !f.skills.is_empty() && self.rng.below(100) < if f.boss { 60 } else { 38 };
+        if use_skill && !f.has("silence") {
+            let total: i32 = f.skills.iter().map(|(_, w)| *w).sum();
+            let mut roll = self.rng.below(total.max(1));
+            for (s, w) in &self.foes[i].skills {
+                if roll < *w {
+                    if let Some(sp) = db.spells.get(s) {
+                        // No mending at full health, no running for a boss.
+                        let f = &self.foes[i];
+                        if (sp.kind == "heal" && f.hp * 10 > f.max_hp() * 6) || (sp.kind == "flee" && (f.boss || f.hp * 2 > f.max_hp())) {
+                            break;
+                        }
+                        let target = if matches!(sp.target, Target::Ally) { i } else { target };
+                        return Action::Cast { spell: s.clone(), target, fair: 0 };
+                    }
+                    break;
+                }
+                roll -= *w;
+            }
+        }
+        Action::Attack { target }
+    }
+
+    /// Play one round: `orders` has an action for each hero (those who cannot act are
+    /// passed over).
+    pub fn round(&mut self, db: &Db, orders: &[Action]) -> Vec<Step> {
+        let mut steps = Vec::new();
+        self.round += 1;
+        for f in self.heroes.iter_mut().chain(self.foes.iter_mut()) {
+            f.guard = false;
+        }
+        // Guards go up first; running is tried first.
+        for (i, o) in orders.iter().enumerate() {
+            if *o == Action::Guard && self.heroes.get(i).is_some_and(|h| h.alive()) {
+                self.heroes[i].guard = true;
+            }
+        }
+        if orders.iter().enumerate().any(|(i, o)| *o == Action::Flee && self.heroes.get(i).is_some_and(|h| h.alive())) {
+            self.try_flee(&mut steps, false);
+            if self.outcome == Outcome::Fled {
+                return steps;
+            }
+        }
+        let mut order: Vec<(bool, usize, i32)> = Vec::new();
+        for (i, h) in self.heroes.iter().enumerate() {
+            order.push((true, i, h.stat(6)));
+        }
+        for (i, f) in self.foes.iter().enumerate() {
+            order.push((false, i, f.stat(6)));
+        }
+        for o in &mut order {
+            o.2 = o.2 * self.rng.range(85, 115) / 100;
+        }
+        order.sort_by(|a, b| b.2.cmp(&a.2));
+        for (hero, i, _) in order {
+            if self.outcome != Outcome::Going {
+                break;
+            }
+            let me = (hero, i);
+            let f = self.get(me).clone();
+            if !f.alive() {
+                continue;
+            }
+            if f.has("sleep") {
+                steps.push(Step { text: format!("{} sleeps.", f.name), who: Some(me), ..Default::default() });
+                continue;
+            }
+            if f.has("stun") {
+                steps.push(Step { text: format!("{} cannot move.", f.name), who: Some(me), ..Default::default() });
+                continue;
+            }
+            let action = if hero { orders.get(i).cloned().unwrap_or(Action::Guard) } else { self.monster_action(db, i) };
+            match action {
+                Action::Attack { target } => self.attack(me, target, &mut steps),
+                Action::Cast { spell, target, fair } => {
+                    if let Some(sp) = db.spells.get(&spell).cloned() {
+                        self.cast(db, me, &sp, target, fair, false, &mut steps);
+                    }
+                }
+                Action::Item { item, target } => self.use_item(db, me, &item, target, &mut steps),
+                Action::Guard => steps.push(Step { text: format!("{} stands guard.", f.name), who: Some(me), ..Default::default() }),
+                Action::Flee => {}
+            }
+            self.check_end();
+        }
+        if self.outcome == Outcome::Going {
+            self.end_of_round(&mut steps);
+            self.check_end();
+        }
+        steps
+    }
+
+    fn use_item(&mut self, db: &Db, me: (bool, usize), item: &str, target: usize, steps: &mut Vec<Step>) {
+        let Some(it) = db.items.get(item) else { return };
+        let a = self.get(me).clone();
+        let Some((verb, arg)) = &it.use_ else { return };
+        let n = self.side(me.0).len();
+        let who = (me.0, target.min(n.saturating_sub(1)));
+        let t = self.get(who).clone();
+        steps.push(Step { text: format!("{} uses {}.", a.name, it.name), who: Some(me), ..Default::default() });
+        let num: i32 = arg.parse().unwrap_or(0);
+        match verb.as_str() {
+            "heal" if t.alive() => {
+                let tm = self.get(who);
+                let h = num.min(tm.max_hp() - tm.hp);
+                tm.hp += h;
+                steps.push(Step { text: format!("{} recovers {h}.", t.name), who: Some(who), amount: Some(-h), fx: "heal".into() });
+            }
+            "mp" if t.alive() => {
+                let tm = self.get(who);
+                let h = num.min(tm.max_mp() - tm.mp);
+                tm.mp += h;
+                steps.push(Step { text: format!("{} recovers {h} Ink.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+            }
+            "elixir" if t.alive() => {
+                let tm = self.get(who);
+                tm.hp = tm.max_hp();
+                tm.mp = tm.max_mp();
+                steps.push(Step { text: format!("{} is made whole.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+            }
+            "revive" => {
+                let tm = self.get(who);
+                if tm.hp == 0 {
+                    tm.hp = (tm.max_hp() * num.clamp(1, 100) / 100).max(1);
+                    tm.status.clear();
+                    steps.push(Step { text: format!("{} is called back.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                } else {
+                    steps.push(Step { text: "Nothing happens.".into(), ..Default::default() });
+                }
+            }
+            "cure" => {
+                let tm = self.get(who);
+                if arg == "all" {
+                    tm.status.retain(|(s, _)| matches!(s.as_str(), "regen" | "haste" | "protect" | "shell" | "taunt"));
+                } else {
+                    tm.status.retain(|(s, _)| s != arg);
+                }
+                steps.push(Step { text: format!("{} is made clean.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+            }
+            "cast" => {
+                if let Some(sp) = db.spells.get(arg).cloned() {
+                    self.cast(db, me, &sp, target, 0, true, steps);
+                }
+            }
+            _ => steps.push(Step { text: "Nothing happens.".into(), ..Default::default() }),
+        }
+    }
+
+    fn end_of_round(&mut self, steps: &mut Vec<Step>) {
+        for hero in [true, false] {
+            for i in 0..self.side(hero).len() {
+                let who = (hero, i);
+                let f = self.get(who).clone();
+                if !f.alive() {
+                    continue;
+                }
+                let pct = |p: i32| (f.max_hp() * p / 100).max(1);
+                if f.has("poison") {
+                    let d = if f.boss { pct(2) } else { pct(6) };
+                    self.hurt(who, d, steps, format!("The poison takes {d} from {}.", f.name), "debuff");
+                }
+                if f.has("burn") && self.get(who).alive() {
+                    let d = if f.boss { pct(2) } else { pct(5) };
+                    self.hurt(who, d, steps, format!("{} burns for {d}.", f.name), "ember");
+                }
+                if f.has("regen") && self.get(who).alive() {
+                    let t = self.get(who);
+                    let h = pct(8).min(t.max_hp() - t.hp);
+                    if h > 0 {
+                        t.hp += h;
+                        steps.push(Step { text: format!("{} mends {h}.", f.name), who: Some(who), amount: Some(-h), fx: "heal".into() });
+                    }
+                }
+                let t = self.get(who);
+                let mut doomed = false;
+                for s in &mut t.status {
+                    s.1 -= 1;
+                    if s.0 == "doom" && s.1 <= 0 {
+                        doomed = true;
+                    }
+                }
+                t.status.retain(|(_, n)| *n > 0);
+                for b in &mut t.buffs {
+                    b.2 -= 1;
+                }
+                t.buffs.retain(|(_, _, n)| *n > 0);
+                if doomed && self.get(who).alive() {
+                    let hp = self.get(who).hp;
+                    self.hurt(who, hp, steps, format!("{}'s name is struck.", f.name), "blank");
+                }
+            }
+        }
+    }
+
+    /// Experience and gold for the foes that fell, and what they dropped.
+    pub fn spoils(&mut self, db: &Db) -> (i32, i32, Vec<String>) {
+        let (mut xp, mut gold) = (0, 0);
+        let mut drops = std::mem::take(&mut self.loot);
+        for f in &self.foes {
+            if f.fled {
+                continue;
+            }
+            let Some(m) = db.monsters.get(&f.id) else { continue };
+            let s = monster_stats(f.level, &m.role, m.boss);
+            let base = monster_stats(m.level, &m.role, m.boss);
+            xp += (m.stats[6] as i64 * s[6] as i64 / base[6].max(1) as i64) as i32;
+            gold += (m.stats[7] as i64 * s[7] as i64 / base[7].max(1) as i64) as i32;
+            for (item, chance) in &m.drops {
+                if self.rng.below(100) < *chance {
+                    drops.push(item.clone());
+                }
+            }
+        }
+        (xp, gold, drops)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::Db;
+
+    fn db() -> Db {
+        Db::load(&crate::data::embedded()).0
+    }
+
+    /// The company at a level, in gear of its tier, against foes of that level: who wins,
+    /// and in how many rounds? A fight should take 2 to 6 rounds and seldom be lost.
+    fn trial(db: &Db, level: i32, mons: &[&str], seed: u64) -> (Outcome, i32, i32) {
+        let mut save = Save::default();
+        for id in ["wren", "corwin", "saffi", "elowen"] {
+            save.join(db, id);
+        }
+        let tier = ((level + 4) / 5).clamp(1, 10);
+        for h in &mut save.heroes {
+            h.level = level;
+            let def = &db.heroes[&h.id];
+            h.learn(def);
+            for cls in &def.classes {
+                let id = format!("{cls}_{tier}");
+                match db.items.get(&id).map(|i| i.kind.as_str()) {
+                    Some("weapon") if h.weapon.as_ref().is_none_or(|w| !w.ends_with(&format!("_{tier}"))) => h.weapon = Some(id),
+                    Some("armor") if h.armor.as_ref().is_none_or(|w| !w.ends_with(&format!("_{tier}"))) => h.armor = Some(id),
+                    _ => {}
+                }
+            }
+        }
+        save.heal_all(db);
+        let mons: Vec<String> = mons.iter().map(|s| s.to_string()).collect();
+        let mut b = Battle::new(db, &save, &mons, false, 2, seed);
+        while b.outcome == Outcome::Going && b.round < 40 {
+            // Plain play: the healer mends whoever is under half, everyone else strikes.
+            let hurt = b.heroes.iter().position(|h| h.alive() && h.hp * 2 < h.max_hp());
+            let orders: Vec<Action> = b
+                .heroes
+                .iter()
+                .map(|h| match (h.id.as_str(), hurt) {
+                    ("elowen", Some(t)) if h.mp >= 4 => Action::Cast { spell: "leaf1".into(), target: t, fair: 0 },
+                    ("saffi", _) if h.mp >= 4 => Action::Cast { spell: "ember1".into(), target: 0, fair: 50 },
+                    _ => Action::Attack { target: 0 },
+                })
+                .collect();
+            b.round(db, &orders);
+        }
+        let left = b.heroes.iter().map(|h| h.hp * 100 / h.max_hp()).sum::<i32>() / 4;
+        (b.outcome, b.round, left)
+    }
+
+    #[test]
+    fn fights_are_fair_at_every_level() {
+        let db = db();
+        if db.monsters.is_empty() {
+            return;
+        }
+        // Three ordinary foes of the company's level.
+        for (level, mon) in [(6, "bandit_archer"), (12, "ember_beetle"), (20, "drowned_sailor"), (30, "ghost_courtier"), (40, "hollow_monk"), (50, "last_line")] {
+            let Some(m) = db.monsters.get(mon) else { continue };
+            assert!((m.level - level).abs() <= 3, "{mon} is level {}", m.level);
+            let (mut won, mut rounds, mut left) = (0, 0, 0);
+            for seed in 1..=40 {
+                let (o, r, l) = trial(&db, level, &[mon, mon, mon], seed);
+                if o == Outcome::Won {
+                    won += 1;
+                }
+                rounds += r;
+                left += l;
+            }
+            let (rounds, left) = (rounds as f32 / 40.0, left / 40);
+            eprintln!("level {level} x3 {mon}: won {won}/40, {rounds:.1} rounds, {left}% health left");
+            assert!(won >= 36, "level {level}: only {won} of 40 won");
+            assert!((1.5..=8.0).contains(&rounds), "level {level}: {rounds} rounds");
+            assert!(left < 97, "level {level}: no danger at all ({left}% left)");
+        }
+    }
+}

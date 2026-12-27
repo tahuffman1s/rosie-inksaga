@@ -1,0 +1,89 @@
+//! Plays the game without a device from a list of commands and writes pictures (PGM).
+//!
+//! ```text
+//! new | load              start a new tale / read the save
+//! tap X Y | fwd | back | tick [N] | flip
+//! stroke X0 Y0 X1 Y1 ..   a finger drawn through the points
+//! glyph NAME X Y SIZE     a glyph drawn at a place
+//! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
+//! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
+//! shot FILE.pgm           write the picture
+//! say                     print what is on the screen
+//! ```
+use inksaga::game::{Game, Input};
+use inksaga::{data, db::Db, gfx::Sprites};
+use std::rc::Rc;
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let script = std::fs::read_to_string(&args[0]).expect("a command file");
+    let files = data::from_dir(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/data"))).unwrap();
+    let db = Rc::new(Db::load(&files).0);
+    let sprites = Rc::new(Sprites::load(&files).0);
+    let dir = args.get(1).map(std::path::PathBuf::from);
+    let mut g = Game::new(db.clone(), sprites, dir);
+    for line in script.lines() {
+        let w: Vec<&str> = line.split('#').next().unwrap_or("").split_whitespace().collect();
+        let n = |i: usize| w.get(i).and_then(|x| x.parse::<i32>().ok()).unwrap_or(0);
+        match w.first().copied() {
+            None => continue,
+            Some("new") => g.new_game(),
+            Some("load") => {
+                g.load_save();
+            }
+            Some("tap") => g.input(Input::Tap(n(1), n(2))),
+            Some("fwd") => g.input(Input::Forward),
+            Some("back") => g.input(Input::Back),
+            Some("flip") => g.input(Input::Flipped),
+            Some("tick") => {
+                for _ in 0..n(1).max(1) {
+                    g.input(Input::Tick);
+                    g.paint();
+                }
+            }
+            Some("stroke") => g.input(Input::Stroke(w[1..].chunks(2).filter(|c| c.len() == 2).map(|c| (c[0].parse().unwrap_or(0), c[1].parse().unwrap_or(0))).collect())),
+            Some("glyph") => g.input(Input::Stroke(inksaga::glyph::drawn(w[1], n(2), n(3), n(4)))),
+            Some("go") => g.debug_go(w[1], w.get(2).copied().unwrap_or("A")),
+            Some("fight") => g.debug_fight(&w[1..].iter().map(|s| s.to_string()).collect::<Vec<_>>()),
+            Some("run") => g.debug_run(w[1]),
+            Some("menu") => g.debug_menu(n(1) as usize),
+            Some("join") => {
+                g.save.join(&db, w[1]);
+            }
+            Some("set") => g.save.set(w[1], n(2)),
+            Some("give") => g.save.give(w[1], n(2).max(1)),
+            Some("level") => {
+                for h in &mut g.save.heroes {
+                    h.level = n(1);
+                    if let Some(d) = db.heroes.get(&h.id) {
+                        h.learn(d);
+                    }
+                }
+                g.save.heal_all(&db);
+            }
+            Some("skip") => {
+                for _ in 0..if n(1) > 0 { n(1) } else { 500 } {
+                    g.paint();
+                    match g.mode_name() {
+                        "say" | "card" => g.input(Input::Forward),
+                        "choice" => {
+                            let (_, id) = (0, 100);
+                            let _ = id;
+                            g.input(Input::Tap(400, 800));
+                        }
+                        _ => break,
+                    }
+                }
+            }
+            Some("say") => println!("[{}] {} @ {} {:?}", g.mode_name(), g.showing(), g.map_id(), g.pos()),
+            Some("shot") => {
+                g.paint();
+                let mut out = format!("P5\n{} {}\n255\n", inksaga::game::W, inksaga::game::H).into_bytes();
+                out.extend(g.frame());
+                std::fs::write(w[1], out).unwrap();
+            }
+            Some(c) => eprintln!("unknown command {c}"),
+        }
+        g.paint();
+    }
+}

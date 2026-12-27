@@ -4,7 +4,7 @@
 //! inkcheck [--data DIR]              check everything; exit 1 on an error
 //! inkcheck [--data DIR] map ID       print a map as text (a drawn one, `dungeon_2`, `recto`)
 //! inkcheck [--data DIR] stats        how much there is
-//! inkcheck [--data DIR] only PREFIX  the check, but only messages whose file starts so
+//! inkcheck [--data DIR] only TEXT    the check, but only the messages that contain TEXT (a file's name)
 //! ```
 
 use inksaga::{check, data, db::Db, gfx::Sprites, world};
@@ -55,7 +55,7 @@ fn main() {
         other => {
             let only = if other == Some("only") { args.get(1).cloned() } else { None };
             let r = check::check(&db, &sprites);
-            let keep = |m: &&String| only.as_ref().is_none_or(|p| m.trim_start_matches("warning: ").starts_with(p.as_str()));
+            let keep = |m: &&String| only.as_ref().is_none_or(|p| m.contains(p.as_str()));
             let (file_warn, file_err): (Vec<String>, Vec<String>) = errs.into_iter().partition(|e| e.starts_with("warning: "));
             let errors: Vec<&String> = file_err.iter().chain(&r.errors).filter(keep).collect();
             let warnings: Vec<&String> = file_warn.iter().chain(&r.warnings).filter(keep).collect();

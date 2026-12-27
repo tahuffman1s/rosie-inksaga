@@ -1,0 +1,590 @@
+//! The battle screen: orders by tap, by list, or by a glyph drawn over the foe; then the
+//! round plays itself, one thing at a time.
+
+use super::{glyph_word, Dirty, Game, Input, Mode, PANEL, VIEW, W};
+use crate::battle::{Action, Battle, Outcome, Step};
+use crate::db::{Db, Target};
+use crate::gfx::{self, rect, Blit};
+use crate::glyph;
+use crate::state::Save;
+use rosie_app::rosie_platform::Rect;
+use rosie_app::rosie_ui::text::Align;
+use std::collections::VecDeque;
+
+#[derive(Clone, PartialEq)]
+enum Sub {
+    None,
+    Skills(usize),
+    Items(usize),
+    /// An order that still needs its foe, or its ally.
+    PickFoe(Action),
+    PickAlly(Action),
+}
+
+enum Phase {
+    Orders,
+    Playing,
+    Won { lines: Vec<String>, at: usize },
+}
+
+pub(crate) struct Fight {
+    pub b: Battle,
+    orders: Vec<Option<Action>>,
+    last: Vec<Action>,
+    cur: usize,
+    phase: Phase,
+    sub: Sub,
+    steps: VecDeque<Step>,
+    msg: String,
+    mark: Option<(bool, usize, Option<i32>)>,
+    shown_h: Vec<i32>,
+    shown_f: Vec<i32>,
+    gone: Vec<bool>,
+    ticks: i32,
+    scripted: bool,
+    nolose: bool,
+}
+
+impl Fight {
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(db: &Db, save: &Save, mons: &[String], noflee: bool, nolose: bool, scripted: bool, moon: i32, seed: u64) -> Fight {
+        let b = Battle::new(db, save, mons, noflee, moon, seed);
+        let names: Vec<String> = b.foes.iter().map(|f| f.name.clone()).collect();
+        let msg = match names.len() {
+            0 => "Nothing is here.".to_string(),
+            1 => format!("{} bars the way!", names[0]),
+            _ => format!("{} and {} more bar the way!", names[0], names.len() - 1),
+        };
+        let mut f = Fight {
+            orders: vec![None; b.heroes.len()],
+            last: Vec::new(),
+            cur: 0,
+            phase: Phase::Orders,
+            sub: Sub::None,
+            steps: VecDeque::new(),
+            msg,
+            mark: None,
+            shown_h: b.heroes.iter().map(|h| h.hp).collect(),
+            shown_f: b.foes.iter().map(|h| h.hp).collect(),
+            gone: vec![false; b.foes.len()],
+            ticks: 0,
+            scripted,
+            nolose,
+            b,
+        };
+        f.cur = f.next_hero(0).unwrap_or(0);
+        f
+    }
+
+    pub fn playing(&self, save: &Save) -> bool {
+        matches!(self.phase, Phase::Playing) && save.settings.auto_text
+    }
+
+    fn can_act(&self, i: usize) -> bool {
+        self.b.heroes[i].alive() && !self.b.heroes[i].has("sleep") && !self.b.heroes[i].has("stun")
+    }
+
+    /// The first hero from `i` on who can be given an order and has none.
+    fn next_hero(&self, i: usize) -> Option<usize> {
+        (i..self.b.heroes.len()).find(|&k| self.can_act(k) && self.orders[k].is_none())
+    }
+
+    fn start_round(&mut self, db: &Db) {
+        let orders: Vec<Action> = self.orders.iter().map(|o| o.clone().unwrap_or(Action::Guard)).collect();
+        self.shown_h = self.b.heroes.iter().map(|h| h.hp).collect();
+        self.shown_f = self.b.foes.iter().map(|h| h.hp).collect();
+        self.last = orders.clone();
+        self.steps = self.b.round(db, &orders).into();
+        self.phase = Phase::Playing;
+        self.sub = Sub::None;
+        self.ticks = 0;
+        self.advance();
+    }
+
+    fn give(&mut self, db: &Db, a: Action) {
+        self.orders[self.cur] = Some(a);
+        self.sub = Sub::None;
+        match self.next_hero(self.cur + 1) {
+            Some(n) => self.cur = n,
+            None => self.start_round(db),
+        }
+    }
+
+    /// Show the next thing that happened. `false`: the round has been told.
+    fn advance(&mut self) -> bool {
+        let Some(s) = self.steps.pop_front() else { return false };
+        self.msg = s.text;
+        self.mark = s.who.map(|(h, i)| (h, i, s.amount));
+        if let (Some((hero, i)), Some(a)) = (s.who, s.amount) {
+            let (shown, max) = if hero { (&mut self.shown_h[i], self.b.heroes[i].max_hp()) } else { (&mut self.shown_f[i], self.b.foes[i].max_hp()) };
+            *shown = (*shown - a).clamp(0, max);
+        }
+        if s.fx == "fall" {
+            if let Some((false, i)) = s.who {
+                self.gone[i] = true;
+            }
+        }
+        self.ticks = 0;
+        true
+    }
+
+    fn foe_rects(&self, g: &Game) -> Vec<Rect> {
+        let sizes: Vec<i32> = self.b.foes.iter().map(|f| g.sprites.get(&f.sprite).map_or(32, |s| s.w.max(s.h))).collect();
+        let total: i32 = sizes.iter().sum();
+        let n = sizes.len().max(1) as i32;
+        let scale = if total * 4 + (n - 1) * 16 <= 790 { 4 } else if total * 3 + (n - 1) * 12 <= 800 { 3 } else { 2 };
+        let gap = ((800 - total * scale) / (n + 1)).clamp(8, 90);
+        let width = total * scale + gap * (n - 1);
+        let mut x = VIEW.x + (VIEW.w as i32 - width) / 2;
+        let base = VIEW.y + 500;
+        sizes
+            .iter()
+            .map(|s| {
+                let r = rect(x, base - s * scale, s * scale, s * scale);
+                x += s * scale + gap;
+                r
+            })
+            .collect()
+    }
+}
+
+fn battle_items(g: &Game) -> Vec<(String, i32)> {
+    g.save.items.iter().filter(|(id, _)| g.db.items.get(*id).is_some_and(|it| it.kind == "use" && it.use_.as_ref().is_some_and(|(v, _)| matches!(v.as_str(), "heal" | "mp" | "revive" | "cure" | "elixir" | "cast")))).map(|(id, n)| (id.clone(), *n)).collect()
+}
+
+fn finish(g: &mut Game, f: &mut Fight) {
+    // What the fight did to the company stays done.
+    for h in &f.b.heroes {
+        let won = f.b.outcome == Outcome::Won;
+        if let Some(s) = g.save.hero_mut(&h.id) {
+            s.hp = if h.hp == 0 && won { 1 } else { h.hp };
+            s.mp = h.mp;
+        }
+    }
+    for foe in &f.b.foes {
+        if foe.scanned {
+            g.save.seen.insert(format!("scan.{}", foe.id));
+        }
+    }
+}
+
+pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
+    let Mode::Fight(mut f) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
+    let db = g.db.clone();
+    g.touch(Dirty::Some);
+    let mut done: Option<(bool, bool)> = None;
+    match &mut f.phase {
+        Phase::Playing => {
+            let go = match input {
+                Input::Tap(..) | Input::Forward | Input::Stroke(_) => true,
+                Input::Tick => {
+                    f.ticks += 1;
+                    g.save.settings.auto_text && f.ticks >= 5
+                }
+                _ => false,
+            };
+            if !go {
+                g.dirty = if g.dirty == Dirty::Some { Dirty::None } else { g.dirty };
+            }
+            if go && !f.advance() {
+                f.mark = None;
+                f.shown_h = f.b.heroes.iter().map(|h| h.hp).collect();
+                f.shown_f = f.b.foes.iter().map(|h| h.hp).collect();
+                match f.b.outcome {
+                    Outcome::Going => {
+                        f.phase = Phase::Orders;
+                        f.orders = vec![None; f.b.heroes.len()];
+                        f.msg = String::new();
+                        match f.next_hero(0) {
+                            Some(n) => f.cur = n,
+                            // Nobody can act: the round goes by.
+                            None => f.start_round(&db),
+                        }
+                    }
+                    Outcome::Won => {
+                        finish(g, &mut f);
+                        let (xp, gold, drops) = f.b.spoils(&db);
+                        g.save.gold += gold;
+                        let mut lines = vec![format!("The field is yours. {xp} experience, {gold} gold.")];
+                        for d in drops {
+                            g.save.give(&d, 1);
+                            lines.push(format!("Found: {}.", db.items.get(&d).map_or(d.clone(), |i| i.name.clone())));
+                        }
+                        lines.extend(g.gain_xp(xp));
+                        f.msg = lines[0].clone();
+                        f.phase = Phase::Won { lines, at: 0 };
+                    }
+                    Outcome::Lost => {
+                        finish(g, &mut f);
+                        done = Some((false, true));
+                    }
+                    Outcome::Fled => {
+                        finish(g, &mut f);
+                        done = Some((false, false));
+                    }
+                }
+            }
+        }
+        Phase::Won { lines, at } => {
+            if matches!(input, Input::Tap(..) | Input::Forward) {
+                *at += 1;
+                if *at >= lines.len() {
+                    done = Some((true, false));
+                } else {
+                    f.msg = lines[*at].clone();
+                }
+            }
+        }
+        Phase::Orders => orders_input(g, &mut f, input, hit),
+    }
+    match done {
+        Some((won, lost)) => g.end_fight(won, lost, f.scripted, f.nolose),
+        None => g.mode = Mode::Fight(f),
+    }
+}
+
+fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
+    let db = g.db.clone();
+    let hero = f.b.heroes[f.cur].clone();
+    // A spell chosen: who is it for?
+    let aim = |f: &mut Fight, spell: &str, fair: i32, near: Option<usize>| {
+        let Some(sp) = db.spells.get(spell) else { return };
+        if hero.mp < sp.cost {
+            f.msg = format!("{} has not the Ink for {} ({}).", hero.name, sp.name, sp.cost);
+            return;
+        }
+        let a = Action::Cast { spell: spell.to_string(), target: near.unwrap_or(0), fair };
+        match sp.target {
+            Target::Foe if near.is_none() && f.b.foes.iter().filter(|x| x.alive()).count() > 1 => f.sub = Sub::PickFoe(a),
+            Target::Ally if near.is_none() && f.b.heroes.len() > 1 => f.sub = Sub::PickAlly(a),
+            _ => f.give(&db, a),
+        }
+    };
+    match (input, hit) {
+        (Input::Stroke(s), _) => {
+            if !s.iter().any(|p| VIEW.contains(p.0, p.1)) {
+                return;
+            }
+            let mut among: Vec<&str> = vec!["line"];
+            for (sp, _) in &hero.skills {
+                if let Some(d) = db.spells.get(sp) {
+                    if !d.glyph.is_empty() && !among.contains(&d.glyph.as_str()) {
+                        among.push(d.glyph.as_str());
+                    }
+                }
+            }
+            let Some(r) = glyph::read(&s, &among) else {
+                f.msg = "The stroke means nothing. (Skills shows each glyph.)".into();
+                return;
+            };
+            // The foe the stroke was drawn over.
+            let rects = f.foe_rects(g);
+            let near = (0..rects.len()).filter(|&i| f.b.foes[i].alive()).min_by_key(|&i| {
+                let c = (rects[i].x + rects[i].w as i32 / 2, rects[i].y + rects[i].h as i32 / 2);
+                (c.0 - r.centre.0 as i32).abs() + (c.1 - r.centre.1 as i32).abs() / 2
+            });
+            if r.glyph == "line" {
+                if let Some(t) = near {
+                    f.give(&db, Action::Attack { target: t });
+                }
+                return;
+            }
+            let want = if r.size < 190.0 { 1 } else if r.size < 360.0 { 2 } else { 3 };
+            let mut known: Vec<&crate::db::Spell> = hero.skills.iter().filter_map(|(s, _)| db.spells.get(s)).filter(|d| d.glyph == r.glyph).collect();
+            known.sort_by_key(|d| d.tier);
+            let pick = known.iter().rev().find(|d| d.tier <= want).or(known.first()).copied();
+            if let Some(sp) = pick {
+                let ally = match sp.target {
+                    // The one who needs it most.
+                    Target::Ally => {
+                        let fallen = sp.kind == "revive";
+                        (0..f.b.heroes.len()).filter(|&i| f.b.heroes[i].alive() != fallen).min_by_key(|&i| f.b.heroes[i].hp * 100 / f.b.heroes[i].max_hp().max(1)).or(Some(f.cur))
+                    }
+                    _ => near,
+                };
+                aim(f, &sp.id.clone(), r.fair, ally);
+            }
+        }
+        (Input::Back, _) | (_, Some(362)) => {
+            if f.sub != Sub::None {
+                f.sub = Sub::None;
+            } else if let Some(prev) = (0..f.cur).rev().find(|&k| f.orders[k].is_some()) {
+                f.orders[prev] = None;
+                f.cur = prev;
+            }
+        }
+        (Input::Forward, _) => {
+            // The same again.
+            if f.last.len() == f.orders.len() && f.sub == Sub::None {
+                let last = f.last.clone();
+                for i in f.cur..f.orders.len() {
+                    if f.can_act(i) && f.orders[i].is_none() {
+                        let ok = match &last[i] {
+                            Action::Cast { spell, .. } => db.spells.get(spell).is_some_and(|s| s.cost <= f.b.heroes[i].mp),
+                            Action::Item { item, .. } => g.save.count(item) > 0,
+                            Action::Flee => false,
+                            _ => true,
+                        };
+                        f.orders[i] = Some(if ok { last[i].clone() } else { Action::Attack { target: 0 } });
+                    }
+                }
+                f.start_round(&db);
+            } else if f.sub == Sub::None {
+                f.give(&db, Action::Attack { target: 0 });
+            }
+        }
+        (_, Some(id)) if (300..310).contains(&id) => {
+            let t = (id - 300) as usize;
+            match f.sub.clone() {
+                Sub::PickFoe(Action::Cast { spell, fair, .. }) => f.give(&db, Action::Cast { spell, target: t, fair }),
+                Sub::PickFoe(Action::Item { item, .. }) => f.give(&db, Action::Item { item, target: t }),
+                Sub::None | Sub::PickFoe(_) => f.give(&db, Action::Attack { target: t }),
+                _ => {}
+            }
+        }
+        (_, Some(id)) if (320..324).contains(&id) => {
+            let t = (id - 320) as usize;
+            match f.sub.clone() {
+                Sub::PickAlly(Action::Cast { spell, fair, .. }) => f.give(&db, Action::Cast { spell, target: t, fair }),
+                Sub::PickAlly(Action::Item { item, .. }) => f.give(&db, Action::Item { item, target: t }),
+                _ => {}
+            }
+        }
+        (_, Some(340)) => f.sub = Sub::PickFoe(Action::Attack { target: 0 }),
+        (_, Some(341)) => f.sub = Sub::Skills(0),
+        (_, Some(342)) => f.sub = Sub::Items(0),
+        (_, Some(343)) => f.give(&db, Action::Guard),
+        (_, Some(344)) => f.give(&db, Action::Flee),
+        (_, Some(360)) => match &mut f.sub {
+            Sub::Skills(p) | Sub::Items(p) => *p = p.saturating_sub(1),
+            _ => {}
+        },
+        (_, Some(361)) => match &mut f.sub {
+            Sub::Skills(p) | Sub::Items(p) => *p += 1,
+            _ => {}
+        },
+        (_, Some(id)) if (350..360).contains(&id) => {
+            let row = (id - 350) as usize;
+            match f.sub.clone() {
+                Sub::Skills(page) => {
+                    if let Some((sp, _)) = hero.skills.get(page * 5 + row) {
+                        aim(f, &sp.clone(), 0, None);
+                    }
+                }
+                Sub::Items(page) => {
+                    if let Some((item, _)) = battle_items(g).get(page * 5 + row) {
+                        let cast_on_foe = db.items.get(item).and_then(|i| i.use_.as_ref()).is_some_and(|(v, a)| v == "cast" && db.spells.get(a).is_some_and(|s| matches!(s.target, Target::Foe | Target::Foes)));
+                        let a = Action::Item { item: item.clone(), target: 0 };
+                        if cast_on_foe {
+                            f.give(&db, a);
+                        } else if f.b.heroes.len() > 1 {
+                            f.sub = Sub::PickAlly(a);
+                        } else {
+                            f.give(&db, a);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        _ => {}
+    }
+    // Items given as orders are spent when the round starts.
+    if matches!(f.phase, Phase::Playing) {
+        for a in f.last.clone() {
+            if let Action::Item { item, .. } = a {
+                g.save.give(&item, -1);
+            }
+        }
+    }
+}
+
+fn order_word(db: &Db, f: &Fight, a: &Action) -> String {
+    match a {
+        Action::Attack { target } => format!("Strike {}", f.b.foes.get(*target).map_or("", |x| x.name.as_str())),
+        Action::Cast { spell, .. } => db.spells.get(spell).map_or(spell.clone(), |s| s.name.clone()),
+        Action::Item { item, .. } => db.items.get(item).map_or(item.clone(), |s| s.name.clone()),
+        Action::Guard => "Guard".into(),
+        Action::Flee => "Run".into(),
+    }
+}
+
+/// A glyph's shape, small, for the list of skills.
+fn draw_glyph(g: &mut Game, name: &str, x: i32, y: i32, size: i32) {
+    let pts = glyph::drawn(name, x, y, size);
+    for w in pts.windows(2) {
+        g.canvas.line(w[0].0 as f32, w[0].1 as f32, w[1].0 as f32, w[1].1 as f32, 3.0, 0);
+    }
+    if let Some(p) = pts.first() {
+        g.canvas.fill_circle(p.0 as f32, p.1 as f32, 4.0, 0);
+    }
+}
+
+pub(crate) fn paint(g: &mut Game, f: &Fight) {
+    let db = g.db.clone();
+    g.paint_status();
+    // The field: far things above, the ground below.
+    g.canvas.fill_rect(VIEW, 255);
+    let theme = db.themes.get(&g.map.theme).or_else(|| db.themes.get("common"));
+    let (sky, ground) = theme.map(|t| (t.sky.clone(), t.ground.clone())).unwrap_or_default();
+    if let Some(s) = g.sprites.get(&sky).cloned() {
+        for ty in 0..6 {
+            for tx in 0..17 {
+                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit { pale: true, ..Default::default() });
+            }
+        }
+    }
+    if let Some(s) = g.sprites.get(&ground).cloned() {
+        for ty in 9..12 {
+            for tx in 0..17 {
+                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit::default());
+            }
+        }
+    } else {
+        g.canvas.fill_rect(rect(VIEW.x, VIEW.y + 432, VIEW.w as i32, 144), 221);
+    }
+    g.canvas.fill_rect(rect(VIEW.x, VIEW.y + 430, VIEW.w as i32, 2), 0);
+    let rects = f.foe_rects(g);
+    for (i, r) in rects.iter().enumerate() {
+        let foe = &f.b.foes[i];
+        if f.gone[i] || (!foe.alive() && !matches!(f.phase, Phase::Playing)) {
+            continue;
+        }
+        let scale = (r.w as i32 / g.sprites.get(&foe.sprite).map_or(32, |s| s.w.max(s.h))).max(1);
+        // A shadow to stand on.
+        g.canvas.fill_rect(rect(r.x + 8, r.y + r.h as i32 - 6, r.w as i32 - 16, 8), 170);
+        let pale = foe.sprite.contains("ghost") || foe.id.starts_with("faded");
+        if !g.sprite(&foe.sprite, r.x, r.y, scale, Blit { pale, ..Default::default() }) {
+            g.canvas.fill_rounded(*r, 20.0, 0);
+            g.canvas.fill_rounded(rect(r.x + 4, r.y + 4, r.w as i32 - 8, r.h as i32 - 8), 16.0, 204);
+            g.canvas.fill_circle(r.x as f32 + r.w as f32 * 0.35, r.y as f32 + r.h as f32 * 0.4, 7.0, 0);
+            g.canvas.fill_circle(r.x as f32 + r.w as f32 * 0.65, r.y as f32 + r.h as f32 * 0.4, 7.0, 0);
+        }
+        let label = rect(r.x - 30, r.y + r.h as i32 + 6, r.w as i32 + 60, 24);
+        gfx::text_in(&mut g.canvas, &mut g.text, &foe.name, &gfx::SMALL, label, Align::Center, Some(1));
+        if foe.scanned {
+            gfx::bar(&mut g.canvas, rect(r.x, r.y + r.h as i32 + 32, r.w as i32, 10), f.shown_f[i], foe.max_hp(), 0);
+        }
+        if let Some((false, mi, amount)) = f.mark {
+            if mi == i {
+                g.canvas.fill_rect(rect(r.x, r.y - 10, r.w as i32, 5), 0);
+                if let Some(a) = amount {
+                    let s = if a >= 0 { format!("{a}") } else { format!("+{}", -a) };
+                    gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(r.x - 40, r.y - 54, r.w as i32 + 80, 44), Align::Center, Some(1));
+                }
+            }
+        }
+        g.hit(rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 60), 300 + i as u32);
+    }
+    // What is happening.
+    let mr = rect(VIEW.x + 8, VIEW.y + VIEW.h as i32 - 118, VIEW.w as i32 - 16, 110);
+    gfx::window(&mut g.canvas, mr);
+    let hero = &f.b.heroes[f.cur.min(f.b.heroes.len().saturating_sub(1))];
+    let msg = match (&f.phase, &f.sub) {
+        (Phase::Orders, Sub::PickFoe(_)) => "Which foe? Tap it.".to_string(),
+        (Phase::Orders, Sub::PickAlly(_)) => "For whom? Tap one of the company.".to_string(),
+        (Phase::Orders, _) if f.msg.is_empty() => format!("{}: tap a foe to strike, draw a glyph over it to scrive, or choose below.", hero.name),
+        _ => f.msg.clone(),
+    };
+    gfx::text_in(&mut g.canvas, &mut g.text, &msg, &gfx::STORY, rect(mr.x + 20, mr.y + 16, mr.w as i32 - 40, 84), Align::Left, Some(2));
+    for (a, b) in g.ink.clone() {
+        g.canvas.line(a.0 as f32, a.1 as f32, b.0 as f32, b.1 as f32, 6.0, 0);
+    }
+    // The company.
+    gfx::window(&mut g.canvas, PANEL);
+    let listing = matches!(f.sub, Sub::Skills(_) | Sub::Items(_)) && matches!(f.phase, Phase::Orders);
+    if listing {
+        paint_list(g, f);
+        return;
+    }
+    let (x, w) = (PANEL.x + 14, 560);
+    for (i, h) in f.b.heroes.iter().enumerate() {
+        let ry = PANEL.y + 14 + i as i32 * 90;
+        let turn = matches!(f.phase, Phase::Orders) && i == f.cur;
+        if turn {
+            g.canvas.fill_rect(rect(x, ry, w, 84), 0);
+            g.canvas.fill_rect(rect(x + 3, ry + 3, w - 6, 78), 255);
+        }
+        let face = db.heroes.get(&h.id).map(|d| d.face.clone()).unwrap_or_default();
+        let fallen = f.shown_h[i] <= 0;
+        if !g.sprite(&face, x + 8, ry + 10, 2, Blit { pale: fallen, ..Default::default() }) {
+            g.canvas.fill_rect(rect(x + 8, ry + 10, 64, 64), 0);
+            g.canvas.fill_rect(rect(x + 11, ry + 13, 58, 58), 238);
+        }
+        gfx::text_in(&mut g.canvas, &mut g.text, &h.name, &gfx::NAME, rect(x + 82, ry + 4, 170, 30), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{}/{}", f.shown_h[i], h.max_hp()), &gfx::NUM, rect(x + 240, ry + 8, 110, 22), Align::Right, Some(1));
+        gfx::bar(&mut g.canvas, rect(x + 360, ry + 12, 186, 16), f.shown_h[i], h.max_hp(), 0);
+        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{}/{}", h.mp, h.max_mp()), &gfx::SMALL, rect(x + 240, ry + 34, 110, 20), Align::Right, Some(1));
+        gfx::bar(&mut g.canvas, rect(x + 360, ry + 38, 186, 10), h.mp, h.max_mp(), 119);
+        // Its order, or what ails it.
+        let mut note = h.status.iter().map(|(s, _)| s.as_str()).collect::<Vec<_>>().join(", ");
+        if let Some(Some(o)) = f.orders.get(i) {
+            if matches!(f.phase, Phase::Orders) {
+                note = format!("> {}", order_word(&db, f, o));
+            }
+        }
+        gfx::text_in(&mut g.canvas, &mut g.text, &note, &gfx::SMALL, rect(x + 82, ry + 56, 460, 22), Align::Left, Some(1));
+        if let Some((true, mi, _)) = f.mark {
+            if mi == i {
+                g.canvas.fill_rect(rect(x, ry + 84, w, 4), 0);
+            }
+        }
+        g.hit(rect(x, ry, w, 86), 320 + i as u32);
+    }
+    let bx = PANEL.x + 596;
+    if matches!(f.phase, Phase::Orders) {
+        let picking = !matches!(f.sub, Sub::None);
+        for (i, (label, id)) in [("Strike", 340u32), ("Skills", 341), ("Satchel", 342), ("Guard", 343), ("Run", 344)].into_iter().enumerate() {
+            let dim = id == 344 && f.b.noflee;
+            g.button(rect(bx, PANEL.y + 14 + i as i32 * 73, 204, 64), label, id, picking && id == 340 && matches!(f.sub, Sub::PickFoe(Action::Attack { .. })), dim);
+        }
+    } else {
+        gfx::text_in(&mut g.canvas, &mut g.text, "Tap, or press the page key, to read on.", &gfx::SMALL, rect(bx, PANEL.y + 150, 204, 80), Align::Center, None);
+    }
+    let _ = W;
+}
+
+fn paint_list(g: &mut Game, f: &Fight) {
+    let db = g.db.clone();
+    let hero = &f.b.heroes[f.cur];
+    let (rows, page): (Vec<(String, String, String, Option<String>, bool)>, usize) = match &f.sub {
+        Sub::Skills(p) => (
+            hero.skills
+                .iter()
+                .filter_map(|(s, _)| db.spells.get(s))
+                .map(|s| {
+                    let how = if s.glyph.is_empty() { String::new() } else { format!("the {}{}", glyph_word(&s.glyph), ["", ", small", ", middling", ", large"][s.tier.clamp(0, 3) as usize]) };
+                    (s.name.clone(), format!("{} Ink", s.cost), format!("{}  {how}", s.desc), (!s.glyph.is_empty()).then(|| s.glyph.clone()), s.cost <= hero.mp)
+                })
+                .collect(),
+            *p,
+        ),
+        Sub::Items(p) => (battle_items(g).iter().map(|(id, n)| (db.items.get(id).map_or(id.clone(), |i| i.name.clone()), format!("x{n}"), db.items.get(id).map_or(String::new(), |i| i.desc.clone()), None, true)).collect(), *p),
+        _ => return,
+    };
+    let pages = rows.len().div_ceil(5).max(1);
+    let page = page.min(pages - 1);
+    for (k, (name, right, desc, gl, ok)) in rows.iter().skip(page * 5).take(5).enumerate() {
+        let r = rect(PANEL.x + 14, PANEL.y + 12 + k as i32 * 62, 590, 58);
+        g.canvas.fill_rect(r, 0);
+        g.canvas.fill_rect(rect(r.x + 2, r.y + 2, r.w as i32 - 4, r.h as i32 - 4), 255);
+        let mut tx = r.x + 14;
+        if let Some(gl) = gl {
+            draw_glyph(g, gl, r.x + 12, r.y + 10, 36);
+            tx = r.x + 62;
+        }
+        let ink = if *ok { 0 } else { 136 };
+        gfx::text_in(&mut g.canvas, &mut g.text, name, &gfx::UI_B.color(ink), rect(tx, r.y + 4, 330, 26), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, right, &gfx::UI.color(ink), rect(r.x + 420, r.y + 4, 156, 26), Align::Right, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, desc, &gfx::SMALL, rect(tx, r.y + 31, r.w as i32 - (tx - r.x) - 10, 22), Align::Left, Some(1));
+        g.hit(r, 350 + k as u32);
+    }
+    if rows.is_empty() {
+        gfx::text_in(&mut g.canvas, &mut g.text, "Nothing.", &gfx::STORY_I, rect(PANEL.x + 30, PANEL.y + 40, 500, 40), Align::Left, Some(1));
+    }
+    let bx = PANEL.x + 618;
+    g.button(rect(bx, PANEL.y + 14, 182, 80), "Back", 362, false, false);
+    g.button(rect(bx, PANEL.y + 110, 182, 80), "Earlier", 360, false, page == 0);
+    g.button(rect(bx, PANEL.y + 206, 182, 80), "Later", 361, false, page + 1 >= pages);
+    gfx::text_in(&mut g.canvas, &mut g.text, &format!("{} of {pages}", page + 1), &gfx::SMALL, rect(bx, PANEL.y + 300, 182, 24), Align::Center, Some(1));
+}
