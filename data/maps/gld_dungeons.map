@@ -47,7 +47,7 @@ f3 = chest gold 150
 [dungeon gld_glasswell]
 name = Glasswell
 theme = cave
-gen = cave
+gen = rooms
 floors = 3
 size = 2 2
 level = 14
@@ -85,7 +85,7 @@ f3 = chest seed_wit
 [dungeon gld_cistern]
 name = The Old Spillway
 theme = sewer
-gen = cave
+gen = rooms
 floors = 4
 size = 3 2
 level = 27
@@ -106,7 +106,7 @@ f4 = chest seed_ink
 [dungeon gld_holt]
 name = Harrow Holt
 theme = forest
-gen = grove
+gen = rooms
 floors = 3
 size = 2 2
 level = 13
@@ -143,7 +143,7 @@ f3 = chest gemstone 2
 [dungeon gld_cairn]
 name = The First Giant's Cairn
 theme = cave
-gen = cave
+gen = rooms
 floors = 4
 size = 3 3
 level = 54
@@ -179,4 +179,4 @@ f3 = chest seed_wit
 f3 = chest seed_will
 f4 = rub gld_study_rub2
 f4 = chest sovereign_remedy 2
-f5 = trigger gld_proof_fight
+f5 = npc gld_proofreader

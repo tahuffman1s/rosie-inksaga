@@ -58,6 +58,14 @@ fn main() {
                 println!("{:>4}  {q}", if *s >= 100 { "done".to_string() } else { s.to_string() });
             }
             println!("ending: {:?}", w.ending);
+            if let Some(pre) = args.get(2) {
+                for (k, v) in w.vars.iter().filter(|(k, _)| k.contains(pre.as_str())) {
+                    println!("  {k} = {v}");
+                }
+                for m in w.maps.iter().filter(|m| m.contains(pre.as_str())) {
+                    println!("  map {m}");
+                }
+            }
         }
         Some("stats") => {
             for (what, n) in check::stats(&db) {

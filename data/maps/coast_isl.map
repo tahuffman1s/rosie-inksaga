@@ -364,7 +364,7 @@ level = 26
 floor = _
 A = mark
 W = warp isl_teeth_court A
-B = npc isl_dele_deck
+B = npc isl_dele_deck if !plume_tides
 grid:
 ~~~~~~~~~~~~~~~~~
 ~~~~~#######~~~~~

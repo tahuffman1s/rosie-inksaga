@@ -141,7 +141,7 @@ script:
 name = Prior Benedek
 sprite = char.priest
 script:
-  if q.gry_names == 20 and has gry_roll
+  if q.gry_names < 100 and has gry_roll
     cal_prior: What is that you carry? A muster roll. Greywatch. ...Ninety-one, and their villages.
     cal_prior: The Crown would know what to do with this. Pensions, badges. I know only one thing to do with a list of names, and it is the oldest thing: I can have them said. Every morning at Lauds, all ninety-one, for as long as this house stands.
     choice

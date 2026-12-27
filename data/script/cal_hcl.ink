@@ -358,7 +358,7 @@ script:
     run hcl_court_return
   elif q.hcl_candle == 20 and has hcl_false_candle
     run hcl_candle_rosalind
-  elif q.gry_names == 20 and has gry_roll
+  elif q.gry_names < 100 and has gry_roll
     run gry_roll_rosalind
   elif q.mq01 == 70
     hcl_rosalind: Greywatch. He was very quick to suggest it, wasn't he? I noticed. I notice a great deal; it is the only thing they let me do.

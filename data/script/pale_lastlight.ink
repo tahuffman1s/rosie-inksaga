@@ -14,7 +14,7 @@ script:
     if library_saved
       add allies 1
       set pal_ally_qasreth
-    if plume_tides and rep.flag >= 0
+    if isl_vance_fair
       add allies 1
       set pal_ally_flag
     set chapter 9

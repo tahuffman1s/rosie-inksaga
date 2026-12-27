@@ -20,6 +20,7 @@ pub struct Walk {
     pub heroes: Vec<String>,
     pub sweeps: usize,
     pub log: Vec<String>,
+    pub vars: BTreeMap<String, i32>,
 }
 
 fn settle(g: &mut Game, asked: &mut BTreeMap<String, usize>) {
@@ -126,7 +127,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
         }
     }
     let quests = db.quests.keys().filter_map(|q| Some((q.clone(), g.save.var(&format!("q.{q}")))).filter(|(_, s)| *s > 0)).collect();
-    Walk { ending: g.ended(), quests, maps: known, heroes: g.save.heroes.iter().map(|h| h.id.clone()).collect(), sweeps, log }
+    Walk { vars: g.save.vars.clone(), ending: g.ended(), quests, maps: known, heroes: g.save.heroes.iter().map(|h| h.id.clone()).collect(), sweeps, log }
 }
 
 fn map_is_verso(db: &Db, map: &str) -> bool {

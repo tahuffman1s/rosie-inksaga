@@ -120,3 +120,13 @@ script:
     xp 40000
     quest gld_proof 100
     * It turns back to its galleys. After a while it takes one down, looks at it, and for the first time since the world began, hangs it up again without making a mark.
+
+[npc gld_proofreader]
+name = The Proofreader
+sprite = char.scholar
+script:
+  if gld_proof_done
+    * It does not look up. It is reading a galley of the world, slowly, with its hands behind its back, like a visitor in a gallery who has been told not to touch.
+    "The Proofreader": "Sparrow: brown." Hm. ... It was blue, in the first draft. I changed it. I think now that I may have been showing off. Stet. Stet. Let it all stand.
+  else
+    run gld_proof_fight

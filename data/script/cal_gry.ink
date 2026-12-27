@@ -5,7 +5,7 @@ name = The Roll of Greywatch
 kind = side
 region = Caldermark
 level = 10
-stage 10 = Wat the drummer-boy says the Serjeant read the muster roll aloud every night, and that the garrison only began to go grey when he stopped. The roll should still be in the keep, on the second floor, in the guard-room chest.
+stage 10 = Wat the drummer-boy says the Serjeant read the muster roll aloud every night, and that the garrison only began to go grey when he stopped. The roll should still be in the keep, on the second floor, in the guard-room chest. Once you have it: the Crown could strike the names on new badges (Princess Rosalind, at Calder Keep), or the brothers of Saint Aumra's Rest, east of Highcalder, would read them aloud every day (the Prior). It cannot be in two places.
 stage 20 = You have the Muster Roll of Greywatch: ninety-one names. The Crown could strike them on new badges (Princess Rosalind, at Calder Keep). The brothers of Saint Aumra's Rest, on the hill east of Highcalder, would read them aloud every day (the Prior). It cannot be in two places.
 
 [npc gry_wat]

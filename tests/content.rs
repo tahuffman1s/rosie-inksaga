@@ -27,7 +27,7 @@ fn the_checker_finds_no_errors() {
 #[test]
 fn the_tale_can_be_read_to_its_end() {
     let (db, sprites, _) = load();
-    let w = solve::walk(db, sprites, 60);
+    let w = solve::walk(db, sprites, 200);
     for (q, s) in &w.quests {
         eprintln!("{s:>4} {q}");
     }

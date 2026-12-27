@@ -679,7 +679,8 @@ impl Game {
                 Stmt::Leave(id) => self.save.leave(&id),
                 Stmt::Quest(id, stage) => {
                     let key = format!("q.{id}");
-                    if self.save.var(&key) != stage {
+                    // A tale does not run backwards: a scene met again cannot undo what came after it.
+                    if self.save.var(&key) < stage {
                         let was = self.save.var(&key);
                         self.save.set(&key, stage);
                         if let Some(q) = db.quests.get(&id) {

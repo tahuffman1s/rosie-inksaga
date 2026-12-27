@@ -157,7 +157,7 @@ theme = library
 kind = interior
 dark = 1
 D = warp zah_city Y on +
-S = npc zah_sallow_fire
+S = npc zah_sallow_fire if !qas_sallow_spared and !qas_sallow_left
 A = mark on :
 grid:
 #################
