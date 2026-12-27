@@ -64,6 +64,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
     let mut sweeps = 0;
     let mut quiet = 0;
     let mut endings: BTreeSet<i32> = BTreeSet::new();
+    let mut met: BTreeSet<String> = BTreeSet::new();
     // An ending is noted, and the walk goes on for the others.
     fn note(g: &mut Game, endings: &mut BTreeSet<i32>) {
         if let Some(n) = g.ended() {
@@ -73,6 +74,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
     }
     while sweeps < max_sweeps && endings.len() < 3 && quiet < 4 {
         sweeps += 1;
+        met.extend(g.save.heroes.iter().map(|h| h.id.clone()));
         // Who walks changes from sweep to sweep: some scenes want a certain companion.
         let all: Vec<String> = g.save.heroes.iter().map(|h| h.id.clone()).filter(|h| h != "wren").collect();
         if all.len() > 3 {
@@ -143,7 +145,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
     }
     let quests = db.quests.keys().filter_map(|q| Some((q.clone(), g.save.var(&format!("q.{q}")))).filter(|(_, s)| *s > 0)).collect();
     note(&mut g, &mut endings);
-    Walk { vars: g.save.vars.clone(), ending: endings.iter().next().copied(), endings, quests, maps: known, heroes: g.save.heroes.iter().map(|h| h.id.clone()).collect(), sweeps, log }
+    Walk { vars: g.save.vars.clone(), ending: endings.iter().next().copied(), endings, quests, maps: known, heroes: met.into_iter().collect(), sweeps, log }
 }
 
 fn map_is_verso(db: &Db, map: &str) -> bool {
