@@ -31,6 +31,12 @@ script:
       col_vael_after: No.
       col_vael_after: I told myself there was no time. That is not the truth. I was afraid I should find her, and not be able to bring her up. A man can stand at a grave. I did not think I could stand a visiting hour.
       col_vael_after: ... I think I am going to have to learn.
+    "She's in Lamptown. She trims the wicks. She's nine, and she'd like some weather." if vrs_met_lis
+      * He does not move. For a moment he is so still that you think the Crown has taken him after all.
+      col_vael_after: You have seen her.
+      col_vael_after: Twelve years I have kept her name on my arm so that I should not lose it. And she was a stair away, measuring herself against a doorpost.
+      col_vael_after: Does she... No. Do not tell me. I have had everything I know of her second-hand for twelve years. I should like to be told the rest by her.
+      col_vael_after: She said I would be very busy. Did she say that? She always said that. I am not busy now.
     "Yes. And you stay. That's the sentence."
       col_vael_after: It is a just one. I should know. I catalogued the statutes.
       col_vael_after: There is a way down, now. I can see it from here. If she is anywhere, she is there. I never looked. I think I was afraid of a visiting hour.
@@ -147,7 +153,11 @@ script:
 script:
   * The stair goes round the inside of the well, and the names go round with it, a thumb deep. You read them as you go down. Tobias Reed. The Moot Oak. A shelf of Hallets. You know more of them than anyone alive.
   * Near the bottom the stone changes colour, and the air, and which way up you are. You come out of a well that flows upward into a street under a dark sky, and every lamp in the street is trimmed.
-  * A tall grey man is going from door to door at the far end with a borrowed lantern, knocking, asking, being told no, thanking them, knocking at the next. It is a big country. He has only been looking a year. He knocks.
+  if vrs_met_lis
+    * At the far end of the street a tall grey man is holding a ladder steady with both hands and far more care than a ladder needs. At the top of it a girl of nine is trimming a wick and explaining to him what he is doing wrong. He has ink on his cuffs still. He is not looking for anybody.
+    * There is a doorpost beside them with a great many notches cut at one height, and one new notch, a finger above the rest.
+  else
+    * A tall grey man is going from door to door at the far end with a borrowed lantern, knocking, asking, being told no, thanking them, knocking at the next. It is a big country. He has only been looking a year. He knocks.
   * And nearer, on a ladder, with a taper in his teeth and oil on his cuffs, doing the bracket outside a house that has a second cup on its windowsill:
   "Osric": {wren}! You look terrible. Sit down. Have you eaten? ... No, I can see you've brought cake, that's not what I asked.
   choice
