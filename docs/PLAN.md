@@ -44,7 +44,8 @@ src/main.rs     the RosieApp that feeds the game from the device
 
 On the panel: still screens (dialogue, menus, a battle between its steps) go through
 the SDK's refresh planner. What moves (a step on the map, ink under the finger) goes
-through the SDK's `GameScreen`: only the changed 48 px tiles, at once, in the quick mode,
+through Tusche's presenter on Rosie's display (`tusche-rosie`): only the changed 48 px
+tiles, at once, direct where the panel can and in the quick mode where it cannot,
 their greys as dots of Tusche's pattern fixed to the screen; when the picture has stood
 still for a second those tiles are sent once more in their greys.
 

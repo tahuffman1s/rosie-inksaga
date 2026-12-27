@@ -1,7 +1,8 @@
 //! What moves on the panel. The quick modes of e-ink know only black and white, so a
 //! part of the picture that is sent while it moves is sent as dots of Tusche's pattern,
 //! fixed to the screen; when it has come to rest it is sent once more in its greys.
-//! These are the two halves of that which need no device: which tiles of the picture
+//! Tusche's presenter decides what goes out when (`main.rs`); these are the two parts of
+//! it that are the game's own and need no device: which tiles of the picture
 //! changed, and a tile copied as dots or as it is.
 
 use rosie_app::rosie_platform::Rect;

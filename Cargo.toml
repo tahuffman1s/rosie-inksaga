@@ -12,6 +12,8 @@ serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 # The dot pattern that greys are shown in while the picture moves: the commit the SDK names.
 tusche = { git = "https://github.com/tahuffman1s/tusche", rev = "7ba0bb3" }
+# Rosie's display as a panel of Tusche's presenter.
+tusche-rosie = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282de03305866478ff157df71527a096cf5774" }
 
 [dev-dependencies]
 tempfile = "3"

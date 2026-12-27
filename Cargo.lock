@@ -274,6 +274,7 @@ dependencies = [
  "tempfile",
  "toml",
  "tusche",
+ "tusche-rosie",
 ]
 
 [[package]]
@@ -842,6 +843,15 @@ dependencies = [
 name = "tusche"
 version = "0.5.1"
 source = "git+https://github.com/tahuffman1s/tusche?rev=7ba0bb3#7ba0bb3db128f4fff068e96750ff1f5c11217e5d"
+
+[[package]]
+name = "tusche-rosie"
+version = "0.4.2"
+source = "git+https://github.com/tahuffman1s/rosie-sdk?rev=ef282de03305866478ff157df71527a096cf5774#ef282de03305866478ff157df71527a096cf5774"
+dependencies = [
+ "rosie-app",
+ "tusche",
+]
 
 [[package]]
 name = "unicode-bidi"
