@@ -552,6 +552,15 @@ impl Game {
     pub fn choice_spot(&self, i: usize) -> (i32, i32) {
         self.hits.iter().find(|(_, id)| *id == 100 + i as u32).map_or((400, 800), |(r, _)| (r.x + r.w as i32 / 2, r.y + r.h as i32 / 2))
     }
+    /// Close the book on an ending and stand in the field again (the story walker goes
+    /// on, to see whether the other endings can be had).
+    pub fn debug_reopen(&mut self) {
+        if matches!(self.mode, Mode::Ending { .. }) {
+            self.mode = Mode::Field;
+            self.vm = None;
+            self.pending.clear();
+        }
+    }
     pub fn ended(&self) -> Option<i32> {
         match self.mode {
             Mode::Ending { n, .. } => Some(n),

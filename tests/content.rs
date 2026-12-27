@@ -27,14 +27,15 @@ fn the_checker_finds_no_errors() {
 #[test]
 fn the_tale_can_be_read_to_its_end() {
     let (db, sprites, _) = load();
-    let w = solve::walk(db, sprites, 200);
+    let w = solve::walk(db, sprites, 400);
     for (q, s) in &w.quests {
         eprintln!("{s:>4} {q}");
     }
     for q in ["mq00", "mq01", "mq02", "mq03", "mq04", "mq05", "mq06", "mq07", "mq08", "mq09", "mq10"] {
         assert!(w.quests.get(q).is_some_and(|s| *s >= 100), "the walker could not finish {q} (stage {:?}) in {} sweeps", w.quests.get(q), w.sweeps);
     }
-    assert!(w.ending.is_some(), "no ending was reached");
+    assert!(w.endings.contains(&1) && w.endings.contains(&2), "endings reached: {:?}", w.endings);
+    assert!(w.endings.contains(&3), "the third ending (Palimpsest) was not reached: {:?}", w.endings);
     for h in ["corwin", "saffi", "elowen", "brakka", "nib", "mari"] {
         assert!(w.heroes.iter().any(|x| x == h), "{h} never joined");
     }

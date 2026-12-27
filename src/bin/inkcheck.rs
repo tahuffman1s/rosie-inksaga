@@ -57,7 +57,7 @@ fn main() {
             for (q, s) in &w.quests {
                 println!("{:>4}  {q}", if *s >= 100 { "done".to_string() } else { s.to_string() });
             }
-            println!("ending: {:?}", w.ending);
+            println!("endings reached: {:?}", w.endings);
             if let Some(pre) = args.get(2) {
                 for (k, v) in w.vars.iter().filter(|(k, _)| k.contains(pre.as_str())) {
                     println!("  {k} = {v}");

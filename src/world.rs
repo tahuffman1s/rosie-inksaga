@@ -548,6 +548,18 @@ pub fn dungeon(d: &DungeonDef, n: i32) -> Map {
                     place(&mut m, g, at);
                 }
             }
+            (EntKind::Trigger { .. }, None) => {
+                // No room to guard the doors of: a ring round the end that cannot be
+                // stepped over (every tile two steps from it, and those nearer).
+                let from_end = flood(&m, end);
+                let ring: Vec<(i32, i32)> = open.iter().copied().filter(|&(x, y)| (x, y) != end && (1..=2).contains(&from_end[(y * w + x) as usize]) && walkable(m.tile(x, y))).collect();
+                for at in ring {
+                    place(&mut m, g, at);
+                }
+                if end_free {
+                    place(&mut m, g, end);
+                }
+            }
             _ => {
                 let at = if end_free {
                     end

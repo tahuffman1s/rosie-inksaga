@@ -14,6 +14,8 @@ use std::rc::Rc;
 
 pub struct Walk {
     pub ending: Option<i32>,
+    /// Every ending that was reached.
+    pub endings: BTreeSet<i32>,
     /// Stage of every quest that was begun.
     pub quests: BTreeMap<String, i32>,
     pub maps: BTreeSet<String>,
@@ -61,13 +63,28 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
     known.insert(g.map_id().to_string());
     let mut sweeps = 0;
     let mut quiet = 0;
-    while sweeps < max_sweeps && g.ended().is_none() && quiet < 3 {
+    let mut endings: BTreeSet<i32> = BTreeSet::new();
+    // An ending is noted, and the walk goes on for the others.
+    fn note(g: &mut Game, endings: &mut BTreeSet<i32>) {
+        if let Some(n) = g.ended() {
+            endings.insert(n);
+            g.debug_reopen();
+        }
+    }
+    while sweeps < max_sweeps && endings.len() < 3 && quiet < 4 {
         sweeps += 1;
-        let before = (g.save.vars.clone(), g.save.items.clone(), known.len(), g.save.heroes.len());
-        for map in known.clone() {
-            if g.ended().is_some() {
-                break;
+        // Who walks changes from sweep to sweep: some scenes want a certain companion.
+        let all: Vec<String> = g.save.heroes.iter().map(|h| h.id.clone()).filter(|h| h != "wren").collect();
+        if all.len() > 3 {
+            let mut party = vec!["wren".to_string()];
+            for k in 0..3 {
+                party.push(all[(sweeps + k) % all.len()].clone());
             }
+            g.save.party = party;
+        }
+        let before = (g.save.vars.clone(), g.save.items.clone(), known.len(), g.save.heroes.len(), endings.len());
+        for map in known.clone() {
+            note(&mut g, &mut endings);
             g.debug_go(&map, "0,0");
             settle(&mut g, &mut asked);
             if g.map_id() != map {
@@ -89,9 +106,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
             }
             let ents = g.debug_ents();
             for (x, y, kind, what) in ents {
-                if g.ended().is_some() {
-                    break;
-                }
+                note(&mut g, &mut endings);
                 match kind {
                     "warp" | "thin" => {
                         if what == "@world" {
@@ -118,7 +133,7 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
                 }
             }
         }
-        let after = (g.save.vars.clone(), g.save.items.clone(), known.len(), g.save.heroes.len());
+        let after = (g.save.vars.clone(), g.save.items.clone(), known.len(), g.save.heroes.len(), endings.len());
         // Variables that only count visits do not make a sweep new.
         if before == after {
             quiet += 1;
@@ -127,7 +142,8 @@ pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
         }
     }
     let quests = db.quests.keys().filter_map(|q| Some((q.clone(), g.save.var(&format!("q.{q}")))).filter(|(_, s)| *s > 0)).collect();
-    Walk { vars: g.save.vars.clone(), ending: g.ended(), quests, maps: known, heroes: g.save.heroes.iter().map(|h| h.id.clone()).collect(), sweeps, log }
+    note(&mut g, &mut endings);
+    Walk { vars: g.save.vars.clone(), ending: endings.iter().next().copied(), endings, quests, maps: known, heroes: g.save.heroes.iter().map(|h| h.id.clone()).collect(), sweeps, log }
 }
 
 fn map_is_verso(db: &Db, map: &str) -> bool {
