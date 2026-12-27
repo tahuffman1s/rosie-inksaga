@@ -1,0 +1,79 @@
+# Places of the fall writer: Highcalder's last night on the Recto, and the Verso.
+
+[place fal_coach]
+name = The Royal Coach
+world = recto
+page = 6 4
+at = 11 10
+map = fal_bunting
+entry = A
+icon = camp
+if = q.mq07 >= 10 and q.mq07 < 40
+
+[place fal_wellgate]
+name = Candlewick Green
+world = recto
+page = 6 4
+at = 12 6
+map = fal_oldwell
+entry = E
+icon = stone
+if = q.mq07 >= 80
+
+[place vrs_wellfoot]
+name = The Well-foot
+world = verso
+page = 6 4
+at = 4 7
+map = vrs_wellfoot
+entry = A
+icon = stone
+road = lamptown
+
+[place lamptown]
+name = Lamptown
+world = verso
+page = 6 4
+at = 10 7
+map = vrs_lamptown
+entry = A
+icon = camp
+road = asterane unsent_archive
+
+[place asterane]
+name = Asterane-Beneath
+world = verso
+page = 6 5
+at = 9 7
+map = ast_city
+entry = A
+icon = city
+road = deep_margin
+
+[place unsent_archive]
+name = The Archive of Unsent Letters
+world = verso
+page = 3 5
+at = 8 7
+map = vrs_archive_1
+entry = <
+icon = ruin
+road = vrs_forty
+
+[place deep_margin]
+name = The Deep Margin
+world = verso
+page = 6 8
+at = 8 7
+map = vrs_margin_gate
+entry = A
+icon = cave
+
+[place vrs_forty]
+name = The Forty Houses
+world = verso
+page = 2 8
+at = 8 5
+map = vrs_forty
+entry = A
+icon = village

@@ -1,0 +1,208 @@
+# The Marginals' dens, the Lamplit Order's guild hall, and two small places of the companions' quests.
+
+[map gld_den_hcl]
+name = Loose Leaves, Bookbinder (the back room)
+theme = house
+kind = interior
+encounters = -
+level = 8
+dark = 1
+enter = gld_enter_den_hcl
+A = warp hcl_city M on +
+I = npc gld_ibid
+N = npc gld_passim
+M = npc gld_maud_den
+V = sign "A jam jar of violets on the table. Fresh this morning. Thieves like a nice table."
+C = chest smoke_bomb 2
+F = npc gld_fingers
+grid:
+#################
+#kkk#kkkk#x.u.xx#
+#...............#
+#.I.........C...#
+#ccc.....q......#
+#.......qmq.....#
+#........V......#
+#.|..........|..#
+#...............#
+#.q.....F.....b.#
+#.mm..........b.#
+#.q...........N.#
+#...............#
+#.M.............#
+#######A#########
+
+[script gld_enter_den_hcl]
+script:
+  set gld_den 1
+
+[map gld_den_zah]
+name = Under the Night Bazaar
+theme = cave
+kind = interior
+encounters = -
+level = 14
+dark = 1
+enter = gld_enter_den_zah
+A = warp zah_city M on +
+O = npc gld_opcit
+N = npc gld_passim
+V = sign "A brass cup of violets on a rug, a thousand miles from the nearest hedgerow. Somebody waters them."
+C = chest eyewash 2
+D = npc gld_dalila
+B = npc cmp_bookseller
+grid:
+#################
+#x.u#jjj#kk#p.p.#
+#...............#
+#.....O.....C...#
+#...____........#
+#...____....B...#
+#...__V_........#
+#.|.____.....|..#
+#...............#
+#.q...........u.#
+#.mm...D......x.#
+#.q.............#
+#..........N....#
+#...............#
+#######A#########
+
+[script gld_enter_den_zah]
+script:
+  set gld_den 2
+
+[map gld_den_psb]
+name = The Net-loft
+theme = house
+kind = interior
+encounters = -
+level = 20
+dark = 1
+enter = gld_enter_den_psb
+A = warp psb_city M on +
+S = npc gld_sal
+N = npc gld_passim
+V = sign "Violets in a chipped rum mug. Sal says she doesn't know who brings them. Sal is lying, but only about knowing."
+L = rub tom_clue_letters
+D = warp gld_vault_1 < on d if q.gld_t07 >= 10
+E = sign "A trapdoor, nailed shut and painted to look like floor. Not very well."
+C = chest frost_flask 2
+K = npc gld_keel
+B = npc cmp_pawnbroker
+grid:
+#################
+#u.x.u#kkk#x.xx.#
+#..............L#
+#.S.........C...#
+#ccc............#
+#........q......#
+#.......qmq.....#
+#.|......V...|..#
+#...............#
+#.B..........K..#
+#.mm............#
+#.............E.#
+#...N.........D.#
+#...............#
+#######A#########
+
+[script gld_enter_den_psb]
+script:
+  set gld_den 3
+
+[map gld_lamplit]
+name = The Lamplit Order: Guild Hall
+theme = library
+kind = interior
+encounters = -
+level = 8
+dark = 0
+A = warp hcl_city G on +
+O = npc gld_ottoline
+B = npc gld_benedick
+P = npc gld_pim
+S = npc gld_stationer
+R = rub gld_practice_stone
+Q = sign "The Register of Glyphs. Thirty columns. Twenty-nine headings. The thirtieth is ruled and left empty, and has been since about the year 900."
+H = sign "A portrait wall: every Archmagister since the founding, each holding a lamp."
+T = npc gld_tutor
+E = sign "The Index of Works Not to Be Consulted. It is chained shut. The chain has been oiled recently."
+grid:
+#################
+#kkkk#H.h.#kkkkE#
+#...............#
+#.k..O.......B..#
+#.k.ccc.........#
+#...............#
+#.Q.....:::...q.#
+#.|.....:::..mm.#
+#...P...:::...q.#
+#.......:::.....#
+#.q.....:::..|..#
+#.mm.T..:::.....#
+#.q.....:::..S..#
+#R......:::.ccc.#
+#########A#######
+
+[map cmp_harrowby_bridge]
+name = Harrow's Ford
+theme = village
+kind = field
+world = cmp_harrowby
+encounters = -
+level = 12
+dark = 0
+A = mark
+T = trigger cmp_bridge_scene on =
+R = rub cmp_bridge_rub on =
+S = sign "HARROW'S FORD, 1 FURLONG. Somebody has leaned the post back upright, many times. It points across the river at nothing."
+G = sign "Twelve flat stones in a row on the bank, where twelve people once sat like wet washing. Nobody set them out. People sat, and the stones stayed warm, and moss has never taken."
+C = chest salve 2
+grid:
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%::%%%%%%%%%
+%%%.,.::.,.%%%%%%
+t.....::.......%t
+~~~~~~==~~~~~~~~~
+~~~~~~R=~~~~~~~~~
+~~~~~~TT~~~~~~~~~
+......::.........
+..C...::.....G...
+t.....::....S...t
+t..,..:::::..,..t
+tt........:....tt
+tt........A....tt
+ttt.......:...ttt
+
+[map cmp_gallery_nine]
+name = Gallery Nine
+theme = mine
+kind = field
+world = cmp_gallery
+encounters = -
+level = 15
+dark = 1
+A = mark
+T = trigger cmp_gallery_scene
+S = sign "GALLERY NINE. CLOSED BY ORDER OF THE MOOT. 62 YEARS WITHOUT A COLLAPSE. Someone has chiselled out the 62 and left the socket empty."
+G = sign "A stack of slabs, sixty of them, each a writ of grievance, each neatly served on a mountain that did not reply. The bottom ones have moss."
+R = rub cmp_gallery_rub
+C = chest draught 2
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^ooo...ooo^^^^
+^^^o....R....o^^^
+^^^...........^^^
+^^o...........o^^
+^^.....zzz.....^^
+^^....z...z....^^
+^^.............^^
+^^^....TTT....^^^
+^^^^...:::...^^^^
+^^^^^G.:::.C^^^^^
+^^^^^^.:::.^^^^^^
+^^^^^^S:::^^^^^^^
+^^^^^^^:A:^^^^^^^
+^^^^^^^:::^^^^^^^

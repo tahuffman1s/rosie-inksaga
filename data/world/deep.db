@@ -1,0 +1,33 @@
+# The Deepholds of Brannoch: places on the atlas. Owner: the deep writer.
+
+[place cinderfoot]
+name = Cinderfoot
+world = recto
+page = 8 3
+at = 7 8
+map = cdf_town
+entry = A
+icon = town
+road = highcalder cinder_mines gravenhold
+
+[place cinder_mines]
+name = The Cinderfoot Mines
+world = recto
+page = 9 3
+at = 6 7
+map = dph_mines_1
+entry = <
+icon = cave
+road = cinderfoot
+if = brakka_joined
+
+[place gravenhold]
+name = Gravenhold
+world = recto
+page = 10 2
+at = 6 9
+map = grv_city
+entry = A
+icon = city
+road = cinderfoot
+if = grv_gate_open

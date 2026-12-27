@@ -1,0 +1,72 @@
+# Hollowmere. Generated from the writer's layout script; edit with care (rows must stay 34 wide).
+
+[map hlm_village]
+name = Hollowmere
+theme = village
+kind = town
+world = hollowmere
+encounters = -
+level = 1
+A = mark
+K = mark on :
+N = mark
+H = warp hlm_home B on +
+S = warp hlm_store B on +
+M = warp hlm_mill B on +
+P = warp hlm_pell B on +
+F = warp hlm_fenner B on +
+E = warp hlm_moot B on +
+1 = trigger hlm_lamp1
+2 = trigger hlm_lamp2
+3 = trigger hlm_lamp3
+W = trigger hlm_well
+G = trigger hlm_garden
+Y = trigger hlm_copse on ,
+X = trigger hlm_leave on :
+T = trigger hlm_tobin_door on +
+O = npc hlm_osric if !osric_taken and !hlm_night and q.mq00 < 80
+8 = npc hlm_osric_night if hlm_night
+5 = npc hlm_dele if hlm_night
+6 = npc hlm_acolyte if hlm_night
+R = npc hlm_reeve if !hlm_night
+C = npc hlm_pip if !hlm_night
+J = npc hlm_ames if !hlm_night
+I = npc hlm_fenner_field if !hlm_night
+B = npc hlm_miller if !hlm_night
+Q = npc hlm_button if !hlm_button_home
+D = npc hlm_button_pip if hlm_button_home == 2
+9 = npc hlm_hen if !hlm_night
+U = rub hlm_rub_grave
+Z = chest tincture 2
+4 = sign "The Mill Road. Brindleford, a day east. Highcalder, three beyond. Mind the boar."
+grid:
+tttttttttttttttttttttttttttttttttt
+t..t.tt.tt...t...tt...,tt..t.t"~tt
+t.,.......,...,..............."~tt
+tt.rrrrr..rrrrr...**.......*.."~tt
+t..rrrrr..rrrrr.,...l.....R..l"~tt
+ttf#vHv#f*#vSv#l....1...tt...2"~tt
+tt..:::::::::::::::::::.tt..*."~tt
+tt......:......,...*..:65.6..."~tt
+t.ffffff:ffffff.......:O...J.."~tt
+t.f""""":"""""f.,...D.:8..WwW."~tt
+t.f""""":"""""fttt.C.N:.l..W.."~tt
+t,f""""":"""""f.t....*:.3...rrr~tt
+ttf""""":"""""f...9...:.....#T#~tt
+ttffffff.ffffff.......:,.....Q"~tt
+t....,..*I...........*:....,,..~tt
+t.......,........fffffff.rrrrrZ~tt
+tt..,.......rrrr.f*"*""f.rrrrr.~tt
+t.rrrr.rrrr.rrrr.f"""*"f.rrrrr.~tt
+t*rrrr.rrrr.rrrr.f"""""f.#vMv#.~tt
+t.#P##y#F##y#E##lfffGfff...:...~tt
+t..:....:..,.:.....,:.:.B..:...~tt
+tt:::::::::::::::::::::::::K:A:=X:
+t.......,......,...,,,..:...4..~tt
+tt.fff.fffff.....ttttttt,tttttt~tt
+t..f.g.g.g.f.tt..tttttttYtttttt~tt
+t..f.......f..t..ttttt,*,,,tttt~tt
+tt.fg.g.gUgf.*...ttttt,,,,otttt~tt
+tt.fffffffff.....tttttttttttttt~tt
+tt.ttt..,..,...t..ttt..tt..tt..~tt
+tttttttttttttttttttttttttttttttttt

@@ -1,0 +1,83 @@
+# The Sunken Library (the Reading) and the Undertext beneath it.
+
+[dungeon fen_lib]
+name = The Sunken Library
+theme = library
+gen = rooms
+floors = 3
+size = 3 2
+level = 21
+encounters = enc_fen_lib
+seed = 606
+dark = 1
+world = sunken_library
+down = fen_under_1 <
+f1 = trigger fen_lib_s1 once
+f1 = chest draught 2
+f1 = rub fen_rub_1
+f1 = chest gold 300
+f1 = chest antidote 3
+f2 = trigger fen_lib_s2 once
+f2 = chest fen_ticket
+f2 = chest robe_7
+f2 = rub fen_rub_2
+f2 = chest ink_flask 2
+f3 = trigger fen_lib_s3 once
+f3 = npc fen_seventeen
+f3 = chest seed_wit
+f3 = chest phoenix_quill
+f3 = chest gold 450
+
+[dungeon fen_under]
+name = The Undertext
+theme = ruin
+gen = rooms
+floors = 3
+size = 3 2
+level = 24
+encounters = enc_fen_under
+seed = 2114
+dark = 2
+up = fen_lib_3 >
+f1 = trigger fen_und_s1 once
+f1 = chest sword_7
+f1 = rub fen_rub_3
+f1 = chest panacea 2
+f2 = trigger fen_und_s2 once
+f2 = chest seed_ink
+f2 = chest gold 600
+f2 = chest heavy_7
+f2 = chest light_7
+f3 = trigger fen_boss
+f3 = npc fen_lampdesk
+f3 = chest sovereign_remedy
+f3 = chest staff_7
+
+[encounters enc_fen_lib]
+rate = 75
+group = 4 drowned_page drowned_page
+group = 3 ghost_scribe drowned_page
+group = 3 will_o_lantern bog_wisp
+group = 2 marsh_lurker
+group = 2 ghost_scribe ghost_scribe
+group = 2 drowned_page drowned_page bog_wisp
+group = 1 marsh_lurker drowned_page drowned_page
+
+[encounters enc_fen_under]
+rate = 80
+group = 4 regret regret
+group = 3 asteranean_sentinel ghost_scribe
+group = 3 regret ghost_scribe drowned_page
+group = 2 mire_hydra
+group = 2 asteranean_sentinel regret
+group = 2 regret regret regret
+group = 1 asteranean_sentinel asteranean_sentinel
+
+[encounters enc_fen_heronry]
+rate = 70
+group = 4 giant_heron
+group = 3 toad_knight bog_wisp
+group = 2 bog_mother
+group = 2 marsh_lurker marsh_lurker
+group = 2 bog_wisp bog_wisp bog_wisp
+group = 1 giant_heron toad_knight

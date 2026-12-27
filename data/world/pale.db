@@ -1,0 +1,272 @@
+# The Pale: places, shops, things, encounters and the main quest of Quires 9 and 10.
+
+[place lastlight]
+name = Lastlight
+world = recto
+page = 5 1
+at = 8 8
+map = lst_town
+entry = A
+icon = town
+road = greywatch white_road
+
+[place white_road]
+name = The White Road
+world = recto
+page = 6 1
+at = 7 7
+map = pal_road_1
+entry = <
+icon = ruin
+road = ashen_monastery
+if = q.mq09 >= 20
+
+[place ashen_monastery]
+name = The Ashen Monastery
+world = recto
+page = 7 1
+at = 8 6
+map = asm_monastery
+entry = A
+icon = abbey
+if = pal_road_walked
+
+[place frozen_sentence]
+name = The Frozen Sentence
+world = recto
+page = 8 0
+at = 6 9
+map = pal_sentence_1
+entry = <
+icon = cave
+if = q.mq09 >= 60
+
+[place colophon]
+name = Mount Colophon
+world = recto
+page = 6 0
+at = 8 8
+map = col_a_1
+entry = <
+icon = peak
+if = pal_way_open
+
+# ---------------------------------------------------------------- shops
+
+[shop lst_general]
+name = Ash's Necessaries
+items = travel_bread salve draught ink_vial ink_flask smelling_salts phoenix_quill antidote eyewash lozenge strong_tea burn_balm panacea camp_kit frost_flask fire_flask smoke_bomb
+
+[shop lst_arms]
+name = Vann and Vann: Edges
+items = sword_8 sword_9 knife_8 knife_9 staff_8 staff_9 bow_8 bow_9 maul_8 maul_9
+
+[shop lst_armour]
+name = Vann and Vann: Plate and Cloth
+items = heavy_8 heavy_9 light_8 light_9 robe_8 robe_9 rime_ward blank_ward wakeful_pin
+
+[shop asm_stores]
+name = The Guest-master's Cupboard
+items = well_water draught ink_flask panacea phoenix_quill dusk_ward blank_ward clear_lens
+
+[shop col_sutler]
+name = Tam Ash and Mule
+items = draught sovereign_remedy ink_flask well_water phoenix_quill panacea camp_kit strong_tea smelling_salts
+
+# ---------------------------------------------------------------- things
+
+[item pal_ash_wick]
+name = Wick of Ash
+kind = key
+price = 0
+desc = Braided by the monks from the ash of read lists. It burns white and will not blow out.
+
+[item pal_word_i]
+name = Frozen Word: "I"
+kind = key
+price = 0
+desc = One letter in a block of ice the size of a loaf. It is very cold and slightly embarrassed.
+
+[item pal_word_am]
+name = Frozen Word: "am"
+kind = key
+price = 0
+desc = Two letters in ice. Whoever began this sentence got this far before stopping.
+
+[item pal_word_sorry]
+name = Frozen Word: "sorry"
+kind = key
+price = 0
+desc = Five letters in old blue ice. The hand is not human. There are five other hands' thumbprints in the frost.
+
+[item lst_letter_amity]
+name = Letter for Sister Amity
+kind = key
+price = 0
+desc = The return address is a white rectangle. The hand is a young man's.
+
+[item lst_letter_hroda]
+name = Letter for H. Vann
+kind = key
+price = 0
+desc = Thick, with something flat and metal inside. From nobody, at nowhere.
+
+[item lst_letter_whoever]
+name = Letter "To Whoever Remembers"
+kind = key
+price = 0
+desc = No name on the front. Dorcas Penn has carried it in her apron for six years.
+
+[item lst_collar]
+name = A Dog's Collar
+kind = key
+price = 0
+desc = Old leather. The brass tag has been polished so often the name is nearly gone: MERIT.
+
+[item col_token_spoon]
+name = Berta's Spoon
+kind = key
+price = 0
+desc = A horn spoon worn thin on one side. "For the cairn. Everybody that ever sat at my table used it."
+
+[item col_token_wick]
+name = Henna's Lamp-end
+kind = key
+price = 0
+desc = An inch of spent wick from the Lamp of Lastlight. It smells of every night it got through.
+
+[item col_token_stake]
+name = Ines's Survey Stake
+kind = key
+price = 0
+desc = Notched for a boundary that is not there any more. "Put it where the map stops."
+
+[item col_token_tag]
+name = A Blank Beard-tag
+kind = key
+price = 0
+desc = Stamped metal with nothing on it. A Dvarrin oath whose law was erased. Somebody still kept it.
+
+[item col_ribbon]
+name = A Child's Hair-ribbon
+kind = key
+price = 0
+desc = Blue once. Tied round a stone at the cairn on Colophon, in a careful scholar's knot.
+
+[item asm_page]
+name = The Warm Page
+kind = key
+price = 0
+desc = Your page from the true list. No name at the head of it. Still warm, as if someone had only just lifted the pen.
+
+[item asm_ash_lamp]
+name = Lamp of Ash
+kind = charm
+res = 12
+resist = blank
+price = 0
+desc = A monk's lantern with a wick of read lists. The white stays a little further off.
+
+[item lst_merit_whistle]
+name = Garrick's Whistle
+kind = charm
+spd = 6
+price = 0
+desc = Bone, two notes. Something that was nearly nothing came back for it once.
+
+[item pal_gloss]
+name = Gloss's Lexicon of Stopped Words
+kind = charm
+mag = 10
+res = 6
+price = 0
+desc = Every sentence in it ends early. Reading it teaches a mage where to put the weight.
+
+# ----------------------------------------------------------- encounters
+
+[encounters enc_pal_road]
+rate = 70
+group = 4 pale_stalker pale_stalker
+group = 4 rime_wight rime_wight snow_blot
+group = 3 hollow_monk rime_wight
+group = 3 white_thing
+group = 3 blank_elemental snow_blot snow_blot
+group = 2 redactor_paladin redactor_hierophant
+group = 2 pale_stalker pale_stalker pale_stalker
+group = 1 erasure
+
+[encounters enc_asm_under]
+rate = 75
+group = 4 hollow_monk hollow_monk
+group = 4 hollow_monk rime_wight rime_wight
+group = 3 redactor_hierophant hollow_monk
+group = 3 blank_elemental blank_elemental
+group = 2 redactor_paladin redactor_paladin
+group = 2 erasure hollow_monk
+group = 1 redactor_hierophant redactor_paladin redactor_paladin
+
+[encounters enc_pal_sentence]
+rate = 80
+group = 4 frozen_word frozen_word
+group = 4 frost_wyrm
+group = 3 frozen_word rime_wight rime_wight
+group = 3 white_thing white_thing
+group = 3 blank_elemental frozen_word
+group = 2 erasure erasure
+group = 2 frost_wyrm frozen_word
+group = 1 white_thing blank_elemental blank_elemental
+
+[encounters enc_col_a]
+rate = 80
+group = 4 white_knight errata_shade
+group = 4 last_line last_line
+group = 3 proof_reader white_knight
+group = 3 errata_shade errata_shade
+group = 2 unwritten_beast
+group = 2 white_knight white_knight last_line
+
+[encounters enc_col_b]
+rate = 85
+group = 4 last_line last_line proof_reader
+group = 4 unwritten_beast
+group = 3 page_golem proof_reader
+group = 3 errata_shade errata_shade white_knight
+group = 2 page_golem page_golem
+group = 2 unwritten_beast last_line last_line
+group = 1 blank_seraph
+
+[encounters enc_col_c]
+rate = 90
+group = 4 blank_seraph last_line
+group = 4 page_golem proof_reader proof_reader
+group = 3 unwritten_beast unwritten_beast
+group = 3 blank_seraph blank_seraph
+group = 2 page_golem page_golem errata_shade
+group = 2 white_knight white_knight proof_reader last_line
+
+# ---------------------------------------------------------- main quests
+
+[quest mq09]
+name = Lastlight
+kind = main
+region = The Pale
+level = 38
+stage 10 = Lastlight, the last town before the white. Someone is holding it together at the Long Hearth, the great hall on the north street.
+stage 20 = Cross the White Road, east of Lastlight, to the Ashen Monastery. The monks keep the true list of the erased; nobody can march on Colophon blind.
+stage 30 = The Ashen Monastery. Find Abbot Ferrun in the Hall of Recital.
+stage 40 = Brother Sallow is in the undercroft, bleaching the true list a name at a time. The stair is in the low building west of the graves. Stop him.
+stage 50 = Sallow is done. The true list lies beyond: read what the monks have kept.
+stage 60 = You know where you came from. Ferrun is in the Hall of Recital above. One thing still bars the foot of Mount Colophon.
+stage 70 = The Frozen Sentence, north-east of the monastery: a glacier of unfinished words. The White Thing lairs at its heart, across the only way to the mountain.
+stage 90 = The White Thing is gone and the way to Colophon is open. Go back to Lastlight. The company is gathering at its fire, west of the south gate, for one night before the mountain.
+[quest mq10]
+name = Colophon
+kind = main
+region = Mount Colophon
+level = 45
+stage 10 = Mount Colophon stands north of the White Road, where the map ends. Climb it.
+stage 20 = The first camp. The mountain is replaying every place you have been, in white. Keep climbing.
+stage 30 = The second camp, under the summit. Rest. Say what needs saying. The Last Page is above.
+stage 40 = The Last Page. Vael is waiting at the top of it, crowned, with the pen in his hand.
+stage 50 = Vael has put down the pen. The Crown has not come down. Face what is rising into it.
+stage 60 = The Crown fits only you. Go up to it and choose: let it stand, write it again, or let both sides be read.

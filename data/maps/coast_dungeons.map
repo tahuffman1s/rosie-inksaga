@@ -1,0 +1,137 @@
+# The dungeons of the coast and the isles (generated floors).
+
+[dungeon isl_lantern]
+name = Lantern Rock
+theme = keep
+gen = rooms
+floors = 5
+size = 2 2
+level = 19
+encounters = isl_enc_lantern
+seed = 512
+dark = 1
+world = lantern_rock
+f1 = sign "LANTERN ROCK LIGHT. Keeper: J. Harrow. Visitors welcome between tides. (Below, scratched with a nail: NOT WELCOME. GO BACK. J.H.)"
+f1 = chest salve 2
+f2 = chest light_5 1
+f2 = rub isl_rub_lantern_log
+f3 = trigger isl_lantern_keeper_scene once
+f3 = chest ink_flask 2
+f3 = chest gold 220
+f4 = chest storm_ward 1
+f4 = chest seed_will 1
+f5 = npc isl_lantern_hag if !isl_hag_dead
+f5 = chest bow_6 1
+
+[dungeon gul_cove]
+name = Tallow Cove
+theme = cave
+gen = cave
+floors = 3
+size = 2 2
+level = 18
+encounters = gul_enc_cove
+seed = 77
+dark = 1
+world = gul_tallow_cove
+f1 = chest smoke_bomb 3
+f1 = chest gold 150
+f2 = chest knife_5 1
+f2 = rub gul_rub_cove_tally
+f3 = npc gul_smuggler_chief
+f3 = chest seed_haste 1
+f3 = chest gold 300
+
+[dungeon psb_drowned]
+name = The Drowned Quarter
+theme = ruin
+gen = rooms
+floors = 4
+size = 3 2
+level = 20
+encounters = psb_enc_drowned
+seed = 1141
+dark = 1
+up = psb_city D
+f1 = sign "CORDWAINERS' LANE. The street-name is carved; the street is under four feet of harbour."
+f1 = chest salve 3
+f1 = chest gold 180
+f2 = trigger psb_drowned_ambush once
+f2 = chest robe_5 1
+f2 = npc psb_drowned_squatter
+f3 = rub psb_rub_drowned_wall
+f3 = chest seed_guard 1
+f3 = chest psb_marked_deck 1
+f4 = npc psb_drowned_verger
+f4 = chest heavy_6 1
+f4 = chest gold 400
+
+[dungeon isl_undersong]
+name = The Undersong
+theme = seacave
+gen = cave
+floors = 4
+size = 3 2
+level = 23
+encounters = isl_enc_undersong
+seed = 303
+dark = 2
+up = isl_merrow Z
+f1 = chest draught 2
+f1 = chest isl_singing_shell 2
+f2 = rub isl_rub_undersong
+f2 = chest rime_ward 1
+f2 = chest gold 350
+f3 = chest isl_daughters_bell 1
+f3 = chest seed_ink 1
+f3 = sign "The ribs of a small ship, upside down in the cave roof where some old tide left her. On the transom, in flaking gilt: BLOT'S DAUGHTER."
+f4 = npc isl_hollow_siren if !isl_siren_dead
+f4 = chest isl_coral_rod 1
+f4 = chest panacea 2
+
+[dungeon isl_teeth]
+name = The Wrecker's Teeth
+theme = keep
+gen = rooms
+floors = 5
+size = 3 2
+level = 23
+encounters = isl_enc_teeth
+seed = 813
+dark = 1
+up = isl_teeth_landing Z
+down = isl_teeth_court A
+f1 = sign "AUDIENCES WITH THE ADMIRAL: straight on and up. If you arrive, you had an appointment."
+f1 = chest draught 2
+f1 = chest fire_flask 3
+f2 = chest isl_gunners_coat 1
+f2 = npc isl_teeth_prisoner
+f2 = chest gold 400
+f3 = trigger isl_teeth_bosun_scene once
+f3 = chest knife_7 1
+f3 = chest phoenix_quill 1
+f4 = rub isl_rub_teeth_figurehead
+f4 = chest seed_might 1
+f4 = chest ink_flask 3
+f5 = npc isl_teeth_doorman
+f5 = chest isl_wreckers_lantern 1
+f5 = chest sovereign_remedy 1
+
+[dungeon isl_wreck]
+name = The Sovereign Remedy
+theme = ship
+gen = rooms
+floors = 3
+size = 2 2
+level = 22
+encounters = isl_enc_wreck
+seed = 1143
+dark = 1
+world = isl_wreck
+f1 = chest draught 1
+f1 = chest gold 260
+f2 = chest maul_6 1
+f2 = rub isl_rub_wreck_log
+f3 = npc isl_wreck_purser
+f3 = chest draught 2
+f3 = chest seed_life 1

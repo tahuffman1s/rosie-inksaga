@@ -1,0 +1,269 @@
+# Gullsworth, a fishing town under a dark lighthouse.
+
+[map gul_town]
+name = Gullsworth
+theme = coastfield
+kind = town
+world = gullsworth
+encounters = -
+level = 18
+A = mark
+B = npc gul_net_mender
+C = npc gul_dog on : if !gul_dog_home
+D = npc gul_fisher_hob on =
+E = npc gul_goodwife
+F = npc gul_child_tansy
+G = npc gul_prentice
+H = npc gul_wreck_watch on =
+J = npc gul_stranger
+K = npc gul_old_marget
+M = npc gul_gardener
+P = sign "GULLSWORTH. Catch landed here pays the Sable tithe. The light is OUT. Mind the Rock."
+Q = npc gul_chicken
+R = sign "OKORO & NO SONS, Shipwrights. Hulls mended, masts stepped, opinions free."
+T = npc gul_fisher_wyn on =
+X = chest seed_luck 1
+1 = warp gul_h1 A on +
+2 = warp gul_h2 A on +
+3 = warp gul_h3 A on +
+4 = warp gul_h4 A on +
+I = warp gul_inn A on +
+N = warp gul_chapel A on +
+S = warp gul_store A on +
+W = warp gul_yard A on +
+grid:
+tttttttttttt:tttttttttttttt~~~~~~~
+t...........:............._~~~~~~~
+t.rrrrr.....A.rrrrrr.rrrr._~~~~~~~
+t.rrrrr.....:.rrrrrr.rrrr._~~~~~~~
+t.rrrrr.....:.rrrrrr.#N##._~~~~~~~
+t.#v1v#...K.:.#vIv##..:..._~~~~~~~
+t...:::::::::::::::::::..._~~~~~~~
+t...:.......:B..........P._~~~~~~~
+t...:.rrrrr.:rrrrr......_~~~###~~~
+t.ty:.rrrrr.:rrrrr..w..._~~#=|=#~~
+t...:.rrrrr.:rrrrr......_=====D=~~
+t.*.:.#vSv#.:#v2v#...l.._~~~~~~~~~
+t...:...:.l.:..:.......%_~~~~~~~~~
+::::::::::::::::::::::C::~~~~~~~~~
+t..J:.......:.....E....._~~~~~~~~~
+t...:.rrrrr.:rrrrr....x._~~~~~~~~~
+t.t.:.rrrrr.:rrrrr......_=====T=~~
+t...:.rrrrr.:rrrrr....u._~~~~~~~~~
+t...:.#v3v#.:#v4v#......_~~~~~~~~~
+t.y.:...:...:..:........_~~~~~~~~~
+t...:...:F..:..:.....G_~~~~~~~~~~~
+t...:::::::::::::::::._~~~~~~~~~~~
+t...........:R.rrrrrrrr~~~~~~~~~~~
+t.t*.fffffff:..rrrrrrrr~~z#z#~~~~~
+t....f"""""f:..#v#v#vW#~~#==z~~~~~
+t....f""M"".:........:_===H===~~~~
+t....f"""""f::::::::::_~==~~~~~~~~
+tX...fffffff........Q._~~~~~~~~~~~
+t....................._~~~~~~~~~~~
+ttttttttttttttttttttttt~~~~~~~~~~~
+
+[map gul_inn]
+name = The Net & Needle
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town I on +
+B = npc gul_innkeeper
+C = npc gul_inn_keeper_light
+D = npc gul_inn_fisher
+E = chest antidote 2
+grid:
+#################
+#################
+#################
+#################
+###b.b.b#k.kk.###
+###.....+..B..###
+###b.b.E#.ccc.###
+#########.....###
+###C.m.....m.D###
+###..q.....q..###
+########A########
+#################
+#################
+#################
+#################
+
+[map gul_store]
+name = Pask's Chandlery
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town S on +
+B = npc gul_shop_pask
+C = npc gul_pask_son
+D = npc gul_dog_home_npc if gul_dog_home == 1
+grid:
+#################
+#################
+#################
+#################
+#################
+####kk.uu.jjx####
+####....B....####
+####.cccc....####
+####.D.....C.####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map gul_chapel]
+name = The Net-Loft Chapel
+theme = abbey
+kind = interior
+encounters = -
+A = warp gul_town N on +
+B = npc gul_sister_ebb
+C = npc gul_mourner
+D = rub gul_rub_drowned_list
+grid:
+#################
+#################
+#################
+#################
+#################
+#####l..a..l#####
+#####...B...#####
+#####q.q.q.q#####
+#####.......#####
+#####C.....D#####
+########A########
+#################
+#################
+#################
+#################
+
+[map gul_h1]
+name = The keeper's cottage
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town 1 on +
+B = npc gul_keeper_wife
+C = npc gul_keeper_boy
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.b.h.k#####
+#####.......#####
+#####.B.m..C#####
+#####...q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map gul_h2]
+name = A fisher's house
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town 2 on +
+B = npc gul_granfer_tull
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b..h..u#####
+#####.......#####
+#####.m.B...#####
+#####.q....p#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map gul_h3]
+name = A tidy house
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town 3 on +
+B = npc gul_twin_ada
+C = npc gul_twin_ida
+grid:
+#################
+#################
+#################
+#################
+#################
+#####k.h..bb#####
+#####.......#####
+#####.B..m.C#####
+#####....q..#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map gul_h4]
+name = A shuttered house
+theme = house
+kind = interior
+encounters = -
+A = warp gul_town 4 on +
+B = npc gul_tallow_man
+C = chest smoke_bomb 2
+grid:
+#################
+#################
+#################
+#################
+#################
+#####x.x.k.u#####
+#####.......#####
+#####B..m..C#####
+#####...q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map gul_yard]
+name = Okoro's Yard
+theme = forge
+kind = interior
+encounters = -
+A = warp gul_town W on +
+B = npc gul_okoro
+C = npc gul_yard_caulker
+D = sign "A half-model of a sloop, the name painted very small on the stern: MARGINAL GAINS. Somebody loved this boat. Somebody also hit a rock with it."
+grid:
+#################
+#################
+#################
+#################
+###n.x.u.k.xx.###
+###...........###
+###.zzz.B..n..###
+###.zzz.......###
+###.......C.D.###
+###h..........###
+########A########
+#################
+#################
+#################
+#################
+

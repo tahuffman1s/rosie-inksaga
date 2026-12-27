@@ -1,0 +1,192 @@
+# Highcalder before the fall: the city, King's Hill, the Low Wards.
+
+[map hcl_city]
+name = Highcalder
+theme = city
+kind = town
+world = highcalder
+encounters = -
+level = 6
+enter = hcl_enter
+A = mark on :
+U = warp hcl_hill A on d
+V = warp hcl_wards A on d
+N = warp hcl_ath_lobby B on +
+G = warp gld_lamplit A on +
+L = warp gld_lodge_hcl A on +
+M = warp gld_den_hcl A on +
+I = warp hcl_inn B on +
+O = warp hcl_lampers B on +
+H = warp hcl_carto B on +
+C = warp hcl_chandler B on +
+S = warp hcl_general B on +
+W = warp hcl_armoury B on +
+P = warp hcl_apoth B on +
+Y = npc hcl_gate_serjeant on + if !corwin_joined
+J = npc hcl_gate_guard
+T = sign "The Lanternmarket. Founded 412. Weights and measures by the Crown; opinions free."
+E = sign "South Gate. Brindleford and the west, by the High Road. Carts keep left."
+1 = npc hcl_stall_fish
+2 = npc hcl_stall_books
+3 = npc hcl_stall_spice
+4 = npc hcl_stall_tinker
+5 = npc hcl_maud
+6 = npc hcl_crier
+7 = npc hcl_goodwife
+8 = npc hcl_urchin
+9 = npc hcl_student_a
+0 = npc hcl_student_b
+D = npc hcl_gardener
+F = npc hcl_horse
+R = npc hcl_lookout
+K = npc hcl_beggar
+B = npc hcl_bard
+Q = npc hcl_sylvar_herbwife
+X = npc hcl_watchman
+Z = chest ink_vial 2
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^........,...............U...*.................*..^
+^*rrrrrrrrr.....,........:...,..,...rrrrrrr.rrrrr.^
+^.rrrrrrrrr.rrrr......,..:..........rrrrrrr.rrrrr.^
+^,rrrrrrrrr.rrrr.........:..........rrrrrrr.rrrrr.^
+^.rrrrrrrrr.rrrr.........:.,...,.,.l#v#I#v#s#vLv#.^
+^.#v|vNv|v#.#G##.........:*....*,......:......:,..^
+^.....:......:....,......:.............:..,..,:...^
+^..:::::::::::::::::::::::::::::::::::::::::::::..^
+^.l....9...l..........*..:..,................,..Z.^
+^..*i*.,.*i*...tt..l___________l....rrrrr..rrrrr..^
+^..*..w.....0...t.._cc______cc__..ttrrrrr..rrrrr..^
+^...y.y.y.y........__1_7____2___..,.#vOv#uu#vHv#..^
+^....D.........,.X.________6____.Q....:......:....^
+^.:::::::::::::::::_____________:::::::::::::::::.^
+^..................___l__w__l___.............,....^
+^.....*....*......T__3_______4__..,...............^
+^..rrrrr..rrrrr...._cc____8_xx__....rrrrr..rrrrr..^
+^..rrrrr..rrrrr....____*5*______....rrrrr..rrrrr..^
+^..rrrrr..rrrrr....l___***_____l....rrrrr..rrrrr..^
+^,.#vCv#u.#vSv#x.........:.......,..#vWv#n.#vPv#,.^
+^....:...*..:............:......E.....:......:.,..^
+^V::::::::::::::::::::::::::::::::::::::::::::::..^
+^........................:.................rrrr...^
+^...ffff.fff....l.....B.*:.K,.....l.....R..rrrr,..^
+^...f.F..F.f..,.........J:.....,..........u#M##z,.^
+^...ffffffff,..,.........::::::::::::::::::::::...^
+^^^^^^^^^^^^^^^^^^^^^^^^^Y^^^^^^^^^^^^^^^^^^^^^^^^^
+tttttttttttttttttttttt.l.A.l.tttttttttttttttttttttt
+tttttttttttttttttttttt...:...tttttttttttttttttttttt
+
+[map hcl_hill]
+name = King's Hill
+theme = city
+kind = town
+encounters = -
+level = 6
+A = warp hcl_city U on d
+K = warp hcl_keep_hall B on +
+P = warp hcl_temple B on +
+N = warp hcl_noble B on +
+H = warp hcl_pryce_house B on + if pryce_exposed
+1 = npc hcl_keep_guard on _
+2 = npc hcl_keep_halberd on : if q.mq01 < 60
+3 = npc hcl_petitioner on _
+4 = npc hcl_royal_gardener
+5 = npc hcl_knight_drill on _
+6 = npc hcl_squire on _
+7 = npc hcl_acolyte_sun
+8 = npc hcl_pryce_footman if !pryce_exposed
+8 = npc hcl_seal_guard if pryce_exposed
+9 = npc hcl_lady_stroll
+0 = npc hcl_old_soldier
+Z = chest seed_wit
+R = rub hcl_rub_kings
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^.......^rrrr^rrrrr^rrrr^........^
+^.*y*y*.^rrrr^rrrrr^rrrr^.fffffff^
+^.~~~~,.^rrrr^rrrrr^rrrr^.f_____f^
+^.~~~~*.^rrrrrrrrrrrrrrr^.f_|_|_f^
+^.~~~~..^rrrrrrrrrrrrrrr^.f_____f^
+^.*****.^rrrrrrrrrrrrrrr^.f_5___f^
+^.......^rrrrrrrrrrrrrrr^.f_____f^
+^y*y*y*.^#v#v#v|K|v#v#v#^.f___6_f^
+^....t...*.____121____....f_____f^
+^..4..*....__i__:__i__*...f_____f^
+^.t.......,_____:_____....fff.fff^
+^Z,.....*.._l_3_:___l_.......:...^
+^.........._____:_____.*.....:...^
+^....*........,.:............:...^
+^...............:...........,:...^
+^...............:............:..*^
+^.rrrrrrr.......:..rrrrr..rrrrrr.^
+^.rrrrrrr.......:..rrrrr..rrrrrr.^
+^.rrrrrrr.7.....:,.rrrrr..rrrrrr.^
+^.rrrrrrr.*....,:.y#vNv#.y#vHv##.^
+^l#v#P#v#l....,.:....:......:8.*.^
+^....:.......,..:....:.....*::...^
+^..::::::::::::::::::::::::::::.,^
+^.....:....,....:................^
+^.ffff.ffff.0...:....,9..........^
+^.fg.g.g.gf.....:.,.*i*..tt...,..^
+^.f.....R.f.,t..:.,..........*...^
+^.fffffffff.....A.....,....,..*..^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[map hcl_wards]
+name = The Low Wards
+theme = city
+kind = town
+encounters = -
+level = 6
+A = warp hcl_city V on d
+C = warp hcl_low_tamsin B on +
+D = warp hcl_low_kerr B on +
+E = warp hcl_low_wash B on +
+F = warp hcl_low_odalys B on +
+J = warp hcl_low_jory B on +
+1 = npc hcl_w_ratcatcher
+2 = npc hcl_w_girl
+3 = npc hcl_w_docker
+4 = npc hcl_w_cat
+5 = npc hcl_w_wellwife
+G = trigger hcl_oldwell
+6 = trigger hcl_dark1
+7 = trigger hcl_dark2
+8 = trigger hcl_dark3
+9 = trigger hcl_dark4
+R = rub hcl_rub_row
+Z = chest gold 120
+0 = npc hcl_w_drunk
+K = sign "An iron grate over the Under-Calder. Something below breathes out, slowly, like a sleeper."
+S = mark
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^.............,..........,,......^
+^..rrrr..rrrrr...rrrr...rrrrr,...^
+^..rrrr..rrrrr...rrrr...rrrrr....^
+^..rrrr..rrrrr,ffrrrr...rrrrr...,^
+^,.#C##u.#vDv#.x.#E##.u.#vFv#,z..^
+^,..:......:......:.......:......^
+^.::::::::::::::::::::::::::::::A^
+^..,....:...,.....,..,..:........^
+^......,:..,..1.....2,.,:...3....^
+^....4.,:...x...,.......:.....l..^
+^.......:....,..........:......,.^
+^~~~~~~~=~~~~~~~~~~~~~~~=~~~~~~~~^
+^~~~~~~~=~~~~~~~~~~~~~~~=~~~~~~~~^
+^.....,,:.....,.........:......,,^
+^......,:...............:....,.,.^
+^..::::::::::::::::::::::........^
+^.K.,...:...,.,.........:........^
+^.......:..rrrrr..######+#######.^
+^.......:..rrrrr..#.l6.........#,^
+^..,y.l.:.,#vJv#..##########.###.^
+^....w.S:....:....#.......z....#.^
+^...5G..::::::....#.........7l.#,^
+^...,::::.........###.##########.^
+^.z....,,.,....,..#l8.........Z#.^
+^....,...,....xx..#............#.^
+^..tt....,0.......#R...u....9l.#.^
+^.........,.....,.##############.^
+^..,..,.........,................^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

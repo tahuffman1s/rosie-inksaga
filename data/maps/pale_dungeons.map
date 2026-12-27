@@ -1,0 +1,148 @@
+# The dungeons of the Pale and of Mount Colophon (generated floors).
+
+[dungeon pal_road]
+name = The White Road
+theme = pale
+gen = grove
+floors = 4
+size = 3 2
+level = 40
+encounters = enc_pal_road
+seed = 9001
+dark = 0
+world = white_road
+down = asm_monastery A
+f1 = rub pal_rub_milestone
+f1 = chest draught 2
+f1 = chest gold 600
+f2 = trigger pal_road_ambush once
+f2 = chest pal_ash_wick
+f2 = chest seed_haste
+f3 = npc pal_dog if q.pal_hunt >= 10 and !pal_dog_done
+f3 = chest knife_10
+f3 = rub pal_rub_cart
+f3 = chest phoenix_quill
+f4 = trigger pal_road_toll once
+f4 = chest blank_ward
+f4 = chest ink_flask 3
+
+[dungeon asm_under]
+name = The Undercroft of Lists
+theme = abbey
+gen = rooms
+floors = 3
+size = 2 2
+level = 42
+encounters = enc_asm_under
+seed = 9017
+dark = 1
+up = asm_monastery U
+down = asm_list A
+f1 = npc asm_hollow_brother
+f1 = chest draught 2
+f1 = rub asm_rub_shelfmark
+f2 = trigger asm_under_voice once
+f2 = chest staff_10
+f2 = chest seed_ink
+f2 = chest gold 800
+f3 = trigger asm_sallow once
+f3 = chest robe_10
+f3 = chest panacea 2
+
+[dungeon pal_sentence]
+name = The Frozen Sentence
+theme = ice
+gen = cave
+floors = 5
+size = 3 2
+level = 44
+encounters = enc_pal_sentence
+seed = 9044
+dark = 1
+world = frozen_sentence
+f1 = trigger pal_fs_gate once
+f1 = chest frost_flask 3
+f1 = rub pal_rub_capital
+f2 = chest pal_word_i
+f2 = chest draught 3
+f2 = trigger pal_fs_clause once
+f3 = chest pal_word_am
+f3 = chest bow_10
+f3 = rub pal_rub_comma
+f4 = chest pal_word_sorry
+f4 = chest light_10
+f4 = chest seed_life
+f4 = trigger pal_fs_camp once
+f5 = trigger pal_white_thing once
+f5 = chest maul_10
+f5 = chest sovereign_remedy
+
+[dungeon col_a]
+name = Mount Colophon: the Title Leaves
+theme = colophon
+gen = rooms
+floors = 4
+size = 2 2
+level = 46
+encounters = enc_col_a
+seed = 1001
+dark = 0
+world = colophon
+down = col_camp1 A
+f1 = trigger col_echo_1 once
+f1 = chest draught 3
+f1 = rub col_rub_halftitle
+f2 = trigger col_echo_2 once
+f2 = chest seed_guard
+f2 = chest gold 1200
+f3 = trigger col_echo_3 once
+f3 = chest heavy_10
+f3 = chest ink_flask 3
+f4 = trigger col_echo_4 once
+f4 = chest seed_might
+f4 = chest phoenix_quill 2
+
+[dungeon col_b]
+name = Mount Colophon: the Body of the Text
+theme = colophon
+gen = maze
+floors = 4
+size = 2 2
+level = 49
+encounters = enc_col_b
+seed = 1002
+dark = 0
+up = col_camp1 B
+down = col_camp2 A
+f1 = trigger col_echo_5 once
+f1 = chest sovereign_remedy
+f1 = chest seed_wit
+f2 = trigger col_echo_6 once
+f2 = chest sword_10
+f2 = rub col_rub_footnote
+f3 = trigger col_echo_7 once
+f3 = chest draught 4
+f3 = chest seed_will
+f4 = trigger col_echo_8 once
+f4 = chest gold 2000
+f4 = chest panacea 2
+
+[dungeon col_c]
+name = Mount Colophon: the End-papers
+theme = colophon
+gen = cave
+floors = 2
+size = 3 2
+level = 52
+encounters = enc_col_c
+seed = 1003
+dark = 0
+up = col_camp2 B
+down = col_last_page A
+f1 = trigger col_echo_9 once
+f1 = chest sovereign_remedy 2
+f1 = chest seed_life
+f1 = rub col_rub_errata
+f2 = trigger col_echo_10 once
+f2 = chest phoenix_quill 3
+f2 = chest seed_ink

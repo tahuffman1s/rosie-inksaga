@@ -1,0 +1,434 @@
+# Guilds, companions, Old Tom, superbosses: places, things, shops, encounter tables.
+
+# ---------------------------------------------------------------- places
+
+[place gld_deep_barrow]
+name = The King's Barrow
+world = recto
+page = 4 3
+at = 5 9
+map = gld_barrow_1
+entry = <
+icon = ruin
+
+[place gld_undercroft]
+name = The Erratum Undercroft
+world = recto
+page = 7 3
+at = 6 8
+map = gld_undercroft_1
+entry = <
+icon = ruin
+
+[place gld_spillway]
+name = The Old Spillway
+world = recto
+page = 7 4
+at = 10 5
+map = gld_cistern_1
+entry = <
+icon = cave
+
+[place gld_glasswell]
+name = Glasswell
+world = recto
+page = 4 8
+at = 8 6
+map = gld_glasswell_1
+entry = <
+icon = cave
+
+[place gld_inkmill]
+name = The Sootwater Ink Mill
+world = recto
+page = 9 6
+at = 6 6
+map = gld_inkmill_1
+entry = <
+icon = tower
+
+[place gld_holt]
+name = Harrow Holt
+world = recto
+page = 1 5
+at = 9 6
+map = gld_holt_1
+entry = <
+icon = forest
+
+[place cmp_harrowby]
+name = A Ford in the North March
+world = recto
+page = 4 2
+at = 9 8
+map = cmp_harrowby_bridge
+entry = A
+icon = ruin
+if = cmp_ford_known
+
+[place cmp_gallery]
+name = Gallery Nine
+world = recto
+page = 10 3
+at = 5 8
+map = cmp_gallery_nine
+entry = A
+icon = cave
+
+[place gld_cairn]
+name = The First Giant's Cairn
+world = recto
+page = 11 1
+at = 8 8
+map = gld_cairn_1
+entry = <
+icon = stone
+road = cmp_gallery
+
+[place gld_spire]
+name = The Proofreader's Study
+world = recto
+page = 9 1
+at = 8 7
+map = gld_study_1
+entry = <
+icon = tower
+if = crown_taken
+
+# ---------------------------------------------------------------- things
+
+[item gld_token]
+name = Lodge Token
+kind = key
+price = 0
+desc = A brass disc on a thong, stamped with a boot and a road. Yours has your name on it. Check now and then.
+
+[item gld_voss_token]
+name = Voss's Token
+kind = key
+price = 0
+desc = A Lodge token, the thong bitten through. ANSEL VOSS, and a notch for every year: eleven.
+
+[item gld_voss_letter]
+name = An Unread Letter
+kind = key
+price = 0
+desc = Sealed. It stopped struggling when the wights fell. Addressed to "Mother, at the Lodge".
+
+[item gld_honey]
+name = Crock of Heart-oak Honey
+kind = key
+price = 0
+desc = Thick, dark, and of professional interest to bears.
+
+[item gld_slate]
+name = Notice of Weregild
+kind = key
+price = 0
+desc = A slate the size of a door. "TO THE TROLL, OF NO FIXED CAVERN." It must be served by hand.
+
+[item gld_company_token]
+name = Company Token
+kind = charm
+price = 0
+hp = 40
+lck = 6
+def = 4
+desc = Five worn tokens on one thong, and a sixth of oak. Bram's company walks with whoever wears it.
+
+[item gld_barrow_crown]
+name = Crown of the Barrow King
+kind = charm
+price = 0
+hp = 30
+def = 8
+res = 8
+resist = dusk
+desc = Green with age. It hums when the moon is full, like a man refusing to be told the ending.
+
+[item gld_rubbing_blank]
+name = Rubbing of a Scraped Stone
+kind = key
+price = 0
+desc = Charcoal on rag paper. Where the stone was scraped clean, a figure of eight shows through anyway.
+
+[item gld_clear_lumen]
+name = Flask of Clear Lumen
+kind = key
+price = 0
+desc = Lumen with the black gone out of it. It looks like water and weighs like grief.
+
+[item gld_register_seal]
+name = Registrar's Seal
+kind = charm
+price = 0
+mag = 5
+mp = 15
+desc = A lamp in a ring. It certifies that the bearer's glyphs have been inspected and found legible.
+
+[item gld_spill_phial]
+name = Phial of the Spill
+kind = charm
+price = 0
+mag = 9
+mp = 40
+res = 6
+resist = blank
+desc = Nine centuries of the Order's crossings-out, a thimbleful. It has one very small eye. It seems content.
+
+[item gld_violet]
+name = Posy of Violets
+kind = use
+price = 2
+use = heal 25
+desc = Maud's. Tuppence. They do more good than they should.
+
+[item gld_poem]
+name = "Ode to an Unresponsive Moon"
+kind = key
+price = 0
+desc = Four hundred lines. The moon is compared to a cheese, a coin, a mother, and, unwisely, a turnip.
+
+[item gld_true_pound]
+name = The True Pound
+kind = key
+price = 0
+desc = The brass weight every scale on the coast is checked against. Heavier than it looks, as honesty is.
+
+[item gld_asterisk_pin]
+name = Asterisk Pin
+kind = charm
+price = 0
+spd = 8
+lck = 10
+desc = A small silver star. Or a small silver flower. Depends who is asking.
+
+[item cmp_harrowby_strap]
+name = Shield-strap of the Ford
+kind = charm
+price = 0
+def = 7
+hp = 30
+desc = Mended in three places by three different hands. It held a bridge once.
+
+[item cmp_book_one]
+name = "Elements of Glyphic Grammar"
+kind = key
+price = 0
+desc = A schoolbook. The margins are full of a small sharp hand arguing with the author, and winning.
+
+[item cmp_book_two]
+name = "The Calligarchs: A Flattering History"
+kind = key
+price = 0
+desc = The margins say NO eleven times in the first chapter. The sevens are crossed.
+
+[item cmp_book_three]
+name = "A Child's First Glyphs"
+kind = key
+price = 0
+desc = Big letters, bright pictures, and in the margin of page twelve, a note to someone who was nine.
+
+[item cmp_mothers_primer]
+name = Mother's Primer
+kind = charm
+price = 0
+mag = 6
+mp = 25
+res = 3
+desc = "A Child's First Glyphs", with two hands in the margin now. The second one talks faster.
+
+[item cmp_fenn_string]
+name = Fenn's Bowstring
+kind = charm
+price = 0
+atk = 4
+spd = 6
+lck = 4
+desc = Gut, human-made, a hundred and fifty years old and still true. He waxed it every night.
+
+[item cmp_writ]
+name = Writ of Grievance
+kind = key
+price = 0
+desc = IRONVOW v. MOUNT BRANNOCH, sixty-first filing. It weighs as much as a small child and is better behaved.
+
+[item cmp_settlement_tag]
+name = Settlement Tag
+kind = charm
+price = 0
+atk = 6
+def = 5
+resist = stone
+desc = Stamped: SETTLED, BOTH PARTIES WRONGED. The other half is hammered into a mountain.
+
+[item cmp_tally]
+name = Eel-tally of No Village
+kind = key
+price = 0
+desc = A notched stick. Forty family marks down one side, each a different lily.
+
+[item cmp_lily_bell]
+name = Bell of the Lower Lilies
+kind = charm
+price = 0
+lck = 10
+spd = 5
+desc = A small bronze bell with a frog for a clapper. It was out being pawned on the day its village ended.
+
+[item cmp_button_collar]
+name = Button's Old Collar
+kind = charm
+price = 0
+res = 8
+hp = 30
+resist = blank
+desc = Chewed leather. The dog has a new one now, with an entry from an Asteranean encyclopaedia burnt into it: "DOG: sincere."
+
+[item tom_blank_token]
+name = Blank Token
+kind = key
+price = 0
+desc = A Lodge token rubbed smooth. Eleven notches... no. Nine. You were sure there was a name a moment ago.
+
+[item tom_cartwright_token]
+name = Cartwright's Token
+kind = charm
+price = 0
+lck = 9
+hp = 25
+spd = 3
+desc = THOMAS CARTWRIGHT, of Brindleford. Nine notches. The letters are faint, but they are letters.
+
+[item gld_giants_knuckle]
+name = The Giant's Knuckle
+kind = charm
+price = 0
+atk = 14
+hp = 90
+def = 6
+resist = stone
+desc = A stone the size of a fist, from a fist the size of a barn. First draft. Never corrected.
+
+[item gld_red_pencil]
+name = The Red Pencil
+kind = charm
+price = 0
+mag = 14
+mp = 50
+res = 8
+resist = blank
+desc = It has corrected a world. Worn behind the ear, it seems to feel you are at least a defensible choice.
+
+# ---------------------------------------------------------------- shops
+
+[shop gld_shop_lodge_a]
+name = Lodge Stores
+items = travel_bread tincture salve antidote camp_kit smoke_bomb spark_stone sword_2 knife_2 light_2 heavy_2
+
+[shop gld_shop_lodge_b]
+name = Lodge Stores
+items = travel_bread tincture salve draught ink_vial antidote eyewash camp_kit smoke_bomb sword_4 bow_4 maul_4 knife_4 heavy_4 light_4
+
+[shop gld_shop_lodge_c]
+name = Lodge Stores
+items = salve draught ink_vial ink_flask smelling_salts antidote burn_balm camp_kit fire_flask frost_flask sword_6 bow_6 maul_6 knife_6 heavy_6 light_6
+
+[shop gld_shop_lodge_d]
+name = Lodge Stores, What's Left
+items = draught sovereign_remedy ink_flask smelling_salts phoenix_quill panacea camp_kit frost_flask sword_9 bow_9 maul_9 knife_9 heavy_9 light_9
+
+[shop gld_shop_lamplit]
+name = The Order's Stationer
+items = ink_vial ink_flask lozenge eyewash strong_tea staff_2 staff_3 robe_2 robe_3 clear_lens
+
+[shop gld_shop_fence_hcl]
+name = Ibid's Shelf
+items = smoke_bomb antidote knife_2 knife_3 light_3 lucky_coin spark_stone
+
+[shop gld_shop_fence_zah]
+name = Op Cit's Rug
+items = smoke_bomb fire_flask eyewash knife_4 light_4 boots_swift wakeful_pin
+
+[shop gld_shop_fence_psb]
+name = Sal's Net-loft
+items = smoke_bomb frost_flask smelling_salts knife_6 light_6 lucky_coin iron_tongue
+
+# ---------------------------------------------------------------- encounters
+
+[encounters gld_enc_barrow]
+rate = 85
+group = 4 barrow_wight palimpsest_knight
+group = 3 unread_letter unread_letter grave_moth grave_moth
+group = 3 palimpsest_knight palimpsest_knight barrow_wight
+group = 2 drowned_sailor wreck_ghoul
+group = 2 ghost_scribe barrow_wight barrow_wight
+group = 1 regret regret
+
+[encounters gld_enc_undercroft]
+rate = 80
+group = 4 silverfish_swarm silverfish_swarm vellum_bat
+group = 3 bookwyrm_larva vellum_bat
+group = 3 unread_letter grave_moth
+group = 2 redactor_acolyte silverfish_swarm
+group = 1 redactor_acolyte redactor_acolyte
+
+[encounters gld_enc_glasswell]
+rate = 80
+group = 4 glass_serpent glass_serpent
+group = 3 ink_elemental tomb_scarab tomb_scarab
+group = 3 scroll_mimic dust_devil
+group = 2 sand_wraith glass_serpent
+group = 1 ink_elemental ink_elemental
+
+[encounters gld_enc_inkmill]
+rate = 85
+group = 4 leech_swarm leech_swarm drowned_sailor
+group = 3 drowned_page drowned_page
+group = 3 wreck_ghoul reef_crab
+group = 2 tide_elemental leech_swarm
+group = 2 ghost_scribe drowned_page
+
+[encounters gld_enc_cistern]
+rate = 90
+group = 4 sewer_blot sewer_blot
+group = 3 sewer_blot faded_citizen faded_citizen
+group = 3 ghost_scribe drowned_page drowned_page
+group = 2 censor_engine
+group = 2 blank_hound sewer_blot
+group = 1 redactor_eraser redactor_scraper
+
+[encounters gld_enc_holt]
+rate = 80
+group = 4 hollow_squirrel hollow_squirrel thornling
+group = 3 briar_stag thornling thornling
+group = 3 forgetful_bear
+group = 2 moss_troll path_wisp
+group = 2 root_serpent great_moth
+group = 1 memory_eater jar_thing
+
+[encounters gld_enc_vault]
+rate = 75
+group = 4 smuggler smuggler
+group = 3 press_ganger corsair
+group = 3 corsair_gunner smuggler
+group = 2 reef_crab reef_crab leech_swarm
+group = 1 press_ganger press_ganger
+
+[encounters gld_enc_cairn]
+rate = 85
+group = 4 unwritten_beast
+group = 3 page_golem last_line
+group = 3 white_knight errata_shade
+group = 2 frost_wyrm
+group = 2 unwritten_beast last_line last_line
+group = 1 page_golem page_golem
+
+[encounters gld_enc_study]
+rate = 90
+group = 4 proof_reader last_line
+group = 3 proof_reader proof_reader
+group = 3 errata_shade errata_shade last_line
+group = 2 blank_seraph
+group = 2 page_golem proof_reader
+group = 1 blank_seraph proof_reader proof_reader

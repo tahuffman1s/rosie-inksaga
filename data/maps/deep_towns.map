@@ -1,0 +1,677 @@
+# Cinderfoot and Gravenhold: the towns and their rooms. Written by tools of the deep writer;
+# edit freely by hand.
+
+[map cdf_town]
+name = Cinderfoot
+theme = village
+kind = town
+world = cinderfoot
+encounters = -
+level = 10
+enter = cdf_arrive
+A = mark
+I = warp cdf_inn A on +
+G = warp cdf_general A on +
+S = warp cdf_smithy A on +
+H = warp cdf_ricket A on +
+T = warp cdf_chapel A on +
+O = warp cdf_office A on +
+M = warp cdf_marrow A on +
+Y = warp cdf_tally A on +
+K = warp cdf_curio A on +
+N = warp cdf_gudrun A on +
+P = sign "THE GATE ROAD. Gravenhold: one mile, uphill, shut. Mind the catapult."
+Q = sign "CINDERFOOT MINES, east. The Company is not liable. The Company has checked."
+R = sign "South: the High Road and Highcalder. North: Cinderfoot. You are already here; our condolences."
+B = npc cdf_brakka if !brakka_joined
+C = npc cdf_loader
+D = npc cdf_wellwife
+E = npc cdf_child
+F = npc cdf_drunk
+J = npc cdf_carter
+L = npc cdf_watcher
+U = npc cdf_clerk
+V = npc cdf_marrow
+W = npc cdf_ricket
+X = npc cdf_gudrun
+Z = rub cdf_claim_stone on o
+1 = npc cdf_mourner
+2 = npc cdf_letter_girl
+3 = chest spark_stone 3
+4 = chest seed_guard
+5 = npc cdf_dog
+6 = npc cdf_miner
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^
+t^^^^.......,.^^^^^......::.....^^
+ttrrrrrrr................::Pfff.^^
+t.rrrrrrr..rrrrr..rrrrr..::..nn.^^
+t.rrrrrrr..rrrrr..rrrrr..::B.C.3^^
+t.#v#I#v#..v#G#v..##S#vn.::..oox^^
+t....:.......:......:.u..::.f.ff^^
+t..,.:F......:......:...l::.....^^
+t....::::::::::::::::::::::....,^^
+t.rrrrrl::.D..l....J.....::.rrrr^^
+t.rrrrr.::..w..E...,.....::.rrrr^^
+t.v#T#v.::.*.*...........::.#H#v^^
+t.g.::::::..*..,..,.....L:::::.^^^
+t.gg.%..::5..*...........::...,^^^
+t..1..,.::.............,.::....^^^
+tt......::...............::....^^^
+t.rrrrr.::.rrrr....rrrrr.::.rrrr^^
+t.rrrrr.::.rrrr....rrrrr.::.rrrr^^
+t.v#O#v.::.#M#v....v#K#v.::.#N#v^^
+t...:.s.::..:.ff.2...:...::..:..^^
+t.,.:..U::l.:V,......:..l::X.:..^^
+ttt.::::::::::::::::::::::::::::::
+t.......::.y....6...W...Q......:::
+t.rrrrrr::.-~~~-y..ooo..x..,....^^
+t.rrrrrr::.~~~~~...oo..ux.f===ff^^
+t.#v#Y#v:A..-~~-.......Z...o...o^^
+t....:::::R....,...........oo4oo^^
+ttt*....::.,...ttt..,......ttttt^^
+tttttttt::tttttttttttttttttttttt^^
+
+[map cdf_inn]
+name = The Slag and Lantern
+theme = hall
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town I on +
+D = npc cdf_innkeeper
+E = npc cdf_inn_miner
+F = npc cdf_inn_teamster
+G = npc cdf_inn_singer
+grid:
+#################
+#################
+#################
+###kk.h..ccc.u###
+###......_D_.u###
+###.m.q.._._..###
+###.E....___..###
+###.m.q......b###
+###....F..q..b###
+###.q.m.q.m..b###
+###.....G.....###
+########A########
+#################
+#################
+#################
+
+[map cdf_general]
+name = Odd's Sundries
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town G on +
+D = npc cdf_shopkeep
+E = npc cdf_shop_customer
+grid:
+#################
+#################
+#################
+#################
+####kkk.jj.pp####
+####.........####
+####.cccc..x.####
+####..D....x.####
+####.........####
+####.u.....E.####
+########A########
+#################
+#################
+#################
+#################
+
+[map cdf_smithy]
+name = Halloran and Daughter, Smiths
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town S on +
+D = npc cdf_smith
+E = npc cdf_smith_daughter
+F = chest fire_flask 2
+grid:
+#################
+#################
+#################
+#################
+####h.n..kk.x####
+####.........####
+####.D..ccc..####
+####.....E...####
+####.n.......####
+####.....u.F.####
+########A########
+#################
+#################
+#################
+#################
+
+[map cdf_ricket]
+name = Ricket's Shack
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town H on +
+D = npc cdf_ricket_wife
+E = chest tincture 2
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b..x.pp#####
+#####.......#####
+#####.m.q.D.#####
+#####.......#####
+#####u....E.#####
+#######A#########
+#################
+#################
+#################
+#################
+
+[map cdf_chapel]
+name = Chapel of the Binder
+theme = hall
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town T on +
+D = npc cdf_priest
+E = npc cdf_chapel_widow
+F = rub cdf_chapel_rub on _
+grid:
+#################
+#################
+#################
+#################
+####l..i.i..l####
+####....a....####
+####....D....####
+####.q.q.q.q.####
+####.q.q.q.q.####
+####.E.....F.####
+####.........####
+########A########
+#################
+#################
+#################
+
+[map cdf_office]
+name = The Cinderfoot Company, Assay and Accounts
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town O on +
+D = npc cdf_factor
+E = npc cdf_assayer
+grid:
+#################
+#################
+#################
+#################
+####kkk..kk.x####
+####.........####
+####.cccc....####
+####..D...m.q####
+####......E..####
+####.u.......####
+########A########
+#################
+#################
+#################
+#################
+
+[map cdf_marrow]
+name = Marrow's Cottage
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town M on +
+D = npc cdf_canary
+E = npc cdf_marrow_wife
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h..kp#####
+#####.......#####
+#####.m.q...#####
+#####.D...E.#####
+#####.......#####
+########A########
+#################
+#################
+#################
+#################
+
+[map cdf_tally]
+name = The Tally House
+theme = hall
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town Y on +
+D = npc cdf_steward
+E = npc cdf_tally_widow
+F = npc cdf_tally_old
+G = npc cdf_tally_young
+grid:
+#################
+#################
+#################
+###k.k.sss.k.k###
+###...........###
+###.mm.q.D.mm.###
+###.q.........###
+###.....E...F.###
+###.mm.....mm.###
+###.q...G...q.###
+###...........###
+########A########
+#################
+#################
+#################
+
+[map cdf_curio]
+name = Vesper Quill, Curiosities Bought
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town K on +
+D = npc cdf_curio_dealer
+E = chest old_coin 2
+grid:
+#################
+#################
+#################
+#################
+####jj.kk.ijj####
+####.........####
+####.ccccc...####
+####...D...x.####
+####.........####
+####.p.....E.####
+########A########
+#################
+#################
+#################
+#################
+
+[map cdf_gudrun]
+name = Halfshare's House
+theme = house
+kind = interior
+encounters = -
+floor = .
+A = warp cdf_town N on +
+D = npc cdf_gudrun_nephew
+E = rub cdf_third_chair on q
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.k.n.x#####
+#####.......#####
+#####.m.q.q.#####
+#####....q..#####
+#####.D...E.#####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_city]
+name = Gravenhold
+theme = dvarrin
+kind = town
+world = gravenhold
+encounters = -
+level = 12
+enter = grv_arrive
+A = mark
+B = warp dph_mines_4 > on d
+U = warp dph_underway_1 < on >
+L = warp gld_lodge_grv A on +
+D = warp grv_moot A on +
+I = warp grv_inn A on +
+G = warp grv_general A on +
+W = warp grv_arms A on +
+T = warp grv_tally A on +
+E = warp grv_echo A on +
+H = warp grv_hearth A on +
+Y = warp grv_tagsmith A on +
+C = warp grv_carto A on +
+P = sign "THE WALL OF LAW. First Statute: What is carved is so. Second Statute: What is not carved may still be so, but good luck proving it." on s
+Q = sign "Statute of Gates, clause nine: the Great Gate shall open or shut by vote of the Seven Hammers, four to carry. (A later hand has added, smaller: A WICKET IS NOT A GATE.)" on s
+R = rub grv_rub_debt on %
+X = rub grv_rub_oath on %
+V = rub grv_rub_anvil on %
+Z = chest seed_might
+1 = npc grv_seal_guard if q.mq03 < 60
+2 = npc grv_gatewarden
+3 = npc grv_ivar
+4 = npc grv_carver
+5 = npc grv_advocate
+6 = npc grv_hild
+7 = npc grv_apprentice
+8 = npc grv_charmer
+9 = npc grv_child
+0 = npc grv_crier
+F = npc grv_deepener
+J = npc grv_openhand
+M = npc grv_stranded
+N = npc grv_bench_elder
+O = npc grv_lampkeeper
+K = npc grv_porter
+S = npc grv_smith
+grid:
+###################################################
+###################################################
+##########################################U########
+##########################################1########
+#######################################.l.:.l.#####
+########################DDD############...:...#####
+#####################.i..:..i.#########...:...#####
+#####################....:....#########...:...#####
+####vTv##vEv#vHv##Yv#l...:...l#vC######|..:..|#####
+###:::::::::::::::::::::::::::::::::::::::::::::###
+###....l....l...............O.......K...........###
+####.###################.:.############..f..f...###
+####.###################.:.############.8.~~....###
+####.###################.:.############...~~....###
+####.###################.:.###################.####
+####.###################.:.#########h#h#h#h#h#.####
+####.###################.:.########l............l##
+####.###################.:.########.n.n.n.n.n.n..##
+####.###################.:.########..6...........##
+####.###################.:.########.n.n.n.n.n.n..##
+###P.%#R##Q#%#X#########.:.########..............##
+##....4....................0............S........##
+##............3.::::::::::::::::::...............##
+##........5...........9..........................##
+##.....N........########.:.########..............##
+##..|...|...|...########.:.########.n.n.n.V.n.n..##
+##l...qqq......l########.:.########........7.....##
+####.###################.:.########.n.n.n.n.n.n..##
+####.###################.:.########l............l##
+####.###################.:.###################.####
+####.###################.:.###################.####
+####.###################.:.###################.####
+####.###################.:.###################.####
+####.##############.l....:....l.##############.####
+####.##############..|...:...|..##############.####
+####.##vIv##vGv####......:......#####vLv###vWv.####
+#B,:::::::::::::::::F::::::::::::::::::::::::::::##
+##o.l......M....l.............J...l............l.##
+###################......:......###############..##
+###################..|...:...|..###############.Z##
+###################....i.:.i....###################
+########################.:.2#######################
+########################.A.########################
+########################.:.########################
+########################.:.########################
+
+[map grv_moot]
+name = The Moot Hall of Seven Hammers
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city D on +
+D = npc grv_dorrin
+1 = npc grv_hroda_seat if q.mq03 >= 50
+2 = npc grv_thrain_seat if q.mq03 >= 50
+3 = npc grv_skaldi
+4 = npc grv_ulf
+5 = npc grv_kettil
+6 = npc grv_bryndis_seat if q.mq03 >= 50
+7 = npc grv_moot_clerk
+8 = npc grv_moot_usher
+grid:
+#################
+#################
+##l..i..a..i..l##
+##...1..D..2...##
+##.3.........4.##
+##....:::::....##
+##.5..:___:..6.##
+##....:___:....##
+##.|..:::::..|.##
+##......:......##
+##.q.q..:..q.q.##
+##..7...:...8..##
+##.|....:....|.##
+#######AAA#######
+#################
+
+[map grv_inn]
+name = The Sworn Cup
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city I on +
+D = npc grv_innkeeper
+E = npc grv_inn_plaintiff
+F = npc grv_inn_witness
+G = npc grv_inn_bard
+grid:
+#################
+#################
+#################
+###uu.h..ccc.k###
+###......_D_..###
+###.m.q.._._.b###
+###.E....___.b###
+###.m.q......b###
+###.....F..G..###
+###.q.m.q.m.q.###
+###...........###
+########A########
+#################
+#################
+#################
+
+[map grv_general]
+name = Flint and Daughters, Necessaries
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city G on +
+D = npc grv_shopkeep
+E = npc grv_shop_gossip
+grid:
+#################
+#################
+#################
+#################
+####kk.jj.ppx####
+####.........####
+####.cccc....####
+####..D....u.####
+####.........####
+####.x...E...####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_arms]
+name = The Proving Hall
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city W on +
+D = npc grv_armourer
+E = npc grv_arms_prover
+F = chest stone_ward
+grid:
+#################
+#################
+#################
+#################
+####h.n.kk.n.####
+####.........####
+####.ccccc...####
+####...D...E.####
+####.........####
+####.x.i...F.####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_tally]
+name = The Tally-Hall of the Hammer of Tallies
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city T on +
+D = npc grv_hroda if q.mq03 < 50
+E = npc grv_tally_clerk
+grid:
+#################
+#################
+#################
+#################
+####kkk.i.kkk####
+####.........####
+####..cccc...####
+####....D....####
+####.........####
+####.E.....x.####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_echo]
+name = The Echo Hall
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city E on +
+D = npc grv_thrain if q.mq03 < 50
+E = npc grv_echo_pupil
+F = rub grv_echo_rub on _
+grid:
+#################
+#################
+#################
+#################
+####kk|...|kk####
+####.........####
+####k...D...k####
+####....m....####
+####k..q.q..k####
+####.E.......####
+####.......F.####
+########A########
+#################
+#################
+#################
+
+[map grv_hearth]
+name = Coalbraid Hearth
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city H on +
+D = npc grv_bryndis if q.mq03 < 50
+E = npc grv_grandson
+F = npc grv_hearth_cat
+grid:
+#################
+#################
+#################
+#################
+####b.b.h.kpp####
+####.........####
+####.m.q.....####
+####.q..D....####
+####.......E.####
+####.F.......####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_tagsmith]
+name = Oddny Stampwell, Tagsmith
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city Y on +
+D = npc grv_tagsmith
+E = npc grv_tag_customer
+grid:
+#################
+#################
+#################
+#################
+#################
+#####n.k.h.n#####
+#####.......#####
+#####.ccc...#####
+#####..D..E.#####
+#####.......#####
+########A########
+#################
+#################
+#################
+#################
+
+[map grv_carto]
+name = Survey of the Deep Roads
+theme = dvarrin
+kind = interior
+encounters = -
+floor = .
+A = warp grv_city C on +
+D = npc grv_surveyor
+E = chest camp_kit
+grid:
+#################
+#################
+#################
+#################
+#################
+#####kk.m.kk#####
+#####.......#####
+#####.m.D...#####
+#####.....E.#####
+#####.x.....#####
+########A########
+#################
+#################
+#################
+#################

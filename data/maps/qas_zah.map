@@ -1,0 +1,473 @@
+# Zahirat, the City of Ten Thousand Scrolls: the city and its interiors.
+
+[map zah_city]
+name = Zahirat
+theme = desert_city
+kind = town
+world = zahirat
+encounters = -
+level = 14
+enter = zah_enter
+A = mark on :
+P = warp zah_palace D on + if has_writ
+B = warp zah_bureau D on +
+Q = warp zah_fines D on +
+R = warp zah_arena D on +
+I = warp zah_inn D on +
+L = warp gld_lodge_zah A on +
+S = warp zah_store D on +
+W = warp zah_arms D on +
+Y = warp zah_library D on +
+V = warp zah_scriv D on +
+K = warp zah_mirza D on +
+T = warp zah_temple D on +
+Z = warp zah_tent D on +
+M = warp gld_den_zah A on +
+H = warp zah_widow D on +
+J = warp zah_poet D on +
+C = npc zah_captain
+D = npc zah_palace_guard
+E = npc zah_petitioner
+F = npc zah_bookmaker
+G = npc zah_tout
+N = npc zah_poet on _
+O = npc zah_porter on _
+U = npc zah_child on _
+X = npc zah_serrak_trader
+0 = npc zah_inkseller on _
+1 = npc zah_spicer on _
+2 = npc zah_curio on _
+3 = npc zah_teaseller on _
+4 = npc zah_bookfence on _
+5 = sign "THE GREAT LIBRARY OF ZAHIRAT. Open to all who can read this. Silence is requested; fines are certain."
+6 = sign "THE FIRST CALLIGARCH. His maxim, cut beneath: FIRST THE LAMP. THEN THE EYE. THEN THE HAND. Light it, read it, and only then sign it."
+7 = rub zah_rub_wall
+8 = chest seed_wit
+9 = sign "THE NIGHT BAZAAR. Trading by licence of the Bureau of Seals. Haggling is permitted between the hours of dusk and dawn, and is practised at all others."
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^..................^rrrrrrrrrrr^.....^^^^^^^^^^^..^
+^.^rrrrrrr^........^rrrrrrrrrrr^.....^rrrrrrrrr^..^
+^.rrrrrrrrr.rrrr...^rrrrrrrrrrr^...t.^rrrrrrrrr^..^
+^.rrrrrrrrr.rrrr...^rrrrrrrrrrr^.....^rrrrrrrrr^.t^
+^.##v#B#v##.#Q##...^rrrrrrrrrrr^.....^rrrrrrrrr^..^
+^....s:............^#v#|#P#|#v#^...y.^^^^^^^^^^^..^
+^.ffff:.fff..l......|....:D...|......^^#|#R#|#^^..^
+^.....:........*..t*i*...:...*i*t.......l.:.l.....^
+^t....:..qqq......*t**.l.:.l.**t*...x...G.:...F.x.^
+^..y..:...E...t...~~~~...:...~~~~...u.....:...cc..^
+^.....:...........~~~~...:...~~~~......s..:.......^
+^t....:::::::::::ffffffl.:.lffffff........:....t..^
+^...............:::::::::::::::::::::::::::.......^
+^.y.............:.................:...............^
+^.......t.......:.^rrrrrrrrrrrrr^.:...............^
+^.rrrrrrr.rrrrr.:.^rrrrrrrrrrrrr^.:.rrrrrr.rrrrrr.^
+^.rrrrrrr.rrrrr.:.^rrrrrrrrrrrrr^.:.rrrrrr.rrrrrr.^
+^.rrrrrrr.rrrrr.:.^rrrrrrrrrrrrr^.:.rrrrrr.rrrrrr.^
+^.#v#I#v#.##L##.:.^#v#|#|Y|#|#v#^.:.##V#v#.#v#K##.^
+^..s.:...l..:.s.:..5.__O_:____....:...:.s.l...:.p.^
+^.C..:......:...:.t..____:____..t.:...:.......:...^
+::A::::::::::::::::::::::::::::::::::::::::::::::::
+^l......:......u....l_________l...:......:......X.^
+^.rrrrrr:rrrrrrr..i._____-__U__.i.:..^rrr^rrr^....^
+^.rrrrrr:rrrrrrr....____-w-____...:t.rrrrrrrrr.t..^
+^.rrrrrr:rrrrrrr....___N_-_____...:..rrrrrrrrr..g.^
+^.##S#v#:#v#W#v#....l_q__:__q_l...:..#v#|T|#v#...g^
+^...:::::::::.n..........:........:.*....:....*.g.^
+^t.....9:................:........:...............^
+^^^^^^^^+^^^^^^^^......l.:.l......::::::::........^
+^.l____________l..rrrrr..:..rrrrr........:........^
+^._rrr__rrr_rrr_..rrrrr..:..rrrrr...t****:*****t..^
+^._c0cx_c1c_c2c_..rrrrr..:..rrrrr...*****:******..^
+^.p________j___u..##H##..:..##J##...**~~~==~~~**..^
+^.______l_______....:....:....:.....**~~~==~~~**.y^
+^._rrr_rrr______::::::::::::::::::::**~~~==~~~**..^
+^._c3c_c4c_rrrr_.........:..........**~~~==~~~**..^
+^._________rrrr_..t~~~t..:.fffff....**~~~==~~~**..^
+^.l________rrrr_..~~~~~*.:.f"8"f....*****:******..^
+^.____j____#Z##_..t~~~*..:.f"""f....t****:*****t..^
+^rrr_____x_____l.........:.ff+ff.........:........^
+^#M#xux..................:......y......l*i*l....7.^
+^.................y.....l:l........y......6......t^
+^^^^^^^^^^^^^^^^^^^^^^^^^:^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[map zah_palace]
+name = The Hall of the Unblotted
+theme = hall
+kind = interior
+D = warp zah_city P on +
+N = npc zah_nasrin on : if q.mq04 < 70 or q.mq04 >= 80
+S = npc zah_sallow on _ if q.mq04 < 40
+H = npc zah_hashim
+G = npc zah_throne_guard
+U = npc zah_underscribe
+C = npc zah_courtier
+T = trigger zah_throne_scene on : if q.mq04 == 20
+grid:
+########v########
+#|_____:N:_____|#
+#l___S_:::_____l#
+#|_____:::_____|#
+#......:::......#
+#|.H...:::...G.|#
+#......:::......#
+#|.....:::.....|#
+#..q...:::...q..#
+#|.U...:::...C.|#
+#####|#TTT#|#####
+#l.....:::.....l#
+#i.....:::.....i#
+#......:::......#
+########D########
+
+[map zah_library]
+name = The Great Library
+theme = library
+kind = interior
+enter = zah_lib_enter
+D = warp zah_city Y on +
+Y = npc zah_yusra
+C = npc zah_reader
+O = npc zah_copyist
+R = npc zah_registrar
+G = npc zah_parviz
+M = npc zah_mirza
+E = chest ink_flask 2
+S = warp qas_stacks_1 < on > if q.mq04 >= 30
+grid:
+#################
+#kkkk#kk.kk#kkkk#
+#....#..Y..#....#
+#.mq........qm.##
+#....#.....#....#
+#kk.kk.....kk.kk#
+#...............#
+#.C.....c.....O.#
+#......cRc......#
+#kk.kk.....kk.kk#
+#.......:.......#
+#S#.mq..:..qm.#E#
+#.#G....:.....#.#
+#.......:...M...#
+########D########
+
+[map zah_lib_fire]
+name = The Great Library, burning
+theme = library
+kind = interior
+dark = 1
+D = warp zah_city Y on +
+S = npc zah_sallow_fire
+A = mark on :
+grid:
+#################
+#kkzk#kk%kk#kzkk#
+#..l.#..S..#.l..#
+#.z...........z.#
+#....#.....#....#
+#%%.kk..l..kk.zk#
+#...............#
+#.l.....z.....l.#
+#......z.z......#
+#kz.kk.....kk.%%#
+#.......:.......#
+#.#.z...:...z.#.#
+#.#.....:..l..#.#
+#...l...A.......#
+########D########
+
+[map zah_inn]
+name = The Folded Page
+theme = house
+kind = interior
+D = warp zah_city I on +
+I = npc zah_innkeeper
+G = npc zah_merchant_guest
+F = npc zah_old_fighter
+E = chest salve 2
+grid:
+#################
+#################
+#################
+#################
+#######v#v#######
+#b.b.#.....#h..E#
+#....+..m..+..q.#
+#b.b.#.qmq.#....#
+######.....###+##
+#u.......G......#
+#ccc.c...mq.....#
+#.I..c..........#
+#....c...mq..F..#
+#jj.............#
+########D########
+
+[map zah_store]
+name = Daoud's Necessaries
+theme = house
+kind = interior
+D = warp zah_city S on +
+K = npc zah_storekeeper
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####kk.jj.kkk####
+####.........####
+####cccc.....####
+####.K.c..x..####
+####...c..u..####
+####.........####
+########D########
+
+[map zah_arms]
+name = The Tempered Line
+theme = forge
+kind = interior
+D = warp zah_city W on +
+S = npc zah_smith
+A = npc zah_armourer
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+###n.h..#kk.kk###
+###.....#.....###
+###.S...+..A..###
+###ccc..#cc.cc###
+###.....#.....###
+###..x.....u..###
+########D########
+
+[map zah_scriv]
+name = Inks, Nibs and Sundry Authorities
+theme = house
+kind = interior
+D = warp zah_city V on +
+V = npc zah_scrivener
+P = npc zah_apprentice
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#######v#v#######
+###kkk.....jjj###
+###....V......###
+###..ccccc....###
+###...........###
+###.......mq..###
+###.p.....P...###
+########D########
+
+[map zah_bureau]
+name = The Bureau of Seals
+theme = hall
+kind = interior
+D = warp zah_city B on +
+1 = npc zah_clerk_seals
+2 = npc zah_clerk_req
+3 = rub zah_rub_desk
+P = npc zah_auditor
+Q = npc zah_queuer
+E = npc zah_queuer2
+X = sign "TAKE A NUMBER. Numbers are issued at Window Two. Window Two requires a number."
+grid:
+#################
+#################
+#################
+#################
+####v###v###v####
+##k.k.k.k.k.k.k##
+##.............##
+##.1...2...3...##
+##ccc.ccc.ccc..##
+##.............##
+##..q.q.q......##
+##.........P...##
+##.Q...........##
+##......X....E.##
+########D########
+
+[map zah_fines]
+name = The Office of Overdue Accounts
+theme = house
+kind = interior
+D = warp zah_city Q on +
+F = npc zah_fines_clerk
+E = chest old_coin 3
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####kkkkkkkkk####
+####.........####
+####.cccccc..####
+####...F.....####
+####.........####
+####x.x....E.####
+########D########
+
+[map zah_arena]
+name = The Arena of the Ledger
+theme = keep
+kind = interior
+D = warp zah_city R on +
+K = npc zah_khalid on _
+M = npc zah_arena_master
+S = npc zah_spectator
+B = npc zah_arena_healer
+grid:
+#################
+#################
+#################
+#################
+#################
+#qqqqq.....qqqqq#
+#q.|_______|..q.#
+#q.|___K___|..q.#
+#..|_______|....#
+#..|_______|.S..#
+#..|_______|....#
+#..||__+__||....#
+#.......M.......#
+#..B.........x..#
+########D########
+
+[map zah_temple]
+name = The House of the Open Eye
+theme = abbey
+kind = interior
+D = warp zah_city T on +
+P = npc zah_priest on :
+M = npc zah_mourner
+F = npc zah_cured
+grid:
+#################
+#################
+#################
+#################
+########v########
+##l....iai....l##
+##.............##
+##.....:P:.....##
+##.qq..:::..qq.##
+##.....:::.....##
+##.qq..:::..qM.##
+##.....:::.....##
+##.Fq..:::..qq.##
+##l....:::....l##
+########D########
+
+[map zah_tent]
+name = Madam Shirin's Tent
+theme = tent
+kind = interior
+D = warp zah_city Z on +
+Z = npc zah_shirin
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+####jj.....pp####
+####....m....####
+####...qZq...####
+####.........####
+####.l.....l.####
+########D########
+
+[map zah_widow]
+name = Marjan's House
+theme = house
+kind = interior
+D = warp zah_city H on +
+W = npc zah_marjan
+S = npc zah_marjan_son
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####b.b..h.kk####
+####.........####
+####..mq..W..####
+####..q......####
+####.S.....p.####
+########D########
+
+[map zah_poet]
+name = The Poet's House
+theme = house
+kind = interior
+D = warp zah_city J on +
+V = npc zah_poet_servant
+E = rub zah_rub_chair
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####kk.b...kk####
+####.........####
+####.qmq...E.####
+####.........####
+####.V.....p.####
+########D########
+
+[map zah_mirza]
+name = The Cistern-Keeper's House
+theme = house
+kind = interior
+D = warp zah_city K on +
+L = npc zah_laleh
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####b..h..kkk####
+####.........####
+####.L..mq...####
+####.........####
+####.p.....u.####
+########D########
+

@@ -1,0 +1,303 @@
+# Ilvanwy, the Bough-City: platforms in the crowns of nine heart-oaks. Writer: thorn.
+
+[map ilv_city]
+name = Ilvanwy
+theme = sylvar
+kind = town
+world = ilvanwy
+encounters = -
+level = 12
+enter = ilv_arrive
+L = warp gld_lodge_ilv A on +
+N = warp ilv_inn N on +
+O = warp ilv_bowyer O on +
+P = warp ilv_herbs P on +
+Q = warp ilv_ashbough Q on +
+R = warp ilv_choir R on +
+S = warp ilv_wardens S on +
+U = warp ilv_hall U on +
+V = warp ilv_scribe V on +
+W = warp ilv_orrin W on +
+A = mark on :
+B = npc ilv_sorrel
+C = npc ilv_ithil
+D = npc ilv_quill
+E = npc ilv_pell
+F = npc ilv_sisters
+G = npc ilv_miri
+H = npc ilv_bracken
+I = npc ilv_guard_a
+J = npc ilv_guard_b
+K = npc ilv_ash
+M = npc ilv_fennel
+X = npc ilv_rowan
+Y = npc ilv_singer
+Z = npc ilv_crow
+1 = rub ilv_rub_vow
+2 = rub ilv_rub_wedding
+3 = rub ilv_rub_brother
+4 = chest ink_flask
+5 = sign "Ilvanwy, the Bough-City. Nine oaks, one roof. Guests are asked not to carve."
+6 = sign "The Bough-Hall of the Reeve of Leaves. Audience at the Reeve's remembering."
+7 = npc ilv_runner
+grid:
+ttttttttttttttttttttttttttttttttttttttttttttttttttt
+ttttttttttttttttttt|...........|ttttttttttttttttttt
+tt|...........|tttt..rrrrrrrrr2.tttt|...........|tt
+tt..rrrrrrr.l4.tttt..rrrrrrrrr..tttt.rrrrr.rrrrr.tt
+tt..rrrrrrr....tttt..rrrrrrrrr..tttt.rrrrr.rrrrr.tt
+tt..#v#S#v#.xx.tttt..#v#vUv#v#..tt|t.##V##.##W##.tt
+tt.....:.......tttt.....I:J.....tttt...:.....:...tt
+tt.....:.......tttt....i.:.i....tttt...:.....:...tt
+tt.....::::::::====:::::::::::::====::::::::::...tt
+tt..K...:......tttt....6.:......tttt..M...:...X||tt
+tt.|.|.|:..ff..tttt.*y*..:..*y*.tttt.*.*..:.*.*3*tt
+tt......:......tttt...l..:..l...tttt..*l*.:..*.*.tt
+tt......:...1..tttt|.....:.....|tttt......:.Z....tt
+tttttttt=tttttttttttttttt=tttttttttttttttt=tttttttt
+tttttttt=tttttttttttttttt=tttttttttttttttt=tttttttt
+tttttttt=tttttttt|ttttttt=ttttttt|tttttttt=tttttttt
+tttttttt=tttttttttttttttt=tttttttttttttttt=tttttttt
+tttttttt=tttttttttt|.....:.....|tttt......:......tt
+tt|...........|tttt.rrrrr:rrrrr.tttt.rrrrr:rrrrr.tt
+tt.rrrrr.rrrrrrtttt.rrrrr:rrrrr.tttt.rrrrr:rrrrr.tt
+tt.rrrrr.rrrrrrtttt.##O##:##P##.tttt.##Q##:##R##.tt
+tt.##L##.##N#v#tttt...:..:..:...tttt...:..:..:...tt
+tt...:.....:...tttt:::::::::::::tttt::::::::::...tt
+tt...:::::::::.====:::::::::::::====:::::::....l.tt
+tt....B.:......ttttY..D..*...E..tttt..........H..tt
+tt.l....:..C.||tttt.m.m.*w*.m.m.tttt.*,*G...%%...tt
+tt..,..:A::l.||tttt.7....*.F....tttt.y*yq...%%...tt
+tt.....::.5....tttt|.l.......l.|tttt|...........|tt
+ttttttt::tttttttttttttttttttttttttttttttttttttttttt
+ttttttt::tttttttttttttttttttttttttttttttttttttttttt
+
+[map ilv_inn]
+name = The Hanging Rest
+theme = house
+kind = interior
+encounters = -
+N = warp ilv_city N on +
+I = npc ilv_innkeeper
+S = npc ilv_korrik
+T = npc ilv_old_warden
+X = chest salve 2
+grid:
+                 
+                 
+                 
+  #############  
+  #b.b.b#k.u.p#  
+  #.....#..I..#  
+  #..X..+.ccc.#  
+  #######.....#  
+  #h..m.q...m.#  
+  #..S....T.q.#  
+  #...........#  
+  #####N#######  
+                 
+                 
+                 
+
+[map ilv_bowyer]
+name = Hazel's Bows
+theme = house
+kind = interior
+encounters = -
+O = warp ilv_city O on +
+W = npc ilv_hazel
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #kk.jj..kk#   
+   #...W.....#   
+   #.cccc....#   
+   #.......n.#   
+   #####O#####   
+                 
+                 
+                 
+                 
+                 
+
+[map ilv_herbs]
+name = The Simple-House
+theme = house
+kind = interior
+encounters = -
+P = warp ilv_city P on +
+H = npc ilv_yarrow
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #pp.jj.kkk#   
+   #....H....#   
+   #..ccc....#   
+   #.*.....u.#   
+   #####P#####   
+                 
+                 
+                 
+                 
+                 
+
+[map ilv_ashbough]
+name = The Ashbough Bower
+theme = house
+kind = interior
+encounters = -
+Q = warp ilv_city Q on +
+C = npc ilv_caer
+M = npc ilv_maelis_home if jars_smashed
+X = chest strong_tea 2
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #b..k.k..b#   
+   #.........#   
+   #..m.C.h..#   
+   #..q......#   
+   #.M.....X.#   
+   #####Q#####   
+                 
+                 
+                 
+                 
+
+[map ilv_choir]
+name = The Choir-House
+theme = hall
+kind = interior
+encounters = -
+R = warp ilv_city R on +
+Y = npc ilv_ysane
+V = npc ilv_wenna
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #i...a...i#   
+   #.........#   
+   #.q.q.q.q.#   
+   #....Y....#   
+   #.V.......#   
+   #####R#####   
+                 
+                 
+                 
+                 
+
+[map ilv_wardens]
+name = The Warden Post
+theme = hall
+kind = interior
+encounters = -
+S = warp ilv_city S on +
+F = npc ilv_faelar
+T = npc ilv_tamsel
+X = chest draught 2
+grid:
+                 
+                 
+                 
+  #############  
+  #k.k..i..x.x#  
+  #...........#  
+  #..m.F..m...#  
+  #..q....q.T.#  
+  #...........#  
+  #.b.b...u.X.#  
+  #####S#######  
+                 
+                 
+                 
+                 
+
+[map ilv_hall]
+name = The Bough-Hall
+theme = hall
+kind = interior
+encounters = -
+U = warp ilv_city U on +
+R = npc ilv_aelin
+G = npc ilv_hall_warden
+H = npc ilv_corriel
+C = npc ilv_petitioner
+E = npc ilv_elder_thorn
+T = trigger ilv_audience on : if q.mq02 == 20
+grid:
+#################
+#i..k...a...k..i#
+#......_R_......#
+#.|...._:_....|.#
+#......_:_......#
+#.|..G._:_.H..|.#
+#......_:_......#
+#.|...._:_....|.#
+#......_:_......#
+#######TTT#######
+#......_:_......#
+#.q.C.._:_..E.q.#
+#......_:_......#
+#......_:_......#
+########U########
+
+[map ilv_scribe]
+name = Linnet's Bower
+theme = house
+kind = interior
+encounters = -
+V = warp ilv_city V on +
+L = npc ilv_linnet
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #kkk.m.kkk#   
+   #....L....#   
+   #.m.....m.#   
+   #.q..*..q.#   
+   #####V#####   
+                 
+                 
+                 
+                 
+                 
+
+[map ilv_orrin]
+name = Orrin's Bower
+theme = house
+kind = interior
+encounters = -
+W = warp ilv_city W on +
+O = npc ilv_orrin
+grid:
+                 
+                 
+                 
+                 
+    #########    
+    #b.k.h..#    
+    #.......#    
+    #.O.m.q.#    
+    #.......#    
+    ####W####    
+                 
+                 
+                 
+                 
+                 
+

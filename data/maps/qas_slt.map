@@ -1,0 +1,210 @@
+# Saltreach, in the pans.
+
+[map slt_town]
+name = Saltreach
+theme = desert_city
+kind = town
+world = saltreach
+encounters = -
+level = 12
+floor = _
+A = mark on :
+M = warp slt_mine_1 < on d
+F = warp slt_office D on +
+I = warp slt_inn D on +
+S = warp slt_store D on +
+G = warp slt_glass D on +
+H = warp slt_house D on +
+J = warp slt_house2 D on +
+B = npc slt_foreman
+C = npc slt_striker
+E = npc slt_waterwoman
+K = npc slt_boy
+N = npc slt_carter
+O = npc slt_gossip
+P = npc slt_peddler
+Q = npc slt_widow
+R = npc slt_raker on -
+U = npc slt_gravedigger
+T = npc slt_serrak
+1 = sign "SALTREACH WORKS. Property of the Calligarchy. Every block weighed, every weight recorded, every record weighed."
+2 = sign "OVERSEER'S OFFICE. Wages on the ninth. Grievances in writing. Writing materials not provided."
+3 = rub slt_rub_grave
+4 = chest gemstone
+5 = chest fire_flask 2
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^____._________^^^^^^^^^^^^^^^^^
+__rrrrrr__rrrrrr_^^^^^^^^^^^^^^^^^
+__rrrrrr__rrrrrr_^^^^^^^^^^^^^^^^^
+__rrrrrr__rrrrrr______^^^^M^^^^^^^
+__##F#v#__#v#I##__________:___^^^^
+_2__:____:___:.l_____1__x_:_n__._^
+____::::::::::___________B:_____5_
+_________:_____________o__:__o.___
+__.___K__:__N____.w_______:C_o____
+__y______:____uu___E____u_:_______
+________.:_______l________:_l_____
+__.______:________________:.__.__.
+:A::::::::::::::::::::::::::::::::
+_________:________________:____T__
+_________:_______.________:_______
+__rrrrrr_:_rrrrr__rrrrr___:_rrrrr_
+__rrrrrr_:_rrrrr__rrrrr___:_rrrrr_
+__rrrrrr_:_rrrrr__##H##_l_:_##J##_
+__##S#v#_:_##G##_.__:_____:___:_p_
+_x__:_l__:___:_pj___:::::::::::___
+.___::::::::::__.____.Q___:_______
+_____O.__:.___P_________._:_______
+_________:________________:_______
+_________::::::::::::::::::fff+fff
+___y_______ffffff+fffff_____g.g.g_
+_.o________f-------o--f_______U_._
+_.__o____._f--o-R-----f___._g.%.g_
+______o4.__f----------f_______3___
+.__________ffffffffffff_____._____
+
+[map slt_office]
+name = The Overseer's Office
+theme = house
+kind = interior
+D = warp slt_town F on +
+V = npc slt_overseer
+C = npc slt_paymaster
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#######v#v#######
+###kkk.....kkk###
+###...........###
+###..cccccc...###
+###....V......###
+###...........###
+###.x......C..###
+########D########
+
+[map slt_inn]
+name = The Brine Cup
+theme = house
+kind = interior
+D = warp slt_town I on +
+I = npc slt_innkeeper
+S = npc slt_drunk
+G = npc slt_auditor
+grid:
+#################
+#################
+#################
+#################
+#################
+#######v#v#######
+##b.b.#...#.b.b##
+##....+...+....##
+#######...#######
+##u...........p##
+##cccc...mq....##
+##.I.c.........##
+##...c...mq..S.##
+##.....G.......##
+########D########
+
+[map slt_store]
+name = The Company Store
+theme = house
+kind = interior
+D = warp slt_town S on +
+K = npc slt_storekeeper
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####kk.jj.kkk####
+####.........####
+####cccc.....####
+####.K.c..x..####
+####...c..u..####
+####.........####
+########D########
+
+[map slt_glass]
+name = Anoush's Glassworks
+theme = forge
+kind = interior
+D = warp slt_town G on +
+G = npc slt_glassblower
+A = npc slt_apprentice
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####h.n...jjj####
+####.........####
+####.G..cc...####
+####.........####
+####.p.p...A.####
+########D########
+
+[map slt_house]
+name = A Miner's House
+theme = house
+kind = interior
+D = warp slt_town H on +
+W = npc slt_parisa
+C = npc slt_kid
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####b.b..h..k####
+####.........####
+####.mq...W..####
+####.q.......####
+####.....C...####
+########D########
+
+[map slt_house2]
+name = Old Behrouz's House
+theme = house
+kind = interior
+D = warp slt_town J on +
+O = npc slt_behrouz
+E = chest salve 2
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####b....h.kk####
+####.........####
+####..mq.....####
+####.....O...####
+####.E.......####
+########D########
+

@@ -1,0 +1,2123 @@
+# Inksaga: the bestiary. Owner: systems.
+# Numbers come from level and role (src/db.rs, monster_stats). skills = spell:weight (a plain attack
+# is automatic); drops = item:percent; steal = what Nib can lift. Bosses are immune to sleep, stun, doom.
+
+[monster mill_rat]
+name = Mill Rat
+sprite = mon.rat
+level = 1
+role = minion
+family = beast
+weak = ember
+drops = rat_tail:40 travel_bread:10
+steal = travel_bread
+desc = Lives in the Hollowmere mill and regards the flour as rent. Bites when the arrangement is questioned.
+
+[monster quillboar]
+name = Quillboar
+sprite = mon.quillboar
+level = 1
+role = normal
+family = beast
+weak = ember
+skills = gore:1
+drops = quill_bristle:45 tincture:8
+steal = quill_bristle
+desc = A wild boar bristling with ink-tipped goose quills. Scribes say it writes a fair hand, usually across your shins.
+
+[monster blot]
+name = Blot
+sprite = mon.blot
+level = 2
+role = minion
+family = blotted
+weak = dawn
+resist = dusk
+immune = blind
+skills = ink_spit:1
+drops = ink_gland:30 ink_vial:6
+steal = ink_vial
+desc = What ink does when left unsupervised. It is not angry; it is only trying to get on you.
+
+[monster crow_thief]
+name = Thieving Crow
+sprite = mon.crow
+level = 2
+role = swift
+family = beast
+weak = storm
+skills = flee_m:1
+drops = crow_feather:40 old_coin:25
+steal = old_coin
+desc = Sworn to Nix, like all thieves. The coin in its beak was yours a moment ago.
+
+[monster inkhound]
+name = Inkhound
+sprite = mon.inkhound
+level = 3
+role = swift
+family = blotted
+weak = dawn
+resist = dusk
+skills = bite:2
+drops = hound_tooth:35 ink_gland:15
+steal = ink_gland
+desc = Lean, black and dripping. It follows a scent across the page and leaves paw-prints nobody can wash out.
+
+[monster hedge_sprite]
+name = Hedge Sprite
+sprite = mon.sprite
+level = 3
+role = caster
+family = plant
+weak = ember
+resist = leaf
+skills = thorn_burst:1
+drops = thorn_spur:30 antidote:25
+steal = antidote
+desc = A twiggy little imp with leaf wings and a mean grin. It was here before the hedge and considers you the trespasser.
+
+[monster silverfish_swarm]
+name = Silverfish Swarm
+sprite = mon.silverfish
+level = 3
+role = minion
+family = beast
+weak = ember rime
+skills = flurry:1
+drops = vellum_scrap:35
+steal = vellum_scrap
+desc = A glittering cloud of things that eat paper. Librarians have a word for them. It is not a word for children.
+
+[monster quillboar_sow]
+name = The Old Sow
+sprite = mon.quillboar_sow
+level = 4
+role = normal
+boss = yes
+family = beast
+weak = ember
+resist = stone
+immune = sleep stun doom
+skills = gore:3 trample:2 howl:1
+drops = seed_life:100 quill_bristle:100 salve:50
+steal = salve
+desc = Mother of every quillboar in the Vale, with quills like spears and a grudge like a ledger. The farmers call her the Old Sow, quietly.
+
+[monster vellum_bat]
+name = Vellum Bat
+sprite = mon.vellum_bat
+level = 4
+role = swift
+family = beast
+weak = storm
+immune = blind
+skills = screech:1
+drops = vellum_scrap:40
+steal = vellum_scrap
+desc = Its wings are written parchment. Hold one to the lamp and you can read a page of somebody's accounts, in mirror writing.
+
+[monster toll_bully]
+name = Toll Bully
+sprite = mon.bully
+level = 4
+role = brute
+family = human
+skills = stun_blow:1
+drops = old_coin:40 tincture:15
+steal = old_coin
+desc = A thick-necked man with a cudgel and a bad hat. He collects a toll for a bridge he has not, strictly, got.
+
+[monster road_bandit]
+name = Road Bandit
+sprite = mon.bandit
+level = 5
+role = normal
+family = human
+skills = rend:1
+drops = stolen_purse:25 tincture:15
+steal = tincture
+desc = Masked, hungry and not very good at this. The King's Peace used to mean there were fewer of them.
+
+[monster margin_wolf]
+name = Margin Wolf
+sprite = mon.wolf
+level = 5
+role = swift
+family = beast
+weak = ember
+skills = bite:2 howl:1
+drops = wolf_pelt:35
+steal = wolf_pelt
+desc = A pale wolf with dark script along its flanks. Hunters say that if you could read the whole pack you would know how you die.
+
+[monster lantern_moth]
+name = Lantern Moth
+sprite = mon.moth
+level = 5
+role = caster
+family = beast
+weak = rime
+resist = dawn
+skills = sun_ray:2 lull:1
+drops = moth_dust:40 eyewash:10
+steal = moth_dust
+desc = Drawn to lamplighters, professionally. The glow is pretty, and then it is all you can see.
+
+[monster bandit_archer]
+name = Bandit Archer
+sprite = mon.bandit_archer
+level = 6
+role = swift
+family = human
+skills = volley_m:1
+drops = stolen_purse:25 antidote:10
+steal = stolen_purse
+desc = Hooded, patient and aiming at whoever is carrying the staff.
+
+[monster bookwyrm_larva]
+name = Bookwyrm Larva
+sprite = mon.bookwyrm_larva
+level = 6
+role = brute
+family = beast
+weak = rime
+resist = ember
+skills = bite:2
+drops = vellum_scrap:50 wyrmling_scale:10
+steal = vellum_scrap
+desc = A fat grub with a dragon's head, chewing through a book. It has reached chapter nine and has opinions.
+
+[monster scarecrow]
+name = Strawman
+sprite = mon.scarecrow
+level = 6
+role = tank
+family = construct
+weak = ember
+resist = stone
+immune = poison sleep
+skills = slam:1 curse:1
+drops = straw_button:40
+steal = straw_button
+desc = Somebody stuffed it, somebody named it, and then the Fading took the somebody. It still keeps the field.
+
+[monster grave_moth]
+name = Grave Moth
+sprite = mon.moth
+level = 7
+role = swift
+family = beast
+weak = dawn
+resist = dusk
+skills = shadow_bolt:1 poison_cloud:1
+drops = moth_dust:40
+steal = moth_dust
+desc = The lantern moth's country cousin, with no lantern. It feeds on barrow candles and what the candles were lit for.
+
+[monster unread_letter]
+name = Unread Letter
+sprite = mon.letter
+level = 7
+role = swift
+family = construct
+weak = ember
+immune = poison
+skills = screech:2 flurry:1
+drops = wax_seal:40 vellum_scrap:25
+steal = wax_seal
+desc = Folded, sealed and never opened. It has had years to think about what it says, and now it is going to say it.
+
+[monster barrow_wight]
+name = Barrow Wight
+sprite = mon.wight
+level = 8
+role = caster
+family = ghost
+weak = dawn ember
+resist = dusk rime
+immune = poison
+skills = shadow_bolt:2 curse:1 drain_m:1
+drops = barrow_bone:35 old_coin:25
+steal = grave_gilt
+desc = A crowned skeleton in a rotted cloak. It was a king; ask it of where and the eyes gutter, because it cannot remember either.
+
+[monster palimpsest_knight]
+name = Palimpsest Knight
+sprite = mon.ghost_knight
+level = 9
+role = tank
+family = ghost
+weak = dawn
+resist = dusk
+immune = poison
+skills = harden:1 stun_blow:1
+drops = barrow_bone:30 grave_gilt:15
+steal = grave_gilt
+desc = An armoured ghost with faint text across the plate: an older knight, showing through a newer one.
+
+[monster faded_hound]
+name = Faded Hound
+sprite = mon.inkhound
+level = 9
+role = swift
+family = faded
+weak = dawn
+resist = blank
+skills = bite:2
+drops = hound_tooth:30
+steal = hound_tooth
+desc = Somebody's dog, once. It waited at a white patch of ground until it went grey too.
+
+[monster faded_soldier]
+name = Faded Soldier
+sprite = mon.faded_soldier
+level = 9
+role = normal
+family = faded
+weak = dawn
+resist = blank
+skills = rend:1
+drops = faded_badge:35 tincture:10
+steal = faded_badge
+desc = His face is smudged away and his sword hangs loose. He is still guarding something, and cannot think what.
+
+[monster redactor_acolyte]
+name = Redactor Acolyte
+sprite = mon.redactor
+level = 10
+role = normal
+family = redactor
+weak = dusk
+resist = blank
+skills = rend:1
+drops = pumice_shard:35 tincture:10
+steal = pumice_shard
+desc = A robed zealot in a blank white mask. Newly joined: you can tell by how carefully the pumice knife is held.
+
+[monster redactor_censor]
+name = Redactor Censor
+sprite = mon.censor
+level = 11
+role = caster
+family = redactor
+weak = dusk
+resist = blank
+skills = erase:2 forget:2
+drops = blank_mask:20 ink_vial:20
+steal = ink_vial
+desc = A priest of the Clean Page with a long black brush. One stroke, and the word you were about to say is not there.
+
+[monster faded_captain]
+name = The Faded Captain
+sprite = mon.faded_captain
+level = 11
+role = elite
+family = faded
+weak = dawn
+resist = blank
+immune = sleep
+skills = sweep_m:2 stun_blow:2 howl:1
+drops = faded_badge:100 seed_guard:50 salve:50
+steal = salve
+desc = A grey officer under a banner with no device. His company has forgotten its country and remembers only how to hold a line.
+
+[monster dele_1]
+name = Mister Dele
+sprite = mon.dele
+level = 12
+role = normal
+boss = yes
+family = redactor
+weak = storm
+resist = blank dusk
+immune = sleep stun doom blind
+skills = flurry:3 ink_spit:3 web:2 forget:2
+drops = seed_haste:100 smoke_bomb:100
+steal = lucky_coin
+desc = A jester-assassin in black and white motley, with a quill like a scythe. He speaks in proofreader's marks, and you are the mark.
+
+[monster barrow_king]
+name = The Barrow King
+sprite = mon.barrow_king
+level = 22
+role = normal
+boss = yes
+family = ghost
+weak = dawn ember
+resist = dusk rime
+immune = sleep stun doom poison silence
+skills = drain_m:3 shadow_bolt:3 quake:2 curse:2 lull:1
+drops = seed_might:100 gold_ingot:100 grave_gilt:100
+steal = phoenix_quill
+desc = A giant wight on a throne of grave-goods. Every king buried in the Downs swore fealty to him afterwards. It was not optional.
+
+[monster hollow_squirrel]
+name = Hollow Squirrel
+sprite = mon.squirrel
+level = 10
+role = swift
+family = faded
+weak = dawn
+resist = blank
+skills = flurry:1 flee_m:1
+drops = hollow_acorn:40
+steal = hollow_acorn
+desc = A big squirrel with empty white eyes. It buried something important and has spent all year looking in you for it.
+
+[monster thornling]
+name = Thornling
+sprite = mon.thornling
+level = 10
+role = minion
+family = plant
+weak = ember
+resist = leaf
+skills = sting:1
+drops = thorn_spur:40
+steal = thorn_spur
+desc = A knee-high bundle of briars with legs. The Thornwald sends them to see whether you are worth sending something larger.
+
+[monster path_wisp]
+name = Path Wisp
+sprite = mon.wisp
+level = 11
+role = swift
+family = ghost
+weak = rime
+resist = ember
+immune = poison
+skills = fire_bolt:2 flee_m:1
+drops = wisp_wick:35
+steal = wisp_wick
+desc = A little flame with a little face, standing exactly where the path isn't.
+
+[monster great_moth]
+name = Great Lantern Moth
+sprite = mon.moth
+level = 12
+role = caster
+family = beast
+weak = rime
+resist = dawn
+skills = sun_ray:2 lull:2
+drops = moth_dust:50 ink_vial:10
+steal = moth_dust
+desc = A lantern moth that found a whole forest of dark to shine in, and grew to fit.
+
+[monster briar_stag]
+name = Briar Stag
+sprite = mon.briar_stag
+level = 12
+role = brute
+family = beast
+weak = ember
+resist = leaf
+skills = gore:2 trample:1
+drops = stag_antler:30 thorn_spur:30
+steal = thorn_spur
+desc = Its antlers are thorn bushes in flower. The Sylvar bow to it. It does not bow back.
+
+[monster dryad]
+name = Thorn Dryad
+sprite = mon.dryad
+level = 13
+role = caster
+family = plant
+weak = ember
+resist = leaf stone
+skills = thorn_burst:2 heal_self:1 lull:1
+drops = thorn_spur:30 bramble_pod:15
+steal = bramble_pod
+desc = A woman of bark and leaves, eight hundred rings deep. She has seen woodcutters before.
+
+[monster jar_thing]
+name = Jar-thing
+sprite = mon.jar_thing
+level = 13
+role = normal
+family = construct
+weak = stone
+resist = dusk
+immune = poison
+skills = forget:2 web:1
+drops = empty_jar:35 ink_vial:10
+steal = empty_jar
+desc = A clay jar on spider legs, with a face pressed against the glass from inside. Do not look closely. You may know the face.
+
+[monster root_serpent]
+name = Root Serpent
+sprite = mon.root_serpent
+level = 14
+role = swift
+family = plant
+weak = ember
+resist = leaf stone
+skills = sting:2 web:1
+drops = thorn_spur:30 antidote:25
+steal = antidote
+desc = Twisted root that learned to strike. It is very patient; it was a tree last year.
+
+[monster moss_troll]
+name = Moss Troll
+sprite = mon.moss_troll
+level = 14
+role = tank
+family = plant
+weak = ember
+resist = leaf rime
+skills = slam:2 heal_self:1
+drops = troll_moss:40
+steal = troll_moss
+desc = A hulking troll gone over to mushrooms. Cut some off and it grows back, with interest.
+
+[monster forgetful_bear]
+name = Forgetful Bear
+sprite = mon.bear
+level = 15
+role = brute
+family = beast
+weak = ember
+skills = rend:2 crush:1
+drops = bear_claw:35 honey_cake:15
+steal = honey_cake
+desc = Huge, with a vague, lost expression. It cannot remember why it is angry, and is angry about that.
+
+[monster faded_warden]
+name = Faded Warden
+sprite = mon.faded_warden
+level = 15
+role = swift
+family = faded
+weak = dawn
+resist = blank
+skills = volley_m:2
+drops = faded_badge:25 antidote:15
+steal = thorn_spur
+desc = A grey Sylvar archer with the life-script rubbed from both arms. The aim is the last thing to go.
+
+[monster briar_mother]
+name = Briar Mother
+sprite = mon.briar_mother
+level = 16
+role = elite
+family = plant
+weak = ember
+resist = leaf stone
+immune = sleep poison
+skills = thorn_burst:3 heal_all_m:2 poison_cloud:2 lull:1
+drops = bramble_pod:100 seed_wit:50 stag_antler:50
+steal = salve
+desc = A great dryad crowned with thorns. Every thornling in the wood is hers, and she counts them each night.
+
+[monster memory_eater]
+name = Memory Eater
+sprite = mon.memory_eater
+level = 16
+role = caster
+family = blotted
+weak = dawn
+resist = dusk
+skills = forget:3 drain_m:2 lull:1
+drops = empty_jar:40 ink_flask:5
+steal = empty_jar
+desc = A hunched thing with a long snout and jars on its back. It takes only one small memory. You will never know which.
+
+[monster thorn_knight]
+name = Thorn Knight
+sprite = mon.thorn_knight
+level = 17
+role = tank
+family = plant
+weak = ember
+resist = leaf stone
+immune = poison
+skills = harden:1 stun_blow:1 thorn_burst:1
+drops = thorn_spur:40 stag_antler:15
+steal = thorn_spur
+desc = Armour grown from living thornwood round a knight who stood still too long.
+
+[monster mother_lacuna]
+name = Mother Lacuna
+sprite = mon.lacuna
+level = 18
+role = normal
+boss = yes
+family = redactor
+weak = dawn
+resist = dusk leaf
+immune = sleep stun doom silence
+skills = forget:4 drain_m:3 lull:2 poison_cloud:2 curse:2
+drops = seed_will:100 wakeful_pin:100 empty_jar:100
+steal = ink_flask
+desc = A stout smiling hedge-witch in a shawl hung with glowing jars. She calls you dearie. Her shadow is a hole, and it is hungry.
+
+[monster hollow_king_shade]
+name = The Hollow King
+sprite = mon.hollow_king
+level = 19
+role = normal
+boss = yes
+family = ghost
+weak = ember dawn
+resist = leaf dusk
+immune = sleep stun doom poison
+skills = thorn_burst:3 shadow_bolt:3 quake:2 curse:1 heal_self:1
+drops = seed_life:100 leaf_ward:100
+steal = heart_of_oak
+desc = The ghost of the oldest oak in the Thornwald, with a crowned face in the bark. It ruled before the Sylvar and resents the lease.
+
+[monster deep_bat]
+name = Deep Bat
+sprite = mon.vellum_bat
+level = 10
+role = swift
+family = beast
+weak = storm
+immune = blind
+skills = screech:1 bite:1
+drops = vellum_scrap:30
+steal = vellum_scrap
+desc = A vellum bat that went down a mineshaft after a moth and has been reading Dvarrin graffiti ever since.
+
+[monster slag_crab]
+name = Slag Crab
+sprite = mon.slag_crab
+level = 10
+role = tank
+family = beast
+weak = rime
+resist = ember stone
+skills = harden:1 slam:1
+drops = slag_chunk:40
+steal = slag_chunk
+desc = A crab in a shell of cooled slag, glowing at the cracks. Moves sideways into the forge at the least convenient moment.
+
+[monster rust_ooze]
+name = Rust Ooze
+sprite = mon.blot
+level = 11
+role = minion
+family = blotted
+weak = rime
+resist = stone
+immune = blind
+skills = ink_spit:1
+drops = slag_chunk:25 antidote:15
+steal = antidote
+desc = A blot that has been drinking iron. Dvarrin smiths hate it as other people hate moths.
+
+[monster mine_kobold]
+name = Mine Kobold
+sprite = mon.kobold
+level = 11
+role = minion
+family = beast
+weak = rime
+skills = rend:1 flee_m:1
+drops = kobold_candle:40 old_coin:20
+steal = kobold_candle
+desc = A small scaly miner with a candle on its head. It works the seams the Dvarrin abandoned, and bills them.
+
+[monster gravel_imp]
+name = Gravel Imp
+sprite = mon.gravel_imp
+level = 12
+role = swift
+family = construct
+weak = leaf
+resist = stone storm
+immune = poison
+skills = volley_m:2
+drops = rune_chip:20 gemstone:5
+steal = rune_chip
+desc = A stony imp that throws pebbles. Each pebble is slightly smaller than the imp, and the imp is getting smaller.
+
+[monster ember_beetle]
+name = Ember Beetle
+sprite = mon.beetle
+level = 12
+role = normal
+family = beast
+weak = rime
+resist = ember
+immune = burn
+skills = fire_bolt:1
+drops = ember_coal:40
+steal = ember_coal
+desc = A beetle with a live coal for a back. The Dvarrin light pipes off them and count their fingers after.
+
+[monster oathless]
+name = Oathless
+sprite = mon.oathless
+level = 13
+role = normal
+family = human
+resist = stone
+skills = rend:2 stun_blow:1
+drops = old_coin:30 silver_ingot:6
+steal = rune_chip
+desc = A Dvarrin with a shaved beard and blank tags, whose word was struck from the rolls. A pickaxe requires no references.
+
+[monster foreman_golem]
+name = The Foreman
+sprite = mon.anvil_golem
+level = 14
+role = elite
+family = construct
+weak = storm
+resist = stone ember
+immune = poison sleep blind
+skills = crush:2 quake:2 stun_blow:2 harden:1
+drops = silver_ingot:100 seed_guard:50 rune_chip:100
+steal = rune_chip
+desc = An anvil golem promoted for long service. The shift ended three hundred years ago; nobody has told the Foreman.
+
+[monster anvil_golem]
+name = Anvil Golem
+sprite = mon.anvil_golem
+level = 14
+role = tank
+family = construct
+weak = storm
+resist = stone ember
+immune = poison sleep blind
+skills = slam:2 harden:1
+drops = rune_chip:30 silver_ingot:5
+steal = rune_chip
+desc = It has an anvil for a head and hammers for hands. Thinks slowly, in clangs.
+
+[monster forge_spirit]
+name = Forge Spirit
+sprite = mon.forge_spirit
+level = 15
+role = caster
+family = ghost
+weak = rime
+resist = ember
+immune = burn poison
+skills = fire_bolt:3 ember_breath:1
+drops = ember_coal:45 burn_balm:20
+steal = ember_coal
+desc = A flame in a cracked iron mask. Dvarrin smiths leave it a bowl of charcoal at night, and lock the door anyway.
+
+[monster deep_troll]
+name = Deep Troll
+sprite = mon.deep_troll
+level = 15
+role = brute
+family = beast
+weak = dawn
+resist = stone
+immune = blind
+skills = slam:2 crush:1
+drops = troll_moss:25 gemstone:6
+steal = gemstone
+desc = A pale blind cave troll with a stalagmite for a club. It finds you by the sound of your heart, so do try to relax.
+
+[monster magma_hound]
+name = Magma Hound
+sprite = mon.magma_hound
+level = 16
+role = swift
+family = beast
+weak = rime
+resist = ember
+immune = burn
+skills = bite:2 ember_breath:1
+drops = ember_coal:35 hound_tooth:25
+steal = ember_coal
+desc = A hound of cooling lava. Fetches. You will not want it back.
+
+[monster tunnel_wyrmling]
+name = Tunnel Wyrmling
+sprite = mon.wyrmling
+level = 16
+role = brute
+family = elder
+weak = rime
+resist = stone ember
+skills = ember_breath:2 rend:2
+drops = wyrmling_scale:35 gemstone:6
+steal = wyrmling_scale
+desc = A young wingless dragon, stone-scaled, two centuries old and not yet house-trained.
+
+[monster living_cairn]
+name = Living Cairn
+sprite = mon.cairn
+level = 17
+role = tank
+family = elder
+weak = leaf
+resist = stone storm
+immune = poison sleep blind
+skills = quake:2 harden:1
+drops = elder_pebble:30 rune_chip:30
+steal = elder_pebble
+desc = A pile of standing stones with one rune still alight. It is a word of the First Writing that would not lie down.
+
+[monster forgewyrm]
+name = The Wyrm of Brannoch
+sprite = mon.forgewyrm
+level = 19
+role = normal
+boss = yes
+family = elder
+weak = rime
+resist = ember stone
+immune = sleep stun doom burn poison
+skills = ember_breath:4 rend:3 quake:3 devour:1 harden:1
+drops = seed_might:100 wyrm_scale:100 gold_ingot:100
+steal = gold_ingot
+desc = The Wyrm of Brannoch: last creature of the First Writing, asleep on the Plume of Stone since before there were Dvarrin to be annoyed by it.
+
+[monster isolde_1]
+name = Dame Isolde
+sprite = mon.isolde
+level = 19
+role = normal
+boss = yes
+family = human
+resist = blank dusk
+immune = sleep stun doom silence
+skills = sweep_m:3 forget:2 stun_blow:2 drain_m:2 harden:1
+drops = seed_guard:100 draught:100
+steal = salve
+desc = The Strikethrough: tall, in dark plate with a struck-through crest. She does not gloat or hurry, and she is sorry about this.
+
+[monster dune_scorpion]
+name = Dune Scorpion
+sprite = mon.scorpion
+level = 10
+role = brute
+family = beast
+weak = rime
+resist = stone
+immune = poison
+skills = sting:3
+drops = scorpion_tail:35 antidote:20
+steal = antidote
+desc = A sand scorpion the size of a saddle. Qasrethi mothers say: shake out your boots. Qasrethi cobblers say: buy taller boots.
+
+[monster tomb_scarab]
+name = Tomb Scarab
+sprite = mon.scarab
+level = 11
+role = minion
+family = beast
+weak = rime
+resist = stone
+skills = bite:1
+drops = scarab_shell:35 gemstone:3
+steal = scarab_shell
+desc = A jewelled beetle that rolls a little ball of grave-dust. Kings are in there, a pinch at a time.
+
+[monster dust_devil]
+name = Dust Devil
+sprite = mon.dust_devil
+level = 11
+role = swift
+family = ghost
+weak = rime
+resist = storm stone
+immune = poison blind
+skills = screech:1 thunder:1
+drops = sand_glass:30
+steal = sand_glass
+desc = A whirlwind with eyes. It is a djinn's sneeze, according to the Calligarchy's own scholars, who refuse to elaborate.
+
+[monster glass_serpent]
+name = Glass Serpent
+sprite = mon.glass_serpent
+level = 12
+role = swift
+family = beast
+weak = stone
+resist = dawn ember
+skills = sun_ray:2 bite:1
+drops = glass_scale:40
+steal = glass_scale
+desc = A snake of clear glass with the desert noon coiled inside. You see it only when it moves; then you see nothing for a while.
+
+[monster scroll_mimic]
+name = Scroll Mimic
+sprite = mon.scroll_mimic
+level = 12
+role = normal
+family = construct
+weak = ember
+immune = poison
+skills = bite:2 forget:1
+drops = vellum_scrap:40 ink_vial:15
+steal = ink_vial
+desc = A scroll with teeth. It has eaten nine scholars, and by now it is very well read.
+
+[monster jackal_raider]
+name = Jackal Raider
+sprite = mon.jackal_raider
+level = 13
+role = swift
+family = human
+skills = flurry:2 rend:1
+drops = stolen_purse:35 old_coin:25
+steal = old_coin
+desc = A desert bandit in a jackal mask. They rob caravans in verse; the verse is terrible.
+
+[monster sand_wraith]
+name = Sand Wraith
+sprite = mon.sand_wraith
+level = 13
+role = caster
+family = ghost
+weak = rime dawn
+resist = stone dusk
+immune = poison
+skills = shadow_bolt:2 curse:1 lull:1
+drops = sand_glass:35
+steal = sand_glass
+desc = A robed figure pouring away as sand, top first. It asks every traveller the way to a city that the dunes took.
+
+[monster bookwyrm]
+name = Bookwyrm
+sprite = mon.bookwyrm
+level = 14
+role = brute
+family = beast
+weak = rime
+resist = ember
+skills = ember_breath:2 rend:2 devour:1
+drops = vellum_scrap:50 wyrmling_scale:30
+steal = wyrmling_scale
+desc = A wingless dragon the size of a cart, with pages stuck in its teeth. It ate the east wing of a library and found it dry.
+
+[monster paper_golem]
+name = Paper Golem
+sprite = mon.paper_golem
+level = 14
+role = tank
+family = construct
+weak = ember
+resist = stone
+immune = poison sleep
+skills = slam:2 harden:1
+drops = vellum_scrap:60 wax_seal:20
+steal = wax_seal
+desc = A folded-paper giant. A Qasrethi clerk made the first one to carry files, and it is still carrying them, through walls.
+
+[monster serrak_exile]
+name = Serrak Exile
+sprite = mon.serrak_exile
+level = 15
+role = normal
+family = human
+weak = rime
+skills = rend:2 sting:1
+drops = old_coin:30 salve:10
+steal = salve
+desc = A lizard-folk warrior cast out of the deep desert, with a spear and nothing left to be polite about.
+
+[monster ink_elemental]
+name = Ink Elemental
+sprite = mon.ink_elemental
+level = 15
+role = caster
+family = blotted
+weak = dawn
+resist = dusk rime
+immune = poison blind
+skills = ink_spit:3 shadow_bolt:2
+drops = ink_gland:50 ink_flask:8
+steal = ink_flask
+desc = A rising wave of ink with arms. Somewhere an inkwell has been left open for a very long time.
+
+[monster censer_priest]
+name = Censer Priest
+sprite = mon.censor
+level = 16
+role = caster
+family = redactor
+weak = dusk
+resist = blank dawn
+skills = erase:2 lull:2 heal_all_m:1
+drops = censer_ash:35 lozenge:20
+steal = lozenge
+desc = One of Brother Sallow's own, swinging white smoke. Breathe it and you feel better. That is the horror of it.
+
+[monster mirror_guardian]
+name = Mirror Guardian
+sprite = mon.mirror_guardian
+level = 16
+role = tank
+family = construct
+weak = stone
+resist = dawn storm
+immune = poison sleep blind
+skills = sun_ray:2 harden:2 stun_blow:1
+drops = mirror_shard:35 gemstone:8
+steal = mirror_shard
+desc = A tomb statue with a polished shield. It was set to show intruders themselves, which stopped most of them.
+
+[monster arena_champion]
+name = Khalid the Unblotted
+sprite = mon.arena_champion
+level = 17
+role = elite
+family = human
+immune = sleep
+skills = flurry:3 sweep_m:2 howl:2 stun_blow:1
+drops = seed_might:50 gold_ingot:30 draught:100
+steal = draught
+desc = Khalid the Unblotted: forty bouts in the Zahirat pit and not a drop on him. Two scimitars, one smile, no hurry.
+
+[monster brother_sallow]
+name = Brother Sallow
+sprite = mon.sallow
+level = 18
+role = normal
+boss = yes
+family = redactor
+weak = dusk
+resist = blank dawn
+immune = sleep stun doom poison silence
+skills = white_out:3 poison_cloud:3 lull:2 heal_self:2 weaken:2
+drops = seed_will:100 clear_lens:100 censer_ash:100
+steal = panacea
+desc = The Bleach: a thin, gentle priest with clean gloves and a censer of white smoke. He only wants to take the pain away, and everything it is attached to.
+
+[monster unread_djinn]
+name = The Unread Djinn
+sprite = mon.djinn
+level = 20
+role = normal
+boss = yes
+family = ghost
+weak = ember
+resist = storm stone
+immune = sleep stun doom poison blind
+skills = thunder:3 flurry:3 forget:2 quake:2 haste_m:1
+drops = seed_wit:100 storm_ward:100 sand_glass:100
+steal = ink_flask
+desc = A djinn of unrolled scrolls with four arms and no face. It was bound into a book nobody opened, and has had centuries to plan its remarks.
+
+[monster drowned_sailor]
+name = Drowned Sailor
+sprite = mon.drowned_sailor
+level = 18
+role = normal
+family = ghost
+weak = dawn storm
+resist = rime
+immune = poison
+skills = slam:1
+drops = old_coin:35 sea_glass:25
+steal = old_coin
+desc = Bloated, hung with weed and still on watch. He is owed eleven years' back pay.
+
+[monster leech_swarm]
+name = Leech Swarm
+sprite = mon.leeches
+level = 18
+role = minion
+family = sea
+weak = ember storm
+resist = rime
+skills = drain_m:2
+drops = leech_jar:30 antidote:15
+steal = leech_jar
+desc = A writhing knot of leeches. Port Sable physicians prescribe them. This is the unprescribed kind.
+
+[monster gull_harpy]
+name = Gull Harpy
+sprite = mon.harpy
+level = 19
+role = swift
+family = beast
+weak = storm
+skills = screech:2 claw:2
+drops = harpy_plume:40
+steal = harpy_plume
+desc = A gull with a woman's face and a gull's manners. She wants your lunch, and failing that, you.
+
+[monster smuggler]
+name = Smuggler
+sprite = mon.bandit
+level = 19
+role = normal
+family = human
+skills = rend:1 flee_m:1
+drops = stolen_purse:40 smoke_bomb:15
+steal = smoke_bomb
+desc = Imports and exports, mostly at night. Regards the customs house as a kind of weather.
+
+[monster reef_crab]
+name = Reef Crab
+sprite = mon.slag_crab
+level = 20
+role = tank
+family = sea
+weak = storm
+resist = rime stone
+skills = harden:1 slam:1
+drops = sea_glass:35 pearl:5
+steal = sea_glass
+desc = A slag crab's seagoing cousin, barnacled like a hull. It does not move for ships.
+
+[monster press_ganger]
+name = Press-ganger
+sprite = mon.bully
+level = 20
+role = brute
+family = human
+skills = stun_blow:2 crush:1
+drops = old_coin:40 salve:10
+steal = salve
+desc = Recruits for the fleet with a cosh. You have just volunteered.
+
+[monster brine_hag]
+name = Brine Hag
+sprite = mon.brine_hag
+level = 20
+role = caster
+family = sea
+weak = storm
+resist = rime dusk
+skills = ice_shard:2 curse:2 poison_cloud:1
+drops = sea_glass:30 pearl:12
+steal = ink_flask
+desc = A sea witch in net and shell. She sells fair winds to sailors and foul ones to their rivals, on the same afternoon.
+
+[monster corsair]
+name = Corsair
+sprite = mon.corsair
+level = 21
+role = swift
+family = human
+skills = flurry:2 rend:1
+drops = stolen_purse:40 old_coin:30
+steal = old_coin
+desc = A pirate of the Blotted Flag, with a cutlass and a bandana stained for Nix. Cheerful about it, like the Admiral.
+
+[monster krakenling]
+name = Krakenling
+sprite = mon.krakenling
+level = 21
+role = brute
+family = sea
+weak = storm
+resist = rime
+immune = blind
+skills = ink_spit:2 crush:1 web:1
+drops = ink_gland:40 kraken_ink:20
+steal = kraken_ink
+desc = A young kraken, all arms and one eye. Fishermen throw them back, respectfully, and from a distance.
+
+[monster corsair_gunner]
+name = Corsair Gunner
+sprite = mon.corsair_gunner
+level = 22
+role = caster
+family = human
+resist = ember
+skills = fire_bolt:3 volley_m:2
+drops = stolen_purse:30 fire_flask:15
+steal = fire_flask
+desc = A pirate with a hand-cannon and most of her eyebrows. The loud end of the Blotted Flag.
+
+[monster wreck_ghoul]
+name = Wreck Ghoul
+sprite = mon.wreck_ghoul
+level = 22
+role = brute
+family = ghost
+weak = dawn storm
+resist = rime dusk
+immune = poison
+skills = crush:2 sting:1
+drops = sea_glass:30 old_coin:30
+steal = old_coin
+desc = A barnacled corpse dragging an anchor. It went down with the ship and has come back up without it.
+
+[monster lantern_hag]
+name = The Lantern Hag
+sprite = mon.lantern_hag
+level = 22
+role = normal
+boss = yes
+family = sea
+weak = storm
+resist = rime dawn
+immune = sleep stun doom blind poison
+skills = ice_shard:3 sun_ray:3 tidal:2 curse:2 lull:2
+drops = seed_wit:100 dawn_ward:100 pearl:100
+steal = gilded_ink
+desc = A brine hag grown vast, cradling the lighthouse lamp like a stolen child. She has been lighting ships on to the rocks, and keeping the cargo.
+
+[monster siren]
+name = Siren
+sprite = mon.siren
+level = 23
+role = caster
+family = sea
+weak = storm
+resist = rime
+skills = lull:3 screech:2 drain_m:1
+drops = pearl:15 harpy_plume:20
+steal = pearl
+desc = A beautiful, wrong sea-singer. The song is about you, and how tired you are.
+
+[monster tide_elemental]
+name = Tide Elemental
+sprite = mon.tide_elemental
+level = 24
+role = caster
+family = sea
+weak = storm
+resist = rime ember
+immune = poison
+skills = ice_shard:3 tidal:1
+drops = sea_glass:40 frost_flask:10
+steal = frost_flask
+desc = A standing wave with a face. The sea-folk say it is the tide, come to read what was written on the sand.
+
+[monster sea_serpent]
+name = Sea Serpent
+sprite = mon.sea_serpent
+level = 25
+role = brute
+family = sea
+weak = storm
+resist = rime
+skills = rend:2 frost_breath:2 devour:1
+drops = serpent_fin:35 pearl:10
+steal = serpent_fin
+desc = It rises three coils at a time, and the fourth is underneath your boat. Mapmakers draw it in the corners, for luck.
+
+[monster admiral_vance]
+name = Admiral Marisol Vance
+sprite = mon.vance
+level = 25
+role = normal
+boss = yes
+family = human
+resist = storm
+immune = sleep stun doom blind
+skills = flurry:4 fire_bolt:3 volley_m:2 howl:1 haste_m:1
+drops = seed_luck:100 gold_ingot:100
+steal = gold_ingot
+desc = "Black" Marisol Vance, pirate queen: great hat, rapier, pistol and a laugh you can hear across a harbour. She owes Nix money and pays in other people's.
+
+[monster dele_2]
+name = Mister Dele
+sprite = mon.dele
+level = 26
+role = normal
+boss = yes
+family = redactor
+weak = storm
+resist = blank dusk
+immune = sleep stun doom blind
+skills = flurry:3 ink_spit:2 forget:2 lull:2 curse:2
+drops = seed_haste:100 jesters_bell:100
+steal = smoke_bomb
+desc = Back again, and delighted. He has brought new marks: a caret for where the knife goes in, a stet for nobody.
+
+[monster kraken]
+name = The Kraken
+sprite = mon.kraken
+level = 28
+role = normal
+boss = yes
+family = sea
+weak = storm
+resist = rime dusk
+immune = sleep stun doom blind poison
+skills = crush:3 ink_spit:3 tidal:3 sweep_m:2 devour:1
+drops = seed_life:100 kraken_ink:100 black_pearl:100
+steal = gold_ingot
+desc = The full-grown kraken. All the ink in the Sable Deeps is hers, and every ship that crosses it is writing on her page.
+
+[monster bog_wisp]
+name = Bog Wisp
+sprite = mon.wisp
+level = 18
+role = swift
+family = ghost
+weak = rime
+resist = ember
+immune = poison
+skills = fire_bolt:2 lull:1 flee_m:1
+drops = wisp_wick:40
+steal = wisp_wick
+desc = A path wisp with wet feet and no path at all. Follow it and you will find where the others went.
+
+[monster faded_murkin]
+name = Faded Murkin
+sprite = mon.faded_murkin
+level = 19
+role = normal
+family = faded
+weak = dawn
+resist = blank rime
+skills = rend:1
+drops = old_coin:25 antidote:20
+steal = antidote
+desc = A grey frog-person with blank eyes. It has forgotten the songs, and how to jump, which for a Murkin is everything.
+
+[monster drowned_page]
+name = Drowned Page
+sprite = mon.letter
+level = 20
+role = swift
+family = construct
+weak = storm
+resist = rime
+immune = poison
+skills = screech:2 ink_spit:1
+drops = vellum_scrap:40 wax_seal:25
+steal = vellum_scrap
+desc = A leaf of the Sunken Library, swollen with fen water and running at the edges. Still furious about the damp.
+
+[monster giant_heron]
+name = Giant Heron
+sprite = mon.heron
+level = 20
+role = swift
+family = beast
+weak = storm
+skills = gore:2 flurry:1
+drops = heron_feather:40
+steal = heron_feather
+desc = A heron as tall as a house, standing very still. To a Murkin this is what death looks like: patient, grey, one-legged.
+
+[monster bog_mother]
+name = Bog Mother
+sprite = mon.bog_mother
+level = 21
+role = caster
+family = plant
+weak = ember
+resist = leaf rime
+immune = poison
+skills = poison_cloud:3 heal_all_m:1 lull:1
+drops = troll_moss:40 panacea:6
+steal = panacea
+desc = A mound of weed with a kind, terrible face. She keeps what sinks. She would like to keep you.
+
+[monster toad_knight]
+name = Toad Knight
+sprite = mon.toad_knight
+level = 21
+role = tank
+family = beast
+weak = rime
+resist = leaf
+skills = harden:1 gore:1
+drops = toad_helm:25 antidote:20
+steal = toad_helm
+desc = A toad in a helmet with a reed lance, sworn to defend a lily pad to the death. Very brave, and it is a very nice pad.
+
+[monster marsh_lurker]
+name = Marsh Lurker
+sprite = mon.lurker
+level = 22
+role = brute
+family = beast
+weak = storm
+resist = rime
+skills = bite:3 devour:1
+drops = leech_jar:25 gemstone:5
+steal = gemstone
+desc = Two eyes and a jaw rising from black water. The rest of it is the fen's business.
+
+[monster will_o_lantern]
+name = Will-o'-Lantern
+sprite = mon.will_o_lantern
+level = 22
+role = caster
+family = ghost
+weak = rime
+resist = ember dawn
+immune = poison
+skills = sun_ray:2 fire_bolt:2 curse:1
+drops = wisp_wick:40 ink_vial:15
+steal = wisp_wick
+desc = A lantern carried by nobody along a road that is not there. Lamplighters find them professionally offensive.
+
+[monster ghost_scribe]
+name = Ghost-text Scribe
+sprite = mon.ghost_scribe
+level = 23
+role = caster
+family = ghost
+weak = dawn
+resist = dusk blank
+immune = poison
+skills = shadow_bolt:2 forget:2 weaken:1
+drops = ghost_thread:30 ink_flask:10
+steal = ink_flask
+desc = A translucent Asteranean scholar writing in the air. It has been correcting the same sentence for two thousand years.
+
+[monster regret]
+name = Regret
+sprite = mon.regret
+level = 24
+role = normal
+family = ghost
+weak = dawn
+resist = dusk
+immune = poison
+skills = curse:2 drain_m:2 lull:1
+drops = unshed_tear:35
+steal = unshed_tear
+desc = A grey figure with its face in its hands. It is not yours. It is going to feel like yours.
+
+[monster asteranean_sentinel]
+name = Asteranean Sentinel
+sprite = mon.sentinel
+level = 24
+role = tank
+family = construct
+weak = storm
+resist = dusk stone
+immune = poison sleep blind
+skills = stun_blow:2 harden:1 sun_ray:1
+drops = brass_cog:35 ghost_thread:15
+steal = brass_cog
+desc = An elegant ancient construct, half transparent. It guards a door to a room that was scraped away, and has not been relieved.
+
+[monster mire_hydra]
+name = Mire Hydra
+sprite = mon.hydra
+level = 25
+role = brute
+family = beast
+weak = ember
+resist = rime leaf
+skills = flurry:3 poison_cloud:2 heal_self:1
+drops = wyrmling_scale:20 antidote:30
+steal = antidote
+desc = A three-headed marsh serpent. The heads disagree about everything except lunch.
+
+[monster the_unfinished]
+name = The Unfinished
+sprite = mon.unfinished
+level = 26
+role = normal
+boss = yes
+family = ghost
+weak = dawn
+resist = dusk blank
+immune = sleep stun doom poison
+skills = sweep_m:3 drain_m:3 curse:2 erase:2 stun_blow:2
+drops = seed_guard:100 dusk_ward:100 unshed_tear:100
+steal = phoenix_quill
+desc = A knight drawn in outline only, pieces of it still blank. It is made of every regret the Abbey took in for safe keeping, and it means to be completed.
+
+[monster the_spill]
+name = The Spill
+sprite = mon.spill
+level = 30
+role = normal
+boss = yes
+family = blotted
+weak = dawn
+resist = dusk rime stone
+immune = sleep stun doom blind poison silence
+skills = ink_spit:3 tidal:3 drain_m:3 devour:2 shadow_bolt:2
+drops = seed_ink:100 gilded_ink:100 kraken_ink:100
+steal = well_water
+desc = A black tide with a great many white eyes. Every blot that ever dripped off a careless pen came here in the end. The Lamplit Order would rather not discuss whose pens.
+
+[monster faded_citizen]
+name = Faded Citizen
+sprite = mon.faded_citizen
+level = 26
+role = minion
+family = faded
+weak = dawn
+resist = blank
+skills = claw:1
+drops = old_coin:30 faded_badge:15
+steal = old_coin
+desc = A grey townsperson walking the route of an errand. The shop is gone and so is the list, and the errand goes on.
+
+[monster redactor_scraper]
+name = Redactor Scraper
+sprite = mon.scraper
+level = 26
+role = swift
+family = redactor
+weak = dusk
+resist = blank
+skills = flurry:3
+drops = pumice_shard:40 salve:8
+steal = pumice_shard
+desc = A masked zealot with two pumice blades, for work that is going too slowly with one.
+
+[monster sewer_blot]
+name = Sewer Blot
+sprite = mon.blot
+level = 26
+role = normal
+family = blotted
+weak = dawn
+resist = dusk
+immune = blind
+skills = ink_spit:2 poison_cloud:1
+drops = ink_gland:45 antidote:20
+steal = ink_gland
+desc = What a capital city pours down its drains: lamp-black, spoiled ink and every draft the Athenaeum threw away.
+
+[monster redactor_expurgator]
+name = Expurgator
+sprite = mon.expurgator
+level = 27
+role = brute
+family = redactor
+weak = dusk
+resist = blank
+skills = crush:2 stun_blow:1
+drops = pumice_shard:30 blank_mask:25
+steal = blank_mask
+desc = A huge masked zealot with a great eraser-hammer. Removes the offending passage, and the wall behind it.
+
+[monster blank_hound]
+name = Blank Hound
+sprite = mon.blank_hound
+level = 27
+role = swift
+family = faded
+weak = dusk
+resist = blank dawn
+immune = blind
+skills = bite:2 erase:1
+drops = white_tooth:30
+steal = white_tooth
+desc = A white hound with no features, only an outline. It hunts by what is missing, and you are missing less than most.
+
+[monster faded_knight]
+name = Faded Knight
+sprite = mon.ghost_knight
+level = 28
+role = tank
+family = faded
+weak = dawn
+resist = blank
+skills = sweep_m:1 stun_blow:1 harden:1
+drops = faded_badge:40 silver_ingot:8
+steal = faded_badge
+desc = A knight of Caldermark gone grey in the saddle. Corwin could tell you the name, a month ago.
+
+[monster pryce]
+name = Chancellor Pryce
+sprite = mon.pryce
+level = 28
+role = normal
+boss = yes
+family = human
+weak = dusk
+resist = blank
+immune = sleep stun doom silence
+skills = weaken:3 curse:3 erase:3 lull:2 heal_self:1
+drops = seed_luck:100 iron_tongue:100 gold_ingot:100
+steal = gold_ingot
+desc = Chancellor Edmund Pryce: smooth, reasonable, fur-collared, with a blank mask in his hand like a hat he has just taken off. He regrets that it has come to this, and has it in writing.
+
+[monster censor_engine]
+name = Censor Engine
+sprite = mon.censor_engine
+level = 29
+role = tank
+family = construct
+weak = storm
+resist = blank stone
+immune = poison sleep blind silence
+skills = ink_spit:3 forget:2 slam:1
+drops = brass_cog:45 ink_flask:10
+steal = ink_flask
+desc = A brass machine that inks out what it sees. It was built to save the Redactors time and it will save you all of yours.
+
+[monster redactor_eraser]
+name = Eraser
+sprite = mon.eraser
+level = 29
+role = caster
+family = redactor
+weak = dusk
+resist = blank dawn
+skills = erase:3 white_out:1 weaken:1
+drops = blank_mask:30 ink_flask:12
+steal = ink_flask
+desc = A blank-masked mage whose hands glow white. What they touch was never there, which makes complaints difficult.
+
+[monster isolde_2]
+name = Dame Isolde
+sprite = mon.isolde
+level = 30
+role = normal
+boss = yes
+family = human
+resist = blank dusk
+immune = sleep stun doom silence
+skills = sweep_m:3 forget:3 stun_blow:2 drain_m:2 doom_m:1
+drops = seed_might:100 draught:100
+steal = draught
+desc = She holds the bridge of a burning city for a cause she no longer believes in, because she said she would. Corwin taught her that.
+
+[monster margin_moth]
+name = Margin Moth
+sprite = mon.moth
+level = 30
+role = minion
+family = ghost
+weak = dawn
+resist = dusk
+skills = shadow_bolt:1
+drops = moth_dust:40
+steal = moth_dust
+desc = On the back of the page the moths give off dark. They gather where a lamp once was.
+
+[monster ghost_courtier]
+name = Ghost Courtier
+sprite = mon.ghost_courtier
+level = 30
+role = caster
+family = ghost
+weak = dawn
+resist = dusk blank
+immune = poison
+skills = curse:2 lull:2 shadow_bolt:2
+drops = ghost_thread:35 gemstone:8
+steal = gemstone
+desc = A translucent noble of Asterane behind a fan, still cutting you dead at a party two thousand years over.
+
+[monster verso_wolf]
+name = Verso Wolf
+sprite = mon.wolf
+level = 31
+role = swift
+family = ghost
+weak = dawn
+resist = dusk
+skills = bite:2 howl:1
+drops = wolf_pelt:30 illegible_word:10
+steal = wolf_pelt
+desc = A margin wolf seen from behind the page. The script on its flank runs backwards, and can be read: it is a date.
+
+[monster lost_name]
+name = Lost Name
+sprite = mon.lost_name
+level = 32
+role = minion
+family = ghost
+weak = dawn
+resist = blank
+immune = poison
+skills = forget:1
+drops = illegible_word:35
+steal = illegible_word
+desc = A floating word that cannot be read, with teeth. It belonged to someone. It bites because you are not them.
+
+[monster unsent_letter]
+name = Unsent Letter
+sprite = mon.letter
+level = 32
+role = swift
+family = construct
+weak = ember
+resist = dusk
+immune = poison
+skills = flurry:2 screech:2 curse:1
+drops = wax_seal:40 illegible_word:20
+steal = wax_seal
+desc = Everything somebody meant to say and did not. Erased with its writer, it has drifted to the Verso still looking for the address.
+
+[monster erased_thing]
+name = Erased Thing
+sprite = mon.erased_thing
+level = 33
+role = brute
+family = faded
+weak = dusk
+resist = blank
+skills = rend:3 crush:1
+drops = white_tooth:30
+steal = white_tooth
+desc = A creature mostly rubbed out: a smear with claws. Whatever it was, the claws were evidently the part that pressed hardest.
+
+[monster footnote_fiend]
+name = Footnote Fiend
+sprite = mon.footnote_fiend
+level = 33
+role = caster
+family = blotted
+weak = dawn
+resist = dusk ember
+skills = fire_bolt:2 curse:2 weaken:1 flee_m:1
+drops = loose_asterisk:35 ink_flask:10
+steal = loose_asterisk
+desc = A small devil with an asterisk for a head.* (*It disagrees with the main text, at length and in smaller type.)
+
+[monster inverted_knight]
+name = Inverted Knight
+sprite = mon.ghost_knight
+level = 34
+role = tank
+family = ghost
+weak = dawn
+resist = dusk
+immune = poison
+skills = stun_blow:2 harden:1 drain_m:1
+drops = grave_gilt:25 ghost_thread:15
+steal = grave_gilt
+desc = A palimpsest knight pressed through the page. Left-handed now, with the crest reversed and the oath read backwards.
+
+[monster negative]
+name = Negative
+sprite = mon.negative
+level = 35
+role = normal
+family = ghost
+weak = dawn
+resist = dusk blank
+immune = poison
+skills = drain_m:2 rend:2 curse:1
+drops = ghost_thread:25 illegible_word:25
+steal = ghost_thread
+desc = A featureless copy of a person, dark where light should be. Sometimes it is a copy of you, and it is doing rather better.
+
+[monster asteranean_golem]
+name = Asteranean Golem
+sprite = mon.sentinel
+level = 35
+role = tank
+family = construct
+weak = storm
+resist = dusk stone
+immune = poison sleep blind
+skills = crush:2 quake:1 harden:1
+drops = brass_cog:45 silver_ingot:10
+steal = brass_cog
+desc = The sentinels' elder brother, built to carry a city's libraries on its back. The libraries are gone. It still walks as if they were up there.
+
+[monster draft_horror]
+name = Draft Horror
+sprite = mon.draft_horror
+level = 36
+role = brute
+family = blotted
+weak = dawn
+resist = dusk
+skills = flurry:3 sweep_m:2 devour:1
+drops = ink_gland:40 illegible_word:25
+steal = ink_flask
+desc = A monster that was sketched and abandoned: too many limbs, scribbled out. A Scrivener's bad idea, still cross about the scribbling.
+
+[monster marginal_angel]
+name = Marginal Angel
+sprite = mon.angel
+level = 37
+role = caster
+family = elder
+weak = dusk
+resist = dawn blank
+immune = blind
+skills = sun_ray:3 judgement:1 heal_all_m:1
+drops = gilt_feather:30 ink_flask:10
+steal = gilt_feather
+desc = A many-winged figure drawn in a manuscript margin by a monk who was supposed to be copying. It takes its work more seriously than he did.
+
+[monster dele_3]
+name = Mister Dele
+sprite = mon.dele
+level = 37
+role = normal
+boss = yes
+family = redactor
+weak = storm
+resist = blank dusk
+immune = sleep stun doom blind silence
+skills = flurry:3 forget:3 ink_spit:2 doom_m:2 lull:2
+drops = seed_haste:100 seed_luck:100 marginal_glove:100
+steal = phoenix_quill
+desc = Third proof, final corrections. He has stopped laughing, which is worse. For the first time he has written something down: your name, with a line through it.
+
+[monster margin_warden]
+name = The Warden of the Margin
+sprite = mon.margin_warden
+level = 38
+role = normal
+boss = yes
+family = elder
+weak = dusk
+resist = dawn blank
+immune = sleep stun doom blind poison
+skills = sweep_m:3 stun_blow:3 judgement:2 web:2 harden:1
+drops = seed_will:100 stet_seal:100 gilt_feather:100
+steal = phoenix_quill
+desc = A colossal robed gaoler with a ring of keys that are quills. The Scriveners set it to keep the erased in. It has never once asked whether it should.
+
+[monster snow_blot]
+name = Snow Blot
+sprite = mon.blot
+level = 38
+role = minion
+family = blotted
+weak = ember
+resist = rime dusk
+immune = blind
+skills = ice_shard:1
+drops = ink_gland:30 frozen_syllable:10
+steal = ink_gland
+desc = A blot gone north and frozen to slush. The only black thing for a mile, and it knows it.
+
+[monster rime_wight]
+name = Rime Wight
+sprite = mon.wight
+level = 38
+role = normal
+family = ghost
+weak = ember dawn
+resist = rime dusk
+immune = poison
+skills = ice_shard:2 drain_m:1 curse:1
+drops = barrow_bone:35 frozen_syllable:20
+steal = frozen_syllable
+desc = A king who marched north to fight the white and was kept by it. The crown has frozen to the skull.
+
+[monster frozen_word]
+name = Frozen Word
+sprite = mon.frozen_word
+level = 39
+role = tank
+family = construct
+weak = ember
+resist = rime blank
+immune = poison sleep
+skills = harden:1 frost_breath:1
+drops = frozen_syllable:45
+steal = frozen_syllable
+desc = A block of ice with a word inside. Somebody shouted it into the Pale to be remembered, and the Pale kept it.
+
+[monster hollow_monk]
+name = Hollow Monk
+sprite = mon.hollow_monk
+level = 40
+role = caster
+family = faded
+weak = dawn
+resist = dusk blank
+skills = shadow_bolt:2 forget:2 lull:1
+drops = ashen_bead:35 ink_flask:8
+steal = ashen_bead
+desc = An Ashen monk with no face under the hood, still telling the beads of the dead. He reached his own name, read it out and went on.
+
+[monster white_thing]
+name = White Thing
+sprite = mon.white_thing
+level = 40
+role = brute
+family = faded
+weak = dusk
+resist = blank rime
+immune = blind
+skills = rend:3 devour:1
+drops = white_tooth:40
+steal = white_tooth
+desc = A shape of pure white, seen only by its outline and its teeth. Not a creature of the Blank: a hole it looks through.
+
+[monster pale_stalker]
+name = Pale Stalker
+sprite = mon.blank_hound
+level = 41
+role = swift
+family = faded
+weak = dusk
+resist = blank rime
+immune = blind
+skills = bite:3 erase:1
+drops = white_tooth:35
+steal = white_tooth
+desc = A blank hound grown lean on the white road. It walks in your footprints, so that afterwards there is only one set.
+
+[monster blank_elemental]
+name = Blank Elemental
+sprite = mon.blank_elemental
+level = 42
+role = caster
+family = faded
+weak = dusk
+resist = blank
+immune = poison blind
+skills = erase:3 white_out:2 weaken:1
+drops = illegible_word:30 gilded_ink:8
+steal = gilded_ink
+desc = A hole in the picture, roughly person-shaped. It is the page beneath, noticing you.
+
+[monster redactor_paladin]
+name = Redactor Paladin
+sprite = mon.paladin
+level = 43
+role = tank
+family = redactor
+weak = dusk
+resist = blank dawn
+skills = stun_blow:2 harden:1 sun_ray:1
+drops = blank_mask:35 silver_ingot:12
+steal = blank_mask
+desc = A blank-masked knight in white plate. Took the oath of the Clean Page in full and gave up name, face and doubt, in that order.
+
+[monster frost_wyrm]
+name = Frost Wyrm
+sprite = mon.wyrmling
+level = 43
+role = brute
+family = elder
+weak = ember
+resist = rime stone
+skills = frost_breath:3 rend:2 devour:1
+drops = wyrmling_scale:40 gemstone:10
+steal = wyrmling_scale
+desc = A wyrmling that crawled north and outlived the cold by becoming it. Under the ice the scales are First Writing granite.
+
+[monster erasure]
+name = Erasure
+sprite = mon.erasure
+level = 44
+role = swift
+family = faded
+weak = dusk
+resist = blank
+immune = blind poison
+skills = erase:3 flurry:2
+drops = pumice_shard:30 illegible_word:25
+steal = illegible_word
+desc = A white streak moving through the air like a rubber across a page. It is not hunting; it is tidying.
+
+[monster redactor_hierophant]
+name = Hierophant
+sprite = mon.eraser
+level = 44
+role = caster
+family = redactor
+weak = dusk
+resist = blank dawn
+immune = silence
+skills = white_out:2 heal_all_m:2 judgement:1 doom_m:1
+drops = blank_mask:40 gilded_ink:8
+steal = gilded_ink
+desc = A high priest of the Clean Page. Preaches the last sermon there will ever be, and it is very nearly persuasive.
+
+[monster sallow_2]
+name = Brother Sallow
+sprite = mon.sallow
+level = 44
+role = normal
+boss = yes
+family = redactor
+weak = dusk
+resist = blank dawn
+immune = sleep stun doom poison silence
+skills = white_out:3 poison_cloud:2 heal_self:2 weaken:2 oblivion:1
+drops = seed_life:100 saints_candle:100 panacea:100
+steal = sovereign_remedy
+desc = The gloves are off, and under them there are no hands, only smoke. He has cured himself of everything, and is ready to see his last patients.
+
+[monster the_white_thing]
+name = The White Thing
+sprite = mon.great_white_thing
+level = 45
+role = normal
+boss = yes
+family = faded
+weak = dusk
+resist = blank rime dawn
+immune = sleep stun doom blind poison
+skills = devour:3 erase:3 white_out:3 frost_breath:2 weaken:1
+drops = seed_might:100 blank_ward:100 white_tooth:100
+steal = well_water
+desc = The great one: a mountain-sized absence with a single eye. The Pale is not a place it lives in. The Pale is where it has been.
+
+[monster white_knight]
+name = White Knight
+sprite = mon.paladin
+level = 46
+role = tank
+family = redactor
+weak = dusk
+resist = blank dawn
+skills = stun_blow:2 sweep_m:2 harden:1
+drops = blank_mask:35 gold_ingot:4
+steal = blank_mask
+desc = The Lord Redactor's household guard, in plate so white it hurts. Each was somebody's hero once, and chose this.
+
+[monster errata_shade]
+name = Errata Shade
+sprite = mon.errata_shade
+level = 47
+role = swift
+family = ghost
+weak = dawn
+resist = dusk blank
+immune = poison
+skills = flurry:3 forget:1 drain_m:1
+drops = illegible_word:35 gilded_ink:6
+steal = illegible_word
+desc = The shadow one of the Errata left on the mountain: a strikethrough, a bleach, a hole or a grin. It hits like the original, briefly.
+
+[monster proof_reader]
+name = Proof-reader
+sprite = mon.proof_reader
+level = 48
+role = caster
+family = redactor
+weak = dusk
+resist = blank
+immune = silence
+skills = erase:3 forget:2 weaken:2 doom_m:1
+drops = red_pencil:30 gilded_ink:8
+steal = red_pencil
+desc = A tall thin figure with spectacles and a red pencil. It has found three mistakes in you already and is being tactful about the fourth.
+
+[monster last_line]
+name = Last Line
+sprite = mon.last_line
+level = 49
+role = normal
+family = blotted
+weak = dawn
+resist = dusk
+skills = sting:2 web:2 shadow_bolt:1
+drops = ink_gland:40 illegible_word:30
+steal = ink_flask
+desc = A line of handwriting standing up like a snake. It is the last line of somebody's story and does not intend to be followed.
+
+[monster unwritten_beast]
+name = Unwritten Beast
+sprite = mon.unwritten_beast
+level = 50
+role = brute
+family = faded
+weak = dusk
+resist = blank
+skills = crush:2 trample:2 devour:1
+drops = dotted_hide:35
+steal = dotted_hide
+desc = A beast of dotted outline, as a scribe marks where a picture is to go. It was never drawn, and it is hungry on principle.
+
+[monster page_golem]
+name = Page Golem
+sprite = mon.paper_golem
+level = 51
+role = tank
+family = construct
+weak = ember
+resist = stone blank
+immune = poison sleep
+skills = crush:2 harden:1 quake:1
+drops = vellum_scrap:60 gold_ingot:4
+steal = gilded_ink
+desc = Folded from the blank leaves at the end of the book. All that room, and nothing in it but a fist.
+
+[monster blank_seraph]
+name = Blank Seraph
+sprite = mon.angel
+level = 52
+role = caster
+family = faded
+weak = dusk
+resist = blank dawn
+immune = blind
+skills = judgement:2 white_out:2 erase:2 heal_all_m:1
+drops = gilt_feather:40 gilded_ink:10
+steal = gilt_feather
+desc = A marginal angel with the gold scraped off. It sings the same hymn, with the words left out.
+
+[monster vael_1]
+name = Vael, the Archivist
+sprite = mon.vael
+level = 52
+role = normal
+boss = yes
+family = human
+weak = dusk
+resist = blank
+immune = sleep stun doom silence
+skills = erase:3 forget:3 weaken:2 thunder:2 heal_self:1
+drops = seed_wit:100 gilded_ink:100
+steal = gilded_ink
+desc = Vaughn Erasmus Vael, Royal Archivist, in a grey scholar's coat with ink on the cuffs. He does not raise his voice. He would like you to understand, first.
+
+[monster vael_2]
+name = Vael, the Author
+sprite = mon.vael_crowned
+level = 54
+role = normal
+boss = yes
+family = redactor
+weak = dusk
+resist = blank dawn
+immune = sleep stun doom silence blind
+skills = white_out:3 oblivion:2 judgement:2 weaken:2 doom_m:1
+drops = seed_ink:100 seed_wit:100
+steal = sovereign_remedy
+desc = Vael crowned, the pen in his hand and the world going white behind him. He is writing a kinder one, and he is very nearly right.
+
+[monster vael_3]
+name = Vael, the Father
+sprite = mon.vael
+level = 55
+role = normal
+boss = yes
+family = human
+weak = dawn
+resist = blank dusk
+immune = sleep stun doom silence
+skills = erase:3 drain_m:2 curse:2 oblivion:1 heal_self:1
+drops = seed_life:100
+steal = phoenix_quill
+desc = No crown and no pen now: a tired man with a child's name written on his arm in his own blood. He is the only one who remembers her, and he will not let go.
+
+[monster the_editor]
+name = Oblivar, the Editor
+sprite = mon.editor
+level = 58
+role = normal
+boss = yes
+family = elder
+weak = dawn
+resist = blank dusk
+immune = sleep stun doom silence blind poison slow
+skills = oblivion:3 doom_m:3 white_out:3 erase:3 weaken:2
+steal = sovereign_remedy
+desc = Oblivar, the Sixth, whom no one names aloud: a vast robed figure with a blank circle for a face, a pen in one hand and a knife in the other. He read every draft of the world and wept over each. He has stopped weeping.
+
+[monster first_giant]
+name = The First Giant
+sprite = mon.first_giant
+level = 60
+role = normal
+boss = yes
+family = elder
+weak = leaf
+resist = stone storm ember
+immune = sleep stun doom poison blind slow
+skills = quake:4 crush:3 meteor_m:2 devour:1 harden:1
+drops = seed_life:100 seed_might:100 giants_knuckle:100
+steal = gold_ingot
+desc = A giant of the First Writing, half mountain, that the scraping missed. It is the oldest sentence in the world and it is still being said.
+
+[monster the_proofreader]
+name = The Proofreader
+sprite = mon.proofreader_boss
+level = 62
+role = normal
+boss = yes
+family = redactor
+weak = dusk
+resist = blank dawn
+immune = sleep stun doom silence blind poison
+skills = judgement:3 forget:3 oblivion:2 doom_m:2 weaken:2
+drops = palimpsest_ring:100 seed_luck:100 seed_ink:100
+steal = red_pencil
+desc = The proof-reader made huge, in a storm of correction marks. It has read the whole world twice and found it wanting in the same places. Query: you. Suggest: delete.

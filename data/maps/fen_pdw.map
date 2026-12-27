@@ -1,0 +1,335 @@
+# Puddlewick, the Murkin stilt-town, its houses, and the Heronry.
+
+[map pdw_town]
+name = Puddlewick
+theme = marsh
+kind = town
+world = puddlewick
+encounters = -
+level = 20
+enter = pdw_enter
+A = mark
+B = warp pdw_inn A on +
+L = warp gld_lodge_pdw A on +
+C = warp pdw_store A on +
+D = warp pdw_arms A on +
+E = warp pdw_hall A on +
+F = warp pdw_school A on +
+G = warp pdw_poet A on +
+H = warp pdw_eel A on +
+I = warp pdw_pie A on +
+K = warp pdw_hut A on +
+J = warp fen_heronry A on =
+M = npc pdw_glub
+N = npc pdw_sedge
+O = npc pdw_plinth
+P = npc pdw_tadwick
+Q = npc pdw_mogg
+R = npc pdw_pip
+S = npc pdw_greeter
+T = npc pdw_pike
+U = npc pdw_lumen
+V = npc pdw_fennick
+W = npc pdw_bulwarp on = if !pdw_toad_done
+X = npc pdw_wisp if night
+Y = npc pdw_moth if night
+Z = npc pdw_brolly
+0 = npc pdw_sump
+1 = npc pdw_dredge
+2 = npc pdw_frog
+3 = sign "PUDDLEWICK. Wipe your feet. Then give up."
+4 = sign "THE JUMPING GREEN. Forty lilies, one for each jumper. Do not sit on a lily that is not yours. (Twenty-nine of the lilies are painted with names. Under each name someone has chalked: WHOSE?)"
+5 = sign "THE LILY-ROAD. To the Moon Abbey of Morrow, by the Mayor's token only. The lilies know who is on them."
+6 = chest seed_haste
+7 = npc pdw_bulwarp_free if pdw_toad_done
+8 = rub pdw_rub_well
+9 = trigger pdw_lily_lower once on *
+grid:
+~~~~~~~~=~~~~""~~~~~~~~"~~~~~~~t~~
+~""~~~~~=~~~~~~~~~~t~~~~~~~~~~~~~~
+~~rrrrr~=~rrrrr~~~~~~rrrrrrr~~~~"~
+~~rrrrr~=~rrrrr~~~~~~rrrrrrr~~~"~~
+~~#vB##3A.#L#v#~~~~~~##vEv##~~~~~~
+~~..:...:..:...~~~~.....:.....~~~~
+~.l.::::::::.Vl.====.l..:..l..~~~~
+~S..:..w8..:....~~~.O..:M:..P.~~"~
+~~..:.0....:...~~~~4--*-:-*--Q~~~~
+~~rrrr.s.rrrrr~~~~.-*--*-*--*-.~~~
+~~rrrr.:.rrrrr~~~~.--*-9--*-*-.~~~
+~~#Cv#.:.#vD##~~~~.-*--*-*---*.~~~
+~~.:.T.:.U.:..~~~~~.-*--*--*-.~~~~
+~~.::::::::::.~""~~~....R....~~~~~
+~~~~~~~=~~~~~~~~~~~~~~~=~~~~~~~~~~
+~~~~~~~=~~~~~~"~~~~~~~~=~~~~~t~~~~
+~~t~~~~=~~~~~~~~~~~~~~~=~~~~~~~~~~
+~~~rrrr=~rrrrr~~~~~rrrr=~rrrrr~~~~
+~~~rrrr=~rrrrr~~~~~rrrr=~rrrrr~~~~
+~~~#Fv#.~#vGv#~~~~~#vH#..#I#v#~~~~
+~~..:......:...~~~~..:..:.:....~~~
+~.l.:::::::.1l.=====.:::::::.l.WJ~
+~X..:..:...:...~~~~..:..2....:.~~~
+~~..:..:...:..~~~~~~.:..w..Y.:.~~~
+~~.....:.......~~~~..:.......:..~~
+~~.ffff:..ffff.~~~~.rrrr....""".~~
+~~.f--f:Z.f**f.~~~~.rrrr....""6.~~
+~~.ffff:..ffff.~"~~.#Kv#....""".~~
+~~~.N..:..5...~~~"~~..:::::::.7~~~
+~~~~~~~=~~~~"~~~~~~~~~~~~~~~~~~~~~
+
+[map pdw_inn]
+name = The Sinking Feeling
+theme = house
+kind = interior
+A = warp pdw_town B on +
+B = npc pdw_innkeeper
+C = npc pdw_croon
+D = npc pdw_bask
+E = chest strong_tea 2
+grid:
+#################
+#b.b.b#....h....#
+#.....#.........#
+#.....+..m.q..m.#
+#b.b.b#..q...Dq.#
+#######.........#
+#u.x.E#..m.q....#
+#.....+.........#
+#jj..p#.B.......#
+#######ccccc....#
+#...............#
+#..C...m.q...m..#
+#......q.....q..#
+#...............#
+########A########
+
+[map pdw_store]
+name = Dab's Dry Goods (Mostly)
+theme = house
+kind = interior
+A = warp pdw_town C on +
+B = npc pdw_dab
+C = npc pdw_dab_son
+grid:
+#################
+#k.k.k.k#x.x.u.u#
+#.......#.......#
+#.......+.....C.#
+#ccccc..#u.x.jj.#
+#.B.....#########
+#...............#
+#..x.u....k.k.k.#
+#...............#
+#..jj.p...k.k.k.#
+#...............#
+#.......m.......#
+#......q.q......#
+#...............#
+########A########
+
+[map pdw_arms]
+name = Hook and Scale
+theme = house
+kind = interior
+A = warp pdw_town D on +
+B = npc pdw_hook
+C = npc pdw_scale
+grid:
+#################
+#h..n...#k.k.k.k#
+#.......#.......#
+#..n....+.......#
+#.......#.C.x.x.#
+#.B.....#########
+#ccccc..........#
+#...............#
+#..x.x....u.u...#
+#...............#
+#..k.k.k........#
+#.........m.q...#
+#...............#
+#...............#
+########A########
+
+[map pdw_hall]
+name = The Lily Hall
+theme = hall
+kind = interior
+A = warp pdw_town E on +
+B = npc pdw_clerk
+C = sign "MAYORS OF PUDDLEWICK. The boards go back four hundred jumps. On the newest board the same name is carved nine times, and between the carvings there are neat blank lines, as if for runners-up."
+D = chest pdw_ode_book
+E = sign "The Mayor's Chair. It is a bucket. It is a very nice bucket."
+F = npc pdw_archivist
+grid:
+#################
+#k.k.k.C.k.k.k.k#
+#...............#
+#..|.........|..#
+#......_E_......#
+#......___......#
+#..|...___...|..#
+#......._.......#
+#.B.mm.._.....F.#
+#......._.......#
+#..|...._....|..#
+#......._.....D.#
+#..i...._....i..#
+#......._.......#
+########A########
+
+[map pdw_school]
+name = The Tadpole School
+theme = house
+kind = interior
+A = warp pdw_town F on +
+B = npc pdw_teacher
+C = npc pdw_tad_a
+D = npc pdw_tad_b
+E = npc pdw_tad_c
+F = sign "The slate reads: I JUMP. YOU JUMP. HE, SHE OR IT JUMPS. Under it, smaller: nobody says I. Do not write I. See me after. -- Miss Wade"
+grid:
+#################
+#k.k.F.k.k.h.k.k#
+#...............#
+#.......B.......#
+#...............#
+#..m.q..m.q..m..#
+#..C.......D....#
+#...............#
+#..m.q..m.q..m..#
+#........E......#
+#...............#
+#.p...........x.#
+#...............#
+#...............#
+########A########
+
+[map pdw_poet]
+name = The House of Ode
+theme = house
+kind = interior
+A = warp pdw_town G on +
+B = npc pdw_ode
+D = chest gold 240
+C = sign "Crumpled paper, knee deep. The top sheet reads: O Puddlewick! Thy mud is thick / Thy ... (the rest is teeth marks)."
+grid:
+#################
+#k.k.k.k.k.k.k.k#
+#...............#
+#.**.........**.#
+#.*..m.q.......##
+#....B.........b#
+#..............##
+#.**.....C......#
+#...............#
+#######.........#
+#h....+.........#
+#.....#...**....#
+#.p.uD#...*.....#
+#######.........#
+########A########
+
+[map pdw_eel]
+name = Brolly's Eel-House
+theme = house
+kind = interior
+A = warp pdw_town H on +
+B = npc pdw_nettle
+C = chest salve 2
+D = sign "A second apron hangs on the second hook. It is dry. It has always been dry. Nobody has taken it down."
+grid:
+#################
+#u.u.u.u#h......#
+#.......#.......#
+#..--...+..m.q..#
+#..--...#..q....#
+#.......#.......#
+#u.u.C..#..b..b.#
+#########.......#
+#...............#
+#..x.x..B.......#
+#...............#
+#..jj.jj....D...#
+#...............#
+#...............#
+########A########
+
+[map pdw_pie]
+name = Mother Gullet's Pie-House
+theme = house
+kind = interior
+A = warp pdw_town I on +
+B = npc pdw_gullet
+C = npc pdw_pie_eater
+grid:
+#################
+#h.h..p.p.jj.jj.#
+#...............#
+#.B.............#
+#cccccccc.......#
+#...............#
+#..m.q...m.q....#
+#..q.....C......#
+#...............#
+#..m.q...m.q....#
+#...............#
+#...............#
+#.u.u.......x.x.#
+#...............#
+########A########
+
+[map pdw_hut]
+name = The Lantern-Minder's Hut
+theme = house
+kind = interior
+dark = 1
+A = warp pdw_town K on +
+B = npc pdw_minder
+C = sign "Twenty-nine bowls on a shelf, washed and stacked. Each has a mark scratched under it. None of the marks is a word any more."
+D = chest ink_flask
+grid:
+#################
+#l.jjjjCjjjj..l.#
+#...............#
+#...............#
+#..m.q.....b....#
+#..q............#
+#.......B.......#
+#...............#
+#.l...........l.#
+#...............#
+#..x.u......p.D.#
+#...............#
+#.l...........l.#
+#...............#
+########A########
+
+[map fen_heronry]
+name = The Heronry
+theme = marsh
+kind = field
+encounters = enc_fen_heronry
+level = 21
+A = mark on =
+B = warp pdw_town J on =
+C = trigger pdw_heron_nest
+D = chest tincture 3
+E = sign "Somebody has nailed up a board: STILTSHANKS LIVES EAST. STILTSHANKS IS BIGGER THAN YOUR HOUSE. GO HOME. Under it, in another hand: he has my hat."
+F = chest pdw_reed_whistle
+G = rub pdw_rub_heron
+grid:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~""""~~~~~~~--""""~~~~~~~ttt~~~
+~~~"".."""~~~---"".."""~~~~t...t~~
+~~"".E..""""--"""....""""~~t.z.t~~
+~BA=......""""""..--..."""""..C.t~
+~~""...""..........--....."....t~~
+~~~"""""""..""""......"""""..z.t~~
+~~~~~~""""""""~""""..""""~~t...t~~
+~~~~~~~~""..""~~~""..""~~~~~ttt~~~
+~~~~~~~""....""~~"....""~~~~~~~~~~
+~~~~~~~"..D..""~~"..G.."~~~~~~~~~~
+~~~~~~~""...""~~~~"...""~~~~~~~~~~
+~~~~~~~~"""""~~~~~~"F""~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

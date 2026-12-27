@@ -1,0 +1,483 @@
+# Port Sable, the free city, and its rooms. Generated from a drawing; edit by hand from here on.
+
+[map psb_city]
+name = Port Sable
+theme = port
+kind = town
+world = port_sable
+encounters = -
+level = 18
+enter = psb_enter
+A = mark
+B = trigger psb_nib_scene on : if q.mq05 == 20
+E = sign "PORT SABLE. A free city. No king's writ is needed here, and none will help you."
+G = npc psb_watch_gate
+J = npc psb_redactor_asker if q.mq05 >= 30 and !plume_tides and !psb_askers_gone
+K = npc psb_fishwife
+P = npc psb_child_pip
+Q = npc psb_old_salt on =
+R = npc psb_porter
+U = npc psb_quarter_watch
+V = npc psb_nix_crier
+X = chest old_coin 3
+Y = rub psb_rub_headland
+Z = npc psb_flag_bard
+0 = npc psb_cat
+7 = npc psb_pier_second on =
+8 = npc psb_spice_merchant
+9 = npc psb_town_crier
+L = warp gld_lodge_psb A on +
+M = warp gld_den_psb A on +
+I = warp psb_inn A on +
+H = warp psb_moot A on +
+N = warp psb_nix A on +
+S = warp psb_general A on +
+W = warp psb_armoury A on +
+C = warp psb_chart A on +
+O = warp psb_office A on +
+1 = warp psb_h1 A on +
+2 = warp psb_h2 A on +
+3 = warp psb_h3 A on +
+4 = warp psb_h4 A on +
+5 = warp psb_h5 A on +
+6 = warp psb_h6 A on +
+F = warp psb_fish A on +
+T = warp psb_flag A on +
+D = warp psb_drowned_1 < on d
+grid:
+tttttttt:ttttttttttttttttttttttttt^^^^^^^^^^^^^^^^^
+t.......:..........rrrrrrrrrrrrr..^^^^^^^^^^^^^^^^^
+t.rrrrr.:.rrrrrrr..rrrrrrrrrrrrr.rrrrr.^^~#####~~~~
+t.rrrrr.:.rrrrrrr..rrrrrrrrrrrrr.rrrrr.^.#==|==#~~~
+t.#vLv#.:.rrrrrrr..rrrrrrrrrrrrr.#vNv#.Y.~#####~~~~
+t...:...:.#v#I#v#..#v#v#|H|#v#v#...:.:=========~~~~
+t...:...:..s.:........:l::B::l:..V.:.:...~~~~~~~~~~
+t...:E..:....:.......i::9::::::....:.:...~~~~~~~~~~
+::::::::::::::::::::::::::::::::::::::...~~~~~~~~~~
+t.A.:.G..................:...........:u..~~~~~~~~~~
+t...:.rrrrrr.rrrrr.rrrrr.:.rrrr......:...~~~~~~~~~~
+t...:.rrrrrr.rrrrr.rrrrr.:.rrrr..rrrr:=======Q=~~~~
+t.ty:.rrrrrr.rrrrr.rrrrr.:.rrrr..rrrl:~~~~~~~~~~~~~
+t...:.#vSv##.#vWv#.#vCv#.:.#1##..##O#:~~~~~~~~~~~~~
+t...:.::::::::::::::::::::::::...:::::~~~~~#####~~~
+t...:..........:.........:..........R:~~~~#==|==#~~
+t.t.:...._xu___:__x__....:.rrrrl.....:~~~~~#####~~~
+t...:.l..___J_w:___8_.l..:.rrrrr.xx..:=========~~~~
+t...:....______:K____....:.rrrrr.ux..:~~~~~~~~~~~~~
+t.y*:...._m____:_m_u_....:.#v2v#.....:~~~~~~~~~~~~~
+t...:..........:.........:::::.......:~~~~~~~~~~~~~
+t...:.....P....:.........:...........:x~~~~~~~~~~~~
+t...::::::::::::::::::::::::::::::::::~~~~#####~~~~
+t...:....................:...........:~~~#==|==#~~~
+t...:.rrrrr..rrrrrr......:.rrrrrrrr..:~~~~#####~~~~
+t.t.:.rrrrr..rrrrrr......:.rrrrrrrr..:=========~~~~
+t...:.rrrrr..rrrrrr...l..:.rrrrrrrr.l:~~~~~~~~~~~~~
+t...:.#v3v#..#vFv##......:.rrrrrrrr..:~~~~~~~~~~~~~
+t...:.::::::::::::::::::::.#v#Tv#v#..:~~~~~~~~~~~~~
+t...:....................:....:Z.....:~~~~~~~~~~~~~
+t.ty:.rrrrr.........t....:..l.:.s..:::~~~~~~~~~~~~~
+t...:.rrrrr.rrrr..w......:::::::::::~~~~~~~~~~~~~~~
+t...:.rrrrr.rrrr.....y...:....:....:~~~~~====~~~~~~
+t...:.#v4v#.#M##.........:....:....:=======7=~~~~~~
+t...::::::::::::::::::::::....:....:~~~~~====~~~~~~
+t...:................0...:....:....:~~~~~~~~~~~~~~~
+t...::::::::::::::::::::::::::::::::~~~~~~~~~~~~~~~
+t......:.................:.U.......:~~~~~~~~~~~~~~~
+t......:.rrrrrrrrr.......:-----rrr--~~~~~~~~~~~~~~~
+t.t.y..:.rrrrrrrrr..tt...:-rr--#D#--~~~~~~~~~~~~~~~
+t......:.#5###v6v#.......========~~~~~~~~~~~~~~~~~~
+t......:..:....:..........z-z-~~~|~~~~~~~~~~~~~~~~~
+t..*y..:::::::::....t*....---|~~~~~~~~~~~~~~~~~~~~~
+t.X....:..................----~~~~~~~~~~~~~~~~~~~~~
+ttttttt:tttttttttttttttttttttttttttt~~~~~~~~~~~~~~~
+
+[map psb_inn]
+name = The Tarred Gull
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city I on +
+B = npc psb_innkeeper
+C = npc psb_guest_dvarrin
+D = npc psb_guest_poet
+E = chest salve 2
+grid:
+#################
+#################
+#################
+#################
+###b.b.b#k.kk.###
+###.....#..B..###
+###E....+.ccc.###
+###b.b..#.....###
+#########.q.q.###
+###C.m.....m.D###
+###..q........###
+########A########
+#################
+#################
+#################
+
+[map psb_general]
+name = Whelk & Daughter, Sundries
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city S on +
+B = npc psb_shop_general
+C = npc psb_shop_customer
+grid:
+#################
+#################
+#################
+#################
+#################
+####kkk.jjj.u####
+####....B...x####
+####.cccc....####
+####.........####
+####p..C...xx####
+########A########
+#################
+#################
+#################
+#################
+
+[map psb_armoury]
+name = The Careened Anvil
+theme = forge
+kind = interior
+encounters = -
+A = warp psb_city W on +
+B = npc psb_shop_smith
+C = npc psb_smith_prentice
+grid:
+#################
+#################
+#################
+#################
+#################
+####h.n.k.kk.####
+####....B....####
+####.ccc.....####
+####.......C.####
+####x.u......####
+########A########
+#################
+#################
+#################
+#################
+
+[map psb_chart]
+name = Marrin, Charts & Soundings
+theme = library
+kind = interior
+encounters = -
+A = warp psb_city C on +
+B = npc psb_cartographer
+C = npc psb_chart_clerk
+grid:
+#################
+#################
+#################
+#################
+#################
+####kkkk.kkkk####
+####.........####
+####.mm..B...####
+####.mm......####
+####C......j.####
+########A########
+#################
+#################
+#################
+#################
+
+[map psb_moot]
+name = The Harbourmoot
+theme = hall
+kind = interior
+encounters = -
+A = warp psb_city H on +
+B = npc psb_harbourmistress
+C = npc psb_moot_fenwick
+D = npc psb_moot_sabra
+E = npc psb_moot_clerk
+F = npc psb_petitioner
+grid:
+#################
+#################
+#################
+##i.....a.....i##
+##......B......##
+##.q.q.mmm.q.q.##
+##C...........D##
+##.q.q.....q.q.##
+##......_......##
+##|..E.._....F|##
+##......_......##
+##l....._.....l##
+########A########
+#################
+#################
+
+[map psb_nix]
+name = The Chapel of the Blot
+theme = abbey
+kind = interior
+encounters = -
+A = warp psb_city N on +
+B = npc psb_nix_priest
+C = npc psb_nix_gambler
+D = rub psb_rub_chapel
+grid:
+#################
+#################
+#################
+#################
+#####l..a..l#####
+#####...B...#####
+#####.......#####
+#####q.q.q.q#####
+#####.......#####
+#####q.qCq.D#####
+#####.......#####
+########A########
+#################
+#################
+#################
+
+[map psb_office]
+name = The Harbour Office
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city O on +
+B = npc psb_tally_clerk
+C = npc psb_pilot_retired
+D = sign "NOTICE. The light on Lantern Rock is OUT. Ships enter by day or by prayer. Masters with complaints may address them to the hag."
+grid:
+#################
+#################
+#################
+#################
+#################
+####kk.k.u.xx####
+####.........####
+####.ccccc.C.####
+####...B.....####
+####j......D.####
+########A########
+#################
+#################
+#################
+#################
+
+[map psb_h1]
+name = A narrow house
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city 1 on +
+B = npc psb_widow_anstice
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.k.h..#####
+#####.......#####
+#####..m.B..#####
+#####p..q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_h2]
+name = Captain Orrery's house
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city 2 on +
+B = npc psb_captain_orrery
+C = chest ink_flask 1
+grid:
+#################
+#################
+#################
+#################
+#################
+####k.h..b..x####
+####.........####
+####.B.m...C.####
+####...q.....####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_h3]
+name = The Lily-Lodging
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city 3 on +
+B = npc psb_murkin_ma
+C = npc psb_murkin_kid
+D = npc psb_murkin_gran
+grid:
+#################
+#################
+#################
+#################
+#################
+####p.b.b.jj.####
+####.....B...####
+####.C.m.....####
+####...q..D..####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_fish]
+name = The Fish Hall
+theme = hall
+kind = interior
+encounters = -
+A = warp psb_city F on +
+B = npc psb_fishmonger
+C = npc psb_merrow_trader
+D = npc psb_fish_buyer
+grid:
+#################
+#################
+#################
+#################
+###u.x.u.x.u.x###
+###...........###
+###.mmm.B.mmm.###
+###...........###
+###.C.mmm...D.###
+###...........###
+########A########
+#################
+#################
+#################
+#################
+
+[map psb_h4]
+name = Doctor Pell's study
+theme = library
+kind = interior
+encounters = -
+A = warp psb_city 4 on +
+B = npc psb_doctor_pell
+C = sign "A cabinet of wax cylinders, each labelled in a tiny hand: 'Tide-song, 3rd verse, NOT IT.' 'Tide-song, 3rd verse, NEARLY.' 'Gull.'"
+grid:
+#################
+#################
+#################
+#################
+#################
+####kkk.h.kkk####
+####.........####
+####.m.B...j.####
+####.q.....C.####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_h5]
+name = An empty house
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city 5 on +
+B = rub psb_rub_emptyhouse
+C = chest tincture 3
+grid:
+#################
+#################
+#################
+#################
+#################
+#####%%.k...#####
+#####%......#####
+#####..m.B..#####
+#####C..q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_h6]
+name = Cook Barnaby's kitchen
+theme = house
+kind = interior
+encounters = -
+A = warp psb_city 6 on +
+B = npc psb_cook_barnaby
+C = npc psb_cook_niece
+grid:
+#################
+#################
+#################
+#################
+#################
+####h.pp.jj.u####
+####.........####
+####.ccc.B...####
+####......m.C####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map psb_flag]
+name = The Blotted Flag
+theme = hall
+kind = interior
+encounters = -
+A = warp psb_city T on +
+B = npc psb_mother_careen
+C = npc psb_captain_fenn
+E = npc psb_captain_brannigan
+F = npc psb_flag_quartermaster
+G = npc psb_flag_drunk
+H = npc psb_card_sharp
+I = npc psb_flag_corsair_a
+J = npc psb_flag_corsair_b
+K = npc psb_flag_mute
+grid:
+#################
+#uu.kkkk.B.kk.xx#
+#u..ccccc.cc...x#
+#...............#
+#.m.q...C..q.m..#
+#.E.....m....F..#
+#.m.q...q..q.m..#
+#...............#
+#.q.........q.G.#
+#Hm.q..._...m...#
+#.q....._...q...#
+#......._.....I.#
+#l.J...._...K..l#
+#......._.......#
+########A########
+

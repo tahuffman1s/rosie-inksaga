@@ -1,0 +1,207 @@
+# The Oasis of Tamar.
+
+[map tmr_oasis]
+name = The Oasis of Tamar
+theme = desert_city
+kind = town
+world = tamar
+encounters = -
+level = 10
+enter = tmr_enter
+A = mark on :
+I = warp tmr_inn D on +
+W = warp tmr_warden D on +
+T = warp tmr_shrine D on +
+S = warp tmr_store D on +
+H = warp tmr_samira D on +
+C = warp tmr_tent D on +
+K = npc tmr_clerk
+G = npc tmr_guard
+N = npc tmr_ostler
+P = npc tmr_waterboy
+E = npc tmr_washer
+F = npc tmr_serrak
+O = npc tmr_dog
+M = npc tmr_samira
+B = npc tmr_idris
+U = npc tmr_mule
+X = npc tmr_drover
+J = npc tmr_girl
+1 = sign "OASIS OF TAMAR. Customs of the Sunscript Dominion. Have your Form of Entry ready. Forms of Entry are obtainable in Zahirat."
+2 = sign "THE THIRD CUP. Caravanserai. The first cup is for thirst, the second for pleasure, the third is on the slate."
+3 = rub tmr_rub_well
+4 = chest antidote 3
+5 = trigger tmr_well_scene if q.tmr_wells == 10
+grid:
+t...t....t..t...:....t..t......t..
+..............,.A........,.,......
+..rrrrrrrr.....,:.1.rrrrrrr.......
+.trrrrrrrr.,.rr.:...rrrrrrr...y...
+..rrrrrrrr...cc.:...rrrrrrr.......
+..#v#I#v##.l..K.:.l.#v#W#v#.uu...t
+.2...:..........:..p...:........,.
+....,:.N........:G.,...:..........
+t....:::::::::::::::::::::::::....
+..y.....,:..........P...:...^rr^..
+.........:.t--*-------t.:...rrrr..
+......,..:.-~~~~~~~~~~-.:...#T##..
+.........:.-~~~~~~~~~~-.:..i.:.*t.
+..t...J..:E-~~~~~~~~~~-.::::::.,,.
+.........:.-~~~~~~~~~~-F:.y.......
+.......y.:.-~~~~=~~~~~-.:.........
+.........:.-~~~~=~~~~~-.:.rrrrr..t
+t.rrrrrr.:.t----=--*--t.:.rrrrr...
+..rrrrrr.:......:.......:.rrrrr...
+..rrrrrr.::::::::::::::::.##C##...
+..##S#v#.:..............:,..:..x.t
+.x..:.p..:............X.:l..:B..x.
+.t..::::::.t.t.t.....x..:...:..u..
+.........:..M........,..::::::::::
+..rrrrr..:,t.%.t...........:...Uy.
+..rrrrr..:...%O............:......
+..##H##..:.t.t.t...........:555o3.
+t...:....:ffffff..y........:5w5...
+..4.::::::....t...........z.555,.t
+.y.t.....t..........t......t......
+
+[map tmr_inn]
+name = The Third Cup
+theme = house
+kind = interior
+D = warp tmr_oasis I on +
+I = npc tmr_innkeeper
+S = npc tmr_scholar
+G = npc tmr_merchant
+grid:
+#################
+#################
+#################
+#################
+#################
+#######v#v#######
+##b.b.#...#.b.b##
+##....+...+....##
+#######...#######
+##u...........p##
+##cccc...mq....##
+##.I.c.........##
+##...c...mq..S.##
+##.........G...##
+########D########
+
+[map tmr_store]
+name = Farouk's Exact Change
+theme = house
+kind = interior
+D = warp tmr_oasis S on +
+K = npc tmr_storekeeper
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####kk.jj.kkk####
+####.........####
+####cccc.....####
+####.K.c..x..####
+####...c..u..####
+####.........####
+########D########
+
+[map tmr_warden]
+name = The Water-Warden's House
+theme = house
+kind = interior
+D = warp tmr_oasis W on +
+W = npc tmr_halima
+E = rub tmr_rub_ledger
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#######v#v#######
+###kkk..h..b.b###
+###...........###
+###.mq....#+#####
+###.W.....#.E.###
+###.......#...###
+###..p....#######
+########D########
+
+[map tmr_samira]
+name = Samira's House
+theme = house
+kind = interior
+D = warp tmr_oasis H on +
+E = rub tmr_rub_chair
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+########v########
+####b.b..h..k####
+####.........####
+####.mq......####
+####.q....E..####
+####.........####
+########D########
+
+[map tmr_shrine]
+name = Wayside Shrine of Aumra
+theme = abbey
+kind = interior
+D = warp tmr_oasis T on +
+P = npc tmr_priest on :
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#####l.iai.l#####
+#####.......#####
+#####..:P:..#####
+#####.q:::q.#####
+#####.q:::q.#####
+########D########
+
+[map tmr_tent]
+name = Idris Bey's Tent
+theme = tent
+kind = interior
+D = warp tmr_oasis C on +
+R = npc tmr_rafiq
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+####xx.....uu####
+####....m....####
+####.b......b####
+####...R.....####
+####.........####
+########D########
+

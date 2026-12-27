@@ -1,0 +1,249 @@
+# Mount Colophon: the camps, the Last Page, and the three epilogues.
+
+[map col_camp1]
+name = The First Camp: the Dedication
+level = 48
+enter = col_camp1_enter
+theme = colophon
+kind = interior
+encounters = -
+dark = 0
+A = mark
+B = warp col_b_1 < on d
+C = warp col_a_4 > on d
+1 = npc col_bede
+2 = npc col_tam
+3 = npc col_greta if pal_ally_dvarrin
+4 = npc col_stonewife
+5 = npc col_runner
+6 = npc col_ithiel if pal_ally_sylvar
+grid:
+                 
+^^^^^^^^B^^^^^^^^
+^^^...........^^^
+^^....rrr......^^
+^.....#v#...3...^
+^..1............^
+^.......l.......^
+^..2.........4..^
+^...............^
+^....x.....5....^
+^^...u.....6...^^
+^^.............^^
+^^^.....A.....^^^
+^^^^^^^^C^^^^^^^^
+                 
+
+[map col_camp2]
+name = The Second Camp: the Errata Slip
+level = 52
+enter = col_camp2_enter
+theme = colophon
+kind = interior
+encounters = -
+dark = 0
+A = mark
+B = warp col_c_1 < on d
+C = warp col_b_4 > on d
+1 = npc col_vesper
+2 = npc col_tam2
+3 = npc col_jory if pal_ally_flag
+4 = npc col_layla if pal_ally_qasreth
+T = trigger col_cairn
+5 = npc col_runner2
+grid:
+                 
+^^^^^^^^B^^^^^^^^
+^^^^.........^^^^
+^^^...........^^^
+^^..1.......3..^^
+^...............^
+^.......l.......^
+^..2............^
+^...........o...^
+^..........4T...^
+^^.............^^
+^^^..5........^^^
+^^^^....A....^^^^
+^^^^^^^^C^^^^^^^^
+                 
+
+
+[map col_last_page]
+name = The Last Page
+theme = colophon
+kind = dungeon
+encounters = -
+level = 55
+dark = 0
+enter = col_last_enter
+A = mark
+B = warp col_c_2 > on d
+E = npc col_editor if col_vael_fallen and !col_editor_done
+T = trigger col_choice if col_editor_done
+V = npc col_vael if !col_vael_fallen
+F = npc col_vael_after if col_vael_fallen
+R = rub col_rub_colophon
+S = sign "(A line in a small tired hand.) Here the Third Writing ends. Whoever reads this: we were ashamed. We wrote death in at the first line so we would never again have to choose."
+grid:
+%%%%%%%%%%%%%%%%%
+%%%%%..|.|..%%%%%
+%%%%%...E...%%%%%
+%%%%%...T...%%%%%
+%%%%%.......%%%%%
+%%%%..F.V....%%%%
+%%%%.........%%%%
+%%%%.........%%%%
+%%%%.........%%%%
+%%%...........%%%
+%%%.......*...%%%
+%%%...........%%%
+%%%...*.......%%%
+%%.............%%
+%%.............%%
+%%.....,.......%%
+%%..........*..%%
+%...............%
+%...*...........%
+%........,......%
+%............S..%
+%...............%
+%..R.......*....%
+%...............%
+%....*..........%
+%............,..%
+%..,....A.......%
+%...............%
+%.......B.......%
+%%%%%%%%%%%%%%%%%
+
+
+[map col_ep_hollowmere]
+name = Hollowmere
+theme = village
+kind = town
+encounters = -
+level = 1
+dark = 0
+enter = col_ep2_enter
+A = mark on :
+O = npc col_e2_osric
+T = npc col_e2_tobin
+M = npc col_e2_marta
+C = npc col_e2_corwin
+I = npc col_e2_isolde
+K = npc col_e2_child
+D = npc col_e2_dog
+N = npc col_e2_singer
+Q = npc col_e2_vael
+L = npc col_e2_liesel
+Z = trigger col_ep2_end on :
+S = sign "LAMPLIGHTER. O. Vane. No apprentice wanted."
+grid:
+tttttttttttttttttttttttttttttttttt
+t..........................~~....t
+t.rrrrr.............rrrrr..~~....t
+t.rrrrr...*.........rrrrr..~~.rrrt
+t.#v+v#........t....#v+v#..~~.rrrt
+t..S:.......w.........:....~~.#+#t
+t...A...l....T*...l..M:.*..~~..:.t
+t...:....O.,..........:..Q.~~..:.t
+t:::::::::::::::::::::::::ZL=::::t
+t.....D...........K.,......~~....t
+t..*.....rrrrrCI......l....~~....t
+t........rrrrr..*........*.~~....t
+t....*...#v+v#.....*...N...~~....t
+t..........................~~....t
+tttttttttttttttttttttttttttttttttt
+
+[map col_ep_well]
+name = The Oldest Well, Highcalder
+theme = city
+kind = town
+encounters = -
+level = 1
+dark = 1
+enter = col_ep1_enter
+A = mark
+T = trigger col_ep1_end on :
+1 = npc col_e1_corwin if corwin_joined
+2 = npc col_e1_saffi if saffi_joined
+3 = npc col_e1_elowen if elowen_joined
+4 = npc col_e1_rosalind
+5 = npc col_e1_brakka if brakka_joined
+6 = npc col_e1_nib if nib_joined
+7 = npc col_e1_mari if mari_joined
+8 = npc col_e1_isolde if isolde_spared
+9 = npc col_e1_widow
+grid:
+#################
+#rrrr.......rrrr#
+#rrrr...l...rrrr#
+#v#+#.......#+#v#
+#.......4.......#
+#..1....w....5..#
+#.......T.......#
+#..2.........6..#
+#.......:.......#
+#..3....:....7..#
+#.......:.......#
+#...8...:...9...#
+#.......A.......#
+#.......:.......#
+#################
+
+
+[map col_ep_dusk]
+name = Highcalder, at dusk
+theme = city
+kind = town
+encounters = -
+level = 1
+dark = 1
+enter = col_ep3_enter
+A = mark on :
+1 = npc col_e3_osric
+2 = npc col_e3_corwin if corwin_joined
+3 = npc col_e3_isolde
+4 = npc col_e3_saffi if saffi_joined
+5 = npc col_e3_hesper
+6 = npc col_e3_elowen if elowen_joined
+7 = npc col_e3_brakka if brakka_joined
+8 = npc col_e3_nib if nib_joined
+9 = npc col_e3_tom
+0 = npc col_e3_oblivar
+R = npc col_e3_rosalind
+V = npc col_e3_vael
+L = npc col_e3_liesel
+M = npc col_e3_mari
+grid:
+#################
+#....._____.....#
+#....._M___.....#
+#.......:.......#
+#rrrr...:...rrrr#
+#rrrr...:...rrrr#
+##v+#LV.:...#v+##
+#.......:R......#
+#.....l.:.l.....#
+#......9:.......#
+#rrrr...:...rrrr#
+#rrrr...:8..rrrr#
+##v+#...:...#v+##
+#....w.7:..0....#
+#.......:..q....#
+#.......:.......#
+#.....l.:.l.....#
+#.......:6......#
+#rrrr...:...rrrr#
+#rrrr...:...rrrr#
+##v+#.54:...#v+##
+#.......:.......#
+#.....l.:.l.....#
+#.......:23.....#
+#rrrr...:...rrrr#
+#rrrr..1:...rrrr#
+##v+#...:...#v+##
+#.....l.A.l.....#
+#.......:.......#
+#################

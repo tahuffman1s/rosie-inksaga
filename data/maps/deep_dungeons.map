@@ -1,0 +1,115 @@
+# The Deepholds: the three dungeons of Quire 3 and what lives in them.
+
+[encounters dph_enc_mines]
+rate = 75
+group = 4 mine_kobold mine_kobold
+group = 4 deep_bat deep_bat rust_ooze
+group = 3 slag_crab rust_ooze
+group = 3 gravel_imp mine_kobold
+group = 2 ember_beetle ember_beetle
+group = 2 slag_crab slag_crab
+group = 1 mine_kobold mine_kobold mine_kobold gravel_imp
+
+[encounters dph_enc_underway]
+rate = 80
+group = 4 oathless oathless
+group = 3 gravel_imp gravel_imp deep_bat
+group = 3 anvil_golem
+group = 3 deep_troll
+group = 2 oathless ember_beetle ember_beetle
+group = 2 living_cairn
+group = 2 tunnel_wyrmling
+group = 1 deep_troll oathless
+group = 1 anvil_golem gravel_imp gravel_imp
+
+[encounters dph_enc_forge]
+rate = 85
+group = 4 forge_spirit ember_beetle
+group = 4 magma_hound magma_hound
+group = 3 tunnel_wyrmling
+group = 3 forge_spirit forge_spirit
+group = 2 living_cairn magma_hound
+group = 2 anvil_golem forge_spirit
+group = 1 tunnel_wyrmling magma_hound
+group = 1 living_cairn living_cairn
+
+[dungeon dph_mines]
+name = The Cinderfoot Mines
+theme = mine
+gen = rooms
+floors = 4
+size = 2 2
+level = 10
+encounters = dph_enc_mines
+seed = 313
+dark = 1
+world = cinder_mines
+down = grv_city B
+f1 = chest tincture 3
+f1 = chest gold 120
+f1 = rub dph_rub_shift_board
+f2 = trigger dph_white_gallery
+f2 = chest antidote 2
+f2 = chest grv_pebble
+f2 = chest knife_4
+f3 = npc dph_foreman if !dph_foreman_dead
+f3 = chest salve
+f3 = chest gold 200
+f3 = chest seed_life
+f4 = trigger dph_seventh_gallery
+f4 = chest heavy_4
+f4 = chest ink_vial 2
+f4 = rub dph_rub_seventh
+
+[dungeon dph_underway]
+name = The Underway
+theme = dvarrin
+gen = rooms
+floors = 5
+size = 3 2
+level = 13
+encounters = dph_enc_underway
+seed = 4127
+dark = 1
+up = grv_city U
+down = dph_forge_1 <
+f1 = rub dph_milestone_1
+f1 = chest salve 2
+f1 = chest gold 250
+f2 = npc dph_grindle if !dph_grindle_gone
+f2 = chest maul_4
+f2 = chest strong_tea 2
+f3 = rub dph_milestone_2
+f3 = chest draught
+f3 = chest seed_will
+f3 = chest robe_5
+f4 = rub dph_milestone_3
+f4 = chest phoenix_quill
+f4 = chest gold 400
+f4 = npc dph_oathless_camp
+f5 = trigger dph_isolde_meets
+f5 = chest sword_5
+f5 = chest burn_balm 3
+f5 = rub dph_rub_forge_door
+
+[dungeon dph_forge]
+name = The Forge of the Wyrm
+theme = forge
+gen = cave
+floors = 3
+size = 2 2
+level = 16
+encounters = dph_enc_forge
+seed = 977
+dark = 1
+up = dph_underway_5 >
+f1 = chest burn_balm 2
+f1 = chest ember_ward
+f1 = rub dph_rub_first_writing
+f2 = npc dph_isolde_rest if !plume_stone
+f2 = chest draught 2
+f2 = chest light_5
+f2 = chest seed_might
+f3 = npc dph_isolde_forge if !plume_stone
+f3 = chest sovereign_remedy
+f3 = chest ink_flask 2

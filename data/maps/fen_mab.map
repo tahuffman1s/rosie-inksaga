@@ -1,0 +1,170 @@
+# The Moon Abbey of Morrow, on its island in the mere.
+
+[map mab_abbey]
+name = The Moon Abbey of Morrow
+theme = abbey
+kind = town
+world = moon_abbey
+encounters = -
+level = 22
+enter = mab_enter
+A = mark on =
+P = npc mab_porter_gate on + if q.mq06 < 40
+Q = npc mab_porter if q.mq06 >= 40
+B = warp mab_hall A on +
+C = warp mab_guest A on +
+D = warp mab_lists A on +
+E = warp mab_chandlery A on +
+F = npc mab_gardener
+G = npc mab_novice
+I = npc mab_ringer
+J = npc mab_tace
+K = sign "THE MOON-POOL. The Reader's lamp is looked at here, not in the sky. It is rude to stare at someone who is reading."
+M = chest seed_will if fullmoon
+N = chest draught 2
+O = sign "THE MOON ABBEY OF MORROW. Speak softly. Somebody is being read."
+R = rub mab_rub_wall
+S = npc mab_plop
+T = sign "Three graves. The Order shelves its dead; these three asked to be put where they could hear the frogs."
+U = npc mab_cat
+V = trigger mab_pool_scene on *
+W = npc mab_moonreader if fullmoon and night
+grid:
+~~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~
+~~~"~~~~~~~~~~~~~~~~~=~~~~~~"~~~~~
+~~~..................A...........~
+~~~.#################P##########.~
+~~..#..............O.:Q...rrrrr#.~
+~~..#..rrrrrrrrr.....:....rrrrr#.~
+~~..#..rrrrrrrrr.....:....#vCv##.~
+~~..#..rrrrrrrrr..l..:......:..#.~
+~~..#..##v#B#v##.....::::::::..#.~
+~~..#......:.........:.........#.~
+~~..#.i....:...i.....:..tt..*.F#.~
+~~..#......:::::::::::.........#.~
+~~..#......:.........:.........#.~
+~~..#..,..G:.........:.........#.~
+~~..#......:.........:.........#.~
+~~..#......:.....S...:.........#.~
+~~..#.rrrrr:.rrrr..|.:.|.|.|.|.#.~
+~~..#.rrrrr:.rrrr....:......W..#.~
+~~..#.#vDv#:.#Ev#..|.:..*V*..|.#.~
+~~..#...:..:..:......:..VwV.M..#.~
+~~..#...:::::::....|.:..*K*..|.#.~
+~~..#......:.........:......J..#.~
+~~..#..g.g.:.......|.:.|.|.|.|.#.~
+~~..#...T..:::::::::::.........#.~
+~~..#..g...,..i.I...........U.R#.~
+~~..############################.~
+~~~............................N~~
+~~~~~..""...~~~~~~~~..""....~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[map mab_hall]
+name = The Reading Hall
+theme = abbey
+kind = interior
+A = warp mab_abbey B on +
+B = npc mab_ferrun
+C = sign "A grey feather stands in the inkwell on the Abbot's desk, the way a pen does that is used every day. The ink on its tip is wet. Nobody has hidden it. Nobody has so much as put it in a drawer."
+D = npc mab_reader
+E = npc mab_listener
+F = sign "The lectern holds a life, open at the last page. A monk reads it aloud to the empty benches, once, at walking pace. Then it is shelved, and the next is fetched."
+G = npc mab_emeric
+H = chest phoenix_quill
+grid:
+#################
+#k.k.k.aaa.k.k.k#
+#......._.......#
+#.l....._B...l..#
+#....m.C_.......#
+#......._.......#
+#|.....F_D....|.#
+#......._.......#
+#.qqqq.._.qqqq..#
+#.qqqq.._.qqEq..#
+#......._.......#
+#|......_.....|.#
+#.G....._.....H.#
+#......._.......#
+########A########
+
+[map mab_guest]
+name = The Pilgrims' Guesthouse
+theme = abbey
+kind = interior
+A = warp mab_abbey C on +
+B = npc mab_hosteller
+C = npc mab_agnes
+D = npc mab_pilgrim
+E = npc mab_almoner
+grid:
+#################
+#b.b.b.b#..h....#
+#.......#.......#
+#.......+..m.q..#
+#b.b.b.b#..q..C.#
+#########.......#
+#...............#
+#.B.....m.q.....#
+#ccccc..q...D...#
+#...............#
+#...........cccc#
+#..u.x.......E..#
+#............jjj#
+#...............#
+########A########
+
+[map mab_lists]
+name = The Hall of Lists
+theme = library
+kind = interior
+A = warp mab_abbey D on +
+B = npc mab_vesper
+C = npc mab_inkle
+D = npc mab_orrin
+E = sign "THE LISTS OF THE DEAD, Gloamfen and the southern roads. Every name is one line. Here and there a line is blank: not scraped, not blotted. A line's worth of clean paper with a name's worth of nothing on it."
+F = sign "Shelf mark: LIVES READ, years 1100 to 1199. The years since 1190 take up less room than they should."
+G = rub mab_rub_lists
+grid:
+#################
+#kkkkkEkkkkkkkkk#
+#...............#
+#.kkkk.kkk.kkkk.#
+#...............#
+#.kkFk.kkk.kkkk.#
+#...............#
+#..m.q....m.q.G.#
+#..B......C.....#
+#...............#
+#.kkkk.....kkkk.#
+#.......D.......#
+#.kkkk.....kkkk.#
+#...............#
+########A########
+
+[map mab_chandlery]
+name = The Chandlery
+theme = abbey
+kind = interior
+A = warp mab_abbey E on +
+B = npc mab_tallow
+C = sign "Candles, racked by length: one for each Reading. The short ones are for children. There are a great many short ones this year, and nobody was read by their light."
+D = chest burn_balm 2
+grid:
+#################
+#u.u.h.h.u.jj.jj#
+#...............#
+#..n.....n......#
+#...............#
+#.B.............#
+#...............#
+#.lllll.C.lllll.#
+#...............#
+#.lllll...lllll.#
+#...............#
+#..x.x.......D..#
+#...............#
+#...............#
+########A########

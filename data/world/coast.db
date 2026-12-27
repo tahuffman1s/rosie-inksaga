@@ -1,0 +1,338 @@
+# The Tidewrit Coast and the Sable Isles: places, shops, things, encounter tables.
+# Quire 5, The Blotted Flag. Prefixes: psb gul isl.
+
+[place port_sable]
+name = Port Sable
+world = recto
+page = 11 5
+at = 6 8
+map = psb_city
+entry = A
+icon = port
+road = highcalder gullsworth lantern_rock
+
+[place gullsworth]
+name = Gullsworth
+world = recto
+page = 10 6
+at = 9 6
+map = gul_town
+entry = A
+icon = town
+
+[place gul_tallow_cove]
+name = Tallow Cove
+world = recto
+page = 10 6
+at = 4 11
+map = gul_cove_1
+entry = <
+icon = cave
+
+[place lantern_rock]
+name = Lantern Rock
+world = recto
+page = 12 6
+at = 4 4
+map = isl_lantern_1
+entry = <
+icon = tower
+
+[place corsairs_rest]
+name = Corsair's Rest
+world = recto
+page = 11 7
+at = 8 6
+map = isl_rest
+entry = A
+icon = port
+
+[place merrowdeep]
+name = Merrowdeep
+world = recto
+page = 13 6
+at = 6 8
+map = isl_merrow
+entry = A
+icon = cave
+
+[place wreckers_teeth]
+name = The Wrecker's Teeth
+world = recto
+page = 12 8
+at = 7 6
+map = isl_teeth_landing
+entry = A
+icon = keep
+
+[place isl_maw]
+name = The Maw
+world = recto
+page = 13 8
+at = 8 8
+map = isl_maw_deck
+entry = A
+icon = stone
+if = isl_maw_known
+
+[place isl_wreck]
+name = The Wreck of the Sovereign Remedy
+world = recto
+page = 11 7
+at = 13 11
+map = isl_wreck_1
+entry = <
+icon = ruin
+if = isl_wreck_known
+
+# ---------------------------------------------------------------- shops
+
+[shop psb_general]
+name = Whelk & Daughter, Sundries
+items = travel_bread tincture salve draught ink_vial ink_flask antidote eyewash lozenge smelling_salts strong_tea burn_balm camp_kit spark_stone smoke_bomb psb_smoked_eel
+
+[shop psb_armoury]
+name = The Careened Anvil
+items = sword_5 knife_5 staff_5 bow_5 maul_5 heavy_5 light_5 robe_5 sword_6 heavy_6 ring_guard
+
+[shop psb_fish]
+name = The Fish Hall
+items = psb_smoked_eel travel_bread well_water psb_pickled_whelk
+
+[shop gul_chandlery]
+name = Pask's Chandlery
+items = travel_bread tincture salve antidote eyewash strong_tea camp_kit smoke_bomb frost_flask knife_5 bow_5 light_5 psb_smoked_eel
+
+[shop isl_fence]
+name = Fenced & Found
+items = salve draught ink_flask smelling_salts phoenix_quill panacea fire_flask frost_flask smoke_bomb lucky_coin boots_swift wakeful_pin iron_tongue
+
+[shop isl_armourer]
+name = Fenced & Found: the Back Room
+items = sword_6 knife_6 staff_6 bow_6 maul_6 heavy_6 light_6 robe_6 ring_might ring_wit
+
+[shop isl_merrow_shells]
+name = The Shell-Seller
+items = salve draught ink_vial ink_flask well_water antidote panacea isl_singing_shell
+
+[shop isl_coralsmith]
+name = The Coral-Smith
+items = staff_6 robe_6 knife_6 light_6 storm_ward rime_ward clear_lens ring_will
+
+# ---------------------------------------------------------------- things
+
+[item plume_tides_item]
+name = The Plume of Tides
+kind = key
+price = 0
+desc = A feather of the First Pen, grey-green, never quite dry. Held to the ear it sounds like a harbour at night.
+
+[item psb_smoked_eel]
+name = Sable Smoked Eel
+kind = use
+use = heal 120
+price = 45
+desc = Oily, black, excellent. Travels better than the people who sell it.
+
+[item psb_pickled_whelk]
+name = Pickled Whelk
+kind = use
+use = cure poison
+price = 30
+desc = Cures poison on the principle that nothing worse can now happen to you.
+
+[item isl_singing_shell]
+name = Singing Shell
+kind = use
+use = mp 60
+price = 140
+desc = A Merrow keeps a note in it. Listening lends you the breath they sang it with.
+
+[item psb_salvage_deed]
+name = Deed of Salvage
+kind = key
+price = 0
+desc = "The hulk known as MARGINAL GAINS, as she lies, to the bearer, the Moot being glad to see the back of her."
+
+[item isl_hags_net]
+name = The Hag's Net
+kind = key
+price = 0
+desc = Knotted from drowned men's hair and good hemp. Horrible. Also the strongest cordage on the coast.
+
+[item isl_merrow_verse]
+name = A Verse of the Tide-Song
+kind = key
+price = 0
+desc = Not written anywhere. You simply know it now, and it will not leave your head.
+
+[item isl_low_voice]
+name = The Low Voice
+kind = key
+price = 0
+desc = A whelk shell, heavy as a paving stone. Something at the bottom of it is holding one note.
+
+[item isl_daughters_bell]
+name = Bell of the Blot's Daughter
+kind = key
+price = 0
+desc = A small ship's bell, green, with a girl's initials scratched inside the lip: M.V.
+
+[item psb_marked_deck]
+name = Fenn's Other Deck
+kind = key
+price = 0
+desc = Fifty-two cards, of which a suspicious number are the Drowned King.
+
+[item psb_manifest]
+name = Lost Manifest
+kind = key
+price = 0
+desc = The cargo list of the brig Patience. Every third line has been neatly gone over in white.
+
+[item psb_chapel_bell_rope]
+name = Verger's Bell-rope
+kind = key
+price = 0
+desc = Tarred, salt-stiff, and tied in a knot that only vergers know.
+
+[item psb_wax_cylinder]
+name = Blank Wax Cylinder
+kind = key
+price = 0
+desc = Doctor Pell's. For catching songs. It has never caught the right one.
+
+[item psb_full_cylinder]
+name = Sung Wax Cylinder
+kind = key
+price = 0
+desc = There is a Merrow lullaby in the grooves. Held to the light, the grooves look almost like handwriting.
+
+[item gul_keepers_key]
+name = Lantern Rock Key
+kind = key
+price = 0
+desc = The lighthouse key. The keeper's wife polished it every week he was gone.
+
+[item gul_tallow_ledger]
+name = The Tallow Ledger
+kind = key
+price = 0
+desc = Who in Gullsworth bought what from the smugglers. Nearly everybody. Mostly candles.
+
+[item isl_chart_scrap]
+name = Half a Chart
+kind = key
+price = 0
+desc = The south half of an island and an X. The north half has been eaten by a goat or an editor.
+
+[item isl_remedy_cask]
+name = Cask of Sovereign Remedy
+kind = key
+price = 0
+desc = Sealed in 1140 for a queen who died before it docked. Sloshes hopefully.
+
+[item psb_barnaby_stew]
+name = Barnaby's Forty-Fathom Stew
+kind = use
+use = heal 400
+price = 120
+desc = Whatever came up in the net, plus pepper. Restores the body and frightens the soul.
+
+[item isl_kraken_eye]
+name = Kraken's Eye
+kind = charm
+mag = 8
+lck = 6
+resist = rime
+price = 0
+desc = The size of a soup plate and still looking at you. Magic +8, luck +6; turns frost.
+
+[item isl_tidecutter]
+name = Tidecutter
+kind = weapon
+class = sword
+atk = 44
+spd = 3
+price = 0
+desc = Admiral Vance's second-best rapier. The best one she keeps. This one is merely the best you will ever hold.
+
+[item isl_wreckers_lantern]
+name = Wrecker's Lantern
+kind = charm
+lck = 10
+spd = 2
+price = 0
+desc = A false light, for luring ships. Carry it and luck comes to you instead. Luck +10, speed +2.
+
+[item isl_gunners_coat]
+name = Gunner's Coat
+kind = armor
+class = light
+def = 36
+spd = 2
+price = 0
+desc = Powder-burned and full of pockets. Three of the pockets have things in them you should not ask about.
+
+[item isl_coral_rod]
+name = Choir Rod
+kind = weapon
+class = staff
+atk = 20
+mag = 40
+price = 0
+desc = Living coral from the Choir Shell. It hums when the tide turns, slightly flat.
+
+# ---------------------------------------------------------------- encounters
+
+[encounters isl_enc_lantern]
+rate = 80
+group = 4 drowned_sailor leech_swarm
+group = 3 gull_harpy gull_harpy
+group = 3 reef_crab leech_swarm leech_swarm
+group = 2 brine_hag drowned_sailor
+group = 2 gull_harpy drowned_sailor drowned_sailor
+group = 1 brine_hag brine_hag
+
+[encounters psb_enc_drowned]
+rate = 85
+group = 4 drowned_sailor drowned_sailor
+group = 3 leech_swarm leech_swarm reef_crab
+group = 3 smuggler smuggler
+group = 2 wreck_ghoul leech_swarm
+group = 2 brine_hag drowned_sailor leech_swarm
+group = 1 wreck_ghoul drowned_sailor drowned_sailor
+
+[encounters gul_enc_cove]
+rate = 75
+group = 4 smuggler smuggler
+group = 3 reef_crab reef_crab
+group = 3 smuggler press_ganger
+group = 2 gull_harpy gull_harpy leech_swarm
+group = 1 press_ganger press_ganger smuggler
+
+[encounters isl_enc_undersong]
+rate = 85
+group = 4 siren reef_crab
+group = 3 tide_elemental
+group = 3 krakenling leech_swarm leech_swarm
+group = 2 siren siren
+group = 2 tide_elemental reef_crab reef_crab
+group = 1 sea_serpent
+
+[encounters isl_enc_teeth]
+rate = 80
+group = 4 corsair corsair
+group = 3 corsair corsair_gunner
+group = 3 press_ganger smuggler smuggler
+group = 2 corsair_gunner corsair_gunner press_ganger
+group = 2 corsair corsair corsair_gunner
+group = 1 press_ganger press_ganger corsair_gunner
+
+[encounters isl_enc_wreck]
+rate = 85
+group = 4 wreck_ghoul drowned_sailor
+group = 3 drowned_sailor drowned_sailor leech_swarm
+group = 3 krakenling
+group = 2 siren wreck_ghoul
+group = 1 wreck_ghoul wreck_ghoul

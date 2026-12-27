@@ -1,0 +1,411 @@
+# The Sable Isles: Corsair's Rest, Merrowdeep, the Wrecker's Teeth, and decks at sea.
+
+[map isl_rest]
+name = Corsair's Rest
+theme = port
+kind = town
+world = corsairs_rest
+encounters = -
+level = 21
+enter = isl_rest_enter
+A = mark
+B = sign "THE LONG DROP. Beds, rum, and a short walk to both. NO DUELLING INDOORS (the furniture has feelings)."
+C = npc isl_dockmaster
+D = npc isl_angler
+E = npc isl_bounty_board
+F = npc isl_ring_champion
+G = npc isl_ring_bookie
+H = npc isl_pilot_kid
+J = npc isl_teeth_sentry
+K = npc isl_parrot
+M = npc isl_marooned
+P = npc isl_pedlar
+Q = npc isl_gate_left
+R = npc isl_gate_right
+T = npc isl_ship_dog
+X = chest gemstone 1
+I = warp isl_rest_inn A on +
+S = warp isl_rest_store A on +
+N = warp isl_rest_nix A on +
+1 = warp isl_rest_h1 A on +
+2 = warp isl_rest_h2 A on +
+3 = warp isl_rest_h3 A on +
+grid:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~=~###~~~~=~~~~###~~~=~~~~~~~
+~~~~~~===|=#~~~======|=#~~=~~~~~~~
+~~~~~~=~###~~~~=~~~~###~~~=~~~~~~~
+~~~~~~=~~~~~~~~=~~~~~~~~~~=~~~~~~~
+y______________:_________________y
+yx........C....A......D..........y
+::::::::::::::::::::::::::::::::::
+y..:...........:.......l......:..y
+y.u:.rrrrrrr...:..rrrrr.......:..y
+y..:.rrrrrrr.B.:..rrrrr..rrrr.:..y
+y..:.rrrrrrr...:..rrrrr..rrrr.:..y
+y..:.#v#I#v#...:..#vSv#..#1##.:..y
+y..:....:....E.:....:.....:...:..y
+y..:....:......:....:...P.:...:..y
+y..::::::::::::::::::::::::::::..y
+y..:...........:.............J:..y
+y..:.rrrrr..l..:..rrrrr.......:..y
+y..:.rrrrr.....:..rrrrr.rrrrr.:..y
+y..:.rrrrr.....:..rrrrr.rrrrr.:..y
+y..:.#vNv#.....:.H#v2v#.#v3v#.:..y
+y..:...:.......:....:.....:...:..y
+y.M:...:.......:....:.....:...:..y
+y..::::::::::::::::::::::::::::..y
+y........fffff.:.................y
+y...T....f___f.:.w...............y
+y.......G__F_f.:......y*...x...t.y
+y........f___f.:K...........u....y
+y........fffffQ:R..............X.y
+fffffffffffffff:ffffffffffffffffff
+
+[map isl_rest_inn]
+name = The Long Drop
+theme = hall
+kind = interior
+encounters = -
+A = warp isl_rest I on +
+B = npc isl_innkeeper
+C = npc isl_inn_gunner
+D = npc isl_inn_navigator
+E = npc isl_inn_singer
+F = chest draught 1
+grid:
+#################
+#################
+#################
+#################
+##b.b.b#uu.kkk.##
+##.....+...B...##
+##b.b.F#.cccc..##
+########.......##
+##C.m.q...q.m.D##
+##..q.......q..##
+##.....E.......##
+########A########
+#################
+#################
+#################
+
+[map isl_rest_store]
+name = Fenced & Found
+theme = house
+kind = interior
+encounters = -
+A = warp isl_rest S on +
+B = npc isl_shop_fence
+C = npc isl_shop_armourer
+grid:
+#################
+#################
+#################
+#################
+#################
+####xx.kk.jju####
+####....B....####
+####.cccc..C.####
+####.........####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map isl_rest_h1]
+name = Needle Nan's
+theme = house
+kind = interior
+encounters = -
+A = warp isl_rest 1 on +
+B = npc isl_needle_nan
+C = npc isl_nan_customer
+grid:
+#################
+#################
+#################
+#################
+#################
+#####k.j.h.b#####
+#####.......#####
+#####.B.m.C.#####
+#####...q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map isl_rest_nix]
+name = The Shrine of the Spilled Drop
+theme = abbey
+kind = interior
+encounters = -
+A = warp isl_rest N on +
+B = npc isl_aunt_sixes
+C = npc isl_shrine_loser
+D = rub isl_rub_shrine
+grid:
+#################
+#################
+#################
+#################
+#################
+#####l..a..l#####
+#####...B...#####
+#####.......#####
+#####q.q.q.q#####
+#####C.....D#####
+########A########
+#################
+#################
+#################
+#################
+
+[map isl_rest_h2]
+name = Old Reckon's house
+theme = house
+kind = interior
+encounters = -
+A = warp isl_rest 2 on +
+B = npc isl_old_reckon
+C = chest ink_flask 2
+grid:
+#################
+#################
+#################
+#################
+#################
+#####kk.h..b#####
+#####.......#####
+#####.B.m..C#####
+#####...q...#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map isl_rest_h3]
+name = Surgeon Hacke
+theme = house
+kind = interior
+encounters = -
+A = warp isl_rest 3 on +
+B = npc isl_surgeon
+C = npc isl_patient
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.b.jjk#####
+#####.......#####
+#####.B.m..C#####
+#####.......#####
+########A########
+#################
+#################
+#################
+#################
+#################
+
+[map isl_merrow]
+name = Merrowdeep
+theme = seacave
+kind = town
+encounters = -
+level = 22
+dark = 1
+enter = isl_merrow_enter
+A = mark
+W = warp @world merrowdeep on =
+B = npc isl_merrow_ullo
+C = npc isl_merrow_pearler
+D = npc isl_merrow_bather
+E = npc isl_merrow_child
+F = npc isl_merrow_shells
+G = npc isl_merrow_warmer
+H = npc isl_merrow_philosopher
+J = npc isl_tide_singer
+K = npc isl_choir_alto
+M = npc isl_choir_bass
+N = npc isl_merrow_nurse
+P = npc isl_merrow_dicer
+Q = npc isl_merrow_guard
+R = rub isl_rub_pool
+S = npc isl_castaway
+T = npc isl_merrow_coralsmith
+U = sign "A pillar worn smooth at the height of a hand. No writing. The Merrow touch it as they pass and hum one note, and the note is its name."
+X = chest seed_ink 1
+Z = warp isl_undersong_1 < on d
+grid:
+##################################
+##################################
+##~~~~~~~~~~~~########--~~--######
+##~~~~~~~~~~~~######..------..R###
+##~~~~~~~~~~~~######.y.......y####
+##---W====~~~~######...D......####
+##---..l....y.######..........####
+###.....A..........y..........y###
+###.......B....l..C.......l....###
+###y............*..............###
+######......##############.....###
+######...*..##############...H.###
+##y.....E...............y#.---.###
+##...*...S..l.______G_...#.-~-.###
+##....y.......___w____...#.-~-.###
+##---.#####..._F______...#.---.###
+##---.#####...______*_.l.#.....###
+##--N.#####y.............#.....###
+##---.##.....##########..y########
+##....##.l...##########...########
+##..l.##....__|______|_..T########
+##....##y...___________...########
+###......#.._l___a______......y###
+###...*..#.._____J______..----.###
+###.-~-..###U__K___M__l_l.----.###
+###.--P..###____________..--Q-.###
+###X....y###__|______|__.....Z.###
+##################################
+##################################
+##################################
+
+[map isl_teeth_landing]
+name = The Wrecker's Teeth: the Gullet
+theme = keep
+kind = town
+world = wreckers_teeth
+encounters = -
+level = 23
+enter = isl_teeth_enter
+A = mark
+G = npc isl_gate_boatswain if !isl_sung_in
+H = npc isl_yard_powder
+E = npc isl_yard_cook
+F = npc isl_yard_lookout
+C = npc isl_stair_guard on + if !isl_court_seen
+B = warp isl_teeth_court A on <
+Z = warp isl_teeth_1 < on d
+grid:
+......:..........
+..o...A....o.....
+......:......z...
+.z....:..........
+..x...:....u.....
+......:..........
+^^^^^^:^^^^^^^^^^
+^^####G####^^^^^^
+^^#...:...#^^^^^^
+^^#.l.:.l.#^^^^^^
+^^#...:...#####^^
+^^#.H.:.......#^^
+^^#...:..u.x..#^^
+^^#...:.......#^^
+^^#...:.......#^^
+^^#.E.:.....F.#^^
+^^#...:.......#^^
+^^#...:::::...#^^
+^^#.l.....:.l.#^^
+^^#.......:...#^^
+^^####C###+####^^
+^^^^^#.###.#^^^^^
+^^^^^#.###.#^^^^^
+^^^^^#B###.#^^^^^
+^^^^^#####.#^^^^^
+^^^^^^^^^#.#^^^^^
+^^^^^^^^^#.#^^^^^
+^^^^^^^^^#Z#^^^^^
+^^^^^^^^^###^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map isl_teeth_court]
+name = The Admiral's Court
+theme = ship
+kind = interior
+encounters = -
+level = 25
+A = mark
+Z = warp isl_teeth_landing B on <
+B = npc isl_vance
+C = npc isl_court_mate
+D = npc isl_court_nix_dicer
+E = npc isl_court_gunner
+F = npc isl_court_cabin_boy
+grid:
+#################
+#################
+##x.i.......i.u##
+##......B......##
+##.....mmm.....##
+##.C.........D.##
+##.............##
+##l.q.q._.q.q.l##
+##......_......##
+##.E...._....F.##
+##......_......##
+##l....._.....l##
+####Z###A########
+#################
+#################
+
+[map isl_deck]
+name = The Unpaid Debt, burning
+theme = ship
+kind = interior
+encounters = -
+level = 26
+floor = _
+A = mark
+W = warp isl_teeth_court A
+B = npc isl_dele_deck
+grid:
+~~~~~~~~~~~~~~~~~
+~~~~~#######~~~~~
+~~~##___z___##~~~
+~~#____|B|____#~~
+~~#___________#~~
+~~#_z_______u_#~~
+~~#___________#~~
+~~#_____|_____#~~
+~~#___________#~~
+~~#_x_______z_#~~
+~~#___________#~~
+~~#___________#~~
+~~~##__WA___##~~~
+~~~~~#######~~~~~
+~~~~~~~~~~~~~~~~~
+
+[map isl_maw_deck]
+name = The Maw
+theme = ship
+kind = interior
+encounters = -
+level = 28
+floor = _
+A = mark
+W = warp @world isl_maw
+K = trigger isl_kraken_scene if !isl_kraken_dead
+grid:
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~z~~~~~~~~~
+~~~~~~~~~~~z~~~~~
+~~~~~~#####~~~~~~
+~~~~##__K__##~~~~
+~~~#_________#~~~
+~~~#____|____#~~~
+~~~#_________#~~~
+~~~#_u_____x_#~~~
+~~~#____A____#~~~
+~~~~##__W__##~~~~
+~~~~~~#####~~~~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+

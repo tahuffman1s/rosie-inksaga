@@ -1,0 +1,44 @@
+# Qasreth: the places of Quire 4.
+
+[place tamar]
+name = Oasis of Tamar
+world = recto
+page = 5 7
+map = tmr_oasis
+entry = A
+icon = village
+road = brindleford zahirat
+
+[place zahirat]
+name = Zahirat
+world = recto
+page = 6 8
+map = zah_city
+entry = A
+icon = city
+road = saltreach singing_dunes
+
+[place saltreach]
+name = Saltreach
+world = recto
+page = 8 8
+map = slt_town
+entry = A
+icon = town
+
+[place singing_dunes]
+name = The Singing Dunes
+world = recto
+page = 6 9
+map = qas_dunes_camp
+entry = A
+icon = camp
+
+[place first_tomb]
+name = Tomb of the First Calligarch
+world = recto
+page = 7 9
+map = qas_tomb_gate
+entry = A
+icon = ruin
+if = qas_guide

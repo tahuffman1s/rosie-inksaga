@@ -1,0 +1,31 @@
+# The Gloamfen: places. (Quire 6, The Moon Reads You.)
+
+[place puddlewick]
+name = Puddlewick
+world = recto
+page = 2 7
+at = 9 6
+map = pdw_town
+entry = A
+icon = village
+road = hollowmere moon_abbey
+
+[place moon_abbey]
+name = The Moon Abbey of Morrow
+world = recto
+page = 1 8
+at = 8 6
+map = mab_abbey
+entry = A
+icon = abbey
+road = puddlewick
+
+[place sunken_library]
+name = The Sunken Library
+world = recto
+page = 2 9
+at = 7 5
+map = fen_lib_1
+entry = <
+icon = ruin
+if = fen_reading_open

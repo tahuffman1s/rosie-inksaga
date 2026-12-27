@@ -1,0 +1,192 @@
+# Mosswater: the trading hamlet at the eaves of the Thornwald. Writer: thorn.
+
+[map msw_hamlet]
+name = Mosswater
+theme = village
+kind = town
+world = mosswater
+encounters = -
+level = 10
+enter = msw_arrive
+A = mark on :
+T = trigger msw_arrow_scene on : if !thw_path_open
+B = warp msw_shed B on +
+C = warp msw_inn C on +
+D = warp msw_store D on +
+E = warp msw_sedge E on +
+F = warp msw_marsh F on +
+G = npc msw_dunstan
+H = npc msw_thessaly
+I = npc msw_orla
+J = npc msw_tansy
+K = npc msw_nell
+M = npc msw_ambrose
+N = npc msw_dog
+O = npc msw_twill
+P = npc msw_chicken on ,
+Q = npc msw_kestrel
+R = npc msw_odo
+S = sign "Mosswater. South: the High Road and Highcalder. North: the Thornwald, by leave of the Leaves."
+U = npc msw_jory
+V = sign "The Greenway to Ilvanwy. Keep to the path. The path will not always keep to you."
+W = rub msw_shrine_rub
+X = chest seed_life
+Y = npc msw_hale_wife
+Z = npc msw_wick
+3 = npc msw_bear on , if q.msw_bear == 10
+grid:
+tttttttttttttt::tttttttttttttttttt
+ttttttttttttttTTtttttttttttttttttt
+tttt,,ttttt..,::,...ttttttt,3.tttt
+ttt..*..tt..V,::,......ttt..*..ttt
+tt..rrrr.....,::,..........iW..ttt
+tt..rrrr..y..,::,...y.....*a*...tt
+tt..#Bv#....lG::.l.......M..,...tt
+tt...:........::...........:....tt
+t....::::::::::::::::::::::::....t
+t..y.....m..m.::..m..m.......y...t
+t.......,H....::..I..U..,.....Y..t
+t""..J..*..f..::..f.........*..""t
+~~~~~~~--~~~~~==~~~~~~~~~~~-~~~~~~
+~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~~~~
+t..,.......f..::..fQ.........,...t
+t..rrrrrr.....::........rrrrr....t
+t..rrrrrr...l.::.l......rrrrr....t
+t..#vC#v#.....::........#D#v#....t
+t....:........::.........:.......t
+t....:::::::::::::::::::::.......t
+t..y.....OP...::......,.......y..t
+t.rrrrr...*...::.....rrrrr.......t
+t.rrrrr..*w*..::.....rrrrr..fff..t
+t.#E#v#...*.K.::.....#v#F#..fXf..t
+t..:..........::........:...f"f..t
+t..:::::::::::::::::::::::..f+f..t
+t...,.........::...%%.Z......,...t
+tt.....--R....A:..l.N.........y.tt
+ttt.y..--.....::.S.......,....tttt
+tttttttttttttt::tttttttttttttttttt
+
+[map msw_shed]
+name = The Moth Shed
+theme = house
+kind = interior
+encounters = -
+B = warp msw_hamlet B on +
+P = npc msw_pim
+grid:
+                 
+                 
+                 
+                 
+    #########    
+    #j.l.l.j#    
+    #.......#    
+    #.P...x.#    
+    #.....u.#    
+    ####B####    
+                 
+                 
+                 
+                 
+                 
+
+[map msw_inn]
+name = The Wet Boot
+theme = house
+kind = interior
+encounters = -
+C = warp msw_hamlet C on +
+I = npc msw_innkeeper
+S = npc msw_bard
+T = npc msw_woodcutter
+X = chest tincture 2
+grid:
+                 
+                 
+                 
+  #############  
+  #u..I...#b.b#  
+  #cccc...#...#  
+  #.......+...#  
+  #.m.q.m.#b.X#  
+  #.q...q.#####  
+  #..S..T....h#  
+  #.......q..q#  
+  ######C######  
+                 
+                 
+                 
+
+[map msw_store]
+name = Alder's Trade Post
+theme = house
+kind = interior
+encounters = -
+D = warp msw_hamlet D on +
+K = npc msw_bryn
+grid:
+                 
+                 
+                 
+                 
+   ###########   
+   #kkk.jj.kk#   
+   #..K......#   
+   #cccc.....#   
+   #.....x.u.#   
+   #.....x...#   
+   #####D#####   
+                 
+                 
+                 
+                 
+
+[map msw_sedge]
+name = The Ferryman's House
+theme = house
+kind = interior
+encounters = -
+E = warp msw_hamlet E on +
+H = npc msw_hob
+grid:
+                 
+                 
+                 
+                 
+    #########    
+    #b.h..k.#    
+    #.......#    
+    #.m.H...#    
+    #.q.....#    
+    ###E#####    
+                 
+                 
+                 
+                 
+                 
+
+[map msw_marsh]
+name = Widow Marsh's House
+theme = house
+kind = interior
+encounters = -
+F = warp msw_hamlet F on +
+M = npc msw_marsh
+Z = npc msw_cat
+grid:
+                 
+                 
+                 
+                 
+    #########    
+    #k.h.b.p#    
+    #.......#    
+    #..M.m..#    
+    #....q.Z#    
+    #####F###    
+                 
+                 
+                 
+                 
+                 
+

@@ -1,0 +1,192 @@
+# The Weeping Glade, Mother Lacuna's cottage, and the dungeons of the Thornwald. Writer: thorn.
+
+[map thw_glade]
+name = The Weeping Glade
+theme = forest
+kind = town
+world = weeping_glade
+encounters = -
+level = 14
+enter = thw_glade_enter
+C = warp thw_cottage D on +
+A = mark on :
+B = npc thw_briar_nest if thw_patrol_known and !thw_briar_done
+D = npc thw_patient_dara
+F = npc thw_patient_ivo
+G = npc thw_patient_hesk
+H = npc thw_patient_lune
+I = npc thw_yew on *
+J = npc thw_dilly
+K = rub thw_well_rub
+M = npc thw_mourner
+S = sign "The Weeping Glade. Say the name. If you have forgotten the name, say that."
+X = chest seed_will
+Y = chest draught 2
+grid:
+tttttttttttttttttttttttttttttttttt
+tttttttttttttttttttttttttttttttttt
+tttttttttttttttttttttttttttttttttt
+ttttt....................ytyyyyttt
+ttt......rrrrrrr............B.yttt
+ttt..w...rrrrrrr.fffffff.yy.yyyttt
+ttt..K...#v#C#v#.f*q*q*f.......ttt
+ttt.....j.j.:.j.p...D.Ff.......ttt
+ttt.........:....fq*.*qf.......ttt
+ttt.y.......:.J..fff.fff.......ttt
+ttt....,....:................X.ttt
+ttt...*.....:............*,*...ttt
+tttt........:..................ttt
+tttt........:.................tttt
+ttttttttttt.:..ttttttttttttttttttt
+ttttttttttt.:..ttttttttttttttttttt
+tttttt......::..............tttttt
+tttt........::............*,..tttt
+tttt.....g..::.l.....--.......tttt
+tttt...g...g::.....~~~~~~~....tttt
+tttt..g..*..::....--~~~~~--...tttt
+tttt..g.*iI.::....--~~~~~--...tttt
+ttttY..g.*.g::....--~~~~~--...tttt
+tttt.....g..::.....~~~~~~~....tttt
+tttt."""....::.S......-.......tttt
+tttt.""..M..::..q..........q..tttt
+ttttt.....%.::..G..........H..tttt
+tttttt......:A..............tttttt
+tttttttttttt::tttttttttttttttttttt
+tttttttttttt::tttttttttttttttttttt
+
+[map thw_cottage]
+name = Mother Lacuna's Cottage
+theme = house
+kind = interior
+encounters = -
+D = warp thw_glade C on +
+M = npc thw_maelis
+L = npc thw_lacuna_home if q.mq02 < 60
+P = npc thw_patient_bed
+K = warp thw_larder_1 < on > if q.mq02 >= 60
+T = trigger thw_cottage_scene if q.mq02 == 50
+grid:
+                 
+                 
+ ############### 
+ #jjjj.h.jjjjjj# 
+ #.............# 
+ #b.M......m.q.# 
+ #.......L.....# 
+ #b.P..........# 
+ #.............# 
+ #b....j...j.K.# 
+ #....TTT......# 
+ ######D######## 
+                 
+                 
+                 
+
+
+[dungeon thw_paths]
+name = The Moving Paths
+theme = forest
+gen = maze
+floors = 4
+size = 3 2
+level = 11
+encounters = enc_thw_paths
+seed = 2207
+dark = 0
+world = moving_paths
+down = thw_glade A
+f1 = chest tincture 3
+f1 = chest thw_cocoon
+f1 = rub thw_paths_rub_1
+f2 = trigger thw_paths_faded once
+f2 = chest thw_cocoon
+f2 = chest antidote 2
+f2 = chest gold 180
+f3 = chest thw_cocoon
+f3 = chest bow_4
+f3 = chest ink_vial 2
+f3 = rub thw_paths_rub_2
+f4 = trigger thw_paths_stag once
+f4 = chest seed_haste
+f4 = chest salve 3
+
+[dungeon thw_larder]
+name = Mother Lacuna's Larder
+theme = house
+gen = rooms
+floors = 3
+size = 2 2
+level = 14
+encounters = enc_thw_larder
+seed = 4413
+dark = 1
+up = thw_cottage K
+f1 = chest thw_jar_ferry
+f1 = chest draught 2
+f1 = chest gold 240
+f1 = rub thw_larder_rub
+f2 = chest thw_jar_debt
+f2 = chest thw_jar_patrol
+f2 = chest robe_4
+f2 = chest ink_flask
+f3 = npc thw_lacuna if q.mq02 < 70
+f3 = chest thw_jar_verse
+f3 = chest smelling_salts 2
+
+[dungeon thw_root]
+name = The Hollow King's Root
+theme = cave
+gen = cave
+floors = 5
+size = 3 2
+level = 15
+encounters = enc_thw_root
+seed = 919
+dark = 1
+world = hollow_root
+f1 = chest draught 3
+f1 = chest gold 300
+f1 = rub thw_root_rub_1
+f2 = chest light_4
+f2 = chest ink_flask
+f2 = trigger thw_root_wardens once
+f3 = chest seed_might
+f3 = chest phoenix_quill
+f3 = rub thw_root_rub_2
+f4 = chest sword_5
+f4 = chest sovereign_remedy
+f4 = chest gold 420
+f4 = trigger thw_root_knight once
+f5 = npc thw_hollow_king
+f5 = chest seed_ink
+
+[encounters enc_thw_paths]
+rate = 75
+group = 4 hollow_squirrel thornling
+group = 4 thornling thornling thornling
+group = 3 path_wisp path_wisp
+group = 3 great_moth hollow_squirrel
+group = 2 briar_stag
+group = 2 dryad thornling thornling
+group = 1 briar_stag path_wisp path_wisp
+
+[encounters enc_thw_larder]
+rate = 80
+group = 4 jar_thing jar_thing
+group = 3 jar_thing great_moth
+group = 3 memory_eater
+group = 2 jar_thing jar_thing jar_thing
+group = 2 memory_eater jar_thing
+group = 1 root_serpent root_serpent
+
+[encounters enc_thw_root]
+rate = 85
+group = 4 root_serpent root_serpent
+group = 3 moss_troll
+group = 3 faded_warden faded_warden
+group = 3 forgetful_bear
+group = 2 thorn_knight root_serpent
+group = 2 memory_eater faded_warden
+group = 2 moss_troll thornling thornling
+group = 1 thorn_knight thorn_knight
+group = 1 briar_mother

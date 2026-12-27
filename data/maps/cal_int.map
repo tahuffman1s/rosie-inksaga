@@ -1,0 +1,950 @@
+# Interiors of Hollowmere, Brindleford, Highcalder and the abbey.
+
+[map hlm_home]
+name = The Lamplighter's House
+theme = house
+kind = interior
+encounters = -
+B = warp hlm_village H on +
+A = mark
+O = npc hlm_osric if q.mq00 == 80
+X = trigger hlm_chair on q
+C = chest tincture 2 if osric_taken
+K = trigger hlm_cupboard_look
+grid:
+#################
+#################
+#################
+#################
+####b.k.h.k.b####
+####.AK......####
+####.........####
+####...Xmq..C####
+####....O....####
+####u.......p####
+########B########
+#################
+#################
+#################
+#################
+
+[map hlm_store]
+name = Marta's Store
+theme = house
+kind = interior
+encounters = -
+B = warp hlm_village S on +
+1 = npc hlm_marta
+2 = npc hlm_cat
+3 = npc hlm_button_store if hlm_button_home == 1
+grid:
+#################
+#################
+#################
+#################
+#################
+####kkjjk.xuu####
+####.........####
+####ccc1cc.2.####
+####.........####
+####x..3....p####
+########B########
+#################
+#################
+#################
+#################
+
+[map hlm_mill]
+name = Hollowmere Mill
+theme = house
+kind = interior
+encounters = -
+B = warp hlm_village M on +
+C = warp hlm_cellar_1 < on >
+1 = npc hlm_garrick
+2 = npc hlm_miller_man
+grid:
+#################
+#################
+#################
+#################
+####nn.xx.uuC####
+####.........####
+####...m.....####
+####.1.......####
+####......2..####
+####x.......u####
+########B########
+#################
+#################
+#################
+#################
+
+[map hlm_pell]
+name = Widow Pell's Cottage
+theme = house
+kind = interior
+encounters = -
+B = warp hlm_village P on +
+1 = npc hlm_pell
+2 = npc hlm_cat_pell
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h..kp#####
+#####.......#####
+#####..1....#####
+#####....mq.#####
+#####2.....j#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hlm_fenner]
+name = The Fenners' House
+theme = house
+kind = interior
+encounters = -
+B = warp hlm_village F on +
+1 = npc hlm_jess
+2 = npc hlm_wynn
+grid:
+#################
+#################
+#################
+#################
+#################
+#####bb.h.ku#####
+#####.......#####
+#####.1...2.#####
+#####....qm.#####
+#####......x#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hlm_moot]
+name = The Moot House
+theme = hall
+kind = interior
+encounters = -
+B = warp hlm_village E on +
+1 = npc hlm_clerk
+R = rub hlm_rub_roll
+2 = npc hlm_gaffer
+grid:
+#################
+#################
+#################
+#################
+####kk.....kk####
+####....1....####
+####..qmmmq.R####
+####.........####
+####.2.......####
+####l.......l####
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_inn]
+name = The Speckled Hen
+theme = house
+kind = interior
+encounters = -
+B = warp brf_town I on +
+1 = npc brf_hobb
+5 = npc brf_cook
+2 = npc brf_corwin if !corwin_joined
+3 = npc brf_bully if !corwin_joined
+4 = npc brf_drinker
+6 = npc brf_bard
+7 = npc brf_maid
+C = warp brf_inn_up A on >
+grid:
+#################
+#################
+#################
+##uu.kk.h.kk..C##
+##.5........7..##
+##cccc1........##
+##.......mq3...##
+##.......2.....##
+##..qmq...3....##
+##..4........6.##
+##x...........p##
+########B########
+#################
+#################
+#################
+
+[map brf_inn_up]
+name = The Speckled Hen: Rooms
+theme = house
+kind = interior
+encounters = -
+B = warp brf_inn C on +
+A = warp brf_inn C on <
+1 = npc brf_lodger
+Z = chest travel_bread 3
+grid:
+#################
+#################
+#################
+#################
+#################
+###b.b.k.b.b.A###
+###...........###
+###....__.....###
+###.1......Z..###
+###x..........###
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_store]
+name = Tanner's Sundries
+theme = house
+kind = interior
+encounters = -
+B = warp brf_town T on +
+1 = npc brf_nell
+2 = npc brf_shopper
+grid:
+#################
+#################
+#################
+#################
+#################
+####kjjk.xxuu####
+####.........####
+####cc1ccc...####
+####.......2.####
+####u.......p####
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_smithy]
+name = Brand's Forge
+theme = forge
+kind = interior
+encounters = -
+B = warp brf_town W on +
+1 = npc brf_smith
+2 = npc brf_prentice
+grid:
+#################
+#################
+#################
+#################
+#################
+####h.n.n..ku####
+####.........####
+####..1...cc.####
+####.......2.####
+####xx......u####
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_tollhouse]
+name = The Toll House
+theme = house
+kind = interior
+encounters = -
+B = warp brf_town H on +
+1 = npc brf_pinch
+Z = chest gold 40
+grid:
+#################
+#################
+#################
+#################
+#################
+#####kk.m.kk#####
+#####...1...#####
+#####.....q.#####
+#####.......#####
+#####x.....Z#####
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_chapel]
+name = Chapel of the First Hand
+theme = abbey
+kind = interior
+encounters = -
+B = warp brf_town C on +
+1 = npc brf_verity
+R = rub brf_rub_chapel
+2 = npc brf_mourner
+grid:
+#################
+#################
+#################
+#################
+#####.l.a.l.#####
+#####.......#####
+#####...1..R#####
+#####.......#####
+#####.qq.qq.#####
+#####.qq.qq.#####
+#####2......#####
+########B########
+#################
+#################
+#################
+
+[map brf_marren]
+name = Widow Marren's
+theme = house
+kind = interior
+encounters = -
+B = warp brf_town D on +
+1 = npc brf_marren
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h.kkp#####
+#####.......#####
+#####..1....#####
+#####....mq.#####
+#####u.....j#####
+########B########
+#################
+#################
+#################
+#################
+
+[map brf_pawn]
+name = Quill & Pledge
+theme = house
+kind = interior
+encounters = -
+B = warp brf_town E on +
+1 = npc brf_silas
+grid:
+#################
+#################
+#################
+#################
+#################
+#####kjkjkjk#####
+#####.......#####
+#####ccc1c.p#####
+#####.......#####
+#####u.....x#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_ath_lobby]
+name = The Athenaeum: Porter's Hall
+theme = library
+kind = interior
+encounters = -
+enter = hcl_ath_enter
+B = warp hcl_city N on +
+C = warp hcl_ath_stacks B on +
+1 = npc hcl_saffi on _ if !saffi_joined
+1 = npc hcl_porter on _ if saffi_joined
+2 = npc hcl_ath_fresher
+3 = npc hcl_ath_copyist
+grid:
+#################
+#################
+#################
+########C########
+###kk.|._.|.kk###
+###...cc_.....###
+###.....1.....###
+###..|.._..|..###
+###....._.....###
+###.2..._...3.###
+###l...._....l###
+########B########
+#################
+#################
+#################
+
+[map hcl_ath_stacks]
+name = The Athenaeum: The Stacks
+theme = library
+kind = interior
+encounters = -
+B = warp hcl_ath_lobby C on +
+C = warp hcl_ath_study B on +
+1 = npc hcl_librarian
+2 = npc hcl_ath_reader
+3 = npc hcl_ath_sleeper
+4 = npc hcl_ath_dvarrin
+5 = npc hcl_ath_lector
+6 = npc hcl_ath_cat
+R = rub hcl_rub_stacks
+Z = chest ink_flask
+V = trigger hcl_vault_door
+grid:
+#################
+#######C#########
+#kkkk..._...kkkk#
+#......._.......#
+#kkk.kkk_kkk.kkk#
+#..1...._...2...#
+#kkk.kkk_kkk.kkk#
+#......._......R#
+#kkk.kkk_kkk.kkk#
+#.3....._....4..#
+#kkk.kk._.kk.kkk#
+#Z..cc.._..m5..V#
+#..6...._.......#
+########B########
+#################
+
+[map hcl_ath_study]
+name = The Archmagister's Study
+theme = library
+kind = interior
+encounters = -
+B = warp hcl_ath_stacks C on +
+A = mark
+1 = npc hcl_hesper if !hesper_erased
+Z = chest seed_ink
+2 = npc hcl_owl
+grid:
+#################
+#################
+#################
+#################
+####kkkk.kkkk####
+####....1....####
+####...mmm.2.####
+####l.......l####
+####....A....####
+####.q.....q.####
+####j.......Z####
+########B########
+#################
+#################
+#################
+
+[map hcl_inn]
+name = The Inkwell Arms
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_city I on +
+1 = npc hcl_orla
+2 = npc hcl_potboy
+3 = npc hcl_inn_dvarrin
+4 = npc hcl_inn_caravan
+5 = npc hcl_inn_gossip
+6 = npc hcl_inn_minstrel
+7 = npc hcl_inn_sailor
+grid:
+#################
+#################
+#################
+##uu.kk.h.kk.uu##
+##.2...........##
+##cccc1........##
+##.......mq.qmq##
+##.......3...4.##
+##..qmq........##
+##...5..7......##
+##x..........6p##
+########B########
+#################
+#################
+#################
+
+[map hcl_armoury]
+name = Hale & Daughters, Armourers
+theme = forge
+kind = interior
+encounters = -
+B = warp hcl_city W on +
+1 = npc hcl_armourer
+2 = npc hcl_armour_girl
+grid:
+#################
+#################
+#################
+#################
+#################
+####h.n.kk.xx####
+####.........####
+####ccc1cc...####
+####.......2.####
+####x.......u####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_apoth]
+name = Sorrel's Remedies
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_city P on +
+1 = npc hcl_sorrel
+2 = npc hcl_cougher
+grid:
+#################
+#################
+#################
+#################
+#################
+####jjjkjjj.p####
+####.........####
+####cc1ccc...####
+####.......2.####
+####p.......j####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_general]
+name = Marlow's Provisions
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_city S on +
+1 = npc hcl_marlow
+2 = npc hcl_cook_shopper
+grid:
+#################
+#################
+#################
+#################
+#################
+####kxxkuu.jj####
+####.........####
+####ccc1cc...####
+####.......2.####
+####u.......x####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_chandler]
+name = Wicke & Wax, Chandlers
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_city C on +
+1 = npc hcl_wicke
+2 = npc hcl_tam
+grid:
+#################
+#################
+#################
+#################
+#################
+####l.l.kk.pp####
+####......2..####
+####cc1cc....####
+####.......m.####
+####x.......l####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_lampers]
+name = The Lamplighters' Hall
+theme = hall
+kind = interior
+encounters = -
+B = warp hcl_city O on +
+1 = npc hcl_holt
+2 = npc hcl_lamper_a
+3 = npc hcl_lamper_b
+R = trigger hcl_ledger
+grid:
+#################
+#################
+#################
+#################
+####l.kk.kk.l####
+####....1....####
+####...mmm.R.####
+####.........####
+####.2.....3.####
+####u.......x####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_carto]
+name = Vellacott, Maps & Charts
+theme = library
+kind = interior
+encounters = -
+B = warp hcl_city H on +
+1 = npc hcl_vellacott
+2 = npc hcl_carto_boy
+Z = chest camp_kit
+grid:
+#################
+#################
+#################
+#################
+#################
+####kk.mm.kkk####
+####...1.....####
+####m.......m####
+####.......2.####
+####x.......Z####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_keep_hall]
+name = Calder Keep: The Long Hall
+theme = keep
+kind = interior
+encounters = -
+B = warp hcl_hill K on +
+C = warp hcl_keep_throne B on +
+1 = npc hcl_chamberlain
+2 = npc hcl_hall_guard on _ if q.mq01 < 60
+3 = npc hcl_pryce_clerk if !pryce_exposed
+4 = npc hcl_courtier
+5 = npc hcl_pryce_hall if q.mq01 == 80 and !pryce_exposed
+Z = chest salve 2
+R = rub hcl_rub_hall
+grid:
+#################
+#################
+########C########
+##i.|...2..|..i##
+##......_......##
+##l.|.1._..|..l##
+##......_......##
+##..|..._..|.5.##
+##.3...._......##
+##l.|..._..|..l##
+##......_....4.##
+##Z....._.....R##
+########B########
+#################
+#################
+
+[map hcl_keep_throne]
+name = Calder Keep: The Candle Court
+theme = keep
+kind = interior
+encounters = -
+B = warp hcl_keep_hall C on +
+A = mark on _
+1 = npc hcl_aldric if !aldric_dead
+2 = npc hcl_rosalind on . if !aldric_dead
+3 = npc hcl_pryce on . if !pryce_exposed and q.mq01 != 80
+4 = npc hcl_throne_knight
+T = trigger hcl_throne_step on _
+grid:
+#################
+#################
+########k########
+##i...l.1.l...i##
+##.....___.....##
+##.|..2_T_3..|.##
+##.....___.....##
+##.|..._A_...|.##
+##.4..._:_...4.##
+##.|..._:_...|.##
+##....._:_.....##
+########B########
+#################
+#################
+#################
+
+[map hcl_temple]
+name = Temple of the First Hand
+theme = abbey
+kind = interior
+encounters = -
+B = warp hcl_hill P on +
+1 = npc hcl_ansel
+2 = npc hcl_temple_widow
+3 = npc hcl_temple_novice
+R = rub hcl_rub_temple
+grid:
+#################
+#################
+#################
+###i..l.a.l..i###
+###...........###
+###.....1.....###
+###...........###
+###..qq...qq.3###
+###..qq...qq..###
+###..qq...qq..###
+###2.........R###
+########B########
+#################
+#################
+#################
+
+[map hcl_noble]
+name = Marsh House
+theme = hall
+kind = interior
+encounters = -
+B = warp hcl_hill N on +
+1 = npc hcl_ottoline
+2 = npc hcl_butler
+grid:
+#################
+#################
+#################
+#################
+####kk.h.kk.b####
+####.........####
+####i...1....####
+####...qmq...####
+####.......2.####
+####p.......j####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_pryce_house]
+name = The Chancellor's House
+theme = hall
+kind = interior
+encounters = -
+B = warp hcl_hill H on +
+1 = npc hcl_pryce_maid
+Z = chest gemstone 2
+R = rub hcl_rub_pryce
+T = trigger hcl_pryce_desk
+grid:
+#################
+#################
+#################
+#################
+####kk.h.kk.b####
+####.........####
+####T..mm...x####
+####.q....1..####
+####.........####
+####Z.......R####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_low_tamsin]
+name = The Tamsins' Room
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_wards C on +
+1 = npc hcl_tamsin_ma
+2 = npc hcl_posy
+grid:
+#################
+#################
+#################
+#################
+#################
+#####bb.h..u#####
+#####.......#####
+#####..1....#####
+#####....m2.#####
+#####x.....p#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_low_kerr]
+name = Goody Kerr's
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_wards D on +
+1 = npc hcl_goody_kerr
+T = trigger hcl_kerr_sampler
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h.kkb#####
+#####.......#####
+#####..1....#####
+#####....qmq#####
+#####p.....T#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_low_wash]
+name = The Wash-house
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_wards E on +
+1 = npc hcl_washer_a
+2 = npc hcl_washer_b
+grid:
+#################
+#################
+#################
+#################
+#################
+#####pp.h.pp#####
+#####.......#####
+#####.1.-.2.#####
+#####.......#####
+#####u.....u#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_low_odalys]
+name = Odalys Fane's
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_wards F on +
+1 = npc hcl_odalys
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h.kkk#####
+#####.......#####
+#####..1....#####
+#####....mq.#####
+#####x.....j#####
+########B########
+#################
+#################
+#################
+#################
+
+[map hcl_low_jory]
+name = Old Jory's
+theme = house
+kind = interior
+encounters = -
+B = warp hcl_wards J on +
+1 = npc hcl_jory
+grid:
+#################
+#################
+#################
+#################
+#################
+#####b.h.k.l#####
+#####.......#####
+#####..1....#####
+#####....mq.#####
+#####l.....u#####
+########B########
+#################
+#################
+#################
+#################
+
+[map cal_abbey_church]
+name = Saint Aumra's Rest: The Church
+theme = abbey
+kind = interior
+encounters = -
+B = warp cal_abbey C on +
+1 = npc cal_prior
+2 = npc cal_cantor
+3 = npc cal_penitent
+R = rub cal_rub_church
+grid:
+#################
+#################
+#################
+###i..l.a.l..i###
+###...........###
+###.2...1...n.###
+###...........###
+###..qq...qq..###
+###..qq...qq..###
+###..qq...qq..###
+###...........###
+###3.........R###
+########B########
+#################
+#################
+
+[map cal_abbey_house]
+name = Saint Aumra's Rest: The Guest-house
+theme = abbey
+kind = interior
+encounters = -
+B = warp cal_abbey H on +
+1 = npc cal_infirmarian
+2 = npc cal_faded_patient
+3 = npc cal_hosteller
+grid:
+#################
+#################
+#################
+#################
+###b.b.b.h.kku###
+###...........###
+###.1......2..###
+###...mmm.....###
+###...q.q.....###
+###.........3.###
+###x.........p###
+########B########
+#################
+#################
+#################

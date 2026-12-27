@@ -1,0 +1,277 @@
+# The Singing Dunes camp, the Tomb gate, and the dungeons of Qasreth.
+
+[map qas_dunes_camp]
+name = The Camp at the Singing Dunes
+theme = dunes
+kind = town
+world = singing_dunes
+encounters = -
+level = 15
+A = mark on :
+E = warp qas_tent_elder D on +
+R = warp qas_tent_reader D on +
+V = warp qas_tent_guest D on +
+X = warp qas_trial_1 < on + if q.mq04 >= 60
+S = npc qas_sentinel
+G = npc qas_ssevrik if q.mq04 < 80
+H = npc qas_hatchling
+K = npc qas_firekeeper
+T = npc qas_trader
+N = npc qas_exile
+B = npc qas_dunescholar
+1 = sign "A cairn of fused glass. Claw-cut on its face, in the Serrak hand: WALK. READ. TAKE NOTHING. THE WIND IS THE LIBRARIAN."
+2 = chest well_water 2
+grid:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..........._........._..,_......^^
+....rrrrr....rrrr..,.......o....^^
+,...rrrrr....rrrr..y......i1i...^^
+....##E##....#R##...............^^
+......:.......:.,.N.........._l.^^
+......:__.....:...,......,.....S|^
+:A::::::::::::::::::::::::::::::X^
+............,.............,G,...|^
+.._.,...K.q....,....rrrrr.....l.^^
+.........qlq........rrrrr...,...^^
+..y.......q.H.......rrrrr...Txu.^^
+_..2.......__...o...##V##...._..^^
+,........................B.._...^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[map qas_tent_elder]
+name = The Elder's Tent
+theme = tent
+kind = interior
+D = warp qas_dunes_camp E on +
+H = npc qas_hesht
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+###p..l...l..p###
+###...........###
+###.....H.....###
+###..q.....q..###
+###...........###
+###.j.......x.###
+########D########
+
+[map qas_tent_reader]
+name = The Sand-Reader's Tent
+theme = tent
+kind = interior
+D = warp qas_dunes_camp R on +
+R = npc qas_izzra
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+####jj.....pp####
+####.........####
+####..b.R....####
+####.........####
+####.l.....l.####
+########D########
+
+[map qas_tent_guest]
+name = The Guest Tent
+theme = tent
+kind = interior
+D = warp qas_dunes_camp V on +
+K = npc qas_tentkeeper
+grid:
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+#################
+####b.b.b.b.x####
+####.........####
+####....l....####
+####.K.......####
+####.........####
+########D########
+
+[map qas_tomb_gate]
+name = The Door of the First Calligarch
+theme = dunes
+kind = town
+world = first_tomb
+encounters = -
+level = 17
+A = mark on :
+D = warp qas_tomb_1 < on d if q.mq04 >= 90
+G = trigger qas_tomb_open on : if q.mq04 == 80
+S = sign "HERE THE FIRST CALLIGARCH SET DOWN HIS PEN. Let none of another blood trouble the door. Let none of his own trouble it lightly."
+K = npc qas_ssevrik_tomb
+R = rub qas_rub_stele
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
+^^^^^i^^D^^i^^^^^
+^^^^^|.GGG.|^^^^^
+^^^^...:::...^^^^
+^^^..l.:::.l..^^^
+^^.....:::.....^^
+^....S.:::.K....^
+^......:::...z..^
+^..o...:::......^
+^......:::....o.^
+^.z....:::......^
+^......:::..R...^
+^......:A:......^
+^^^^^^^.:.^^^^^^^
+
+[dungeon qas_stacks]
+name = The Blank Stacks
+theme = library
+gen = maze
+floors = 4
+size = 2 2
+level = 13
+encounters = enc_qas_stacks
+seed = 404
+dark = 1
+up = zah_library S
+f1 = npc zah_cat if !library_burned
+f1 = chest draught 2
+f1 = rub qas_rub_stacks1
+f1 = chest gold 120
+f2 = rub zah_rub_verse
+f2 = chest ink_flask 2
+f2 = chest knife_4
+f3 = rub qas_rub_cistern
+f3 = chest robe_4
+f3 = chest seed_wit
+f3 = chest gold 200
+f4 = trigger qas_stacks_heart if q.mq04 == 30
+f4 = chest staff_5
+f4 = chest sovereign_remedy
+
+[encounters enc_qas_stacks]
+rate = 75
+group = 4 scroll_mimic scroll_mimic
+group = 3 paper_golem scroll_mimic
+group = 3 bookwyrm
+group = 2 ink_elemental scroll_mimic
+group = 2 paper_golem paper_golem
+group = 1 bookwyrm scroll_mimic scroll_mimic
+group = 1 censer_priest paper_golem
+
+[dungeon qas_trial]
+name = The Unkept Track
+theme = dunes
+gen = grove
+floors = 3
+size = 2 2
+level = 15
+encounters = enc_qas_dunes
+seed = 77
+dark = 0
+up = qas_dunes_camp X
+f1 = rub qas_rub_dune1
+f1 = chest sovereign_remedy
+f1 = chest gold 150
+f2 = npc qas_cairn
+f2 = rub qas_rub_dune2
+f2 = chest bow_4
+f3 = npc qas_trialkeeper
+f3 = chest seed_haste
+f3 = chest light_5
+
+[encounters enc_qas_dunes]
+rate = 70
+group = 4 dune_scorpion dust_devil
+group = 3 glass_serpent glass_serpent
+group = 3 jackal_raider jackal_raider dust_devil
+group = 2 sand_wraith dune_scorpion
+group = 2 serrak_exile jackal_raider
+group = 1 serrak_exile serrak_exile sand_wraith
+group = 1 dune_scorpion dune_scorpion dune_scorpion
+
+[dungeon qas_tomb]
+name = The Tomb of the First Calligarch
+theme = tomb
+gen = rooms
+floors = 5
+size = 2 2
+level = 17
+encounters = enc_qas_tomb
+seed = 1
+dark = 1
+up = qas_tomb_gate D
+f1 = trigger qas_tomb_r1 if !qas_r1
+f1 = chest draught 3
+f1 = rub qas_rub_tomb1
+f1 = chest gold 250
+f2 = trigger qas_tomb_r2 if !qas_r2
+f2 = chest sword_5
+f2 = chest ink_flask 3
+f3 = trigger qas_tomb_r3 if !qas_r3
+f3 = chest robe_5
+f3 = rub qas_rub_tomb2
+f3 = chest seed_will
+f4 = trigger qas_tomb_guard if !qas_r4
+f4 = chest heavy_5
+f4 = chest phoenix_quill
+f4 = chest gold 400
+f5 = npc qas_djinn
+f5 = chest dawn_ward
+f5 = chest seed_life
+
+[encounters enc_qas_tomb]
+rate = 80
+group = 4 tomb_scarab tomb_scarab tomb_scarab
+group = 3 mirror_guardian
+group = 3 sand_wraith tomb_scarab tomb_scarab
+group = 2 scroll_mimic paper_golem
+group = 2 mirror_guardian sand_wraith
+group = 2 glass_serpent glass_serpent tomb_scarab
+group = 1 mirror_guardian mirror_guardian
+group = 1 ink_elemental sand_wraith sand_wraith
+
+[dungeon slt_mine]
+name = The Lower Galleries
+theme = mine
+gen = cave
+floors = 3
+size = 2 2
+level = 12
+encounters = enc_slt_mine
+seed = 9
+dark = 1
+up = slt_town M
+f1 = chest tincture 3
+f1 = chest gold 100
+f1 = rub slt_rub_tally
+f2 = chest maul_4
+f2 = chest antidote 2
+f2 = chest silver_ingot
+f3 = trigger slt_mine_deep if q.slt_strike == 10
+f3 = chest heavy_4
+f3 = chest seed_guard
+
+[encounters enc_slt_mine]
+rate = 70
+group = 4 tomb_scarab tomb_scarab
+group = 3 dune_scorpion tomb_scarab
+group = 3 glass_serpent
+group = 2 dust_devil dust_devil
+group = 2 glass_serpent tomb_scarab tomb_scarab
+group = 1 ink_elemental
+group = 1 dune_scorpion dune_scorpion

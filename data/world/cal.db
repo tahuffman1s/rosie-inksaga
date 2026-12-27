@@ -1,0 +1,290 @@
+# Caldermark: places, things, shops and what walks its dungeons.
+
+[place hollowmere]
+name = Hollowmere
+world = recto
+page = 3 5
+at = 8 7
+map = hlm_village
+entry = A
+icon = village
+road = brindleford
+
+[place brindleford]
+name = Brindleford
+world = recto
+page = 5 5
+at = 7 7
+map = brf_town
+entry = A
+icon = town
+road = hollowmere highcalder
+
+[place highcalder]
+name = Highcalder
+world = recto
+page = 6 4
+at = 8 7
+map = hcl_city
+entry = A
+icon = city
+road = brindleford greywatch aumras_rest
+
+[place barrowdowns]
+name = The Barrowdowns
+world = recto
+page = 4 4
+at = 9 8
+map = bar_barrows_1
+entry = <
+icon = ruin
+
+[place greywatch]
+name = Greywatch Keep
+world = recto
+page = 5 2
+at = 8 8
+map = gry_gate
+entry = A
+icon = keep
+road = highcalder
+if = q.mq01 >= 70
+
+[place aumras_rest]
+name = Saint Aumra's Rest
+world = recto
+page = 7 5
+at = 7 6
+map = cal_abbey
+entry = A
+icon = abbey
+road = highcalder
+
+# ---------------------------------------------------------------- things
+
+[item hlm_lamp_oil]
+name = Can of Lamp Oil
+kind = key
+price = 0
+desc = Rape-seed oil, strained twice. Marta marks the can with a wren, so it comes back.
+
+[item cal_osric_letter]
+name = Osric's Letter
+kind = key
+price = 0
+desc = Addressed in a lamplighter's careful hand: Archmagister H. Lune, the Athenaeum, Highcalder. The wax is his thumbprint.
+
+[item hlm_lantern]
+name = Osric's Lantern
+kind = charm
+price = 0
+res = 2
+lck = 2
+desc = Dented brass, a horn pane, a wick he trimmed himself. It fell in the lane with no hand on it.
+
+[item hlm_sow_tusk]
+name = Old Sow's Tusk
+kind = loot
+price = 120
+desc = Long as a forearm, ink-stained at the root. Somebody in a city will pay for it.
+
+[item hlm_button_collar]
+name = Button's Collar
+kind = key
+price = 0
+desc = A dog's collar with a brass tag. One side says BUTTON. The other side is worn smooth where a name was.
+
+[item brf_bridge_token]
+name = Bridge Token
+kind = key
+price = 0
+desc = A lead disc stamped with the Brindle bridge. Good for one crossing and a great deal of argument.
+
+[item brf_ring_plain]
+name = Plain Gold Ring
+kind = key
+price = 0
+desc = Thin with wear. Inside, scratched with a pin: M. and J., harvest.
+
+[item brf_ring_fine]
+name = Ring with a Garnet
+kind = key
+price = 0
+desc = A good stone in a heavy setting. No inscription. It has never been worn for work.
+
+[item brf_cow_bell]
+name = Sixth Bell
+kind = key
+price = 0
+desc = A cow-bell, stamped THORN 6. It was lying in a white patch of ground, perfectly clean.
+
+[item bar_letter]
+name = The Unread Letter
+kind = key
+price = 0
+desc = Folded small, sealed with a thumb. "To my Odalys, in the Wards, if I am not back by lambing." It is four hundred years old and it is not finished being sent.
+
+[item cal_verse]
+name = Rubbing of the Fourth Verse
+kind = key
+price = 0
+desc = Charcoal on butcher's paper: a verse of the Lauds of the Hand that no hymnal prints. It thanks six.
+
+[item gry_roll]
+name = Muster Roll of Greywatch
+kind = key
+price = 0
+desc = Ninety-one names, with their villages. The ink is fresh. Somebody had been reading it aloud to keep it so.
+
+[item gry_orders]
+name = Orders under the Chancellor's Seal
+kind = key
+price = 0
+desc = "The garrison will admit the bearers of the blank seal and will not record their coming. E. Pryce, Chancellor."
+
+[item cal_royal_writ]
+name = The Royal Writ
+kind = key
+price = 0
+desc = Vellum, three seals, and Rosalind's own hand under the King's: "Let the bearer pass, at every border we have and several we have not."
+
+[item hcl_book_bestiary]
+name = A Child's Bestiary
+kind = key
+price = 0
+desc = Overdue by two years. Somebody small has written the names under every beast, getting better as the pages go on.
+
+[item hcl_book_tides]
+name = Tables of the Tides
+kind = key
+price = 0
+desc = Overdue by six months and faintly of mackerel.
+
+[item hcl_book_etiquette]
+name = On the Seating of Dukes
+kind = key
+price = 0
+desc = Overdue by eleven years. The spine has never been cracked.
+
+[item hcl_false_candle]
+name = The Short Candle
+kind = key
+price = 0
+desc = A copy of the King's candle in good beeswax, made a finger shorter than the true one.
+
+[item hcl_maud_posy]
+name = Maud's Posy
+kind = key
+price = 0
+desc = Violets and a sprig of rue, tied with thread. There is a twist of paper in the stems.
+
+[item cal_abbey_cordial]
+name = Abbey Cordial
+kind = use
+price = 60
+use = heal 120
+desc = The brothers say it is medicinal. The brothers say a great many things.
+
+[item cal_knights_token]
+name = Greywatch Badge
+kind = charm
+price = 0
+def = 2
+res = 1
+desc = A watch-tower in pewter. The Princess had the old ones melted and struck again, with names on the back.
+
+# ---------------------------------------------------------------- shops
+
+[shop hlm_store]
+name = Marta's Store
+items = travel_bread tincture antidote ink_vial knife_1 light_1 spark_stone
+
+[shop brf_general]
+name = Tanner's Sundries
+items = travel_bread tincture salve antidote eyewash ink_vial smelling_salts spark_stone camp_kit
+
+[shop brf_arms]
+name = Brand's Forge
+items = sword_1 knife_1 staff_1 bow_1 heavy_1 light_1 robe_1 sword_2 knife_2 heavy_2 light_2
+
+[shop brf_pedlar]
+name = The Pedlar's Pack
+items = lozenge strong_tea spark_stone smoke_bomb lucky_coin
+
+[shop brf_pawn]
+name = Quill & Pledge
+items = ring_guard wakeful_pin old_coin tincture
+
+[shop hcl_general]
+name = Marlow's Provisions
+items = travel_bread tincture salve antidote eyewash lozenge strong_tea burn_balm smelling_salts camp_kit
+
+[shop hcl_apoth]
+name = Sorrel's Remedies
+items = tincture salve draught ink_vial ink_flask antidote eyewash smelling_salts phoenix_quill
+
+[shop hcl_arms]
+name = Hale & Daughters
+items = sword_2 knife_2 staff_2 bow_2 maul_2 heavy_2 light_2 robe_2 sword_3 knife_3 staff_3 bow_3 heavy_3 light_3 robe_3
+
+[shop hcl_books]
+name = The Book-barrow
+items = ink_vial ink_flask clear_lens iron_tongue
+
+[shop hcl_spice]
+name = Qasrethi Goods
+items = strong_tea burn_balm fire_flask ember_ward spark_stone
+
+[shop hcl_tinker]
+name = The Tinker's Tray
+items = stone_ward ring_guard wakeful_pin frost_flask smoke_bomb
+
+[shop hcl_herbs]
+name = Leaf and Root
+items = salve antidote leaf_ward panacea well_water
+
+[shop hcl_maps]
+name = Vellacott's
+items = camp_kit travel_bread clear_lens boots_swift
+
+[shop cal_abbey_shop]
+name = The Abbey Still-room
+items = cal_abbey_cordial tincture salve well_water antidote dawn_ward
+
+# ---------------------------------------------------------------- encounters
+
+[encounters enc_hlm_cellar]
+rate = 70
+group = 5 mill_rat
+group = 4 mill_rat mill_rat
+group = 2 blot
+group = 1 mill_rat blot
+
+[encounters enc_bar]
+rate = 80
+group = 4 grave_moth grave_moth
+group = 4 unread_letter
+group = 3 barrow_wight
+group = 3 unread_letter grave_moth
+group = 2 silverfish_swarm silverfish_swarm vellum_bat
+group = 2 palimpsest_knight
+group = 1 barrow_wight unread_letter
+
+[encounters enc_gry]
+rate = 80
+group = 5 faded_soldier
+group = 4 faded_soldier faded_hound
+group = 3 faded_hound faded_hound
+group = 3 faded_soldier faded_soldier
+group = 2 redactor_acolyte
+group = 2 redactor_acolyte faded_soldier
+group = 1 redactor_censor redactor_acolyte
+
+[encounters enc_cal_crypt]
+rate = 85
+group = 4 barrow_wight
+group = 4 grave_moth grave_moth vellum_bat
+group = 3 palimpsest_knight
+group = 3 unread_letter unread_letter
+group = 2 barrow_wight grave_moth
+group = 1 palimpsest_knight barrow_wight

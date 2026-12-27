@@ -1,0 +1,231 @@
+# Inksaga: the encounter tables of the world map's zones (data/world/atlas.db). Owner: systems.
+# rate is in tenths of a per cent per step off the road. Never bosses or elites.
+
+# Tamsin Vale, 1-4: the first steps. Gentle.
+[encounters enc_tamsin]
+rate = 50
+group = 5 mill_rat
+group = 5 quillboar
+group = 4 mill_rat mill_rat
+group = 4 blot
+group = 3 crow_thief
+group = 3 quillboar mill_rat
+group = 2 blot blot
+group = 2 inkhound
+group = 1 hedge_sprite silverfish_swarm
+
+# Caldermark, 3-8: farmland, toll roads and the King's fraying Peace.
+[encounters enc_caldermark]
+rate = 60
+group = 4 inkhound silverfish_swarm
+group = 4 vellum_bat vellum_bat
+group = 4 road_bandit
+group = 3 margin_wolf margin_wolf
+group = 3 toll_bully road_bandit
+group = 3 hedge_sprite lantern_moth
+group = 2 road_bandit bandit_archer
+group = 2 bookwyrm_larva silverfish_swarm silverfish_swarm
+group = 1 scarecrow lantern_moth
+
+# The north march, 7-11: the Fading's edge, and the first white masks.
+[encounters enc_northmarch]
+rate = 65
+group = 4 grave_moth unread_letter
+group = 4 faded_soldier faded_hound
+group = 3 margin_wolf margin_wolf bandit_archer
+group = 3 faded_hound faded_hound
+group = 3 redactor_acolyte redactor_acolyte
+group = 2 scarecrow grave_moth grave_moth
+group = 2 faded_soldier faded_soldier unread_letter
+group = 1 redactor_censor redactor_acolyte
+
+# The Thornwald, 10-15.
+[encounters enc_thornwald]
+rate = 65
+group = 4 thornling thornling thornling
+group = 4 hollow_squirrel hollow_squirrel
+group = 3 path_wisp thornling
+group = 3 briar_stag
+group = 3 great_moth path_wisp
+group = 2 dryad thornling thornling
+group = 2 root_serpent hollow_squirrel
+group = 1 briar_stag dryad
+
+# Deep Thornwald, 14-18: where the paths move.
+[encounters enc_thornwald_deep]
+rate = 70
+group = 4 root_serpent root_serpent
+group = 4 moss_troll
+group = 3 forgetful_bear
+group = 3 faded_warden faded_warden
+group = 3 jar_thing jar_thing dryad
+group = 2 memory_eater jar_thing
+group = 2 thorn_knight root_serpent
+group = 1 thorn_knight memory_eater faded_warden
+
+# Brannoch foothills, 10-14.
+[encounters enc_brannoch]
+rate = 60
+group = 4 deep_bat deep_bat
+group = 4 mine_kobold mine_kobold mine_kobold
+group = 3 slag_crab rust_ooze
+group = 3 gravel_imp gravel_imp
+group = 3 ember_beetle ember_beetle
+group = 2 oathless mine_kobold
+group = 2 rust_ooze rust_ooze deep_bat
+group = 1 oathless oathless
+
+# High Brannoch, 14-18.
+[encounters enc_brannoch_high]
+rate = 70
+group = 4 magma_hound magma_hound
+group = 4 anvil_golem
+group = 3 deep_troll
+group = 3 forge_spirit ember_beetle ember_beetle
+group = 3 oathless oathless gravel_imp
+group = 2 tunnel_wyrmling
+group = 2 living_cairn gravel_imp gravel_imp
+group = 1 tunnel_wyrmling forge_spirit
+
+# Qasreth, 10-14.
+[encounters enc_qasreth]
+rate = 60
+group = 4 tomb_scarab tomb_scarab tomb_scarab
+group = 4 dune_scorpion
+group = 3 dust_devil dust_devil
+group = 3 jackal_raider jackal_raider
+group = 3 glass_serpent tomb_scarab
+group = 2 scroll_mimic
+group = 2 sand_wraith dust_devil
+group = 1 jackal_raider jackal_raider dune_scorpion
+
+# The deep desert, 14-18.
+[encounters enc_qasreth_deep]
+rate = 70
+group = 4 serrak_exile serrak_exile
+group = 4 bookwyrm
+group = 3 paper_golem scroll_mimic
+group = 3 ink_elemental sand_wraith
+group = 3 jackal_raider jackal_raider serrak_exile
+group = 2 mirror_guardian
+group = 2 censer_priest paper_golem
+group = 1 bookwyrm ink_elemental
+
+# The Tidewrit Coast, 18-22.
+[encounters enc_coast]
+rate = 60
+group = 4 gull_harpy gull_harpy
+group = 4 smuggler smuggler
+group = 3 drowned_sailor leech_swarm leech_swarm
+group = 3 reef_crab reef_crab
+group = 3 press_ganger smuggler
+group = 2 brine_hag leech_swarm leech_swarm
+group = 2 corsair smuggler
+group = 1 brine_hag drowned_sailor drowned_sailor
+
+# The Sable Isles, 21-26.
+[encounters enc_isles]
+rate = 65
+group = 4 corsair corsair
+group = 4 wreck_ghoul reef_crab
+group = 3 corsair corsair_gunner
+group = 3 krakenling
+group = 3 siren gull_harpy gull_harpy
+group = 2 tide_elemental reef_crab
+group = 2 corsair_gunner corsair_gunner corsair
+group = 1 sea_serpent
+
+# The open sea, 20-26: met from the deck.
+[encounters enc_sea]
+rate = 50
+group = 4 gull_harpy gull_harpy gull_harpy
+group = 4 krakenling
+group = 3 corsair corsair corsair_gunner
+group = 3 siren siren
+group = 3 tide_elemental
+group = 2 drowned_sailor drowned_sailor wreck_ghoul
+group = 2 sea_serpent
+group = 1 krakenling krakenling
+
+# The Gloamfen, 18-22.
+[encounters enc_gloamfen]
+rate = 65
+group = 4 bog_wisp bog_wisp
+group = 4 faded_murkin faded_murkin
+group = 3 leech_swarm leech_swarm leech_swarm
+group = 3 giant_heron
+group = 3 drowned_page drowned_page bog_wisp
+group = 2 toad_knight faded_murkin
+group = 2 bog_mother leech_swarm leech_swarm
+group = 1 toad_knight toad_knight
+
+# The deep fen, 22-26: the Second Writing shows through.
+[encounters enc_gloamfen_deep]
+rate = 70
+group = 4 marsh_lurker
+group = 4 will_o_lantern will_o_lantern
+group = 3 regret regret
+group = 3 ghost_scribe will_o_lantern
+group = 3 toad_knight bog_mother
+group = 2 asteranean_sentinel
+group = 2 mire_hydra
+group = 1 asteranean_sentinel ghost_scribe ghost_scribe
+
+# The snow marches, 36-40.
+[encounters enc_snow]
+rate = 65
+group = 4 snow_blot snow_blot snow_blot
+group = 4 rime_wight rime_wight
+group = 3 frozen_word snow_blot snow_blot
+group = 3 hollow_monk rime_wight
+group = 3 white_thing
+group = 2 frozen_word frozen_word
+group = 1 hollow_monk hollow_monk snow_blot snow_blot
+
+# The Pale, 40-45: white on white.
+[encounters enc_pale]
+rate = 75
+group = 4 pale_stalker pale_stalker
+group = 4 white_thing
+group = 3 hollow_monk hollow_monk
+group = 3 blank_elemental pale_stalker
+group = 3 redactor_paladin redactor_hierophant
+group = 2 erasure erasure
+group = 2 frost_wyrm
+group = 1 redactor_paladin redactor_paladin blank_elemental
+
+# Mount Colophon, 45+: the last page.
+[encounters enc_colophon]
+rate = 80
+group = 4 white_knight errata_shade
+group = 4 last_line last_line
+group = 3 proof_reader white_knight
+group = 3 unwritten_beast
+group = 3 errata_shade errata_shade
+group = 2 page_golem proof_reader
+group = 2 blank_seraph last_line
+group = 1 blank_seraph white_knight white_knight
+
+# The Verso, 30-34: the same land from beneath.
+[encounters enc_verso]
+rate = 65
+group = 4 margin_moth margin_moth margin_moth
+group = 4 verso_wolf verso_wolf
+group = 3 lost_name lost_name lost_name
+group = 3 ghost_courtier margin_moth margin_moth
+group = 3 unsent_letter unsent_letter
+group = 2 erased_thing
+group = 2 footnote_fiend lost_name lost_name
+group = 1 ghost_courtier ghost_courtier verso_wolf
+
+# The deep Verso, 33-37.
+[encounters enc_verso_deep]
+rate = 75
+group = 4 erased_thing erased_thing
+group = 4 inverted_knight footnote_fiend
+group = 3 negative negative
+group = 3 asteranean_golem
+group = 3 lost_name lost_name unsent_letter unsent_letter
+group = 2 draft_horror
+group = 2 marginal_angel footnote_fiend
+group = 1 draft_horror negative

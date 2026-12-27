@@ -1,0 +1,169 @@
+# The abbey, Greywatch gate, and the dungeons of Caldermark.
+
+[map cal_abbey]
+name = Saint Aumra's Rest
+theme = abbey
+kind = town
+world = aumras_rest
+encounters = -
+level = 8
+A = mark on :
+C = warp cal_abbey_church B on +
+H = warp cal_abbey_house B on +
+D = warp cal_crypt_1 < on d
+1 = npc cal_herbalist
+2 = npc cal_sexton
+3 = npc cal_novice
+4 = npc cal_gatekeeper
+5 = npc cal_pilgrim
+U = rub cal_rub_grave
+Z = chest draught
+grid:
+tttttttttttttttttttttttttttttttttt
+t.......,........................t
+t.*############################..t
+t..#..........................#.,t
+t.,#.......rrrrrrrrrrr..rrr...#..t
+t..#.g.g.g.rrrrrrrrrrr..rrr...#,,t
+t*.#.......rrrrrrrrrrr..#D#...#..t
+t.,#.g.g.g.rrrrrrrrrrr...:....#..t
+t..#.......rrrrrrrrrrr.2.:..i.#..t
+t..#.g.U.g.#v|v#C#v|v#...:....#..t
+t..#............:........:....#..t
+t..#............:........:....#.,t
+t,.#....::::::::::::::::::....#..t
+t..#............:.......:.....#..t
+t..#..........w.:.......:.....#..t
+t..#.rrrrrrr....:.3.ffff.ffff.#..t
+t..#.rrrrrrr....:...f*******f.#,.t
+t..#.rrrrrrr....:...f"""""""f.#,.t
+t..#.#v#H#v#....:...f***1***f.#..t
+t..#....:.......:...f*******f.#..t
+t..#....:::::::::...fffffffff.#..t
+t..#............:.............#,,t
+t,.#..tt.....4..:.............#..t
+t..#.t........l.:.l........Z..#..t
+t.,#............:.............#..t
+t..#############+##############..t
+t..............*:................t
+t............,,.A..5...........,*t
+t....**.......*.:.....*..........t
+tttttttttttttttt:ttttttttttttttttt
+
+[map gry_gate]
+name = Greywatch Keep: The Gate
+theme = keep
+kind = town
+world = greywatch
+encounters = -
+level = 9
+A = mark on :
+D = warp gry_keep_1 < on d
+1 = npc gry_wat
+2 = npc gry_wat_dog
+R = rub gry_rub_wall
+Z = chest tincture 3
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^^rrrrrrr^^^^^
+^^^^^rrrrrrr^^^^^
+^^^^^#v#D#v#^^^^^
+^z..,...:....,.z^
+^..g.g..:..|....^
+^.......:.....R.^
+^..g.g..:..|....^
+^^^^^^..:..^^^^^^
+ttttt^^^+^^^ttttt
+t.......:..,...tt
+t..1h...:....t..t
+t.,.2...:..Z....t
+tt......A...,..tt
+ttttttt.:.ttttttt
+
+
+[dungeon hlm_cellar]
+name = The Mill Cellars
+theme = cave
+gen = rooms
+floors = 2
+size = 1 1
+level = 1
+encounters = enc_hlm_cellar
+seed = 5
+dark = 1
+up = hlm_mill C
+f1 = chest travel_bread 2
+f2 = chest seed_life
+f2 = rub hlm_rub_cellar
+f2 = chest gold 35
+
+[dungeon bar_barrows]
+name = The Barrowdowns
+theme = tomb
+gen = rooms
+floors = 3
+size = 2 2
+level = 7
+encounters = enc_bar
+seed = 11
+dark = 1
+world = barrowdowns
+down = hcl_wards S
+f1 = chest tincture 3
+f1 = rub bar_rub_first
+f1 = chest gold 90
+f2 = chest sword_2
+f2 = chest ink_vial 2
+f2 = rub bar_rub_letter
+f2 = npc bar_shade
+f3 = trigger bar_guardian
+f3 = chest seed_guard
+f3 = chest light_2
+f3 = rub bar_rub_verse
+f3 = chest gold 200
+
+[dungeon gry_keep]
+name = Greywatch Keep
+theme = keep
+gen = rooms
+floors = 4
+size = 2 2
+level = 10
+encounters = enc_gry
+seed = 29
+dark = 1
+up = gry_gate D
+f1 = chest salve 2
+f1 = npc gry_faded_sentry
+f1 = rub gry_rub_orders
+f2 = chest gry_roll
+f2 = chest heavy_2
+f2 = npc gry_faded_cook
+f2 = chest gold 150
+f3 = trigger gry_captain
+f3 = chest sword_3
+f3 = chest smelling_salts 2
+f3 = rub gry_rub_names
+f4 = trigger gry_top
+f4 = chest ink_flask
+f4 = chest seed_might
+
+[dungeon cal_crypt]
+name = The Crypt of Saint Aumra's Rest
+theme = tomb
+gen = rooms
+floors = 3
+size = 2 2
+level = 9
+encounters = enc_cal_crypt
+seed = 47
+dark = 2
+up = cal_abbey D
+f1 = chest tincture 3
+f1 = chest gold 110
+f2 = chest robe_2
+f2 = rub cal_rub_crypt
+f2 = chest ink_vial 3
+f3 = trigger cal_crypt_end
+f3 = chest ring_will
+f3 = chest seed_will
