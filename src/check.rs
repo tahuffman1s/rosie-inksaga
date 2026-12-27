@@ -215,7 +215,9 @@ impl Ctx<'_> {
             return;
         };
         let seen = world::reach(&m, start, false);
-        let near = |x: i32, y: i32| [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| m.inside(x + dx, y + dy) && seen[((y + dy) * m.w + x + dx) as usize]);
+        // Beside it, or across a counter or a table from it.
+        let open = |x: i32, y: i32| m.inside(x, y) && seen[(y * m.w + x) as usize];
+        let near = |x: i32, y: i32| open(x, y) || [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| open(x + dx, y + dy) || (matches!(m.tile(x + dx, y + dy), 'c' | 'm') && open(x + 2 * dx, y + 2 * dy)));
         for e in &m.ents {
             let what = match &e.kind {
                 EntKind::Npc(n) => format!("npc {n}"),

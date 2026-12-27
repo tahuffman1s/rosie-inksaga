@@ -4,6 +4,7 @@
 //! inkcheck [--data DIR]              check everything; exit 1 on an error
 //! inkcheck [--data DIR] map ID       print a map as text (a drawn one, `dungeon_2`, `recto`)
 //! inkcheck [--data DIR] stats        how much there is
+//! inkcheck [--data DIR] story [N]    walk the story (every fight won) and say how far it gets
 //! inkcheck [--data DIR] only TEXT    the check, but only the messages that contain TEXT (a file's name)
 //! ```
 
@@ -45,6 +46,18 @@ fn main() {
                     }
                 }
             }
+        }
+        Some("story") => {
+            let sweeps = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(40);
+            let w = inksaga::solve::walk(std::rc::Rc::new(db), std::rc::Rc::new(sprites), sweeps);
+            for l in &w.log {
+                println!("{l}");
+            }
+            println!("{} sweeps, {} maps reached, company: {}", w.sweeps, w.maps.len(), w.heroes.join(" "));
+            for (q, s) in &w.quests {
+                println!("{:>4}  {q}", if *s >= 100 { "done".to_string() } else { s.to_string() });
+            }
+            println!("ending: {:?}", w.ending);
         }
         Some("stats") => {
             for (what, n) in check::stats(&db) {

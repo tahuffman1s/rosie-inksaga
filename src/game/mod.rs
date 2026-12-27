@@ -96,6 +96,8 @@ pub struct Game {
     ink: Vec<((i32, i32), (i32, i32))>,
     /// The game is to be shown upside down (the Verso, with the reader turned).
     pub upside_down: bool,
+    /// Every fight is won at once (the story walker).
+    pub auto_win: bool,
 }
 
 pub(crate) struct Env<'a> {
@@ -228,6 +230,7 @@ impl Game {
             rand: std::cell::Cell::new(0x2545_F491_4F6C_DD1D),
             ink: Vec::new(),
             upside_down: false,
+            auto_win: false,
         };
         g.paint();
         g
@@ -481,6 +484,79 @@ impl Game {
     }
     pub fn debug_menu(&mut self, tab: usize) {
         self.mode = Mode::Menu(Box::new(menu::Menu::at([menu::Tab::Party, menu::Tab::Items, menu::Tab::Journal, menu::Tab::Map, menu::Tab::System][tab % 5])));
+    }
+    /// The living things of the map: where, and what kind (npc chest sign trigger warp thin rub).
+    pub fn debug_ents(&self) -> Vec<(i32, i32, &'static str, String)> {
+        self.map
+            .ents
+            .iter()
+            .filter(|e| self.ent_live(e))
+            .map(|e| match &e.kind {
+                EntKind::Npc(n) => (e.x, e.y, "npc", n.clone()),
+                EntKind::Chest { .. } => (e.x, e.y, "chest", String::new()),
+                EntKind::Sign(_) => (e.x, e.y, "sign", String::new()),
+                EntKind::Trigger { script, .. } => (e.x, e.y, "trigger", script.clone()),
+                EntKind::Warp { map, .. } => (e.x, e.y, "warp", map.clone()),
+                EntKind::Thin { map, .. } => (e.x, e.y, "thin", map.clone()),
+                EntKind::Rub { .. } => (e.x, e.y, "rub", String::new()),
+                EntKind::Mark => (e.x, e.y, "mark", String::new()),
+            })
+            .collect()
+    }
+    /// Act on the thing at a tile as if the company had walked up to it (or onto it).
+    pub fn debug_act(&mut self, x: i32, y: i32, kind: &str) {
+        if !self.in_field() {
+            return;
+        }
+        match kind {
+            "trigger" => {
+                self.save.x = x;
+                self.save.y = y - 1;
+                let was = self.save.steps;
+                self.quiet_steps = 99;
+                let ch = self.map.tile(x, y);
+                // Step onto it from wherever: the tile itself is what matters.
+                if crate::db::walkable(ch) {
+                    self.save.x = x;
+                    self.save.y = y;
+                    let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (x, y) && self.ent_live(e)).cloned().collect();
+                    for e in here {
+                        if let EntKind::Trigger { script, once } = &e.kind {
+                            let flag = self.flag_of(&e, 't').trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
+                            if *once && self.save.var(&flag) != 0 {
+                                continue;
+                            }
+                            if *once {
+                                self.save.set(&flag, 1);
+                            }
+                            if let Some(s) = self.db.clone().scripts.get(script) {
+                                self.run(s.clone());
+                                break;
+                            }
+                        }
+                    }
+                }
+                let _ = was;
+            }
+            "rub" => {
+                let flag = self.map.ents.iter().find(|e| (e.x, e.y) == (x, y) && matches!(e.kind, EntKind::Rub { .. })).map(|e| self.flag_of(e, 'r'));
+                if let Some(f) = flag {
+                    self.save.set(&f, 1);
+                }
+                self.interact(x, y);
+            }
+            _ => self.interact(x, y),
+        }
+    }
+    /// Where on the screen an answer of the choice being shown is.
+    pub fn choice_spot(&self, i: usize) -> (i32, i32) {
+        self.hits.iter().find(|(_, id)| *id == 100 + i as u32).map_or((400, 800), |(r, _)| (r.x + r.w as i32 / 2, r.y + r.h as i32 / 2))
+    }
+    pub fn ended(&self) -> Option<i32> {
+        match self.mode {
+            Mode::Ending { n, .. } => Some(n),
+            _ => None,
+        }
     }
     pub fn pos(&self) -> (i32, i32) {
         (self.save.x, self.save.y)
@@ -742,6 +818,12 @@ impl Game {
         for m in mons {
             self.save.seen.insert(m.clone());
         }
+        if self.auto_win {
+            let xp: i32 = mons.iter().filter_map(|m| db.monsters.get(m)).map(|m| m.stats[6]).sum();
+            self.gain_xp(xp);
+            self.end_fight(true, false, scripted, nolose);
+            return;
+        }
         let f = fight::Fight::new(&db, &self.save, mons, noflee, nolose, scripted, moon, seed);
         self.mode = Mode::Fight(Box::new(f));
         self.path.clear();
@@ -785,8 +867,15 @@ impl Game {
             self.goal = Some((tx, ty));
             // Stand beside it.
             let mut best: Option<((i32, i32), usize)> = None;
+            // Beside it, or across a counter from it.
+            let mut spots = Vec::new();
             for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
-                let n = (tx + dx, ty + dy);
+                spots.push((tx + dx, ty + dy));
+                if matches!(self.map.tile(tx + dx, ty + dy), 'c' | 'm') {
+                    spots.push((tx + 2 * dx, ty + 2 * dy));
+                }
+            }
+            for n in spots {
                 if n == me {
                     best = Some((n, 0));
                     break;
@@ -948,10 +1037,12 @@ impl Game {
     fn arrive(&mut self) {
         let Some((gx, gy)) = self.goal.take() else { return };
         let me = (self.save.x, self.save.y);
-        if (gx - me.0).abs() + (gy - me.1).abs() != 1 {
+        let (dx, dy) = (gx - me.0, gy - me.1);
+        let across = (dx.abs() == 2 && dy == 0 || dy.abs() == 2 && dx == 0) && matches!(self.map.tile(me.0 + dx / 2, me.1 + dy / 2), 'c' | 'm');
+        if dx.abs() + dy.abs() != 1 && !across {
             return;
         }
-        self.save.dir = match (gx - me.0, gy - me.1) {
+        self.save.dir = match (dx.signum(), dy.signum()) {
             (0, -1) => 1,
             (-1, 0) => 2,
             (1, 0) => 3,
@@ -1280,7 +1371,11 @@ impl Game {
             Input::Forward => {
                 // Speak to what the leader faces.
                 let (dx, dy) = [(0, 1), (0, -1), (-1, 0), (1, 0)][self.save.dir as usize % 4];
-                let (x, y) = (self.save.x + dx, self.save.y + dy);
+                let (mut x, mut y) = (self.save.x + dx, self.save.y + dy);
+                if matches!(self.map.tile(x, y), 'c' | 'm') && self.ent_at(x, y).is_none() {
+                    x += dx;
+                    y += dy;
+                }
                 self.interact(x, y);
             }
             Input::Back => {

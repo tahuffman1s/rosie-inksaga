@@ -13,3 +13,4 @@ pub mod script;
 pub mod state;
 pub mod world;
 pub mod game;
+pub mod solve;
