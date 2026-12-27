@@ -315,9 +315,9 @@ pub fn monster_stats(level: i32, role: &str, boss: bool) -> [i32; 8] {
         *v *= k;
     }
     if boss {
-        hp *= 7.0;
-        atk *= 1.2;
-        mag *= 1.2;
+        hp *= 9.0;
+        atk *= 1.3;
+        mag *= 1.3;
         def *= 1.1;
         res *= 1.1;
         xp *= 9.0;

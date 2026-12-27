@@ -132,11 +132,12 @@ impl Fight {
         let sizes: Vec<i32> = self.b.foes.iter().map(|f| g.sprites.get(&f.sprite).map_or(32, |s| s.w.max(s.h))).collect();
         let total: i32 = sizes.iter().sum();
         let n = sizes.len().max(1) as i32;
-        let scale = if total * 4 + (n - 1) * 16 <= 790 { 4 } else if total * 3 + (n - 1) * 12 <= 800 { 3 } else { 2 };
+        let tall = sizes.iter().copied().max().unwrap_or(32);
+        let scale = [6, 5, 4, 3, 2].into_iter().find(|s| total * s + (n - 1) * 16 <= 780 && tall * s <= 400).unwrap_or(2);
         let gap = ((800 - total * scale) / (n + 1)).clamp(8, 90);
         let width = total * scale + gap * (n - 1);
         let mut x = VIEW.x + (VIEW.w as i32 - width) / 2;
-        let base = VIEW.y + 500;
+        let base = VIEW.y + 520;
         sizes
             .iter()
             .map(|s| {

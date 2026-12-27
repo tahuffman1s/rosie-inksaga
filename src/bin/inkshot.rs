@@ -66,6 +66,7 @@ fn main() {
                     g.paint();
                     match g.mode_name() {
                         "say" | "card" => g.input(Input::Forward),
+                        "namer" => g.input(Input::Tap(412, 888)),
                         "choice" => {
                             let (_, id) = (0, 100);
                             let _ = id;

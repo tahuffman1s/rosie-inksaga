@@ -395,9 +395,10 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             let s = h.stats(&db);
             gfx::text_in(&mut g.canvas, &mut g.text, &format!("{}, {}", h.name, def.map_or("", |d| d.title.as_str())), &gfx::HEAD, rect(30, y, W - 60, 40), Align::Left, Some(1));
             gfx::text_in(&mut g.canvas, &mut g.text, def.map_or("", |d| d.desc.as_str()), &gfx::SMALL, rect(30, y + 42, W - 60, 44), Align::Left, Some(2));
-            let line = format!("Strength {}   Guard {}   Scrivening {}   Resistance {}   Speed {}   Luck {}", s[2], s[3], s[4], s[5], s[6], s[7]);
-            gfx::text_in(&mut g.canvas, &mut g.text, &line, &gfx::UI, rect(30, y + 92, W - 60, 28), Align::Left, Some(1));
-            gfx::text_in(&mut g.canvas, &mut g.text, &format!("To the next level: {} experience", (crate::state::xp_need(h.level) - h.xp).max(0)), &gfx::SMALL, rect(30, y + 122, W - 60, 24), Align::Left, Some(1));
+            let line = format!("Strength {}    Guard {}    Scrivening {}    Resistance {}", s[2], s[3], s[4], s[5]);
+            gfx::text_in(&mut g.canvas, &mut g.text, &line, &gfx::UI, rect(30, y + 90, W - 60, 28), Align::Left, Some(1));
+            let line = format!("Speed {}    Luck {}    To the next level: {} experience", s[6], s[7], (crate::state::xp_need(h.level) - h.xp).max(0));
+            gfx::text_in(&mut g.canvas, &mut g.text, &line, &gfx::UI, rect(30, y + 120, W - 60, 28), Align::Left, Some(1));
             let name = |id: &Option<String>| id.as_ref().and_then(|i| db.items.get(i)).map_or("(nothing)".to_string(), |i| i.name.clone());
             let c = |s: &String| if s.is_empty() { None } else { Some(s.clone()) };
             let slots = [("Weapon", name(&h.weapon)), ("Armour", name(&h.armor)), ("Charm", name(&c(&h.charms[0]))), ("Charm", name(&c(&h.charms[1])))];

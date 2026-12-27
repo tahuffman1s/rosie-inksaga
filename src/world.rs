@@ -765,6 +765,19 @@ pub fn world(db: &Db, def: &WorldDef) -> Map {
             }
         }
     }
+    // A place on the mainland that no road names gets a track to the nearest one that has.
+    let roaded = |p: &crate::db::Place| !p.roads.is_empty() || places.iter().any(|o| o.roads.contains(&p.id));
+    let island = |p: &crate::db::Place| matches!(def.zones.get(p.page.1 as usize).and_then(|r| r.get(p.page.0 as usize)), Some('i' | 'o'));
+    for p in places.iter().filter(|p| !roaded(p) && !island(p)) {
+        let (x, y) = place_at(p);
+        let near = places.iter().filter(|o| roaded(o) && !island(o)).min_by_key(|o| {
+            let (ox, oy) = place_at(o);
+            (ox - x).abs() + (oy - y).abs()
+        });
+        if let Some(o) = near {
+            road(&mut m, (x, y), place_at(o));
+        }
+    }
     for p in &places {
         let (x, y) = place_at(p);
         m.set(x, y, ':');

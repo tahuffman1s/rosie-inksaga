@@ -596,6 +596,10 @@ impl Battle {
         }
         for (i, f) in self.foes.iter().enumerate() {
             order.push((false, i, f.stat(6)));
+            // A boss acts twice in a round.
+            if f.boss {
+                order.push((false, i, f.stat(6) / 2));
+            }
         }
         for o in &mut order {
             o.2 = o.2 * self.rng.range(85, 115) / 100;
@@ -813,6 +817,77 @@ mod tests {
         }
         let left = b.heroes.iter().map(|h| h.hp * 100 / h.max_hp()).sum::<i32>() / 4;
         (b.outcome, b.round, left)
+    }
+
+    /// A boss against four of its own level who play sensibly: it should be a long fight
+    /// that is usually, not always, won.
+    #[test]
+    fn bosses_are_hard_and_can_be_beaten() {
+        let db = db();
+        for (boss, party) in [("dele_1", 12), ("mother_lacuna", 18), ("forgewyrm", 19), ("lantern_hag", 22), ("the_unfinished", 26), ("margin_warden", 38), ("the_white_thing", 45), ("the_editor", 57)] {
+            let Some(m) = db.monsters.get(boss) else { continue };
+            let (mut won, mut rounds) = (0, 0);
+            for seed in 1..=30 {
+                let mut save = Save::default();
+                for id in ["wren", "corwin", "saffi", "elowen"] {
+                    save.join(&db, id);
+                }
+                let tier = ((party + 4) / 5).clamp(1, 10);
+                for h in &mut save.heroes {
+                    h.level = party;
+                    let def = &db.heroes[&h.id];
+                    h.learn(def);
+                    for cls in &def.classes {
+                        let id = format!("{cls}_{tier}");
+                        match db.items.get(&id).map(|i| i.kind.as_str()) {
+                            Some("weapon") => h.weapon = Some(id),
+                            Some("armor") => h.armor = Some(id),
+                            _ => {}
+                        }
+                    }
+                }
+                save.heal_all(&db);
+                let mut b = Battle::new(&db, &save, &[boss.to_string()], true, 2, seed);
+                while b.outcome == Outcome::Going && b.round < 60 {
+                    let hurt: Vec<usize> = (0..4).filter(|&i| b.heroes[i].alive() && b.heroes[i].hp * 100 < b.heroes[i].max_hp() * 55).collect();
+                    let dead = (0..4).find(|&i| !b.heroes[i].alive());
+                    let orders: Vec<Action> = b
+                        .heroes
+                        .iter()
+                        .map(|h| {
+                            let best = |school: &[&str], kind: &str, all: bool| {
+                                h.skills.iter().filter_map(|(s, _)| db.spells.get(s)).filter(|s| s.kind == kind && s.cost <= h.mp && (school.is_empty() || school.contains(&s.school.as_str())) && (matches!(s.target, Target::Allies | Target::Foes) == all)).max_by_key(|s| s.power).map(|s| s.id.clone())
+                            };
+                            match h.id.as_str() {
+                                "elowen" => {
+                                    if let (Some(d), true) = (dead, h.skills.iter().any(|(s, _)| s == "rekindle") && h.mp >= 18) {
+                                        return Action::Cast { spell: "rekindle".into(), target: d, fair: 0 };
+                                    }
+                                    if hurt.len() >= 2 {
+                                        if let Some(s) = best(&["leaf"], "heal", true) {
+                                            return Action::Cast { spell: s, target: 0, fair: 40 };
+                                        }
+                                    }
+                                    match (hurt.first(), best(&["leaf"], "heal", false)) {
+                                        (Some(t), Some(s)) => Action::Cast { spell: s, target: *t, fair: 40 },
+                                        _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 40 }),
+                                    }
+                                }
+                                _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 40 }),
+                            }
+                        })
+                        .collect();
+                    b.round(&db, &orders);
+                }
+                if b.outcome == Outcome::Won {
+                    won += 1;
+                }
+                rounds += b.round;
+            }
+            eprintln!("{boss} (level {}) against four of level {party}: won {won}/30, {:.1} rounds", m.level, rounds as f32 / 30.0);
+            assert!(won >= 8, "{boss} is beaten only {won} times in 30");
+            assert!(rounds >= 30 * 4, "{boss} falls in {:.1} rounds", rounds as f32 / 30.0);
+        }
     }
 
     #[test]

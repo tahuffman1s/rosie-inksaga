@@ -1425,6 +1425,11 @@ impl Game {
     }
 
     fn paint_view(&mut self) {
+        if self.map.w == 0 {
+            // Before the first page: the Blank.
+            self.canvas.fill_rect(VIEW, 255);
+            return;
+        }
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
         let inv = false;
         let ground = self.tile_sprite('.', 0, 0);
