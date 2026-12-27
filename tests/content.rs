@@ -82,3 +82,72 @@ fn a_fight_by_hand_and_by_glyph() {
     assert!(h.load_save());
     assert_eq!(h.save.heroes[0].id, "wren");
 }
+
+/// Tapping a thing one cannot stand on (a lamp, a well) walks the company up to it, onto
+/// the tile where something happens; and tapping it again from there does that thing.
+#[test]
+fn a_lamp_can_be_tapped() {
+    let (db, sprites, _) = load();
+    let mut g = Game::new(db.clone(), sprites, None);
+    g.new_game();
+    for _ in 0..300 {
+        g.paint();
+        match g.mode_name() {
+            "say" | "card" => g.input(Input::Forward),
+            "choice" => g.input(Input::Tap(400, 800)),
+            "namer" => g.input(Input::Tap(412, 888)),
+            _ => break,
+        }
+    }
+    // Read through whatever a place has to say on arrival.
+    fn read_on(g: &mut Game) {
+        for _ in 0..200 {
+            g.paint();
+            match g.mode_name() {
+                "say" | "card" => g.input(Input::Forward),
+                "choice" => g.input(Input::Tap(400, 800)),
+                _ => break,
+            }
+        }
+    }
+    // Every town map: a trigger with a solid tile beside it and open ground two steps off.
+    let mut tried = 0;
+    for map in db.maps.values().filter(|m| m.kind == "town") {
+        g.debug_go(&map.id, "0,0");
+        read_on(&mut g);
+        if g.mode_name() != "field" || g.map_id() != map.id {
+            continue;
+        }
+        let spots: Vec<(i32, i32)> = g.debug_ents().into_iter().filter(|e| e.2 == "trigger").map(|e| (e.0, e.1)).collect();
+        for (tx, ty) in spots {
+            // A solid tile north of the trigger, and room to stand two tiles south of it.
+            let (solid, start) = ((tx, ty - 1), (tx, ty + 2));
+            let page = |p: (i32, i32)| (p.0.div_euclid(17), p.1.div_euclid(15));
+            let walk = |c: char| matches!(c, '.' | ',' | ':' | '_');
+            if !matches!(g.debug_tile(solid.0, solid.1), 'l' | 'w' | '#' | 's') || !walk(g.debug_tile(start.0, start.1)) || !walk(g.debug_tile(tx, ty + 1)) || page(solid) != page(start) {
+                continue;
+            }
+            if g.debug_ents().iter().any(|e| (e.0, e.1) == start || (e.0, e.1) == (tx, ty + 1) || (e.0, e.1) == solid) {
+                continue;
+            }
+            g.debug_go(&map.id, &format!("{},{}", start.0, start.1));
+            read_on(&mut g);
+            if g.mode_name() != "field" || g.pos() != start {
+                continue;
+            }
+            g.paint();
+            let (px, py) = (4 + (solid.0 - page(solid).0 * 17) * 48 + 24, 44 + (solid.1 - page(solid).1 * 15) * 48 + 24);
+            g.input(Input::Tap(px, py));
+            for _ in 0..12 {
+                g.input(Input::Tick);
+            }
+            assert!(g.pos() == (tx, ty) || g.mode_name() != "field" || g.map_id() != map.id, "{}: tapping the thing at {solid:?} from {start:?} left the company at {:?}", map.id, g.pos());
+            tried += 1;
+            break;
+        }
+        if tried >= 3 {
+            break;
+        }
+    }
+    assert!(tried >= 1, "no town has a trigger in front of a solid thing to try this on");
+}

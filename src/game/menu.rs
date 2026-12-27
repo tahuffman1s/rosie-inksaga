@@ -512,7 +512,6 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::STORY_I, rect(60, 850, W - 120, 70), Align::Center, Some(2));
             gfx::text_in(&mut g.canvas, &mut g.text, "A stroke across a foe strikes it; a glyph drawn over it casts, larger for the greater spell. Scribble over a wall to take a rubbing. At a thin place, turn the reader over.", &gfx::SMALL, rect(60, 940, W - 120, 80), Align::Center, None);
         }
-        _ => {}
     }
 }
 

@@ -520,7 +520,7 @@ pub fn dungeon(d: &DungeonDef, n: i32) -> Map {
     };
     // What guards the end: the first trigger or npc of the floor, if the floor has one.
     let guard = things.iter().position(|e| matches!(e.kind, EntKind::Trigger { .. } | EntKind::Npc(_)));
-    let mut place = |m: &mut Map, e: &EntDef, at: (i32, i32)| {
+    let place = |m: &mut Map, e: &EntDef, at: (i32, i32)| {
         let nth = m.ents.iter().filter(|x| x.sym == e.sym).count();
         m.ents.push(Ent { sym: e.sym, x: at.0, y: at.1, kind: e.kind.clone(), cond: e.cond.clone(), nth });
     };

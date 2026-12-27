@@ -37,7 +37,7 @@ most one raw section (`script:` or `grid:`), and it comes last.
 name = Hobb Tanner
 sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l
 face = face.hesper             # optional portrait; most people have none
-move = wander                  # optional: strolls a little. Default: stands
+move = wander                  # optional: strolls a step now and then over open ground near where they stand. Default: stands
 script:
   brf_innkeeper: Welcome to the Speckled Hen. Mind the step. Everyone minds the step.
   choice
@@ -146,6 +146,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `battle quillboar quillboar blot` | a fight with one to six monsters. Then test `won` |
 | `battle dele_1 noflee` | a fight one cannot run from |
 | `battle isolde_1 noflee nolose` | losing does not end the game; the script goes on with `won` 0 |
+| `battle isolde_1 noflee nolose alone corwin` | a duel: that hero fights by themselves (if they have joined; else the company does), and the foe is cut down to one fighter's measure |
 | `shop brf_general` | open a shop |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
 | `heal` | heal everyone, free |
@@ -157,7 +158,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `tile map_id B %` | change the tile at a symbol or x,y for good (here: to a blank stain) |
 | `run script_id` | run a `[script]`, then go on |
 | `title "Quire One" "The King's Peace"` | a chapter card |
-| `fx flash` | an effect: `flash shake dark light blank page` |
+| `fx flash` | an effect. `flash`: the panel flashes clean and the lamp leaps (lightning). `dark`: the view goes black, and the lamp low, until `fx light`, a change of map or the end of the script. `shake`, `blank`, `page`: the whole panel is redrawn at once, which on e-ink is a visible jolt |
 | `time 60` | pass game time, in minutes |
 | `name wren` | let the player name the hero |
 | `party` | open the party chooser (who walks, who waits) |

@@ -133,7 +133,12 @@ impl Ctx<'_> {
                     }
                     self.used_quests.insert(q);
                 }
-                Stmt::Battle { mons, .. } => {
+                Stmt::Battle { mons, alone, .. } => {
+                    if let Some(h) = &alone {
+                        if !self.db.heroes.contains_key(h) {
+                            self.err(at, format!("battle alone: no hero {h:?}"));
+                        }
+                    }
                     for m in mons {
                         if !self.db.monsters.contains_key(&m) {
                             self.err(at, format!("no monster {m:?}"));

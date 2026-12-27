@@ -43,12 +43,14 @@ pub(crate) struct Fight {
     ticks: i32,
     scripted: bool,
     nolose: bool,
+    /// Lightning was shown: the lamp may flare.
+    flare: bool,
 }
 
 impl Fight {
     #[allow(clippy::too_many_arguments)]
-    pub fn new(db: &Db, save: &Save, mons: &[String], noflee: bool, nolose: bool, scripted: bool, moon: i32, seed: u64) -> Fight {
-        let b = Battle::new(db, save, mons, noflee, moon, seed);
+    pub fn new(db: &Db, save: &Save, mons: &[String], noflee: bool, nolose: bool, scripted: bool, moon: i32, seed: u64, alone: Option<&str>) -> Fight {
+        let b = Battle::with(db, save, mons, noflee, moon, seed, alone);
         let names: Vec<String> = b.foes.iter().map(|f| f.name.clone()).collect();
         let msg = match names.len() {
             0 => "Nothing is here.".to_string(),
@@ -70,6 +72,7 @@ impl Fight {
             ticks: 0,
             scripted,
             nolose,
+            flare: false,
             b,
         };
         f.cur = f.next_hero(0).unwrap_or(0);
@@ -102,6 +105,11 @@ impl Fight {
     }
 
     fn give(&mut self, db: &Db, a: Action) {
+        if !self.b.allowed(&a) {
+            self.msg = "That word has been struck from the page.".into();
+            self.sub = Sub::None;
+            return;
+        }
         self.orders[self.cur] = Some(a);
         self.sub = Sub::None;
         match self.next_hero(self.cur + 1) {
@@ -118,6 +126,9 @@ impl Fight {
         if let (Some((hero, i)), Some(a)) = (s.who, s.amount) {
             let (shown, max) = if hero { (&mut self.shown_h[i], self.b.heroes[i].max_hp()) } else { (&mut self.shown_f[i], self.b.foes[i].max_hp()) };
             *shown = (*shown - a).clamp(0, max);
+        }
+        if s.fx == "storm" {
+            self.flare = true;
         }
         if s.fx == "fall" {
             if let Some((false, i)) = s.who {
@@ -174,6 +185,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     let db = g.db.clone();
     g.touch(Dirty::Some);
     let mut done: Option<(bool, bool)> = None;
+    f.flare = false;
     match &mut f.phase {
         Phase::Playing => {
             let go = match input {
@@ -237,6 +249,9 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             }
         }
         Phase::Orders => orders_input(g, &mut f, input, hit),
+    }
+    if f.flare {
+        g.flare = true;
     }
     match done {
         Some((won, lost)) => g.end_fight(won, lost, f.scripted, f.nolose),
@@ -326,12 +341,14 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                             Action::Flee => false,
                             _ => true,
                         };
-                        f.orders[i] = Some(if ok { last[i].clone() } else { Action::Attack { target: 0 } });
+                        let again = if ok { last[i].clone() } else { Action::Attack { target: 0 } };
+                        f.orders[i] = Some(if f.b.allowed(&again) { again } else { Action::Rewrite });
                     }
                 }
                 f.start_round(&db);
             } else if f.sub == Sub::None {
-                f.give(&db, Action::Attack { target: 0 });
+                let a = Action::Attack { target: 0 };
+                f.give(&db, if f.b.allowed(&a) { a } else { Action::Rewrite });
             }
         }
         (_, Some(id)) if (300..310).contains(&id) => {
@@ -351,6 +368,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                 _ => {}
             }
         }
+        (_, Some(345)) => f.give(&db, Action::Rewrite),
         (_, Some(340)) => f.sub = Sub::PickFoe(Action::Attack { target: 0 }),
         (_, Some(341)) => f.sub = Sub::Skills(0),
         (_, Some(342)) => f.sub = Sub::Items(0),
@@ -373,7 +391,14 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                     }
                 }
                 Sub::Items(page) => {
-                    if let Some((item, _)) = battle_items(g).get(page * 5 + row) {
+                    if let Some((item, have)) = battle_items(g).get(page * 5 + row) {
+                        // What others have been told to use this round is spoken for.
+                        let taken = f.orders.iter().flatten().filter(|o| matches!(o, Action::Item { item: i, .. } if i == item)).count() as i32;
+                        if taken >= *have {
+                            f.msg = "The last of those is spoken for this round.".into();
+                            f.sub = Sub::None;
+                            return;
+                        }
                         let cast_on_foe = db.items.get(item).and_then(|i| i.use_.as_ref()).is_some_and(|(v, a)| v == "cast" && db.spells.get(a).is_some_and(|s| matches!(s.target, Target::Foe | Target::Foes)));
                         let a = Action::Item { item: item.clone(), target: 0 };
                         if cast_on_foe {
@@ -407,6 +432,7 @@ fn order_word(db: &Db, f: &Fight, a: &Action) -> String {
         Action::Item { item, .. } => db.items.get(item).map_or(item.clone(), |s| s.name.clone()),
         Action::Guard => "Guard".into(),
         Action::Flee => "Run".into(),
+        Action::Rewrite => "Rewrite".into(),
     }
 }
 
@@ -535,9 +561,19 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let bx = PANEL.x + 596;
     if matches!(f.phase, Phase::Orders) {
         let picking = !matches!(f.sub, Sub::None);
-        for (i, (label, id)) in [("Strike", 340u32), ("Skills", 341), ("Satchel", 342), ("Guard", 343), ("Run", 344)].into_iter().enumerate() {
-            let dim = id == 344 && f.b.noflee;
-            g.button(rect(bx, PANEL.y + 14 + i as i32 * 73, 204, 64), label, id, picking && id == 340 && matches!(f.sub, Sub::PickFoe(Action::Attack { .. })), dim);
+        // Run, Guard, Satchel, Strike, Skills: the order the Editor strikes them in.
+        let gone = |id: u32| f.b.struck >= [4usize, 5, 3, 2, 1][(id - 340) as usize];
+        if f.b.struck >= crate::battle::STRIKES.len() {
+            g.button(rect(bx, PANEL.y + 120, 204, 110), "Rewrite", 345, true, false);
+        } else {
+            for (i, (label, id)) in [("Strike", 340u32), ("Skills", 341), ("Satchel", 342), ("Guard", 343), ("Run", 344)].into_iter().enumerate() {
+                let dim = (id == 344 && f.b.noflee) || gone(id);
+                let r = rect(bx, PANEL.y + 14 + i as i32 * 73, 204, 64);
+                g.button(r, label, id, picking && id == 340 && matches!(f.sub, Sub::PickFoe(Action::Attack { .. })), dim);
+                if gone(id) {
+                    g.canvas.fill_rect(rect(r.x + 30, r.y + 31, 144, 3), 0);
+                }
+            }
         }
     } else {
         gfx::text_in(&mut g.canvas, &mut g.text, "Tap, or press the page key, to read on.", &gfx::SMALL, rect(bx, PANEL.y + 150, 204, 80), Align::Center, None);

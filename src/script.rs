@@ -42,7 +42,8 @@ pub enum Stmt {
     Join(String),
     Leave(String),
     Quest(String, i32),
-    Battle { mons: Vec<String>, noflee: bool, nolose: bool },
+    /// `alone`: one hero fights it by themselves (a duel), if they are of the company.
+    Battle { mons: Vec<String>, noflee: bool, nolose: bool, alone: Option<String> },
     Shop(String),
     Inn(i32),
     Warp { map: String, to: String },
@@ -368,8 +369,14 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "battle" => {
             let mut mons = Vec::new();
             let (mut noflee, mut nolose) = (false, false);
-            for x in &w {
+            let mut alone = None;
+            let mut it = w.iter();
+            while let Some(x) = it.next() {
                 match x.as_str() {
+                    "alone" => match it.next() {
+                        Some(h) if ident(h) => alone = Some(h.clone()),
+                        _ => return Err("`battle ... alone` needs a hero".into()),
+                    },
                     "noflee" => noflee = true,
                     "nolose" => nolose = true,
                     m if ident(m) => mons.push(m.to_string()),
@@ -379,7 +386,7 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
             if mons.is_empty() || mons.len() > 6 {
                 return Err("`battle` needs one to six monsters".into());
             }
-            Stmt::Battle { mons, noflee, nolose }
+            Stmt::Battle { mons, noflee, nolose, alone }
         }
         "shop" => Stmt::Shop(id(0, "a shop")?),
         "inn" => Stmt::Inn(int(0, None)?),

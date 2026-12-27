@@ -70,6 +70,10 @@ pub enum Action {
     Item { item: String, target: usize },
     Guard,
     Flee,
+    /// The one thing left when every other order has been struck from the page: the
+    /// lamplighter takes the sentence back; anyone else stands with them (and calls
+    /// them back if they have fallen).
+    Rewrite,
 }
 
 /// One thing that happened, for the screen to show.
@@ -101,7 +105,13 @@ pub struct Battle {
     pub outcome: Outcome,
     /// Things stolen during the fight.
     pub loot: Vec<String>,
+    /// How many orders the Editor has struck from the page: Run, Guard, the Satchel,
+    /// Strike, Skills, in that order.
+    pub struck: usize,
 }
+
+/// The orders the Editor strikes, in the order he strikes them.
+pub const STRIKES: [&str; 5] = ["Run", "Guard", "Satchel", "Strike", "Skills"];
 
 fn status_rounds(s: &str) -> i32 {
     match s {
@@ -135,8 +145,19 @@ fn status_word(s: &str) -> &'static str {
 
 impl Battle {
     pub fn new(db: &Db, save: &Save, mons: &[String], noflee: bool, moon: i32, seed: u64) -> Battle {
+        Battle::with(db, save, mons, noflee, moon, seed, None)
+    }
+
+    /// `alone`: a duel. That hero fights by themselves, and the foe holds back: it is
+    /// one against one, not one against a company's worth.
+    pub fn with(db: &Db, save: &Save, mons: &[String], noflee: bool, moon: i32, seed: u64, alone: Option<&str>) -> Battle {
         let mut heroes = Vec::new();
-        for h in save.active() {
+        let duel = alone.and_then(|id| save.hero(id));
+        let who: Vec<&crate::state::Hero> = match duel {
+            Some(h) => vec![h],
+            None => save.active(),
+        };
+        for h in who {
             let stats = h.stats(db);
             let weapon = h.weapon.as_ref().and_then(|w| db.items.get(w));
             heroes.push(Fighter {
@@ -171,7 +192,12 @@ impl Battle {
             // A foe far below the company is a little stronger than written.
             let up = (party_level - m.level - 2).clamp(0, if m.boss { 8 } else { 6 });
             let (a, b) = (monster_stats(m.level, &m.role, m.boss), monster_stats(m.level + up, &m.role, m.boss));
-            let scaled: Vec<i32> = (0..8).map(|i| (m.stats[i] as i64 * b[i] as i64 / a[i].max(1) as i64) as i32).collect();
+            let mut scaled: Vec<i32> = (0..8).map(|i| (m.stats[i] as i64 * b[i] as i64 / a[i].max(1) as i64) as i32).collect();
+            if duel.is_some() {
+                scaled[0] = scaled[0] * 42 / 100;
+                scaled[1] = scaled[1] * 85 / 100;
+                scaled[3] = scaled[3] * 85 / 100;
+            }
             let n = names.entry(m.name.clone()).or_insert(0);
             *n += 1;
             let many = mons.iter().filter(|x| db.monsters.get(*x).is_some_and(|o| o.name == m.name)).count() > 1;
@@ -191,7 +217,7 @@ impl Battle {
                 resist: m.resist.clone(),
                 immune: m.immune.clone(),
                 skills: m.skills.clone(),
-                boss: m.boss,
+                boss: m.boss && duel.is_none(),
                 guard: false,
                 scanned: save.seen.contains(&format!("scan.{}", m.id)),
                 stolen: false,
@@ -200,7 +226,20 @@ impl Battle {
                 on_hit: None,
             });
         }
-        Battle { heroes, foes, round: 0, rng: Rng::new(seed | 1), noflee, moon, outcome: Outcome::Going, loot: Vec::new() }
+        Battle { heroes, foes, round: 0, rng: Rng::new(seed | 1), noflee, moon, outcome: Outcome::Going, loot: Vec::new(), struck: 0 }
+    }
+
+    /// May this order still be given, or has it been struck?
+    pub fn allowed(&self, a: &Action) -> bool {
+        let n = match a {
+            Action::Flee => 1,
+            Action::Guard => 2,
+            Action::Item { .. } => 3,
+            Action::Attack { .. } => 4,
+            Action::Cast { .. } => 5,
+            Action::Rewrite => 0,
+        };
+        self.struck < n || n == 0
     }
 
     fn side(&self, hero: bool) -> &Vec<Fighter> {
@@ -622,7 +661,10 @@ impl Battle {
                 steps.push(Step { text: format!("{} cannot move.", f.name), who: Some(me), ..Default::default() });
                 continue;
             }
-            let action = if hero { orders.get(i).cloned().unwrap_or(Action::Guard) } else { self.monster_action(db, i) };
+            let mut action = if hero { orders.get(i).cloned().unwrap_or(Action::Guard) } else { self.monster_action(db, i) };
+            if hero && !self.allowed(&action) {
+                action = Action::Rewrite;
+            }
             match action {
                 Action::Attack { target } => self.attack(me, target, &mut steps),
                 Action::Cast { spell, target, fair } => {
@@ -633,6 +675,46 @@ impl Battle {
                 Action::Item { item, target } => self.use_item(db, me, &item, target, &mut steps),
                 Action::Guard => steps.push(Step { text: format!("{} stands guard.", f.name), who: Some(me), ..Default::default() }),
                 Action::Flee => {}
+                Action::Rewrite => {
+                    let wren = self.heroes.iter().position(|h| h.id == "wren");
+                    match (f.id == "wren", wren, db.spells.get("rewrite").cloned()) {
+                        (true, _, Some(mut sp)) => {
+                            // Everyone who stands with the lamplighter is in the stroke;
+                            // and what was struck from the company is written back.
+                            let with = self.heroes.iter().filter(|h| h.alive() && h.id != "wren").count() as i32;
+                            sp.power += sp.power * 3 * with / 4;
+                            for h in &mut self.heroes {
+                                h.status.retain(|(s, _)| matches!(s.as_str(), "regen" | "haste" | "protect" | "shell"));
+                                h.buffs.retain(|(_, p, _)| *p > 0);
+                            }
+                            self.cast(db, me, &sp, 0, 60, true, &mut steps)
+                        }
+                        (false, Some(w), _) if !self.heroes[w].alive() => {
+                            let t = &mut self.heroes[w];
+                            t.hp = (t.max_hp() * 30 / 100).max(1);
+                            t.status.clear();
+                            let name = t.name.clone();
+                            steps.push(Step { text: format!("{} will not let it end there. {name} is called back.", f.name), who: Some((true, w)), amount: Some(-self.heroes[w].hp), fx: "heal".into() });
+                        }
+                        _ => {
+                            // Standing with the lamplighter: a hand on the shoulder
+                            // that steadies them both.
+                            self.get(me).guard = true;
+                            let mine = (self.get(me).max_hp() * 12 / 100).min(self.get(me).max_hp() - self.get(me).hp);
+                            self.get(me).hp += mine;
+                            match wren {
+                                Some(w) => {
+                                    let t = &mut self.heroes[w];
+                                    let h = (t.max_hp() * 22 / 100).min(t.max_hp() - t.hp);
+                                    t.hp += h;
+                                    let lead = t.name.clone();
+                                    steps.push(Step { text: format!("{} stands with {lead}, and {lead} is steadier for it.", f.name), who: Some((true, w)), amount: Some(-h), fx: "heal".into() });
+                                }
+                                None => steps.push(Step { text: format!("{} holds the page.", f.name), who: Some(me), ..Default::default() }),
+                            }
+                        }
+                    }
+                }
             }
             self.check_end();
         }
@@ -700,6 +782,13 @@ impl Battle {
     }
 
     fn end_of_round(&mut self, steps: &mut Vec<Step>) {
+        // The Editor edits the fight itself.
+        if self.struck < STRIKES.len() && self.foes.iter().any(|f| f.id == "the_editor" && f.alive()) {
+            let word = STRIKES[self.struck];
+            self.struck += 1;
+            let text = if self.struck == STRIKES.len() { format!("The Editor strikes \"{word}\" from the page. One word is left on it: Rewrite.") } else { format!("The Editor draws a line through a word. \"{word}\" is struck from the page.") };
+            steps.push(Step { text, fx: "blank".into(), ..Default::default() });
+        }
         for hero in [true, false] {
             for i in 0..self.side(hero).len() {
                 let who = (hero, i);
@@ -888,6 +977,99 @@ mod tests {
             assert!(won >= 8, "{boss} is beaten only {won} times in 30");
             assert!(rounds >= 30 * 4, "{boss} falls in {:.1} rounds", rounds as f32 / 30.0);
         }
+    }
+
+    fn company(db: &Db, ids: &[&str], level: i32) -> Save {
+        let mut save = Save::default();
+        for id in ids {
+            save.join(db, id);
+        }
+        let tier = ((level + 4) / 5).clamp(1, 10);
+        for h in &mut save.heroes {
+            h.level = level;
+            let def = &db.heroes[&h.id];
+            h.learn(def);
+            for cls in &def.classes {
+                let id = format!("{cls}_{tier}");
+                match db.items.get(&id).map(|i| i.kind.as_str()) {
+                    Some("weapon") => h.weapon = Some(id),
+                    Some("armor") => h.armor = Some(id),
+                    _ => {}
+                }
+            }
+        }
+        save.heal_all(db);
+        save
+    }
+
+    /// The Editor strikes an order from the page each round, in a fixed order, until
+    /// only Rewrite is left; and with only Rewrite left the fight can still be won.
+    #[test]
+    fn the_editor_strikes_the_orders_and_rewrite_remains() {
+        let db = db();
+        if !db.monsters.contains_key("the_editor") {
+            return;
+        }
+        let mut won = 0;
+        for seed in 1..=20 {
+            let save = company(&db, &["wren", "corwin", "saffi", "elowen"], 57);
+            let mut b = Battle::new(&db, &save, &["the_editor".to_string()], true, 2, seed);
+            assert!(b.allowed(&Action::Flee) && b.allowed(&Action::Attack { target: 0 }));
+            for round in 1..=5 {
+                // Everyone guards while they may; then the order is turned into Rewrite.
+                b.round(&db, &[Action::Guard, Action::Guard, Action::Guard, Action::Guard]);
+                if b.outcome != Outcome::Going {
+                    break;
+                }
+                assert_eq!(b.struck, round, "one order a round");
+            }
+            if b.outcome == Outcome::Going {
+                assert!(!b.allowed(&Action::Flee) && !b.allowed(&Action::Guard));
+                assert!(!b.allowed(&Action::Item { item: "tincture".into(), target: 0 }));
+                assert!(!b.allowed(&Action::Attack { target: 0 }));
+                assert!(!b.allowed(&Action::Cast { spell: "ember1".into(), target: 0, fair: 0 }));
+                assert!(b.allowed(&Action::Rewrite));
+            }
+            // An order that was struck is not obeyed: it becomes Rewrite.
+            while b.outcome == Outcome::Going && b.round < 80 {
+                let steps = b.round(&db, &[Action::Attack { target: 0 }, Action::Guard, Action::Flee, Action::Rewrite]);
+                assert!(steps.iter().all(|s| !s.text.contains("strikes The") && !s.text.contains("stands guard")), "a struck order was carried out");
+            }
+            if b.outcome == Outcome::Won {
+                won += 1;
+            }
+        }
+        eprintln!("the Editor, with only Rewrite: won {won}/20");
+        assert!(won >= 4, "with only Rewrite left the Editor is beaten {won} times in 20");
+    }
+
+    /// Corwin against Isolde, alone: one against one, and he has a real chance.
+    #[test]
+    fn a_duel_is_one_against_one() {
+        let db = db();
+        if !db.monsters.contains_key("isolde_1") {
+            return;
+        }
+        let mut won = 0;
+        for seed in 1..=30 {
+            let save = company(&db, &["wren", "corwin", "saffi"], 19);
+            let mut b = Battle::with(&db, &save, &["isolde_1".to_string()], true, 2, seed, Some("corwin"));
+            assert_eq!(b.heroes.len(), 1);
+            assert_eq!(b.heroes[0].id, "corwin");
+            while b.outcome == Outcome::Going && b.round < 60 {
+                let h = &b.heroes[0];
+                let a = if h.hp * 3 < h.max_hp() && h.mp >= 9 { Action::Cast { spell: "old_oath".into(), target: 0, fair: 0 } } else { Action::Attack { target: 0 } };
+                b.round(&db, &[a]);
+            }
+            if b.outcome == Outcome::Won {
+                won += 1;
+            }
+        }
+        eprintln!("Corwin against Isolde, alone: won {won}/30");
+        assert!((5..=28).contains(&won), "the duel is won {won} times in 30: it should be a real fight");
+        // Someone who has not joined cannot fight alone: the company fights.
+        let save = company(&db, &["wren", "saffi"], 19);
+        assert_eq!(Battle::with(&db, &save, &["isolde_1".to_string()], true, 2, 1, Some("corwin")).heroes.len(), 2);
     }
 
     #[test]

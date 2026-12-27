@@ -852,7 +852,7 @@ script:
   if party elowen
     elowen: Ser Corwin. I will not sing over you until it is done. But I will stand very near.
   * They salute. It is the same salute, a hair out of time, like two people singing a hymn they learned in the same pew.
-  battle isolde_1 noflee nolose
+  battle isolde_1 noflee nolose alone corwin
   set isolde_duel_1
   if won
     set dph_corwin_won

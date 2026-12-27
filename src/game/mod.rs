@@ -98,6 +98,14 @@ pub struct Game {
     pub upside_down: bool,
     /// Every fight is won at once (the story walker).
     pub auto_win: bool,
+    /// The next fight is this hero's alone.
+    duel: Option<String>,
+    /// The whole view is dark (a script's `fx dark`, until `fx light`).
+    blackout: bool,
+    /// The lamp should flare for a moment (lightning, a flash).
+    pub flare: bool,
+    /// Where the people who stroll began.
+    homes: std::collections::HashMap<usize, (i32, i32)>,
 }
 
 pub(crate) struct Env<'a> {
@@ -231,6 +239,10 @@ impl Game {
             ink: Vec::new(),
             upside_down: false,
             auto_win: false,
+            duel: None,
+            blackout: false,
+            flare: false,
+            homes: std::collections::HashMap::new(),
         };
         g.paint();
         g
@@ -268,6 +280,8 @@ impl Game {
     pub fn darkness(&self) -> i32 {
         if matches!(self.mode, Mode::Title) {
             0
+        } else if self.blackout {
+            2
         } else {
             self.map.dark
         }
@@ -371,6 +385,7 @@ impl Game {
             }
         }
         self.map = m;
+        self.homes.clear();
         self.save.map = id.to_string();
         true
     }
@@ -400,6 +415,7 @@ impl Game {
         self.onward = None;
         self.quiet_steps = 6;
         self.upside_down = self.map.verso && self.save.settings.turn_reader;
+        self.blackout = false;
         self.mark_page();
         // A place that is entered is found.
         if let Some(p) = db.places.values().find(|p| p.map == self.map.id) {
@@ -548,6 +564,11 @@ impl Game {
             _ => self.interact(x, y),
         }
     }
+    /// Something the device has to say (the battery), shown for a few moments.
+    pub fn notice(&mut self, text: &str) {
+        self.toast = Some((text.to_string(), 8));
+        self.touch(Dirty::Some);
+    }
     /// Where on the screen an answer of the choice being shown is.
     pub fn choice_spot(&self, i: usize) -> (i32, i32) {
         self.hits.iter().find(|(_, id)| *id == 100 + i as u32).map_or((400, 800), |(r, _)| (r.x + r.w as i32 / 2, r.y + r.h as i32 / 2))
@@ -566,6 +587,9 @@ impl Game {
             Mode::Ending { n, .. } => Some(n),
             _ => None,
         }
+    }
+    pub fn debug_tile(&self, x: i32, y: i32) -> char {
+        self.map.tile(x, y)
     }
     pub fn pos(&self) -> (i32, i32) {
         (self.save.x, self.save.y)
@@ -628,6 +652,7 @@ impl Game {
             }
             let Some(stmt) = stmt else {
                 self.vm = None;
+                self.blackout = false;
                 if !matches!(self.mode, Mode::Field | Mode::Title | Mode::GameOver | Mode::Ending { .. }) {
                     self.mode = Mode::Field;
                 }
@@ -701,7 +726,8 @@ impl Game {
                         }
                     }
                 }
-                Stmt::Battle { mons, noflee, nolose } => {
+                Stmt::Battle { mons, noflee, nolose, alone } => {
+                    self.duel = alone;
                     self.start_fight(&mons, noflee, nolose, true);
                     return;
                 }
@@ -760,11 +786,22 @@ impl Game {
                     self.touch(Dirty::Full);
                     return;
                 }
-                Stmt::Fx(k) => {
-                    if matches!(k.as_str(), "flash" | "page" | "blank") {
+                Stmt::Fx(k) => match k.as_str() {
+                    "flash" => {
+                        self.flare = true;
                         self.touch(Dirty::Full);
                     }
-                }
+                    "page" | "blank" | "shake" => self.touch(Dirty::Full),
+                    "dark" => {
+                        self.blackout = true;
+                        self.touch(Dirty::Screen);
+                    }
+                    "light" => {
+                        self.blackout = false;
+                        self.touch(Dirty::Screen);
+                    }
+                    _ => {}
+                },
                 Stmt::Tile { map, at, ch } => {
                     let spot = if map == self.map.id { self.map.spot(&at) } else { world::build(&db, &map).and_then(|m| m.spot(&at)) };
                     if let Some((x, y)) = spot {
@@ -829,12 +866,14 @@ impl Game {
             self.save.seen.insert(m.clone());
         }
         if self.auto_win {
+            self.duel = None;
             let xp: i32 = mons.iter().filter_map(|m| db.monsters.get(m)).map(|m| m.stats[6]).sum();
             self.gain_xp(xp);
             self.end_fight(true, false, scripted, nolose);
             return;
         }
-        let f = fight::Fight::new(&db, &self.save, mons, noflee, nolose, scripted, moon, seed);
+        let duel = self.duel.take();
+        let f = fight::Fight::new(&db, &self.save, mons, noflee, nolose, scripted, moon, seed, duel.as_deref());
         self.mode = Mode::Fight(Box::new(f));
         self.path.clear();
         self.goal = None;
@@ -915,10 +954,36 @@ impl Game {
             }
             return;
         }
-        if !self.can_walk(dest.0, dest.1) {
-            // Tapped a wall: walk toward it as far as one can, in a straight line.
-            return;
-        }
+        let dest = if self.can_walk(dest.0, dest.1) {
+            dest
+        } else {
+            // Tapped a lamp, a well, a wall: walk up to it. Of the tiles beside it the
+            // one where something happens when stood on is the one meant; else the nearest.
+            let mut best: Option<((i32, i32), usize)> = None;
+            for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
+                let n = (dest.0 + dx, dest.1 + dy);
+                if !self.can_walk(n.0, n.1) {
+                    continue;
+                }
+                let len = if n == me { Some(0) } else { world::path(&self.map, me, n, &|x, y| !self.can_walk(x, y), 4000).map(|p| p.len()) };
+                let Some(mut len) = len else { continue };
+                if self.map.ents.iter().any(|e| (e.x, e.y) == n && matches!(e.kind, EntKind::Trigger { .. }) && self.ent_live(e)) {
+                    len /= 4;
+                }
+                if best.is_none_or(|(_, l)| len < l) {
+                    best = Some((n, len));
+                }
+            }
+            match best {
+                Some((n, _)) if n != me => n,
+                Some(_) => {
+                    // Standing before it already: what a step there would do, is done.
+                    self.fire_at(me.0, me.1);
+                    return;
+                }
+                None => return,
+            }
+        };
         match world::path(&self.map, me, dest, &|x, y| !self.can_walk(x, y), 6000) {
             Some(p) => {
                 self.path = p.into();
@@ -939,6 +1004,55 @@ impl Game {
                 }
             }
             None => self.goal = None,
+        }
+    }
+
+    /// Run what a step onto this tile sets off, without the step. Was there anything?
+    fn fire_at(&mut self, x: i32, y: i32) -> bool {
+        let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (x, y) && self.ent_live(e)).cloned().collect();
+        for e in here {
+            if let EntKind::Trigger { script, once } = &e.kind {
+                let flag = self.flag_of(&e, 't').trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
+                if *once && self.save.var(&flag) != 0 {
+                    continue;
+                }
+                if *once {
+                    self.save.set(&flag, 1);
+                }
+                if let Some(s) = self.db.clone().scripts.get(script) {
+                    self.run(s.clone());
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
+    /// The people who stroll take a step now and then: only over open ground near where
+    /// they began, so that nobody ends up standing in a doorway.
+    fn stroll(&mut self) {
+        let db = self.db.clone();
+        let me = (self.save.x, self.save.y);
+        for i in 0..self.map.ents.len() {
+            let EntKind::Npc(id) = &self.map.ents[i].kind else { continue };
+            if !db.npcs.get(id).is_some_and(|n| n.wander) || self.save.rand(100) >= 22 {
+                continue;
+            }
+            let (x, y) = (self.map.ents[i].x, self.map.ents[i].y);
+            let home = *self.homes.entry(i).or_insert((x, y));
+            let (dx, dy) = [(1, 0), (-1, 0), (0, 1), (0, -1)][self.save.rand(4) as usize];
+            let (nx, ny) = (x + dx, y + dy);
+            let open_round = (-1..=1).all(|oy| (-1..=1).all(|ox| crate::db::walkable(self.map.tile(nx + ox, ny + oy))));
+            let near_home = (nx - home.0).abs() <= 2 && (ny - home.1).abs() <= 2;
+            let free = (nx, ny) != me && (me.0 - nx).abs() + (me.1 - ny).abs() > 1 && !self.map.ents.iter().any(|e| (e.x, e.y) == (nx, ny));
+            if matches!(self.map.tile(nx, ny), '.' | ',' | '_') && open_round && near_home && free {
+                self.map.ents[i].x = nx;
+                self.map.ents[i].y = ny;
+                // On the page that is shown, it is seen.
+                if nx.div_euclid(PAGE_W) == self.page.0 && ny.div_euclid(PAGE_H) == self.page.1 {
+                    self.touch(Dirty::Quick);
+                }
+            }
         }
     }
 
@@ -974,6 +1088,7 @@ impl Game {
         } else {
             self.touch(Dirty::Quick);
         }
+        self.stroll();
         // What is stepped on.
         let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (nx, ny) && self.ent_live(e)).cloned().collect();
         for e in here {
@@ -1438,6 +1553,10 @@ impl Game {
         if self.map.w == 0 {
             // Before the first page: the Blank.
             self.canvas.fill_rect(VIEW, 255);
+            return;
+        }
+        if self.blackout {
+            self.canvas.fill_rect(VIEW, 0);
             return;
         }
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);

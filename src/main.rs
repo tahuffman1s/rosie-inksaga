@@ -41,6 +41,10 @@ struct App {
     /// The last picture the ordinary refresh was given.
     planned: Vec<u8>,
     started: Instant,
+    /// The low battery has been said once.
+    warned: bool,
+    /// The lamp is flaring (lightning) until then.
+    flare_until: Option<Instant>,
     /// The simulator's clock is its script's, not the wall's: its ticks are counted here.
     sim_ms: u64,
 }
@@ -50,7 +54,18 @@ impl App {
         let p = cx.platform_mut();
         self.game.now_unix = p.clock.unix();
         self.game.utc_offset = p.clock.utc_offset();
-        self.game.battery = p.battery.as_ref().and_then(|b| b.state()).map(|b| b.percent);
+        let battery = p.battery.as_ref().and_then(|b| b.state());
+        self.game.battery = battery.map(|b| b.percent);
+        // The lamp is low: write the tale down while there is light to write by.
+        match battery {
+            Some(b) if b.percent <= 10 && !b.charging && !self.warned => {
+                self.warned = true;
+                self.game.write_save();
+                self.game.notice("The lamp is low. The tale so far is written down.");
+            }
+            Some(b) if b.percent > 15 || b.charging => self.warned = false,
+            _ => {}
+        }
         let now = Instant::now();
         let d = now.duration_since(self.last_play).as_secs();
         if d >= 1 {
@@ -62,7 +77,25 @@ impl App {
 
     /// The lamp: darker in the dark places, if the player wants it so.
     fn lamp(&mut self, cx: &mut Ctx) {
-        let dark = if self.game.save.settings.living_lamp { self.game.darkness() } else { 0 };
+        let living = self.game.save.settings.living_lamp;
+        // Lightning: the lamp leaps for a moment, then is as it was.
+        if std::mem::take(&mut self.game.flare) && living {
+            if let Some(l) = cx.platform_mut().light.as_mut() {
+                let (b, w) = *self.light.get_or_insert_with(|| l.get());
+                if b > 0 {
+                    let _ = l.set(b.saturating_add(35).min(100), w);
+                    self.flare_until = Some(Instant::now() + Duration::from_millis(350));
+                }
+            }
+            return;
+        }
+        if self.flare_until.is_some_and(|t| Instant::now() < t) {
+            return;
+        }
+        if self.flare_until.take().is_some() {
+            self.dimmed = -1;
+        }
+        let dark = if living { self.game.darkness() } else { 0 };
         if dark == self.dimmed {
             return;
         }
@@ -334,6 +367,9 @@ impl RosieApp for App {
     }
 
     fn tick(&mut self, cx: &mut Ctx) -> Option<Msg> {
+        if self.flare_until.is_some() {
+            self.lamp(cx);
+        }
         if cx.env().platform == "sim" {
             self.sim_ms += self.tick_every().map_or(0, |d| d.as_millis() as u64);
         }
@@ -350,7 +386,7 @@ impl RosieApp for App {
     }
 
     fn tick_every(&self) -> Option<Duration> {
-        Some(Duration::from_millis(if self.game.wants_tick() { 140 } else if self.moving.is_some() { 100 } else { 700 }))
+        Some(Duration::from_millis(if self.game.wants_tick() { 140 } else if self.moving.is_some() || self.flare_until.is_some() { 100 } else { 700 }))
     }
 }
 
@@ -363,5 +399,5 @@ fn main() {
     }
     let dir = std::env::var_os("ROSIE_APP_DATA").map(std::path::PathBuf::from);
     let game = Game::new(Rc::new(db), Rc::new(sprites), dir);
-    run(App { game, stroke: Vec::new(), finger: None, light: None, dimmed: 0, rest: None, last_accel: Instant::now(), last_play: Instant::now(), sent: Canvas::new(W as u32, H as u32), moving: None, moved_at: 0, rested: false, clean: vec![255; (W * H) as usize], planned: vec![255; (W * H) as usize], started: Instant::now(), sim_ms: 0 })
+    run(App { game, stroke: Vec::new(), finger: None, light: None, dimmed: 0, rest: None, last_accel: Instant::now(), last_play: Instant::now(), sent: Canvas::new(W as u32, H as u32), moving: None, moved_at: 0, rested: false, clean: vec![255; (W * H) as usize], planned: vec![255; (W * H) as usize], started: Instant::now(), warned: false, flare_until: None, sim_ms: 0 })
 }
