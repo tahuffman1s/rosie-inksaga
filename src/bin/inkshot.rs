@@ -16,6 +16,7 @@
 //! dots FILE.pgm           write it as the panel shows it, in dots
 //! shop ID | deed | emote WHAT | law WHAT | sneak | wanted HOLD GOLD | steal ITEM N     the law: the panel for who is nearest
 //! heart ID KNOW LOVE       how well one knows somebody; heart ID WHAT: talk, feast, gift, dance ...
+//! run SCRIPT | talk NPC | until TEXT       read on until that is said (fights are won, spells go well) | beats N
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -56,6 +57,7 @@ fn main() {
             Some("go") => g.debug_go(w[1], w.get(2).copied().unwrap_or("A")),
             Some("fight") => g.debug_fight(&w[1..].iter().map(|s| s.to_string()).collect::<Vec<_>>()),
             Some("run") => g.debug_run(w[1]),
+            Some("talk") => g.debug_talk(w[1]),
             Some("sky") => {
                 use inksaga::game::sky::Weather;
                 g.forced = Some((n(1), match w.get(2).copied() { Some("rain") => Weather::Rain, Some("snow") => Weather::Snow, Some("fog") => Weather::Fog, _ => Weather::Clear }));
@@ -107,6 +109,8 @@ fn main() {
                     match g.mode_name() {
                         "choice" => g.input(Input::Tap(400, 830)),
                         "scene" => g.input(Input::Tick),
+                        "fight" => g.debug_won(),
+                        "trace" => g.debug_trace(100),
                         _ => g.input(Input::Forward),
                     }
                     g.now_ms += 200;

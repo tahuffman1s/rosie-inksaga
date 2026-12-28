@@ -25,6 +25,7 @@ struct Ctx<'a> {
     read: BTreeMap<String, String>,
     written: BTreeSet<String>,
     used_npcs: BTreeSet<String>,
+    pictures: BTreeSet<String>,
     used_quests: BTreeSet<String>,
     /// Every stage that something moves a quest to.
     stages: BTreeSet<(String, i32)>,
@@ -178,7 +179,15 @@ impl Ctx<'_> {
                 }
                 Stmt::Pick(_) => {}
                 Stmt::Scene(w) => {
-                    if let Some(who) = w.strip_prefix("erase who ") {
+                    let (who, picture) = crate::game::scene::more::names(&w);
+                    for n in who {
+                        if !self.db.npcs.contains_key(n) {
+                            self.err(at, format!("scene: no person [npc {n}]"));
+                        }
+                        self.used_npcs.insert(n.to_string());
+                    }
+                    self.pictures.extend(picture.map(|p| p.to_string()));
+                    if let Some(who) = w.strip_prefix("erase who ").or_else(|| w.strip_prefix("fade ")) {
                         self.written.insert(format!("gone.{}", who.split(' ').next().unwrap_or(who)));
                     }
                 }
@@ -324,14 +333,15 @@ impl Ctx<'_> {
                     }
                     self.used_scripts.insert(script.clone());
                 }
-                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) | EntKind::Thing(_) => {}
+                EntKind::Thing(t) => self.pictures.extend(crate::game::scene::more::prop(t).map(|p| p.0.to_string())),
+                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
             }
         }
     }
 }
 
 pub fn check(db: &Db, sprites: &Sprites) -> Report {
-    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), used_quests: BTreeSet::new(), stages: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), maps: BTreeMap::new() };
+    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), pictures: BTreeSet::new(), used_quests: BTreeSet::new(), stages: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), maps: BTreeMap::new() };
     let at_of = |kind: &str, id: &str| db.origin.get(&format!("{kind} {id}")).cloned().unwrap_or_else(|| format!("[{kind} {id}]"));
 
     for h in db.heroes.values() {
@@ -717,6 +727,9 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             }
         }
     }
+    for p in std::mem::take(&mut cx.pictures) {
+        cx.sprite(sprites, &p);
+    }
     for (at, what) in crate::game::heart::faults(db) {
         cx.err(&at, what);
     }
@@ -725,7 +738,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     }
     // What is defined and never used; what is read and never set.
     for id in db.npcs.keys() {
-        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !script_speaker(db, id) {
+        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("party_") && !script_speaker(db, id) {
             cx.warn(&at_of("npc", id), "stands on no map and speaks in no script".into());
         }
     }

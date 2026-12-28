@@ -173,6 +173,14 @@ impl Cell {
         Cell { shape, stands: None, run: None, prop: None }
     }
 
+    /// Another picture for each of its own.
+    pub fn each(&mut self, other: &mut dyn FnMut(&Rc<Sprite>) -> Rc<Sprite>) {
+        self.blur(0, &mut |s, _| other(s));
+        if let Some(p) = &mut self.prop {
+            [&mut p.front, &mut p.side, &mut p.top].into_iter().for_each(|s| *s = other(s));
+        }
+    }
+
     /// Out of focus.
     fn blur(&mut self, n: i32, soften: &mut dyn FnMut(&Rc<Sprite>, i32) -> Rc<Sprite>) {
         let mut soft = |s: &mut Rc<Sprite>| *s = soften(s, n);

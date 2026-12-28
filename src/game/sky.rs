@@ -106,7 +106,7 @@ impl Game {
 
     /// Under the open sky, on our side of the world.
     pub(crate) fn outdoors(&self) -> bool {
-        self.map.w > 0 && self.map.dark == 0 && !self.map.verso && !self.indoors()
+        self.map.w > 0 && self.map.dark == 0 && !self.map.verso && !self.indoors() && !self.drawn()
     }
 
     /// How light it is where the party is, without lamps (0..1).
@@ -124,6 +124,9 @@ impl Game {
     }
 
     pub fn weather(&self) -> Weather {
+        if let Some(w) = self.staged.more.sky {
+            return w;
+        }
         if !self.outdoors() || !self.save.settings.weather {
             return Weather::Clear;
         }

@@ -164,6 +164,15 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
 | `scene look 20,4` | the page of that place is shown until the script ends |
+| `scene friends 6,8 10,8 8,9`, `scene friends in` | those who go with the leader (at most three) step out and stand there; they come back (`[npc party_corwin]` and so on) |
+| `scene come A 6,4 B 8,4` | several at once; whom the map has too, but whose `if` does not hold, stays away |
+| `scene fade NPC`, `scene kneel NPC` | wiped off like `erase who`, but nothing is left lying there (`gone.NPC` too); on their knees until `rise` |
+| `scene emerge NPC 8,5`, `scene sink NPC` | up out of the ground there; down into it and away |
+| `scene put mon.wyrmling 8,3 2.5 down`, `scene take mon.wyrmling` | any sprite stands there, so many tiles large (`down`: lies on its side); one can walk through it. Always there: `P = prop icon.crown 0.8 if ..` on the map |
+| `scene lay MAP 3,4 6x2 .` | these tiles become that, from the left, for good |
+| `scene sky rain` (`snow` `fog` `clear`) | what falls, until the map is entered again |
+| `scene colour` | a map with `white = 1` gets its colours, from the left |
+| `~2,-1` for a place in any `scene` | so far from the leader, or as near to that as one can stand: for generated floors |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |
@@ -324,6 +333,7 @@ world = brindleford         # the place on the world map one comes out at when w
 encounters = -              # an [encounters] id, or - for none
 level = 4
 dark = 0                    # 0 daylight, 1 dim (lamp radius 4), 2 black (lamp radius 2)
+white = 1                   # optional: drawn as nobody has coloured it in; or only `3,4 5x3 ..`. What `tile` puts there has its colours. People: `white = 1` in the [npc]
 floor = .                   # the tile under people and things (default .)
 enter = brf_first_visit     # optional script run each time the map is entered
 A = mark                                  # where the world map's place arrives (entry = A)
@@ -334,6 +344,7 @@ E = chest tincture 2
 F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
 G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time;
                                           # touch: it belongs to a thing beside it, and passing by does nothing)
+J = prop icon.crown 0.8                   # a picture of that size, nothing to bump into
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 grid:

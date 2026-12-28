@@ -10,7 +10,9 @@
 //! away at once. `scene fall NPC`: down, and there they lie. `scene rise NPC`. `scene face NPC 12,4`
 //! (or `hero`): to look there. `scene shake`. `scene water MAP 3,4 6x2`: it runs in from the left.
 //! `scene lamps off` (or `on`): every lamp and window of the map. `scene look 20,4`: that page is
-//! shown until the script ends. `scene wait 6`: so many beats.
+//! shown until the script ends. `scene wait 6`: so many beats. The rest: `scene/more.rs`.
+
+pub mod more;
 
 use super::stage::{Act, Actor};
 use super::{diorama, facing, hash, Dirty, Game, Input, Mode, FOOT, PAGE_H, PAGE_W, PANEL, PERSON, VIEW};
@@ -40,6 +42,7 @@ enum What {
     /// Column by column.
     Water(Vec<Vec<(i32, i32)>>),
     Wait(i32),
+    More(more::More),
 }
 
 /// What of a scene lasts until the map is entered anew.
@@ -56,10 +59,11 @@ pub(crate) struct Staged {
     pub jolt: i32,
     /// The page that is shown is not the one the leader is on.
     pub looks: bool,
+    pub more: more::Set,
 }
 
 /// Someone who lies on the ground: their picture on its side, in the lower half of its tile.
-fn laid(s: &Sprite) -> Rc<Sprite> {
+pub(super) fn laid(s: &Sprite) -> Rc<Sprite> {
     let (w, h) = (s.w, s.h);
     let mut px = vec![CLEAR; s.px.len()];
     for y in 0..h {
@@ -90,7 +94,7 @@ pub(crate) struct Scene {
 }
 
 fn pair(s: &str, by: char) -> Option<(i32, i32)> {
-    let (a, b) = s.split_once(by)?;
+    let (a, b) = s.strip_prefix('~').unwrap_or(s).split_once(by)?;
     Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
 }
 
@@ -106,15 +110,17 @@ pub fn fits(w: &[&str]) -> bool {
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
-        _ => false,
+        w => more::fits(w),
     }
 }
 
 impl Game {
     pub(crate) fn scene(&mut self, what: &str) {
+        let what = self.absolute(what);
         let w: Vec<&str> = what.split_whitespace().collect();
         let quill = w.last() == Some(&"quill");
         match w.as_slice() {
+            w if more::fits(w) => self.scene_more(w),
             ["erase", "who", id, ..] => {
                 let Some(i) = self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e)) else {
                     self.save.set(&format!("gone.{id}"), 1);
@@ -195,6 +201,7 @@ impl Game {
             }
             ["rise", id] => {
                 self.staged.fallen.remove(*id);
+                self.more_rise(id);
                 self.touch(Dirty::Some);
             }
             ["face", id, at] => {
@@ -257,12 +264,13 @@ impl Game {
 
     /// Someone who has fallen: how they lie there.
     pub(crate) fn staged_look(&self, id: &str, s: &Rc<Sprite>) -> Option<Rc<Sprite>> {
-        self.staged.fallen.contains(id).then(|| laid(s))
+        if self.staged.fallen.contains(id) { Some(laid(s)) } else { self.more_look(id, s) }
     }
 
     /// Another map, or this one anew.
     pub(crate) fn strike(&mut self) {
         self.staged = Staged::default();
+        self.more_set();
     }
 
     /// The script is through: the view is back where the leader is.
@@ -275,7 +283,7 @@ impl Game {
 
     /// The way for somebody from here to there, past all who stand about.
     fn way_of(&self, from: (i32, i32), to: (i32, i32), who: Option<usize>) -> Option<VecDeque<(i32, i32)>> {
-        let taken: BTreeSet<(i32, i32)> = self.map.ents.iter().enumerate().filter(|(i, e)| Some(*i) != who && !matches!(e.kind, EntKind::Warp { .. } | EntKind::Mark | EntKind::Trigger { .. } | EntKind::Rub { .. } | EntKind::Secret(_)) && self.ent_live(e)).map(|(_, e)| (e.x, e.y)).chain(who.map(|_| (self.save.x, self.save.y))).collect();
+        let taken: BTreeSet<(i32, i32)> = self.map.ents.iter().enumerate().filter(|(i, e)| Some(*i) != who && !matches!(e.kind, EntKind::Warp { .. } | EntKind::Mark | EntKind::Trigger { .. } | EntKind::Rub { .. } | EntKind::Secret(_)) && !super::airy(&e.kind) && self.ent_live(e)).map(|(_, e)| (e.x, e.y)).chain(who.map(|_| (self.save.x, self.save.y))).collect();
         world::path(&self.map, from, to, &|x, y| (x, y) != to && taken.contains(&(x, y)) || !crate::db::walkable(self.map.tile(x, y)), 4000).map(VecDeque::from)
     }
 
@@ -341,6 +349,9 @@ impl Game {
                     self.save.set(&format!("gone.{id}"), 1);
                     self.hide(id);
                 }
+                if std::mem::take(&mut self.staged.more.bare) {
+                    return;
+                }
                 self.map.ents.push(Ent { sym: char::from_u32(SYM + 64).unwrap_or('?'), x: e.x, y: e.y, kind: EntKind::Thing("lantern".into()), cond: None, nth: 0 });
             }
             _ => {}
@@ -373,7 +384,7 @@ impl Game {
 
     /// What the light of the place depends on besides the hour.
     pub(crate) fn odd_key(&self) -> usize {
-        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize + self.staged.more.colour as usize * 1000
     }
 }
 
@@ -443,6 +454,7 @@ pub(crate) fn input(g: &mut Game, input: Input) {
             cols.len() as i32 + 1
         }
         What::Wait(n) => *n,
+        What::More(m) => g.more_beat(m, &mut s.k),
         What::Fire(spots) => {
             if let Some(&(x, y)) = spots.get(s.k as usize) {
                 let sym = char::from_u32(SYM + s.k as u32).unwrap_or('?');

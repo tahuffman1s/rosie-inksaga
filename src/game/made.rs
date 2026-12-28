@@ -19,6 +19,7 @@ enum How {
     Cut(usize),
     Soft(i32),
     Lit,
+    White,
     /// Only its right half, or its left.
     Half(bool),
 }
@@ -71,6 +72,9 @@ impl Made {
     }
     pub fn lit(&mut self, s: &Rc<Sprite>) -> Rc<Sprite> {
         self.get(s, How::Lit, None, || lit_window(s))
+    }
+    pub fn white(&mut self, s: &Rc<Sprite>) -> Rc<Sprite> {
+        self.get(s, How::White, None, || Rc::new(super::scene::more::whitened(s)))
     }
     pub fn half(&mut self, s: &Rc<Sprite>, right: bool, make: impl FnOnce() -> Rc<Sprite>) -> Rc<Sprite> {
         self.get(s, How::Half(right), None, make)
