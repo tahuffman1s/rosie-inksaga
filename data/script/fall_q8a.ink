@@ -401,7 +401,7 @@ script:
     if party saffi
       saffi: Hesper Lune. Hesper Lune. I said that name every day. I couldn't remember whose it was, but I knew it mattered. And it's you!
       vrs_hesper: Safiya. You said it every day? ... Oh, my dear. Come here. No, don't, I'm all over chalk. Just let me look at you.
-    vrs_hesper: Osric's in the house with the lamps. I can hear him. He wrote to me for years, and I stopped answering. Then I did the very thing he warned me about. How can I knock on his door now?
+    vrs_hesper: Osric's in the house with the lamps. I can hear him. He was right, twenty years ago, and I let them send him away. Then I did the very thing he warned me about. How can I knock on his door now?
     choice
       "He's walked past this bench eleven times."
         vrs_hesper: Has he? With a cup of tea, I suppose. He never did know what to say to me.

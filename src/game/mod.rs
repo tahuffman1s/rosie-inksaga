@@ -14,6 +14,8 @@ mod tests;
 #[cfg(test)]
 mod tests_intro;
 #[cfg(test)]
+mod tests_opening;
+#[cfg(test)]
 mod tests_lock;
 #[cfg(test)]
 mod tests_crime;

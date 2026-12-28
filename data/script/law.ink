@@ -116,7 +116,7 @@ script:
   corwin: They weren't even armed. Did you see that? They weren't armed.
   corwin: I'm not carrying your pack today.
   saffi: You could have taken the purse and gone. That's all you had to do.
-  saffi: I've robbed a lot of people. They all went home afterwards.
+  saffi: Three things. No. One thing. Why?
   elowen: I could have helped them, if you had let me near.
   elowen: What was their name? Does anyone know?
   brakka: I'll have to write that down, you know. It goes on my tags too.

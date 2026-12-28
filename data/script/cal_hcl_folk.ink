@@ -177,7 +177,7 @@ script:
     xp 60
   elif q.hcl_posy == 10
     hcl_maud: Take it to Under-clerk Sprote, in the Long Hall. He's thin, with a long neck. Give it to him yourself and say it's "from an admirer". Then watch his face.
-  elif q.mq01 >= 60 and !pryce_exposed and !aldric_dead
+  elif q.mq01 >= 70 and !pryce_exposed and !aldric_dead
     hcl_maud: You've been up at the Keep, haven't you? You've got dust from King's Hill on your boots.
     hcl_maud: Would you help an old woman? I have a posy for a gentleman in the Long Hall, and my knees can't manage the hill. His name is Under-clerk Sprote. He's expecting it, though he won't be pleased.
     choice

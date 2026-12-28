@@ -9,7 +9,7 @@ script:
     end
   if q.mq01 >= 10 and q.mq01 < 50
     * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side. You have never seen a city this big.
-    * The lamps are lit, even at midday. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
+    * The lamps here are lit day and night. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
     * There is a great well of magic ink somewhere under the streets. You can feel it humming through your boots.
     if party corwin
       corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
