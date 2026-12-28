@@ -274,6 +274,10 @@ fn way_out(g: &mut Game, d: &mut Dice) -> bool {
 fn monkey(seed: u64, scenes: usize, steps: usize, blind: usize) {
     let dir = tempfile::tempdir().unwrap();
     let mut g = game(Some(dir.path().into()));
+    // (In that one Isolde walks along, which she never does.)
+    for f in std::fs::read_dir(dir.path()).unwrap().flatten() {
+        std::fs::remove_file(f.path()).unwrap();
+    }
     let mut d = Dice(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
     let mut story = Story { seed, did: Vec::new() };
     let mut modes: BTreeMap<&'static str, usize> = BTreeMap::new();
