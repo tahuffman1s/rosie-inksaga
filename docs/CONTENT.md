@@ -157,6 +157,13 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
 | `scene erase MAP 24,5 2x2 quill` | these tiles are wiped off the page while one looks on, by a quill or (without that word) by nothing. `scene erase who NPC quill`: a person (`gone.NPC` is then 1). `scene fire 18,8 10`: a row of so many flames; `scene out`: they go out |
+| `scene walk NPC 12,4`, `scene hero 12,4` | they walk there, and the script goes on when they are there |
+| `scene come NPC 12,4`, `scene leave NPC`, `scene hide NPC` | in from the nearest door or edge of the page (also somebody who is not on this map); off to it; away at once. Until the map is entered again: for good, use a variable and an `if` on the map |
+| `scene fall NPC`, `scene rise NPC`, `scene face NPC 12,4` | goes down and lies there; gets up; turns to look there (`hero` too) |
+| `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
+| `scene water MAP 3,4 6x2` | these tiles become water, from the left |
+| `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
+| `scene look 20,4` | the page of that place is shown until the script ends |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |

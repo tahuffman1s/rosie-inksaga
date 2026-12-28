@@ -829,3 +829,60 @@ fn the_night_on_the_green() {
     until(&mut g, 0, "opens out into");
     assert!(g.showing().contains("opens out into") && g.map.kind == "world", "{} on {}", g.showing(), g.map.id);
 }
+
+/// The directions a scene can give, one after the other, and what is left of them.
+#[test]
+fn a_scene_is_played() {
+    let mut g = game(None);
+    g.forced = Some((12, Weather::Clear));
+    g.debug_go("hlm_village", "K");
+    let (x, y) = g.pos();
+    let ent = |g: &Game, id: &str| g.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && g.ent_live(e));
+    let play = |g: &mut Game, what: &str| {
+        assert!(scene::fits(&what.split(' ').collect::<Vec<_>>()), "{what}");
+        g.mode = Mode::Field;
+        g.scene(what);
+        let mut beats = 0;
+        while g.mode_name() == "scene" {
+            g.now_ms += 140;
+            g.input(Input::Tick);
+            g.paint();
+            beats += 1;
+            assert!(beats < 200, "{what} does not end");
+        }
+        beats
+    };
+    // Somebody who is not on this map comes in, is seen to walk, looks round, falls and leaves.
+    assert!(ent(&g, "hcl_saffi").is_none());
+    assert!(play(&mut g, &format!("scene come hcl_saffi {},{}", x + 1, y)[6..].to_string()) > 4);
+    let i = ent(&g, "hcl_saffi").expect("she has come");
+    assert_eq!((g.map.ents[i].x, g.map.ents[i].y), (x + 1, y));
+    play(&mut g, &format!("face hcl_saffi {x},{y}"));
+    assert_eq!(g.facing[&i], 2);
+    assert!(play(&mut g, "shake") > 3 && g.staged.jolt == 0);
+    assert_eq!(play(&mut g, "wait 5"), 5);
+    play(&mut g, "fall hcl_saffi");
+    assert!(g.staged_look("hcl_saffi", &g.sprites.get("char.saffi.d").unwrap().clone()).is_some());
+    play(&mut g, "rise hcl_saffi");
+    assert!(play(&mut g, "leave hcl_saffi") > 4 && ent(&g, "hcl_saffi").is_none());
+    // The leader; one of the village's own; the lamps; another page and back.
+    assert!(play(&mut g, &format!("hero {x},{}", y - 3)) > 3);
+    assert_eq!(g.pos(), (x, y - 3));
+    play(&mut g, "hide hlm_reeve");
+    assert!(ent(&g, "hlm_reeve").is_none());
+    play(&mut g, "lamps off");
+    assert!(g.lamps_out());
+    let page = g.page;
+    play(&mut g, "look 5,5");
+    assert_ne!(g.page, page);
+    g.mode = Mode::Field;
+    g.vm = None;
+    g.step_script();
+    assert_eq!(g.page, page);
+    let n = g.save.tiles.len();
+    assert!(play(&mut g, "water hlm_village 18,6 4x1") > 3);
+    assert_eq!((g.save.tiles.len(), g.map.tile(21, 6)), (n + 4, '~'));
+    // Entered again, the place is as the map has it.
+    g.load_map("hlm_village");
+    assert!(!g.lamps_out() && ent(&g, "hlm_reeve").is_some());
+}

@@ -199,6 +199,8 @@ pub struct Game {
     pub asleep: bool,
     /// Who is on the way from one tile to the next: the leader (`None`), or a thing of
     /// the map by its number. Where from, since when, and how long it takes.
+    /// What the scenes of a tale have made of this place.
+    pub(crate) staged: scene::Staged,
     slides: std::collections::HashMap<Option<usize>, ((i32, i32), u64, u64)>,
     strolled: u64,
     /// Sprites made of others.
@@ -572,6 +574,7 @@ impl Game {
             now_ms: 0,
             stage: Stage::default(),
             asleep: false,
+            staged: Default::default(),
             slides: std::collections::HashMap::new(),
             strolled: 0,
             made: Default::default(),
@@ -883,6 +886,7 @@ impl Game {
             }
         }
         self.map = m;
+        self.strike();
         self.night_over();
         self.homes.clear();
         self.slides.clear();
@@ -964,6 +968,7 @@ impl Game {
         }
         match &e.kind {
             // (Whom the heart has put somewhere is there, whatever the hour.)
+            EntKind::Npc(id) if self.staged_off(e, id) => false,
             EntKind::Npc(id) => !self.gone(id) && self.heart_here(e) && (e.sym == heart::SYM || !self.away(e)),
             EntKind::Secret(id) => self.save.var(&format!("secret.{id}")) == 0,
             _ => true,
@@ -1295,6 +1300,7 @@ impl Game {
                 if !matches!(self.mode, Mode::Field | Mode::Title | Mode::GameOver | Mode::Ending { .. }) {
                     self.mode = Mode::Field;
                 }
+                self.look_back();
                 self.touch(Dirty::Some);
                 if self.in_field() {
                     self.write_save();
@@ -3158,7 +3164,10 @@ impl Game {
         let dio = self.stage.dio.clone();
         for y in 0..self.view().h as i32 {
             let (from, to) = ((y * diorama::VW) as usize, ((VIEW.y + y) * W + VIEW.x) as usize);
-            self.canvas.pixels[to..to + diorama::VW as usize].copy_from_slice(&dio.px[from..from + diorama::VW as usize]);
+            // (Jolted, a little of it is out of the view, and as much is white.)
+            let (w, j) = (diorama::VW as usize, self.staged.jolt);
+            let (l, r) = (j.max(0) as usize, (-j).max(0) as usize);
+            self.canvas.pixels[to + l..to + w - r].copy_from_slice(&dio.px[from + r..from + w - l]);
         }
         if self.map.verso {
             self.canvas.invert_rect(self.view());
@@ -3222,7 +3231,8 @@ impl Game {
     /// Put a picture upright on the page: `at` tiles from its corner, `size` tiles large.
     fn stand(&mut self, spr: Rc<Sprite>, at: (f32, f32), size: f32, how: Blit, act: Act, ghost: bool) {
         let (u, v) = at;
-        let r = self.stage.dio.cam.standing(u, v, size);
+        let mut r = self.stage.dio.cam.standing(u, v, size);
+        r.x += self.staged.jolt;
         let on = On::Upright { size: (r.w as i32, r.h as i32), depth: diorama::depth_at(v) + 1, ghost, shadow: true };
         // Where one walks from, as a place on the screen too.
         let act = match act {
@@ -3317,7 +3327,7 @@ impl Game {
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
                     if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
-                        let (s, act) = if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
+                        let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
                         self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
