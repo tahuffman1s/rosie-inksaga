@@ -88,6 +88,24 @@ pub struct Job {
     pub done: i32,
     pub gold: i32,
     pub text: String,
+    /// The `[work]` it is, what the book calls it, and since what day of the game.
+    #[serde(default)]
+    pub work: String,
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub day: i64,
+    /// What else is paid: experience, and an item.
+    #[serde(default)]
+    pub xp: i32,
+    #[serde(default)]
+    pub item: String,
+    /// How well a thing must be made.
+    #[serde(default)]
+    pub quality: i32,
+    /// Where what is looked for lies, once that was worked out.
+    #[serde(default)]
+    pub at: Option<(i32, i32)>,
 }
 
 fn normal() -> i32 {
@@ -175,6 +193,9 @@ pub struct Save {
     /// Work taken on from the notice boards, or from someone.
     #[serde(default)]
     pub jobs: Vec<Job>,
+    /// What the notice boards remember: work done, tales read, and on what day.
+    #[serde(default)]
+    pub board: BTreeMap<String, i64>,
     /// Moving quietly.
     #[serde(default)]
     pub sneak: bool,

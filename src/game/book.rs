@@ -8,7 +8,9 @@ use crate::db::{Db, Monster};
 use crate::gfx::{self, rect, Blit};
 use rosie_app::rosie_ui::text::Align;
 
-pub(crate) const PAGES: [(&str, &str); 4] = [("Quests", "icon.quest"), ("Monsters", "icon.skull"), ("Fish", "icon.fish"), ("Story", "icon.book")];
+pub(crate) const PAGES: [(&str, &str); 6] = [("Quests", "icon.quest"), ("Monsters", "icon.skull"), ("Fish", "icon.fish"), ("Story", "icon.book"), ("Jobs", "icon.page"), ("Skills", "icon.star")];
+/// Where the button of each stands: two rows of three.
+pub(crate) const PLACES: [(i32, i32); 6] = [(0, 0), (0, 1), (1, 1), (2, 0), (1, 0), (2, 1)];
 
 /// So many beaten, and one knows what hurts them and what they carry.
 const KNOWN: i32 = 3;
@@ -71,7 +73,7 @@ fn country(zone: char) -> &'static str {
 
 const ROWS: usize = 8;
 const ROW_H: i32 = 98;
-const TOP: i32 = 210;
+const TOP: i32 = 276;
 
 pub(crate) fn rows() -> usize {
     ROWS
@@ -101,7 +103,7 @@ pub(crate) fn paint_monsters(g: &mut Game, m: &Menu) {
         g.hit(r, 470 + k as u32);
     }
     if ids.is_empty() {
-        gfx::text_in(&mut g.canvas, &mut g.text, "You have not met any monsters yet.", &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, "You have not met any monsters yet.", &gfx::STORY_I, rect(50, 296, W - 100, 40), Align::Left, Some(1));
     }
     gfx::text_in(&mut g.canvas, &mut g.text, &format!("{} of {}", ids.len(), db.monsters.len()), &gfx::UI_B, rect(320, H - 104, 250, 28), Align::Center, Some(1));
     menu::pager(g, page, pages);
@@ -110,6 +112,7 @@ pub(crate) fn paint_monsters(g: &mut Game, m: &Menu) {
 fn paint_monster(g: &mut Game, mon: &Monster) {
     let db = g.db.clone();
     let n = g.save.beaten.get(&mon.id).copied().unwrap_or(0);
+    page_title(g, "Monsters");
     let known = n >= KNOWN || (mon.boss && n > 0) || g.save.seen.contains(&format!("scan.{}", mon.id));
     // Its picture, on a page of its own.
     let r = rect(50, 214, 330, 330);
@@ -245,6 +248,138 @@ pub(crate) fn paint_story(g: &mut Game, mut y: i32, bottom: i32) {
         gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::STORY, rect(x, y + 42, w, bottom - y - 42), Align::Left, None);
     } else if mains.is_empty() {
         gfx::text_in(&mut g.canvas, &mut g.text, "The story has only just begun.", &gfx::STORY_I, rect(x, y, w, 40), Align::Left, Some(1));
+    }
+}
+
+fn page_title(g: &mut Game, title: &str) {
+    gfx::text_in(&mut g.canvas, &mut g.text, title, &gfx::HEAD, rect(50, 146, W - 100, 44), Align::Center, Some(1));
+}
+
+/// The picture of a kind of work.
+fn job_icon(kind: &str) -> &'static str {
+    match kind {
+        "hunt" => "icon.sword",
+        "bounty" => "icon.skull",
+        "bring" => "icon.loot",
+        "fish" => "icon.fish",
+        "cook" => "icon.food",
+        "smith" => "icon.maul",
+        "letter" => "icon.letter",
+        "cheer" => "icon.talk",
+        _ => "icon.eye",
+    }
+}
+
+/// How far a job is, in few words.
+fn job_state(g: &Game, j: &crate::state::Job) -> String {
+    let n = g.job_done(j);
+    if n >= j.need {
+        "Done".into()
+    } else if j.need > 1 {
+        format!("{n} of {}", j.need)
+    } else {
+        String::new()
+    }
+}
+
+/// The work taken on.
+pub(crate) fn paint_jobs(g: &mut Game, m: &Menu) {
+    let follow = g.save.follow.clone();
+    for (k, j) in g.save.jobs.clone().iter().enumerate() {
+        let r = rect(36, 278 + k as i32 * 154, W - 72, 146);
+        gfx::plate(&mut g.canvas, r, 255, 3);
+        let on = g.save.settings.guide && follow == format!("job:{k}");
+        if on {
+            gfx::frame(&mut g.canvas, rect(r.x + 5, r.y + 5, r.w as i32 - 10, r.h as i32 - 13), 1, 0);
+            g.icon("icon.star", r.x + 22, r.y + 88, 2, Act::Bob { phase: 0, every: 700 });
+        }
+        g.canvas.fill_rect(rect(r.x + 76, r.y + 10, 1, r.h as i32 - 23), 0);
+        g.sprite(job_icon(&j.kind), r.x + 14, r.y + 22, 3, Blit::default());
+        let (x, w) = (r.x + 92, r.w as i32 - 112);
+        let (state, line) = (job_state(g, j), g.job_line(j));
+        gfx::text_in(&mut g.canvas, &mut g.text, &j.title, &gfx::UI_B, rect(x, r.y + 14, w - 130, 30), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, &state, &gfx::UI_B, rect(x + w - 130, r.y + 14, 130, 30), Align::Right, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, &line, &gfx::UI, rect(x, r.y + 50, w, 60), Align::Left, Some(2));
+        let pay = j.gold.to_string();
+        g.sprite("icon.coin", x, r.y + 104, 2, Blit::default());
+        gfx::text_in(&mut g.canvas, &mut g.text, &pay, &gfx::UI_B, rect(x + 40, r.y + 108, 120, 28), Align::Left, Some(1));
+        if let Some(i) = g.db.items.get(&j.item).map(|i| i.name.clone()) {
+            gfx::text_in(&mut g.canvas, &mut g.text, &format!("and {i}"), &gfx::UI, rect(x + 130, r.y + 108, w - 130, 28), Align::Left, Some(1));
+        }
+        g.hit(r, 470 + k as u32);
+    }
+    if g.save.jobs.is_empty() {
+        gfx::text_in(&mut g.canvas, &mut g.text, "Nobody is waiting for anything from you.", &gfx::STORY_I, rect(50, 296, W - 100, 40), Align::Left, Some(1));
+    }
+    gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::SMALL, rect(50, H - 116, 500, 60), Align::Left, Some(2));
+}
+
+/// Which job is open in the book.
+fn job_of(m: &Menu) -> Option<usize> {
+    m.monster.as_ref()?.strip_prefix("job:")?.parse().ok()
+}
+
+/// One of them: the note itself, how far it is, and what to do about it.
+pub(crate) fn paint_job(g: &mut Game, m: &Menu) {
+    let Some((i, j)) = job_of(m).and_then(|i| Some((i, g.save.jobs.get(i)?.clone()))) else { return };
+    page_title(g, "Jobs");
+    super::paper::paint_note(g, &super::jobs::note_of_job(g, &j), rect(110, 206, W - 220, 470), 0);
+    gfx::rule(&mut g.canvas, 50, 726, W - 100);
+    let (state, line) = (job_state(g, &j), g.job_line(&j));
+    gfx::text_in(&mut g.canvas, &mut g.text, &j.title, &gfx::HEAD, rect(56, 752, W - 250, 40), Align::Left, Some(1));
+    gfx::text_in(&mut g.canvas, &mut g.text, &state, &gfx::HEAD, rect(W - 216, 752, 160, 40), Align::Right, Some(1));
+    gfx::text_in(&mut g.canvas, &mut g.text, &line, &gfx::STORY, rect(56, 800, W - 112, 76), Align::Left, Some(2));
+    paint_pay(g, &j, 56, 884);
+    let on = g.save.settings.guide && g.save.follow == format!("job:{i}");
+    g.icon_button(rect(50, 950, 350, 84), Some("icon.star"), if on { "Following" } else { "Follow" }, 460, on, false);
+    g.icon_button(rect(425, 950, 350, 84), Some("icon.x"), if m.note.is_empty() { "Give up" } else { "Really give up?" }, 461, false, false);
+    g.icon_button(rect(50, H - 128, 196, 76), Some("icon.arrow.l"), "Back", 483, false, false);
+}
+
+/// What a job pays, in a line.
+pub(super) fn paint_pay(g: &mut Game, j: &crate::state::Job, mut x: i32, y: i32) {
+    let item = g.db.items.get(&j.item).map(|i| i.name.clone());
+    for (icon, text) in [("icon.coin", Some(format!("{} gold", j.gold))), ("icon.star", Some(format!("{} XP", j.xp))), ("icon.bag", item)] {
+        let Some(text) = text else { continue };
+        g.sprite(icon, x, y, 2, Blit::default());
+        let w = g.text.width(&text, &gfx::UI_B) as i32;
+        gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::UI_B, rect(x + 40, y + 4, w + 8, 30), Align::Left, Some(1));
+        x += w + 72;
+    }
+}
+
+/// Follow a job, or give it up (asked twice).
+pub(crate) fn job_input(g: &mut Game, m: &mut Menu, id: u32) {
+    let Some(i) = job_of(m) else { return };
+    if id == 460 {
+        let me = format!("job:{i}");
+        let on = g.save.settings.guide && g.save.follow == me;
+        g.save.follow = if on { String::new() } else { me };
+        g.save.settings.guide = true;
+        m.monster = None;
+        m.note = if on { "The arrow follows the main quest." } else if g.lead().is_some() { "The arrow shows the way." } else { "Nobody knows the way from here." }.into();
+    } else if m.note.is_empty() {
+        m.note = "?".into();
+    } else {
+        g.drop_job(i);
+        m.monster = None;
+        m.note.clear();
+    }
+}
+
+/// What the leader has learned by doing it.
+pub(crate) fn paint_skills(g: &mut Game) {
+    const ICONS: [&str; 7] = ["icon.ink", "icon.rod", "icon.food", "icon.maul", "icon.gem", "icon.key", "icon.hand"];
+    for (k, (id, name, what)) in super::SKILLS.into_iter().enumerate() {
+        let r = rect(36, 278 + k as i32 * 112, W - 72, 104);
+        let (level, part) = g.save.skills.get(id).copied().unwrap_or((0, 0));
+        gfx::plate(&mut g.canvas, r, 255, 3);
+        g.canvas.fill_rect(rect(r.x + 76, r.y + 10, 1, r.h as i32 - 23), 0);
+        g.sprite(ICONS[k], r.x + 14, r.y + 26, 3, Blit::default());
+        gfx::text_in(&mut g.canvas, &mut g.text, name, &gfx::UI_B, rect(r.x + 92, r.y + 12, 230, 30), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, &format!("Level {level}"), &gfx::UI_B, rect(r.x + r.w as i32 - 140, r.y + 12, 120, 30), Align::Right, Some(1));
+        g.live_bar(&format!("skill.{id}"), rect(r.x + 330, r.y + 18, 260, 18), if level >= 50 { 1 } else { part }, if level >= 50 { 1 } else { 10 + level * 4 }, 0);
+        gfx::text_in(&mut g.canvas, &mut g.text, what, &gfx::UI, rect(r.x + 92, r.y + 54, r.w as i32 - 112, 30), Align::Left, Some(1));
     }
 }
 

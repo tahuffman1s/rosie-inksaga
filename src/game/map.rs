@@ -50,7 +50,7 @@ fn quests(g: &mut Game, y: i32) {
         let st = g.save.var(&format!("q.{}", q.id));
         (st > 0 && st < 100).then(|| (q.name.clone(), q.stages.iter().rev().find(|(n, _)| *n <= st).map_or(String::new(), |(_, t)| t.clone())))
     });
-    let Some((name, text)) = main else { return };
+    let Some((name, text)) = g.job_followed().or(main) else { return };
     let lines = ((H - 140 - y - 32) / 27).clamp(0, 5) as usize;
     if lines == 0 {
         return;

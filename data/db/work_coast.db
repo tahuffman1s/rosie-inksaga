@@ -1,0 +1,434 @@
+# The notice boards of the Coast and the Isles.
+
+# ------------------------------------------------------------ Port Sable
+
+[work psb_chain1]
+who = psb_moot_fenwick
+kind = word
+tale = chain 1
+note = The harbour chain must be RAISED at night. My father said so in this very Moot.
+
+[work psb_chain2]
+who = psb_moot_sabra
+kind = word
+tale = chain 2
+note = The harbour chain must be LOWERED at night. My mother said so to his father, and he had no answer.
+
+[work psb_chain3]
+who = psb_old_salt
+kind = word
+tale = chain 3
+note = There's no chain. It fell in the harbour in the big storm, eleven years back. I was there. I heard it go.
+
+[work psb_chain4]
+who = psb_moot_fenwick
+kind = word
+tale = chain 4
+note = I propose that we buy a new chain, and keep it raised.
+
+[work psb_chain5]
+who = psb_moot_sabra
+kind = word
+tale = chain 5
+note = I propose that we buy a new chain, and keep it lowered. Otherwise I agree with Fenwick. I am going home to lie down.
+
+[work psb_harpies]
+who = psb_porter psb_fishmonger psb_pier_second
+kind = hunt
+what = gull_harpy
+need = 3 4
+title = Harpies over the quay
+note = They look like gulls until they're close, and then it's too late for your lunch. One of them had my hat as well. {n} harpies fewer, please. I'd like to eat outside again.
+ask = See those gulls? They aren't gulls. They've had my lunch five days running. Go up the coast road and get rid of {n}, and I'll pay you what I've saved on lunches.
+done = I had a whole pie on the quay today, with nothing over my head but sky. Here. You've a feather on you, by the way.
+
+[work psb_leeches]
+who = psb_doctor_pell psb_cook_niece psb_widow_anstice
+kind = bring
+what = leech_jar
+need = 1 2
+title = Leeches
+note = Wanted, {n} jars of leeches. They are for a gentleman who has been told he needs them. He doesn't. He only wants somebody to make a fuss, and this is cheaper.
+done = Lively ones! He fainted the last time. He enjoyed it a great deal. Thank you.
+
+[work psb_glass]
+who = psb_shop_general psb_murkin_ma
+kind = bring
+what = sea_glass
+need = 2 3
+title = Sea glass
+note = {n} bits of sea glass off the crabs, please, the green sort if you can. I'm making a lamp. I've made it twice, and I've sat on it twice.
+done = Green, and a blue! I'm putting it on a high shelf this time. Here you are.
+
+[work psb_pip_treasure]
+who = psb_child_pip
+kind = lost
+thing = Pip's treasure
+title = Pip's buried treasure
+sign = CAPTAIN PIP
+note = I berried my tresure and lost the map. I ate the map. it was a biscuit. X marks the spot but I rubbed out the X so nobody would find it
+found = A biscuit tin. Inside are two shells, a tooth, and a button with an anchor on it.
+done = My TREASURE! Did you look inside? You have to say you didn't. Good. Here's your share. That's what captains do.
+
+[work psb_barnaby_letter]
+who = psb_cook_niece
+kind = letter
+to = psb_fishmonger
+title = Forty fathoms of squid
+note = Uncle Barnaby wants to know if there's any squid. He won't ask himself. He stands outside the Fish Hall and looks at it. Would somebody take this in to Josiah Brill?
+read = So that's what he's doing out there! I thought he was going to rob me. Tell him I've squid, and I'll keep the best one back. This is for carrying it.
+
+[work psb_thrum_cheer]
+who = psb_innkeeper
+kind = cheer
+to = psb_guest_poet
+title = The poet in the corner
+note = My poet hasn't written a line for a week, and he pays me in lines. Please get him started. Don't praise him, he can smell it. He writes best when he's cross.
+hello = I have written nothing. I have written the word "Oh", and I've looked at it since Tuesday.
+say = "I met a sailor who writes better than you." | Better? BETTER? What did he rhyme? ..."Sea" with "sea"? Give me that pen. No, the other one. I'll show him what you do with the sea!
+say = "I love your poems." | Which one? ...You see? Nobody ever knows which one.
+say = "Oh is a good word." | It's a very SHORT word.
+done = Eleven verses, and he's thrown a cup! He's himself again. That's his whole bill paid, so here's something for you.
+
+[work psb_merrow]
+who = psb_quarter_watch psb_watch_gate
+kind = hunt
+what = drowned_sailor press_ganger
+need = 3 3
+title = The coast road at night
+note = {n} {whats} between here and the lighthouse road. I stand at this gate and I count people out, and then I count people in. I don't like it when the numbers are different.
+done = Twelve out this morning and twelve in tonight. I counted them again, just for the pleasure of it. Here's your pay.
+
+[work psb_far_letter]
+who = psb_spice_merchant psb_old_salt psb_captain_orrery psb_guest_dvarrin
+kind = letter
+to = far
+title = A letter to {town}
+note = For {to}, in {town}. I would send it by sea, but it isn't on the sea. I've read it aloud to three people already and they all cried, so mind how you carry it.
+read = * {to} reads it with a hand over their mouth. You can't tell if they are crying or laughing. They pay you without looking up.
+
+[work psb_bounty]
+who = psb_watch_gate psb_quarter_watch psb_harbourmistress
+kind = bounty
+what = smuggler
+named = Lady Ballast
+with = smuggler smuggler
+title = Lady Ballast
+note = Sinks her own boats, claims for them, and sells what was on them. We've paid her for the same barrel of rum five times.
+found = A woman in a very fine coat is sitting on a barrel of rum. "This one's sunk," she says. "I've got the papers." Two men stand up behind her.
+done = Is THAT the barrel? I've signed for that barrel. My initials are on it five times. ...Nobody needs to know about this. Here is the bounty.
+
+[work psb_tobias_word]
+who = psb_chart_clerk
+kind = word
+note = If your chart of the south bar has a small sea serpent in the corner, please bring it back to Mistress Marrin's. If you like the serpent, please don't.
+
+[work psb_plash_word]
+who = psb_murkin_gran
+kind = word
+note = Funeral on Friday. Sedge will bring the jokes. Please bring a chair.
+
+# ------------------------------------------------------------ Gullsworth
+
+[work gul_twins1]
+who = gul_twin_ada
+kind = word
+tale = twins 1
+note = Ida. It's your week for the water. Ada.
+
+[work gul_twins2]
+who = gul_twin_ida
+kind = word
+tale = twins 2
+note = Ada. I know. I fetched it while you were out here writing notes. Ida.
+
+[work gul_twins3]
+who = gul_twin_ada
+kind = word
+tale = twins 3
+note = Ida. Your boots leak. I've put Father's by the door. They're too big, so wear two pairs of socks.
+
+[work gul_twins4]
+who = gul_twin_ida
+kind = word
+tale = twins 4
+note = Ada. They fit with three. There's soup. You don't have to talk.
+
+[work gul_twins5]
+who = gul_goodwife
+kind = word
+tale = twins 5
+note = I saw the Marsh girls out on the wall this morning, having a row about soup. I went home and told Wyn, and we were so pleased we opened a bottle.
+
+[work gul_crabs]
+who = gul_net_mender gul_fisher_hob gul_fisher_wyn
+kind = hunt
+what = reef_crab
+need = 3 4
+title = Crabs in the nets
+note = Reef crabs. They cut a hole in the net, climb in, eat the fish and climb out by another hole. I've mended forty holes this week, and I'm running out of net between them. {n} of them, please.
+ask = Look at that net. It's all holes with a bit of string round them. It's the crabs. If you'd smash {n} of them I'd have time to eat.
+done = Only the one hole last night, and I think that was me. Here you are. Bless you.
+
+[work gul_plumes]
+who = gul_shop_pask gul_goodwife gul_old_marget
+kind = bring
+what = harpy_plume
+need = 2 2
+title = Plumes for a hat
+note = {n} {whats}, for my hat. I had two. One blew away, and now I look as if I'm about to turn left.
+done = There. Is it straight? Tell me the truth. ...Oh, that's what everybody says. Thank you, dear.
+
+[work gul_jem_cheer]
+who = gul_innkeeper gul_goodwife
+kind = cheer
+to = gul_keeper_boy
+title = Little Jem can't sleep
+note = Nell Harrow's boy isn't sleeping. He counts for the light all night, and there's no light. Could somebody go and give him something better to count? Please don't promise him anything about his da.
+hello = One, two, three... I'm at two hundred. I'm not allowed to stop, because what if it comes on and I miss it?
+say = "Let's take turns. You sleep, and I'll count till morning." | You'd do that? All the way round? ...It's nine breaths. You have to do nine. Don't do eight. I'll just shut my eyes to check that you're doing it right.
+say = "Your da will be home soon." | Everybody says that. Then they look at Mam.
+say = "Try counting sheep." | We haven't got sheep. We've got a lighthouse.
+done = He slept till ten! Nell came to the door with her hair all down and she just stood there and smiled. This is from the whole street.
+
+[work gul_tansy_dog]
+who = gul_child_tansy
+kind = lost
+thing = a dog's ball
+title = The dog's ball
+sign = Tansy
+note = The dog lost his ball. He cant write so I am writing. It is made of rope and it smells. He is VERY sad and he sits on my feet
+found = A ball of old rope. It smells of fish and dog.
+done = He knew it before you'd even got it out! Look at him! He says thank you. That was him saying it. I'm paying because he hasn't got pockets.
+
+[work gul_abel_word]
+who = gul_gardener
+kind = word
+note = KALE. Free. Please take the kale.
+
+[work gul_abel_word2]
+who = gul_fisher_wyn
+kind = word
+note = Has anybody else had kale put through their window?
+
+# ------------------------------------------------------------ Corsair's Rest
+
+[work isl_moth1]
+who = isl_nan_customer
+kind = word
+tale = moth 1
+sign = no name
+note = Does anybody know how to turn MOTH into MOTHER? I'm asking for a friend. It's on his arm.
+
+[work isl_moth2]
+who = isl_needle_nan
+kind = word
+tale = moth 2
+note = Who's asking?
+
+[work isl_moth3]
+who = isl_nan_customer
+kind = word
+tale = moth 3
+sign = no name
+note = Nobody, Nan.
+
+[work isl_moth4]
+who = isl_needle_nan
+kind = word
+tale = moth 4
+note = Come by on Tuesday, you great baby. There's room for two more letters. I'll do them small.
+
+[work isl_moth5]
+who = isl_nan_customer
+kind = word
+tale = moth 5
+sign = no name
+note = It says MOTHER now. It also has a moth on it. I asked for the moth. I'd got used to it.
+
+[work isl_corsairs]
+who = isl_dockmaster isl_gate_left isl_inn_gunner
+kind = hunt
+what = corsair_gunner corsair
+need = 3 4
+rep = flag 1
+title = Ones who won't share
+note = There's a crew on the shore road that robs people who've just been robbed by US. It confuses everybody and it's bad for trade. {n} of them, and don't be gentle.
+done = Good. Now a man knows who's robbing him. That's all anybody wants. Here's your cut.
+
+[work isl_ghouls]
+who = isl_marooned isl_old_reckon isl_pilot_kid
+kind = hunt
+what = wreck_ghoul
+need = 2 2
+title = Ghouls from the wreck
+note = {n} ghouls have come up out of the old wreck and they're sitting on my beach. I had that beach to myself for nine years. I know every stone. They've moved some.
+done = All mine again. Listen to that. Nothing. ...It's a bit too quiet, now I think of it. Come by if you're passing. Here.
+
+[work isl_pearl]
+who = isl_aunt_sixes isl_surgeon
+kind = bring
+what = pearl
+need = 1 1
+title = One pearl
+note = I need a pearl out of a siren's hair, for a die. I've a die that only ever comes up five. If I drill it and put a pearl in, it'll be honest, or else it'll be worse.
+done = Look at the shine of it. (The die goes round and round, and stops.) ...Five. Well, there's a thing. Here's your money, and don't play with me tonight.
+
+[work isl_tobe_letter]
+who = isl_inn_gunner isl_inn_singer
+kind = letter
+to = isl_shop_armourer isl_ring_bookie isl_gate_right
+title = Love, probably
+note = Would you hand this to {to}? It isn't signed. If you're asked who it's from, say you don't know. If you're asked whether he's tall, say yes.
+read = Who's it from? ...You don't know. Is he tall? ...Huh. (The letter goes inside a shirt.) Here. If he asks what I said, say I said nothing. And that I was smiling.
+
+[work isl_madge_cheer]
+who = isl_ring_bookie
+kind = cheer
+to = isl_angler
+title = The one that keeps winning
+note = There's a man on the dock who gave up piracy to fish, and now he wants to give up fishing. He owes me money either way. Cheer him up. Don't offer to catch it for him.
+hello = That's the third time he's taken the bait and left me the hook. He LOOKED at me. I was a feared man once.
+say = "A mackerel that clever must be the oldest in the sea." | Aye. ...Aye, he would be. A captain, like. I'm not losing, then. I'm up against a CAPTAIN. Pass me that bait. No, the good bait.
+say = "Shall I catch him for you?" | You touch that rod and you'll go in after it.
+say = "You can buy mackerel at the store." | (He doesn't answer. He looks at the sea.)
+done = He's got a hat on now. He says you have to dress for it. He'll be there for years! Here's a slice of what he'll never win back from me.
+
+[work isl_rest_word]
+who = isl_dockmaster
+kind = word
+note = RULE FOUR. No duels indoors. This now includes "just showing him the move".
+
+[work isl_rest_word2]
+who = isl_innkeeper
+kind = word
+note = Found behind the bar: one wooden leg, left. If it's yours you already know, so come and get it.
+
+[work isl_bounty]
+who = isl_dockmaster isl_gate_right
+kind = bounty
+what = corsair
+named = Handsome Crake
+with = corsair_gunner
+rep = flag 2
+title = Handsome Crake
+note = Swears he'll share, and doesn't. He has sworn it to me and to a priest. He'll swear it to you.
+found = A man with very white teeth is counting coins into one pile. "Friend!" he says. "I was just doing your half." He nods to somebody behind you.
+done = Did he do the teeth at you? He did the teeth at ME, and I gave him a boat. Here you are. All of it. See? That's how you share.
+
+# ------------------------------------------------------------ Merrowdeep, where nobody writes
+
+[work isl_merrow1]
+who = isl_castaway
+kind = word
+tale = merrow 1
+sign = Brother Anselm, once
+note = The Merrow asked me what I missed from above. I said a notice board. They made this one overnight. They can't read. They're all very proud of it.
+
+[work isl_merrow2]
+who = isl_castaway
+kind = word
+tale = merrow 2
+sign = Brother Anselm, once
+note = The child has asked me to write down a song and pin it here. I explained that a song on a board makes no sound. She put her ear to it, to be fair to me.
+
+[work isl_merrow3]
+who = isl_castaway
+kind = word
+tale = merrow 3
+sign = Brother Anselm, once
+note = The choir now sings the board every evening. All of it. Including "pins, please return".
+
+[work isl_merrow_hook]
+who = isl_merrow_pearler isl_merrow_warmer
+kind = bring
+what = serpent_fin sea_glass
+need = 1 2
+title = Something for the pool
+sign = by the hand of Br. Anselm
+note = Written for one of the pool-folk, who sings it as I write. {n} {whats}, for the dark end of the warm pool. The small ones bump their heads there.
+done = It is like a little moon. The small ones are swimming at it, look. Now they bump into each other. That is better. Take these coins, they are no use to me.
+
+[work isl_merrow_sirens]
+who = isl_merrow_guard isl_choir_alto
+kind = hunt
+what = siren
+need = 1 2
+title = Singers in the shallows
+sign = by the hand of Br. Anselm
+note = {n} {whats}, on the rocks above. They are not of our choir. They sing over the top of us, half a note sharp. The Warden has asked me to underline SHARP.
+done = We sang tonight and heard only ourselves. I had forgotten how it goes. You are paid. I put it in a shell, because you people drop things.
+
+[work isl_merrow_child]
+who = isl_merrow_child
+kind = lost
+thing = a glass bottle
+title = The bottle that whistles
+sign = by the hand of Br. Anselm
+look = child
+note = She says: I had a bottle from Above and if you blow in it, it goes HOOO. And it is gone. And nobody is sad except me and the crab.
+found = A green glass bottle. You blow across the top of it, and it goes hooo.
+done = HOOO! That's it! HOOOO! (Somewhere in the deep, something goes hooo back.) ...Oh! Here, have my coins. I have to answer.
+
+# ------------------------------------------------------------ anyone on the coast
+
+[work psb_any_hunt]
+who = sailor folk merchant rogue guard
+where = psb gul
+kind = hunt
+what = smuggler reef_crab leech_swarm
+need = 3 3
+title = Trouble on the shore road
+note = {n} {whats} by the shore road, and me with a cart to get through tomorrow. I'm not brave. I've never said I was. I'll pay somebody who is.
+ask = You've got the look of somebody who isn't frightened of {many}. I am. {n} of them, on the shore road. Would you?
+done = I went right through this morning, whistling. I can't whistle, but I did it anyway. Here's what I owe you.
+
+[work isl_any_hunt]
+who = rogue sailor elder merchant smith innkeeper
+where = isl_rest
+kind = hunt
+what = gull_harpy reef_crab krakenling
+need = 2 3
+title = Pests on the island
+note = {n} {whats} wanted dead. I don't care how, and I don't want to hear about it. My cook does, so tell him, and take your time over it.
+ask = Fancy a bit of work? {n} {whats}, dead. No questions. All right, one question.
+done = Did you tell the cook? What did he say? ...He'll be telling that till spring. Here's your money.
+
+[work psb_any_fish]
+who = folk sailor innkeeper merchant elder
+where = psb gul isl_rest
+kind = fish
+need = 2 3
+title = Fresh fish
+note = A fish town, and I can't get a fresh fish. They sell them all inland. {n} {whats}, straight out of the water, please. I want it to be annoyed when it gets here.
+ask = Do you know what I had for supper? Salt cod. From a barrel. I can see the SEA from my window. Catch me {n} {whats}, would you?
+done = Still flapping! That's what I'm talking about. Watch out, it's gone under the... never mind. Here's your money.
+
+[work psb_any_letter]
+who = folk sailor merchant noble elder rogue
+where = psb gul
+kind = letter
+title = A letter for {to}
+note = For {to}. I said I'd write when I got to sea, but I've been too sick to go. Please hand it over, and don't say where you got it.
+read = * "He writes that the waves are high and the crew is singing," says {to}. "I can see him from here. He's on the quay." You are paid for your trouble.
+
+[work psb_any_lost]
+who = sailor folk elder merchant rogue
+where = psb gul isl_rest
+kind = lost
+thing = a clay pipe
+title = A clay pipe
+note = I've lost my pipe. I had it in my mouth. I must have opened my mouth. I've been told that's when things usually go wrong for me.
+ask = You haven't seen a pipe, have you? White clay, short. I had it in my mouth and I must have said something.
+found = A short clay pipe. It has been chewed.
+done = Mmf. Mm. (He takes it out again.) I said thank you. Here you are.
+
+[work psb_any_glass]
+who = folk merchant elder sailor smith
+where = psb gul isl_rest
+kind = bring
+what = sea_glass harpy_plume
+need = 2 2
+title = Bits from the beach
+note = I'll buy {n} {whats}, and I'll be honest, it's for my mother. She keeps a jar of such things and she's found out that her sister has a bigger jar.
+done = Oh, she'll be unbearable. My aunt's coming on Sunday. I'm going to stand by the door and watch. Here's your money.

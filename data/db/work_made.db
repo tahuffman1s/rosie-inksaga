@@ -1,0 +1,95 @@
+# Notes that ask for something made by hand: a dish, or a thing from the forge. They hang
+# only when the party's cook or smith is good enough for it (`jobs::makes`).
+
+[work made_hobb_supper]
+who = brf_hobb
+kind = cook
+title = Supper for the Hen
+note = Bess has a cold and won't stop cooking. The soup sneezed. I need one {what} for a man who has already paid. HOBB
+ask = You can cook, can't you? A man in there has paid for {what}, and Bess has just gone to lie down. On the stairs.
+done = He says it's better than hers. We are never going to tell her that.
+
+[work made_marta_cat]
+who = hlm_marta
+kind = cook
+title = One hot dish for Marta
+note = One {what}, please. For ME, not for the shop. I have eaten standing up since Tuesday.
+done = Put it there. No, not there, the cat's been there. Oh, that smells good. I'm going to sit down for this.
+
+[work made_clemence_exam]
+who = hcl_student_b
+kind = cook
+title = Clemence before the examination
+note = Will pay real money for {what}. Exam on Thursday. Have been living on ink and one onion. Third floor, knock loudly. C.
+done = Is it warm? It's WARM. Sorry. I'm all right. I've been talking to the onion.
+
+[work made_tansy]
+who = hcl_goodwife
+kind = cook
+title = Goodwife Tansy's guests
+note = My sister is coming, and she says I can't cook. I can't. One {what}, brought round the BACK, before six. Tansy
+done = Quick, on this plate. Now rub some flour on my sleeve. More. She looks at sleeves.
+
+[work made_barnaby]
+who = psb_cook_barnaby
+kind = cook
+title = Something Barnaby didn't make
+note = Thirty years a ship's cook, and I have never once been handed a plate. One {what}. Any way you like it. Barnaby
+done = Don't tell me what's in it. ... Pepper. ... Is it pepper? Don't tell me.
+
+[work made_homa]
+who = zah_innkeeper
+kind = cook
+title = A dish for the Folded Page
+note = Wanted, one {what}, for a guest who has sent back four suppers. He is a judge. Receipt given. Homa
+done = He ate it. He has written half a page about the spoon, but he ate it.
+
+[work made_lst_cook]
+who = lst_cook
+kind = cook
+title = The picket's supper
+note = One {what} for whoever's on the east wall tonight. I've done turnip nine days running and somebody has carved a turnip and hanged it.
+done = That'll go up the ladder in a bucket. If they carve this one, I'm leaving.
+
+[work made_glub]
+who = pdw_glub
+kind = cook
+title = The Mayor is peckish
+note = Glub the Ninth wants {what}. Glub the Eighth had it once and never stopped talking about it. Glub will pay from the hat.
+done = So THIS is it. Glub sees now. Glub the Eighth was a bore, but he was right.
+
+[work made_edda]
+who = hlm_miller
+kind = smith
+title = Edda wants something with an edge
+note = One {what}. The quillboar has been back, and my peel is in two pieces. EDDA MILLWARD
+done = That's got some weight to it. Let it come. Let it bring its mother.
+
+[work made_aldith]
+who = brf_smith
+kind = smith
+title = One to hang in the window
+note = I've got orders up to my neck, and Col has hit his own foot. One {what}, clean work, and I'll pay what I'd charge. A. BRAND
+ask = You've got hands. I'm one {what} short, and Col's at home with his foot in a bucket. Can you?
+done = Hm. I'd have finished the back edge. It's all right. Col, come and look at this. HOP, then.
+
+[work made_brakka_uncle]
+who = grv_hild
+kind = smith
+title = Master Hild looks at other people's work
+note = Wanted: one {what} NOT made in this mountain. My apprentices say the uplanders can't do it. We have a bet on. Hild Ninefinger
+done = Upland work. Look at that. Well, that's five of them washing pots until midwinter.
+
+[work made_garrick]
+who = lst_garrick
+kind = smith
+title = Kit for the picket
+note = One {what}. The cold makes the old ones snap. We found that out on Friday. G. Fenn
+done = I'll put it by the gate. Somebody'll have it in their hand before supper.
+
+[work made_guards]
+who = guard
+kind = smith
+title = Before the inspection
+note = I have lost my {what}. It is my own fault. There is an inspection. Please bring one and please don't say why. I'm the one looking at his boots.
+done = Oh, thank you. It doesn't even look new. I'll drop it down the steps a couple of times.

@@ -1,0 +1,611 @@
+# The notice boards of the Thornwald and of the Deepholds.
+
+# ------------------------------------------------------------ Mosswater
+
+[work msw_duke1]
+who = msw_odo
+kind = word
+tale = duke 1
+sign = ODO
+note = NOBODY is to fish for the Duke. He is a hundred years old and he is MINE. The other fish are all right.
+
+[work msw_duke2]
+who = msw_dunstan
+kind = word
+tale = duke 2
+note = It's a common pond, Odo. It was a common pond when I was your age and he was mine.
+
+[work msw_duke3]
+who = msw_ambrose
+kind = word
+tale = duke 3
+note = I had him on the line in the flood year. I got him right up to the bank. He looked at me and I cut the string. I told everybody it broke.
+
+[work msw_duke4]
+who = msw_odo
+kind = word
+tale = duke 4
+sign = ODO
+note = I saw him today. He is as long as our door. I had my rod with me but I just said hello.
+
+[work msw_boar]
+who = msw_twill msw_hale_wife msw_dunstan
+kind = hunt
+what = briar_stag
+need = 1 2
+title = Stags in the cabbages
+note = There are stags with flowers on their heads coming out of the wood and eating my cabbages. Yes, they're very pretty. No, I don't care. {n} fewer.
+done = Not one cabbage gone last night. I got up to look, and I counted them. Here's your money, and I'd give you a cabbage, but I've only just got them back.
+
+[work msw_squirrels]
+who = msw_jory msw_orla msw_bryn
+kind = hunt
+what = hollow_squirrel
+need = 3 4
+title = The hollow squirrels
+note = Something has been at my load every night. It's squirrels. They're hollow. You can hear the wind go through them. They still eat, though, don't ask me where it goes. {n} would do.
+ask = Do you hear that whistling at night? That's the wind going through those squirrels. They're in my stores. Get rid of {n} and I'll pay you.
+done = Quiet as anything last night. I could hear my own teeth. Thank you. Take this.
+
+[work msw_wick_wicks]
+who = msw_pim
+kind = bring
+what = wisp_wick
+need = 2 2
+title = Wicks for Pim
+note = Two of my moths have died and I've got a lamp standing dark. A wick off a path wisp would do until the new ones hatch. {n}, please. They're cold, so wear a glove.
+done = See? It burns with nothing under it. I don't like it as much as the moths. It never looks round when you come in.
+
+[work msw_acorns]
+who = msw_innkeeper msw_ambrose
+kind = bring
+what = hollow_acorn
+need = 2 4
+title = Acorns that whistle
+note = Wanted: {n} hollow acorns. The children had them for whistles last year, and then the parents took them away. I've been asked to get more. Not by the parents.
+done = (A high whistle comes from under the table, and then a second one.) Go. Go on, before their mothers come.
+
+[work msw_nell_cheer]
+who = msw_nell
+kind = cheer
+to = msw_ambrose
+title = Old Ambrose and the honeycake
+note = Old Ambrose has given up. He didn't put his honeycake out last night. Somebody who isn't me should have a word. He's heard everything I have to say since I was four.
+hello = I've stopped with the cakes. Six weeks, and nothing's come for them. An old fool putting cakes out for nobody.
+say = "I saw small footprints by the plate." | Footprints? What sort of... No, don't tell me. You're not meant to look. ...I've got half a jar of honey left. That'd do two.
+say = "You could eat it yourself." | It's not FOR me. That's the point of it.
+say = "Maybe it doesn't like honey." | It's liked it for sixty years.
+done = I smelled baking when I went past! Oh, he's an old dear. Here, this is out of the egg money.
+
+[work msw_wick_key]
+who = msw_wick
+kind = word
+note = I have a key that doesn't fit my door. If anybody has a door that doesn't fit their key, I'm at home most evenings.
+
+[work msw_marsh_letter]
+who = msw_marsh
+kind = letter
+to = msw_innkeeper
+title = Widow Marsh's bill
+note = Take this to Marigold Fenn at the Wet Boot. It is three pence for the cider on Sunday. I have not forgotten it, whatever my cat may have told people.
+read = Threepence! I'd forgotten it myself. She's sent a button as well, for the interest. This is for you. The button's for me.
+
+[work msw_lark_paper]
+who = msw_bard msw_woodcutter
+kind = lost
+thing = Lark's tin whistle
+title = Lark's whistle
+note = Lost between the inn and the pond, one tin whistle. I know when I lost it. It was in the middle of the seventh verse.
+found = A tin whistle, full of mud. It still blows, more or less.
+done = Give it here. (Two notes and a bubble.) That's better than it was! Thank you. This is last night's hat.
+
+[work msw_bounty_stag]
+who = msw_woodcutter msw_kestrel msw_twill
+kind = bounty
+what = briar_stag
+named = King Bramble
+title = King Bramble
+note = Roses on his horns as big as plates. Chased me up a tree and then stood under it and waited. Four hours.
+found = A stag stands in a ring of trampled ferns. Red roses grow on its antlers, and there is a boot hanging among them.
+done = That's my boot! Where's the other? ...No. No, keep it, he earned it. Here's your money.
+
+# ------------------------------------------------------------ Ilvanwy and the Glade
+
+[work ilv_price1]
+who = ilv_quill
+kind = word
+tale = price 1
+note = Acorn-bread, two leaves a loaf. Or nine. If you remember what you paid me last year, please come and tell me.
+
+[work ilv_price2]
+who = ilv_pell
+kind = word
+tale = price 2
+note = I paid three. Honest.
+
+[work ilv_price3]
+who = ilv_quill
+kind = word
+tale = price 3
+note = Eleven people have told me eleven prices. I have written them down in order. The pedlar's is the lowest.
+
+[work ilv_price4]
+who = ilv_pell
+kind = word
+tale = price 4
+note = All right, it was six. I'm sorry. I had the bread in my mouth at the time and it seemed a shame to stop.
+
+[work ilv_price5]
+who = ilv_quill
+kind = word
+tale = price 5
+note = Six it is. The pedlar has brought me a yard of green ribbon, and I have tied up the bread with it. Seven with ribbon.
+
+[work ilv_serpents]
+who = ilv_sorrel ilv_faelar ilv_bracken
+kind = hunt
+what = root_serpent
+need = 3 4
+rep = wardens 1
+title = Serpents on the stair
+note = The root serpents have come up the great stair as far as the second landing. They look like the banister. Two people have already leaned on one. {n} of them, before a third does.
+done = The banister is only a banister again. I have tested it myself. The wardens thank you.
+
+[work ilv_bears]
+who = ilv_ash ilv_old_warden ilv_faelar
+kind = hunt
+what = forgetful_bear
+need = 1 2
+rep = wardens 1
+title = The bear that forgets
+note = A bear has forgotten that he lives in the deep wood. He came to our door three times on the same day, and he was angry each time. I am sorry for him. It has to be done all the same.
+done = It is done, then. Did he know you? ...No. Here is what we agreed.
+
+[work ilv_moss]
+who = ilv_yarrow ilv_fennel
+kind = bring
+what = troll_moss
+need = 2 3
+title = Moss from a troll
+note = I need {n} {whats}, for poultices. It grows on the shoulders of moss trolls and nowhere else. I have asked one politely, and that is why I need poultices.
+ask = You fight, I believe. I am a healer, and I have run out of troll moss. {n} tufts of it, if you meet one. Take it from the shoulder, where it is thickest.
+done = Still damp. This is perfect. Three people will walk without a stick by tomorrow, and one of them is me.
+
+[work ilv_jars]
+who = ilv_linnet ilv_corriel ilv_rowan
+kind = bring
+what = empty_jar
+need = 1 2
+title = Empty jars
+note = {n} of the healer's jars, empty. Bring me the ones that walk about, after you have made them stop. I want to boil them and keep plums in them.
+done = Good strong glass. It is only a jar. I shall say that to myself each time I open the cupboard. Thank you.
+
+[work ilv_miri_letter]
+who = ilv_miri
+kind = letter
+to = ilv_runner
+title = Miri's letter
+sign = Miri
+look = child
+note = Pleas take a letter to the boy Pip who is a HUMAN. I wrote it myself. it says do you want to see a very big snail
+read = She's got a SNAIL? How big? ...That big? I've got to go. Oh, here, she put a coin in. I think it's a very old coin.
+
+[work ilv_far_letter]
+who = ilv_korrik ilv_elder_thorn ilv_petitioner ilv_innkeeper
+kind = letter
+to = far
+title = A letter to {town}
+note = A letter for {to} of {town}. I owed them an answer. I looked at my arm to see how long, and it is rather long.
+read = * {to} looks at the date on the letter, and then looks at it again. They pay you, and they are still shaking their head when you go.
+
+[work ilv_ash_cheer]
+who = ilv_guard_a ilv_guard_b ilv_sorrel
+kind = cheer
+to = ilv_ash
+title = The novice who misses
+note = Our novice has shot forty arrows and hit the post twice. We moved the post, to be kind, and now it is once. Please go and talk to Ash. It might help to meet someone who shoots worse.
+hello = Two. Out of forty. My arm says I could do this. I think my arm is lying.
+say = "Shut your eyes and let your hands do it." | My eyes? But then how will I... (An arrow hits the post.) Oh. (Another one.) OH. Do not talk to me. I must do it again before I start thinking.
+say = "Perhaps you need a bigger post." | They have already offered me a barn.
+say = "Two is better than none." | It was three yesterday.
+done = Eleven! We heard the shouting from here. Someone has also shot the captain's hat, but it was a good shot. This is from all of us.
+
+[work ilv_singer_word]
+who = ilv_singer
+kind = word
+note = The long bridge is a little flat today. Please cross it one at a time, and do not hum.
+
+[work ilv_fish]
+who = ilv_innkeeper ilv_bracken
+kind = fish
+need = 2 3
+title = Fish for the Hanging Rest
+note = {n} {whats}, please, for a guest who will not eat acorns. He says he has nothing against them. He says it at every meal.
+done = He has eaten two already. He cried a little. I do not think I will ever understand Dvarrin. Here you are.
+
+[work ilv_bounty_troll]
+who = ilv_faelar ilv_tamsel ilv_old_warden
+kind = bounty
+what = moss_troll
+named = Grandfather Green
+rep = wardens 2
+title = Grandfather Green
+note = Older than the stair. Trees grow on him. He sat down on the west path, and now there is no west path.
+found = What you took for a small hill breathes in. Two birch trees on top of it lean over, and an eye opens underneath them.
+done = I climbed those birches when I was a child. I did not know. I thought it was a warm hill. Here is what the captain put aside.
+
+[work thw_dilly_lost]
+who = thw_dilly
+kind = lost
+thing = Dilly's doll
+title = Dilly's doll
+sign = Dilly
+note = I lost my doll in the Glade. she has no face because I couldnt think who she was. if you find her you can say who
+found = A rag doll with no face, sitting against a stone.
+done = There she is! Who is she? ...That's a good name. She says that's the right one. She says to give you this.
+
+[work thw_yew_letter]
+who = thw_yew
+kind = letter
+to = thw_patient_hesk thw_patient_ivo thw_patient_lune thw_mourner
+title = Yew's invitation
+note = I am too old to walk round every bench. Someone go and tell {to} there is soup at the stones at sundown. There is nothing in the soup but soup.
+read = Soup? ...Yes. I think I am hungry. I had not noticed. Thank you. Here, for your feet.
+
+[work thw_ivo_dryads]
+who = thw_patient_ivo thw_patient_hesk
+kind = hunt
+what = faded_warden thorn_knight
+need = 2 2
+title = Two on the north path
+note = There are {n} {whats} on the path north of here. I hear them at night. I was a soldier once. I would do it myself, but my hands aren't up to it yet.
+done = It was quiet. I slept until it got light. I've started sharpening my knife again. Take this, I've nothing here to spend it on.
+
+# ------------------------------------------------------------ anyone in the Thornwald
+
+[work thw_any_thorns]
+who = sylvar guard folk
+where = msw ilv
+kind = hunt
+what = thornling root_serpent
+need = 4 5
+title = Things in the hedge
+note = There are {many} in the hedge behind my house. They wait until I hang the washing out. {n} fewer and I could wear a shirt with two arms.
+ask = Look at this sleeve. Look at it! That's {many}. They live in my hedge. Clear out {n} for me, will you?
+done = A whole week of washing, and every sleeve still on. Here. You've earned it.
+
+[work thw_any_dryad]
+who = sylvar elder guard
+where = msw ilv thw
+kind = hunt
+what = dryad
+need = 2 2
+title = Angry dryads
+note = Two dryads have shut the spring path and nobody will tell me what we did. I have said sorry for everything I can think of. If talking fails, please do the other thing.
+done = The path is open. I went and looked. They had been guarding a bucket. It was MY bucket. I feel terrible. Take the money.
+
+[work thw_any_thorn]
+who = sylvar elder folk
+where = msw ilv thw
+kind = bring
+what = thorn_spur
+need = 2 4
+title = Long thorns
+note = Wanted, {n} {whats} for needles. The iron ones make the bark sulk, or that is what I was told by the person who sells the thorns. That person has now gone away.
+done = Straight and sharp. I could sew a boat with these. Here is your pay.
+
+[work thw_any_letter]
+who = sylvar folk elder merchant guard
+where = msw ilv
+kind = letter
+title = A word for {to}
+note = Please take this to {to}. It is about the noise. I have been polite in it twice, and the third time I ran out of paper.
+ask = Would you do me a kindness? Give this to {to}. It's about the noise at night. I'd rather be out when they read it.
+read = * {to} reads it and goes red. "Is it really that loud?" They pay you, very quietly.
+
+[work thw_any_spoon]
+who = sylvar elder folk
+where = msw ilv
+kind = lost
+thing = a carved spoon
+title = A carved spoon
+note = I have lost my spoon. It is pear wood, and it has my mother's mark on it. I took it outside to eat in the sun, and I came in again without it. That is all I know.
+ask = I'm looking for a spoon. Pear wood, with a mark on the handle. I had it outside. I've been round twice with my nose to the ground.
+found = A spoon made of pear wood. There is a small mark on the handle, worn nearly flat.
+done = There she is. I ate my supper with a fork last night, and it was soup. Thank you.
+
+# ------------------------------------------------------------ Cinderfoot
+
+[work cdf_jars1]
+who = cdf_shop_customer
+kind = word
+tale = jars 1
+note = To the owner of Odd's Sundries. You label your jars in ink. It was damp on Tuesday. On Wednesday I bought sugar.
+
+[work cdf_jars2]
+who = cdf_shopkeep
+kind = word
+tale = jars 2
+note = It WAS sugar.
+
+[work cdf_jars3]
+who = cdf_shop_customer
+kind = word
+tale = jars 3
+note = It was salt. I have baked a cake for my cousins. They are still talking about it, and not kindly.
+
+[work cdf_jars4]
+who = cdf_shopkeep
+kind = word
+tale = jars 4
+note = NEW at Odd's. All jars now carved, by R. Underhill, who will not leave until it's finished. We are shut on Thursday because of the hammering.
+
+[work cdf_jars5]
+who = cdf_shop_customer
+kind = word
+tale = jars 5
+note = The jars are done. There is one that says "ODD DOES NOT KNOW EITHER." Please do not buy it.
+
+[work cdf_kobolds]
+who = cdf_miner cdf_inn_miner cdf_factor
+kind = hunt
+what = mine_kobold
+need = 4 5
+title = Kobolds in the day shift
+note = Kobolds. They've been coming out at noon, taking our dinners and leaving us candles, as if that was fair. I can't eat a candle. I tried. {n} of them.
+ask = You look like you could do with work. The kobolds are pinching our dinners. Get rid of {n} and there's money in it, and maybe half a pie.
+done = I ate a whole pie today. Sat down and everything. Here's yours. Money, I mean. The pie's gone.
+
+[work cdf_crabs]
+who = cdf_loader cdf_carter cdf_inn_teamster
+kind = hunt
+what = slag_crab
+need = 3 3
+title = Crabs under the carts
+note = Slag crabs have got in under my load and they won't come out. They're hot. The cart smokes. {n} crabs, and mind the axle, it's only been mended the once.
+done = Not a wisp of smoke. I've put my hand on it and everything. Here's your pay, and I'll have the axle seen to.
+
+[work cdf_candles]
+who = cdf_priest cdf_wellwife cdf_marrow_wife
+kind = bring
+what = kobold_candle
+need = 3 4
+title = Kobold candles
+note = Kobold candles never go out in a draught, and our door doesn't shut. {n} of them, please. I know what they are made of, so there is no need to tell me.
+done = Four lit and four still burning, with that door wide open. You are kind. This is from the plate.
+
+[work cdf_coal]
+who = cdf_smith cdf_smith_daughter
+kind = bring
+what = ember_coal
+need = 2 3
+title = Coal that stays hot
+note = I'll take {n} {whats}, the kind you get out of a fire beetle. One of those keeps the forge hot all night. Father says ordinary coal was good enough for him. Father gets up at four to light it.
+done = Hot right through. Tomorrow I'm sleeping till seven. I might let him sleep as well.
+
+[work cdf_pim_lost]
+who = cdf_child
+kind = lost
+thing = Pim's hammer
+title = Pim's hammer
+sign = PIM
+note = I made a hammer out of a stick and a potato and I left it somwhere. it is for the Moot. PLEASE hurry the potato is not fresh
+found = A stick with a potato on the end. The potato has started to grow.
+done = It's got BIGGER. Look! It's nearly a real one. Ma! MA! Here, this is from my tin.
+
+[work cdf_tobiah_cheer]
+who = cdf_priest
+kind = cheer
+to = cdf_chapel_widow
+title = A father at his prayers
+note = Old Tobiah has been on his knees since the shift went down. The boy is quite safe, he is only on First Level. Will you go and say something to him that is not a prayer? I have used up all of mine.
+hello = ...and the cage to the rope. And the cage to the rope. Is it time? Are they up?
+say = "I spoke to your lad. He's on First Level, singing." | Singing? He can't sing. He's dreadful. ...That's him, then. That's him all right. I'll get off this floor.
+say = "Nothing ever happens on First Level." | That's what they said about Second.
+say = "Praying won't hold a rope." | You don't know that. You don't KNOW that.
+done = He got up and went home and put the kettle on for the boy. It's a good sound, a kettle. Here is something from the box.
+
+[work cdf_brand_letter]
+who = cdf_drunk cdf_innkeeper
+kind = letter
+to = cdf_watcher
+title = What Wat owes
+note = Someone go and tell Silas Beck I'll pay him on Friday. He's been standing outside the inn, and I've been standing inside it, since Tuesday.
+read = Friday, is it? He said Friday last Friday. Ah, well. I had two to one that he'd send somebody. Here's your share.
+
+[work cdf_far_letter]
+who = cdf_letter_girl cdf_clerk cdf_innkeeper
+kind = letter
+to = far
+title = A letter to {town}
+note = A letter for {to}, over in {town}. It's gone round with three carters already and come back three times. One of them had used it for a bookmark. Please actually give it to them.
+read = * {to} turns the letter over. There is a ring on it from somebody's mug, and a crumb inside. They read it anyway, and pay you.
+
+[work cdf_beck_word]
+who = cdf_watcher
+kind = word
+note = TODAY'S ODDS. Rain, evens. Fight at the Slag and Lantern, two to one. Fight about whether there was a fight, one to five.
+
+[work cdf_stope_word]
+who = cdf_tally_young
+kind = word
+look = child
+sign = Col Stope
+note = FOR SALE one sling, one jar of beetles (4), one kite. I start down the mine on Monday so I wont need them. The beetles are called Ada.
+
+[work cdf_bounty]
+who = cdf_miner cdf_factor cdf_assayer
+kind = bounty
+what = slag_crab
+named = The Old Furnace
+title = The Old Furnace
+note = A slag crab the size of a hut. Sits on the ore road at night, glowing. Two carters have asked it if there were rooms.
+found = There is a light on the road ahead, like the window of an inn. It gets up on eight legs.
+done = I'd like that shell for a chimney. Can it be moved? ...Well. I'll think of something. Here's your bounty.
+
+# ------------------------------------------------------------ Gravenhold
+
+[work grv_bell1]
+who = grv_tally_clerk
+kind = word
+tale = bell 1
+sign = Finn, Under-Tallier
+note = Notice of fine. Shift-Crier Unn, for shouting after the ninth bell. Two coppers.
+
+[work grv_bell2]
+who = grv_crier
+kind = word
+tale = bell 2
+note = I was shouting that it was the ninth bell.
+
+[work grv_bell3]
+who = grv_tally_clerk
+kind = word
+tale = bell 3
+sign = Finn, Under-Tallier
+note = The law makes no exception for being right. Two coppers.
+
+[work grv_bell4]
+who = grv_crier
+kind = word
+tale = bell 4
+note = Paid. I cried the receipt in all four halls. Twice in yours.
+
+[work grv_bell5]
+who = grv_bench_elder grv_shop_gossip
+kind = word
+tale = bell 5
+note = I have lived here ninety years. Last night nobody called the bells and I sat up till morning waiting for them. Let her shout.
+
+[work grv_trolls]
+who = grv_ulf grv_openhand grv_kettil
+kind = hunt
+what = deep_troll
+need = 2 2
+rep = graven 1
+title = Trolls on the high road
+note = Two trolls have sat down on the high road and they are throwing the milestones at each other. It is a game to them. We have to carry the milestones back. See to it.
+done = Six milestones back in their places. One of them says a different number now, but it is an honest road again. Here is your due.
+
+[work grv_scales]
+who = grv_armourer grv_smith grv_hild
+kind = bring
+what = wyrmling_scale
+need = 1 2
+title = Wyrmling scale
+note = {n} {whats}, whole. For rivets under heat there is nothing better. If the wyrmling is still using it, that is a matter between you and the wyrmling.
+done = No cracks. I hit it, to see. It hit me back. Good scale. Your pay is weighed out.
+
+[work grv_embers]
+who = grv_innkeeper grv_tagsmith grv_apprentice
+kind = bring
+what = ember_coal
+need = 2 3
+title = Ember coals
+note = I will buy {n} {whats}. My hearth has gone out twice this week, and my guests have started to say that it was better in my father's time. My father is one of the guests.
+ask = I need {n} {whats} from off the hill. My hearth is a disgrace. My father sits next to it and sighs. Will you do it?
+done = Ha! Look at that burn. Father has taken off his coat. He has not done that since the old king died.
+
+[work grv_pebble]
+who = grv_echo_pupil grv_surveyor
+kind = bring
+what = rune_chip elder_pebble
+need = 1 2
+title = Chips with writing
+note = For study: {n} {whats}, off the creatures that carry them. I am trying to read a sentence that has been broken up and walked away with.
+done = Let me see. "...AND SHALL NOT..." That is all it says. Shall not WHAT? Oh, this is going to be a long winter. Thank you.
+
+[work grv_osbert_cheer]
+who = grv_innkeeper grv_inn_witness
+kind = cheer
+to = grv_stranded
+title = The button man
+note = The human who sells buttons has stopped selling buttons. He sits on his case. We asked him about his king again, to be friendly. It made it worse. Perhaps he would like to hear about something small.
+hello = Are you going to ask me about the King? Everyone asks me about the King. I sell BUTTONS.
+say = "I've lost a button. Have you got one like this?" | Have I... let me see. That's horn. Two hole. I've got that! I've got that in three sizes! Nobody's asked me for a two-hole horn in WEEKS. Hold still.
+say = "How is the King?" | (He puts his head in his hands.)
+say = "Why don't you go home?" | It's nine days on foot, and I came by cart. The cart's gone. They ate the pony. No, they didn't. It feels as if they did.
+done = He has sold eleven buttons since you left. My coat has too many now. But he is singing, so I say nothing. Take this.
+
+[work grv_hogni_lost]
+who = grv_tag_customer grv_porter
+kind = lost
+thing = a beard-tag
+title = A dropped beard-tag
+note = Lost from a beard, one tag. It says I WILL FIX THE GATE LATCH. I would like it back before my wife sees that it is gone. Or that the latch is.
+found = A little bronze tag. It says: I WILL FIX THE GATE LATCH.
+done = Good. Good. Now help me think what a latch looks like. No? Then here is your reward.
+
+[work grv_moot_letter]
+who = grv_advocate grv_hroda_seat grv_skaldi grv_deepener
+kind = letter
+title = A slab for {to}
+note = One small slab, to be carried to {to}. It is only a greeting. It weighs eleven pounds because I greeted them properly.
+read = * {to} reads the slab, leans it against the wall beside four others, and pays you by weight.
+
+[work grv_far_letter]
+who = grv_openhand grv_innkeeper grv_kettil
+kind = letter
+to = far
+title = A slab for {town}
+note = This must go to {to} in {town}. I am told that people out there send paper. I have carved it very thin, so that they will not feel shy.
+read = * {to} needs both hands to hold the letter. "They've dotted the i's with a chisel," they say. They pay you, and look round for a strong shelf.
+
+[work grv_bounty]
+who = grv_ulf grv_gatewarden grv_moot_usher
+kind = bounty
+what = anvil_golem
+named = Ninety-Nine
+rep = graven 2
+title = Ninety-Nine
+note = Made to strike the anvil a hundred times. It struck ninety-nine and walked out.
+found = A golem stands on the bare rock with its hammer raised. It looks at a boulder, and shakes its head. Then it looks at you.
+done = Did it get its hundredth? ...On YOUR shield? Then it is at rest. I am glad. Write your mark here for the money.
+
+[work grv_ormar_word]
+who = grv_inn_bard
+kind = word
+note = I need a rhyme for "whereas". I will stand the winner one full pint, measured in front of witnesses.
+
+# ------------------------------------------------------------ anyone in the Deepholds
+
+[work dph_any_ooze]
+who = dvarrin folk smith guard
+where = cdf
+kind = hunt
+what = rust_ooze gravel_imp
+need = 3 4
+title = Clearing the slope
+note = {n} {whats} on the slope above my roof. I hear them at night, going slowly. My roof is good. It isn't THAT good.
+ask = Have you been up the slope? There's {many} up there. I want {n} gone before they come through my roof.
+done = Quiet as a chapel. I got up at midnight and listened. Here is your money.
+
+[work dph_any_hounds]
+who = dvarrin guard smith
+where = grv
+kind = hunt
+what = magma_hound gravel_imp forge_spirit
+need = 2 3
+title = Clearing the high slope
+note = {n} {whats}, on the pasture where we keep the goats. The goats are not afraid. That is the trouble. They have started following them.
+ask = We have {many} up by the goats. The goats like them. I do not. Will you see to {n}?
+done = The goats are standing in a row and looking at the hill. They will get over it. This is yours, as agreed.
+
+[work dph_any_lamp]
+who = dvarrin folk merchant elder
+where = cdf grv
+kind = lost
+thing = a tin lamp
+title = A tin lamp
+note = Lost, one tin lamp. I put it down to look for my keys. I found the keys. By then it was dark.
+ask = Did you see a tin lamp anywhere? I put it down to look for something, and then I found the something.
+found = A small tin lamp, burned dry.
+done = There it is. My wife said it would be in the last place I looked. It was in the last place YOU looked. So she was wrong. Here.
+
+[work dph_any_letter]
+who = folk elder merchant
+where = cdf
+kind = letter
+title = A word for {to}
+note = Will somebody tell {to} that I've got their ladle? I borrowed it in the spring. I've written it all down here. I'd rather not see their face.
+read = * "My LADLE," says {to}. "I bought two more. I thought I was going mad." They pay you, and laugh about it until you are out of the door.

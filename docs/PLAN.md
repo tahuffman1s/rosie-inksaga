@@ -128,6 +128,12 @@ the leader then stops them. One prison map, `law_jail`, serves every country. Wh
 `folk::sheet`'s `essential`, with `Db::needed` for those whom other people's scenes need. Large
 towns with too few guards are given some when the map is loaded (`law_watch_<country>_<n>`).
 
+**Notice boards** (`src/game/jobs.rs`, `src/game/paper.rs`, `src/work.rs`): which notes hang in a
+town follows from the day and is not saved; `Save::jobs` is what was taken on (five at most),
+`Save::board` what was done and which part of a quarrel was read. Work in `data/db/work_*.db`.
+`Save::follow` may be `job:2`. A wanted beast is `famed:margin_wolf:7:Old Split-Ear` as a monster's
+id.
+
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.
 

@@ -30,6 +30,9 @@ mod intro;
 mod jobs;
 pub mod lock;
 pub mod pocket;
+mod paper;
+#[cfg(test)]
+mod tests_jobs;
 pub mod sky;
 mod map;
 mod menu;
@@ -736,6 +739,8 @@ impl Game {
             }
         }
         self.law_map();
+        self.tidy_jobs();
+        self.job_things();
         true
     }
 
@@ -1709,6 +1714,7 @@ impl Game {
                 });
                 if let Some((_, mons)) = group {
                     let mons = mons.clone();
+                    let mons = self.job_prey(&t.id).unwrap_or(mons);
                     self.start_fight(&mons, false, false, false);
                     return false;
                 }
@@ -1837,7 +1843,7 @@ impl Game {
             EntKind::Sign(text) => self.say("", text),
             EntKind::Thing(what) if what == "coffer" => self.open_coffer(),
             EntKind::Thing(what) if what == "evidence" => self.law("evidence"),
-            EntKind::Thing(_) => self.board("read"),
+            EntKind::Thing(what) => self.touch_thing(&what.clone(), x, y),
             EntKind::Rub { script } => {
                 if self.save.var(&self.flag_of(&e, 'r')) != 0 {
                     if let Some(s) = db.scripts.get(script) {
@@ -2371,6 +2377,9 @@ impl Game {
     /// The quest the arrow follows, and its stage: the one chosen, else the main one.
     pub(crate) fn followed(&self) -> Option<(String, i32)> {
         let open = |id: &str| Some(self.save.var(&format!("q.{id}"))).filter(|s| *s > 0 && *s < 100);
+        if let Some(s) = self.job_stage(&self.save.follow) {
+            return Some((self.save.follow.clone(), s));
+        }
         if let Some(s) = open(&self.save.follow) {
             return Some((self.save.follow.clone(), s));
         }
@@ -2394,7 +2403,12 @@ impl Game {
     }
 
     fn find_lead(&self, db: &Db, q: &str, stage: i32) -> Option<Lead> {
-        let marks = self.guide.next(q, stage);
+        let work = match self.job_lead(q) {
+            Some(Ok(l)) => return Some(l).filter(|l| l.at.is_some()),
+            Some(Err(m)) => m,
+            None => Vec::new(),
+        };
+        let marks = if q.starts_with("job:") { work.iter().collect() } else { self.guide.next(q, stage) };
         let name_of = |id: &str| db.maps.get(id).map(|m| m.name.clone()).or_else(|| id.rsplit_once('_').and_then(|(d, _)| db.dungeons.get(d)).map(|d| d.name.clone())).or_else(|| db.worlds.get(id).map(|w| w.name.clone())).unwrap_or_default();
         let near = |sym: char, live: bool| {
             let me = (self.save.x, self.save.y);
@@ -3036,7 +3050,7 @@ impl Game {
                 }
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
-                    still(self, &format!("tile.{what}{open}"), if what == "board" { 1.3 } else { 0.95 });
+                    still(self, &format!("tile.{}{open}", jobs::sprite_of(what)), if what == "board" { 1.3 } else { 0.95 });
                 }
                 EntKind::Secret(_) => {
                     still(self, "tile.secret", 0.9);
@@ -3288,10 +3302,10 @@ impl Game {
         let scale = if large { 4 } else { 2 };
         if rows.len() == 1 {
             // Alone, there is room for what to do next.
-            let next = self.followed().and_then(|(id, st)| {
+            let next = self.job_followed().or_else(|| self.followed().and_then(|(id, st)| {
                 let q = db.quests.get(&id)?;
                 Some((q.name.clone(), q.stages.iter().rev().find(|(n, _)| *n <= st).map_or(String::new(), |(_, t)| t.clone())))
-            });
+            }));
             if let Some((name, text)) = next {
                 let y = r.y + r.h as i32 / 2;
                 gfx::rule(&mut self.canvas, r.x, y + 8, r.w as i32 - 8);

@@ -33,7 +33,7 @@ pub(crate) struct Menu {
     hero: usize,
     pub(super) page: usize,
     view: View,
-    note: String,
+    pub(super) note: String,
     /// The map of the world, once it was looked at; and whether it is looked at now, and
     /// not the map of the place the party is in.
     pub(super) world: OnceCell<Option<Map>>,
@@ -66,7 +66,7 @@ const LIST_Y: i32 = 146;
 const ROW_H: i32 = 100;
 /// Quests need the room: fewer to a page, all of their text.
 const QUESTS: usize = 5;
-const QUEST_H: i32 = 164;
+const QUEST_H: i32 = 158;
 
 fn row_rect(k: usize) -> Rect {
     rect(36, LIST_Y + k as i32 * ROW_H, W - 72, ROW_H - 8)
@@ -402,8 +402,12 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                 m.view = View::Main;
             }
         }
-        (_, Some(483)) => m.monster = None,
-        (_, Some(id)) if (484..488).contains(&id) => {
+        (_, Some(id @ (460 | 461))) if m.tab == Tab::Journal => book::job_input(g, &mut m, id),
+        (_, Some(483)) => {
+            m.monster = None;
+            m.note.clear();
+        }
+        (_, Some(id)) if (484..490).contains(&id) => {
             m.sub = (id - 484) as usize;
             m.page = 0;
             m.monster = None;
@@ -413,6 +417,9 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             let k = (id - 470) as usize;
             if m.sub == 1 {
                 m.monster = book::met(g).get(m.page * book::rows() + k).cloned();
+            } else if m.sub == 4 {
+                m.monster = g.save.jobs.get(k).map(|_| format!("job:{k}"));
+                m.note.clear();
             } else if let Some((q, stage)) = journal(g).get(m.page * QUESTS + k) {
                 // The arrow follows this one; tapped again, the main quest.
                 let main = db.quests.get(q).is_none_or(|q| q.kind == "main");
@@ -748,13 +755,19 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             pager(g, page, pages);
         }
         (Tab::Journal, _) => {
+            if m.monster.is_some() {
+                return if m.sub == 4 { book::paint_job(g, m) } else { book::paint_monsters(g, m) };
+            }
             for (i, (label, icon)) in book::PAGES.into_iter().enumerate() {
-                g.icon_button(rect(41 + i as i32 * 188, 142, 180, 58), Some(icon), label, 484 + i as u32, i == m.sub, false);
+                let (x, y) = book::PLACES[i];
+                g.icon_button(rect(41 + x * 251, 142 + y * 64, 242, 58), Some(icon), label, 484 + i as u32, i == m.sub, false);
             }
             match m.sub {
                 1 => return book::paint_monsters(g, m),
                 2 => return book::paint_fish(g, m),
-                3 => return book::paint_story(g, 224, H - 150),
+                3 => return book::paint_story(g, 290, H - 150),
+                4 => return book::paint_jobs(g, m),
+                5 => return book::paint_skills(g),
                 _ => {}
             }
             let qs = journal(g);
@@ -773,7 +786,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                     _ => q.region.as_str(),
                 };
                 let icon = if done { "icon.quest.done" } else if q.kind == "main" { "icon.crown" } else { "icon.quest" };
-                let r = rect(36, 212 + k as i32 * QUEST_H, W - 72, QUEST_H - 8);
+                let r = rect(36, 278 + k as i32 * QUEST_H, W - 72, QUEST_H - 8);
                 let on = g.save.settings.guide && follow.as_ref() == Some(&q.id);
                 row_in(g, r, 470 + k as u32, &Row { icon, title: &q.name, right: kind, sub: &text, on }, 4);
                 if on {
@@ -781,7 +794,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 }
             }
             if qs.is_empty() {
-                gfx::text_in(&mut g.canvas, &mut g.text, "No quests yet.", &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
+                gfx::text_in(&mut g.canvas, &mut g.text, "No quests yet.", &gfx::STORY_I, rect(50, 296, W - 100, 40), Align::Left, Some(1));
             }
             let hint = if m.note.is_empty() && !qs.is_empty() { "Tap a quest to follow it with the arrow." } else { m.note.as_str() };
             gfx::text_in(&mut g.canvas, &mut g.text, hint, &gfx::SMALL, rect(322, H - 126, 250, 74), Align::Left, Some(3));

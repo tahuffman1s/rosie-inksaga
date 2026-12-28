@@ -1,0 +1,440 @@
+# The notice boards of Lastlight, the monks, the Verso, and Highcalder in its last good week.
+
+# ------------------------------------------------------------ Lastlight
+
+[work lst_dog1]
+who = lst_cook
+kind = word
+tale = dog 1
+note = Somebody's dog has eaten the stew meat. All of it. I had my back turned for as long as it takes to sneeze.
+
+[work lst_dog2]
+who = lst_sledge
+kind = word
+tale = dog 2
+note = Which dog?
+
+[work lst_dog3]
+who = lst_cook
+kind = word
+tale = dog 3
+note = The one that looks guilty.
+
+[work lst_dog4]
+who = lst_sledge
+kind = word
+tale = dog 4
+note = That's Biscuit. She looks like that all day, she was born with it. It was the Captain.
+
+[work lst_dog5]
+who = lst_capt
+kind = word
+tale = dog 5
+sign = Capt. M. Brask
+note = It was NOT the Captain.
+
+[work lst_dog6]
+who = lst_sledge
+kind = word
+tale = dog 6
+note = The Captain is the lead dog, ma'am. I named him before you came. Sorry. He's very good.
+
+[work lst_dog7]
+who = lst_capt
+kind = word
+tale = dog 7
+sign = Capt. M. Brask
+note = I have met the Captain. He gave me his paw. He may have my ration on Fridays.
+
+[work lst_wights]
+who = lst_capt lst_garrick lst_oldsoldier
+kind = hunt
+what = rime_wight
+need = 3 3
+rep = crown 1
+title = Wights under the wall
+note = Three wights walk up and down outside the wall all night. It's putting my sentries to sleep, listening to them. Break them up, somebody. I can't spare anyone who can still feel their feet.
+done = The sentries say it was so quiet they had to talk to each other. One of them is getting married now. Here's your pay.
+
+[work lst_blots]
+who = lst_wilmot lst_berta lst_refugee
+kind = hunt
+what = snow_blot
+need = 4 5
+title = Black spots in the snow
+note = Those black spots on the road aren't stones. My mule found out. {n} of them, please, and then I could get the flour through before we're down to eating the menu.
+ask = You've been out on the road. Did you see any black spots? Don't step on them. They're blots, and they bite. Get rid of {n} for me, and the flour can come through.
+done = Flour! Nine sacks! There'll be bread by four o'clock, and you can have the end of it while it's hot. This as well.
+
+[work lst_teeth]
+who = lst_hroda lst_hrolf lst_garrick
+kind = bring
+what = white_tooth
+need = 1 2
+title = White teeth
+note = {n} {whats}, off the white things. I set them in the soles of boots, for the ice. My brother says it's a horrible idea. My brother fell on his backside in front of the Queen.
+done = That'll do a pair. The left one wants to walk on its own a bit, but you get used to it. Here.
+
+[work lst_beads]
+who = lst_bede lst_amity lst_vesper
+kind = bring
+what = ashen_bead
+need = 1 2
+title = Beads from the hollow monks
+note = The hollow monks on the road were our brothers. If you have to stop one, would you bring me his beads? {n} strings are still missing. We keep them on a nail here, under each name.
+done = (The beads go over a nail, one string to each.) That was Brother Osk. He snored. Thank you for bringing him in.
+
+[work lst_kit_lost]
+who = lst_kit
+kind = lost
+thing = Kit's mitten
+title = Kit's mitten
+sign = KIT
+note = one mitten. red. my other hand is in the first mitten too so I can only do the bellows sideways
+found = A small red mitten, frozen stiff. It is still holding a snowball.
+done = It's got my snowball in it! I MADE that one! Now I can do both hands. Look. Look! You're not looking. Here's a coin.
+
+[work lst_tolley_letter]
+who = lst_tolley lst_odile
+kind = letter
+to = lst_sledge lst_wilmot lst_henna
+title = A cake is mentioned
+note = Would you take a note to {to}? I have baked, and I can't carry a cake over the ice at my age. It's only an invitation. The cake is staying where I can see it.
+read = There's CAKE? Here, take this, and don't tell the garrison. I'll go round the back.
+
+[work lst_far_letter]
+who = lst_refugee lst_oldsoldier lst_dorcas lst_ines
+kind = letter
+to = far
+title = A letter to {town}
+note = The post doesn't go any more, so I'm asking. This is for {to} in {town}. It says that I'm alive. I'd like somebody to know that, down there where it's green.
+read = * {to} sits down on the nearest thing to sit on. "Alive," they say. "Well. ALIVE." They give you what they have in their pocket.
+
+[work lst_coombe_cheer]
+who = lst_odile
+kind = cheer
+to = lst_coombe
+title = Mr Coombe's second cup
+note = My neighbour has stopped putting out his second cup. I swept it off the step every morning, and I never said a word, and now I miss it. Go and see him. Don't ask about the house.
+hello = I got one cup out this morning. Then I stood there. I couldn't think what the other one was for.
+say = "May I have tea with you?" | With me? ...Yes. Yes, sit. I'll get the... there. There it is. It goes THERE. That's right, isn't it? That looks right.
+say = "Was this house always so small?" | It's always been this size. (He says it very quickly.)
+say = "You don't need two cups." | No. That's what I thought.
+done = There was tea on the step this morning. I swept it up and I sang while I did it, and he heard me, and he waved. Take this, dear.
+
+[work lst_tibb_word]
+who = lst_herald
+kind = word
+note = LOST, between the Long Hearth and the wall, page two of my announcement. If found, please do not read it aloud. It has been read aloud twice.
+
+[work lst_fish]
+who = lst_cook lst_berta lst_odile
+kind = fish
+need = 2 2
+title = Something that isn't turnip
+note = {n} {whats} out of the ice hole, for the pot. The soldiers have been very good about the turnips. Yesterday one of them saluted a turnip. I think it's time.
+ask = Can you fish through ice? I've a hundred and eleven soldiers here who've eaten nothing but turnip. {n} {whats} and I could at least let them smell it.
+done = FISH! Lads! It's... no, get back, there's a queue, there's a QUEUE. Take your money and run.
+
+[work lst_bounty]
+who = lst_capt lst_garrick
+kind = bounty
+what = white_thing
+named = The Tall Quiet One
+rep = crown 2
+title = The Tall Quiet One
+note = It stands on the road and looks at our wall. Every morning it's a step nearer. We've got eleven steps left.
+found = It stands in the snow with its back to you, looking at the lights of the town. Then it puts one foot forward.
+done = We looked out this morning and there was only road. The whole wall cheered. At a ROAD. Here's your bounty, and I'm buying.
+
+# ------------------------------------------------------------ the Ashen Monastery
+
+[work asm_dumpling1]
+who = asm_suet
+kind = word
+tale = dumpling 1
+note = To the brother who left a slip of paper in the barley pot with "dumplings?" on it. I am not allowed. You know I am not allowed.
+
+[work asm_dumpling2]
+who = asm_suet
+kind = word
+tale = dumpling 2
+note = There were nine slips today. All in different handwriting. One was in Old Asteranean.
+
+[work asm_dumpling3]
+who = asm_oldmonk
+kind = word
+tale = dumpling 3
+note = I have read the Rule again. It says "no rich food". It does not say who decides what is rich. I am very old and I should like to know before I die.
+
+[work asm_dumpling4]
+who = asm_suet
+kind = word
+tale = dumpling 4
+note = I have asked the Abbot. He said that a dumpling, read slowly and with attention, is not against the Rule. There were two hundred. There are none left. You are all on barley until the thaw.
+
+[work asm_stalkers]
+who = asm_porter asm_keymonk asm_bellman
+kind = hunt
+what = pale_stalker
+need = 2 3
+rep = monks 1
+title = Stalkers at the gate
+note = {n} pale stalkers lie outside the gate at night. I open the gate, I look at them, and I shut the gate. It isn't a long talk, but I should like it to end.
+done = I opened the gate, and there was nobody. I was so surprised that I left it open. We've got snow in the hall. Here is your due.
+
+[work asm_words]
+who = asm_gloss asm_copyist
+kind = bring
+what = illegible_word
+need = 1 1
+title = A word nobody can read
+note = Bring me one of the {many} that drift about up there. I collect them. I have eleven, and I think that together they may be a joke.
+done = Wait. If this one goes before the seventh... (He begins to shake. He is laughing.) Oh, that's TERRIBLE. That's two thousand years old, and it's about a bishop. Thank you!
+
+[work asm_letter]
+who = asm_mourner asm_pilgrim asm_chanter
+kind = letter
+to = far
+title = A letter to {town}
+note = There is no post on this road. Would you take a letter to {to} in {town}, when you go down again? There is no hurry in it. There is no hurry in anything here.
+read = * {to} breaks a seal of grey ash. "They say it's peaceful," they tell you. "They say the food's awful." They pay you.
+
+[work asm_bounty]
+who = asm_porter asm_keymonk
+kind = bounty
+what = redactor_paladin
+named = Sir Blank
+with = pale_stalker
+rep = monks 2
+title = Sir Blank
+note = A knight of the white masks. He has rubbed out his own name, for practice. Then he did nine of our gravestones.
+found = A knight in white armour is kneeling by a milestone with a wet cloth. The milestone has nothing on it any more. He folds the cloth and stands up.
+done = We have cut the nine names again, deeper. It took all night. Brother Vigil read them out to see if they fitted. They did. Take this.
+
+# ------------------------------------------------------------ Lamptown
+
+[work vrs_council1]
+who = vrs_steward
+kind = word
+tale = council 1
+note = Her Majesty's Council will sit at noon in the turnip field. I am the Council. Others are welcome.
+
+[work vrs_council2]
+who = vrs_turnip_man
+kind = word
+tale = council 2
+note = There was a man sitting in my turnips. He asked me if I had any business to raise. I said yes. Turnips.
+
+[work vrs_council3]
+who = vrs_steward
+kind = word
+tale = council 3
+note = The Council has heard Goodman Garrow on the matter of turnips. It voted. The vote was two to none.
+
+[work vrs_council4]
+who = vrs_turnip_man
+kind = word
+tale = council 4
+note = I'm on the Council now. We sit on Tuesdays. Bring something to sit on, he's flattened a row and a half.
+
+[work vrs_moths]
+who = vrs_hrolda vrs_watchman vrs_innkeeper
+kind = hunt
+what = margin_moth
+need = 4 5
+title = Moths in the lamps
+note = Margin moths. On this side they don't fly to the light, they fly off with it. We've lost four lamps. {n} moths, please. You'll know them. They're lit up from inside.
+done = All four lamps came down in the south field, still burning! Osric went out and got them himself. Here's what we've scraped together.
+
+[work vrs_wolves]
+who = vrs_watchman vrs_dunmore vrs_striker
+kind = hunt
+what = verso_wolf
+need = 3 3
+title = Wolves with the fur inside
+note = Three verso wolves. They howl backwards. You hear the end of it first, so by the time it starts, they've already come. See to them, will you?
+done = I heard the start of a howl last night, and then nothing. So that's done. It's a queer place to be on watch. Here's your pay.
+
+[work vrs_letters]
+who = vrs_roll_reader vrs_matron vrs_weeper
+kind = bring
+what = wax_seal
+need = 2 2
+title = Seals for new letters
+note = I write to my daughter every day. I know they aren't delivered. {n} {whats} off those biting letters, please, so that mine can at least look proper.
+done = That's a nice red one. I'll use it for her birthday. She'll be fifty-one. ...No, I know, dear. But I'll use it anyway.
+
+[work vrs_lis_lost]
+who = vrs_lis
+kind = lost
+thing = Lis's chalk
+title = Lis's chalk
+note = I have lost my chalk. It is for the mark on the doorpost, on my name-day. It's always the same mark but you still have to do it.
+found = A stump of blue chalk.
+done = Oh, thank you. Stand there. No, THERE, against the post. I'm going to do you as well. ...You're quite tall. Here, I've had this saved up.
+
+[work vrs_maren_cheer]
+who = vrs_innkeeper vrs_hrolda
+kind = cheer
+to = vrs_bride
+title = Maren at the pool
+note = Maren's been sat at that pool in her wedding dress again. Somebody new should talk to her. We've all told her to come away from it, and that's never worked. She was a dancer, back home.
+hello = He's married now. I watched it. She's nice. She has my cake dish.
+say = "There's music at the inn. Would you dance?" | In this? It's a wedding dress. ...It IS a wedding dress. It's meant for dancing, isn't it? Nobody's ever danced in it. All right. ALL RIGHT. Hold the train.
+say = "You should stop watching." | I know I should. You all say it.
+say = "He looks unhappy." | He doesn't. He looks fine. That's the trouble.
+done = She danced with the watchman, the smith, and a post! There's a tear all the way up the hem. She showed it to everybody. This is from the till.
+
+[work vrs_finch_word]
+who = vrs_finch
+kind = word
+note = If your name is Nobody and you own half a shop, please come in. There's twelve years of takings here, and I'm not sure which half is yours.
+
+[work vrs_thrup_letter]
+who = vrs_sabel vrs_piper vrs_joss
+kind = letter
+title = A note for {to}
+note = To go to {to}, by hand. Everything that's written and not handed over ends up biting people out west. So please do hand it over.
+read = * {to} holds the letter shut for a moment, in case. It doesn't bite. They read it, and they pay you.
+
+[work vrs_bounty]
+who = vrs_watchman vrs_dunmore
+kind = bounty
+what = erased_thing
+named = What Was the Miller
+title = What Was the Miller
+note = It has a miller's apron on, and nothing in it. Goes from door to door at night, asking what it is.
+found = An apron stands in the road with nobody inside it. "Do you know?" it says. It comes closer. "Do you KNOW?"
+done = Did you tell it? ...What did you say? ...That was kind. We've hung up the apron in the inn. This is yours.
+
+# ------------------------------------------------------------ Asterane-Beneath
+
+[work ast_guests1]
+who = ast_hospitaller
+kind = word
+tale = guests 1
+note = NOTICE. We have had GUESTS. They used the towels.
+
+[work ast_guests2]
+who = ast_registrar
+kind = word
+tale = guests 2
+note = The Census asks the Hospitable Interval to fill in the form for new arrivals. The form has not been used before. If it falls to dust, there is another.
+
+[work ast_guests3]
+who = ast_hospitaller
+kind = word
+tale = guests 3
+note = It fell to dust. The other one also fell to dust. I have written it on a towel.
+
+[work ast_guests4]
+who = ast_under_clerk
+kind = word
+tale = guests 4
+note = One towel received and filed, under T. This has been the busiest week of my life, and I was once alive for forty years.
+
+[work ast_notes]
+who = ast_doctor ast_astronomer ast_mapmaker ast_auberon
+kind = bring
+what = loose_asterisk
+need = 1 1
+title = A loose asterisk
+note = Somewhere outside there is an asterisk that belongs to a footnote of mine. I should like one back. Any will do. The footnote has been waiting for two thousand years to be noticed.
+done = There. Now the reader will look down, and there it will be: "See above." Oh, that is a relief. Please, take these. They were in fashion once.
+
+[work ast_letters]
+who = ast_guest_a ast_varro ast_chamberlain
+kind = hunt
+what = unsent_letter lost_name
+need = 3 3
+title = Unsuitable callers
+note = {n} {whats} are at the north gate, and they will not give their business. I have been polite to them since the reign of the fourth Empress. I should now like somebody to be rude.
+done = I watched from the wall. You were extremely rude. It was wonderful. I had forgotten that one can simply DO that. Here.
+
+[work ast_clemency_lost]
+who = ast_ammery_d
+kind = lost
+thing = Clemency's shoe
+title = Clemency's shoe
+note = I threw my shoe out of the window in the reign of the last Empress because I was SIXTEEN and I was FURIOUS. I am still sixteen. But I would like the shoe.
+found = A small satin shoe. It has been lying there for a very long time.
+done = It doesn't even look old. NOTHING ever looks old here. I'm going to throw it again! ...No. I'll wait till you've gone. Here's something for your trouble.
+
+[work ast_amaranth_cheer]
+who = ast_neighbour ast_gardener ast_herald
+kind = cheer
+to = ast_pear_seller
+title = The fruiterer's pears
+note = Our fruiterer has begun to doubt her pears. She says that nobody has asked for one since the Fall. If somebody would just treat her like a shop, I think it would do. Please don't tell her that they're real. She hates that.
+hello = Pears. ...Or not. They are only remembered, you know. I sometimes wonder why I put them out.
+say = "These are dear. I'll give you half." | HALF? For Amaranth pears? These were picked at dawn! Feel the weight of... well, imagine the weight! Half! I shall take three quarters, and you are robbing me!
+say = "They look just like real pears." | You are kind. That is how I know that they do not.
+say = "Why don't you sell something else?" | I remember only pears.
+done = I heard her shouting prices from two streets away. Somebody shouted back! We all came out to listen. Do take this.
+
+[work ast_letter]
+who = ast_corisande ast_poet_npc ast_archivist ast_neighbour
+kind = letter
+to = ast_lampwright ast_halcyon ast_vespers ast_astronomer
+title = A note for {to}
+note = Would the solid person kindly carry this to {to}? I have written it many times. My hand goes through the door when I try to knock, and one cannot push a letter under a door with no fingers.
+read = From ACROSS THE STREET? Do you know, I have been meaning to call since the comet. Please, take this. Will you say that I am at home?
+
+# ------------------------------------------------------------ Highcalder in Candle Week
+
+[work fal_loaves1]
+who = fal_baker
+kind = word
+tale = loaves 1
+note = Plume loaves, in honour of the Five Feathers! They came out like fish. They are still feathers.
+
+[work fal_loaves2]
+who = fal_sweep
+kind = word
+tale = loaves 2
+sign = the sweeper
+note = I had a feather loaf and it had an EYE
+
+[work fal_loaves3]
+who = fal_baker
+kind = word
+tale = loaves 3
+note = That was a raisin. Fish loaves, a penny each. Tully gives up.
+
+[work fal_bunt_pelts]
+who = fal_old_soldier fal_innkeeper fal_coachman
+kind = bring
+what = wolf_pelt
+need = 2 2
+title = Something to sleep on
+note = I've people sleeping on the stairs, and one in the bath. {n} pelts, any size, to put under them. The one in the bath says he's fine. He's Dvarrin. He says it's like home.
+done = That's two more off the bare boards. The one in the bath asked if he could have a lid. Here you are, bless you.
+
+[work fal_bunt_road]
+who = fal_coachman fal_gate_guard fal_noble
+kind = hunt
+what = road_bandit bandit_archer toll_bully
+need = 4 4
+rep = crown 1
+title = Robbers after the crowds
+note = Every robber in Caldermark has come up for Candle Week, same as everyone else. {n} fewer on the road, please. Let people be robbed in the shops, like honest visitors.
+done = The road's clear, and I've been overcharged for a bun. That's how Candle Week ought to be. Your pay.
+
+[work fal_bunt_letter]
+who = fal_noble fal_old_soldier fal_patron_c fal_lamplighter
+kind = letter
+to = fal_innkeeper fal_baker fal_student fal_candle_monk
+title = A note for {to}
+note = It's quicker to push a pea up the High Street than to get through this crowd myself. Will someone smaller than me take a note to {to}?
+read = Through THAT crowd? You've lost a button. Two. Here, this'll get you new ones, and a pie.
+
+[work fal_bunt_lost]
+who = fal_flag_child
+kind = lost
+thing = the Plume of Stone
+title = The Plume of Stone
+sign = Robin and Wat
+note = We lost the Plume of Stone. NOT the real one. it is a goose feather with a stone tied on. the real one is in a vault and it is boring
+found = A goose feather with a pebble tied to it.
+done = That's it! Wat, you can move again! He's been standing still since breakfast because STONE STAYS. Here's our bun money.
