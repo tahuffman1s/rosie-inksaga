@@ -97,7 +97,7 @@ script:
   thw_elowen: The elders have lost much more. They stand in the market and cannot read their own arms. So the Reeve, who rules us, closed the wood. She did not want humans to see us like this.
   choice
     "You don't have to carry that alone."
-      thw_elowen: That is kind. Thank you. I will try to remember that you said it.
+      thw_elowen: That is kind.
     "Where I'm from, whole people vanish. With you, it's one line at a time."
       thw_elowen: Then it is happening to all of us. I did not know that.
     "It isn't your fault. Someone is erasing you. We came to stop them."
@@ -141,8 +141,8 @@ script:
   * The Bough-Hall is inside the oldest oak. At the far end sits a very old Sylvar woman. The writing on her skin goes past her shoulders and up her neck to her chin.
   * Elowen stands on the left of the chair. On the right is a broad warden with a captain's badge. He is looking at the floor.
   ilv_aelin: Welcome to Ilvanwy, young human. I am Aelin Thistledown, Reeve of Leaves. It is a long time since a lamplighter came to us. Come closer, so that I can read you.
-  * You step forward. She looks at your wrist and up your arm. Like Elowen, she finds nothing. She looks almost glad.
-  ilv_aelin: Nothing at all. How restful. Everyone who comes to me now has lines missing, and I have to pretend I do not see it. With you, I can just look at your face.
+  * You step forward. She looks at your wrist and up your arm. Like Elowen, she finds nothing. She sits back in her chair.
+  ilv_aelin: Nothing at all. How restful. Everyone who comes to me now has lines missing, and I have to pretend I do not see it.
   choice
     "I'm told it's a good face for lighting lamps by."
       ilv_aelin: It is an honest face. I like it.
@@ -155,7 +155,7 @@ script:
   ilv_aelin: I went down there on the day I became Reeve. Every Reeve must do it. The King looks at you, and he decides. It was... there was a turning by a stone, and the smell of...
   * She turns her arm to the light to read it. From her wrist to above her elbow there is nothing. She feels along the bare skin with her fingers.
   ilv_aelin: It was here. It was written here.
-  * Nobody says anything. Then her face clears. She looks up at you and smiles.
+  * The clerk stops writing. Then her face clears. She looks up at you and smiles.
   ilv_aelin: Welcome to Ilvanwy, young human. I am Aelin Thistledown, Reeve of Leaves. It is a long time since a lamplighter came to us.
   if party saffi
     saffi: She...
@@ -171,7 +171,7 @@ script:
       ilv_aelin: Did I? Well, I still do. Corriel, you might have told me.
       ilv_corriel: Yes, Reeve.
     "You've said that. Reeve, you're forgetting as you speak. Who knows the way to the Root?"
-      * The clerk closes his eyes. The Reeve looks at you for a long moment. For now, her eyes are quite clear.
+      * The clerk closes his eyes. The Reeve leans forward and looks at you. For now, her eyes are quite clear.
       ilv_aelin: Ah. Am I? Thank you. Nobody else will tell me, because they are too fond of me. Ask Faelar. He knows the way. I made him swear to keep it.
   * The captain on her right has not moved until now. He steps forward slowly.
   ilv_faelar: I am Faelar, Warden-Captain. I used to know the way. My oath is still on my arm, here: "to keep the way to the Root, and to keep it shut." But the way itself is gone.
@@ -187,7 +187,6 @@ script:
   thw_elowen: My mother went at midsummer. She did not come back at all.
   ilv_aelin: Elowen, child. Is your mother unwell? You should have told me.
   thw_elowen: I did tell you, Reeve. It does not matter.
-  * She does not sound angry. She must have had this talk many times.
   ilv_faelar: The road to the Glade used to go straight from our south stair. Since the healer came, no warden can find it. The only way now is through the Moving Paths, and they do not let everyone pass. Mostly they let in people who are hurt.
   ilv_faelar: I have sent three patrols to bring our people home. Two came back and had forgotten why they went. The third has not come back.
   ilv_aelin: Then we need someone the wood cannot read, and the healer cannot rob. And here you are. Elowen Ashbough.
@@ -281,7 +280,7 @@ script:
     * Today nobody is saying names. A dozen people, Sylvar and human, sit on benches by the pool. They are all smiling at the water.
     * At the north end is a cottage with a blue door and smoke in the chimney. Jars stand in the sun along its wall. In each jar there is a small light.
     if party elowen
-      elowen: When my grandmother died, we wept here for eleven days. Now look at them. Nobody here remembers anything to weep about.
+      elowen: When my grandmother died, we wept here for eleven days. I had no voice left. Now look at them.
     if party brakka
       brakka: I don't like it. Everybody's happy and nobody's LOUD. That's not right!
   if q.mq02 == 40
@@ -305,16 +304,16 @@ script:
     thw_maelis: So the healer took those mornings away. But then I did not know my daughter at all. Now I remember everything, and it hurts as much as it did before.
     choice
       "She came for you. Through the Paths, through all of it."
-        thw_maelis: I know. I am so glad, and it hurts so much. Tell her I am coming home, as soon as I can walk that far.
+        thw_maelis: I know. Did she eat on the way? Tell her I am coming home, as soon as I can walk that far.
       "For what it's worth, her fading has slowed."
         thw_maelis: Yes, when she is near you. She told me. Then I ask you, as her mother: please stay near her.
       "You left her to face it alone."
         thw_maelis: Yes, I did. You are right to say it. I will not leave her again.
   elif jars_kept
     thw_maelis: Good day! Have you come for the healer? She has gone out, I think. I am sure she will be back soon.
-    thw_maelis: That tall girl who was with you, the serious one with the bow. She looks at me so sadly. I hope someone is kind to her.
+    thw_maelis: That tall girl who was with you, the serious one with the bow. Does she get enough to eat?
     if party elowen
-      elowen: Someone is trying to be. Good day to you, mistress.
+      elowen: I do. Good day to you, mistress.
       * Elowen does not say anything else until you are outside.
   else
     thw_maelis: Good day! Isn't the light lovely in here? I have been watching it on the floor.
@@ -402,7 +401,7 @@ script:
   thw_lacuna: And every one of them *asked*, except the Captain, and I'm sorry about him. You should have seen their faces when it came out. They were so happy.
   thw_elowen: And afterwards? Did you look at my mother, sitting in the sun? She cannot even say what she is happy about.
   thw_lacuna: I looked at her *before*, lovey, when she was crying. You didn't. You were too busy being brave about your arm.
-  * That hurts Elowen. She says nothing, but she does not step back.
+  * Elowen pulls her sleeve down over her wrist.
   choice
     "You were a midwife once. Hannah. I read the wall."
       * Mother Lacuna stops dusting.
@@ -410,7 +409,7 @@ script:
     "Last chance, Mother. Open the jars and walk away."
       thw_lacuna: And have all those poor lambs upstairs wake up screaming? No. I'm a healer. Let me do my work.
     "Enough talk."
-      thw_lacuna: Well, that's rude, but at least it's honest.
+      thw_lacuna: Well! There's no call to be rude.
   thw_lacuna: I can't take anything from you, duck. But your friends are full of memories. Let's see what they're like without the sore bits. Come to Mother.
   * The jars on her shawl begin to shake. Behind her, the hole gets up from the floor.
   battle mother_lacuna jar_thing jar_thing noflee
@@ -418,7 +417,7 @@ script:
 
 [script thw_lacuna_after]
 script:
-  * The jars on her shawl crack, one by one, and the lights fly away. Mother Lacuna sits down on a box and breathes hard. For a moment she is only a tired old woman.
+  * The jars on her shawl crack, one by one, and the lights fly away. Mother Lacuna sits down on a box and breathes hard. One of her shoes has come off.
   thw_lacuna: There. Now you've made me spill. The gentleman said you might come. He told me not to be brave. I never listen.
   thw_lacuna: I'll be off. It's a long walk and my feet hurt. But look at these shelves first, before you do anything. Every one of these people came to my door *crying*, and went away *happy*.
   thw_lacuna: If you break the jars, they'll get it all back at once, and you'll hear them cry. Then you'll wonder if you did the right thing. You'll wonder for years, duck.
@@ -436,13 +435,13 @@ script:
   thw_elowen: My mother's memory of me is on one of these shelves.
   thw_elowen: {wren}. I cannot decide this. I want her back too much to be fair. You have nothing in any of these jars. Tell me what to do, and I will do it. But I will never forget what you chose.
   if party corwin
-    corwin: I'd give a lot to forget Greywatch. But I'd be a worse man without it. I can't tell you what's right, lamplighter.
+    corwin: I'd give a lot to forget Greywatch. Some nights I'd have drunk her tea. I can't tell you what's right, lamplighter.
   if party saffi
     saffi: They did ask her to do it. But they were hurting, and she tricked them. Does that count? I don't know. I don't know! Don't look at me, I'm seventeen!
   if party brakka
     brakka: If you forget a debt, you still owe it! Break the crockery, I say. But it's you who'll have to hear them cry.
   choice
-    "Break them. A grief is part of who they are. They get it back."
+    "Break them. It's theirs. They should have it back."
       run thw_smash
     "Leave them. They chose this. We shouldn't undo it for them."
       run thw_keep
@@ -461,7 +460,7 @@ script:
   fx shake
   * Hundreds of lights fly up through the ceiling.
   fx flash
-  * For a moment it is silent. Then you hear someone in the Glade above you start to cry. Another joins in, and then all of them. They remember.
+  * Someone in the Glade above you starts to cry. Another joins in, and then all of them.
   thw_elowen: That is my mother. The third voice. I would know it anywhere.
   thw_elowen: I have not heard her cry since I was ninety. I had forgotten how angry she sounds.
   rep wardens 10
@@ -469,9 +468,9 @@ script:
 [script thw_keep]
 script:
   set jars_kept
-  * Elowen does not speak for a long time.
+  * Elowen pushes a jar back from the edge of its shelf.
   thw_elowen: You mean that my mother asked for this, and it was her choice. Even though it was me she wanted to forget.
-  thw_elowen: Perhaps you are right. I will try to forgive you for it.
+  thw_elowen: Perhaps you are right. Do not talk to me for a while.
   * She goes along the shelves alone and reads the labels until she finds one. She wraps the jar in her cloak and puts it in her pack. She does not show it to you.
   thw_elowen: This one comes with me. I will not open it. But I will not leave it in a cellar.
   * She walks out and does not look back. Behind you the lights still glow in their jars.
@@ -488,8 +487,8 @@ script:
     thw_maelis: I left you. I sat in that chair and I asked her to make me forget you. What kind of...
     thw_elowen: You watched for a whole year first. I know what you asked for, and I know why. Sit down. You are shaking.
     thw_maelis: I am *angry*. I am so angry. I had forgotten what it feels like.
-    thw_elowen: Yes. That is you. Welcome home.
-    * Outside, by the pool, people are holding on to each other and crying. Nobody is smiling any more. But they know who they are again.
+    thw_elowen: Good. You can shout at me on the way home.
+    * Outside, by the pool, people are holding on to each other and crying. They are calling each other by name.
   else
     * Upstairs, nothing has changed. The kettle has boiled dry. Maelis Ashbough looks round from the window when you come up.
     thw_maelis: Oh! You startled me. Has the healer gone out? She will be back. Would you like to sit? The light is lovely just now.
@@ -498,7 +497,7 @@ script:
     * Elowen stops in the doorway with her back to the room.
     thw_elowen: Goodbye.
     * By the pool, the patients are still smiling at the water. One of them waves.
-  thw_elowen: We go to the Root now, {wren}. North-west, past the city. Please, let us go quickly. I do not want to think about this.
+  thw_elowen: We go to the Root now, {wren}. North-west, past the city. Please, let us go quickly.
 
 # ----------------------------------------------------------------------
 # The Hollow King's Root
@@ -509,7 +508,7 @@ script:
   * You make a rubbing of the root wall. Rows of names come up, cut small and deep. The oldest are in a script nobody uses any more:
   * "THESE WENT DOWN TO BE READ AND CAME UP REEVE." There are forty names. The last one is AELIN THISTLEDOWN. Below it there is space for more.
   if party elowen
-    elowen: When she came here, all the writing was still on her arm. I wish I had known her then.
+    elowen: When she came here, all the writing was still on her arm.
   if !thw_root_rub_1_done
     set thw_root_rub_1_done
     xp 250
@@ -539,7 +538,7 @@ script:
   battle faded_warden faded_warden faded_warden noflee
   * They make no sound as they fade away. Three leaf-brooches fall to the floor.
   if party corwin
-    corwin: They stood guard here to the very end, and nobody knew. They were good soldiers. I'd have liked to buy those three a drink.
+    corwin: They stood guard here to the very end, and nobody came to relieve them.
   xp 400
 
 [script thw_root_knight]
@@ -633,7 +632,7 @@ script:
     "You're already eating our bread. You might as well stay."
       thw_elowen: It is very bad bread. I will stay anyway.
     "We need your bow. Come."
-      thw_elowen: That is honest. I like that. I will come.
+      thw_elowen: You need my bow? Very well. I will come and carry it for you.
   if party corwin
     corwin: That's the first Plume. Hesper named three that we can reach. Well done, lamplighter. Now for the next one.
   if party saffi

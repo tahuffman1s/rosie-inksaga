@@ -163,7 +163,7 @@ face = face.folk.child_f.3
 script:
   if q.msw_drawing == 100
     if msw_tansy_truth
-      msw_tansy: I'm drawing everything we did. The frog, and the day we fell in. When Miri comes I'll show her, and then she'll know it all again. It's not the same as remembering, but it's something, isn't it?
+      msw_tansy: I'm drawing everything we did. The frog, and the day we fell in. When Miri comes I'll show her, and then she'll know it all again. I've written FROG on the frog.
     else
       msw_tansy: Market day's Thursday. I've washed my arm and drawn the vines again, neater. She'll laugh. She always laughs at my vines.
     end
@@ -226,7 +226,7 @@ script:
         msw_nell: He's in the house. Go now, please. And thank you. I wouldn't have dared to do it.
       "Keep it for him, Nell, until he asks for it himself."
         * She takes the jar carefully in her apron.
-        msw_nell: I can do that. I've carried the rest of it for eleven years. I can look after one jar.
+        msw_nell: I can do that. Give it here.
         msw_nell: He'll ask. He keeps looking at those boots. Here, this isn't much. It was Wat's. He won it at the cattle fair.
         take thw_jar_ferry
         add thw_jars_returned 1
@@ -284,7 +284,7 @@ face = face.folk.dog.3
 script:
   * The dog is lying beside a patch of white ground, the size and shape of a cottage. It looks up at you and wags its tail twice. Then it looks back at the white.
   if party corwin
-    corwin: It's waiting for someone. They were erased, but the dog remembers.
+    corwin: It's waiting for someone.
   if !msw_dog_fed
     choice
       "Share a bit of travel bread." if has travel_bread
@@ -616,7 +616,7 @@ script:
   if party elowen
     elowen: Ferryman. Whose are the small boots by your door?
     msw_hob: Those? I don't know. Nell won't have them moved. I can't think why.
-    * Elowen looks at him sadly and says nothing more.
+    * Elowen bends down and sets the boots straight, side by side.
 
 [npc msw_pim]
 name = Pim

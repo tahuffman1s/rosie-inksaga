@@ -353,7 +353,7 @@ script:
     end
   if jars_smashed
     ilv_caer: My wife Maelis is home. She sits there by the window, and she is angry, and she cries. Every time Elowen comes in, she reads her arm. It is the best week I have had all year.
-    ilv_caer: I am a carver. I made a hundred spoons this summer, because I missed her and did not know what else to do.
+    ilv_caer: I am a carver. I made a hundred spoons this summer. Would you like a spoon?
   elif jars_kept
     ilv_caer: I walked to the Glade yesterday. Maelis wished me good day and asked if I had come far. She did not know me. I sat with her for an hour, and it was pleasant. I shall go again tomorrow.
     ilv_caer: Do not tell Elowen that I am happy with that. I am not. But it is better than nothing.
@@ -366,7 +366,7 @@ script:
     ilv_caer: You have the one I made when you were a hundred and forty. It is too small, and you were too proud to tell me. I measured your glove while you slept. Take this one.
     give thw_ashbough_ring
     elowen: ... It fits. You measured my glove.
-    ilv_caer: I cannot mend your arm, child. But I can make you a good ring.
+    ilv_caer: I cannot mend your arm, child. The ring is heart-oak. Do not get it wet.
 
 [npc ilv_maelis_home]
 name = Maelis Ashbough
@@ -374,7 +374,7 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.1
 script:
   ilv_maelis_home: Lamplighter! Sit down, if you can find a chair. Caer has carved most of them into spoons.
-  ilv_maelis_home: I remember everything now. Every morning of that year, when I watched her arm fade. It hurts, and I am so glad to have it back.
+  ilv_maelis_home: I remember everything now. Every morning of that year, when I watched her arm fade. I have been shouting since the day I came home.
   if party elowen
     ilv_maelis_home: Elowen. Show me your arm.
     elowen: Mother, you read it at breakfast.
@@ -446,7 +446,7 @@ script:
     ilv_wenna: That is mine. I do not know what is in it. I only know that I walked a day to be rid of it. Since I came home there is a verse missing from the song, and everybody is being very careful not to look at me.
     choice
       "It's the verse, and the night you lost it. You can't have one without the other. Your choice."
-        ilv_wenna: Then I want it. Forgetting the words once is bad. Losing them for everyone is worse.
+        ilv_wenna: Then I want it. Give it to me quickly, please, before I think.
         * She pulls out the stopper before she can change her mind. The light goes into her. She shuts her eyes tight and says "oh no, oh *no*," very quietly.
         * Then she opens her eyes and sings, alone and a little flat: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
         ilv_wenna: There. It is back. And I remember that night again, too. It was awful! But thank you. Please take this. It was my grandmother's, and she never forgot a word, so perhaps it is lucky.
@@ -555,7 +555,7 @@ face = face.folk.sylvar_warden.4
 script:
   if q.thw_patrol == 100
     if thw_tamsel_chose
-      ilv_tamsel: I helped to carry Oriel up the stair. She woke at the top and said, "You are late, Tamsel. But you came." I do not think she has forgiven me yet. It is a start.
+      ilv_tamsel: I helped to carry Oriel up the stair. She woke at the top and said, "You are late, Tamsel. But you came." I do not think she has forgiven me yet.
     else
       ilv_tamsel: They are alive, and I am glad. I think I would have opened the jar myself, if anyone had asked me. Now I will never know.
     end
@@ -571,7 +571,7 @@ script:
     * The young warden looks at the jar. He knows his own name on the label, but he does not know what is inside.
     ilv_tamsel: "Where he left them." The label says I went twice. I must have wanted very much to be rid of it. Did the captain tell you that I am brave now? I volunteer for everything. It does not feel right. It does not feel like me.
     if party corwin
-      corwin: Lad, I left a village once when I should have stayed. I was under orders, but that doesn't help. I've remembered it for nine years, and I'd not give up one day of that. It keeps me honest. Open the jar.
+      corwin: Lad, I left a village once when I should have stayed. I was under orders, but that doesn't help. Open the jar. I'll sit with you.
     choice
       "Three wardens might still be alive. Only you know where."
         ilv_tamsel: Then I must know it. Stand back, please. I think I am going to be sick.
@@ -681,7 +681,7 @@ script:
     if ilv_arm_truth
       ilv_orrin: Edric. I say his name every day now. I had a brother, and I sent him away. I was right, and I am still sorry. Thank you for telling me the truth.
     else
-      ilv_orrin: I had two great days: my oath, and my Liriel. It was a good life. And yet I feel sure there were three. Never mind. I am old, and I must have counted wrong.
+      ilv_orrin: I had two great days: my oath, and my Liriel. It was a good life. I feel sure there were three, though. Never mind. I am old, and I must have counted wrong.
     end
   if q.ilv_arm == 20
     ilv_orrin: You found them. I can see it in your face. Sit down and tell me what they say, young one. I am ready.
@@ -695,7 +695,7 @@ script:
     choice
       "Tell him all of it."
         set ilv_arm_truth
-        * You read him the third. He listens with his head down. Afterwards he is quiet for a long time.
+        * You read him the third. He listens with his head down, turning a ring round and round on his finger.
         ilv_orrin: Edric. I had a brother. I had forgotten him, and I had forgotten that I sent him away. I thought I had always been a gentle man.
         ilv_orrin: He must be dead by now. We do not live long away from the oaks. No, do not be sorry. It is my life, and I want all of it. Here, take this ring. It was his. I had kept it, and I did not know whose it was.
         give ring_guard
@@ -743,7 +743,7 @@ script:
   * You make a rubbing low on the great trunk at the edge of the garden. The letters are small and cut very deep:
   * "THIS DAY I CAST OUT MY BROTHER EDRIC, WHO SOLD HEART-OAK TO THE AXE-MEN. I WAS RIGHT. I HAVE NOT FORGIVEN MYSELF."
   if party corwin
-    corwin: Hm. Poor man. I know how that feels.
+    corwin: Hm. He cut that deep.
   set ilv_rub_3
   run ilv_rub_check
 
@@ -753,7 +753,7 @@ script:
     * That was the last of Orrin's three days.
     quest ilv_arm 20
   elif q.ilv_arm == 0
-    * Someone carved this long ago, where the Reeve would not see it. It must have been an important day in someone's life.
+    * Someone carved this long ago, where the Reeve would not see it.
 
 # ----------------------------------------------------------------------
 # Shops and the inn
@@ -835,7 +835,7 @@ script:
     "Show me your remedies."
       shop ilv_simples
     "What should a healer do for people?"
-      ilv_yarrow: Make them well, and leave them whole. It may hurt. I have set bones for four hundred years, and I never cured a broken arm by cutting it off.
+      ilv_yarrow: Set the bone, and tell them to rest it. They never rest it. I have set bones for four hundred years, and I never cured a broken arm by cutting it off.
     "Nothing today."
 
 [npc ilv_guard_a]

@@ -82,11 +82,11 @@ script:
       thw_yew: There is moss on Hannah's stone already. That is a good sign here.
     end
   if jars_smashed
-    thw_yew: Listen. They have all remembered what they came here to forget. It is a terrible sound, but it is right. This is what the Glade is for.
+    thw_yew: Listen. They have all remembered what they came here to forget. It is a terrible sound, but it is right.
     thw_yew: I have a lot of work now. I shall need more stones.
   elif jars_kept
     thw_yew: She is gone, and they are still smiling. So you left the jars. I will not say you were wrong. I have kept these stones for five hundred years, and sometimes I have wished I could forget too.
-    thw_yew: But look at them. They sit by the pool and do not know why they came, so they do not know when to leave. I do not think that is peace.
+    thw_yew: But look at them. They sit by the pool and do not know why they came, so they do not know when to leave.
   else
     thw_yew: I keep the stones here. There are nine hundred and four names. I say them all every evening, starting at the gate. It takes until the moon is up.
     thw_yew: The healer has offered three times to take them away from me. "All that sorrow, duck, at your age." I said no. She laughed and patted my arm. Afterward I counted my names twice, to be sure.
@@ -108,7 +108,7 @@ script:
     "The healer could take that sadness away."
       thw_mourner: I know. I have stood at her door. But it is all I have left of them. If I give it to her, there will be nothing left to show they ever lived.
     "I'm sorry."
-      thw_mourner: Thank you. It helps that someone saw me here and will remember it.
+      thw_mourner: Thank you. Would you hold these a moment? My knees are wet.
 
 [script thw_well_rub]
 script:
@@ -164,7 +164,7 @@ face = face.folk.guard.0
 script:
   if jars_smashed
     thw_patient_ivo: I was at Greywatch, on the north wall, when the Blank came over it. My sergeant forgot how to hold his spear. Then he forgot what a spear was. And I ran. I ran until there were trees.
-    thw_patient_ivo: I remember all of it now. And I'm glad. I need to know what I ran from.
+    thw_patient_ivo: I remember all of it now. I've still got his gloves.
     if party corwin
       corwin: Soldier. I'm Ser Corwin Hale. I was at Greywatch a month ago. There was nothing you could have done. I looked.
       thw_patient_ivo: ... Commander Hale? They said you'd quit. They said you were drunk in Brindleford.
