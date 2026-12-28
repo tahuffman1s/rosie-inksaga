@@ -858,7 +858,10 @@ impl Game {
 
     /// Where people take a room for the night there is a chest for their things.
     fn lodgers_chest(&mut self) {
-        if self.host().is_none() {
+        // (Highcalder in its bunting is there for a week and never again. And whatever became of
+        // the host, a chest that was let stays.)
+        let let_ = self.save.home.chests.contains_key(&format!("inn.{}", self.map.id));
+        if self.map.id.starts_with("fal_") || (self.host().is_none() && !let_) {
             return;
         }
         let Some(from) = super::jobs::way_in(&self.db, &self.map) else { return };

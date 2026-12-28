@@ -48,7 +48,7 @@ fn every_house_is_sold_and_can_be_lived_in() {
         let mut g = game(None);
         let db = g.db.clone();
         g.forced = Some((12, sky::Weather::Clear));
-        for (k, v) in [("q.mq01", 100), ("has_ship", 1)] {
+        for (k, v) in [("q.mq01", 100), ("has_ship", 1), ("corwin_joined", 1)] {
             g.save.set(k, v);
         }
         // Whoever sells it stands somewhere, and can be walked up to.
@@ -530,6 +530,15 @@ fn a_chest_at_the_inn() {
     assert!(tap(&mut g, 960));
     g.interact(e.x, e.y);
     assert_eq!((g.mode_name(), g.save.gold), ("home", 10), "it is theirs for good");
+    // Whatever becomes of the innkeeper.
+    let host = g.map.ents.iter().filter_map(|e| if let EntKind::Npc(n) = &e.kind { Some(n.clone()) } else { None }).collect::<Vec<_>>();
+    for h in host {
+        g.save.dead.insert(h, 0);
+    }
+    g.mode = Mode::Field;
+    g.load_map("brf_inn");
+    assert!(g.map.ents.iter().any(|e| matches!(&e.kind, EntKind::Thing(t) if t == "home_box")));
+    assert!(!have.iter().any(|m| m.starts_with("fal_")));
 }
 
 #[test]
