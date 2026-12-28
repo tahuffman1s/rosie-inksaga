@@ -221,7 +221,7 @@ impl Game {
     }
 
     pub(crate) fn dead(&self, npc: &str) -> bool {
-        self.save.dead.contains_key(npc) || self.gone(npc)
+        self.fell(npc)
     }
 
     /// Who lives there now: the person, and the map they are on.
@@ -400,6 +400,10 @@ impl Game {
                 let can: Vec<String> = makes(db, &w.kind, skill + 1).into_iter().filter(|i| (w.what.is_empty() || w.what.contains(i)) && db.items.get(i).is_some_and(|i| i.price > 0 && i.price <= 60 + 40 * level)).collect();
                 j.what = pick(&can, 4)?;
                 j.quality = (seed as i32 & 1).min(skill / 6) + (skill / 20).min(1);
+                // (Some things are made more of, and not better.)
+                if !super::craft::graded(db, &j.what) {
+                    j.quality = 0;
+                }
                 let price = db.items.get(&crate::db::item_id(&j.what, j.quality, None))?.price;
                 pay = 8.0 + 2.0 * level as f32 + 0.85 * price as f32;
             }
@@ -567,7 +571,7 @@ impl Game {
         for m in rooms(&db, town) {
             for e in db.maps.get(&m).map(|m| m.ents.as_slice()).unwrap_or_default() {
                 let EntKind::Npc(id) = &e.kind else { continue };
-                if out.is_empty() && self.save.dead.get(id).is_some_and(|d| (0..7).contains(&(today - d))) {
+                if out.is_empty() && self.dead(id) && self.save.dead.get(id).is_some_and(|d| (0..7).contains(&(today - d))) {
                     let name = db.npcs.get(id).map_or("", |n| n.name.as_str());
                     let text = match hash(id) % 3 {
                         0 => format!("{name} is dead. The burial is on the next dry morning. Whatever {name} asked for on this board is off."),
@@ -749,9 +753,10 @@ impl Game {
         }
     }
 
-    /// What the party carries that would do, the plainest first.
+    /// What the party carries that would do, the plainest first. Nobody hands over a blade
+    /// with a spell on it for a plain one.
     fn fitting(&self, j: &Job) -> Vec<(String, i32)> {
-        let mut v: Vec<(String, i32)> = self.save.items.iter().filter(|(id, _)| matches!(crate::db::item_parts(id), (base, q, _) if base == j.what && q >= j.quality)).map(|(a, b)| (a.clone(), *b)).collect();
+        let mut v: Vec<(String, i32)> = self.save.items.iter().filter(|(id, _)| matches!(crate::db::item_parts(id), (base, q, None) if base == j.what && (q >= j.quality || !super::craft::graded(&self.db, base)))).map(|(a, b)| (a.clone(), *b)).collect();
         v.sort_by_key(|(id, _)| (crate::db::item_parts(id).1, id.len()));
         v
     }
@@ -898,7 +903,7 @@ impl Game {
             return None;
         }
         let today = self.today();
-        if hash(&format!("{npc}{today}")) % 4 != 0 || self.save.board.get("asked") == Some(&today) || !self.calm(npc) {
+        if hash(&format!("{npc}{today}")) % 4 != 0 || self.save.board.get("asked") == Some(&today) || self.wary(npc) || !self.calm(npc) {
             return None;
         }
         let town = self.town_here()?;
@@ -1024,9 +1029,12 @@ pub(crate) fn crier(town: &str) -> String {
 
 pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     let Mode::Board(mut m) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
+    if input == Input::Tick {
+        g.mode = Mode::Board(m);
+        return;
+    }
     g.touch(Dirty::Some);
     match (&input, hit, m.open) {
-        (Input::Tick, ..) => g.dirty = Dirty::None,
         (_, Some(id), None) if (100..110).contains(&id) => {
             let k = (id - 100) as usize;
             if m.notes.get(k).is_some_and(|n| !n.taken) {

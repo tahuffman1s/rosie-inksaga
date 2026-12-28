@@ -230,7 +230,11 @@ script:
   give flour 1
   give salt 1
   craft cooking
-  brf_cook: Nobody will die of it. Come round the back whenever you like. Most cooks will let you, if you wash up.
+  if won
+    brf_cook: Nobody will die of it.
+  else
+    brf_cook: Well, that's one less plate to wash.
+  brf_cook: Come round the back whenever you like. Most cooks will let you, if you wash up.
 
 # The same trouble in Highcalder.
 [script intro_cook_potboy]
@@ -252,7 +256,10 @@ script:
   give flour 1
   give salt 1
   craft cooking
-  hcl_potboy: It looks like stew! I'll say I made it. ...If she's cross, I'll say you did.
+  if won
+    hcl_potboy: It looks like stew! I'll say I made it. ...If she's cross, I'll say you did.
+  else
+    hcl_potboy: I'll tell her it was like that when I got here. ...It WAS like that.
 
 # ================================================================ Brindleford: the forge
 
@@ -308,7 +315,10 @@ script:
   set taught_smithing
   give iron_ingot 2
   craft smithing
-  hcl_armour_girl: That's not bad, for a cousin.
+  if won
+    hcl_armour_girl: That's not bad, for a cousin.
+  else
+    hcl_armour_girl: Well. If Mother asks, nobody was here.
 
 # ================================================================ Brindleford: the board
 
@@ -449,9 +459,13 @@ script:
   give ember_coal 2
   give ink_vial 2
   craft enchanting
-  if party saffi
+  if won and party saffi
     saffi: You held your breath. Everybody does. It doesn't help.
-  hcl_student_b: Right. I think I saw how you did the end. Keep the coals. They've burned two holes in my bag.
+  if won
+    hcl_student_b: Right. I think I saw how you did the end.
+  else
+    hcl_student_b: No? Mine go like that, too.
+  hcl_student_b: Keep the coals. They've burned two holes in my bag.
 
 [script intro_enchant_halla]
 script:
@@ -471,7 +485,10 @@ script:
   give rune_chip 2
   give ink_vial 2
   craft enchanting
-  hcl_ath_dvarrin: Hm. It's straighter than mine. Repeat that, and I'll take you to court.
+  if won
+    hcl_ath_dvarrin: Hm. It's straighter than mine. Repeat that, and I'll take you to court.
+  else
+    hcl_ath_dvarrin: Leave it. He never looks at them anyway.
 
 # ================================================================ said in passing
 

@@ -281,10 +281,26 @@ fn cast_here(g: &mut Game, hero: usize, spell: &str, score: i32) -> String {
     format!("{how}{}.", told.join(", "))
 }
 
+/// The last page of what is listed now.
+fn last_page(g: &Game, m: &Menu) -> usize {
+    let (n, rows) = match (m.tab, &m.view) {
+        (Tab::Party, View::Equip(slot)) => (fits(g, m.hero, *slot).len(), ROWS - 1),
+        (Tab::Party, View::Spells) => (g.save.heroes.get(m.hero).map_or(0, |h| h.spells.len()), ROWS),
+        (Tab::Items, _) => (bag(g, m.kind).len(), BAG_ROWS),
+        (Tab::Journal, _) if m.sub == 1 => (book::met(g).len(), book::rows()),
+        (Tab::Journal, _) if m.sub == 2 => (g.db.fish.len(), book::rows()),
+        (Tab::Journal, _) if m.sub == 0 => (journal(g).len(), QUESTS),
+        _ => (0, 1),
+    };
+    n.div_ceil(rows).max(1) - 1
+}
+
 pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     let Mode::Menu(mut m) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
     let db = g.db.clone();
+    let was = g.dirty;
     g.touch(Dirty::Some);
+    m.page = m.page.min(last_page(g, &m));
     let mut close = false;
     let mut run = None;
     if let Some((t, hero)) = &mut m.trace {
@@ -297,7 +313,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             (Input::Tick, _) => {
                 done = t.over(g.now_ms);
                 if !done {
-                    g.dirty = Dirty::None;
+                    g.dirty = was;
                 }
             }
             (_, Some(427)) => done = true,
@@ -318,7 +334,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     }
     if input == Input::Tick {
         g.mode = Mode::Menu(m);
-        g.dirty = Dirty::None;
+        g.dirty = was;
         return;
     }
     match (&input, hit) {
@@ -340,7 +356,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.note.clear();
             g.touch(Dirty::Screen);
         }
-        (Input::Forward, _) | (_, Some(407)) => m.page += 1,
+        (Input::Forward, _) | (_, Some(407)) => m.page = (m.page + 1).min(last_page(g, &m)),
         (_, Some(406)) => m.page = m.page.saturating_sub(1),
         (_, Some(id)) if (430..440).contains(&id) => {
             let i = (id - 430) as usize;
@@ -847,7 +863,7 @@ pub(crate) struct ShopUi {
     shop: Shop,
     sell: bool,
     page: usize,
-    note: String,
+    pub(super) note: String,
 }
 
 impl ShopUi {
@@ -864,6 +880,9 @@ pub(crate) fn shop_input(g: &mut Game, input: Input, hit: Option<u32>) {
     let Mode::Shop(mut s) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
     let db = g.db.clone();
     g.touch(Dirty::Some);
+    // The page that is shown: there may be fewer by now.
+    let last = if s.sell { sellable(g).len() } else { s.shop.items.len() }.div_ceil(ROWS).max(1) - 1;
+    s.page = s.page.min(last);
     match (&input, hit) {
         (Input::Back, _) | (_, Some(602)) => {
             g.touch(Dirty::Screen);
@@ -879,7 +898,7 @@ pub(crate) fn shop_input(g: &mut Game, input: Input, hit: Option<u32>) {
             s.page = 0;
         }
         (_, Some(406)) => s.page = s.page.saturating_sub(1),
-        (Input::Forward, _) | (_, Some(407)) => s.page += 1,
+        (Input::Forward, _) | (_, Some(407)) => s.page = (s.page + 1).min(last),
         (_, Some(id)) if (610..620).contains(&id) => {
             let k = s.page * ROWS + (id - 610) as usize;
             if s.sell {

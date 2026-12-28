@@ -332,6 +332,19 @@ fn mounted(wall: &Sprite, beast: &Sprite) -> Sprite {
     Sprite { w, h, px }
 }
 
+/// Where the lodgers' chest stands in a room with this strongbox, if it has one (`night.rs`
+/// has to know as well: nobody lies down on it).
+pub(super) fn box_at(db: &crate::db::Db, m: &crate::world::Map, coffer: Option<(i32, i32)>) -> Option<(i32, i32)> {
+    let from = super::jobs::way_in(db, m)?;
+    let not: Vec<(i32, i32)> = coffer.into_iter().collect();
+    super::jobs::free_spot(m, from, &not, &|x, y| {
+        let wall = |p: (i32, i32)| matches!(m.tile(p.0, p.1), '#' | 'v' | '^');
+        let busy = around((x, y)).iter().any(|p| matches!(m.tile(p.0, p.1), 'c' | 'h' | 'n' | '+' | '<' | '>' | 'q'));
+        let walls = around((x, y)).iter().filter(|p| wall(**p)).count() as i64;
+        (!busy && walls > 0).then(|| 40 - walls * 12 - if wall((x, y - 1)) { 14 } else { 0 } + (super::hash(x, y) % 5) as i64)
+    })
+}
+
 impl Game {
     // -------------------------------------------------------- for others
 
@@ -865,15 +878,7 @@ impl Game {
         if self.map.id.starts_with("fal_") || (self.host().is_none() && !let_) {
             return;
         }
-        let Some(from) = super::jobs::way_in(&self.db, &self.map) else { return };
-        let not: Vec<(i32, i32)> = self.coffer().into_iter().collect();
-        let m = &self.map;
-        let at = super::jobs::free_spot(m, from, &not, &|x, y| {
-            let wall = |p: (i32, i32)| matches!(m.tile(p.0, p.1), '#' | 'v' | '^');
-            let busy = around((x, y)).iter().any(|p| matches!(m.tile(p.0, p.1), 'c' | 'h' | 'n' | '+' | '<' | '>' | 'q'));
-            let walls = around((x, y)).iter().filter(|p| wall(**p)).count() as i64;
-            (!busy && walls > 0).then(|| 40 - walls * 12 - if wall((x, y - 1)) { 14 } else { 0 } + (super::hash(x, y) % 5) as i64)
-        });
+        let at = box_at(&self.db, &self.map, self.coffer());
         if let Some((x, y)) = at {
             self.map.ents.push(Ent { sym: char::from_u32(SYM + 255).unwrap_or('?'), x, y, kind: EntKind::Thing("home_box".into()), cond: None, nth: 0 });
         }

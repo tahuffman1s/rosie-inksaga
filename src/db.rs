@@ -522,7 +522,10 @@ impl Made for Item {
                 it.resist.push(school.to_string());
             }
             it.name = format!("{} of {of}{}", it.name, ["", " II", " III"][n as usize - 1]);
-            it.price += 120 * n * n;
+            // What cannot be sold still cannot.
+            if it.price > 0 {
+                it.price += 120 * n * n;
+            }
         }
         Some(it)
     }

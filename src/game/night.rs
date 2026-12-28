@@ -450,6 +450,11 @@ impl Game {
             }
             let inn = self.room(room).inn;
             let coffer = lock::coffer_at(&db, &m);
+            if inn || self.save.home.chests.contains_key(&format!("inn.{room}")) {
+                if let Some((x, y)) = super::home::box_at(&db, &m, coffer) {
+                    m.ents.push(Ent { sym: '?', x, y, kind: EntKind::Thing("home_box".into()), cond: None, nth: 0 });
+                }
+            }
             let (beds, floor) = berths(&m, coffer, if inn { 3 } else { 2 });
             let mut beds = VecDeque::from(beds);
             let cast = self.cast_of(room);
@@ -534,8 +539,9 @@ impl Game {
         self.room(room).public && idle_talk(&self.db, npc) && self.keeps(npc, wanted, cast) == Keep::Home
     }
 
-    /// A map was loaded: put to bed on it whoever sleeps, and away who is not there.
-    pub(crate) fn night_map(&mut self) {
+    /// Another map: who slept on the last one, and who was away from it, is nothing to this
+    /// one (whose things have the same symbols).
+    pub(crate) fn night_over(&mut self) {
         let n = &mut self.night;
         n.hidden.clear();
         n.pose.clear();
@@ -543,6 +549,11 @@ impl Game {
         n.movers.clear();
         n.dark.clear();
         n.known = false;
+    }
+
+    /// A map was loaded: put to bed on it whoever sleeps, and away who is not there.
+    pub(crate) fn night_map(&mut self) {
+        self.night_over();
         self.night.late = self.late_now();
         if self.night.late {
             self.to_bed(false);

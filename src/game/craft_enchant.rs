@@ -133,6 +133,7 @@ impl Runes {
         }
         let id = item_id(base, q, Some((school, n)));
         self.on.becomes(g, &id);
+        g.save.set("won", 1);
         let note = match school {
             "ember" => "It is warm now, and stays warm.",
             "rime" => "There is frost on it, and it does not melt in your hand.",

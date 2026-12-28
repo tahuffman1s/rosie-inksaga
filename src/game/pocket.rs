@@ -67,6 +67,8 @@ pub(crate) struct Pocket {
 
 pub(crate) const FULL: i32 = 100;
 const DEEP: i32 = 4;
+/// So many days somebody keeps an eye on who had a hand in their pocket. (A day is short.)
+const WARY: i64 = 3;
 
 /// What the hand risks: their level against the leader's, and what they do for a living.
 pub(crate) fn hardness(over: i32, guard: bool, child: bool, skill: i32, night: bool, sneak: bool) -> i32 {
@@ -108,8 +110,14 @@ impl Game {
         if self.coffer().is_some() && self.coffer_owner().is_some_and(|o| o.0 == id) {
             out.push((format!("key_{}", self.map.id), 1));
         }
+        let id = self.grave(&id);
         out.retain(|i| !self.save.taken.contains_key(&format!("{id}:{}", i.0)));
         out
+    }
+
+    /// Did this one catch the leader at something not long ago?
+    pub(crate) fn wary(&self, npc: &str) -> bool {
+        self.save.taken.get(&format!("wary:{}", self.grave(npc))).is_some_and(|d| self.today() < d + WARY)
     }
 
     /// For pictures: into the pocket of this person of the map.
@@ -137,7 +145,7 @@ pub(crate) fn start(g: &mut Game, ent: usize) {
         g.say("", &format!("{} has no pockets.", upper(&name)));
         return;
     }
-    if g.save.taken.get(&format!("wary:{npc}")) == Some(&g.today()) {
+    if g.wary(&npc) {
         g.say("", &format!("{} keeps one hand on the pocket and both eyes on you.", upper(&name)));
         return;
     }
@@ -252,7 +260,7 @@ fn turn(g: &mut Game, p: &mut Pocket, what: usize) {
     tell(g, p);
     if let Some(t) = got {
         let today = g.today();
-        g.save.taken.insert(format!("{}:{}", p.npc, t.id), today);
+        g.save.taken.insert(format!("{}:{}", g.grave(&p.npc), t.id), today);
         let name = if t.id == "gold" {
             g.save.gold += t.n;
             format!("{} gold", t.n)
@@ -270,7 +278,7 @@ fn turn(g: &mut Game, p: &mut Pocket, what: usize) {
 /// They have felt it.
 fn caught(g: &mut Game, p: &Pocket) {
     let today = g.today();
-    g.save.taken.insert(format!("wary:{}", p.npc), today);
+    g.save.taken.insert(format!("wary:{}", g.grave(&p.npc)), today);
     if let Some(e) = g.map.ents.get(p.ent) {
         let to = super::facing(g.save.x - e.x, g.save.y - e.y);
         g.facing.insert(p.ent, to);

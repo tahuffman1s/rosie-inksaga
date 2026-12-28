@@ -410,6 +410,14 @@ impl Lock {
         Lock { what, name, level, pins: vec![false; level as usize], at: 0, jump: None, height: 0, note: String::new(), snapped: false, begun: false, inside: None }
     }
 
+    /// By what name it is known that force was tried on this one today.
+    fn forced(&self, g: &Game) -> String {
+        match &self.what {
+            What::Coffer { .. } => format!("force:{}", g.map.id),
+            What::Door { script } => format!("force:{}:{script}", g.map.id),
+        }
+    }
+
     /// Does time pass for it (does it want ticks, about seven a second)?
     pub fn waits(&self) -> bool {
         self.jump.is_some()
@@ -538,10 +546,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         (_, h) => h,
     };
     let picks = g.save.count("lockpick");
-    let forced = format!("force:{}", match &l.what {
-        What::Coffer { .. } => &g.map.id,
-        What::Door { script } => script,
-    });
+    let forced = l.forced(g);
     let tried = g.save.taken.get(&forced) == Some(&g.today());
     let set = match hit {
         Some(id @ 730..=734) => {
@@ -688,10 +693,7 @@ pub(crate) fn paint(g: &mut Game, l: &Lock) {
     g.sprite("icon.pick", x + w - 120, y - 6, 3, Blit::default());
     gfx::text_in(&mut g.canvas, &mut g.text, &format!("x {picks}"), &gfx::HEAD, rect(x + w - 66, y, 70, 40), Align::Left, Some(1));
     let moving = l.jump.is_some();
-    let forced = format!("force:{}", match &l.what {
-        What::Coffer { .. } => &g.map.id,
-        What::Door { script } => script,
-    });
+    let forced = l.forced(g);
     let tried = g.save.taken.get(&forced) == Some(&g.today());
     let half = w / 2 - 10;
     g.icon_button(rect(x, y + 66, half, 156), Some("icon.pick"), "Push", 741, false, moving || picks == 0);

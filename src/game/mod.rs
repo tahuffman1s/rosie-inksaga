@@ -27,6 +27,8 @@ mod tests_lock;
 mod tests_crime;
 #[cfg(test)]
 mod tests_craft;
+#[cfg(test)]
+mod tests_meet;
 mod crime;
 mod craft;
 mod craft_cook;
@@ -313,7 +315,9 @@ impl Vars for Env<'_> {
             }
             _ => {
                 if let Some(item) = name.strip_prefix("has.") {
-                    self.save.count(item)
+                    // One with a spell on it is one all the same.
+                    let made = format!("{item}~");
+                    self.save.count(item) + self.save.items.range(made.clone()..).take_while(|i| i.0.starts_with(&made)).map(|i| *i.1).sum::<i32>()
                 } else if let Some(id) = name.strip_prefix("party.") {
                     self.save.party.iter().any(|p| p == id) as i32
                 } else if let Some(v) = name.strip_prefix("heart.") {
@@ -717,6 +721,7 @@ impl Game {
         let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
         self.new_nights();
+        self.crimes = Default::default();
         self.keep_hours();
         self.catch_up(true);
         self.dress();
@@ -751,6 +756,7 @@ impl Game {
     fn begin(&mut self, save: Save) {
         self.save = save;
         self.new_nights();
+        self.crimes = Default::default();
         self.dress();
         self.vm = None;
         self.pending.clear();
@@ -778,6 +784,7 @@ impl Game {
             }
         }
         self.map = m;
+        self.night_over();
         self.homes.clear();
         self.slides.clear();
         self.facing.clear();

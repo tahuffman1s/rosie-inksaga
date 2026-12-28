@@ -129,7 +129,7 @@ A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
 | `verso` | the party is on the back of the page |
 | `heart.aldith >= 40` | how well the hero knows somebody (0 to 100). `heart.aldith.love`: 1 friends by choice, 2 going out, 3 promised, 4 married, 5 parted. `heart.aldith.before`: close in a game before this |
 | `heart.wed`, `heart.sweet` | married, going out, with anybody. Also `heart.wanted` (all fines), `heart.sword` `heart.coat` `heart.light` (what the hero wears), `heart.dish` `heart.burnt` (in the bag) |
-| `won` | the last `battle` was won (or the last `trace` or `pick` went well) |
+| `won` | the last `battle` was won (or the last `trace`, `pick` or `craft` went well) |
 | `traced >= 75` | how good the last `trace` was |
 | `rand < 50` | a new number 0..99 each time it is read |
 
@@ -156,7 +156,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `cards tarry` | play Blot for gold against a `[gambler]` (`data/db/gamblers.db`) |
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
-| `craft cooking` | open a craft: `cooking` `smithing` `enchanting` |
+| `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |

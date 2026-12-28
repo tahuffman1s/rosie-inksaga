@@ -33,9 +33,6 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             p.trace.whole(g)
         }
         (Input::Tick, _) => {
-            if !p.trace.over(g.now_ms) && g.toast.is_none() {
-                g.dirty = Dirty::None;
-            }
             p.trace.over(g.now_ms)
         }
         (_, Some(100)) => true,

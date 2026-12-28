@@ -47,6 +47,7 @@ impl Piece {
             None => {
                 g.save.give(&self.id, -1);
                 g.save.give(id, 1);
+                g.turned_into(&self.id, id);
             }
             Some((hero, slot)) => {
                 let db = g.db.clone();
@@ -59,6 +60,7 @@ impl Piece {
                     let s = h.stats(&db);
                     (h.hp, h.mp) = (h.hp.min(s[0]), h.mp.min(s[1]));
                 }
+                g.turned_into(&self.id, id);
             }
         }
     }
@@ -409,12 +411,17 @@ fn paint_done(g: &mut Game, m: &Craft, d: &Done) {
     }
 }
 
+/// Is there such a thing as a better one of these?
+pub(crate) fn graded(db: &crate::db::Db, make: &str) -> bool {
+    db.items.get(make).is_some_and(|i| i.kind != "use" || i.use_.as_ref().is_some_and(|u| matches!(u.0.as_str(), "heal" | "feast" | "mp" | "revive")))
+}
+
 /// What was made goes into the bag: a better one where there is such a thing, else more of
 /// it when it went well.
 pub(crate) fn give_made(g: &mut Game, make: &str, q: i32) -> (String, i32) {
-    let better = g.db.items.get(make).is_some_and(|i| i.kind != "use" || i.use_.as_ref().is_some_and(|u| matches!(u.0.as_str(), "heal" | "feast" | "mp" | "revive")));
-    let (id, n) = if better { (item_id(make, q, None), 1) } else { (make.to_string(), if q >= 2 { 2 } else { 1 }) };
+    let (id, n) = if graded(&g.db, make) { (item_id(make, q, None), 1) } else { (make.to_string(), if q >= 2 { 2 } else { 1 }) };
     g.save.give(&id, n);
+    g.save.set("won", 1);
     (id, n)
 }
 
@@ -437,6 +444,11 @@ impl Game {
     /// `craft <what>` in a script: cooking, smithing, enchanting.
     pub(crate) fn craft(&mut self, what: &str) {
         let Some(what) = ["cooking", "smithing", "enchanting"].into_iter().find(|w| *w == what) else { return };
+        // (Whether anything came of it is for a script to ask.)
+        self.save.set("won", 0);
+        self.path.clear();
+        self.goal = None;
+        self.onward = None;
         self.mode = Mode::Craft(Box::new(Craft { what, stage: Stage::List, page: 0, better: false }));
         self.touch(Dirty::Screen);
     }

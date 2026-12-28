@@ -149,6 +149,10 @@ fn told(text: impl Into<String>) -> Stmt {
 
 pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     let Mode::Deed(mut m) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
+    if input == Input::Tick {
+        g.mode = Mode::Deed(m);
+        return;
+    }
     g.touch(Dirty::Some);
     match (hit, input) {
         (Some(760), _) => {
@@ -166,12 +170,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             g.mode = Mode::Deed(m);
         }
         (Some(763), _) | (_, Input::Back) => {}
-        (_, i) => {
-            if i == Input::Tick {
-                g.dirty = Dirty::None;
-            }
-            g.mode = Mode::Deed(m);
-        }
+        _ => g.mode = Mode::Deed(m),
     }
 }
 
@@ -423,7 +422,7 @@ impl Game {
     }
 
     /// By what name the dead are known: a posted guard is one of many who are called so.
-    fn grave(&self, npc: &str) -> String {
+    pub(crate) fn grave(&self, npc: &str) -> String {
         if npc.starts_with("law_watch") {
             format!("{npc}@{}", self.map.id)
         } else {
@@ -433,16 +432,18 @@ impl Game {
 
     /// Is this person gone (dead, and nobody has taken their place)?
     pub(crate) fn gone(&self, npc: &str) -> bool {
+        self.fell(npc) && !folk::sheet(&self.db, npc, self.map.level.max(1)).essential
+    }
+
+    /// Were they killed, and nobody has taken their place?
+    pub(crate) fn fell(&self, npc: &str) -> bool {
         if self.save.dead.is_empty() {
             return false;
         }
         let Some(day) = self.save.dead.get(&self.grave(npc)) else { return false };
         let sprite = self.db.npcs.get(npc).map_or("", |n| n.sprite.as_str());
         let guard = npc.starts_with("law_watch") || super::life::groups(sprite).contains(&"guard");
-        if guard && self.today() >= day + REPLACED {
-            return false;
-        }
-        !folk::sheet(&self.db, npc, self.map.level.max(1)).essential
+        !guard || self.today() < day + REPLACED
     }
 
     // ------------------------------------------------------------ people
@@ -520,6 +521,7 @@ impl Game {
             if s.essential {
                 self.crimes.down.insert(i, self.now_ms + DOWN_MS);
                 self.crimes.grudge.insert(id.clone());
+                self.save.taken.insert(format!("wary:{}", self.grave(&id)), self.today());
                 out.push(told(format!("{name} is down on one knee.")));
                 if let Some(text) = self.line_for("law_yield", i) {
                     out.push(Stmt::Say { who: id, text });
@@ -527,18 +529,22 @@ impl Game {
                 continue;
             }
             dead += 1;
-            self.save.dead.insert(self.grave(&id), self.today());
+            // (What is round their neck as well.)
+            let has = self.belongings(i);
+            let grave = self.grave(&id);
+            self.save.dead.insert(grave.clone(), self.today());
             out.push(told(format!("{name} is dead.")));
             // (The purse that is won in the fight is a part of theirs.)
             let had = self.as_foe(i).and_then(|f| self.db.monsters.get(&f).map(|m| m.stats[7])).unwrap_or(0);
-            if s.gold > had && !self.save.taken.contains_key(&format!("{id}:gold")) {
-                out.push(Stmt::Gold(s.gold - had));
-            }
-            for (item, n) in s.items {
-                if !self.save.taken.contains_key(&format!("{id}:{item}")) {
+            for (item, n) in has {
+                if item != "gold" {
                     out.push(Stmt::Give(item, n));
+                } else if s.gold > had {
+                    out.push(Stmt::Gold(s.gold - had));
                 }
             }
+            // Whoever stands here next was never robbed.
+            self.save.taken.retain(|k, _| k.strip_prefix(&grave).is_none_or(|r| !r.starts_with(':')) && k.strip_prefix("wary:") != Some(&grave));
         }
         (out, dead)
     }
@@ -741,6 +747,21 @@ impl Game {
         (pool.get(k).copied().filter(|i| self.db.items.contains_key(i)), gold)
     }
 
+    /// So many of these the party has, those that are worn as well.
+    fn held(&self, item: &str) -> i32 {
+        self.save.count(item) + self.save.heroes.iter().flat_map(|h| h.worn()).filter(|w| *w == item).count() as i32
+    }
+
+    /// One of these is another thing now (forged, enchanted): was it a stolen one?
+    pub(crate) fn turned_into(&mut self, was: &str, is: &str) {
+        let held = self.held(was);
+        if let Some(n) = self.save.stolen.get_mut(was).filter(|n| **n > held) {
+            *n = held;
+            *self.save.stolen.entry(is.to_string()).or_insert(0) += 1;
+        }
+        self.save.stolen.retain(|_, n| *n > 0);
+    }
+
     /// So many of these are not theirs.
     pub(crate) fn hot(&self, item: &str) -> i32 {
         self.save.stolen.get(item).copied().unwrap_or(0).min(self.save.count(item))
@@ -766,11 +787,12 @@ impl Game {
     /// The leader took a step (after what is stepped on has had its say).
     pub(crate) fn law_step(&mut self) {
         if !self.save.stolen.is_empty() {
-            let items = &self.save.items;
-            self.save.stolen.retain(|i, n| {
-                *n = (*n).min(items.get(i).copied().unwrap_or(0));
+            let mut stolen = std::mem::take(&mut self.save.stolen);
+            stolen.retain(|i, n| {
+                *n = (*n).min(self.held(i));
                 *n > 0
             });
+            self.save.stolen = stolen;
         }
         if self.save.sneak {
             // Who has just caught sight of them wonders.
@@ -830,7 +852,7 @@ impl Game {
         let first = if fresh.is_empty() { here.into_iter().chain(any).min_by_key(|s| known(self, s)) } else { fresh.get(self.rand_free(fresh.len() as i32) as usize).cloned() };
         let bribe = 20 + sum / 2;
         let times = self.save.var("law_times") + 1;
-        let hot = self.save.stolen.keys().any(|i| self.hot(i) > 0);
+        let hot = self.save.stolen.keys().any(|i| self.held(i) > 0);
         for (name, v) in [("law_times", times), ("law_sum", sum), ("law_can_pay", (self.save.gold >= sum) as i32), ("law_can_bribe", (sum <= 400 && self.save.gold >= bribe) as i32), ("law_can_talk", (sum < 200) as i32), ("law_hot", hot as i32), ("law_ok", 0)] {
             self.save.set(name, v);
         }
@@ -872,10 +894,30 @@ impl Game {
 
     /// Give up what is not theirs.
     fn give_up_goods(&mut self) {
+        let db = self.db.clone();
         for (i, n) in std::mem::take(&mut self.save.stolen) {
-            let n = n.min(self.save.count(&i));
-            if n > 0 {
-                self.save.give(&i, -n);
+            let bag = n.min(self.save.count(&i));
+            if bag > 0 {
+                self.save.give(&i, -bag);
+            }
+            // What they have on they take off.
+            let mut left = n - bag;
+            for h in &mut self.save.heroes {
+                let [a, b] = &mut h.charms;
+                for slot in [&mut h.weapon, &mut h.armor] {
+                    if left > 0 && slot.as_ref() == Some(&i) {
+                        *slot = None;
+                        left -= 1;
+                    }
+                }
+                for slot in [a, b] {
+                    if left > 0 && *slot == i {
+                        slot.clear();
+                        left -= 1;
+                    }
+                }
+                let s = h.stats(&db);
+                (h.hp, h.mp) = (h.hp.min(s[0]), h.mp.min(s[1]));
             }
         }
     }
