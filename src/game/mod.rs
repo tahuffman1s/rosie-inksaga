@@ -18,6 +18,8 @@ mod tests;
 #[cfg(test)]
 mod tests_intro;
 #[cfg(test)]
+mod tests_intro2;
+#[cfg(test)]
 mod tests_opening;
 #[cfg(test)]
 mod tests_content;
@@ -910,7 +912,7 @@ impl Game {
         self.arrived = self.now_ms.max(1);
         // What is not drawn on the maps: a strongbox, a notice board.
         for what in ["board", "coffer"] {
-            if let Some((x, y)) = if what == "board" { self.board_spot() } else { self.coffer() } {
+            if let Some((x, y)) = if what == "board" { self.board_spot() } else { self.coffer() }.filter(|p| !self.map.ents.iter().any(|e| (e.x, e.y) == *p && matches!(e.kind, EntKind::Thing(_)))) {
                 self.map.ents.push(Ent { sym: '\u{E800}', x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
             }
         }

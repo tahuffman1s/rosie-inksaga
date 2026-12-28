@@ -47,6 +47,7 @@ fn read(g: &mut Game, pick: &mut dyn FnMut(&[String]) -> usize) -> Vec<String> {
                 assert!(tap(g, 100));
             }
             Mode::Blot(_) => assert!(tap(g, 700)),
+            Mode::Gift(_) => assert!(tap(g, 801)),
             Mode::Fish(_) => assert!(tap(g, 722)),
             Mode::Fight(_) => g.end_fight(true, false, true, true),
             Mode::Shop(_) | Mode::Craft(_) => g.input(Input::Back),

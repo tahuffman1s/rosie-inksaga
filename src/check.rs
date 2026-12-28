@@ -350,6 +350,13 @@ impl Ctx<'_> {
                 EntKind::Thing(t) => {
                     self.things.extend(t.strip_prefix("set:").map(str::to_string));
                     self.pictures.extend(crate::game::scene::more::prop(t).map(|p| p.0.to_string()));
+                    if crate::game::scene::TOUCHED.contains(&t.as_str()) && t != "board" {
+                        let script = format!("thing_{t}");
+                        if !self.db.scripts.contains_key(&script) {
+                            self.err(at, format!("{sym}: no script {script:?}"));
+                        }
+                        self.used_scripts.insert(script);
+                    }
                 }
                 EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
             }
@@ -613,6 +620,15 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for m in db.maps.values() {
+        for t in m.ents.iter().filter_map(|e| if let EntKind::Thing(t) = &e.kind { Some(t) } else { None }) {
+            // (`:SPRITE ..` and `=SPRITE ..` name the picture itself; `set:` is looked at below.)
+            match t.strip_prefix([':', '=']) {
+                Some(p) => cx.sprite(sprites, p.split(' ').next().unwrap_or(p)),
+                None if t.starts_with("set:") => {}
+                None if sprites.has(&format!("icon.{t}")) => {}
+                None => cx.sprite(sprites, &format!("tile.{t}")),
+            }
+        }
         let at = m.at.clone();
         if !db.themes.contains_key(&m.theme) {
             cx.err(&at, format!("no theme {:?}", m.theme));
@@ -771,7 +787,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("night_") {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("night_") && !id.starts_with("intro2_board_") && !db.works.values().any(|w| w.play == *id) {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }

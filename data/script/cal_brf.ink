@@ -37,6 +37,7 @@ stage 30 = The garnet ring is Marren's too. She pawned it to Silas Quill nine ye
 
 [script brf_enter]
 script:
+  run intro2_enter_brf
   if q.mq01 == 10
     * You reach Brindleford. There is a market square, a cattle fair, and a stone bridge over the river Brindle.
     * The bridge is blocked. A sergeant stands guard in the middle of it.
@@ -115,6 +116,7 @@ script:
     set intro_step
   choice
     "A bed for the night."
+      run intro2_hen_full
       if brf_slate_paid
         brf_hobb: For you, it's free. You paid Ser Corwin's slate. I never thought I'd see that money.
         inn 0
@@ -572,6 +574,7 @@ script:
     brf_drover: Six cows went into the water. Five came out. I searched the river, and there was nothing there.
     set brf_saw_prints
   else
+    run intro2_dickon
     brf_drover: I like cattle. They're honest. Don't buy a horse from that fellow over there.
 
 [npc brf_coper]

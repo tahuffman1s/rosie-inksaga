@@ -64,7 +64,7 @@ pub fn groups(sprite: &str) -> &'static [&'static str] {
         "merrow" => &["merrow", "grown"],
         "serrak" => &["serrak", "grown"],
         "ghost" | "faded" => &["ghost"],
-        "dog" | "cat" | "horse" => &["animal", "beast"],
+        "dog" | "cat" | "horse" | "cow" => &["animal", "beast"],
         "chicken" | "crow" => &["animal", "bird"],
         "frog" => &["animal"],
         _ => &[],
@@ -99,7 +99,7 @@ pub fn idle_of(sprite: &str) -> Idle {
     match sprite.strip_prefix("char.").unwrap_or(sprite) {
         "child_m" | "child_f" | "murkin_a" | "murkin_b" | "frog" => Idle::Hop,
         "chicken" | "crow" => Idle::Peck,
-        "dog" | "cat" | "horse" => Idle::Pet,
+        "dog" | "cat" | "horse" | "cow" => Idle::Pet,
         "smith" | "farmer" | "innkeeper" | "bard" => Idle::Work,
         "guard" | "knight" | "qasrethi_guard" | "dvarrin_guard" | "sylvar_warden" => Idle::Guard,
         "ghost" | "faded" => Idle::Float,

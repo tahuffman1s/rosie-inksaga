@@ -32,6 +32,14 @@ fn read_on(g: &mut Game) -> Vec<String> {
     out
 }
 
+/// People walk about in a scene until there is something to read again.
+fn walked(g: &mut Game) {
+    while g.mode_name() == "scene" {
+        g.now_ms += 140;
+        g.input(Input::Tick);
+    }
+}
+
 fn front(g: &Game) -> (i32, i32) {
     home::room_of(&g.db, &g.map.id).unwrap().front()
 }
@@ -66,6 +74,7 @@ fn every_house_is_sold_and_can_be_lived_in() {
             g.save.gold = gold;
             g.interact(e.x, e.y);
             for _ in 0..30 {
+                walked(&mut g);
                 g.paint();
                 match g.mode_name() {
                     "say" => g.input(Input::Forward),
@@ -98,6 +107,12 @@ fn every_house_is_sold_and_can_be_lived_in() {
         g.step(home.door.1, home.door.2);
         assert_eq!(g.map.id, home.map, "{id}");
         read_on(&mut g);
+        // Two bare rooms: one may sit down in them, or go again.
+        if g.mode_name() == "choice" {
+            let n = g.choices() as u32;
+            assert!(tap(&mut g, 99 + n));
+        }
+        assert_eq!(g.mode_name(), "field", "{id}");
         let (x, y) = g.pos();
         g.step(home.inside.0, home.inside.1);
         assert_eq!(g.pos(), home.inside, "{id}");

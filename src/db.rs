@@ -668,7 +668,8 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("mark") => EntKind::Mark,
         // Something that is only looked at (`game::scene::THINGS`), or large and without a tile
         // of its own (a cart).
-        Some("thing") if a(1)? == "fire" || crate::game::scene::thing_size(&a(1)?).is_some() => EntKind::Thing(a(1)?),
+        // (`board`: else the game finds a place for it, `Game::board_spot`.)
+        Some("thing") if crate::game::scene::TOUCHED.contains(&a(1)?.as_str()) || a(1)? == "fire" || crate::game::scene::thing_size(&a(1)?).is_some() => EntKind::Thing(a(1)?),
         Some("thing") => EntKind::Thing(format!("set:{}", a(1)?)),
         // A picture that stands there and is nothing one would bump into: its sprite, its size.
         Some("prop") => EntKind::Thing(format!(":{} {}", a(1)?, w[2..].join(" "))),

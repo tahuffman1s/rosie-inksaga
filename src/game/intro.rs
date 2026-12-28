@@ -7,8 +7,10 @@ use super::{Dirty, Game, Input, Mode, PANEL, VIEW};
 use crate::gfx::{self, rect};
 use rosie_app::rosie_ui::text::Align;
 
-/// What people show the player, and the flag each of them sets.
-pub const TAUGHT: [&str; 7] = ["taught_sneak", "taught_locks", "taught_cooking", "taught_smithing", "taught_enchanting", "taught_board", "taught_fishing"];
+/// What people show the player, and the flag each of them sets. The last four are in
+/// `data/script/intro2.ink`: somebody else's courtship, a house, and the first present and
+/// the first evening with one of those the hero may court.
+pub const TAUGHT: [&str; 11] = ["taught_sneak", "taught_locks", "taught_cooking", "taught_smithing", "taught_enchanting", "taught_board", "taught_fishing", "taught_court", "taught_house", "taught_give", "taught_hour"];
 
 /// A symbol to trace outside of a fight. Whoever spoke last goes on standing there.
 pub(crate) struct Practice {
@@ -112,6 +114,7 @@ impl Game {
         let old = loaded && at("intro_on") == 0 && (at("q.mq01") >= 60 || at("q.mq02") > 0);
         // By then two of the companions have offered as well.
         let far = at("q.mq05") > 0 || at("q.mq06") > 0 || at("q.mq07") > 0;
+        let before = loaded && at("intro2_on") == 0;
         if old || far {
             for f in TAUGHT {
                 if self.save.var(f) == 0 {
@@ -119,7 +122,14 @@ impl Game {
                 }
             }
         }
+        // Who was friends with somebody before these scenes were there has nothing to be shown.
+        if before && self.save.hearts.values().any(|h| h.know >= super::heart::KNOWN || h.love > 0) {
+            for f in ["taught_court", "taught_give", "taught_hour"] {
+                self.save.set(f, 1);
+            }
+        }
         if loaded {
+            self.save.set("intro2_on", 1);
             self.save.set("intro_on", 1);
         }
     }

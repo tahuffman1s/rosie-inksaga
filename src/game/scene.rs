@@ -146,6 +146,8 @@ pub const THINGS: [(&str, f32); 13] = [
     ("draft3", 2.6),
     ("tall_candle", 1.3),
 ];
+/// Things of a map that do something when they are touched (`[script thing_NAME]`).
+pub const TOUCHED: [&str; 2] = ["board", "lampshade"];
 /// What a map may have besides (`at 6,6 = thing ribbon on l`): it hangs on a lamp-post or a
 /// wall, or is drawn on the ground.
 const HUNG: [(&str, f32); 3] = [("ribbon", 1.5), ("pennants", 1.0), ("circle", 1.4)];
@@ -656,7 +658,7 @@ impl Game {
             .iter()
             .filter_map(|e| match &e.kind {
                 EntKind::Thing(t) if t == "fire" => Some(((e.x, e.y), 3.0)),
-                EntKind::Thing(t) if t == "lantern" => Some(((e.x, e.y), 3.6)),
+                EntKind::Thing(t) if t == "lantern" || t == "lampshade" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
                 EntKind::Thing(t) if matches!(t.as_str(), "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3") && self.ent_live(e) => Some(((e.x, e.y), 5.0)),
                 EntKind::Npc(n) if n == "hlm_osric_night" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
                 // The Wyrm glows.
@@ -675,7 +677,7 @@ impl Game {
 
     /// What the light of the place depends on besides the hour.
     pub(crate) fn odd_key(&self) -> usize {
-        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if matches!(t.as_str(), "fire" | "lantern" | "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3")) && self.ent_live(e)).count() * 2
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if matches!(t.as_str(), "fire" | "lantern" | "lampshade" | "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3")) && self.ent_live(e)).count() * 2
             + self.lamps_out() as usize
             + self.db.maps.get(&self.map.id).map_or(0, |m| m.out.iter().filter(|o| o.2.eval(&self.env())).count() * 1000)
             + self.staged.more.colour as usize * 100_000

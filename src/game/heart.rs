@@ -628,7 +628,7 @@ impl Game {
             } else if s.love == SWEET && s.know >= MARRY + 14 && s.dates >= 2 && s.done.contains("5") && !s.done.contains("asks") && s.scene_day != today {
                 Some("asks".into())
             } else {
-                self.heart_scene(&h)
+                self.heart_scene(&h).or_else(|| self.heart_first(&h, here))
             };
             if let Some(what) = big {
                 self.heart_play(&h, &what);
@@ -648,6 +648,22 @@ impl Game {
         out.push(Stmt::Heart(format!("{} hub", h.id)));
         self.run(Rc::new(out));
         true
+    }
+
+    /// The first present of all, and the first evening: they come from them, whoever it is, and
+    /// not out of a list of answers (data/script/intro2.ink).
+    fn heart_first(&self, h: &HeartDef, here: bool) -> Option<String> {
+        let s = self.save.hearts.get(&h.id)?;
+        let is = |f: &str| self.save.var(f) != 0;
+        if s.scene_day == self.today() || s.love != 0 {
+            None
+        } else if !is("taught_give") && s.know >= KNOWN && !givable(self).is_empty() {
+            Some("give1".into())
+        } else if !is("taught_hour") && s.know >= LIKES && here {
+            Some("hour1".into())
+        } else {
+            None
+        }
     }
 
     /// Run one of their scripts, and remember that it was.
@@ -684,11 +700,17 @@ impl Game {
         let Some(s) = self.save.hearts.get(&h.id).cloned() else { return };
         let id = &h.id;
         let own: Vec<Stmt> = self.db.npcs.get(&h.npc).and_then(|n| n.script.as_ref()).map_or(Vec::new(), |b| b.to_vec());
-        let mut o = vec![opt("How are things?", does(format!("{id} talk"))), opt("I've got something for you.", does(format!("{id} gift"))), opt(&h.business, own)];
-        if s.love != PARTED && s.know >= LIKES {
+        // (What was seen to be done; or else one knows them well enough to think of it.)
+        let is = |f: &str, know: i32| self.save.var(f) != 0 || s.know >= know || s.love > 0;
+        let mut o = vec![opt("How are things?", does(format!("{id} talk")))];
+        if is("taught_give", KNOWN + 8) {
+            o.push(opt("I've got something for you.", does(format!("{id} gift"))));
+        }
+        o.push(opt(&h.business, own));
+        if s.love != PARTED && s.know >= LIKES && is("taught_hour", CLOSE) {
             o.push(opt("Have you got an hour?", does(format!("{id} hour"))));
         }
-        if s.know >= KNOWN + 8 || s.love > 0 {
+        if s.know >= KNOWN + 8 && is("taught_court", LIKES) || s.love > 0 {
             o.push(opt("There's something I want to say.", does(format!("{id} say"))));
         }
         o.push(opt("See you.", Vec::new()));
@@ -1154,6 +1176,11 @@ impl Game {
             self.debug_put(spot.0, spot.1);
             self.debug_act(x, y, "npc");
         }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn heart_first_of(&self, id: &str, here: bool) -> Option<String> {
+        self.heart_first(&self.db.hearts[id].clone(), here)
     }
 
     /// How many have come because of the hero, for tests.

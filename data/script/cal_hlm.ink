@@ -46,6 +46,7 @@ script:
   name wren
   set chapter 0
   set intro_on
+  set intro2_on
   warp hlm_home A
   title "Prologue" "The Blank Morning"
   * It is late. The sun is already up.
@@ -680,6 +681,7 @@ script:
   elif q.mq00 >= 70
     hlm_reeve: Goody Ames is upset. She says you told her about a well-keeper. Hollowmere has never had a well-keeper.
   else
+    run intro2_reeve
     hlm_reeve: This oak is four hundred years old. Every Reeve cuts his mark in it. That one is mine, and that one is my father's.
 
 [npc hlm_fenner_field]

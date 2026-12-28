@@ -19,6 +19,7 @@
 //! heart ID KNOW LOVE       how well one knows somebody; heart ID WHAT: talk, feast, gift, dance ...
 //! run SCRIPT | talk NPC | until TEXT       read on until that is said (fights are won, spells go well) | beats N
 //! film DIR [ANSWER ..]     play the script that runs to its end, a picture of every box
+//! ents | act X Y [KIND]   what is on the map; walk up to it (npc) or onto it (trigger)
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -59,7 +60,7 @@ fn main() {
             Some("go") => g.debug_go(w[1], w.get(2).copied().unwrap_or("A")),
             Some("fight") => g.debug_fight(&w[1..].iter().map(|s| s.to_string()).collect::<Vec<_>>()),
             Some("run") => g.debug_run(w[1]),
-            Some("act") => g.debug_act(n(1), n(2), w[3]),
+            Some("act") => g.debug_act(n(1), n(2), w.get(3).copied().unwrap_or("npc")),
             Some("talk") => g.debug_talk(w[1]),
             Some("sky") => {
                 use inksaga::game::sky::Weather;
@@ -102,6 +103,7 @@ fn main() {
             Some("coffer") => g.debug_coffer(),
             Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
+            Some("ents") => g.debug_ents().iter().for_each(|e| println!("{e:?}")),
             Some("until") => {
                 // Read on until something is said that has this in it (or the mode is that).
                 let (t, want) = (w[1..].join(" "), 400);

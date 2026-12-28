@@ -162,6 +162,7 @@ name = The Speckled Hen
 theme = house
 kind = interior
 encounters = -
+enter = intro2_enter_inn
 B = warp brf_town I on +
 1 = npc brf_hobb
 5 = npc brf_cook

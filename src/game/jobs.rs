@@ -281,6 +281,9 @@ impl Game {
                 _ => continue,
             };
             if j.at.is_none() {
+                self.save.jobs[i].at = db.works.get(&j.work).and_then(|w| w.spot);
+            }
+            if self.save.jobs[i].at.is_none() {
                 self.save.jobs[i].at = if what == "lair" {
                     self.wild_spot(&j.map, hash(&j.work) ^ j.day as u32, 7, 15)
                 } else {
@@ -293,7 +296,8 @@ impl Game {
                     })
                 };
             }
-            if let Some((x, y)) = self.save.jobs[i].at {
+            // (Somebody may be sitting on it.)
+            if let Some((x, y)) = self.save.jobs[i].at.filter(|p| !self.map.ents.iter().any(|e| (e.x, e.y) == *p && matches!(e.kind, EntKind::Npc(_)))) {
                 let sym = char::from_u32(SYM + 1 + i as u32).unwrap_or('?');
                 self.map.ents.push(Ent { sym, x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
             }
@@ -600,7 +604,7 @@ impl Game {
             .map(|(w, a)| {
                 let own = w.who.iter().any(|x| live.iter().any(|r| r.0 == *x));
                 // What only this one could want comes before what anybody might.
-                (seed(&w.id) % 1000 + if (hash(&w.id) as i64 % 3 + today) % 3 == 0 { 0 } else { 1000 } + if own { 0 } else { 420 } + if w.kind == "bounty" && today % 2 == 0 { 0 } else if w.kind == "bounty" { 300 } else { 0 }, w, a)
+                (if !w.play.is_empty() || w.often > 0 && today % w.often as i64 == 0 { return (0, w, a) } else { seed(&w.id) % 1000 } + if (hash(&w.id) as i64 % 3 + today) % 3 == 0 { 0 } else { 1000 } + if own { 0 } else { 420 } + if w.kind == "bounty" && today % 2 == 0 { 0 } else if w.kind == "bounty" { 300 } else { 0 }, w, a)
             })
             .collect();
         all.sort_by_key(|a| (a.0, a.1.id.clone()));
@@ -609,7 +613,7 @@ impl Game {
                 break;
             }
             let same = out.iter().filter(|n| db.works.get(&n.work).is_some_and(|o| o.kind == w.kind)).count();
-            if same >= if matches!(w.kind.as_str(), "bounty" | "word") { 1 } else { 2 } {
+            if w.often == 0 && same >= if matches!(w.kind.as_str(), "bounty" | "word") { 1 } else { 2 } {
                 continue;
             }
             let free: Vec<&String> = a.iter().filter(|x| !out.iter().any(|n| n.who == **x)).collect();
@@ -678,9 +682,20 @@ impl Game {
     /// Something the game has put on the map is touched: the board, a lost thing, a lair.
     pub(crate) fn touch_thing(&mut self, what: &str, x: i32, y: i32) {
         if what == "board" {
+            // The first one is met through somebody who is at it (data/script/intro2.ink).
+            if self.save.var("taught_board") == 0 && self.save.var("q.mq01") < 100 {
+                if let Some(s) = self.db.scripts.get(&format!("intro2_board_{}", self.map.id)).cloned() {
+                    return self.run(s);
+                }
+            }
+            self.save.set("taught_board", 1);
             return self.board("read");
         }
         let db = self.db.clone();
+        // What a map has put there itself has a script of its own.
+        if let Some(s) = db.scripts.get(&format!("thing_{what}")) {
+            return self.run(s.clone());
+        }
         let Some(i) = self.save.jobs.iter().position(|j| j.at == Some((x, y)) && j.done < j.need && (j.kind == "bounty") == (what == "lair")) else { return };
         let j = self.save.jobs[i].clone();
         let found = db.works.get(&j.work).map_or(String::new(), |w| self.fill(&w.found, &j, w));
@@ -873,7 +888,8 @@ impl Game {
                 let w = words(self, &j, &|w| w.read.clone());
                 out.extend(self.pay(i, w));
             } else if !j.letter() && j.who == npc && self.job_done(&j) >= j.need {
-                let w = words(self, &j, &|w| w.done.clone());
+                let play = db.works.get(&j.work).map(|w| w.play.clone()).filter(|p| !p.is_empty());
+                let w = play.map_or_else(|| words(self, &j, &|w| w.done.clone()), Stmt::Run);
                 out.extend(self.pay(i, w));
             }
         }

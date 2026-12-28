@@ -185,6 +185,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene sky rain` (`snow` `fog` `clear`) | what falls, until the map is entered again |
 | `scene colour` | a map with `white = 1` gets its colours, from the left |
 | `~2,-1` for a place in any `scene` | so far from the leader, or as near to that as one can stand: for generated floors |
+| `board read` | the notice board of the town. `board take WORK WHO`: a job is taken on. `board cheered WORK`: it is done, and has only to be handed in |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |
@@ -302,6 +303,9 @@ found), or nothing (anyone here), and `read =` what they say (`* ` before it: na
 `lost`: `thing =`, `found =`. `cheer`: `to =`, `hello =`, and three `say = "What you say." | What
 they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =` more monsters.
 `tale = ladder 2` is part 2 of a thing that goes on from note to note, a part a day of reading.
+`spot = x,y`: where the lost thing lies (else the game finds a place; if a person stands there, it is
+they who have it, and their script says `board cheered ID`). `play = script`: played when it is handed in,
+in place of `done`; such a note hangs before all others. `often = 3`: so does this one, every third day.
 `look =` sheet torn ledger card child seal, `sign =` how they sign.
 
 ### Houses
@@ -361,6 +365,7 @@ G = trigger brf_bridge_scene once         # runs when stepped on (once: only the
 J = prop icon.crown 0.8                   # a picture of that size, nothing to bump into
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 J = thing cart if !cheese_sold             # it only stands there: cart catapult seal fire, or a tile without a letter (`in.forge.door`)
+J = thing lampshade if x                  # a thing, drawn as `tile.lampshade`; touched, it runs `thing_lampshade`. `thing board`: the notice board (else the game finds a place)
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 K = show tile.fire 1.5 on . if city_burns # a picture that stands there (`fx.smoke`: a column of it); nobody walks through
 grid:
@@ -492,7 +497,7 @@ else, use `tools/retext.py`.
 
 - Every named person has a want and a worry.
 - Nobody explains the game. What can be done is met in a scene: somebody is at it, wants a hand,
-  or gets caught (`data/script/intro.ink`). Such a scene sets a `taught_*` flag and has a second
+  or gets caught (`data/script/intro.ink`, `intro2.ink`). Such a scene sets a `taught_*` flag and has a second
   one later, with somebody else. No text in brackets, no "tap", no "you can now".
 - People react to the story: use `if` on the main quest's stage and on flags
   (`osric_taken`, `pryce_exposed`, `aldric_dead`, ...) so towns change as the world does.
