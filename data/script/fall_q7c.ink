@@ -285,7 +285,7 @@ script:
     fal_hesper: I can move my hands again. I've come to help.
     if party saffi
       saffi: Archmagister ...
-      fal_hesper: Safiya. You were the best student I ever taught, better than Vael. And you were right about the Third Almanac. Now stand BACK, child.
+      fal_hesper: Safiya. You were the best student I ever taught, better than Vael. And you were right about the Third Almanac. Now stand BACK.
     choice
       "Come with us. There's still time."
         fal_hesper: There isn't, dear. And somebody has to hold the gate. Let me do this, {wren}. Please.

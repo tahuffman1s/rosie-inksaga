@@ -276,11 +276,11 @@ script:
     if fen_rub1_done and fen_rub2_done and fen_rub3_done
       mab_emeric: All three! Slowly, let me write it down. "We have removed the word." "Borrowers are reminded." And the third...
       mab_emeric: The first is an official notice. They had removed the word "grief" from their language, and put up a plaque about it. The second is a library rule. Two thousand years old, and it says to return your books!
-      mab_emeric: The third is in a child's writing. "I have hidden it where the page is thin. Do not look for me. Look for it." What did she hide? Where is the page thin? I could work on that line for forty years.
+      mab_emeric: The third is in a student's writing. "I have hidden it where the page is thin. Do not look for me. Look for it." What did she hide? Where is the page thin? I could work on that line for forty years.
       if party saffi
-        saffi: A child, writing on the wall of a state library, and nobody stopped her. She must have been important. An ordinary fourteen-year-old would never be allowed.
-        mab_emeric: Fourteen? Why fourteen?
-        saffi: The shape of the letters. She still closed her loops like a student. I did that until I was fifteen. ...Don't look at me like that. It's simply how you date handwriting.
+        saffi: A young woman, writing on the wall of a state library, and nobody stopped her. She must have been important. An ordinary student would never be allowed.
+        mab_emeric: Young? Why young?
+        saffi: The shape of the letters. She closes her loops like a student. Twenty, I'd say. I did it until last year. ...Don't look at me like that. It's simply how you date handwriting.
       give mab_grey_candle 4
       give seed_wit
       xp 900
@@ -289,7 +289,7 @@ script:
     else
       mab_emeric: Three inscriptions. Two are in the Library itself, among the shelves. One is below, in the part we call the Undertext. They are faint. Scribble over any wall that looks too clean.
   else
-    mab_emeric: "Look for it." I've started dreaming about a small girl with ink on her sleeve. Thank you. I think.
+    mab_emeric: "Look for it." I've started dreaming about a young woman with ink on her sleeve. Thank you. I think.
   if q.mq06 >= 100
     mab_emeric: So it is true, what the walls say about the gods. We have a shelf for books that may not be read aloud. Now I know what is in them.
 

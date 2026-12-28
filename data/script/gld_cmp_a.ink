@@ -325,8 +325,8 @@ script:
   * Saffi has cleared a table and borrowed the best lamp in the hall. The book is in front of her. She has rolled up her sleeves.
   cmp_saffi: Sit there and listen. I'm going to read you every note that's left. The Fading can't make you forget, so if you've heard them, they're safe. That's the plan. It's a good plan.
   cmp_saffi: Page three. "Kindle. S. drew this on the nursery wall and burned the wall down." Page seven. "Mend: she won't learn this one. She thinks it is for people who make mistakes." ... I did think that. I still can't do it.
-  cmp_saffi: Page twelve is Glint, the first light. She wrote: "S., you will read this at seventeen and think you are too old for it. You are not. Nobody is too old for page twelve."
-  cmp_saffi: I'm seventeen. I only learned Glint this year. ... How did she know THAT?
+  cmp_saffi: Page twelve is Glint, the first light. She wrote: "S., you will read this at twenty-two and think you are too old for it. You are not. Nobody is too old for page twelve."
+  cmp_saffi: I'm twenty-two. I only learned Glint this year. ... How did she know THAT?
   * She turns the page. The pencil is so faint here that she has to hold the book close to the lamp.
   cmp_saffi: This is the last one. Page fourteen, at the bottom. "S., when you are grown I should like you to know that I"
   cmp_saffi: That's all. It just stops. ... There was more. I read it when I was nine, and I didn't understand it. Now it's gone, and I can't remember what it said.

@@ -214,6 +214,8 @@ script:
 
 Heard once each, tried in the order of their ids (`data/script/chatter.ink`). At most three
 companions, two or three answers, short. Fish are `[fish id]` in `data/db/fish.db`.
+What can be cooked, forged and enchanted is `[recipe id]` in `data/db/crafts.db`, and
+`[stock id]` puts items into many shops, or monsters' drops, at once (both explained there).
 
 ### Said in passing
 

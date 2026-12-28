@@ -226,7 +226,9 @@ script:
       brf_cook: So does Hobb, and he owns an inn.
   brf_cook: There's a clean pot. You do the next one. Have it off the fire when it smells right, and don't stand there talking to me.
   set taught_cooking
-  give travel_bread 2
+  give milk 1
+  give flour 1
+  give salt 1
   craft cooking
   brf_cook: Nobody will die of it. Come round the back whenever you like. Most cooks will let you, if you wash up.
 
@@ -246,7 +248,9 @@ script:
   * You scrape the pot out of the back door. A dog comes to look at it and goes away again.
   hcl_potboy: You do it! I'll cut things up, and you say when it's done. How do you know when it's done?
   set taught_cooking
-  give travel_bread 2
+  give milk 1
+  give flour 1
+  give salt 1
   craft cooking
   hcl_potboy: It looks like stew! I'll say I made it. ...If she's cross, I'll say you did.
 
@@ -281,7 +285,7 @@ script:
   * You hit it. Sparks go down your boot.
   brf_smith: Everybody does that once. Here, there's some good metal left in this. Do a piece from the start.
   set taught_smithing
-  give slag_chunk 2
+  give iron_ingot 2
   craft smithing
   brf_smith: Hm. Col's been here for two years, and he still shuts his eyes when he hits it.
   brf_smith: If you're passing and the fire's lit, use it. Bring your own iron. I'm not a charity.
@@ -302,7 +306,7 @@ script:
   * You take turns, and nobody loses a finger.
   hcl_armour_girl: You do one. I'll pump. If Mother asks, you're a cousin.
   set taught_smithing
-  give slag_chunk 2
+  give iron_ingot 2
   craft smithing
   hcl_armour_girl: That's not bad, for a cousin.
 
@@ -443,6 +447,7 @@ script:
   hcl_student_b: The coal wants to go into the metal. You draw it in. It's the same as casting, only it's in your lap, and it's sharp.
   set taught_enchanting
   give ember_coal 2
+  give ink_vial 2
   craft enchanting
   if party saffi
     saffi: You held your breath. Everybody does. It doesn't help.
@@ -464,6 +469,7 @@ script:
   hcl_ath_dvarrin: That has to end up inside. Don't press. If it goes in crooked, it comes out again, and I like this thumb.
   set taught_enchanting
   give rune_chip 2
+  give ink_vial 2
   craft enchanting
   hcl_ath_dvarrin: Hm. It's straighter than mine. Repeat that, and I'll take you to court.
 

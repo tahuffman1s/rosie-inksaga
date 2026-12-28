@@ -63,7 +63,7 @@ script:
 
 [script hcl_saffi_scene]
 script:
-  * The Porter's Hall of the Athenaeum, the great school of magic. A girl of about seventeen sits behind a very large desk. Her sleeves are covered in ink, and she is reading three books at once.
+  * The Porter's Hall of the Athenaeum, the great school of magic. A young woman of about twenty-two sits behind a very large desk. Her sleeves are covered in ink, and she is reading three books at once.
   hcl_saffi: No.
   choice
     "I haven't asked anything yet."

@@ -1,0 +1,762 @@
+# What can be made, and what it is made of. Owner: crafts (src/game/craft*.rs).
+#
+# [recipe id]   craft = cooking | smithing | enchanting
+#               make = item ...  (one recipe for each), or a school and a power (ember1)
+#               need = item:n ...    skill = 0 to 50
+#               a dish: heat = lowest highest (1 to 9), temper = steady | quick | wild (its
+#               fire), turns = how long, pan = yes, hint = who says what about it
+# [stock id]    items = item:chance ...  sold in shops that have one of `beside` and in
+#               `shops`, dropped by `monsters` (the chance is for them)
+
+# ----------------------------------------------------------------------
+# Out of the larder
+# ----------------------------------------------------------------------
+
+[item flour]
+name = Flour
+kind = loot
+price = 3
+icon = icon.flour
+desc = A small sack. It leaks a little.
+
+[item eggs]
+name = Eggs
+kind = loot
+price = 4
+icon = icon.eggs
+desc = Three of them, in straw.
+
+[item butter]
+name = Butter
+kind = loot
+price = 5
+icon = icon.butter
+desc = Salted, in a cabbage leaf.
+
+[item turnip]
+name = Turnip
+kind = loot
+price = 3
+icon = icon.turnip
+desc = Cheap, and it keeps all winter.
+
+[item onion]
+name = Onion
+kind = loot
+price = 2
+icon = icon.onion
+desc = Strong enough to make your eyes water.
+
+[item mushrooms]
+name = Inkcaps
+kind = loot
+price = 8
+icon = icon.mushroom
+desc = Black mushrooms. They drip ink when they get old. Mages like them.
+
+[item honey]
+name = Honey
+kind = loot
+price = 12
+icon = icon.honey
+desc = A jar from Hollowmere, with a bit of comb in it.
+
+[item herbs]
+name = Bunch of Herbs
+kind = loot
+price = 10
+icon = icon.herb
+desc = Thyme, sorrel, and something with a purple stalk.
+
+[item salt]
+name = Salt
+kind = loot
+price = 4
+icon = icon.salt
+desc = A twist of paper with grey sea salt in it.
+
+[item milk]
+name = Milk
+kind = loot
+price = 4
+icon = icon.milk
+desc = A can of this morning's milk.
+
+[item apple]
+name = Apple
+kind = use
+use = heal 10
+price = 3
+icon = icon.apple
+desc = A bit wrinkled, but sweet. Restores 10 health.
+
+[item pepper]
+name = Fire Pepper
+kind = loot
+price = 15
+icon = icon.pepper
+desc = Red pods from Qasreth. Wash your hands before you touch your eyes.
+
+[item beans]
+name = Beans
+kind = loot
+price = 4
+icon = icon.beans
+desc = Dried white beans.
+
+[item dates]
+name = Dates
+kind = loot
+price = 10
+icon = icon.dates
+desc = Sticky Qasrethi dates, packed in a box.
+
+# ----------------------------------------------------------------------
+# For the anvil
+# ----------------------------------------------------------------------
+
+[item iron_ingot]
+name = Iron Bar
+kind = loot
+price = 20
+icon = icon.ingot
+desc = Plain iron. Good for nails, hinges and first swords.
+
+[item steel_ingot]
+name = Steel Bar
+kind = loot
+price = 90
+icon = icon.ingot
+desc = Calder steel, stamped with a crown.
+
+[item graven_ingot]
+name = Graven Steel
+kind = loot
+price = 260
+icon = icon.ingot.dark
+desc = Dvarrin steel, folded so often that it has a grain like wood.
+
+[item ghost_ingot]
+name = Ghost Iron
+kind = loot
+price = 850
+icon = icon.ingot.pale
+desc = Metal from the Verso. It weighs less than it should.
+
+[item star_ingot]
+name = Star Iron
+kind = loot
+price = 1450
+icon = icon.ingot.star
+desc = It fell near Lastlight. The crater is still warm.
+
+# ----------------------------------------------------------------------
+# Where one gets it
+# ----------------------------------------------------------------------
+
+[stock larder]
+beside = travel_bread
+items = flour eggs butter salt onion turnip beans milk apple
+
+[stock spices]
+beside = strong_tea
+items = pepper honey herbs
+
+[stock kitchen_shelf]
+shops = hlm_store brf_general hcl_general tmr_general msw_general lst_general grv_general
+items = honey herbs mushrooms
+
+[stock dates]
+shops = hcl_spice tmr_general zah_general zah_spice_shop zah_tea_shop slt_general
+items = dates
+
+[stock simples]
+shops = hcl_herbs hcl_apoth cal_abbey_shop ilv_simples mab_almonry pdw_general
+items = herbs mushrooms
+
+[stock fish_hall]
+shops = psb_fish gul_chandlery
+items = fish_herring fish_mackerel fish_cod fish_squid
+
+[stock pie_house]
+shops = pdw_pies
+items = fish_eel fish_mudfish
+
+[stock iron]
+beside = heavy_1 heavy_2 maul_2
+items = iron_ingot steel_ingot
+
+[stock steel]
+beside = heavy_3 heavy_4 maul_4 sword_3
+items = steel_ingot
+
+[stock graven]
+beside = heavy_4 heavy_5 heavy_6 maul_4 maul_5 maul_6
+items = graven_ingot
+
+[stock ghost]
+beside = heavy_7 heavy_8 maul_7 maul_8
+items = ghost_ingot
+
+[stock star]
+beside = heavy_9 maul_9
+items = star_ingot
+
+[stock essences]
+shops = gld_shop_lamplit hcl_books zah_scriv_shop
+items = ember_coal sea_glass spark_stone rune_chip hollow_acorn wisp_wick moth_dust
+
+[stock mossy]
+monsters = moss_troll hedge_sprite hollow_squirrel jar_thing
+items = mushrooms:14
+
+[stock green]
+monsters = thornling dryad briar_stag
+items = herbs:15 apple:10
+
+[stock sweet_tooth]
+monsters = forgetful_bear
+items = honey:35
+
+[stock field]
+monsters = scarecrow quillboar
+items = turnip:20 onion:10
+
+[stock nest]
+monsters = giant_heron gull_harpy crow_thief
+items = eggs:18
+
+[stock saddlebag]
+monsters = jackal_raider dune_scorpion
+items = dates:15 pepper:12
+
+[stock rust]
+monsters = rust_ooze mine_kobold slag_crab road_bandit
+items = iron_ingot:14
+
+[stock old_steel]
+monsters = anvil_golem oathless palimpsest_knight faded_soldier
+items = steel_ingot:10
+
+[stock old_plate]
+monsters = faded_knight toad_knight forge_spirit
+items = graven_ingot:6
+
+[stock other_side]
+monsters = inverted_knight asteranean_golem
+items = ghost_ingot:4
+
+# ----------------------------------------------------------------------
+# Dishes
+# ----------------------------------------------------------------------
+
+[item burnt_supper]
+name = Burnt Supper
+kind = use
+use = heal 5
+price = 1
+icon = icon.burnt
+desc = Black outside, raw inside. Restores 5 health.
+
+[item dish_porridge]
+name = Miller's Porridge
+kind = use
+use = heal 45
+price = 16
+icon = icon.bowl
+desc = Restores 45 health.
+
+[recipe porridge]
+craft = cooking
+make = dish_porridge
+need = milk flour salt
+skill = 0
+heat = 2 4
+temper = steady
+turns = 7
+hint = "Hardly a bubble, or the milk burns. And stir it." Marta
+
+[item dish_fried_turnip]
+name = Turnip and Onions
+kind = use
+use = heal 55
+price = 20
+icon = icon.plate
+desc = Fried until the edges are brown. Restores 55 health.
+
+[recipe fried_turnip]
+craft = cooking
+make = dish_fried_turnip
+need = turnip:2 onion butter
+skill = 0
+heat = 4 6
+temper = steady
+turns = 7
+pan = yes
+hint = "It should sizzle, but quietly." Marta
+
+[item dish_pancakes]
+name = Honey Pancakes
+kind = use
+use = heal 90
+price = 36
+icon = icon.plate
+desc = Restores 90 health.
+
+[recipe pancakes]
+craft = cooking
+make = dish_pancakes
+need = flour eggs butter honey
+skill = 2
+heat = 5 7
+temper = quick
+turns = 7
+pan = yes
+hint = "A hot pan. The first one always goes wrong." Marta
+
+[item dish_bean_pot]
+name = Bean Pot
+kind = use
+use = feast 40
+price = 30
+icon = icon.bowl
+desc = Restores 40 health to everybody.
+
+[recipe bean_pot]
+craft = cooking
+make = dish_bean_pot
+need = beans:2 onion butter salt
+skill = 3
+heat = 3 5
+temper = steady
+turns = 10
+hint = "Small bubbles, and a long time. Beans don't care that you're hungry." Berta
+
+[item dish_inkcaps]
+name = Fried Inkcaps
+kind = use
+use = mp 40
+price = 72
+icon = icon.plate
+desc = It makes your teeth black. Restores 40 Ink.
+
+[recipe inkcaps]
+craft = cooking
+make = dish_inkcaps
+need = mushrooms:4 butter salt
+skill = 4
+heat = 5 7
+temper = quick
+turns = 6
+pan = yes
+hint = "They let the water out first. Wait for the popping." Sorrel
+
+[item dish_fritters]
+name = Apple Fritters
+kind = use
+use = heal 110
+price = 45
+icon = icon.plate
+desc = Restores 110 health.
+
+[recipe fritters]
+craft = cooking
+make = dish_fritters
+need = apple:2 flour eggs butter honey
+skill = 5
+heat = 6 8
+temper = quick
+turns = 7
+pan = yes
+hint = "The fat has to jump. Roll your sleeves down." Marta
+
+[item dish_quay_soup]
+name = Quayside Soup
+kind = use
+use = feast 60
+price = 45
+icon = icon.bowl
+desc = Fish, milk and turnip. Restores 60 health to everybody.
+
+[recipe quay_soup]
+craft = cooking
+make = dish_quay_soup
+need = fish_mackerel onion milk turnip salt
+skill = 6
+heat = 3 5
+temper = wild
+turns = 8
+hint = "If it boils, the fish goes to rags." Barnaby
+
+[item dish_trout]
+name = Trout in Butter
+kind = use
+use = heal 150
+price = 58
+icon = icon.plate
+desc = Restores 150 health.
+
+[recipe trout]
+craft = cooking
+make = dish_trout
+need = fish_trout butter herbs
+skill = 8
+heat = 4 6
+temper = quick
+turns = 7
+pan = yes
+hint = "Skin down, and leave it alone." Barnaby
+
+[item dish_posset]
+name = Sickbed Posset
+kind = use
+use = cure all
+price = 110
+icon = icon.bowl
+desc = Hot milk, honey and pepper. Cures all ailments.
+
+[recipe posset]
+craft = cooking
+make = dish_posset
+need = milk:2 honey:2 herbs:3 pepper
+skill = 12
+heat = 2 4
+temper = quick
+turns = 8
+hint = "Warm. I said warm. Now you've made cheese." Sorrel
+
+[item dish_wake_broth]
+name = Wake-up Broth
+kind = use
+use = revive 30
+price = 150
+icon = icon.bowl
+desc = Four fire peppers in one bowl. Revives a fallen ally with 30% health.
+
+[recipe wake_broth]
+craft = cooking
+make = dish_wake_broth
+need = pepper:4 herbs:2 onion:2 salt
+skill = 14
+heat = 7 9
+temper = quick
+turns = 7
+hint = "Let the lid rattle. And open a window." Soraya
+
+[item dish_pike_pie]
+name = Pike in a Crust
+kind = use
+use = heal 300
+price = 150
+icon = icon.plate
+desc = Restores 300 health.
+
+[recipe pike_pie]
+craft = cooking
+make = dish_pike_pie
+need = fish_pike flour:2 butter:2 herbs onion
+skill = 16
+heat = 4 6
+temper = wild
+turns = 9
+pan = yes
+hint = "Bones out first. All of them. Count them." Barnaby
+
+[item dish_squid]
+name = Squid in Its Own Ink
+kind = use
+use = mp 100
+price = 185
+icon = icon.bowl
+desc = Restores 100 Ink.
+
+[recipe squid]
+craft = cooking
+make = dish_squid
+need = fish_squid pepper:2 onion:2 ink_gland
+skill = 18
+heat = 3 5
+temper = quick
+turns = 9
+hint = "Two minutes or an hour. In between it's shoe leather." Barnaby
+
+[item dish_green_eel]
+name = Green Eel Stew
+kind = use
+use = feast 130
+price = 130
+icon = icon.bowl
+desc = Restores 130 health to everybody.
+
+[recipe green_eel]
+craft = cooking
+make = dish_green_eel
+need = fish_eel herbs:2 pepper onion
+skill = 20
+heat = 5 7
+temper = wild
+turns = 9
+hint = "Bubbling all over. And don't look at the heads." Mother Gullet
+
+[item dish_exam_loaf]
+name = Student's Date Cake
+kind = use
+use = mp 70
+price = 125
+icon = icon.plate
+desc = Zahirat students eat it before an exam. Restores 70 Ink.
+
+[recipe exam_loaf]
+craft = cooking
+make = dish_exam_loaf
+need = dates:4 honey:2 flour:2 eggs:2
+skill = 22
+heat = 3 5
+temper = wild
+turns = 9
+pan = yes
+hint = "Low fire. The dates burn before the cake is done." Soraya
+
+[item dish_skewers]
+name = Fire Pepper Skewers
+kind = use
+use = cast hasten
+price = 180
+icon = icon.plate
+desc = Battle item. Speeds up the whole party.
+
+[recipe skewers]
+craft = cooking
+make = dish_skewers
+need = pepper:5 mushrooms:2 onion honey:2
+skill = 26
+heat = 7 9
+temper = wild
+turns = 7
+pan = yes
+hint = "Hot pan, quick hands, no talking." Soraya
+
+[item dish_salmon]
+name = Salmon in Milk
+kind = use
+use = heal 600
+price = 260
+icon = icon.plate
+desc = Restores 600 health.
+
+[recipe salmon]
+craft = cooking
+make = dish_salmon
+need = fish_white_salmon milk:2 herbs:2 butter:2 pepper
+skill = 30
+heat = 2 4
+temper = wild
+turns = 9
+pan = yes
+hint = "The milk may shiver. It may not boil." Ash
+
+[item dish_harvest_table]
+name = Harvest Pot
+kind = use
+use = feast 320
+price = 310
+icon = icon.bowl
+desc = A whole carp and everything that was in the garden. Restores 320 health to everybody.
+
+[recipe harvest_table]
+craft = cooking
+make = dish_harvest_table
+need = fish_carp turnip:3 beans:2 butter:2 herbs:3 honey:2 pepper:2 dates:2
+skill = 36
+heat = 4 6
+temper = wild
+turns = 11
+hint = "I need the big pot, and somebody who can count to eleven." Berta
+
+# ----------------------------------------------------------------------
+# Weapons and armour
+# ----------------------------------------------------------------------
+
+[recipe forge_1]
+craft = smithing
+make = sword_1 knife_1 maul_1 staff_1 heavy_1
+need = iron_ingot:2
+skill = 0
+
+[recipe forge_2]
+craft = smithing
+make = sword_2 knife_2 maul_2 staff_2 heavy_2
+need = steel_ingot:2
+skill = 4
+
+[recipe forge_3]
+craft = smithing
+make = sword_3 knife_3 maul_3 staff_3 heavy_3
+need = steel_ingot:4 rune_chip
+skill = 8
+
+[recipe forge_4]
+craft = smithing
+make = sword_4 knife_4 maul_4 staff_4 heavy_4
+need = graven_ingot:3 wyrmling_scale
+skill = 13
+
+[recipe forge_5]
+craft = smithing
+make = sword_5 knife_5 maul_5 staff_5 heavy_5
+need = graven_ingot:5 sea_glass
+skill = 18
+
+[recipe forge_6]
+craft = smithing
+make = sword_6 knife_6 maul_6 staff_6 heavy_6
+need = graven_ingot:6 silver_ingot
+skill = 23
+
+[recipe forge_7]
+craft = smithing
+make = sword_7 knife_7 maul_7 staff_7 heavy_7
+need = ghost_ingot:3 ghost_thread
+skill = 29
+
+[recipe forge_8]
+craft = smithing
+make = sword_8 knife_8 maul_8 staff_8 heavy_8
+need = ghost_ingot:4 white_tooth
+skill = 35
+
+[recipe forge_9]
+craft = smithing
+make = sword_9 knife_9 maul_9 staff_9 heavy_9
+need = star_ingot:3 silver_ingot
+skill = 42
+
+# ----------------------------------------------------------------------
+# Enchantments
+# ----------------------------------------------------------------------
+
+[recipe ember_1]
+craft = enchanting
+make = ember1
+need = ember_coal ink_vial
+skill = 0
+
+[recipe ember_2]
+craft = enchanting
+make = ember2
+need = ember_coal:3 ink_flask
+skill = 10
+
+[recipe ember_3]
+craft = enchanting
+make = ember3
+need = wyrmling_scale:3 ink_flask:2
+skill = 24
+
+[recipe rime_1]
+craft = enchanting
+make = rime1
+need = sea_glass ink_vial
+skill = 0
+
+[recipe rime_2]
+craft = enchanting
+make = rime2
+need = sea_glass:3 ink_flask
+skill = 10
+
+[recipe rime_3]
+craft = enchanting
+make = rime3
+need = frozen_syllable:3 ink_flask:2
+skill = 24
+
+[recipe storm_1]
+craft = enchanting
+make = storm1
+need = spark_stone ink_vial
+skill = 0
+
+[recipe storm_2]
+craft = enchanting
+make = storm2
+need = spark_stone:3 ink_flask
+skill = 10
+
+[recipe storm_3]
+craft = enchanting
+make = storm3
+need = harpy_plume:4 ink_flask:2
+skill = 24
+
+[recipe stone_1]
+craft = enchanting
+make = stone1
+need = rune_chip ink_vial
+skill = 0
+
+[recipe stone_2]
+craft = enchanting
+make = stone2
+need = rune_chip:3 ink_flask
+skill = 10
+
+[recipe stone_3]
+craft = enchanting
+make = stone3
+need = elder_pebble:3 ink_flask:2
+skill = 24
+
+[recipe leaf_1]
+craft = enchanting
+make = leaf1
+need = hollow_acorn:2 ink_vial
+skill = 0
+
+[recipe leaf_2]
+craft = enchanting
+make = leaf2
+need = troll_moss:3 ink_flask
+skill = 10
+
+[recipe leaf_3]
+craft = enchanting
+make = leaf3
+need = stag_antler:4 ink_flask:2
+skill = 24
+
+[recipe dawn_1]
+craft = enchanting
+make = dawn1
+need = wisp_wick:2 ink_vial
+skill = 0
+
+[recipe dawn_2]
+craft = enchanting
+make = dawn2
+need = censer_ash:3 ink_flask
+skill = 10
+
+[recipe dawn_3]
+craft = enchanting
+make = dawn3
+need = gilt_feather:2 ink_flask:2
+skill = 24
+
+[recipe dusk_1]
+craft = enchanting
+make = dusk1
+need = moth_dust:2 ink_vial
+skill = 0
+
+[recipe dusk_2]
+craft = enchanting
+make = dusk2
+need = unshed_tear:2 ink_flask
+skill = 10
+
+[recipe dusk_3]
+craft = enchanting
+make = dusk3
+need = ghost_thread:3 ink_flask:2
+skill = 24

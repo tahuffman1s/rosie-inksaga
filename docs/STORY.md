@@ -9,7 +9,7 @@ content files must use them.
 ## 1. The party
 
 Up to four fight at once; the rest wait at camp and can be swapped at any inn or
-camp-fire. Everyone has a **voice**. Dialogue must be recognisable with the
+camp-fire. All of them are adults. Everyone has a **voice**. Dialogue must be recognisable with the
 name covered.
 
 ### WREN — the hero (id `wren`; the player may rename)
@@ -34,7 +34,7 @@ funnier than he intends, guilty to the bone. Calls Wren "lamplighter", later
 - "Don't thank me. Thank the armour. It did the work."
 
 ### SAFIYA AL-ZAHIR — "Saffi" (id `saffi`)
-Seventeen. Scholarship student at the Athenaeum from Zahirat; secretly the
+Twenty-two. Scholarship student at the Athenaeum from Zahirat; secretly the
 Calligarch's niece, run away from a palace. Brilliant, impatient, corrects
 people's grammar mid-battle, terrified of being ordinary. Talks fast, in lists.
 Role: black mage (Ember, Storm, Rime).
@@ -73,7 +73,7 @@ speed, debuffs, luck).
 - (the one time he says "I") "I had a mother. I'm almost sure."
 
 ### MARGINALIA — "Mari" (id `mari`)
-A ghost-text girl of Asterane, perhaps fourteen, perhaps two thousand. Found on
+A ghost-text young woman of Asterane, twenty when it was scraped, or two thousand. Found on
 the Verso. Formal, archaic, startled by ordinary things (rain, bread, dogs).
 She is the last Princess-Scribe of Asterane, and she is the one who hid the
 Crown. Role: Dusk/Blank mage, time tricks.

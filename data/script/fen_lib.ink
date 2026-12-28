@@ -55,7 +55,7 @@ script:
     saffi: No. No, I got that WRONG, I got it wrong on purpose, somebody tell me...
     * Nobody does. In the vision she is seventy years old, and the tutors are still bowing.
     saffi: ...It isn't real. I know it isn't real, because I ran away from there.
-    saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was sixteen. How would I know?
+    saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was eighteen. How would I know?
     choice
       "You've made plenty of mistakes since. I was there."
         saffi: That is the nicest thing anyone has ever said to me. Stop it, or I shall cry.
@@ -112,18 +112,18 @@ script:
   if q.mq06 >= 50 and q.mq06 < 70
     quest mq06 70
   fx dark
-  * Another vision. A single lamp stands on a desk, and a girl of about fourteen is writing as fast as she can.
+  * Another vision. A single lamp stands on a desk, and a young woman of about twenty is writing as fast as she can.
   "Ghost-text": THE LAST YEAR. THERE WAS NO TIME TO NUMBER IT.
   * There is ink all over her arms. Around her, people are emptying the shelves, but they don't know where to take the books. Through a high window something huge can be seen, coming down out of the sky.
   "A chamberlain": Highness, the Council is waiting. They wish to know if the Crown is finished.
-  "The girl at the desk": It is finished, but it's no use. It only works with the First Pen, and the gods have that. Tell the Council to go home and be with their families.
+  "The woman at the desk": It is finished, but it's no use. It only works with the First Pen, and the gods have that. Tell the Council to go home and be with their families.
   "A chamberlain": And you, Highness?
-  "The girl at the desk": I am going to hide it. They will erase the city, but they cannot erase what they cannot read. One day someone will come whom they cannot read either. I am writing that person a letter. Please go, I have very little time.
+  "The woman at the desk": I am going to hide it. They will erase the city, but they cannot erase what they cannot read. One day someone will come whom they cannot read either. I am writing that person a letter. Please go, I have very little time.
   * She looks up, straight at {wren}.
   fx light
   * "Five to write and one to mend, crown the hand that holds the pen." Every child in Caldermark knows that skipping rhyme. It is about this Crown.
   if party saffi
-    saffi: The Palimpsest Crown. It's real! They finished it, and a fourteen-year-old hid it from the gods. And I thought I was a good student.
+    saffi: The Palimpsest Crown. It's real! They finished it, and somebody younger than me hid it from the gods. And I thought I was a good student.
   if party brakka
     * The vision changes for Brakka. She is standing in front of the Wall of Law in Gravenhold, where every law and oath of her people is carved. It is smooth. There is nothing on it.
     * She puts her hand to her beard. All her tags are there, and every one is blank.

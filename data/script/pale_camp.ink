@@ -268,7 +268,7 @@ script:
   lst_cf_mari: They have given me bread. It is hard outside and soft inside, and I am told this is on purpose. In Asterane we wrote eleven books about bread. None of them said that it is warm.
   * She is fainter than she was at the gate. You have been checking every hour. She has noticed, but neither of you has said anything.
   lst_cf_mari: I should like to tell you something. Please do not be kind to me until I have finished.
-  lst_cf_mari: I was fourteen. The gods were erasing Asterane, from the edges inward. I could see it from my tower. My mother, the Empress, put the Crown in my hands. She said: the Plumes are in the vault. Write us safe.
+  lst_cf_mari: I was twenty. The gods were erasing Asterane, from the edges inward. I could see it from my tower. My mother, the Empress, put the Crown in my hands. She said: the Plumes are in the vault. Write us safe.
   lst_cf_mari: I could have done it. I only had to write one line: "Asterane endures." Then nothing could ever have harmed us. We would never have grown old, or been sad, or died. We would never have changed at all.
   lst_cf_mari: But I hid the Crown instead. I ran down to the Deep Margin and hid it where nobody would find it. Then I went back up and held my mother's hand while we were erased.
   lst_cf_mari: I told everyone I hid it from the gods. That is not quite true. I hid it from US. If I had written that line, we would have stopped living. It would have been the same as being erased.
@@ -277,7 +277,7 @@ script:
     "You were right. I've seen what the Crown did to Vael."
       lst_cf_mari: I asked you to wait before you were kind.
       lst_cf_mari: ... But thank you.
-    "You were fourteen, and the world was ending. I'd have just dropped it."
+    "You were twenty, and the world was ending. I'd have just dropped it."
       lst_cf_mari: Ha! No, you would not. You would have used it as a lamp, I think.
     "Would you do it again?"
       lst_cf_mari: Yes. I have thought about it for two thousand years, and the answer is yes. And I would cry the whole time.

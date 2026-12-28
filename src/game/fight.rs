@@ -422,7 +422,7 @@ fn rank_x(n: usize, i: usize) -> i32 {
 }
 
 fn battle_items(g: &Game) -> Vec<(String, i32)> {
-    g.save.items.iter().filter(|(id, _)| g.db.items.get(*id).is_some_and(|it| it.kind == "use" && it.use_.as_ref().is_some_and(|(v, _)| matches!(v.as_str(), "heal" | "mp" | "revive" | "cure" | "elixir" | "cast")))).map(|(id, n)| (id.clone(), *n)).collect()
+    g.save.items.iter().filter(|(id, _)| g.db.items.get(*id).is_some_and(|it| it.kind == "use" && it.use_.as_ref().is_some_and(|(v, _)| matches!(v.as_str(), "heal" | "feast" | "mp" | "revive" | "cure" | "elixir" | "cast")))).map(|(id, n)| (id.clone(), *n)).collect()
 }
 
 fn finish(g: &mut Game, f: &mut Fight) {

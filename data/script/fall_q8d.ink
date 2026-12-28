@@ -26,7 +26,7 @@ script:
     * The creature folds its wings, and the letters stop moving. In the imperial cabinet you find a small square of grey paper, sealed with the mark of an open book.
     give vrs_maris_letter
     if mari_joined
-      vrs_mari: That is my writing. I was fourteen. I always made my capitals too tall.
+      vrs_mari: That is my writing. I was twenty. I always made my capitals too tall.
       vrs_mari: I will not open it here. The word must be read aloud at the gate it was made for. And I am a little afraid to read what I wrote to her.
     if q.mq08 == 60
       quest mq08 70
@@ -153,7 +153,7 @@ script:
   if party nib
     nib: Nib has a question for the big sad floor. The motley one made a bet about Nib's village. Something laughed and took the bet. Was that you?
     vrs_oblivar: No, small one. That was Nix. I only heard your forty houses arrive. They were singing. For two thousand years I had heard only crying, and then there was a song. I was sorry when it stopped.
-  vrs_oblivar: The Crown is at the head of the hall, where the child left it. The other five left a gaoler here to guard me. It is called the Warden of the Margin, and it has a key for every name I might call. It will not let you pass.
+  vrs_oblivar: The Crown is at the head of the hall, where the Princess-Scribe left it. The other five left a gaoler here to guard me. It is called the Warden of the Margin, and it has a key for every name I might call. It will not let you pass.
   vrs_oblivar: Go on, blank page. I cannot read what you will do. It is a very long time since I did not know how something would end.
   vrs_oblivar: I had forgotten that I liked it.
   set met_oblivar
@@ -182,7 +182,7 @@ script:
   if crown_taken or !vrs_warden_dead
     end
   * You reach the head of the hall. A plain grey circlet lies on a plain stone. There is no dust on it.
-  vrs_mari: There it is. I put it down when I was fourteen, and I could never go near it again. It reads everyone who comes close. If it finds your name, it is only a crown, and you are only a king.
+  vrs_mari: There it is. I put it down when I was twenty, and I could never go near it again. It reads everyone who comes close. If it finds your name, it is only a crown, and you are only a king.
   vrs_mari: It was made to rewrite the world. But it will not work for anyone whose name can be read. We did not know that when we made it. I found out on the stairs.
   * She lifts the Crown in both hands and holds it out to you. You take it. It weighs almost nothing.
   give vrs_crown
@@ -268,7 +268,7 @@ script:
     vrs_osric: Hale. Walk on the lamplighter's left, will you? You know how it's done.
     corwin: I do. ... Does this one ever eat breakfast?
     vrs_osric: You have to stand over them.
-  vrs_osric: Mari, child. Take my scarf. It's cold where you're going. Wind it round twice.
+  vrs_osric: Mari. Take my scarf. It's cold where you're going. Wind it round twice.
   vrs_mari: It is ... scratchy. And it smells of lamp-oil. Is that usual?
   vrs_osric: Aye. You'll get used to it.
   vrs_osric: Go on, {wren}. Mind the edges. I've got the ladder.

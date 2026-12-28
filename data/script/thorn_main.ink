@@ -437,7 +437,7 @@ script:
   if party corwin
     corwin: I'd give a lot to forget Greywatch. Some nights I'd have drunk her tea. I can't tell you what's right, lamplighter.
   if party saffi
-    saffi: They did ask her to do it. But they were hurting, and she tricked them. Does that count? I don't know. I don't know! Don't look at me, I'm seventeen!
+    saffi: They did ask her to do it. But they were hurting, and she tricked them. Does that count? I don't know. I don't know! Don't look at me, I'm twenty-two!
   if party brakka
     brakka: If you forget a debt, you still owe it! Break the crockery, I say. But it's you who'll have to hear them cry.
   choice

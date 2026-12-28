@@ -87,6 +87,10 @@ fn main() {
             Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
             Some("trace") => g.debug_trace(n(1)),
+            Some("craft") => g.debug_craft(w[1], w.get(2).copied().unwrap_or("")),
+            Some("skill") => {
+                g.save.skills.insert(w[1].into(), (n(2), 0));
+            }
             Some("fold") => g.save.settings.folded = !g.save.settings.folded,
             Some("recap") => g.debug_recap(),
             Some("set") => g.save.set(w[1], n(2)),

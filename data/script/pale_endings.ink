@@ -553,7 +553,7 @@ sprite = char.mari
 face = face.mari
 script:
   if !mari_joined
-    * A girl in an old-fashioned court dress is standing at the top of the hill, looking up. She is ghost-text, but she is quite solid.
+    * A young woman in an old-fashioned court dress is standing at the top of the hill, looking up. She is ghost-text, but she is quite solid.
   * You are at the top of the hill. Mari is standing on the old terrace with her head tipped back. The towers of her own city rise above her in the dusk. She is not looking at them. She is looking at a cloud.
   col_e3_mari: {wren}. Hush. Something is about to happen. I have waited two thousand and one years for it.
   col_e3_mari: The Warden said there would be weather. Elowen said the air was right. Brakka said her knee hurt, and I am told that is a sure sign.

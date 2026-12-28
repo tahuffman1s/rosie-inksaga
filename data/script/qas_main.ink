@@ -35,7 +35,7 @@ script:
       saffi: This is Tamar. Three things. One: don't drink from the pool, use the dippers. Two: they count and measure everything here, even you. Three...
       saffi: And I'm not from here. I'm from the city. If anyone asks. Nobody will ask.
       if party corwin
-        corwin: You've gone pale, girl.
+        corwin: You've gone pale, Saffi.
         saffi: It's the light. Everyone looks pale in this light.
     if party elowen
       elowen: There are so few trees here. And someone has put a number on every one.
@@ -896,7 +896,7 @@ script:
     qas_djinn: YOU. YOU ARE OF HIS BLOOD. HE NEVER OPENED ONE OF US. WHEN HE DIED HE HAD US BROUGHT DOWN HERE, AND PUT HIS PEN ON TOP. HE SAID: WHOEVER TAKES IT MUST FIRST ANSWER THESE.
     saffi: All of them? There must be ten thousand!
     qas_djinn: TEN THOUSAND AND FORTY. WE COUNTED.
-    saffi: I can't answer ten thousand petitions! I'm seventeen! I failed Administrative Law! On purpose!
+    saffi: I can't answer ten thousand petitions! I'm twenty-two! I failed Administrative Law! On purpose!
     qas_djinn: THEN YOU ARE LIKE HIM. AND YOU WILL STAY DOWN HERE WITH HIM.
   else
     qas_djinn: ONE OF HIS BLOOD IS WITH YOU. HE NEVER OPENED ONE OF US. HE SAID: WHOEVER TAKES THE PEN MUST FIRST ANSWER THESE. THERE ARE TEN THOUSAND AND FORTY. YOU CANNOT. YOU WILL STAY DOWN HERE WITH HIM.

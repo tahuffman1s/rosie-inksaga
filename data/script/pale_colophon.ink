@@ -472,7 +472,7 @@ script:
   col_vael: I can write a world where she lives. Osric is never taken. Your knight's village is still there. The Sylvar girl's arm is whole. Nobody is erased. Nobody dies. No little girl is ever lost in the white while her father runs to her and is too slow.
   col_vael: And I can write you into it, with a real name. You would have a sister to boss you about. Nobody would leave you on a doorstep. Tell me what is wrong with that. I have looked for nine years, and I cannot find it.
   if party mari
-    mari: I can tell you. I held that pen when I was fourteen. In your world nothing would ever surprise anyone. Nothing would ever change. I know, because I lived in it. It was called Asterane.
+    mari: I can tell you. I held that pen when I was twenty. In your world nothing would ever surprise anyone. Nothing would ever change. I know, because I lived in it. It was called Asterane.
   if party corwin
     corwin: I'd give anything to have that village back. But not like this. There's a cook down there peeling forty pounds of turnip for the whole town. What happens to him?
   if party elowen
@@ -544,7 +544,7 @@ script:
       col_editor: You are right. I was the one who would not use the knife, and now I am using it. I know that. It changes nothing. I am so tired, little blank.
     "Your notes missed the lamps. You said so yourself."
       col_editor: I said I would look at it again.
-      col_editor: I have looked. There is somebody like you in every world. In the first, a giant carried hot coals from one mountain to the next. In Asterane, a girl hid a crown. In yours, a man opened a cupboard and found a baby.
+      col_editor: I have looked. There is somebody like you in every world. In the first, a giant carried hot coals from one mountain to the next. In Asterane, a princess hid a crown. In yours, a man opened a cupboard and found a baby.
       col_editor: The gods did not write that. Neither did I. It is there every time, and I do not know why.
     "Then erase me first. If you can."
       col_editor: I cannot. You are not on the page. If I erase everything else, you will be left standing on nothing, holding a lamp. I do not like to think about that.

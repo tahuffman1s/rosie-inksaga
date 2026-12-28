@@ -9,7 +9,7 @@ level = 30
 stage 10 = Hesper's key opens the oldest well, on Candlewick Green. The well leads to the other side of the world. Stand at it and turn the page over.
 stage 20 = This is the Verso, the other side of the world, where erased people go. Follow the lamps east from the Well-foot to their town.
 stage 30 = Osric is alive, and he runs the town. Speak with him in the Lamp-house of Lamptown.
-stage 40 = Every evening a pale girl comes to Lamptown's south gate and watches the lamps being lit. Osric says she is waiting for someone who cannot be read. Go and meet her.
+stage 40 = Every evening a pale young woman comes to Lamptown's south gate and watches the lamps being lit. Osric says she is waiting for someone who cannot be read. Go and meet her.
 stage 50 = Go with Mari to Asterane-Beneath, south of Lamptown. In the Hall of Drafts, under the Palace of the Scribes, you can read the true story of the city.
 stage 60 = Mari sealed the Deep Margin with a secret word. She wrote it in a letter and never sent it. Find her letter in the Archive of Unsent Letters, far to the west of Lamptown.
 stage 70 = Carry Mari's letter to the gate of the Deep Margin, in the dark country far south of Asterane. Mari can read the word there.
@@ -257,7 +257,7 @@ script:
         vrs_osric: "We." Good. I'm glad you're not leaving it all to me.
     vrs_osric: Now the hard part. Vael has the five Plumes. With those he can erase things, but he can't WRITE. To write the world again, he needs the Palimpsest Crown. The old empire made it and never used it. "Five to write and one to mend."
     vrs_osric: He hasn't got it yet. It's down here, and so is the person who hid it.
-    vrs_osric: There's a girl from the old city to the south. She was erased long ago, and you can almost see through her. For two years she's come to the south gate every evening to watch me light the lamps. She never comes in.
+    vrs_osric: There's a young woman from the old city to the south. She was erased long ago, and you can almost see through her. For two years she's come to the south gate every evening to watch me light the lamps. She never comes in.
     vrs_osric: She only ever asked me one thing. Had I ever met a person who could not be read? I said I'd raised one. It gave her quite a shock.
     vrs_osric: She'll be at the south gate now. Go and talk to her. She's been waiting for you for a very long time.
     quest mq08 40
@@ -283,7 +283,7 @@ script:
     else
       vrs_osric: The old city's south. The Archive's a long way west. The Deep Margin's south of the city, a long way past the end of the road. Don't go down there tired. Rest at the inn first.
   elif q.mq08 == 40
-    vrs_osric: She's at the south gate. A pale girl. Go on, I'll keep your tea warm.
+    vrs_osric: She's at the south gate. Pale as paper. Go on, I'll keep your tea warm.
     if q.vrs_lamps == 0
       run vrs_lamps_offer
   else
@@ -357,7 +357,7 @@ script:
   if mari_joined
     vrs_mari: I am here. I am still a little surprised by it.
     end
-  * A girl stands at the south gate, just beyond the last lamp. She looks about fourteen. The lamplight shines through her, and you can see writing under her skin.
+  * A young woman stands at the south gate, just beyond the last lamp. She looks about twenty. The lamplight shines through her, and you can see writing under her skin.
   * She has been staring at you since you came round the corner. She is frowning.
   vrs_mari: Forgive me, it is rude to stare. But I am trying to read you, and there is nothing there.
   vrs_mari: I can read everyone else. The lamplighter, the old man at the well, even the houses. When I look at you, I see only a blank page.
@@ -375,7 +375,7 @@ script:
     elowen: You are fading. I know how it looks. It begins at the wrists.
     vrs_mari: No, Leafwrit. My people were erased all at once, long ago. This is only how I look now. But thank you for asking.
   if party nib
-    nib: Nib can see right through the pale girl. Nib means this kindly.
+    nib: Nib can see right through the pale lady. Nib means this kindly.
     vrs_mari: What is that? Why does it talk about itself as if it were someone else?
     nib: It is a Nib. There is only one.
   if party brakka

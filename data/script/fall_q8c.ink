@@ -375,7 +375,7 @@ face = face.folk.ghost.3
 script:
   if q.ast_apology_q == 0
     ast_varro: I am Varro, Strategos of the Third Legion. I was standing here when the city was erased, so I stay here. A soldier holds his post.
-    ast_varro: In the last council I said we should give up the Crown and beg the gods for mercy. The Princess-Scribe was fourteen. She said the gods were afraid of us and would show no mercy. I called her a child in front of everyone. That night she took the Crown and was gone.
+    ast_varro: In the last council I said we should give up the Crown and beg the gods for mercy. The Princess-Scribe was twenty. She said the gods were afraid of us and would show no mercy. I called her a child in front of everyone. That night she took the Crown and was gone.
     ast_varro: She was right. I wrote to tell her I was sorry, but I was afraid to send it. The letter will be in the Archive to the west, with all the others that were never sent. I cannot go. The letters there attack the people who wrote them. Will you bring it to me?
     quest ast_apology_q 10
   elif q.ast_apology_q == 10 and has vrs_letter_varro
@@ -385,7 +385,7 @@ script:
         ast_varro: Serenity. I ... I must ask you to ...
         mari: Strategos Varro. You called me a child in front of ninety senators.
         ast_varro: I did, Serenity. I am ashamed of it.
-        mari: I was a child. You were right about that, at least. Give me the letter. ... You have underlined "wrong" three times. Thank you, Strategos. I shall keep it.
+        mari: I was twenty, and I did not sleep for a week afterwards. Give me the letter. ... You have underlined "wrong" three times. Thank you, Strategos. I shall keep it.
         set ast_varro_forgiven
       "I'll see that she gets it."
         ast_varro: Thank you. Tell her that the Third Legion held its post. And tell her that I was wrong.

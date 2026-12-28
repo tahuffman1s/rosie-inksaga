@@ -695,7 +695,7 @@ pub(crate) fn paint(g: &mut Game, l: &Lock) {
     let tried = g.save.taken.get(&forced) == Some(&g.today());
     let half = w / 2 - 10;
     g.icon_button(rect(x, y + 66, half, 156), Some("icon.pick"), "Push", 741, false, moving || picks == 0);
-    g.button(rect(x + half + 20, y + 66, half, 156), "Set", 742, false, !moving);
+    g.icon_button(rect(x + half + 20, y + 66, half, 156), Some("icon.check"), "Set", 742, false, !moving);
     g.icon_button(rect(x, y + 250, half, 96), Some("icon.force"), "Force", 743, false, moving || picks == 0 || tried);
     g.icon_button(rect(x + half + 20, y + 250, half, 96), Some("icon.x"), "Leave", 744, false, false);
 }

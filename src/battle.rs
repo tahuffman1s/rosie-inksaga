@@ -762,6 +762,15 @@ impl Battle {
                 tm.hp += h;
                 steps.push(Step { text: format!("{} recovers {h}.", t.name), who: Some(who), amount: Some(-h), fx: "heal".into(), by: None });
             }
+            "feast" => {
+                for i in (0..n).filter(|i| self.side(me.0)[*i].alive()).collect::<Vec<_>>() {
+                    let tm = self.get((me.0, i));
+                    let h = num.min(tm.max_hp() - tm.hp);
+                    tm.hp += h;
+                    let text = format!("{} recovers {h}.", tm.name);
+                    steps.push(Step { text, who: Some((me.0, i)), amount: Some(-h), fx: "heal".into(), by: None });
+                }
+            }
             "mp" if t.alive() => {
                 let tm = self.get(who);
                 let h = num.min(tm.max_mp() - tm.mp);
