@@ -17,15 +17,18 @@ C = warp col_a_4 > on d
 4 = npc col_stonewife
 5 = npc col_runner
 6 = npc col_ithiel if pal_ally_sylvar
+7 = npc col_mule
+8 = sign "THE DEDICATION. (This page usually says who the book is for.)"
+9 = prop tile.obj.bush 0.7 if pal_ally_sylvar
 grid:
                  
 ^^^^^^^^B^^^^^^^^
-^^^...........^^^
-^^....rrr......^^
+^^^.....8.....^^^
+^^....rrr9.....^^
 ^.....#v#...3...^
 ^..1............^
 ^.......l.......^
-^..2.........4..^
+^..27........4..^
 ^...............^
 ^....x.....5....^
 ^^...u.....6...^^
@@ -51,13 +54,15 @@ C = warp col_b_4 > on d
 4 = npc col_layla if pal_ally_qasreth
 T = trigger col_cairn touch
 5 = npc col_runner2
+6 = sign "THE ERRATA SLIP. (The little paper where a book says what it got wrong.)"
+7 = prop char.ship.d 1.6 if pal_ally_flag
 grid:
                  
 ^^^^^^^^B^^^^^^^^
-^^^^.........^^^^
+^^^^...6.....^^^^
 ^^^...........^^^
 ^^..1.......3..^^
-^...............^
+^..........7....^
 ^.......l.......^
 ^..2............^
 ^...........o...^
@@ -79,17 +84,19 @@ dark = 0
 enter = col_last_enter
 A = mark
 B = warp col_c_2 > on d
-E = npc col_editor if col_vael_fallen and !col_editor_done
+E = npc col_editor if col_editor_here
+K = prop icon.knife 0.8 if col_editor_done and !col_rewriting
+C = prop icon.crown 0.8 if col_editor_done and !col_crown_up
 T = trigger col_choice if col_editor_done
 V = npc col_vael if !col_vael_fallen
 F = npc col_vael_after if col_vael_fallen
 R = rub col_rub_colophon
 S = sign "(A line in small writing.) Here the third world ends. Whoever reads this: we were ashamed. We wrote death in at the first line, so we would never again have to choose who dies."
 grid:
-%%%%%%%%%%%%%%%%%
-%%%%%..|.|..%%%%%
-%%%%%...E...%%%%%
-%%%%%...T...%%%%%
+%tttt...:..rrrrr%
+%tttt.,.:.,#v+v#%
+%%%%%...E.K.%%%%%
+%%%%%...TC..%%%%%
 %%%%%.......%%%%%
 %%%%..F.V....%%%%
 %%%%.........%%%%
@@ -120,6 +127,7 @@ grid:
 
 [map col_ep_hollowmere]
 name = Hollowmere
+white = 1
 theme = village
 kind = town
 encounters = -
@@ -136,7 +144,7 @@ K = npc col_e2_child
 D = npc col_e2_dog
 N = npc col_e2_singer
 Q = npc col_e2_vael
-L = npc col_e2_liesel
+L = npc col_e2_liesel on =
 Z = trigger col_ep2_end on :
 S = sign "LAMPLIGHTER. O. Vane. No apprentice wanted."
 grid:
@@ -147,8 +155,8 @@ t.rrrrr...*.........rrrrr..~~.rrrt
 t.#v+v#........t....#v+v#..~~.rrrt
 t..S:.......w.........:....~~.#+#t
 t...A...l....T*...l..M:.*..~~..:.t
-t...:....O.,..........:..Q.~~..:.t
-t:::::::::::::::::::::::::ZL=::::t
+t...:....O.,..........:..Q.L=..:.t
+t:::::::::::::::::::::::::Z==::::t
 t.....D...........K.,......~~....t
 t..*.....rrrrrCI......l....~~....t
 t........rrrrr..*........*.~~....t
@@ -197,6 +205,7 @@ grid:
 name = Highcalder, at dusk
 theme = city
 kind = town
+white = 1,4 4x3 12,10 4x3 1,18 4x3 6,8 1x1 10,16 1x1 6,22 1x1 10,27 1x1
 encounters = -
 level = 1
 dark = 1
@@ -247,3 +256,66 @@ grid:
 #.....l.A.l.....#
 #.......:.......#
 #################
+
+
+[map col_clear]
+name = The Last Page
+theme = village
+kind = town
+encounters = -
+level = 1
+dark = 1
+A = mark
+F = npc col_vael_after
+E = npc col_editor
+1 = npc col_l_a on :
+2 = npc col_l_b on :
+3 = npc col_l_c on :
+4 = npc col_l_d on :
+5 = npc col_l_e on :
+floor = _
+grid:
+rrrr  l   l  rrrr
+#v+#:::::::::#+v#
+:l:3:___E___:1:l:
+::::____A____::::
+rrr:_________:rrr
+#v#:_________:#v#
+l::2__F______4::l
+::::_________::::
+rrr:_________:rrr
+#v#l_________l#v#
+::::::_____::::::
+:l:::::___::5::l:
+rrrr:::::::::rrrr
+#+v#::l:::l::#v+#
+:::::::::::::::::
+
+[map col_ep_street]
+name = Lamptown
+theme = village
+kind = town
+encounters = -
+level = 1
+dark = 1
+A = mark on :
+O = npc col_s_osric on :
+V = npc col_s_vael on :
+L = npc col_s_liesel on : if vrs_met_lis
+W = npc col_s_woman on : if !vrs_met_lis
+grid:
+ttttttttttttttttt
+trrrrrrr.rrrrrrrt
+trrrrrrr.rrrrrrrt
+trrrrrrr.rrrrrrrt
+t#v#+#v#l#v#+#v#t
+t:l:W::::::::::lt
+t::LV:::::::::::t
+t:::::::::::lO::t
+t:::::::::::::::t
+t:::::::::::::::t
+t.l.....:.....l.t
+t......:w:......t
+t......:::..*...t
+t..*....A.......t
+ttttttttttttttttt

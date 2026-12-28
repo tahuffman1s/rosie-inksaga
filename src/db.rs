@@ -117,6 +117,8 @@ pub struct Npc {
     pub sprite: String,
     pub face: String,
     pub wander: bool,
+    /// Drawn as nobody has coloured it in.
+    pub white: bool,
     pub script: Option<script::Block>,
 }
 
@@ -295,6 +297,8 @@ pub struct MapDef {
     pub kind: String,
     pub verso: bool,
     pub dark: i32,
+    /// What of it nobody has coloured in: from where, how large.
+    pub white: Vec<(i32, i32, i32, i32)>,
     pub enc: Option<String>,
     pub level: i32,
     pub floor: char,
@@ -666,7 +670,9 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         // of its own (a cart).
         Some("thing") if a(1)? == "fire" || crate::game::scene::thing_size(&a(1)?).is_some() => EntKind::Thing(a(1)?),
         Some("thing") => EntKind::Thing(format!("set:{}", a(1)?)),
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing)")),
+        // A picture that stands there and is nothing one would bump into: its sprite, its size.
+        Some("prop") => EntKind::Thing(format!(":{} {}", a(1)?, w[2..].join(" "))),
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing prop)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -679,6 +685,16 @@ fn is_sym(k: &str) -> Option<char> {
     }
 }
 
+/// `white = 1`: all of a map; `white = 3,4 5x3 ..`: these tiles of it.
+fn white_of(s: &str) -> Vec<(i32, i32, i32, i32)> {
+    let two = |s: &str, by: char| s.split_once(by).and_then(|(a, b)| Some((a.parse::<i32>().ok()?, b.parse::<i32>().ok()?)));
+    let w: Vec<&str> = s.split_whitespace().collect();
+    match w.as_slice() {
+        ["1"] => vec![(-999, -999, 9999, 9999)],
+        w => w.chunks(2).filter_map(|c| Some((two(c[0], ',')?, two(c.get(1)?, 'x')?))).map(|(a, s)| (a.0, a.1, s.0, s.1)).collect(),
+    }
+}
+
 fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
     let at = b.at();
     let mut m = MapDef {
@@ -688,6 +704,7 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
         kind: b.str("kind", "town"),
         verso: b.get("side") == Some("verso"),
         dark: b.int("dark", 0),
+        white: white_of(b.get("white").unwrap_or("")),
         enc: b.get("encounters").filter(|e| *e != "-").map(|s| s.to_string()),
         level: b.int("level", 1),
         floor: b.get("floor").and_then(|f| f.chars().next()).unwrap_or('.'),
@@ -1029,6 +1046,7 @@ impl Db {
                     sprite: b.str("sprite", "char.villager"),
                     face: b.str("face", ""),
                     wander: b.get("move") == Some("wander"),
+                    white: b.int("white", 0) != 0,
                     script: script(errs),
                 };
                 self.npcs.insert(id, n);

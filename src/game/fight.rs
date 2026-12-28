@@ -290,6 +290,7 @@ fn arena(from: &Map, tile: char, seed: u32) -> Map {
         ("marsh", "world") => "marsh",
         ("snow", "world") => "snow",
         ("pale", "world") => "pale",
+        _ if from.id.starts_with("col_w_") => "colophon",
         _ => from.theme.as_str(),
     };
     let mut m = Map { id: "arena".into(), theme: theme.into(), kind: "arena".into(), verso: from.verso, w: AW, h: AH, tiles: vec!['.'; (AW * AH) as usize], ..Default::default() };

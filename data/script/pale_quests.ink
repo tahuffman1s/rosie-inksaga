@@ -88,22 +88,42 @@ script:
     "Then stand it. We'll stand it with you."
       lst_capt: You've a mountain to climb, and you want to spend the night in a ditch with me? ... Thank you. I'd be glad of it.
       time until 23
-      * The east picket is a ditch with a fire in it. All round it is white. After midnight the dogs in town stop barking, and something stands up out of the snow.
+      warp lst_picket A
+      * The east picket is a ditch with a fire behind it. All round it is white. After midnight the dogs in town stop barking.
+      scene friends 7,10 9,11 6,10
+      scene put mon.white_thing 6,5 2
+      scene put mon.white_thing 10,5 2
+      scene shake
+      * Something has stood up out of the snow.
       battle white_thing white_thing pale_stalker pale_stalker noflee
-      time until 6
-      * Dawn. Captain Brask is sitting on the edge of the ditch. She is bandaging her own arm, and swearing.
+      scene take mon.white_thing
+      time until 7
+      scene kneel lst_capt
+      * Dawn. Captain Brask is bandaging her own arm, and swearing.
       lst_capt: "Of teeth." Well, it did bite me. I need sixteen stitches. Then I'm having a pie.
       lst_capt: Tell your novice her book's wrong. Be kind about it.
       set asm_brask_stood
+      warp lst_town 22,26
       rep crown 5
       xp 4000
       quest asm_ahead 20
     "Captain, in the Queen's name: you are off the picket tonight."
       lst_capt: In the Queen's name? You've no right to say that.
       lst_capt: But it's what she'd say, if she knew. Damn you. All right.
-      time until 6
-      * Nobody stands the east picket that night. She has the ditch filled with burning pitch, and watches from the wall with all her archers. Something comes to the edge of the light and waits. At dawn it is gone.
+      time until 23
+      warp lst_picket 8,13
+      scene hide lst_capt
+      scene come lst_capt 9,13
+      scene fire 1,7 15
+      * Nobody stands the east picket that night. She has the ditch filled with burning pitch, and watches from the wall with all her archers.
+      scene put mon.white_thing 8,4 2
+      * Something comes to the edge of the light and waits.
+      time until 7
+      scene take mon.white_thing
+      scene out
+      * At dawn it is gone.
       lst_capt: Nobody died. I feel like a coward, but nobody died. Don't you ever tell Wain.
       set asm_brask_ordered
+      warp lst_town 22,26
       xp 3000
       quest asm_ahead 20

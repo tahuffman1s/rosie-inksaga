@@ -23,6 +23,9 @@
 //! `scene fly THING 4,5 hero [stays]`: a thing goes through the air (`arrow slab light`, or an icon).
 //! `scene put THING 4,5`, `scene clear THING`: it lies there, or no more. `scene lights 3,4 6x2`:
 //! a light goes up from each of these tiles.
+//! The rest: `scene/more.rs`.
+
+pub mod more;
 
 use super::stage::{Act, Actor};
 use super::{diorama, facing, hash, Dirty, Game, Input, Mode, FOOT, PAGE_H, PAGE_W, PANEL, PERSON, VIEW};
@@ -55,6 +58,7 @@ enum What {
     /// Column by column.
     Water(Vec<Vec<(i32, i32)>>),
     Wait(i32),
+    More(more::More),
 }
 
 /// Somebody (or, `None`, the leader) on foot; `off`: and then they are away.
@@ -83,10 +87,11 @@ pub(crate) struct Staged {
     pub jolt: i32,
     /// The page that is shown is not the one the leader is on.
     pub looks: bool,
+    pub more: more::Set,
 }
 
 /// Someone who lies on the ground: their picture on its side, in the lower half of its tile.
-fn laid(s: &Sprite) -> Rc<Sprite> {
+pub(super) fn laid(s: &Sprite) -> Rc<Sprite> {
     let (w, h) = (s.w, s.h);
     let mut px = vec![CLEAR; s.px.len()];
     for y in 0..h {
@@ -117,7 +122,7 @@ pub(crate) struct Scene {
 }
 
 fn pair(s: &str, by: char) -> Option<(i32, i32)> {
-    let (a, b) = s.split_once(by)?;
+    let (a, b) = s.strip_prefix('~').unwrap_or(s).split_once(by)?;
     Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
 }
 
@@ -143,7 +148,7 @@ const HUNG: [(&str, f32); 3] = [("ribbon", 1.5), ("pennants", 1.0), ("circle", 1
 
 /// Something one can walk over.
 pub(crate) fn flat(what: &str) -> bool {
-    what == "circle" || what.starts_with("prop:")
+    what == "circle" || what.starts_with("prop:") || what.starts_with(':')
 }
 
 pub fn thing_size(what: &str) -> Option<f32> {
@@ -163,10 +168,15 @@ pub fn whom(w: &[&str]) -> (Vec<String>, Option<String>) {
         ["here" | "walk" | "come" | "stand" | "face" | "leave" | "hide" | "fall" | "rise" | "kneel" | "hero", rest @ ..] => (ids(rest), None),
         ["erase", "who", id, ..] => (vec![id.to_string()], None),
         ["fly", thing, rest @ ..] => (ids(rest), Some(thing.to_string())),
-        ["put", thing, rest @ ..] => (ids(rest), Some(thing.to_string())),
+        ["put", thing, rest @ ..] if !full(thing) => (ids(rest), Some(thing.to_string())),
         ["clear" | "lift", thing] => (Vec::new(), Some(thing.to_string())),
         _ => (Vec::new(), None),
     }
+}
+
+/// Is this the name of a picture as it is (`mon.wyrm`), and not of a thing? (Then `more.rs` does it.)
+pub(crate) fn full(name: &str) -> bool {
+    ["tile.", "icon.", "mon.", "char.", "fx."].iter().any(|k| name.starts_with(k))
 }
 
 /// The picture of a thing in a scene, or on a map.
@@ -182,25 +192,28 @@ pub fn fits(w: &[&str]) -> bool {
         ["fire", at, n] => pair(at, ',').is_some() && n.parse::<i32>().is_ok(),
         ["out"] | ["shake"] => true,
         ["here" | "walk" | "come" | "stand" | "face", _, at] | ["hero", at] => a_place(at),
-        ["put", what, at] => !what.is_empty() && a_place(at),
+        ["put", what, at] if !full(what) => !what.is_empty() && a_place(at),
         ["troop", who @ ..] => !who.is_empty() && who.len() % 2 == 0 && who.chunks(2).all(|c| pair(c[1], ',').is_some()),
         ["white", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some(),
         ["look", at] => pair(at, ',').is_some(),
-        ["leave" | "hide" | "fall", _, ..] | ["rise" | "kneel" | "clear" | "lift", _] => true,
+        ["leave" | "hide" | "fall", _, ..] | ["rise" | "kneel", _] => true,
+        ["clear" | "lift", what] => !full(what),
         ["fly", _, from, to] | ["fly", _, from, to, "stays"] => a_place(from) && a_place(to),
         ["lights", at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
-        _ => false,
+        w => more::fits(w),
     }
 }
 
 impl Game {
     pub(crate) fn scene(&mut self, what: &str) {
+        let what = self.absolute(what);
         let w: Vec<&str> = what.split_whitespace().collect();
         let quill = w.last() == Some(&"quill");
         match w.as_slice() {
+            w if more::fits(w) => self.scene_more(w),
             ["erase", "who", id, ..] => {
                 let Some(i) = self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e)) else {
                     self.save.set(&format!("gone.{id}"), 1);
@@ -295,8 +308,7 @@ impl Game {
                 let Some(to) = (if close { self.beside((self.save.x, self.save.y), 1, None) } else { self.place(at, None) }) else { return };
                 self.staged.away.remove(*id);
                 let from = if w[0] != "come" { to } else { self.ways_out(to).into_iter().next().map_or(to, |w| w.0) };
-                self.guest(id, from.0, from.1);
-                let i = self.map.ents.len() - 1;
+                let i = self.guest(id, from);
                 if w[0] != "come" {
                     // Who stands there by our side looks at us.
                     self.facing.insert(i, facing(self.save.x - to.0, self.save.y - to.1));
@@ -326,7 +338,7 @@ impl Game {
                 self.staged.knelt.insert(id.to_string());
                 self.touch(Dirty::Some);
             }
-            ["put", name, at] => {
+            ["put", name, at] if !full(name) => {
                 if let Some(at) = self.named(at) {
                     self.put(name, at);
                 }
@@ -473,13 +485,15 @@ impl Game {
     }
 
     /// Somebody who is not one of the map's own stands there.
-    fn guest(&mut self, id: &str, x: i32, y: i32) {
+    fn guest(&mut self, id: &str, (x, y): (i32, i32)) -> usize {
+        self.staged.away.remove(id);
         self.staged.guests.insert(id.to_string());
         let own = |e: &Ent| (GUEST..GUEST + 64).contains(&(e.sym as u32));
         self.map.ents.iter_mut().filter(|e| own(e) && matches!(&e.kind, EntKind::Npc(n) if n == id)).for_each(|e| e.kind = EntKind::Mark);
         let used: BTreeSet<u32> = self.map.ents.iter().filter(|e| own(e) && !matches!(e.kind, EntKind::Mark)).map(|e| e.sym as u32).collect();
         let sym = (GUEST..GUEST + 64).find(|s| !used.contains(s)).and_then(char::from_u32).unwrap_or('?');
         self.map.ents.push(Ent { sym, x, y, kind: EntKind::Npc(id.to_string()), cond: None, nth: 0 });
+        self.map.ents.len() - 1
     }
 
     /// The fight that is on is won. (To look at what comes after it.)
@@ -508,12 +522,16 @@ impl Game {
         if self.staged.fallen.contains(id) {
             return Some(laid(s));
         }
-        self.staged.knelt.contains(id).then(|| super::crime::kneeling(s))
+        if self.staged.knelt.contains(id) {
+            return Some(super::crime::kneeling(s));
+        }
+        self.more_look(id, s)
     }
 
     /// Another map, or this one anew.
     pub(crate) fn strike(&mut self) {
         self.staged = Staged::default();
+        self.more_set();
     }
 
     /// The script is through: the view is back where the leader is.
@@ -651,6 +669,7 @@ impl Game {
         self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if matches!(t.as_str(), "fire" | "lantern" | "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3")) && self.ent_live(e)).count() * 2
             + self.lamps_out() as usize
             + self.db.maps.get(&self.map.id).map_or(0, |m| m.out.iter().filter(|o| o.2.eval(&self.env())).count() * 1000)
+            + self.staged.more.colour as usize * 100_000
     }
 }
 
@@ -737,6 +756,7 @@ pub(crate) fn input(g: &mut Game, input: Input) {
             cols.len() as i32 + 1
         }
         What::Wait(n) => *n,
+        What::More(m) => g.more_beat(m, &mut s.k),
         What::Fire(spots) => {
             if let Some(&(x, y)) = spots.get(s.k as usize) {
                 let sym = char::from_u32(SYM + s.k as u32).unwrap_or('?');

@@ -1,5 +1,10 @@
 # The Company's Fire: one night before the mountain. Every companion's road ends here, and goes on.
 
+[script lst_camp_enter]
+script:
+  if !lst_fire_lit and q.mq09 < 100
+    scene lamps off
+
 [npc lst_tibb]
 name = Quartermaster Tibb
 sprite = char.villager_m
@@ -19,12 +24,20 @@ script:
   elif q.mq09 < 100
     if !lst_fire_lit
       set lst_fire_lit
-      * Tibb pulls the tarpaulin off the dry birch. You already have a taper in your hand.
+      if !night
+        time until 20
+        scene lamps off
+      scene hero 8,7
+      scene face hero 8,6
+      * Tibb pulls the tarpaulin off the dry birch. It is getting dark. You already have a taper in your hand.
       lst_tibb: Go on, then. You're the lamplighter.
       run kindle_lamp
+      scene lamps on
       * The birch goes up with a crackle.
-      fx light
-      * Your friends come in out of the dark, one by one, and sit in their usual places. There is a ham, and a pot of stew from the Last Lamp. Nobody makes a speech.
+      scene hero 8,10
+      * Tibb puts two fingers in his mouth and whistles.
+      scene come lst_cf_corwin 6,4 lst_cf_saffi 10,4 lst_cf_elowen 4,6 lst_cf_brakka 12,6 lst_cf_isolde 7,3 lst_cf_nib 6,8 lst_cf_mari 10,8
+      * There is a ham, and a pot of stew from the Last Lamp. Nobody makes a speech.
     lst_tibb: Everyone's here. Talk to them. You may not get another quiet night like this.
     choice
       "Bank the fire. We march at first light."
@@ -46,20 +59,21 @@ script:
 [script lst_fire_end]
 script:
   * You bank the fire the way Osric taught you. You cover the coals with ash, so it will still be alive in the morning.
+  scene lamps off
   if knows_origin
     * You lie awake with the warm page inside your coat. There is no name at the top of it.
   * Nobody sleeps much. Everybody pretends to.
   time until 7
   heal
-  fx dark
+  scene sky snow
   * First light. Snow is falling. It is ordinary snow, from an ordinary grey sky. The White Thing is dead, and the weather has started to move again.
   if party mari
     mari: It is landing on me. Look! It does not go through. ... It is very cold. I love it.
+  set pal_way_open
   * To the south, the army is raising its banners. To the north you can see Mount Colophon, for the first time in nine years.
   quest mq09 100
   xp 6000
   set chapter 10
-  set pal_way_open
   title "Chapter Ten" "Colophon"
   * A colophon is the note at the end of a book that says who made it.
   quest mq10 10

@@ -19,8 +19,10 @@ script:
       set pal_ally_flag
     set chapter 9
     title "Chapter Nine" "Lastlight"
+    scene look 25,5
     * You come through the snow to a small town: forty roofs, a wooden wall, and one great lamp that burns even in daylight.
-    * North of the last roof there is nothing. The sky and the ground are the same white, and you cannot see where one ends and the other begins.
+    scene look 45,3
+    * East of the last roof there is nothing. The sky and the ground are the same white, and you cannot see where one ends and the other begins.
     if party mari
       mari: So that is the Blank, seen from your side. From the Verso, the other side, we could only hear it. It sounded like a page being turned.
       * She holds her hand up against the white. You can see the white through it, a little more than yesterday.
@@ -31,11 +33,17 @@ script:
       saffi: That lamp is lit at noon, so it's a ward. It keeps the white away. I didn't think anyone north of Highcalder could still draw one that size.
     if party nib
       nib: Nib has stolen from many towns. This one looks as if someone has robbed it already.
+    scene look 20,26
+    scene face lst_capt 20,26
     * A gate captain with frost in her eyebrows looks you over, counts you, and writes the number down.
     quest mq09 10
   elif !crown_taken and !lst_early
     set lst_early
-    * You come through the snow to a small town: forty roofs and one great lamp that burns even in daylight. North of the last roof everything is white.
+    scene look 25,5
+    * You come through the snow to a small town: forty roofs and one great lamp that burns even in daylight.
+    scene look 45,3
+    * After the last roof everything is white.
+    scene look 20,26
     * Nobody here has time for a stranger yet. They are waiting for something, and it has not come.
 
 # ----------------------------------------------------------------- the gate
@@ -253,12 +261,25 @@ script:
     * It is an old leather collar with a worn brass tag. It is much too big for Biscuit.
     give lst_collar
     * The tag says MERIT. Biscuit puts his chin back down on the snow.
-  elif pal_dog_saved
-    * Biscuit has left the white square. He is asleep against the town wall, back to back with a large grey dog that you can partly see through.
   else
     * A small brown dog is lying at the edge of a square of white ground. He is waiting for someone.
     if party mari
       mari: There it is. A dog. ... May I touch its ear?
+
+[npc lst_dog_home]
+name = Biscuit
+sprite = char.dog
+face = face.folk.dog.2
+script:
+  * Biscuit has left the white square. He is asleep, back to back with a large grey dog that you can partly see through.
+
+[npc lst_merit]
+name = Merit
+sprite = char.dog
+face = face.folk.dog.0
+white = 1
+script:
+  * He opens one eye. He knows you.
 
 [npc lst_odile]
 name = Gran Odile
@@ -802,6 +823,8 @@ script:
     lst_hroda: I don't have a daughter.
     lst_hroda: But a carter left Kit on my step nine years ago. He walked straight to the bellows. And I wash a second cup every night, and I never knew why. The boy's got my nose. I always wondered about that.
     lst_hroda: ... Tall. Aye. She would be. Kit! Come here. No, you're not in trouble. Come here and stand up straight a minute.
+    scene walk lst_kit 8,4
+    scene face lst_kit 5,2
     take lst_letter_hroda
     set lst_letter_h
     end
@@ -876,7 +899,9 @@ script:
 
 [script lst_lamp_choice]
 script:
-  * Henna takes the coil of white wick and weighs it in her hand. She does not go to the Lamp. She goes to the window.
+  * Henna takes the coil of white wick and weighs it in her hand.
+  scene walk lst_henna 8,7
+  * She does not go to the Lamp. She goes to the door and looks out.
   lst_henna: Before I thank you, I should tell you what this will do.
   lst_henna: There's a grey man who stands by my lamp every night and says half a sentence. That's Josse, my husband. He kept this lamp for thirty years. Then the white took him, and that's all that was left.
   lst_henna: The old wick is dim, so he can bear it. This one burns white, and the Faded can't stand in a light like that. He'll be gone from here, to wherever they go.
@@ -886,7 +911,17 @@ script:
     "Fit it. He'll go to a place with lamps. I've seen it."
       lst_henna: You've SEEN it? ... I believe you.
       lst_henna: He used to say "trim it at dusk and fill it at dawn" every night as he went up. For thirty years. I'll say it for him tonight. Then I'll fit your wick.
-      * At dusk the Lamp of Lastlight burns white. Henna says the words. The grey man looks up, says them with her to the end, and is gone.
+      if hour < 17 or hour >= 20
+        time until 18
+      warp lst_town 22,7
+      scene face hero 26,6
+      scene come lst_henna 24,6
+      scene emerge lst_faded_man 26,6
+      lst_henna: Trim it at dusk and fill it at dawn.
+      * The grey man looks up. He says it with her, to the end.
+      fx flash
+      scene fade lst_faded_man
+      * The Lamp of Lastlight burns white. There is nobody at it but Henna.
       take pal_ash_wick
       set lst_lamp_bright
       give dawn_ward
@@ -976,8 +1011,11 @@ script:
         quest lst_mask 20
       "You're a Redactor. The captain should know."
         lst_edda: Yes. I understand. I'd have said the same about you, a month ago.
-        * Captain Brask comes with two of the watch. She looks at the girl, and then at the mask. She has her taken to the gatehouse with a blanket round her.
+        scene come lst_capt 10,6
+        * Captain Brask looks at the girl, and then at the mask. She puts a blanket round her.
         lst_capt: Nobody's going to hurt her. We're not Redactors. But she stays locked up.
+        scene leave lst_edda
+        scene leave lst_capt
         set lst_edda_gone
         gold 600
         xp 1500
@@ -1004,7 +1042,9 @@ script:
     corwin: Captain. That girl was given an order and walked away from it. I'd have her in my company.
     lst_capt: Ser. ... You haven't got a company.
   lst_capt: She works for Amity, and she sleeps where Amity can see her. I'm locking up the mask. If she tells you anything about the Road, she tells me too. Go and let her know before I change my mind.
-  * You go back and tell Edda. She was so sure it would be bad news that she needs a moment to believe you.
+  warp lst_chapel 12,6
+  scene face hero 12,7
+  * Edda was so sure it would be bad news that she needs a moment to believe you.
   lst_edda: Then I owe you. There's a gate on the fourth league, with a paladin and two Hierophants. Say "stet nihil" when they stop you. It means "let nothing stand". They'll think you're one of them and let you through.
   set lst_passphrase
   rep crown 3

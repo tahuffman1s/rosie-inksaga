@@ -54,6 +54,8 @@ pub mod scene;
 mod tests_jobs;
 #[cfg(test)]
 mod tests_perf;
+#[cfg(test)]
+mod tests_pale;
 pub mod sky;
 mod night;
 #[cfg(test)]
@@ -392,6 +394,11 @@ fn lit_window(s: &Sprite) -> Rc<Sprite> {
         }
     }
     Rc::new(out)
+}
+
+/// A picture put on the map by a scene (`scene put`, `prop`): one walks through it.
+pub(crate) fn airy(k: &EntKind) -> bool {
+    matches!(k, EntKind::Thing(t) if t.starts_with(':'))
 }
 
 /// A sprite that was drawn with its ground: without it.
@@ -982,12 +989,13 @@ impl Game {
         format!("{kind}.{}.{}{}", self.map.id, e.sym, e.nth)
     }
     fn ent_at(&self, x: i32, y: i32) -> Option<&Ent> {
-        self.map.ents.iter().find(|e| (e.x, e.y) == (x, y) && self.ent_live(e))
+        self.map.ents.iter().find(|e| (e.x, e.y) == (x, y) && !airy(&e.kind) && self.ent_live(e))
     }
     /// Does something stand here that one cannot walk through?
     fn solid_ent(&self, x: i32, y: i32) -> bool {
         self.map.ents.iter().any(|e| {
             (e.x, e.y) == (x, y)
+                && !airy(&e.kind)
                 && self.ent_live(e)
                 && match &e.kind {
                     EntKind::Thing(t) => !scene::flat(t),
@@ -1055,6 +1063,18 @@ impl Game {
         let db = self.db.clone();
         if let Some(s) = db.scripts.get(script).or_else(|| db.npcs.get(script)?.script.as_ref()) {
             self.run(s.clone());
+        }
+    }
+    /// Speak to somebody, wherever they are.
+    pub fn debug_talk(&mut self, npc: &str) {
+        if let Some(s) = self.db.clone().npcs.get(npc).and_then(|n| n.script.clone()) {
+            self.run(s);
+        }
+    }
+    /// The fight that is on is won.
+    pub fn debug_won(&mut self) {
+        if matches!(self.mode, Mode::Fight(_)) {
+            self.end_fight(true, false, true, false);
         }
     }
     pub fn debug_put(&mut self, x: i32, y: i32) {
@@ -2790,9 +2810,14 @@ impl Game {
         self.sprites.get(name).cloned()
     }
 
+    /// The top of Mount Colophon: there is a sky, and nothing in it.
+    pub(crate) fn on_the_mountain(&self) -> bool {
+        self.map.id == "col_last_page"
+    }
+
     /// Inside: rooms and caves, whose near walls are cut low so that one sees in.
     fn indoors(&self) -> bool {
-        self.map.kind != "world" && (self.map.theme != "keep" || matches!(self.map.kind.as_str(), "interior" | "dungeon" | "arena")) && !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "sylvar" | "marsh" | "snow" | "pale" | "desert_city" | "forest" | "dunes" | "coastfield")
+        self.map.kind != "world" && !self.on_the_mountain() && (self.map.theme != "keep" || matches!(self.map.kind.as_str(), "interior" | "dungeon" | "arena")) && !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "sylvar" | "marsh" | "snow" | "pale" | "desert_city" | "forest" | "dunes" | "coastfield")
     }
 
     /// The tile at a place; outside, the land goes on past the edge of the map.
@@ -3190,9 +3215,9 @@ impl Game {
             return None;
         }
         // What stands there is looked up once, and not again when only the light changes.
-        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening(), self.night_key() * 2 + self.lamps_out() as usize);
+        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening(), self.night_key() * 2 + self.lamps_out() as usize + self.staged.more.colour as usize * 1000);
         if place != self.land.0 || self.dio_key.is_empty() {
-            let land = Land::new(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, |x, y| self.cell(x, y), &mut |s, n| self.made.borrow_mut().soft(s, n));
+            let land = Land::new(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, |x, y| self.whiten(x, y, self.cell(x, y)), &mut |s, n| self.made.borrow_mut().soft(s, n));
             self.land = (place, land);
         }
         // Into the room of the last one, unless somebody still looks at that.
@@ -3288,6 +3313,9 @@ impl Game {
                 let out = ch == 'l' && self.lamp_out(mx, my);
                 let act = if out { Act::Still } else { act };
                 let spr = if ch == 'l' && out != (invert && self.map.theme != "asterane") { self.made.borrow_mut().unlit(&spr) } else { spr };
+                let white = self.white(mx, my);
+                let pale = |g: &Game, s: Rc<Sprite>| if white { g.made.borrow_mut().white(&s) } else { s };
+                let (spr, ground) = (pale(self, spr), pale(self, ground));
                 if let Some(p) = self.prop(ch, mx, my) {
                     // The fire in a hearth, if one sees into it.
                     if p.way == Way::South {
@@ -3297,7 +3325,7 @@ impl Game {
                         let (r, top, _) = cam.project(u + p.x1, v, p.high);
                         let (l, r, top, foot) = (l.round() as i32, r.round() as i32, top.round() as i32, foot.round() as i32);
                         let on = On::Upright { size: (r - l, foot - top), depth: diorama::depth_at(v) + 1, ghost: false, shadow: false };
-                        self.stage.cast.push(Actor { how: plain(mx, my), on, ..Actor::new(p.front, l + VIEW.x, top + VIEW.y, 3, act, self.view()) });
+                        self.stage.cast.push(Actor { how: plain(mx, my), on, ..Actor::new(pale(self, p.front), l + VIEW.x, top + VIEW.y, 3, act, self.view()) });
                     }
                     continue;
                 }
@@ -3340,7 +3368,7 @@ impl Game {
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
                     // (The Faded are drawn pale: once more, and they were white on white.)
-                    let pale = spr.ends_with("ghost");
+                    let pale = spr.ends_with("ghost") || self.db.npcs.get(id).is_some_and(|n| n.white);
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
                     let act = Act::Person { phase, from: (from.0 - ox, from.1 - oy), since, takes, idle: life::idle_of(&spr) };
                     let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
@@ -3372,6 +3400,16 @@ impl Game {
                 }
                 EntKind::Thing(what) if what == "lantern" => {
                     still(self, "tile.home.lamp_brass", 0.7);
+                }
+                EntKind::Thing(what) if airy(&e.kind) => {
+                    let Some((name, size, down)) = scene::more::prop(what) else { continue };
+                    let Some(spr) = self.sprite_of(name) else { continue };
+                    let act = match name {
+                        "tile.thin" => Act::Shimmer { phase },
+                        n if n.contains("lamp") || n == "tile.fire" => Act::Flame { phase },
+                        _ => Act::Still,
+                    };
+                    self.stand(if down { scene::laid(&spr) } else { spr }, at(e.x, e.y), size, Blit { pale: name.starts_with("mon.") && self.white(e.x, e.y), ..how }, act, false);
                 }
                 EntKind::Thing(what) if scene::thing_size(what).is_some() => {
                     let name = if self.sprites.has(&format!("tile.{what}")) { format!("tile.{what}") } else { format!("icon.{what}") };

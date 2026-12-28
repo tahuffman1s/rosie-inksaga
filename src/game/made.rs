@@ -21,6 +21,7 @@ enum How {
     Lit,
     /// A lamp that is out.
     Unlit,
+    White,
     /// Only its right half, or its left.
     Half(bool),
 }
@@ -80,6 +81,9 @@ impl Made {
             let glass = |(i, p): (usize, &u8)| if (i as i32) < s.w * s.h * 9 / 16 && (0xe..=0xf).contains(p) { 5 } else { *p };
             Rc::new(Sprite { w: s.w, h: s.h, px: s.px.iter().enumerate().map(glass).collect() })
         })
+    }
+    pub fn white(&mut self, s: &Rc<Sprite>) -> Rc<Sprite> {
+        self.get(s, How::White, None, || Rc::new(super::scene::more::whitened(s)))
     }
     pub fn half(&mut self, s: &Rc<Sprite>, right: bool, make: impl FnOnce() -> Rc<Sprite>) -> Rc<Sprite> {
         self.get(s, How::Half(right), None, make)

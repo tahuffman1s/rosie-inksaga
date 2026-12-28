@@ -146,3 +146,29 @@ f1 = rub col_rub_errata
 f2 = trigger col_echo_10 once
 f2 = chest phoenix_quill 3
 f2 = chest seed_ink
+
+[map pal_eye]
+name = The Middle of the Ice
+theme = ice
+kind = interior
+encounters = -
+level = 46
+dark = 0
+A = mark
+B = warp pal_sentence_5 < on d
+grid:
+#################
+#%%%%%%%%%%%%%%%#
+#%%%%%%%%%%%%%%%#
+#%%%%%%%%%%%%%%%#
+#...............#
+##.............##
+#...............#
+#....,..........#
+##............###
+#..........,....#
+#...............#
+##.............##
+###...........###
+####....A....####
+########B########
