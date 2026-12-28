@@ -52,6 +52,8 @@ pub mod scene;
 mod tests_jobs;
 #[cfg(test)]
 mod tests_perf;
+#[cfg(test)]
+mod tests_pale;
 pub mod sky;
 mod night;
 #[cfg(test)]

@@ -1,0 +1,337 @@
+# Mount Colophon: the places of the tale once more, and white (`white = 1`). Each stands behind
+# a trigger on the stairs (`col_echo_1`..`10`, data/script/pale_white.ink). Cut from the real maps.
+
+[map col_w_hlm]
+name = A White Village
+theme = village
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on :
+B = warp col_a_1 > on : if col_w1_done
+X = warp col_a_2 < on <
+T = trigger col_w_knights if !col_w1_done
+O = npc col_e_lamp on :
+1 = trigger col_w_lamp1 touch
+2 = trigger col_w_lamp2 touch
+3 = trigger col_w_lamp3 touch
+grid:
+ttttttttttttttttt
+tt...,tttXttt"~tt
+t......ttTtt."~tt
+t**.......*.."~tt
+t..l........l"~tt
+t..1...tt...2"~tt
+t:::::.tt..*."~tt
+t.*..:O......"~tt
+t....:......."~tt
+t....:....w.."~tt
+t....:.l....."~tt
+t...*:.3...rrr~tt
+t....:.....#+#~tt
+t....A,......"~tt
+tttttBttttttttttt
+
+[map col_w_brf]
+name = A White Bridge
+theme = village
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on :
+B = warp col_a_2 > on : if col_w2_done
+X = warp col_a_3 < on +
+D = npc col_e_dele on < if !col_w2_done
+S = npc col_e_sergeant on = if !col_w2_past
+1 = npc col_e_soldier_a
+2 = npc col_e_soldier_b
+grid:
+^^^^^rrrrrrr^^^^^
+^^^^^rrrrrrr^^^^^
+^^^^^#v#X#v#^^^^^
+t...z...:....z..t
+t.....1.:.2.....t
+^^^^^^^^D^^^^^^^^
+t.rrrrrr:....l..t
+t.rrrrrr:.......t
+t.#v#+v#:..,....t
+~~~~~~~~S~~~~~~~~
+~~~~~~~~=~~~~~~~~
+t.....,.:.......t
+t..*....:...*.l.t
+t.......A.......t
+ttttttttBtttttttt
+
+[map col_w_glade]
+name = A White Wood
+theme = forest
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on :
+B = warp col_a_3 > on : if col_w3_done
+X = warp col_a_4 < on +
+L = npc col_e_lacuna on : if !col_w3_done
+grid:
+ttttttttttttttttt
+t...rrrrrrr.....t
+t...rrrrrrr.fffft
+t...#vX+#v#.f*q*t
+t..j.jL:.j.p....t
+t......:....fq*.t
+t......:....fff.t
+t.,....:........t
+t*.....:........t
+t......:........t
+t......:........t
+tttttt.:..ttttttt
+tttttt.:..ttttttt
+t......A:.......t
+tttttttBttttttttt
+
+[map col_w_grv]
+name = A White Hall
+theme = dvarrin
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on :
+B = warp col_a_4 > on : if col_w4_done
+X = warp col_camp1 A on <
+T = trigger col_w_wyrm on : if !col_w4_done
+grid:
+#################
+#################
+#################
+########X########
+#..|...|T|...|..#
+#.l.....:.....l.#
+#.......:.......#
+#..|....:....|..#
+#.......:.......#
+#.l.....:.....l.#
+#..|....:....|..#
+#.......:.......#
+#.......:.......#
+#..i....A....i..#
+########B########
+
+[map col_w_stacks]
+name = White Shelves
+theme = library
+kind = interior
+encounters = -
+level = 48
+dark = 0
+white = 1
+enter = col_w_stacks_enter
+A = mark on _
+B = warp col_b_1 > on + if col_w5_done
+X = warp col_b_2 < on +
+S = npc col_e_sallow if !col_w5_done
+grid:
+#################
+#######X#########
+#kkkk.|S|...kkkk#
+#......._.......#
+#kkk.kkk_kkk.kkk#
+#......._.......#
+#kkk.kkk_kkk.kkk#
+#......._.......#
+#kkk.kkk_kkk.kkk#
+#......._.......#
+#kkk.kk._.kk.kkk#
+#...cc.._..m....#
+#.......A.......#
+########B########
+#################
+
+[map col_w_deck]
+name = A White Ship
+theme = ship
+kind = interior
+encounters = -
+level = 48
+dark = 0
+white = 1
+floor = _
+enter = col_w_deck_enter
+A = mark on _
+B = warp col_b_2 > on _ if col_w6_done
+X = warp col_b_3 < on <
+D = npc col_e_dele2 on _ if !col_w6_done
+grid:
+~~~~~~~~~~~~~~~~~
+~~~~~#######~~~~~
+~~~####|X|####~~~
+~~#_____D_____#~~
+~~#___________#~~
+~~#_z_______u_#~~
+~~#___________#~~
+~~#_____|_____#~~
+~~#___________#~~
+~~#_x_______z_#~~
+~~#___________#~~
+~~#___________#~~
+~~~##__BA___##~~~
+~~~~~#######~~~~~
+~~~~~~~~~~~~~~~~~
+
+[map col_w_abbey]
+name = A White Cloister
+theme = abbey
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on =
+B = warp col_b_3 > on = if col_w7_done
+X = warp col_b_4 < on +
+T = trigger col_w_regrets on : if !col_w7_done
+grid:
+~~~~~~~~~~~~~~~~~
+~~~rrrrrrrrrrr~~~
+~~~#v#v#X#v#v#~~~
+~~~....|T|....~~~
+~~~.|...:...|.~~~
+~~~.....:.....~~~
+~~~.|...:...|.~~~
+~~~.....:.....~~~
+~~~.|...:...|.~~~
+~~~.....:.....~~~
+~~~-----=-----~~~
+~~~~~~~~=~~~~~~~~
+~~~~~~~~=~~~~~~~~
+~~~~~~~~A~~~~~~~~
+~~~~~~~~B~~~~~~~~
+
+[map col_w_vault]
+name = A White Vault
+theme = library
+kind = interior
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark
+X = warp col_w_bridge A on <
+H = npc col_e_hesper if !col_w8_vault
+grid:
+#################
+#kkkk..|X|..kkkk#
+#......a.a......#
+#.......H.......#
+#....|_____|....#
+#j...._____....j#
+#....._____.....#
+#....|.....|....#
+#...............#
+#...............#
+#...............#
+#l.............l#
+#...............#
+#.......A.......#
+#################
+
+[map col_w_bridge]
+name = A White Bridge at Night
+theme = city
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark on :
+X = warp col_camp2 A on =
+T = trigger col_w_sword on = if !col_w8_done
+I = npc col_e_strike on = if isolde_spared and !col_w8_done
+J = npc col_e_isolde on = if !isolde_spared and !col_w8_done
+grid:
+^^^^^^^^^^^^^^^^^
+^.^~~~~~~~~~~~~~^
+^.^~~~~~~~~~~~~~^
+^.^~~~~~~~~~~~~~^
+^..=======T=====^
+^:A=======TIJ===X
+^..=======T=====^
+^.^~~~~~~~~~~~~~^
+^.^~~~~~~~~~~~~~^
+^.^~~~~~~~~~~~~~^
+^~~~~~~~~~~~~~~~^
+^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map col_w_vrs]
+name = A White Street
+theme = village
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+enter = col_w_vrs_enter
+A = mark on :
+X = warp col_c_2 < on :
+O = npc col_e_lamp2
+grid:
+ttttttttttttttttt
+t:l............lt
+t:..............t
+t:.,............t
+t:..rrrrrr.rrrrrt
+t:..rrrrrr.rrrrrt
+t:O.#v#+##.#v#+#t
+t::::::::::::::Xt
+t:......l.....:.t
+t:............*.t
+t:....,..,.,....t
+t:A.....w......lt
+t:..""".........t
+t:.."""....--...t
+ttttttttttttttttt
+
+[map col_w_camp]
+name = A White Camp
+theme = snow
+kind = town
+encounters = -
+level = 48
+dark = 0
+white = 1
+A = mark
+X = warp col_last_page A on <
+T = trigger col_w_log if !col_w10_sat
+U = trigger col_w_sit on q if !col_w10_sat
+1 = npc col_e_f_corwin if corwin_joined
+2 = npc col_e_f_saffi if saffi_joined
+3 = npc col_e_f_elowen if elowen_joined
+4 = npc col_e_f_brakka if brakka_joined
+5 = npc col_e_f_nib if nib_joined
+6 = npc col_e_f_mari if mari_joined
+grid:
+ttttttttXtttttttt
+t...t..tTt..t...t
+t..rrr.....rrr..t
+t..#v#.....#v#..t
+t....1.....2....t
+t....q.....q....t
+t...3...l...4...t
+t....q.....q....t
+t.....5...6.....t
+t..x....U.......t
+t..u............t
+t.......A.......t
+t...............t
+ttttttttttttttttt
+ttttttttttttttttt

@@ -8,7 +8,13 @@ script:
   * You think of the well that went white. You think of the lane, and Osric's lamp falling to the ground. You think of Nib's village.
   * You break the Crown across your knee, like a stick for the fire.
   fx flash
-  * It breaks cleanly in two. Now the halves are only metal. The five Plumes come loose from the pen. They are only feathers.
+  scene put icon.crown.broken 9,3 0.9
+  scene put icon.plume.dawn 6,3 0.6
+  scene put icon.plume.stone 5,4 0.6
+  scene put icon.plume.leaf 10,4 0.6
+  scene put icon.plume.tides 11,3 0.6
+  scene put icon.plume.dusk 10,5 0.6
+  * The two halves are only metal. The five Plumes have come loose from the pen. They are only feathers.
   col_editor: Stet.
   col_editor: That is my own mark. It means "let it stand". I used to write it beside a line that was not perfect, but was true. I had forgotten it.
   col_editor: You are leaving the griefs in.
@@ -21,7 +27,9 @@ script:
       col_editor: The other five said that to me once, and I would not sign. Perhaps I should have signed, and stayed to help.
   col_editor: Then I shall go back under the page. You have broken what locked me in, so I am free to leave. But the erased are still down there, and they want somebody to listen.
   col_editor: This time I will not bring the knife. I am out of practice, so please be patient with me. If the wells run clear, you will know I am doing well.
-  * He sinks down through the Last Page. Where he stood there is a thin round place, as wide as a well. You can see through it. It does not close.
+  scene sink col_editor
+  scene put tile.thin 8,2 1
+  * Where he stood there is a thin round place, as wide as a well. You can see through it. It does not close.
   * All over the world, the other thin places stay open too: old wells, standing stones, a cupboard in Hollowmere. The erased cannot come home. But now people can go and visit them.
   if party mari
     mari: So it stays as it is. Even us, underneath. ... You have done what I did, {wren}. You could have written that line, and you did not. Sit down for a moment. It makes one's knees go.
@@ -40,8 +48,20 @@ script:
     "Yes. And you stay here, and live with what you did."
       col_vael_after: That is fair.
       col_vael_after: There is a way down now. I can see it from here. If she is anywhere, she is there. I never looked. I was afraid to. I would like to look now.
+  scene rise col_vael_after
+  scene wait 3
+  scene kneel col_vael_after
+  scene wait 3
+  scene rise col_vael_after
   * It takes him two tries to stand up. He does not ask for a lamp. You give him yours anyway.
-  * He goes down the mountain ahead of the army. All round him the white places are slowly getting their colours back.
+  scene leave col_vael_after
+  warp col_w_hlm 10,3
+  scene come col_vael_after 8,3
+  * He goes down the mountain ahead of you, through all the white places.
+  scene walk col_vael_after 5,6
+  scene colour
+  * Behind him they are getting their colours back.
+  scene leave col_vael_after
   quest mq10 100
   time until 19
   warp col_ep_well A
@@ -50,7 +70,7 @@ script:
 script:
   if !col_ep1_seen
     set col_ep1_seen
-    fx light
+    scene come col_l_visit_a 7,7 col_l_visit_b 6,8
     * Highcalder, in spring. Almost a year has passed.
     * You are in a little square behind the Low Wards, by the oldest well in the city. Hesper Lune threw you the key to it once. Nobody needs a key now. There is a lamp over it, and every evening people wait here in a queue.
     * They bring lanterns and parcels, with bread, letters, a child's drawing. At dusk they go down the stair to see the people they lost. At dawn they must come back up, with their baskets empty. The erased cannot come up with them.
@@ -152,13 +172,23 @@ script:
 [script col_ep1_end]
 script:
   * The stair goes round the inside of the well. Names are carved all the way down, and you read them as you go. Tobias Reed. The Moot Oak. The Hallets. You remember more of them than anyone alive.
+  warp col_ep_street A
   * Near the bottom, up and down change places. You climb out of a well that flows upward, into a street under a dark sky. Every lamp in the street has been trimmed.
+  scene hero 8,8
   if vrs_met_lis
-    * At the far end of the street a tall grey man is holding a ladder steady with both hands. A girl of nine stands at the top. She is trimming a wick, and telling him what he is doing wrong. He still has ink on his cuffs.
-    * There is a doorpost beside them. It has many notches, all at the same height. Now there is a new one, a finger higher.
+    scene face col_s_vael 3,6
+    * A tall grey man and a girl of nine are seeing to a lamp together. She is telling him what he is doing wrong. He still has ink on his cuffs.
+    * On the doorpost behind them there are many notches, all at the same height. Now there is a new one, a finger higher.
   else
-    * At the far end of the street a tall grey man goes from door to door with a borrowed lantern. He asks a question. People shake their heads. He thanks them and knocks at the next door. He has been looking for a year.
-  * Nearer to you a man is up a ladder, lighting the lamp outside his house. He has oil on his cuffs. There is a second cup on the windowsill.
+    scene walk col_s_vael 4,6
+    scene face col_s_vael 5,5
+    * A tall grey man with a borrowed lantern is asking at a door. A woman shakes her head.
+    scene walk col_s_vael 2,7
+    * He thanks her and goes on to the next. He has been looking for a year.
+  scene hero 11,8
+  scene face hero 12,7
+  * A man is lighting the lamp outside his house. He has oil on his cuffs. There is a second cup on the windowsill.
+  scene face col_s_osric 11,8
   "Osric": {wren}! You look terrible. Sit down. Have you eaten? ... I can see you've brought cake. That's not what I asked.
   choice
     "Os. In the lane. You said 'Run, and don't'. Don't WHAT?"
@@ -166,9 +196,12 @@ script:
     "I've had a year to wonder how that sentence ended."
       "Osric": Which sentence? I say a lot of things.
   "Osric": "Run, {wren}, and don't forget your scarf." That was all. It was cold for April, and you never wore one. What did you think it was?
-  * You tell him what you thought it was. It takes a while. He comes down the ladder to listen.
+  * You tell him what you thought it was. It takes a while. The match burns down in his hand.
   "Osric": Well. I'm sorry it wasn't something grander.
   "Osric": Come in. I know you can't stay, but there's time for tea. Tell me everything. Start with the knight. I liked the sound of the knight.
+  scene walk col_s_osric 12,6
+  scene hide col_s_osric
+  scene hero 12,6
   * Above you, on the other side of the page, it is getting dark in Highcalder. Somebody is lighting the lamps.
   * Stet: let it stand.
   ending 1
@@ -177,38 +210,54 @@ script:
 
 [script col_end_rewrite]
 script:
+  set col_rewriting
   * You put the Crown on.
   * It fits.
   * Now you can see the whole page of the world, and how easy it is to change. You could make the well clear again. You could let Osric walk home down the lane. You could let Liesel's father reach her in time.
   if party mari
     mari: {wren}. No. It is the same mistake. Please do not
+    scene hide party_mari
   if party corwin
     corwin: {wren}, d
+    scene hide party_corwin
   if party saffi
     saffi: Wait. Three things. One
+    scene hide party_saffi
   if party elowen
     elowen: I asked you to remember that I
+    scene hide party_elowen
   if party brakka
     brakka: You put that DOWN, you daft
+    scene hide party_brakka
   if party nib
     nib: But the song. Who will
+    scene hide party_nib
   if party isolde
     isolde: Kerr. You said you'd keep
-  * They do not finish. You have already begun to write. In the world you are writing, they never had a reason to climb this mountain.
-  fx page
+    scene hide party_isolde
+  * They did not finish. You had already begun to write. In the world you are writing, they never had a reason to climb this mountain.
   * You write a kind world, and you write it carefully. You take out the Greywatch road, the jars, and the fire in the Library. You bring back forty houses. You take out the end of Asterane. You take out the winter when Liesel died.
   * Each line comes true as soon as you finish it. Then it has always been true.
+  scene lay col_last_page 1,0 15x2 .
+  scene lay col_last_page 1,0 4x2 t
+  scene lay col_last_page 11,0 5x1 r
+  scene lay col_last_page 11,1 5x1 #
+  tile col_last_page 13,1 +
+  * At the edge of the page the wood is back. So is the farm.
+  scene rise col_vael_after
   col_vael_after: What are you... no. Not for me. I told you not to write it for
-  * Then Vael is not on the mountain any more, because he never climbed it. He is in his archive in Highcalder, late for supper. A child's drawing is pinned up over his desk.
+  scene hide col_vael_after
+  * He never climbed the mountain. He is in his archive in Highcalder, late for supper. A child's drawing is pinned up over his desk.
   * Only Oblivar is left with you. He is reading what you have written. He reads to the end.
   col_editor: It is very good. I can find nothing wrong with it.
   col_editor: And it is so quiet.
-  * Then he is gone too. In this world nobody was ever erased, so nobody was ever locked up under the page.
+  scene hide col_editor
+  * In this world nobody was ever erased, so nobody was ever locked up under the page.
   * You come to the last line. It is your own. You look for a place in the world to put the lamplighter. A drop of ink gathers on the pen.
+  scene take icon.crown
   * There is no place. Nobody was lost, so Vael never tried to write a child. Nobody left a baby in the oil cupboard. This world has no reason to have you in it.
   * And you cannot write yourself in, because you have no True Name to write.
   * You lift the pen.
-  fx blank
   quest mq10 100
   warp col_ep_hollowmere A
 
@@ -230,7 +279,7 @@ script:
       leave mari
     if party isolde
       leave isolde
-    fx light
+    scene colour
     * Hollowmere, in the Tamsin Vale. It is spring.
     * The mill is turning. The Moot Oak has new leaves. There are three lamps on the green and a fourth by the store. The water in the well is so clear that you can see the pebbles at the bottom.
     * It is just as you remember it. Somebody has even mended the gutter on the lamp-house. Osric never got round to that.
@@ -335,17 +384,29 @@ script:
 
 [script col_ep2_end]
 script:
-  * A girl of nine is sitting on the rail of the mill bridge, with her feet over the water.
-  * She looks up. She has ink on her chin. She sees a stranger on the road with a brown dog. Nobody here knows this stranger.
+  scene hero 26,8
+  scene come col_e2_dog 25,8
+  scene face hero 27,7
+  scene face col_e2_liesel 26,8
+  * A girl of nine is sitting on the rail of the mill bridge, with her feet over the water. She has ink on her chin. The brown dog has come after you.
   * She waves with her whole arm, as if she has been waiting for you.
   "Liesel": Papa! Papa, who's THAT?
+  scene walk col_e2_vael 26,7
   "Vaughn Vael": Nobody, sweetheart. Just a traveller. Don't lean out.
   "Liesel": They look like somebody.
+  scene hero 30,8
+  scene walk col_e2_dog 29,8
+  scene face hero 26,8
   * She goes on waving until her father lifts her down. You wave back.
-  * It is getting dark. All along the green the lamps of Hollowmere come on by themselves. In the window of the lamp-house, Osric puts out one cup. He stops for a moment. Then he puts out a second one.
+  scene walk col_e2_liesel 27,8
+  time until 21
+  scene walk col_e2_liesel 24,8
+  * It is getting dark. All along the green the lamps of Hollowmere have come on by themselves. In the window of the lamp-house, Osric puts out one cup. He stops for a moment. Then he puts out a second one.
   * It is a kind world. Nobody here has died, and nobody has been erased. Nobody sings.
   * You are the only one here whom nobody wrote. You have no name in this world and no home. You have a dog, and a warm page inside your coat.
-  * You cross the bridge. Behind you Liesel is telling her father that she is going to ask harder.
+  * Behind you Liesel is telling her father that she is going to ask harder.
+  scene hero 31,12
+  scene walk col_e2_dog 31,11
   * Rewrite.
   ending 2
 
@@ -361,11 +422,15 @@ script:
   * If you hold a page like that up to a lamp, you can read both.
   * You write one line. You do not change anything that is already there.
   "The line": Let both sides be read.
-  fx page
+  scene put icon.crown.broken 9,3 0.9
   * You take the Crown off at once, before you can think of a second line. You break it across your knee, like a stick for the fire.
-  fx flash
-  * For a moment nothing happens. Then the Last Page turns clear under your feet, like paper held up to a window.
-  * You can see through it. There is a dark sky down there, and a street full of lamps. The people in the street are looking UP at you.
+  scene wait 6
+  * For a moment nothing happens.
+  warp col_clear 8,3
+  scene put icon.crown.broken 9,3 0.9
+  scene kneel col_vael_after
+  scene friends 7,4 9,4 8,5
+  * The Last Page has turned clear, like paper held up to a window. All round it there is a dark sky, and streets full of lamps. The people in the streets are looking UP at you.
   * The page does not tear. Now there are two worlds on it, and both of them can be seen.
   col_vael_after: What have you done? You haven't changed a word.
   choice
@@ -376,9 +441,11 @@ script:
     "Look down."
       col_vael_after: ...
   * He looks down through the page. A girl is standing right under him, on the other side. She is nine years old. She has ink on her chin, and her arms are folded. She has been waiting for him for twelve years.
-  * She is ghost-text now. She is pale, and you can see the street through her. She will always be nine. She says something, and you can hear it through the page.
   "Liesel": You retied my ribbon. I'd done it FINE.
-  * Vaughn Vael makes a sound, but no words come. He puts his hand flat on the page. A small pale hand comes up from the other side and presses against it. Then there is no page between them. He is holding her hand.
+  * Vaughn Vael makes a sound, but no words come. He puts his hand flat on the page. A small pale hand comes up from the other side and presses against it.
+  scene emerge col_l_liesel 7,6
+  scene face col_l_liesel 6,6
+  * Then there is no page between them. He is holding her hand. She is ghost-text now. She is pale, and you can see the street through her. She will always be nine.
   col_editor: There is nothing to correct.
   * Oblivar has not moved. His knife is still standing in the page where it fell. He does not reach for it. He is reading.
   col_editor: I have read both worlds twice. They have all the same faults as before. But when I read them together, I do not want to change them.
@@ -392,12 +459,16 @@ script:
       col_editor: That was a very long time ago. ... I should like to be him again. Perhaps if I sit somewhere quiet, I shall remember how.
     "Sit down. You're tired. You've said so three times."
       col_editor: I have. I am. I did not think of sitting down.
-  * He puts the cap on his pen and puts the pen in his sleeve. Then he walks away down the stair, slowly, looking at everything.
+  * He puts the cap on his pen and puts the pen in his sleeve.
+  scene leave col_editor
   if party mari
     mari: I am not fading.
-    * She holds her hand up against the white sky. You cannot see through it any more. Behind her, very faint, you can see a tower. It is real. It is the tower she grew up in.
+    * She holds her hand up against a lamp. You cannot see through it any more.
     mari: {wren}. I am not fading. I am on the page. I am on the same page as bread!
-  * Down the mountain the voices have stopped reading names. Now they are shouting, and laughing, and crying. All through the army, people are looking up. Somebody they had lost is walking towards them through the snow, pale as paper, and saying their name.
+  warp col_camp1 8,9
+  * Down the mountain the voices have stopped reading names. Now they are shouting, and laughing, and crying.
+  scene come col_l_a 12,7 col_l_b 6,7 col_l_c 9,8
+  * Somebody they had lost is walking towards them through the snow, pale as paper, and saying their name.
   quest mq10 100
   time until 19
   warp col_ep_dusk A
@@ -406,12 +477,17 @@ script:
 script:
   if !col_ep3_seen
     set col_ep3_seen
-    fx light
+    scene lamps off
     * Highcalder, a year later. The sun is going down.
-    * At this hour you can see two cities. There are the slate roofs and chimneys of Highcalder. Over them, very faint, stand the tall towers of Asterane. The sky has two sets of stars.
+    * At this hour you can see two cities. Between the slate roofs of Highcalder, very faint, stand the houses of Asterane.
     * The erased came home. They are ghost-text now. They are pale, and you can see through them a little, and they cannot lift anything heavy. But people can see them and talk to them, and they are in every street.
     * People still die, and the monks still read their names.
-    * You have a taper in your hand. There are twice as many lamps as there used to be. Half of them are ghost-lamps, for the other half of the town. You light them all.
+    * There are twice as many lamps as there used to be. Half of them are ghost-lamps, for the other half of the town. You start with the one on your left.
+    scene hero 7,26
+    scene face hero 6,27
+    run kindle_lamp
+    scene lamps on
+    * Up the hill somebody was waiting for that. The whole street is lit in a minute.
 
 [npc col_e3_osric]
 name = Osric
@@ -554,11 +630,15 @@ face = face.mari
 script:
   if !mari_joined
     * A young woman in an old-fashioned court dress is standing at the top of the hill, looking up. She is ghost-text, but she is quite solid.
-  * You are at the top of the hill. Mari is standing on the old terrace with her head tipped back. The towers of her own city rise above her in the dusk. She is not looking at them. She is looking at a cloud.
+  * Mari is standing on the old terrace with her head tipped back. She is looking at a cloud.
   col_e3_mari: {wren}. Hush. Something is about to happen. I have waited two thousand and one years for it.
   col_e3_mari: The Warden said there would be weather. Elowen said the air was right. Brakka said her knee hurt, and I am told that is a sure sign.
-  * You stand beside her. Below you all the lamps are lit. Someone is singing a very silly song with forty-one verses. A child is correcting her father.
-  * Something lands on Mari's face, and she jumps. Then something else lands. Soon there are dark spots all over the terrace, and you can smell wet stone.
+  scene hero 8,2
+  scene face hero 8,0
+  * Someone is singing a very silly song with forty-one verses. A child is correcting her father.
+  * Something lands on Mari's face, and she jumps. Then something else lands.
+  scene sky rain
+  * You can smell wet stone.
   col_e3_mari: Oh.
   col_e3_mari: It is not like snow at all. We wrote eleven books about it, and none of them said it had a SMELL.
   * The rain does not go through her. It runs down her face and off her chin. She holds out both hands and watches them fill.
@@ -574,3 +654,93 @@ script:
   * It falls on the lamps, and they do not go out.
   * Let both sides be read.
   ending 3
+
+# ------------------------------------------------------- who is there and only looks
+
+[npc col_l_liesel]
+name = Liesel
+sprite = char.child_f
+face = face.folk.child_f.2
+white = 1
+
+[npc col_l_a]
+name = Somebody who was lost
+sprite = char.villager_f
+face = face.folk.villager_f.4
+white = 1
+script:
+  * She is saying a name.
+
+[npc col_l_b]
+name = Somebody who was lost
+sprite = char.guard
+face = face.folk.guard.4
+white = 1
+script:
+  * He is saying a name.
+
+[npc col_l_c]
+name = Somebody who was lost
+sprite = char.child_m
+face = face.folk.child_m.4
+white = 1
+script:
+  * He is saying a name.
+
+[npc col_l_d]
+name = Somebody who was lost
+sprite = char.farmer
+face = face.folk.farmer.1
+white = 1
+script:
+  * He looks up at you.
+
+[npc col_l_e]
+name = Somebody who was lost
+sprite = char.elder_f
+face = face.folk.elder_f.4
+white = 1
+script:
+  * She looks up at you.
+
+[npc col_l_visit_a]
+name = A Visitor
+sprite = char.villager_m
+face = face.folk.villager_m.1
+script:
+  col_l_visit_a: Bread, and a letter from the children. He'll want to hear it twice.
+
+[npc col_l_visit_b]
+name = A Visitor
+sprite = char.elder_f
+face = face.folk.elder_f.4
+script:
+  col_l_visit_b: Forty-one years I told him to wear a hat. I've brought him the hat.
+
+[npc col_s_osric]
+name = Osric
+sprite = char.osric
+face = face.osric
+script:
+  "Osric": Have you eaten?
+
+[npc col_s_vael]
+name = Vaughn Vael
+sprite = char.vael
+face = face.vael
+script:
+  col_s_vael: Not now. I am holding the ladder.
+
+[npc col_s_liesel]
+name = Liesel
+sprite = char.child_f
+face = face.folk.child_f.2
+script:
+  "Liesel": He holds it all WRONG.
+
+[npc col_s_woman]
+name = A Woman at a Door
+sprite = char.villager_f
+face = face.folk.villager_f.4
+script:
+  "A woman": Liesel? No. I'm sorry. Try by the well.
