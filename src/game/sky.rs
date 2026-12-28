@@ -3,7 +3,7 @@
 
 use super::diorama::{Light, Sky};
 use super::stage::{Act, Actor};
-use super::{hash, Game, VIEW};
+use super::{hash, Game, Mode, VIEW};
 use crate::db::EntKind;
 use crate::world::{Map, PAGE_H, PAGE_W};
 use rosie_app::rosie_platform::Rect;
@@ -51,7 +51,58 @@ pub fn daylight(hour: i32) -> f32 {
     }
 }
 
+/// How fast the game's time goes: a day is 24 minutes.
+const RATE: u64 = 60;
+
+/// The hours that the first day of the tale keeps to, by the stage it is at, in minutes:
+/// from when (where the clock is put if it is outside of them), until when.
+fn hours_of(stage: i32) -> Option<(i64, i64)> {
+    match stage {
+        0..=79 => Some((8 * 60, 17 * 60)),
+        80..=89 => Some((21 * 60 + 30, 23 * 60 + 50)),
+        90..=99 => Some((7 * 60, 17 * 60)),
+        _ => None,
+    }
+}
+
 impl Game {
+    /// The time in the game, in its seconds.
+    pub fn time(&self) -> i64 {
+        let t = if self.save.time == 0 { self.now_unix + self.utc_offset as i64 } else { self.save.time };
+        t + self.save.clock_shift as i64 * 60
+    }
+
+    /// The clock as the first day wants it: on to the evening when it is evening.
+    pub(crate) fn keep_hours(&mut self) {
+        if self.save.time == 0 {
+            self.save.time = self.now_unix + self.utc_offset as i64;
+        }
+        if let Some((from, until)) = hours_of(self.save.var("q.mq00")) {
+            let now = self.time().rem_euclid(86_400) / 60;
+            if !(from..=until).contains(&now) {
+                self.save.clock_shift += (from - now).rem_euclid(1440) as i32;
+            }
+        }
+    }
+
+    /// So many real milliseconds have gone by. The clock goes on while one is out and about,
+    /// and stands still while one reads, fights or looks into the bag.
+    pub fn pass(&mut self, ms: u64) {
+        if self.asleep || self.vm.is_some() || !matches!(self.mode, Mode::Field | Mode::Fish(_)) {
+            return;
+        }
+        self.keep_hours();
+        self.part += ms.min(2000) * RATE;
+        let on = (self.part / 1000) as i64;
+        self.part %= 1000;
+        if let Some((_, until)) = hours_of(self.save.var("q.mq00")) {
+            if (self.time() + on).rem_euclid(86_400) / 60 >= until {
+                return;
+            }
+        }
+        self.save.time += on;
+    }
+
     /// Under the open sky, on our side of the world.
     pub(crate) fn outdoors(&self) -> bool {
         self.map.w > 0 && self.map.dark == 0 && !self.map.verso && !self.indoors()
@@ -68,13 +119,7 @@ impl Game {
         if let Some((hour, _)) = self.forced {
             return daylight(hour);
         }
-        // The first day of the tale has its own hours.
-        match self.save.var("q.mq00") {
-            1..=79 => 1.0,
-            80..=89 => daylight(22),
-            90..=99 => 1.0,
-            _ => daylight(self.env().hour()),
-        }
+        daylight(self.env().hour())
     }
 
     pub fn weather(&self) -> Weather {
@@ -88,8 +133,8 @@ impl Game {
             return Weather::Clear;
         }
         let (land, odds) = climate(&self.map, self.save.x, self.save.y);
-        // The same for three hours at a time.
-        let t = (self.now_unix + self.utc_offset as i64 + self.save.clock_shift as i64 * 60).div_euclid(10_800);
+        // The same for six hours at a time.
+        let t = self.time().div_euclid(21_600);
         let mut roll = (hash(t as i32, land as i32 * 77 + 5) % 100) as i32;
         for (w, odds) in [Weather::Rain, Weather::Snow, Weather::Fog].into_iter().zip(odds) {
             if roll < odds {

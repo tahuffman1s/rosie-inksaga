@@ -166,7 +166,7 @@ impl Blot {
         let gold = if won { self.pot } else { -self.pot };
         g.save.gold = (g.save.gold + gold).max(0);
         self.won += gold;
-        let day = g.now_unix.div_euclid(86_400);
+        let day = g.today();
         if g.save.blot.2 != day {
             g.save.blot = (g.save.blot.0, 0, day);
         }
@@ -205,7 +205,7 @@ impl Blot {
 
     /// Have they lost enough to you for one day?
     fn broke(&self, g: &Game) -> bool {
-        g.save.blot.2 == g.now_unix.div_euclid(86_400) && g.save.blot.1 >= self.who.max * 12
+        g.save.blot.2 == g.today() && g.save.blot.1 >= self.who.max * 12
     }
 }
 

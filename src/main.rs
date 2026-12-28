@@ -52,7 +52,7 @@ struct App {
     beat: u64,
     touched: u64,
     started: Instant,
-    /// The minute the status line shows.
+    /// The time the clock shows, in tens of minutes.
     minute: i64,
     /// The low battery has been said once.
     warned: bool,
@@ -228,6 +228,7 @@ impl App {
     /// A look: the game's time goes on, and what moved is sent.
     fn go_on(&mut self, cx: &mut Ctx) -> bool {
         let now = self.now_ms();
+        self.game.pass(now.saturating_sub(self.game.now_ms));
         self.game.now_ms = now;
         self.game.asleep = now > self.touched + ASLEEP_MS;
         if self.game.wants_tick() && now >= self.beat {
@@ -238,7 +239,7 @@ impl App {
             let beat = self.game.beat_ms();
             self.beat = if now > self.beat + beat { now + beat } else { self.beat + beat };
         }
-        let minute = self.game.now_unix / 60;
+        let minute = self.game.time() / 600;
         if minute != self.minute && !self.game.lively() {
             self.minute = minute;
             self.game.paint();

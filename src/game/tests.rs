@@ -3,6 +3,7 @@
 use super::look::{Look, PARTS};
 use super::sky::Weather;
 use super::*;
+use super::stage::Act;
 
 pub(super) fn game(dir: Option<PathBuf>) -> Game {
     let files = crate::data::from_dir(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/data"))).unwrap();
@@ -84,7 +85,7 @@ fn blot_is_a_fair_game() {
     for who in ["drover", "tarry", "orrel"] {
         let mut g = game(None);
         g.save.gold = 1_000_000;
-        g.now_unix += 86_400;
+        g.save.clock_shift += 1440;
         let max = g.db.gamblers[who].max;
         g.debug_cards(who);
         let mut hands = 0;
@@ -254,7 +255,7 @@ fn a_hero_of_ones_own() {
     }
     assert!(tap(&mut g, 817) && tap(&mut g, 823));
     let look = g.save.look.expect("a look");
-    assert_eq!((look.skin, look.hair, look.cloth), (1, 1, 1));
+    assert_eq!((look.skin, look.hair, look.cloth), (1, 1, 2));
     assert_eq!(g.save.heroes[0].bonus[0], 8, "tough");
     assert_ne!(g.sprites.get("face.wren").unwrap().px, old.px);
     // And as Wren again.
@@ -287,7 +288,7 @@ fn night_weather_and_battles_everywhere() {
     g.debug_look("hlm_village", 8, 7);
     let mut n = std::collections::HashMap::new();
     for _ in 0..1000 {
-        g.now_unix += 10_800;
+        g.save.time += 21_600;
         *n.entry(g.weather()).or_insert(0) += 1;
     }
     println!("{n:?}");
@@ -513,6 +514,7 @@ fn the_coin_and_the_flag_rest() {
     let mut g = game(None);
     g.now_ms = 50_000;
     g.load_map("hlm_village");
+    g.forced = Some((12, Weather::Clear));
     g.paint();
     // How often something moves in a corner of the screen, in so many ms.
     let turns = |g: &mut Game, r: Rect, ms: u64| {
@@ -545,4 +547,132 @@ fn two_may_share_a_place_in_turn() {
     assert_eq!(who(&g), ["hcl_saffi"]);
     g.save.set("saffi_joined", 1);
     assert_eq!(who(&g), ["hcl_porter"]);
+}
+
+#[test]
+fn before_the_first_page_there_is_no_clock() {
+    let mut g = game(None);
+    g.new_game();
+    g.map = Default::default();
+    g.paint();
+    assert_eq!(g.mode_name(), "card");
+    g.input(Input::Forward);
+    g.paint();
+    assert_eq!(g.mode_name(), "say");
+    let top = &g.canvas.pixels[..(W * 120) as usize];
+    assert!(top.iter().all(|p| *p == 255), "nothing is drawn at the top");
+}
+
+/// A day is 24 minutes of walking about, and the first one waits for the tale.
+#[test]
+fn the_clock_is_the_games_own() {
+    let mut g = game(None);
+    let t = g.time();
+    let go = |g: &mut Game, seconds: u64| (0..seconds * 10).for_each(|_| g.pass(100));
+    go(&mut g, 24 * 60);
+    assert_eq!(g.time() - t, 86_400);
+    g.debug_menu(0);
+    go(&mut g, 60);
+    assert_eq!(g.time() - t, 86_400, "not while one looks into the bag");
+    // It gets dark, and light again.
+    g.mode = Mode::Field;
+    let mut seen = std::collections::BTreeSet::new();
+    for _ in 0..24 * 6 {
+        go(&mut g, 10);
+        seen.insert((g.ambient() * 100.0) as i32);
+        assert_eq!(g.ambient() < 0.5, !(5..20).contains(&g.env().hour()));
+    }
+    assert!(seen.len() >= 4, "{seen:?}");
+    let again = Save::from_text(&g.save.to_text()).unwrap();
+    assert_eq!((again.time, again.clock_shift), (g.save.time, g.save.clock_shift));
+    // The first day: light as long as its errands take, dark in the evening, light after.
+    let mut g = Game::new(g.db.clone(), g.sprites.clone(), None);
+    g.new_game();
+    assert_eq!((g.env().hour(), g.env().minute()), (8, 0));
+    let db = g.db.clone();
+    for (stage, dark) in [(10, false), (70, false), (80, true), (90, false)] {
+        g.debug_go("hlm_village", "A");
+        g.vm = None;
+        g.pending.clear();
+        g.mode = Mode::Field;
+        g.run(Rc::new(vec![Stmt::Quest("mq00".into(), stage)]));
+        g.vm = None;
+        g.mode = Mode::Field;
+        go(&mut g, 3000);
+        assert_eq!(g.ambient() < 0.7, dark, "{stage} at {}", g.env().hour());
+    }
+    let _ = db;
+}
+
+/// Where the time goes on a page full of trees (`cargo test --release --lib how_long -- --ignored --nocapture`).
+#[test]
+#[ignore]
+fn how_long_a_look_takes() {
+    use std::time::{Duration, Instant};
+    for (hour, folded, map) in [(12, false, "hlm_village"), (22, false, "hlm_village"), (12, true, "hlm_village"), (12, false, "ilv_city"), (12, false, "zah_city")] {
+        let mut g = game(None);
+        g.forced = Some((hour, Weather::Clear));
+        g.save.settings.folded = folded;
+        g.debug_go(map, "A");
+        g.vm = None;
+        g.mode = Mode::Field;
+        g.now_ms = 20_000;
+        g.paint();
+        let mut show = crate::panel::Show::default();
+        show.whole(&g);
+        let time = |f: &mut dyn FnMut()| {
+            let t = Instant::now();
+            f();
+            t.elapsed()
+        };
+        let n = 200u32;
+        let (mut act, mut look, mut step, mut full, mut most) = (Duration::ZERO, Duration::ZERO, Duration::ZERO, Duration::ZERO, Duration::ZERO);
+        for k in 0..n {
+            g.now_ms += 16;
+            let d = time(&mut || {
+                g.stage.act(&mut g.canvas, g.now_ms, true);
+            });
+            act += d;
+            most = most.max(d);
+            look += time(&mut || show.look(&g));
+            if k % 10 == 0 {
+                step += time(&mut || g.paint_step());
+                full += time(&mut || g.paint());
+            }
+        }
+        let count = |f: &dyn Fn(&Act) -> bool| g.stage.cast.iter().filter(|a| f(&a.act)).count();
+        println!("{map} {hour} folded {folded}: act {:?} (most {most:?}), look {:?}, step {:?}, paint {:?}; {} actors, {} wind, {} water", act / n, look / n, step / (n / 10), full / (n / 10), g.stage.cast.len(), count(&|a| matches!(a, Act::Wind { .. })), count(&|a| matches!(a, Act::Water { .. })));
+    }
+}
+
+/// A step where nothing has changed draws nothing: else every step draws every lamp and
+/// every tree of the page, which is far too slow on the device.
+#[test]
+fn a_step_draws_only_what_changed() {
+    let mut g = game(None);
+    let db = g.db.clone();
+    let mut slow = Vec::new();
+    for id in db.maps.keys() {
+        for hour in [12, 22] {
+            g.forced = Some((hour, Weather::Clear));
+            g.debug_look(id, 8, 7);
+            g.vm = None;
+            g.pending.clear();
+            g.mode = Mode::Field;
+            g.now_ms += 60_000;
+            g.paint();
+            if g.map.dark > 0 || g.mode_name() != "field" {
+                continue;
+            }
+            let was = g.canvas.pixels.clone();
+            g.canvas.pixels.fill(7);
+            g.paint_step();
+            let n = g.canvas.pixels.iter().filter(|p| **p != 7).count();
+            if n > 0 {
+                slow.push(format!("{id} at {hour}: {n}"));
+            }
+            g.canvas.pixels = was;
+        }
+    }
+    assert!(slow.is_empty(), "{} {slow:#?}", slow.len());
 }

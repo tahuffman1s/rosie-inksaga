@@ -144,7 +144,7 @@ pub fn sheet(db: &Db, id: &str, level: i32) -> Sheet {
 impl Game {
     /// The day it is in the game (inns and prisons move it on).
     pub fn today(&self) -> i64 {
-        (self.now_unix + self.utc_offset as i64 + self.save.clock_shift as i64 * 60).div_euclid(86_400)
+        self.time().div_euclid(86_400)
     }
 
     /// Whose law holds here: id and name.

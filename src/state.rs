@@ -146,7 +146,11 @@ pub struct Save {
     /// Tiles the story changed for good: map, x, y, tile.
     #[serde(default)]
     pub tiles: Vec<(String, i32, i32, char)>,
-    /// Minutes that rests have moved the game's clock from the real one.
+    /// The game's own time, in its seconds: a day of it is 24 minutes of walking about
+    /// (`Game::pass`). 0: a save from when the clock was the real one.
+    #[serde(default)]
+    pub time: i64,
+    /// Minutes that rests and the tale have moved the clock on.
     #[serde(default)]
     pub clock_shift: i32,
     #[serde(default)]
@@ -419,6 +423,7 @@ impl Save {
             look: self.look,
             blot: self.blot,
             skills: self.skills.clone(),
+            time: self.time,
             clock_shift: self.clock_shift,
             ..Save::default()
         }
