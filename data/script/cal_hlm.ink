@@ -494,7 +494,8 @@ script:
   scene come hlm_jess 20,6
   * You go outside. Jessamy Fenner says good morning. She asks who will hold the ladder for you, now that you do the lamps alone, as you always have.
   * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve stands on the green and stares at the white patch where the oak was.
-  * You walk home. There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
+  warp hlm_village 5,6
+  * There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
   warp hlm_home A
   * You have your quill-knife, a dented lantern, and Osric's letter. His box is still under the window, locked.
   quest mq00 90
@@ -925,7 +926,7 @@ script:
           give hlm_sow_tusk
           set hlm_piglets
           scene wait 4
-          * They were under the brambles. Their quills are still soft. One has a single white quill.
+          * Four piglets. They were under the brambles. Their quills are still soft. One has a single white quill.
           choice
             "Drive them off east, over the stream."
               scene hero 24,27
