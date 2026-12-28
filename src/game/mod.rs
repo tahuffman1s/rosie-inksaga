@@ -11,8 +11,13 @@ mod trace;
 pub mod turn;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_craft;
 mod crime;
 mod craft;
+mod craft_cook;
+mod craft_enchant;
+mod craft_smith;
 mod fight;
 pub mod folk;
 mod jobs;
@@ -534,7 +539,7 @@ impl Game {
     }
     /// Does a moving finger leave ink (battles, rubbings)?
     pub fn wants_ink(&self) -> bool {
-        self.in_fight() || self.in_field() || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some())
+        self.in_fight() || self.in_field() || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Craft(m) if m.sheet().is_some())
     }
     /// Is the party at a thin place, waiting for the reader to be turned?
     pub fn at_thin_place(&self) -> bool {
@@ -870,6 +875,11 @@ impl Game {
         let n = (s.len() as i32 * percent / 100).max(2) as usize;
         let p: Vec<(i32, i32)> = s[..n].iter().map(|p| (area.x + (p.0 * area.w as f32) as i32, area.y + (p.1 * area.h as f32) as i32)).collect();
         self.input(Input::Stroke(p));
+    }
+    /// Open a craft; with a recipe, begin it.
+    pub fn debug_craft(&mut self, what: &str, recipe: &str) {
+        self.craft(what);
+        craft::debug_begin(self, recipe);
     }
     pub fn debug_recap(&mut self) {
         self.mode = Mode::Recap;
@@ -2788,6 +2798,7 @@ impl Game {
     fn ink_area(&self) -> Rect {
         match &self.mode {
             Mode::Menu(m) => m.sheet().unwrap_or(VIEW),
+            Mode::Craft(m) => m.sheet().unwrap_or(VIEW),
             _ => self.view(),
         }
     }

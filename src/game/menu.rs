@@ -73,7 +73,7 @@ fn row_rect(k: usize) -> Rect {
 }
 
 /// The picture of an item.
-fn icon_of(it: &crate::db::Item) -> String {
+pub(super) fn icon_of(it: &crate::db::Item) -> String {
     if !it.icon.is_empty() {
         return if it.icon.starts_with("icon.") { it.icon.clone() } else { format!("icon.{}", it.icon) };
     }
@@ -152,8 +152,11 @@ fn change(g: &Game, h: &crate::state::Hero, it: &crate::db::Item, slot: Option<u
     }
 }
 
-fn stat_line(it: &crate::db::Item) -> String {
+pub(super) fn stat_line(it: &crate::db::Item) -> String {
     let mut s: Vec<String> = STATS.iter().zip(it.stats).filter(|(_, v)| *v != 0).map(|(k, v)| format!("{k} {v:+}")).collect();
+    if it.kind == "weapon" && !it.element.is_empty() {
+        s.push(format!("strikes with {}", it.element));
+    }
     if !it.resist.is_empty() {
         s.push(format!("wards {}", it.resist.join(", ")));
     }
@@ -162,7 +165,7 @@ fn stat_line(it: &crate::db::Item) -> String {
 
 fn usable_in_field(it: &crate::db::Item) -> bool {
     match (&it.kind[..], &it.use_) {
-        ("use", Some((v, _))) => matches!(v.as_str(), "heal" | "mp" | "revive" | "cure" | "elixir" | "stat" | "tent"),
+        ("use", Some((v, _))) => matches!(v.as_str(), "heal" | "feast" | "mp" | "revive" | "cure" | "elixir" | "stat" | "tent"),
         ("tome", Some(_)) => true,
         _ => false,
     }
@@ -183,6 +186,19 @@ fn use_item(g: &mut Game, item: &str, hero: usize) -> Result<String, String> {
         g.write_save();
         g.camped = true;
         return Ok("Everyone is healed. Game saved.".into());
+    }
+    if verb == "feast" {
+        let mut fed = false;
+        for h in g.save.heroes.iter_mut().filter(|h| h.hp > 0) {
+            let max = h.stats(&db)[0];
+            fed |= h.hp < max;
+            h.hp = (h.hp + num).min(max);
+        }
+        if !fed {
+            return Err("Nobody is hungry.".into());
+        }
+        g.save.give(item, -1);
+        return Ok("Everybody eats.".into());
     }
     let h = g.save.heroes.get_mut(hero).ok_or("Nobody.")?;
     let s = h.stats(&db);
@@ -419,7 +435,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.page = 0;
         }
         (_, Some(id)) if (450..460).contains(&id) => {
-            let k = m.page * ROWS + (id - 450) as usize;
+            let k = m.page * if matches!(m.view, View::Equip(_)) { ROWS - 1 } else { ROWS } + (id - 450) as usize;
             match (m.tab, m.view.clone()) {
                 (Tab::Party, View::Equip(slot)) => {
                     if let Some(item) = fits(g, m.hero, slot).get(k).cloned() {
@@ -464,7 +480,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                             m.note = it.desc.clone();
                             match &it.use_ {
                                 Some((v, script)) if v == "read" => run = db.scripts.get(script).cloned(),
-                                Some((v, _)) if v == "tent" => {
+                                Some((v, _)) if v == "tent" || v == "feast" => {
                                     m.note = match use_item(g, id, 0) {
                                         Ok(s) | Err(s) => s,
                                     }
@@ -546,15 +562,15 @@ pub(super) fn pager(g: &mut Game, page: usize, pages: usize) {
     g.button(rect(234, H - 128, 76, 76), ">", 407, false, page + 1 >= pages);
 }
 
-struct Row<'a> {
-    icon: &'a str,
-    title: &'a str,
-    right: &'a str,
-    sub: &'a str,
-    on: bool,
+pub(super) struct Row<'a> {
+    pub icon: &'a str,
+    pub title: &'a str,
+    pub right: &'a str,
+    pub sub: &'a str,
+    pub on: bool,
 }
 
-fn row_in(g: &mut Game, r: Rect, id: u32, row: &Row, lines: usize) {
+pub(super) fn row_in(g: &mut Game, r: Rect, id: u32, row: &Row, lines: usize) {
     gfx::plate(&mut g.canvas, r, 255, 3);
     if row.on {
         gfx::frame(&mut g.canvas, rect(r.x + 5, r.y + 5, r.w as i32 - 10, r.h as i32 - 13), 1, 0);
@@ -682,7 +698,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             let page = m.page.min(pages - 1);
             gfx::text_in(&mut g.canvas, &mut g.text, &format!("{who}: {}", ["weapon", "armour", "charm", "charm"][*slot]), &gfx::HEAD, rect(50, 152, 480, 40), Align::Left, Some(1));
             g.button(rect(570, 148, 218, 64), "Remove", 449, false, false);
-            for (k, id) in items.iter().skip(page * ROWS).take(ROWS - 1).enumerate() {
+            for (k, id) in items.iter().skip(page * (ROWS - 1)).take(ROWS - 1).enumerate() {
                 if let Some(it) = db.items.get(id) {
                     let n = g.save.count(id);
                     list_row(g, k + 1, 450 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("x{n}"), sub: &format!("Change: {}\n{}", g.save.heroes.get(m.hero).map_or(String::new(), |h| change(g, h, it, Some(*slot))), it.desc), on: false });

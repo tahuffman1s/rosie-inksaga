@@ -192,6 +192,37 @@ pub struct Fish {
     pub desc: String,
 }
 
+/// Something one can make (`game::craft`).
+#[derive(Clone, Debug, Default)]
+pub struct Recipe {
+    pub id: String,
+    /// cooking smithing enchanting
+    pub craft: String,
+    /// The item that comes of it; or a school and a power (`ember1`).
+    pub make: String,
+    pub need: Vec<(String, i32)>,
+    /// How good one has to be at the craft.
+    pub skill: i32,
+    /// A dish: the heat it wants (0 to 10), what its fire is like (steady quick wild), how
+    /// many turns it takes, whether it is done in a pan, and who says what about it.
+    pub heat: (i32, i32),
+    pub temper: String,
+    pub turns: i32,
+    pub pan: bool,
+    pub hint: String,
+}
+
+/// More for shops to sell (those that have one of `beside`, and those of `shops`), or for
+/// monsters to drop: items, with a chance in per cent.
+#[derive(Clone, Debug, Default)]
+struct Stock {
+    at: String,
+    beside: Vec<String>,
+    shops: Vec<String>,
+    monsters: Vec<String>,
+    items: Vec<(String, i32)>,
+}
+
 /// Someone who plays Blot for gold.
 #[derive(Clone, Debug, Default)]
 pub struct Gambler {
@@ -360,6 +391,8 @@ pub struct Db {
     pub secrets: BTreeMap<String, Secret>,
     pub fish: BTreeMap<String, Fish>,
     pub gamblers: BTreeMap<String, Gambler>,
+    pub recipes: BTreeMap<String, Recipe>,
+    stock: Vec<Stock>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -441,12 +474,12 @@ impl Made for Item {
         if q > 0 {
             let k = q.clamp(1, 3) as usize;
             it.name = format!("{} {}", QUALITIES[k], it.name);
-            it.price = it.price * [100, 150, 220, 350][k] / 100;
+            it.price = it.price * [100, 115, 130, 150][k] / 100;
             for v in it.stats.iter_mut().filter(|v| **v > 0) {
                 *v = (*v * [100, 112, 125, 140][k] / 100).max(*v + k as i32);
             }
             if let Some((verb, arg)) = &mut it.use_ {
-                if let (true, Ok(n)) = (matches!(verb.as_str(), "heal" | "mp" | "revive"), arg.parse::<i32>()) {
+                if let (true, Ok(n)) = (matches!(verb.as_str(), "heal" | "feast" | "mp" | "revive"), arg.parse::<i32>()) {
                     let better = n * [100, 125, 160, 200][k] / 100;
                     it.desc = it.desc.replace(&n.to_string(), &better.to_string());
                     *arg = better.to_string();
@@ -674,6 +707,30 @@ impl Db {
         }
     }
 
+    /// Put every `[stock]` where it belongs.
+    fn fill_shelves(&mut self, errs: &mut Vec<String>) {
+        for s in std::mem::take(&mut self.stock) {
+            for (id, _) in s.items.iter().filter(|i| !self.items.contains_key(&i.0)) {
+                errs.push(format!("{}: no item {id:?}", s.at));
+            }
+            for id in s.shops.iter().filter(|i| !self.shops.contains_key(*i)).chain(s.monsters.iter().filter(|i| !self.monsters.contains_key(*i))) {
+                errs.push(format!("{}: no shop or monster {id:?}", s.at));
+            }
+            for shop in self.shops.values_mut().filter(|o| s.shops.contains(&o.id) || o.items.iter().any(|i| s.beside.contains(i))) {
+                for (id, _) in &s.items {
+                    if !shop.items.contains(id) {
+                        shop.items.push(id.clone());
+                    }
+                }
+            }
+            for m in &s.monsters {
+                if let Some(m) = self.monsters.get_mut(m) {
+                    m.drops.extend(s.items.iter().cloned());
+                }
+            }
+        }
+    }
+
     /// Read everything. The second value lists what is wrong with the files themselves
     /// (cross-references are [`crate::check`]'s).
     pub fn load(files: &[(String, String)]) -> (Db, Vec<String>) {
@@ -688,6 +745,7 @@ impl Db {
             }
         }
         db.draw_symbols();
+        db.fill_shelves(&mut errs);
         // A world that is like another has its land.
         let likes: Vec<(String, String)> = db.worlds.values().filter_map(|w| w.like.clone().map(|l| (w.id.clone(), l))).collect();
         for (id, like) in likes {
@@ -939,6 +997,19 @@ impl Db {
                 let use_ = b.get("heal").map(|n| ("heal".to_string(), n.to_string()));
                 self.items.insert(format!("fish_{id}"), Item { id: format!("fish_{id}"), name: f.name.clone(), kind: if use_.is_some() { "use" } else { "loot" }.into(), price: b.int("price", 10), use_, icon: "icon.fish".into(), desc: b.str("desc", ""), ..Default::default() });
                 self.fish.insert(id, f);
+            }
+            "recipe" => {
+                // One for each thing that can be made of the same.
+                let heat: Vec<i32> = list(b.get("heat").unwrap_or("4 6")).iter().filter_map(|x| x.parse().ok()).collect();
+                let r = Recipe { craft: b.str("craft", ""), need: pairs(b.get("need").unwrap_or(""), 1, errs, &at), skill: b.int("skill", 0), heat: (heat.first().copied().unwrap_or(4), heat.get(1).copied().unwrap_or(6)), temper: b.str("temper", "steady"), turns: b.int("turns", 8), pan: b.get("pan").is_some(), hint: b.str("hint", ""), ..Default::default() };
+                for make in list(b.get("make").unwrap_or(&b.id)) {
+                    let id = format!("{id}.{make}");
+                    self.recipes.insert(id.clone(), Recipe { id, make, ..r.clone() });
+                }
+            }
+            "stock" => {
+                let l = |k: &str| list(b.get(k).unwrap_or(""));
+                self.stock.push(Stock { at: at.clone(), beside: l("beside"), shops: l("shops"), monsters: l("monsters"), items: pairs(b.get("items").unwrap_or(""), 100, errs, &at) });
             }
             "gambler" => {
                 self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });

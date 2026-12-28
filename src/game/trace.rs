@@ -22,6 +22,8 @@ pub(crate) struct Trace {
     pub limit: u64,
     /// So many of the pieces are seen at a time.
     seen: usize,
+    /// A symbol that is no spell's.
+    own: Option<Vec<Pt>>,
 }
 
 impl Trace {
@@ -30,7 +32,17 @@ impl Trace {
         let skill = g.skill("magic");
         // Ten seconds between equals who have never done it.
         let limit = (10_000 + edge.clamp(-20, 20) as i64 * 260 + skill as i64 * 170).clamp(4_200, 20_000) as u64;
-        Trace { spell: spell.to_string(), area, strokes: Vec::new(), since: g.now_ms, limit, seen: (5 + skill as usize / 12).min(9) }
+        Trace { spell: spell.to_string(), area, strokes: Vec::new(), since: g.now_ms, limit, seen: (5 + skill as usize / 12).min(9), own: None }
+    }
+
+    /// A sign of an enchantment, for someone so good at that.
+    pub fn rune(g: &Game, sign: Vec<Pt>, area: Rect, limit: u64, skill: i32) -> Trace {
+        Trace { spell: String::new(), area, strokes: Vec::new(), since: g.now_ms, limit, seen: (6 + skill as usize / 12).min(10), own: Some(sign) }
+    }
+
+    /// What is to be drawn.
+    pub fn sign(&self, g: &Game) -> Option<Vec<Pt>> {
+        self.own.clone().or_else(|| g.db.symbols.get(&self.spell).cloned())
     }
 
     pub fn over(&self, now: u64) -> bool {
@@ -44,7 +56,7 @@ impl Trace {
     }
 
     pub fn score(&self, g: &Game) -> i32 {
-        g.db.symbols.get(&self.spell).map_or(0, |s| symbol::score(&self.unit(), s))
+        self.sign(g).map_or(0, |s| symbol::score(&self.unit(), &s))
     }
 
     /// Is all of it there, so that there is nothing left to draw?
@@ -61,7 +73,7 @@ impl Trace {
                 g.canvas.line(w[0].0 as f32, w[0].1 as f32, w[1].0 as f32, w[1].1 as f32, 8.0, 0);
             }
         }
-        let Some(sym) = g.db.symbols.get(&self.spell).cloned() else { return };
+        let Some(sym) = self.sign(g) else { return };
         let at = |p: Pt| (a.x as f32 + p.0 * a.w as f32, a.y as f32 + p.1 * a.h as f32);
         // Where to begin: a ring that stays.
         let (x, y) = at(sym[0]);

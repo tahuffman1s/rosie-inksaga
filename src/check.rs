@@ -344,7 +344,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
         if let Some((verb, arg)) = &i.use_ {
             match verb.as_str() {
-                "heal" | "mp" | "revive" | "elixir" | "tent" => {
+                "heal" | "feast" | "mp" | "revive" | "elixir" | "tent" => {
                     if verb != "elixir" && verb != "tent" && arg.parse::<i32>().is_err() {
                         cx.err(&at, format!("use = {verb} {arg}: needs a number"));
                     }
@@ -371,7 +371,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
                     }
                     cx.used_scripts.insert(arg.clone());
                 }
-                v => cx.err(&at, format!("use = {v}: one of heal mp revive elixir tent cure cast learn stat read")),
+                v => cx.err(&at, format!("use = {v}: one of heal feast mp revive elixir tent cure cast learn stat read")),
             }
         }
         if matches!(i.kind.as_str(), "weapon" | "armor") && i.class.is_empty() {
@@ -407,6 +407,24 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             cx.err(&at, format!("level {}", m.level));
         }
         cx.sprite(sprites, &m.sprite);
+    }
+    for r in db.recipes.values() {
+        let at = format!("recipe {}", r.id);
+        for (i, n) in &r.need {
+            if !db.items.contains_key(i) || *n < 1 {
+                cx.err(&at, format!("need: no item {i:?}"));
+            }
+        }
+        let made = if r.craft == "enchanting" { db::item_id("sword_1", 0, None) + "~" + &r.make } else { r.make.clone() };
+        if !db.items.contains_key(&made) {
+            cx.err(&at, format!("make = {}: no such thing", r.make));
+        }
+        if r.need.is_empty() || !["cooking", "smithing", "enchanting"].contains(&r.craft.as_str()) || !(0..=50).contains(&r.skill) {
+            cx.err(&at, "craft = cooking, smithing or enchanting, need = item:n ..., skill = 0 to 50".into());
+        }
+        if r.craft == "cooking" && (r.heat.0 >= r.heat.1 || r.heat.0 < 1 || r.heat.1 > 9 || !["steady", "quick", "wild"].contains(&r.temper.as_str()) || !(4..=14).contains(&r.turns)) {
+            cx.err(&at, "heat = lowest highest (1 to 9), temper = steady, quick or wild, turns = 4 to 14".into());
+        }
     }
     for s in db.shops.values() {
         for i in &s.items {
@@ -728,6 +746,7 @@ pub fn stats(db: &Db) -> Vec<(String, usize)> {
         ("items".into(), db.items.len()),
         ("spells and skills".into(), db.spells.len()),
         ("shops".into(), db.shops.len()),
+        ("recipes".into(), db.recipes.len()),
         ("scripts".into(), db.scripts.len()),
     ]
 }
