@@ -265,12 +265,19 @@ script:
     choice
       "Stand here for the nine days. I'll be your witness."
         grv_ivar: I was hoping you would say the other thing. But you are right. I don't want to hide it.
-        * Nine days later you stand at the Wall of Law and read forty names off the white stone. Forty guards answer, one after the other.
+        fx dark
+        time until 8
+        scene stand grv_sworn_a grv_ivar
+        scene stand grv_sworn_b grv_ivar
+        scene stand grv_sworn_c grv_ivar
+        fx light
+        * Nine days later. The guards have come to the Wall of Law. You read forty names off the white stone, and forty voices answer, one after the other.
         set grv_tags_honest
         gold 200
         rep graven 6
         xp 350
         quest grv_tags 100
+        scene leave grv_sworn_a grv_sworn_b grv_sworn_c
       "Take the new tags tonight. The oath is true, and that's what matters."
         grv_ivar: Yes. It is true. You read it yourself. ...Tonight, then. Thank you. Take this. I had saved it to pay the fine.
         set grv_tags_quiet
@@ -294,6 +301,27 @@ script:
         run grv_tags_begin
       "I'm sorry."
         grv_ivar: Thank you. Everyone is sorry. But it doesn't help.
+
+[npc grv_sworn_a]
+name = Halla
+sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.2
+script:
+  * She is saying the oath over again under her breath.
+
+[npc grv_sworn_b]
+name = Orm
+sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.3
+script:
+  * He is saying the oath over again under his breath.
+
+[npc grv_sworn_c]
+name = Steinar
+sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.4
+script:
+  * He is saying the oath over again under his breath.
 
 [script grv_tags_begin]
 script:
@@ -346,6 +374,7 @@ script:
         rep graven 4
         xp 400
         quest grv_anvil 100
+        run grv_anvil_set
       "It was an anvil. A master's. The name's too far gone to read."
         * That is a lie. You could read the name clearly. Hild is still looking at you.
         grv_hild: A master's. Well. So something did stand there. I am not going soft in the head.
@@ -354,6 +383,7 @@ script:
         set grv_anvil_spared
         xp 250
         quest grv_anvil 100
+        run grv_anvil_set
       "Give me a moment."
         grv_hild: Take your time. I have counted nine hundred and ninety-nine for a month. One more day won't hurt.
   elif q.grv_anvil == 10
@@ -377,6 +407,16 @@ script:
   if grv_anvil_read
     * You have already touched that square.
     quest grv_anvil 20
+
+[script grv_anvil_set]
+script:
+  if !grv_anvil_stands
+    set grv_anvil_stands
+    fx dark
+    time until 12
+    tile grv_city 42,25 n
+    fx light
+    * By the noon bell there is an anvil on the white square. It took four smiths to carry it.
 
 [script grv_rub_anvil]
 script:
@@ -430,7 +470,11 @@ script:
       "(Not here. Later.)"
         grv_smith: Yes, later. When Master Hild is at the far forge. I will be here. I am always here.
         end
-    * He carves for hours. When he hands you the slab it is warm, and very heavy.
+    fx dark
+    * He carves for hours.
+    time 180
+    fx light
+    * When he hands you the slab it is warm, and very heavy.
     take cdf_letter
     give cdf_slab
     quest cdf_letter 30
@@ -449,7 +493,8 @@ script:
     choice
       "A pint is whatever fits in your mug. The law is blank, so it's up to you."
         grv_innkeeper: HA! Well said! You can sleep here for free from now on. And Dagfinn can drink somewhere else, if he can find anywhere.
-        * Dagfinn finishes his small pint and leaves without a word. The potter looks at the floor.
+        scene leave grv_inn_plaintiff
+        * Dagfinn has gone without a word. The potter looks at the floor.
         set grv_measure_inn
         xp 150
         quest grv_measure 100
@@ -784,13 +829,13 @@ script:
 
 [npc dph_grindle]
 name = Grindle
-sprite = char.dvarrin_guard
-face = face.folk.dvarrin_guard.3
+sprite = mon.deep_troll
+face = face.beast.troll
 script:
   if q.dph_toll == 20
     * You tell him that it is carved in the record. He is Keeper of the Second Stair, and he gets one cheese a month.
     dph_grindle: WRIT DOWN. Grindle is WRIT DOWN. In the stone, with the little people. Say the words again.
-    * You say them again. The huge troll sits down on the stair and cries loudly.
+    * You say them again. The huge troll cries loudly.
     dph_grindle: Eighty year Grindle keep the road and nobody know. Now if Grindle go white, somebody read: here was Grindle. Go by, lamp-smell. No toll, never. Grindle find this in the dark. It is for you.
     give gold_ingot
     give seed_life
@@ -811,7 +856,7 @@ script:
   elif q.dph_toll == 10
     dph_grindle: You have Grindle's stone. You take it UP, to the clerk who go scratch-scratch. Then you come and say what she say. Grindle wait. Grindle is good at wait.
   else
-    * A deep troll is sitting across the stair. He is huge and pale, and he has no eyes. Beside him is a slab of rock with a great many marks bitten into it.
+    * A deep troll is sitting in the way. He is huge and pale, and he has no eyes. Beside him is a slab of rock with a great many marks bitten into it.
     dph_grindle: HALT. Who goes on the Underway? Law of Roads say: pay toll. Grindle hear it through the door, eighty year. Grindle know all the laws. Little people talk LOUD.
     if party brakka
       brakka: A troll who knows the law of roads! ...Go on, then. What does it say?
@@ -836,7 +881,8 @@ script:
         dph_grindle: Then is fight. Grindle is sad. Grindle make a mark first: "one, would not pay".
         battle deep_troll noflee nolose
         if won
-          * The troll falls with a crash. He is not dead. He gets up slowly, picks up his slab, and walks off into a side tunnel.
+          scene leave dph_grindle
+          * The troll has picked up his slab and gone off into a side tunnel. He is not dead.
           set dph_grindle_gone
           set dph_grindle_fought
           xp 300
@@ -847,6 +893,20 @@ script:
       "Not yet."
         dph_grindle: Grindle wait. Grindle has waited eighty year.
 
+[npc dph_oathless_a]
+name = Kari Blanktag
+sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.1
+script:
+  dph_oathless_a: Talk to Ragnfrid. I was a cook. Nobody down here laughs at that, because I still am one.
+
+[npc dph_oathless_b]
+name = Tove Blanktag
+sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.1
+script:
+  dph_oathless_b: Sit by the fire if you like. We burn old pit-props. The bats don't like the smoke.
+
 [npc dph_oathless_camp]
 name = Ragnfrid the Unsworn
 sprite = char.dvarrin_f
@@ -854,7 +914,7 @@ face = face.folk.dvarrin_f.2
 script:
   if !dph_oathless_met
     set dph_oathless_met
-    * A dozen Dvarrin sit round a fire. Their chins are shaved, and the tags in their braids are blank. They do not reach for weapons. One woman stands up slowly and shows you her empty hands.
+    * A few Dvarrin sit round a fire. Their chins are shaved, and the tags in their braids are blank. They do not reach for weapons. One woman shows you her empty hands.
     dph_oathless_camp: Peace. Some of the Oathless down here will attack you. Those are thieves, and they were thrown out for it. We did nothing wrong. We were thrown out because our tags went white.
     dph_oathless_camp: I am Ragnfrid. I was a hall-guard. My tags went blank a month before the others, when nobody knew about the sickness. They gave me forty days, and I could not find my stone. So they shaved me and put me out of the door.
     if party brakka

@@ -169,7 +169,7 @@ face = face.folk.elder_f.5
 script:
   if q.cdf_plot >= 100 and cdf_plot_told
     cdf_mourner: "Jonas Ansel, miner, husband of Ada." I say it every morning. I still don't remember him. But now I know who I'm crying for.
-    cdf_mourner: The dog knew all that time. I've brought it home. It sleeps on an old coat of his. I never knew why I'd kept that coat.
+    cdf_mourner: The dog knew all that time. I've brought it home now. It sleeps on an old coat of his. I never knew why I'd kept that coat.
   elif q.cdf_plot >= 100
     cdf_mourner: I've planted pinks there. I don't know why I chose pinks. The dog has dug up two of them already.
   elif q.cdf_plot == 20
@@ -181,6 +181,7 @@ script:
         cdf_mourner: I don't remember him. I'm sorry, I don't. But I've cried at that white square every day for a month, and I never knew why. Now I do. I had a husband.
         cdf_mourner: Take this. It was in my box. It's a man's ring, too big for me, and I never knew whose it was. Now I know that too.
         give ring_guard
+        scene leave cdf_dog
         set cdf_plot_told
         xp 200
         quest cdf_plot 100
@@ -250,7 +251,7 @@ script:
     if cdf_strike
       cdf_marrow: Every man's on strike, and the Tally House is feeding us all on soup. I've worked for that Company forty-four years and it's never once said sorry. It hasn't yet. But it's stopped sending men below.
     else
-      cdf_marrow: They've boarded up Second Level. "Bad air," the notice says. You and I know better. I work above ground now. Harrow didn't argue. He knows my bird was right.
+      cdf_marrow: They've closed the far end of Second Level. "Bad air," the notice says. You and I know better. I work above ground now. Harrow didn't argue. He knows my bird was right.
   elif q.cdf_canary == 20
     cdf_marrow: You saw it. I can tell by your face. White, wasn't it? Harrow at the office will pay you to be quiet. Greta at the Tally House can't pay much, but she'll tell everyone. It's up to you who you go to.
   elif q.cdf_canary == 10
@@ -290,6 +291,7 @@ script:
       cdf_ricket: It's hers, because you said so. I've got nothing to say to you.
   elif q.cdf_claim == 20
     cdf_ricket: Well? You were looking at that stone long enough. What does it say?
+    scene walk cdf_gudrun cdf_ricket
     run cdf_claim_verdict
   elif q.cdf_claim == 10
     cdf_ricket: The stone's by the headworks, on the south side, past the heaps. It's completely blank. Do what you like with it. It's MY stake.
@@ -319,6 +321,7 @@ script:
       cdf_gudrun: The stake is mine. You said so, and I paid you to say so. It does not feel right. I do not think I want it.
   elif q.cdf_claim == 20
     cdf_gudrun: You have read the stone. I saw you. Nobody else has been able to read it for a month. Tell me.
+    scene walk cdf_ricket cdf_gudrun
     run cdf_claim_verdict
   elif q.cdf_claim == 10
     cdf_gudrun: The stone is behind me, by the heaps. I carved it myself, and I cannot remember what I carved. That should never happen to a Dvarrin.
@@ -604,7 +607,7 @@ face = face.folk.elder_m.2
 script:
   cdf_chapel_widow: "Bind the roof, Binder. Bind the prop and the beam. Bind my lad's lamp to his hat, and my lad to the cage, and the cage to the rope." I say that prayer every day my boy's down the mine. I'm still scared for him.
   if dph_white_seen
-    cdf_chapel_widow: They've boarded up Second Level. My boy's on Third. I've added a line to my prayer: "and let me not forget his name".
+    cdf_chapel_widow: They say there's something wrong on Second Level. My boy's on Third. I've added a line to my prayer: "and let me not forget his name".
 
 [script cdf_chapel_rub]
 script:
@@ -685,9 +688,9 @@ script:
     choice
       "There's a gallery gone white. And a crew with it."
         cdf_factor: There is no crew missing. I have the list. Every man is there, and every lamp was returned. I admit there are nine lamp-hooks with no names over them. That proves nothing.
-        cdf_factor: If people hear about this, I shall have no miners left by Friday. I will give you two hundred and fifty to say it was "bad air" and nothing more. We will board up the level, and nobody else will go near it. That is what you want, isn't it?
+        cdf_factor: If people hear about this, I shall have no miners left by Friday. I will give you two hundred and fifty to say it was "bad air" and nothing more. We will keep the men off that level, and nobody else will go near it. That is what you want, isn't it?
         choice
-          "Board it up. I'll say bad air."
+          "Keep them off it. I'll say bad air."
             gold 250
             xp 150
             cdf_factor: Quite right. There is nothing they could do about it anyway. Why worry them?
@@ -766,14 +769,16 @@ script:
     choice
       "A gallery on Second Level is white. Nine men were in it. Nobody remembers them."
         cdf_steward: Nine.
+        scene walk cdf_steward 8,4
         * She goes to a list on the wall, where the paid-for gravestones are written down. She counts along the row with her finger, and stops.
         cdf_steward: I've got nine stones and no names to put on them. I thought the mason had made too many. I was going to send them BACK.
-        cdf_steward: Right. Nobody goes below till the Company says in plain words what's down there. We're on strike. And the nine stones go up in the yard, even if they're blank.
+        cdf_steward: Right. Nobody goes below till the Company says in plain words what's down there. We're on strike. And the nine stones go up in the churchyard tonight, even if they're blank.
         cdf_steward: Here's something from me for telling us. And take this too. Old Marrow left it for whoever listened to his bird.
         gold 100
         give seed_luck
         xp 300
         set cdf_strike
+        run cdf_nine_stones
         quest cdf_canary 100
       "Not yet."
         cdf_steward: Come back when you're ready. Don't leave it too long.
@@ -787,6 +792,20 @@ script:
     cdf_steward: We bury our own people here. The stones are cut by Dvarrin, and the names are human. The town and the hill always agreed about that, even when they quarrelled.
     cdf_steward: If you're going below, be careful on Second Level. And if you find anything that belonged to somebody, a lamp or a tag or a boot, bring it to me, not to the Company.
 
+[script cdf_nine_stones]
+script:
+  if !cdf_stones_up
+    set cdf_stones_up
+    tile cdf_town 1,13 g
+    tile cdf_town 3,13 g
+    tile cdf_town 1,14 g
+    tile cdf_town 1,15 g
+    tile cdf_town 2,16 g
+    tile cdf_town 3,16 g
+    tile cdf_town 4,16 g
+    tile cdf_town 5,16 g
+    tile cdf_town 6,16 g
+
 [npc cdf_tally_widow]
 name = Hesper Dunn
 sprite = char.elder_f
@@ -794,7 +813,7 @@ face = face.folk.elder_f.3
 script:
   cdf_tally_widow: I get four pence a week from the widows' fund. My husband Jack's name is on that wall, in the third row. It's cut in stone, so I can find it with my fingers in the dark.
   if cdf_strike
-    cdf_tally_widow: There are nine blank stones in the yard. I go and sit by them in the evenings. Somebody should.
+    cdf_tally_widow: There are nine blank stones in the churchyard. I go and sit by them in the evenings. Somebody should.
 
 [npc cdf_tally_old]
 name = Borin Halfpick
@@ -862,8 +881,8 @@ script:
   if dph_white_seen
     end
   set dph_white_seen
-  * The gallery goes on ahead, with its props and rails, and then it stops. There is no rockfall and no wall. There is only white. This is the Blank, where the Fading has erased everything.
-  * It is as flat as paper. The cart-rails run up to it and end. Nine lamp-hooks hang on the last prop, with nine lamps still burning on them. There is nobody here.
+  * The gallery stops here. There is no rockfall and no wall. There is only white. This is the Blank, where the Fading has erased everything.
+  * It is as flat as paper. Nine lamps stand in front of it, still burning. There is nobody here.
   if party brakka
     brakka: That's not a rockfall. I know rockfalls. They leave rubble. There's nothing here. There's nothing to hit.
   if party corwin
@@ -878,8 +897,8 @@ script:
 
 [npc dph_foreman]
 name = The Foreman
-sprite = char.dvarrin_guard
-face = face.folk.dvarrin_guard.3
+sprite = mon.anvil_golem
+face = face.beast.golem
 script:
   * A big iron golem with an anvil for a head stands in the gallery. It has a hole punch in one hand and a ring of iron pages in the other. A candle burns on its forehead.
   "The Foreman": SHIFT IS NOT OVER. YOU ARE LATE BY ELEVEN YEARS. YOU ARE DOCKED.
