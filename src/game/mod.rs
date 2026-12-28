@@ -776,6 +776,10 @@ impl Game {
             self.before = Some(Box::new(self.save.clone()));
         }
     }
+    /// Where the leader stood when the script that runs began, and looked.
+    pub(crate) fn began(&self) -> Option<(String, i32, i32, u8)> {
+        self.before.as_ref().map(|b| (b.map.clone(), b.x, b.y, b.dir))
+    }
     /// Nothing is left of the game that was played.
     fn forget(&mut self) {
         self.vm = None;
@@ -945,7 +949,7 @@ impl Game {
             }
         }
         self.touch(Dirty::Screen);
-        if let Some(s) = self.map.enter.clone().and_then(|s| db.scripts.get(&s).cloned()) {
+        if let Some(s) = self.map.enter.clone().filter(|_| !self.staged.visit).and_then(|s| db.scripts.get(&s).cloned()) {
             match &mut self.vm {
                 Some(vm) => vm.enter(s),
                 None => self.vm = Some(Vm::new(s)),
@@ -957,7 +961,7 @@ impl Game {
     }
 
     fn mark_page(&mut self) {
-        if matches!(self.map.kind.as_str(), "world" | "dungeon" | "field") {
+        if matches!(self.map.kind.as_str(), "world" | "dungeon" | "field") && !self.staged.visit {
             self.save.pages.insert(format!("{}:{}:{}", self.map.id, self.page.0, self.page.1));
         }
     }
@@ -1048,8 +1052,15 @@ impl Game {
     }
     pub fn debug_run(&mut self, script: &str) {
         if let Some(s) = self.db.clone().scripts.get(script) {
+            if self.vm.is_none() {
+                self.before = None;
+            }
             self.run(s.clone());
         }
+    }
+    /// The fight of a script is won.
+    pub fn debug_win(&mut self) {
+        self.end_fight(true, false, true, true);
     }
     pub fn debug_put(&mut self, x: i32, y: i32) {
         (self.save.x, self.save.y) = (x, y);
@@ -3319,16 +3330,19 @@ impl Game {
             match &e.kind {
                 EntKind::Npc(_) if self.lies(i) => {}
                 EntKind::Npc(id) => {
-                    let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
+                    // (A monster that waits to be fought is as large as its picture.)
+                    let foe = self.db.monsters.get(id).filter(|_| !self.db.npcs.contains_key(id));
+                    let spr = self.db.npcs.get(id).map(|n| &n.sprite).or(foe.map(|m| &m.sprite)).map_or("char.villager_m".to_string(), |s| s.clone());
+                    let size = PERSON * self.db.npcs.get(id).map_or(1.0, |n| n.size) * foe.and_then(|m| self.sprites.get(&m.sprite)).map_or(1.0, |s| (s.w as f32 / 32.0).max(1.0));
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
                     let act = Act::Person { phase, from: (from.0 - ox, from.1 - oy), since, takes, idle: life::idle_of(&spr) };
                     let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
-                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
+                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of(&spr)).or_else(|| self.sprite_of("char.villager_m.d")) {
                         let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
-                        self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
+                        self.stand(s, at(e.x, e.y), size, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
                             let aside = self.sprite_of(&format!("{spr}.l"));
@@ -3389,7 +3403,7 @@ impl Game {
         let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
         let act = Act::Person { phase: self.save.steps as u64, from: (from.0 - ox, from.1 - oy), since, takes, idle: if on_water { life::Idle::None } else { life::Idle::Look } };
         if let Some(spr) = self.sprite_of(&format!("{base}.{suffix}")).or_else(|| self.sprite_of(&format!("{base}.d"))) {
-            let spr = if self.save.sneak { crime::crouching(&spr) } else { spr };
+            let spr = if self.save.sneak { crime::crouching(&spr) } else { self.staged_look("hero", &spr).unwrap_or(spr) };
             self.stand(spr, at(me.0, me.1), PERSON, Blit { mirror, invert, ..Default::default() }, act, true);
             if suffix == "d" {
                 let aside = self.sprite_of(&format!("{base}.l"));

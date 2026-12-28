@@ -117,6 +117,8 @@ pub struct Npc {
     pub sprite: String,
     pub face: String,
     pub wander: bool,
+    /// So many times as large as a person (a bear, a giant).
+    pub size: f32,
     pub script: Option<script::Block>,
 }
 
@@ -324,6 +326,8 @@ pub struct DungeonDef {
     pub enc: Option<String>,
     pub seed: u32,
     pub dark: i32,
+    /// Water stands on the floor, in patches: so many hundredths of it.
+    pub wet: i32,
     pub verso: bool,
     pub world: Option<String>,
     /// Where the stairs up of the first floor lead, if not to the world.
@@ -999,6 +1003,7 @@ impl Db {
                     sprite: b.str("sprite", "char.villager"),
                     face: b.str("face", ""),
                     wander: b.get("move") == Some("wander"),
+                    size: b.get("size").and_then(|s| s.parse().ok()).unwrap_or(1.0),
                     script: script(errs),
                 };
                 self.npcs.insert(id, n);
@@ -1135,6 +1140,7 @@ impl Db {
                     enc: b.get("encounters").filter(|e| *e != "-").map(|s| s.to_string()),
                     seed: b.int("seed", 1) as u32,
                     dark: b.int("dark", 1),
+                    wet: b.int("wet", 0),
                     verso: b.get("side") == Some("verso"),
                     world: b.get("world").map(|s| s.to_string()),
                     up: link("up"),

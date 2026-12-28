@@ -162,7 +162,11 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene fall NPC`, `scene rise NPC`, `scene face NPC 12,4` | goes down and lies there; gets up; turns to look there (`hero` too) |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
-| `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
+| `scene lamps off` (`on`) | every lamp and window of the map, until it is left; in a room it is dark then |
+| `scene put NPC 12,4` | there at once: a vision, a beast that was there all the time |
+| `scene foes 8,5 blot blot`, `scene foes` | monsters stand about there before they are fought (as large as their pictures); and are gone |
+| `scene leap NPC 12,4` | in one jump, over whatever lies between (`hero` too) |
+| `scene visit MAP A`, `scene back` | off to another place without its `enter =`, for a scene that happens elsewhere (rooms and fields in `gld_jobs.map`, `fen_vision.map`); and back to where one stood when the script began. The way is no way for the guide |
 | `scene look 20,4` | the page of that place is shown until the script ends |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
@@ -193,6 +197,11 @@ battle toll_bully toll_bully
 if won
   set brf_bullies_beaten
 ```
+
+A place in a `scene` may be `@3` or `@3,-1`: so many tiles ahead of the leader and to the right,
+or the nearest free tile (for floors that are generated). `set down.NPC`: that person lies on the
+ground from now on. An `[npc]` with `size = 2` is drawn so many times as large as a person, and its
+sprite may be a monster's (`mon.bear`).
 
 ### Quests
 
@@ -380,6 +389,7 @@ level = 6
 encounters = enc_barrows
 seed = 11                   # any number; change it for a different layout
 dark = 1
+wet = 50                    # optional: so many hundredths of the floor stand under water
 world = barrowdowns         # the place its first way in comes out at (or: up = map_id SYMBOL)
 down = other_map A          # optional: the last floor's way on leads there
 f1 = chest tincture 2
