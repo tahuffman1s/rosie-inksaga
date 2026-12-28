@@ -160,7 +160,7 @@ script:
   set saffi_joined
   rep lamplit 3
   give ink_vial 3
-  * (Saffi joins the party. She casts Ember and Rime, and will learn Storm later. Casting costs Ink, and every spell has its own symbol to trace.)
+  * Saffi joins the party.
   hcl_hesper: One more thing, {wren}. Do not say the word "Unwritten" at court. Just say you saw what happened.
   hcl_hesper: Someone has been looking for a person like you for a very long time. I do not want them to hear about it.
   quest mq01 60
@@ -188,7 +188,7 @@ script:
     hcl_hesper: All five Plumes! I can hear them from here. They are humming.
     hcl_hesper: The King wants them kept safe. The vault below the Stacks is ready. ...You look tired, {wren}. So am I. It is nearly over.
   elif plume_leaf and plume_stone and plume_dawn
-    hcl_hesper: Leaf, Stone and Dawn. You have three. Osric would be so proud of you.
+    hcl_hesper: Leaf, Stone and Dawn. That makes three.
     hcl_hesper: Two are left. The Plume of Tides went to the Merrow, the sea-folk, and they lost it. Follow the coast road east to Port Sable and ask about the pirates' flag. The Plume of Dusk is at the Moon Abbey in the Gloamfen, south-west of here. The monks will make you earn it.
     if !plume_tides and !plume_dusk
       hcl_hesper: You can take them in either order.
@@ -238,7 +238,7 @@ script:
   gold 200
   rep lamplit 3
   set chapter 2
-  * (You can now travel anywhere. Thornwald is north-west, by Mosswater. The Deepholds are north-east, by Cinderfoot. Qasreth is south, by Tamar. Find the three Plumes in any order.)
+  * The Archmagister has marked three villages on your map: Mosswater to the north-west, by the Thornwald. Cinderfoot to the north-east, under the Deepholds. Tamar to the south, on the road to Qasreth.
   save
 
 [npc hcl_owl]
@@ -259,7 +259,7 @@ script:
   if q.mq01 < 100
     hcl_porter: I am the porter now. Safiya has been sent away on a mission. Go up, please. They are expecting you.
   elif plume_dawn
-    hcl_porter: It is quieter without Safiya. I read a whole book last month, and nobody told me what was wrong with it.
+    hcl_porter: It is quieter without Safiya. I read a whole book last month.
   else
     hcl_porter: Go on up. The Stacks are through the far door. If the books talk to you, don't answer.
 
@@ -331,7 +331,7 @@ script:
   elif q.mq01 == 80
     hcl_chamberlain: You're back from Greywatch! Go straight in. Her Highness has kept the door open for you for three days.
   elif aldric_dead
-    hcl_chamberlain: I have served four kings. Now there is only an empty chair.
+    hcl_chamberlain: I have served four kings. This morning I went in to announce somebody, and there was nobody to announce them to.
   elif pryce_exposed
     hcl_chamberlain: I opened that door for Pryce every day for eleven years. I never suspected him. I feel such a fool.
   else
@@ -350,12 +350,12 @@ script:
     hcl_aldric: Go to Greywatch, child, and bring me word of my garrison. There are ninety-one men there. I used to know all their names.
   elif plume_leaf and plume_stone and plume_dawn
     hcl_aldric: Rosalind says you have three Plumes. I made her tell me twice! I so seldom get good news.
-    hcl_aldric: The candle is lower now. You are trying not to look at it. That is kind of you. I know I do not have long.
+    hcl_aldric: The candle is lower now. You are trying not to look at it. It is all right, child. Look.
   elif plume_leaf or plume_stone or plume_dawn
     hcl_aldric: You found a Plume! Sit down a moment, and tell me what the country looked like. I never get out now.
   else
-    hcl_aldric: Ah, the lamplighter. I was thinking of you. I lit one candle in my life, when I was crowned, and I have watched it for forty years. You have lit thousands.
-    hcl_aldric: I think I would have liked your work better. Go safely. Come back while I am still here.
+    hcl_aldric: Ah, the lamplighter. I lit this candle when I was crowned, and I have watched it for forty years. It smokes. What do you do when they smoke?
+    hcl_aldric: Go safely. Come back while I am still here.
 
 [npc hcl_rosalind]
 name = Princess Rosalind
@@ -422,7 +422,7 @@ script:
     "Keep it short: people are being erased, and I saw it."
       * You keep it short. The King asks for the names. You give him two: Tobin Reed. Osric Vane. He repeats them quietly.
     "Show him the lantern."
-      * You hold up the dented lantern. "A man was holding this," you say. "His name was Osric Vane. They erased him, and it fell in the lane." The room is quiet.
+      * You hold up the dented lantern. "A man was holding this," you say. "His name was Osric Vane. They erased him, and it fell in the lane."
   hcl_aldric: I knew it. I lie awake at night and count the towns of my kingdom, and some are missing. My stewards always tell me I am wrong.
   hcl_rosalind: Father, Greywatch has sent no rider in two months. Three villages in the north paid no rent, and nobody can tell me their names. I have been asking since February!
   hcl_pryce: Highness, with respect. This young person is clearly upset...
@@ -444,7 +444,7 @@ script:
     hcl_pryce: Was I? I see so many people.
   hcl_rosalind: You are sending our only witness to a place nobody comes back from!
   hcl_pryce: The witness wants answers, Highness. Greywatch is the place to find them.
-  * The King says nothing for a while. The candle burns beside him.
+  * The King rubs his eyes and looks at the candle.
   hcl_aldric: I cannot call up the army without proof. Edmund is right about that. But Rosalind is right too. Something is wrong up there.
   hcl_aldric: Go to Greywatch, child. Look around, then come back and tell me what you found. I will believe you, whatever is in that folder. You have my word.
   hcl_rosalind: Then they will have supplies from the Keep, and money from my own purse. Chamberlain, see to it.
@@ -469,7 +469,7 @@ script:
   choice
     "Show him the orders."
       * You take out the paper and hold it up. He can see his own seal on it.
-      * He reads it. He is quite calm. He even smiles a little.
+      * He reads it to the end, folds it along the old creases, and gives it back to you.
       hcl_pryce_hall: What a pity. I told them to burn the day-book. Soldiers never throw anything away.
       hcl_pryce_hall: You should have gone straight to the King, you know. His guards would have caught me. Now I have time to leave. Thank you.
       hcl_pryce_hall: Do tell Her Highness that I resign.
@@ -479,7 +479,7 @@ script:
       set pryce_exposed
     "It was quiet, Chancellor. Nothing to report."
       hcl_pryce_hall: Quiet. Yes, I thought it would be. Well, go in and tell His Majesty. He worries so.
-      * He goes back to his folder. He does not suspect you. You still have the order in your coat.
+      * He goes back to his folder. You still have the order in your coat.
       set hcl_pryce_lulled
     "I'll tell the King about it."
       hcl_pryce_hall: Of course. I will join you in a moment.
@@ -509,7 +509,7 @@ script:
     rep crown -1
   else
     hcl_rosalind: Guards! The Chancellor is in the Long Hall. Take him. Do not let him use a pen.
-    * There is a short scuffle outside the door. The guards bring Pryce in. He is still calm.
+    * There is a short scuffle outside the door. The guards bring Pryce in. He is straightening his collar.
     hcl_pryce: Majesty. Highness. So the garrison kept its day-book after all. How annoying.
     hcl_rosalind: You let the Redactors into my father's keep! They are destroying his kingdom!
     hcl_pryce: I opened a door. You are nineteen, Highness. You have never lost anyone you could not live without. When you do, come to us. We can take the pain away.
@@ -521,7 +521,7 @@ script:
   set pryce_exposed
   if party corwin
     corwin: Nine years ago I got an order. "Fall back, do not engage, do not record." I never knew who signed it. I thought it was the King.
-    hcl_aldric: It was not me, Corwin. It was never your fault. I am sorry you have carried it for so long.
+    hcl_aldric: It was not me, Corwin. I never saw it. Nine years! You should have come and shouted at me.
     corwin: ...I'll take those spurs now, sire. If I still can.
     hcl_aldric: You always could. Rosalind, the chest.
   hcl_rosalind: {wren}, the Archmagister has told me about the Plumes. Somebody must reach them before the Redactors do. I cannot send soldiers. They could be erased, and we would never even know we had sent them.
@@ -531,16 +531,16 @@ script:
   hcl_aldric: There. I am glad to sign this one.
   give cal_royal_writ
   set has_writ
-  * (You have the Royal Writ. Border posts, toll-gates and closed roads all over Aumeren will open for you.)
+  * You have the Royal Writ.
   hcl_rosalind: Show that at any border, and they will let you through. Reach the Plumes before the Redactors do, {wren}. That is what I ask of you.
   hcl_rosalind: I will look after the kingdom while you are gone.
   gold 300
   xp 300
   choice
     "I'll come back. With all of them."
-      hcl_rosalind: Please do. I would like that very much.
+      hcl_rosalind: Please do.
     "I light lamps, Highness. But I'll try."
-      hcl_rosalind: Then think of the Plumes as five more lamps. They are just rather far apart.
+      hcl_rosalind: Then think of them as five more lamps. Rather far apart.
     "Look after your father."
       * She looks at the candle, and then quickly away from it.
       hcl_rosalind: I will.
@@ -554,11 +554,11 @@ sprite = char.knight
 face = face.folk.knight.0
 script:
   if aldric_dead
-    hcl_throne_knight: I stood here when it went out. There was no draught. I want people to know that. Nobody was careless.
+    hcl_throne_knight: I stood here when it went out. There was no draught. Nobody was careless. Put that down, if you are writing it down.
   elif pryce_exposed
     hcl_throne_knight: The Princess wants us to stand closer to the candle now. Only the King may trim it.
   else
-    hcl_throne_knight: I swore to guard that candle from the wind. It's dull work, but I'm proud of it.
+    hcl_throne_knight: I swore to guard that candle from the wind. You can't sneeze in here.
 
 [npc hcl_pryce_clerk]
 name = Under-clerk Sprote

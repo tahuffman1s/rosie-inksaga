@@ -23,7 +23,7 @@ sprite = char.ghost
 face = face.folk.ghost.0
 script:
   if q.bar_letter >= 10
-    bar_shade: Do you still have it? Or have you delivered it? No, do not tell me. I am happy just to hope.
+    bar_shade: Do you still have it? Or have you delivered it? No, do not tell me.
   else
     * A man in a leather cap stands in the passage. You can see the wall through him. His whole body is made of lines of pale handwriting. He is a ghost.
     bar_shade: Halt and... no. I am not on guard any more. Are you here to carry letters?
@@ -57,7 +57,7 @@ script:
     "The Palimpsest Knight": WHO READS US?
     battle palimpsest_knight barrow_wight barrow_wight
     if won
-      * The writing runs off his armour like water. The knight lies down again. He is at peace.
+      * The writing runs off his armour like water. The knight lies down again.
       * There are stairs behind the stone bed. They lead down to a long, dry passage under the hills. The builders left their mark on the walls. It is much older than Caldermark.
       * The air from the passage smells of canal water.
       set bar_guardian_done
@@ -74,7 +74,6 @@ script:
 script:
   * The stone over the door of the first barrow. You rub it with charcoal, and words show up under the lichen:
   "The lintel": WE WERE THE KINGS OF THE DOWNS. WE STOOD HERE AGAINST THE WHITE. IT IS WRITTEN SO THAT IT WAS.
-  * The words are four hundred years old. They already knew about the white.
   if !bar_rub_first_done
     xp 30
     set bar_rub_first_done

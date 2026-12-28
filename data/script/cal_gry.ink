@@ -72,7 +72,7 @@ script:
   * A grey man in an apron is stirring a big iron pot. The pot is empty and the fire is out.
   gry_faded_cook: Supper for ninety-one. Tell the Serjeant it will be late. Something is missing. I keep tasting it, and I do not know what it is.
   if party saffi
-    saffi: He's not dangerous. He just... keeps doing it. Can we go? I'm not upset. It's the dust.
+    saffi: He's not dangerous. He just... keeps doing it. Can we go? There's dust in here.
 
 [script gry_captain]
 script:
@@ -199,7 +199,7 @@ script:
     xp 40
     set gry_rub_names_done
     if party corwin
-      corwin: Good lads. They always complained about the porridge. I miss that.
+      corwin: Good lads. They always complained about the porridge.
 
 [script gry_roll_rosalind]
 script:
