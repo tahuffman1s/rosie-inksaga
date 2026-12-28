@@ -46,7 +46,7 @@ script:
   if q.gul_q_dog == 0
     * It has a rope collar, neatly tied. There is no name on it.
     if party elowen
-      elowen: It is waiting for someone the whole town has forgotten. The dog still remembers. Poor thing.
+      elowen: It comes here every day. Look how the boards are worn.
     if party nib
       nib: Dog remembers. Dog can't tell anyone. Poor dog. Nib knows.
     quest gul_q_dog 10
@@ -354,7 +354,7 @@ script:
       "The Moot's man is offering five hundred for it."
         gul_sister_ebb: Then sell it, if you need the money. I'll pay my fine. I won't think any less of you.
       "I'm still deciding."
-        gul_sister_ebb: Take your time. But look at the people here before you decide.
+        gul_sister_ebb: Take your time. The stove's lit.
   elif q.gul_q_dog == 10
     gul_sister_ebb: The dog by the white patch. I've prayed about that dog. The list on the east wall has everyone this town has lost to the sea in two hundred years. If its owner was a Gullsworth man who drowned, he's on it.
     gul_sister_ebb: There's a line near the bottom that has gone pale. I thought it was damp. I've copied that list eleven times and I still can't tell you what the line said. Try rubbing over it with a pencil and paper. That sometimes shows what you can't see.

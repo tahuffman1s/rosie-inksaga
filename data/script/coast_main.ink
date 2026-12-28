@@ -102,7 +102,7 @@ script:
     psb_harbourmistress: I have put down: "The Lantern Hag, dead. No duty to pay." What was it like, at the end?
     choice
       "She seemed lonely."
-        psb_harbourmistress: ...I won't write that in the book. But I will remember it.
+        psb_harbourmistress: ...There is no column for that.
       "Large. Wet. Angry."
         psb_harbourmistress: Then we are well rid of it.
       "Dead. You said something about a hull."
@@ -407,7 +407,7 @@ script:
   if won
     * Brannigan's bosun goes off the end of the pier with a huge splash. Hester sits down on the planks, soaked, and laughs until she has to hold her ribs.
     psb_captain_brannigan: Oh, that was good. That's the best fight I've had in years. She's yours. The Regret Nothing, end of the long pier, the one with the red rail.
-    psb_captain_brannigan: Don't thank me. One day I'll win her back from you. That gives me something to look forward to.
+    psb_captain_brannigan: Don't thank me. One day I'll win her back from you.
     set psb_ship 2
     xp 800
     rep flag 5
@@ -456,7 +456,7 @@ script:
   "Jem Harrow": She sits at the top with the lamp in her arms and won't let anyone light it. She says the light hurts, and it makes the ships look at her. She's a brine hag as big as a barn, and she's SHY.
   "Jem Harrow": If you're going up, remember that she hates anything bright. She'll go for whoever is carrying a light. But the lamp has to be lit. I wish I were brave enough.
   if party elowen
-    elowen: Stay here where it is safe, keeper. You kept the log. You did your work.
+    elowen: Stay here where it is safe, keeper. Say your log over again. We will want to hear it.
   if party nib
     nib: A shy hag. Nib once knew a shy pike. It still ate his cousin.
   if q.gul_q_light < 10
@@ -490,9 +490,9 @@ script:
   give isl_hags_net
   xp 1200
   if party corwin
-    corwin: You lit it. I helped kill a monster, but you got the light burning, and that's what we came for. Well done.
+    corwin: That's a good light. You can see the pier from here.
   if party saffi
-    saffi: She asked us what her name was. I wish I could have told her.
+    saffi: She asked us what her name was. The harbour must keep a list of the drowned. I'm going to look.
   quest gul_q_light 20
 
 [npc gul_okoro]
@@ -632,7 +632,7 @@ script:
     xp 1000
     rep flag 3
     if party elowen
-      elowen: My people write our lives on our skin so that we cannot lie about them. Yours only sing them, and trust each other to remember. I think that is braver.
+      elowen: My people write our lives on our skin. Yours only sing them? And nobody checks?
     if party nib
       nib: Nib has the tune already. Nib will not sell it. ...Nib will not sell it CHEAP.
     if q.mq05 >= 40 and q.mq05 < 60
@@ -640,7 +640,7 @@ script:
   elif has isl_merrow_verse or isl_sung_in
     isl_tide_singer: You are still humming it. Good. When you are old and have forgotten everything else, you will still know it.
     if plume_tides
-      isl_tide_singer: The feather is with you. We heard it go by in the water, the night of the fire. It sounded glad. For three hundred years it was only a prize. Now somebody will use it again.
+      isl_tide_singer: The feather is with you. We heard it go by in the water, the night of the fire. The little ones swam after it.
       isl_tide_singer: We do not want it back. Tell that to anyone who asks. We were cheated, but we did bet it, and we lost.
   elif isl_verse_asked
     isl_tide_singer: The low note, dry-foot. It is under us, in the Undersong, in the throat of one who used to sing with us. The way down is past the far pools. We will keep singing here as well as we can.
@@ -673,7 +673,7 @@ script:
   * The bottom of the Undersong is a flooded hall. In the middle, waist-deep, a Merrow woman is singing, but there is no sound. Her open mouth is pulling sound IN: the dripping of the roof, the party's footsteps, {wren}'s own breath.
   * She turns. The other Merrow all hum. Around her it is completely silent.
   if party elowen
-    elowen: Her own people's song has lost her. I am forgetting things too. I know how that must feel.
+    elowen: Look at her lips. She is trying to sing with the others.
   if party nib
     nib: Do not sing. Nobody sing. Nib has a tune in his head RIGHT NOW and is biting it.
   * Her lips shape a word. It might be "listen". It might be "mine". Then the low note she swallowed comes rolling out, and the water rises.
@@ -829,7 +829,7 @@ script:
     "A ship's log."
       isl_vance: No. Somebody has to write that by hand. Usually somebody drunk.
     "The tide-mark on the shore."
-      isl_vance: The tide-line. Yes! The sea draws it and the sea rubs it out. I think about that lately, when I see the white patches. The sea never did us harm by it.
+      isl_vance: The tide-line. Yes! The sea draws it and the sea rubs it out.
       add isl_rw 1
     "The wind."
       isl_vance: No. You can't read the wind, Captain. People only say they can.
@@ -852,7 +852,7 @@ script:
       isl_vance: A name. Yes! They say the masks can't erase yours, because it was never written down. Is that true?
       choice
         "It's true. I don't know if it's a good thing yet."
-          isl_vance: It's like a hand of cards, Captain. It depends how you play it.
+          isl_vance: Ha! I've held hands like that.
         "I just light lamps. The rest is what people say."
           isl_vance: Modest. I don't usually like that, but it suits you.
         "True. It's why I'll still be here when this is over."
@@ -906,7 +906,7 @@ script:
       end
   * Nobody breathes. Then the Admiral leans forward and knocks on the keg.
   isl_vance: Sand. It's been full of sand since my mother's day, with a pinch of powder at the top for the smell. I wanted to see if you'd sit there without KNOWING.
-  isl_vance: Three rounds. Blades, wits, nerve, and the whole court saw it. You've beaten me at my own game, Captain. I don't mind as much as I thought I would.
+  isl_vance: Three rounds. Blades, wits, nerve, and the whole court saw it. You've beaten me at my own game, Captain.
   set isl_r3
   set isl_vance_fair
   xp 1000
@@ -926,7 +926,7 @@ script:
   isl_vance: I'll call that your round. I'm a pirate, so I can't complain about cheating. We cheated to win the Plume in the first place.
   isl_vance: But just this once I wanted a fair game. Never mind. Come along, Captain. You've got what you came for.
   if party nib
-    nib: Nib was only tidying. A loose fuse is dangerous. ...Did Nib do a wrong thing? The Admiral looks sad.
+    nib: Nib was only tidying. A loose fuse is dangerous. ...Did Nib do a wrong thing?
   set isl_r3
   xp 400
   run isl_plume_scene
@@ -1003,7 +1003,7 @@ script:
     if party corwin
       corwin: Hold it lower, frog. Thumb along the flat. ...There. Now stand on my left. Nobody gets past my left.
     if party elowen
-      elowen: Nib. I will remember your forty houses for five hundred years. He did not get rid of them.
+      elowen: Nib. I will remember your forty houses for five hundred years.
     if party brakka
       brakka: Forty houses. Right. RIGHT. I'm going to carve them in stone. Every door. And I'm going to start by carving HIM.
     if party saffi

@@ -405,7 +405,7 @@ script:
   else
     psb_cartographer: I'm Marrin. I make charts of the coast. The coast keeps moving, so there's always work.
     psb_cartographer: Lately something's wrong. Look: Gannet Skerry, a small island north of the Rock. It's been on every chart since my grandmother's. I sailed out last month and it's not there. There's only deep water, with a white patch on top.
-    psb_cartographer: I haven't taken it off the chart, and I won't. Somebody has to remember where things were.
+    psb_cartographer: I haven't taken it off the chart, and I won't.
 
 [npc psb_chart_clerk]
 name = Inky Tobias
@@ -716,7 +716,7 @@ face = face.folk.scholar.7
 script:
   if q.psb_q_cylinder == 100
     if psb_cylinder_kept
-      psb_doctor_pell: I play it every evening. I haven't written down a single note. I just listen. I thought I'd mind more than I do.
+      psb_doctor_pell: I play it every evening. I haven't written down a single note. I sit on my hands.
     else
       psb_doctor_pell: I keep a blank cylinder on the shelf. I don't think I'll try to record the Merrow again.
   elif q.psb_q_cylinder == 20 and has psb_full_cylinder
