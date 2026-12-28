@@ -203,9 +203,9 @@ impl Blot {
         all[all.len().saturating_sub(4)..].to_vec()
     }
 
-    /// Have they lost enough to you for one day?
+    /// Have they lost enough to you for one day? (A day is 24 minutes.)
     fn broke(&self, g: &Game) -> bool {
-        g.save.blot.2 == g.today() && g.save.blot.1 >= self.who.max * 12
+        g.save.blot.2 == g.today() && g.save.blot.1 >= self.who.max * 6
     }
 }
 

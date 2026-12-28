@@ -59,6 +59,8 @@ impl Game {
         let (dx, dy) = (x - self.save.x, y - self.save.y);
         self.save.dir = super::facing(dx, dy);
         self.path.clear();
+        self.goal = None;
+        self.onward = None;
         // Farther out, if there is water there.
         let at = if self.map.tile(x + dx, y + dy) == '~' && self.on_page(x + dx, y + dy) { (x + dx, y + dy) } else { (x, y) };
         self.mode = Mode::Fish(Box::new(Fishing { water: water_of(&self.map.theme), phase: Phase::Ready, note: "The water looks deep enough. Cast your line?".into(), spot: self.spot_of(at.0, at.1) }));
@@ -81,7 +83,9 @@ fn bite(g: &mut Game, water: &str) -> Option<Phase> {
     })?;
     // Large ones are rare: the smaller of two throws.
     let (a, b) = kind.size;
-    let size = a + g.save.rand(b - a + 1).min(g.save.rand(b - a + 1));
+    // (Who has done it for years more often has the larger.)
+    let (one, two) = (g.save.rand(b - a + 1), g.save.rand(b - a + 1));
+    let size = a + if g.save.rand(100) < g.skill("fishing") { one.max(two) } else { one.min(two) };
     let mut p = Phase::Hooked { kind: kind.clone(), size, does: Does::Runs, seems: Does::Runs, far: 3 + kind.fight.min(4), line: 3, tired: 0 };
     turn(g, &mut p);
     Some(p)
@@ -100,7 +104,8 @@ fn turn(g: &mut Game, p: &mut Phase) {
 /// What one does about it: 0 reels in, 1 holds, 2 gives line.
 fn answer(g: &mut Game, p: &mut Phase, what: usize) -> (String, Option<bool>) {
     let Phase::Hooked { kind, does, far, line, tired, .. } = p else { return (String::new(), None) };
-    let lucky = g.save.rand(100) < 50;
+    // Does the line fray? Less often in a practised hand.
+    let frays = g.save.rand(100) < 50 - g.skill("fishing") * 3 / 5;
     let said = match (*does, what) {
         (Does::Rests, 0) => {
             *far -= 2;
@@ -120,7 +125,7 @@ fn answer(g: &mut Game, p: &mut Phase, what: usize) -> (String, Option<bool>) {
         }
         (Does::Runs, 1) => {
             *tired += 1;
-            if lucky {
+            if frays {
                 *line -= 1;
                 "It runs against the line. The line frays."
             } else {
@@ -133,7 +138,7 @@ fn answer(g: &mut Game, p: &mut Phase, what: usize) -> (String, Option<bool>) {
             "It runs, and you let it. That tired it out."
         }
         (Does::Dives, 0) => {
-            if lucky {
+            if frays {
                 *line -= 1;
                 "It was diving! The line frays."
             } else {
@@ -171,11 +176,13 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             match end {
                 None => turn(g, &mut f.phase),
                 Some(false) => {
+                    g.practise("fishing", 1);
                     f.note = "The line goes slack. It got away.".into();
                     f.phase = Phase::Ready;
                 }
                 Some(true) => {
                     if let Phase::Hooked { kind, size, .. } = &f.phase {
+                        g.practise("fishing", 3 + kind.fight);
                         let was = g.save.fish.get(&kind.id).copied().unwrap_or((0, 0));
                         g.save.fish.insert(kind.id.clone(), (was.0 + 1, was.1.max(*size)));
                         g.save.give(&format!("fish_{}", kind.id), 1);
