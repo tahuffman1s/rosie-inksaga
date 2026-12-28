@@ -2279,13 +2279,29 @@ impl Game {
                 let long = (up + down + 1) as f32 + if walled { 5.0 / 16.0 } else { 0.0 };
                 let mut c = roofed(slope(), face('#'), 16, up, long);
                 if flat_roofs {
-                    // A dome in the middle of it.
+                    // Domes: a large one in the middle, or a row of them, with smaller ones
+                    // beside it; and what people keep on their roofs.
                     let side = |d: i32| (1..12).take_while(|k| at(d * k, 0) == 'r').count() as i32;
-                    let (l, w) = (side(-1), side(-1) + side(1) + 1);
-                    if up == (up + down) / 2 && l == w / 2 && w >= 3 {
-                        let size = (w.min(up + down + 2) as f32 * 0.6).clamp(1.2, 2.2);
-                        c.stands = self.sprite_of("tile.desert_city.dome").map(|spr| Stands { spr, size, at: (if w % 2 == 0 { -0.5 } else { 0.0 }, 0.0), up: WALL + 0.12 });
-                    }
+                    let (l, w, deep) = (side(-1), side(-1) + side(1) + 1, up + down + 1);
+                    let house = hash(x - l, y - up);
+                    let even = if w % 2 == 0 { -0.5 } else { 0.0 };
+                    let off = l - w / 2;
+                    let middle = up == deep / 2;
+                    let dome = |size: f32, dx: f32| Some(("tile.desert_city.dome", size, dx));
+                    let thing = match (house % 3, w) {
+                        _ if w < 3 => if middle && l == 0 { dome(1.0, if w == 2 { 0.5 } else { 0.0 }) } else { None },
+                        // Three alike in a row.
+                        (0, 5..) if middle && matches!(off, -2 | 0 | 2) && (off < 2 || w % 2 == 1 || w > 5) => dome(1.35, even),
+                        // A large one between small ones.
+                        (_, 5..) if middle && off == 0 => dome(1.9, even),
+                        (1 | 2, 5..) if middle && (l == 0 || l == w - 1) => dome(0.95, if l == 0 { 0.15 } else { -0.15 }),
+                        (_, 3 | 4) if middle && l == 0 => dome(1.35, 0.3),
+                        (_, 3 | 4) if middle && l == w - 1 => dome(0.95, -0.15),
+                        // By the front edge, clear of the domes.
+                        _ if deep > 2 && down == 0 && l == if house % 2 == 0 { 1 } else { w - 2 } => Some((["tile.obj.pot", "tile.obj.jars", "tile.obj.crate"][(house / 3 % 3) as usize], 0.62, 0.0)),
+                        _ => None,
+                    };
+                    c.stands = thing.and_then(|(name, size, dx)| Some(Stands { spr: self.sprite_of(name)?, size, at: (dx, 0.0), up: WALL + 0.12 }));
                 }
                 c
             }

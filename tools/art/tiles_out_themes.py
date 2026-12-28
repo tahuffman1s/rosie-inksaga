@@ -632,6 +632,14 @@ def domes(top):
     return g
 
 
+def settled(g):
+    """Moved down until it stands on the sprite's last row."""
+    g = [list(r) for r in g]
+    while all(p == "." for p in g[-1]):
+        g = [g[-1]] + g[:-1]
+    return g
+
+
 def terrace():
     """A flat plastered roof."""
     g = grid("f")
@@ -1010,7 +1018,7 @@ def build(T):
         "roof": domes(False),
         "roof.top": domes(True),
         "roof.slope": terrace(),
-        "dome": art(DOME),
+        "dome": settled(art(DOME)),
         "door": door_in(ww, DOOR, "b5 84 63 ef"),
         "window": window_in(ww, ARCHWIN),
         "tree": art(PALM),
