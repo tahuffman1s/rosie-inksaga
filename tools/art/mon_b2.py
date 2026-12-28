@@ -38,26 +38,36 @@ def forgewyrm(c):
     # horns
     c.part(12, [P((23, 9), (16, 5), (12, 0), (19, 1), (26, 5))], mirror=True, hi=15, lo=8)
     c.part(11, [P((21, 14), (15, 13), (20, 18))], mirror=True, sh=0)
-    # head
-    hm = c.part(9, [P((22, 6), (28, 3), (35, 3), (41, 6), (45, 14), (42, 22), (39, 30), (24, 30), (21, 22), (18, 14))],
+    # lower jaw, hanging open on the furnace inside
+    c.part(8, [P((22, 24), (41, 24), (40, 34), (36, 38), (27, 38), (23, 34))], lo=5, hi=12, sh=2)
+    c.fill(0, P((24, 26), (39, 26), (38, 34), (35, 36), (28, 36), (25, 34)))
+    c.fill(9, E(27, 28, 36, 36)); c.fill(13, E(28, 30, 35, 36)); c.fill(15, E(30, 32, 33, 36))
+    for x in (25, 28, 35, 38):
+        c.fill(15, P((x, 34), (x + 1, 34), (x, 30 if x in (25, 38) else 32)))
+    for x in (29, 32):
+        c.part(12, [P((x, 38), (x + 2, 38), (x + 1, 41))], sh=0, hl=0)
+    # head: a wedge of old stone
+    hm = c.part(9, [P((22, 6), (28, 3), (35, 3), (41, 6), (45, 14), (44, 21), (41, 26), (22, 26), (19, 21), (18, 14))],
                 sh=2, hl=2, lo=5, hi=13)
     c.part(12, [P((30, 4), (32, -1), (33, 4))], sh=0)
-    c.fill(12, R(31, 8, 32, 20)); c.fill(6, R(33, 9, 33, 20))
-    c.fill(11, P((25, 21), (38, 21), (40, 25), (23, 25)), clip=hm)
-    # brows and eyes
-    c.fill(0, P((19, 11), (29, 15), (29, 20), (21, 18)), mirror=True)
-    c.fill(15, P((21, 15), (28, 17), (28, 19), (22, 18)), mirror=True)
-    c.fill(0, R(25, 16, 25, 19), mirror=True)
-    c.ln(5, [(20, 10), (29, 14)], mirror=True)
-    # snout
+    c.fill(12, R(31, 8, 32, 19)); c.fill(6, R(33, 9, 33, 19))
+    c.fill(11, P((23, 21), (40, 21), (41, 25), (22, 25)), clip=hm)
+    # cracks in the stone
+    c.ln(4, [(26, 5), (27, 9), (25, 11)]); c.ln(4, [(38, 5), (37, 8), (39, 11)]); c.ln(4, [(21, 19), (24, 21)])
+    c.ln(4, [(42, 19), (40, 21)])
+    # eyes: narrow slits of fire in deep sockets, under a heavy ridge of brow
+    c.fill(0, P((19, 12), (30, 16), (30, 21), (21, 19)), mirror=True)
+    c.fill(15, P((21, 15), (28, 18), (28, 20), (22, 18)), mirror=True)
+    c.fill(0, R(26, 16, 26, 20), mirror=True)
+    c.part(11, [P((18, 9), (21, 8), (30, 12), (30, 14), (19, 11))], mirror=True, hi=14, lo=6, sh=1)
+    # nostrils, smoking
     c.fill(0, R(27, 22, 28, 23), mirror=True); c.px(15, (28, 23), mirror=True)
-    c.fill(0, P((23, 25), (40, 25), (38, 29), (25, 29)))
-    c.fill(15, R(27, 27, 36, 28)); c.fill(12, R(26, 28, 37, 28))
-    for x in (24, 27, 30, 33, 36, 39):
-        c.px(15, (x, 25), (x + 1, 25), (x, 26))
-    for x in (26, 29, 32, 35, 38):
-        c.px(15, (x, 29))
-    c.px(5, (24, 9), (39, 9), (26, 7), (37, 8), (23, 13), (41, 12))
+    c.px(13, (25, 20), (24, 18), (38, 20), (39, 18))
+    # the great fangs of the upper jaw
+    for x, n in ((23, 7), (27, 4), (30, 3), (33, 3), (36, 4), (39, 7)):
+        w = 2 if n > 4 else 1
+        c.part(15, [P((x, 26), (x + w, 26), (x + w // 2, 26 + n))], sh=0, hl=0, lo=12)
+    c.px(5, (24, 9), (39, 9), (41, 12))
     # embers
     c.px(15, (9, 44), (53, 40), (6, 40), (57, 34), (48, 24), (15, 24))
     c.px(12, (10, 44), (9, 43), (53, 39), (52, 40))
@@ -100,24 +110,27 @@ def isolde(c):
 
 @mon("scorpion", 32)
 def scorpion(c):
-    for pts in ([(10, 23), (4, 23), (2, 27)], [(11, 26), (6, 28), (5, 31)]):
-        c.part(7, [L(pts, 2)], mirror=True, hl=0, sh=0)
-    # tail and sting, hanging over its head
-    for (x, y, r) in ((16, 15, 3), (19, 11, 3), (20, 6, 3), (17, 2, 2.5)):
+    # thin jointed legs, splayed
+    for pts in ([(11, 19), (8, 14), (5, 15)], [(10, 20), (4, 17), (1, 20)], [(9, 22), (3, 22), (1, 25)]):
+        c.part(8, [L(pts, 1)], mirror=True, hl=0, sh=0)
+    # the tail: fat segments arching high over the back, curling to a hooked sting
+    for (x, y, r) in ((17, 15, 3), (21, 12, 3), (24, 8, 3), (23, 3, 3), (18, 2, 2.5)):
         c.part(10, [E(x - r, y - r, x + r, y + r)], lo=6, hi=14)
-    c.part(12, [E(10, 1, 15, 6)], lo=8, hi=15)
-    c.part(3, [P((11, 6), (14, 6), (12, 11))], hl=0, sh=0)
-    # pincers
-    c.part(10, [L([(10, 23), (5, 22)], 3)], mirror=True, lo=6)
-    c.part(11, [E(0, 15, 7, 23)], mirror=True, lo=7, hi=15)
-    c.part(11, [P((0, 18), (0, 12), (1, 8), (3, 12), (3, 18))], mirror=True, lo=7, hi=15, ol=0)
-    c.part(11, [P((4, 18), (4, 13), (6, 10), (7, 14), (7, 19))], mirror=True, lo=7, hi=15, ol=0)
-    c.fill(11, R(1, 17, 6, 20), mirror=True)
-    bm = c.part(10, [E(8, 16, 23, 30)], lo=6, hi=14, sh=2)
-    c.ln(6, [(10, 19), (21, 19)]); c.ln(6, [(9, 22), (22, 22)])
-    c.eye(11, 24, 3, 3, px=1, py=1, rim=0, mirror=True)
-    c.ln(0, [(10, 22), (14, 24)], mirror=True)
-    c.part(13, [P((13, 29), (12, 31), (15, 30))], mirror=True, sh=0, hl=0)
+    c.part(13, [E(10, 0, 16, 6)], lo=9, hi=15)
+    c.part(14, [P((9, 5), (12, 6), (9, 12), (8, 12))], hl=0, sh=0)
+    c.px(0, (8, 11), (9, 11), (8, 10))
+    # pincers reaching forward on jointed arms
+    c.part(10, [L([(11, 26), (7, 25), (5, 26)], 3)], mirror=True, lo=6)
+    c.part(11, [P((1, 25), (7, 25), (8, 28), (7, 31), (5, 31), (5, 29), (3, 29), (3, 31), (1, 30))],
+           mirror=True, lo=7, hi=15)
+    # low flat body in plates
+    bm = c.part(10, [E(8, 16, 23, 29)], lo=6, hi=14, sh=2)
+    for y in (19, 22):
+        c.ln(5, [(8, y), (23, y)], clip=bm); c.ln(14, [(11, y + 1), (19, y + 1)], clip=bm)
+    # head plate: little black bead eyes, jaws
+    c.ln(5, [(9, 25), (22, 25)], clip=bm)
+    c.fill(0, R(12, 26, 13, 27), mirror=True); c.px(15, (12, 26), (18, 26))
+    c.part(13, [P((14, 29), (13, 31), (15, 30))], mirror=True, sh=0, hl=0)
 
 
 @mon("scarab", 32)

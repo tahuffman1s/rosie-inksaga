@@ -304,45 +304,51 @@ def moss_troll(c):
 
 @mon("bear", 48)
 def bear(c):
-    F, H, S = 6, 9, 3
-    # great body
-    c.shape(F, E(7, 16, 40, 44), hl=H, sh=S, t=2)
-    c.shape(8, E(15, 24, 32, 42), ol=None, hl=False, sh=False)
-    c.on(H, [(18, 28), (22, 30), (27, 28), (24, 34), (19, 35), (28, 36)])
-    # feet, sitting
-    c.shape(F, E(6, 35, 20, 46), hl=H, sh=S, t=2)
-    c.shape(F, E(27, 35, 41, 46), hl=H, sh=S, t=2)
-    c.shape(11, E(9, 38, 17, 45), ol=None, hl=False, sh=8)
-    c.shape(11, E(30, 38, 38, 45), ol=None, hl=False, sh=8)
-    c.px(3, (11, 40), (13, 39), (15, 40), (32, 40), (34, 39), (36, 40))
-    c.px(3, (12, 42), (13, 42), (14, 42), (13, 43), (33, 42), (34, 42), (35, 42), (34, 43))
-    # arm hanging (viewer's left)
-    c.shape(F, L([(10, 22), (6, 29), (8, 35)], 8), hl=H, sh=S)
-    c.px(15, (5, 37), (8, 38), (11, 37))
-    c.px(0, (5, 38), (8, 39), (11, 38))
+    F, H, S = 5, 8, 2
+    # hind legs, planted wide
+    c.shape(F, E(6, 34, 21, 47), hl=H, sh=S, t=2)
+    c.shape(F, E(26, 34, 41, 47), hl=H, sh=S, t=2)
+    # the great body: a mountain of shoulders over a heavy belly
+    c.shape(F, U(E(4, 14, 43, 45), E(7, 8, 40, 32)), hl=H, sh=S, t=2)
+    # shaggy edges
+    for a, b, t in (((5, 24), (6, 29), (1, 29)), ((4, 31), (6, 36), (1, 36)),
+                    ((42, 24), (41, 29), (46, 29)), ((43, 31), (41, 36), (46, 36))):
+        c.shape(F, P(a, b, t), hl=H, sh=S)
+    # rough fur on the chest and belly
+    for x, y in ((16, 27), (22, 29), (28, 27), (19, 33), (26, 34), (14, 36), (32, 36), (23, 39)):
+        c.on(S, [(x, y), (x + 1, y + 1), (x + 2, y)])
+    for x, y in ((12, 22), (33, 21), (20, 24)):
+        c.on(H, [(x, y), (x + 1, y + 1), (x + 2, y)])
+    # claws on the feet
+    for x in (8, 12, 16, 30, 34, 38):
+        c.shape(15, P((x, 44), (x + 1, 44), (x, 46)), hl=False, sh=False)
+    # arm hanging (viewer's left), long claws
+    c.shape(F, L([(9, 20), (5, 30), (7, 36)], 9), hl=H, sh=S)
+    for x in (3, 6, 9):
+        c.shape(15, P((x, 40), (x + 1, 40), (x, 44)), hl=False, sh=False)
     # arm raised to scratch its head (viewer's right)
-    c.shape(F, L([(38, 22), (43, 15), (38, 8)], 8), hl=H, sh=S)
-    c.px(0, (34, 6), (35, 4), (37, 3))
-    # ears
-    c.shape(F, E(11, 1, 19, 9), hl=H, sh=S)
-    c.shape(F, E(28, 1, 36, 9), hl=H, sh=S)
-    c.shape(11, E(13, 3, 17, 7), ol=None, hl=False, sh=8)
-    c.shape(11, E(30, 3, 34, 7), ol=None, hl=False, sh=8)
-    # head
-    c.shape(F, E(11, 3, 36, 25), hl=H, sh=S, t=2)
-    # muzzle
-    c.shape(11, E(17, 13, 30, 24), hl=13, sh=8)
-    c.shape(1, P((21, 14), (26, 14), (25, 17), (22, 17)), ol=None, hl=False, sh=False)
-    c.px(15, (22, 14))
-    c.ln(0, [(23, 17), (23, 20)])
-    # mouth hanging a little open
-    c.pat(20, 20, ["0     0", " 00000", "  000"])
-    c.px(13, (22, 21), (23, 21), (24, 21))
-    # vague eyes: looking two ways, brows lifted
-    c.pat(15, 10, ["000", "0ff", "0f0", "000"])
-    c.pat(29, 9, ["000", "ff0", "0f0", "000"])
-    c.px(0, (18, 11), (18, 12), (32, 10), (32, 11), (28, 10), (28, 11))
-    c.ln(0, [(14, 8), (18, 6)])
-    c.ln(0, [(29, 5), (33, 7)])
+    c.shape(F, L([(39, 23), (44, 14), (37, 7)], 8), hl=H, sh=S)
+    for x, y in ((31, 3), (33, 2), (35, 1)):
+        c.shape(15, P((x, y + 2), (x + 1, y + 2), (x - 1, y - 1)), hl=False, sh=False)
+    # small round ears
+    c.shape(F, E(13, 1, 19, 7), hl=H, sh=S)
+    c.shape(F, E(28, 1, 34, 7), hl=H, sh=S)
+    c.px(2, (15, 4), (16, 4), (30, 4), (31, 4))
+    # head: small against the bulk of him
+    c.shape(F, E(14, 3, 33, 21), hl=H, sh=S, t=2)
+    # long pale muzzle
+    c.shape(11, E(18, 11, 29, 21), hl=13, sh=8)
+    c.pat(21, 12, [" 0000", " 0d00", "  00"])
+    c.ln(0, [(23, 16), (23, 16)])
+    c.ln(0, [(24, 16), (24, 16)])
+    # mouth hanging open, he has forgotten to close it
+    c.pat(22, 17, ["0000", "0330", "0330", " 00"])
+    # small vague eyes looking two ways, brows lifted
+    c.pat(15, 7, [" 00", "00f0", "0ff0", " 00"])
+    c.pat(29, 6, [" 00", "0ff0", "0f00", " 00"])
+    c.ln(0, [(14, 5), (18, 4)])
+    c.ln(0, [(29, 3), (33, 4)])
     # a thought that got away
     c.pat(1, 2, [" 000", "0   0", "   0", "  0", "  0", "", "  0"])
+
+

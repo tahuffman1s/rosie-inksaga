@@ -172,12 +172,14 @@ def vance(c):
     c.part(11, [E(4, 26, 12, 32)], lo=7, hi=15)
     c.part(13, [E(7, 27, 11, 31)], lo=10)
     # pistol arm
-    c.part(5, [L([(32, 21), (39, 24), (40, 18)], 4)], lo=3, hi=9)
-    c.part(15, [R(38, 17, 42, 19)], lo=11, sh=0)
-    c.part(8, [P((38, 16), (38, 7), (41, 7), (41, 12), (44, 14), (43, 17))], lo=5, hi=12)
-    c.px(0, (39, 7), (40, 7)); c.part(13, [E(39, 13, 43, 17)], lo=10)
-    for (x, y, r) in ((40, 3, 2), (36, 1, 1)):
-        c.part(15, [E(x - r, y - r, x + r, y + r)], lo=12, ol=7)
+    # (levelled at hip height, well below the plume: a flintlock in clear profile)
+    c.part(5, [L([(32, 21), (36, 26), (38, 27)], 4)], lo=3, hi=9)
+    c.part(3, [P((37, 25), (42, 25), (41, 32), (37, 32))], hi=6, lo=1)   # curved grip
+    c.part(6, [R(38, 21, 47, 24)], lo=3, hi=12)                       # long heavy barrel
+    c.fill(13, R(38, 25, 43, 25)); c.px(0, (47, 22), (47, 23))         # brass under the barrel
+    c.part(12, [P((39, 20), (41, 17), (42, 20))], sh=0, hl=0)          # the cock
+    c.part(15, [R(34, 24, 36, 27)], lo=11, sh=0)                      # cuff and fist
+    c.part(13, [E(36, 25, 40, 29)], lo=10)
     # hair
     for (x, y, r) in ((15, 17, 3), (14, 22, 3), (32, 17, 3), (33, 22, 3), (13, 26, 2), (34, 26, 2)):
         c.part(3, [E(x - r, y - r, x + r, y + r)], hi=7, lo=2)

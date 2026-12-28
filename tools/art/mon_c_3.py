@@ -285,46 +285,56 @@ def last_line(s):
 @sprite("mon.unwritten_beast", 48)
 def unwritten_beast(s):
     c = 23.5
-    body = E(c, 30, 15, 11)
+    # only its edge has been sketched, in dots: a hulking, horned, hump-backed brute.
+    # What has been written in ink is the part that hurts: eyes, jaws, claws.
+    body = E(c, 27, 19, 12) | E(c, 20, 15, 10)
     legs = set()
-    for x in (10, 18, 28, 36):
-        legs |= R(x - 3, 34, x + 3, 45) | R(x - 4, 43, x + 4, 45)
-    head = E(c, 16, 11, 10) | P([(13, 10), (10, 1), (19, 7)]) | P([(34, 10), (37, 1), (28, 7)])
-    tail = L([(37, 28), (44, 22), (45, 12)], 4, 2, sm=2)
-    mane = set()
-    for i in range(9):
-        a = math.pi * (0.95 + i * 0.137)
-        mane |= P([(c + math.cos(a) * 10, 17 + math.sin(a) * 9), (c + math.cos(a + .15) * 10, 17 + math.sin(a + .15) * 9), (c + math.cos(a + .07) * 15, 17 + math.sin(a + .07) * 14)])
-    allm = (body | legs | head | tail) & R(2, 2, 45, 45)
+    for x in (10, 37):
+        legs |= R(x - 5, 30, x + 5, 44) | P([(x - 7, 45), (x - 5, 41), (x + 5, 41), (x + 7, 45)])
+    for x in (19, 28):
+        legs |= R(x - 3, 36, x + 3, 44)
+    head = P([(11, 15), (36, 15), (40, 23), (33, 35), (14, 35), (7, 23)])
+    horns = L([(12, 16), (5, 11), (4, 2)], 5, 1, sm=2) | L([(35, 16), (42, 11), (43, 2)], 5, 1, sm=2)
+    spines = set()
+    for x in (15, 20, 25, 30):
+        spines |= P([(x, 12), (x + 3, 12), (x + 1.5, 5 if x in (20, 25) else 7)])
+    allm = (body | legs | head | horns | spines) & R(1, 1, 46, 45)
     s.put(allm, "f", o=None)
+
     def dotted(mask, c0="0"):
         ring = grow(mask, 2) - mask
         for x, y in ring:
             if ((x // 2) + (y // 2)) % 2 == 0 and 0 <= x < 48 and 0 <= y < 48:
                 s.set(x, y, col(c0))
     dotted(allm)
-    for x, y in edge(head) & body:                                  # jaw line over the chest, dotted
-        if (x + y) % 3 == 0:
+    for x, y in edge(head) | (edge(horns) & (head | body)):          # the head over the chest, dotted
+        if (x + y) % 3 == 0 and (x, y) in allm and 2 < y:
             s.set(x, y, col("5"))
-    for x in (14, 23, 32):
-        for y in range(36, 45, 2):
+    for x in (14, 33):                                              # where the legs part
+        for y in range(37, 45, 2):
             s.px(x, y, "7")
-    # what is written of it: eyes, nose, teeth
-    for ex in (18, 29):
-        s.put(E(ex, 14, 2.6, 2.2), "f", o="0"); s.put(R(ex - .5, 13.5, ex + .5, 14.5), "0", o=None)
-    s.ln([(15, 10), (20, 11)], "0"); s.ln([(32, 10), (27, 11)], "0")
-    s.put(P([(22, 18), (25, 18), (23.5, 20)]), "0", o="0")
-    mouth = P([(16, 22), (31, 22), (28, 26), (19, 26)])
+    # eyes: narrow and slanted, solid ink with a cold white point
+    for a in (-1, 1):
+        ex = c + a * 7
+        s.put(P([(ex - a * 4, 19), (ex + a * 3, 22), (ex + a * 3, 23), (ex - a * 2, 22)]), "0", o=None)
+        s.ln([(ex - a * 6, 16), (ex + a * 4, 20)], "0")              # the brow
+    s.pxs([(21, 25), (26, 25)], "0"); s.pxs([(21, 26), (26, 26)], "0")   # nostrils
+    # jaws: wide open, crowded with teeth
+    mouth = P([(12, 27), (35, 27), (32, 34), (15, 34)])
     s.put(mouth, "0", o="0")
-    for x in (17, 20, 24, 27):
-        s.put(P([(x, 22), (x + 2, 22), (x + 1, 25)]), "f", o=None)
+    for i, x in enumerate(range(13, 34, 3)):
+        long = i in (1, 5)
+        s.put(P([(x, 27), (x + 2, 27), (x + 1, 32 if long else 30)]), "f", o=None)
+    for x in range(17, 31, 3):
+        s.put(P([(x, 34), (x + 2, 34), (x + 1, 31)]), "f", o=None)
+    # claws
+    for x in (10, 37):
+        for d in (-5, -1, 3):
+            s.put(P([(x + d, 44), (x + d + 2, 44), (x + d + 1, 47)]), "0", o=None)
+    for x in (19, 28):
+        s.pxs([(x - 2, 45), (x, 45), (x + 2, 45), (x - 2, 46), (x, 46), (x + 2, 46)], "0")
     # a note where the rest should be
-    s.scr(15, 22, 30, "7", 1); s.scr(24, 31, 30, "7", 2); s.scr(17, 28, 32, "9", 3)
-    for x in (4, 41):
-        for d in (-2, 0, 2):
-            pass
-    for x in (10, 18, 28, 36):
-        s.pxs([(x - 2, 46), (x, 46), (x + 2, 46)], "0")
+    s.scr(17, 30, 37, "7", 1); s.scr(19, 28, 39, "9", 3)
 
 
 VAEL_HEAD = [

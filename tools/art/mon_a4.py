@@ -4,44 +4,44 @@ from mon_a import mon, E, R, P, L, U
 
 @mon("faded_warden", 32)
 def faded_warden(c):
-    F, H, S = 8, 11, 5
-    SK, SKH, SKS = 12, 14, 9
-    # long bow (viewer's left), held upright
-    c.shape(6, L([(6, 1), (3, 7), (2, 15), (3, 23), (6, 29)], 2), hl=9, sh=3)
-    c.ln(0, [(7, 2), (7, 28)])
+    F, H, S = 5, 8, 3
+    SK, SKH, SKS = 13, 15, 10
+    # long bow (viewer's left), held upright, strung
+    c.shape(5, L([(7, 1), (3, 6), (1, 15), (3, 25), (7, 30)], 2), hl=8, sh=3)
+    c.ln(0, [(8, 2), (8, 29)])
     # legs
-    c.shape(6, R(12, 22, 14, 28), hl=9, sh=3)
-    c.shape(6, R(17, 22, 19, 28), hl=9, sh=3)
-    c.shape(3, P((10, 30), (11, 27), (14, 27), (14, 30)), hl=6)
-    c.shape(3, P((17, 30), (17, 27), (20, 27), (22, 30)), hl=6)
-    # hair falling behind the shoulders
-    c.shape(14, P((10, 4), (21, 4), (23, 15), (20, 13), (11, 13), (8, 15)), hl=15, sh=10)
-    # bare arms: the script on them rubbed out
-    c.shape(SK, L([(11, 13), (8, 16), (5, 15)], 3), hl=SKH, sh=SKS)
-    c.shape(SK, L([(20, 13), (23, 17), (24, 22)], 3), hl=SKH, sh=SKS)
-    c.on(8, [(9, 15), (7, 15), (22, 16), (23, 19), (24, 21)])
-    c.on(10, [(8, 15), (23, 18), (23, 20)])
-    # tunic
-    c.shape(F, P((11, 11), (20, 11), (21, 20), (23, 25), (16, 23), (8, 25), (10, 20)), hl=H, sh=S, t=2)
-    c.lnon(S, [(12, 13), (19, 19)])
-    c.shape(3, R(11, 19, 20, 20), ol=None, hl=False, sh=False)
-    c.px(13, (15, 19), (16, 19), (15, 20), (16, 20))
-    # quiver
-    c.shape(5, P((21, 11), (23, 5), (26, 6), (24, 12)), hl=8, sh=3)
-    c.ln(0, [(24, 5), (25, 2)])
-    c.ln(0, [(26, 6), (28, 3)])
-    # pointed ears
-    c.shape(SK, P((11, 6), (5, 3), (11, 10)), hl=SKH, sh=SKS)
-    c.shape(SK, P((20, 6), (26, 3), (20, 10)), hl=SKH, sh=SKS)
-    # face, smudged away
-    c.shape(SK, U(E(10, 2, 21, 11), P((11, 8), (20, 8), (16, 14), (15, 14))), hl=SKH, sh=SKS)
-    c.on(9, [(12, 7), (13, 7), (14, 8), (17, 7), (18, 8), (19, 8), (14, 11), (15, 11), (16, 11), (17, 12)])
-    c.on(10, [(15, 8), (13, 8), (18, 9), (15, 9)])
-    # hair parted, a circlet
-    c.shape(14, P((10, 6), (11, 2), (15, 0), (16, 0), (20, 2), (21, 6), (16, 3), (15, 3)), hl=15, sh=10)
-    c.px(0, (15, 4), (16, 4))
+    c.shape(9, R(13, 23, 15, 28), hl=12, sh=6)
+    c.shape(9, R(18, 23, 20, 28), hl=12, sh=6)
+    c.shape(3, P((11, 30), (12, 27), (15, 27), (15, 30)), hl=6)
+    c.shape(3, P((18, 30), (18, 27), (21, 27), (23, 30)), hl=6)
+    # long white hair falling behind the shoulders
+    c.shape(14, P((11, 4), (22, 4), (25, 18), (21, 14), (12, 14), (8, 18)), hl=15, sh=10)
+    # quiver over the shoulder, pale fletchings
+    c.shape(4, P((23, 14), (26, 8), (29, 9), (26, 15)), hl=7, sh=2)
+    c.shape(9, P((27, 7), (28, 5), (29, 7)), hl=False, sh=False)
+    # bare arms: a few strokes of the old script left, the rest rubbed to a grey smear
+    c.shape(SK, L([(12, 14), (8, 17), (4, 15)], 4), hl=SKH, sh=SKS)
+    c.shape(SK, L([(21, 14), (24, 18), (24, 23)], 4), hl=SKH, sh=SKS)
+    c.on(2, [(11, 15), (10, 17), (22, 15), (24, 17)])
+    c.on(9, [(9, 16), (8, 17), (7, 16), (6, 16), (23, 18), (24, 19), (23, 20), (24, 21)])
+    c.on(11, [(5, 15), (24, 22)])
+    # dark tunic, belted, a quiver strap across it
+    c.shape(F, P((12, 12), (21, 12), (22, 20), (24, 26), (17, 24), (9, 26), (11, 20)), hl=H, sh=S, t=2)
+    c.lnon(11, [(20, 13), (13, 19)])
+    c.shape(1, R(12, 20, 21, 20), ol=None, hl=False, sh=False)
+    c.px(13, (16, 20), (17, 20))
+    # long pointed ears
+    c.shape(SK, P((12, 6), (5, 2), (12, 10)), hl=SKH, sh=SKS)
+    c.shape(SK, P((21, 6), (28, 2), (21, 10)), hl=SKH, sh=SKS)
+    # narrow face, the features worn faint
+    c.shape(SK, U(E(11, 2, 22, 11), P((12, 8), (21, 8), (17, 14), (16, 14))), hl=SKH, sh=SKS)
+    c.on(7, [(13, 8), (14, 8), (19, 8), (20, 8)])
+    c.on(10, [(14, 9), (19, 9), (16, 11), (17, 11)])
+    # hair parted, a dark circlet
+    c.shape(14, P((11, 6), (12, 2), (16, 0), (17, 0), (21, 2), (22, 6), (17, 3), (16, 3)), hl=15, sh=10)
+    c.px(0, (16, 4), (17, 4))
     # drifting flecks
-    for x, y in ((28, 12), (27, 27)):
+    for x, y in ((29, 14), (28, 27)):
         c.px(9, (x, y))
         c.px(0, (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
 
@@ -107,77 +107,80 @@ def briar_mother(c):
 @mon("memory_eater", 32)
 def memory_eater(c):
     F, H, S = 6, 9, 3
-    # hunched body
-    c.shape(F, U(E(10, 9, 29, 28), E(8, 16, 22, 29)), hl=H, sh=S, t=2)
-    # jars of taken memories on its back
-    for x, y in ((16, 0), (24, 4)):
-        c.shape(15, U(E(x, y + 3, x + 6, y + 11), R(x + 2, y + 1, x + 4, y + 3)), hl=False, sh=11)
-        c.shape(7, R(x + 1, y, x + 5, y + 1), hl=10, sh=4)
-        c.px(11, (x + 2, y + 6), (x + 4, y + 6), (x + 3, y + 8))
-        c.px(0, (x + 3, y + 6), (x + 3, y + 7))
-    # straps
-    c.lnon(1, [(17, 14), (26, 23)])
-    c.lnon(1, [(26, 15), (16, 25)])
-    # feet
-    c.shape(F, P((9, 31), (11, 27), (16, 27), (17, 31)), hl=H, sh=S)
-    c.shape(F, P((20, 31), (21, 27), (26, 27), (28, 31)), hl=H, sh=S)
-    c.px(0, (11, 31), (14, 31), (22, 31), (25, 31))
-    # dangling clawed arm
-    c.shape(F, L([(13, 17), (10, 22), (11, 26)], 3), hl=H, sh=S)
-    c.ln(0, [(10, 27), (9, 30)])
-    c.ln(0, [(12, 27), (12, 30)])
-    c.px(13, (10, 28), (12, 28))
-    # head with a long drooping snout
-    snout = L([(9, 10), (5, 14), (3, 20), (3, 25)], 4)
-    c.shape(F, U(E(6, 5, 17, 15), snout), hl=H, sh=S)
-    c.shape(1, E(2, 25, 5, 27), hl=False, sh=False)
-    c.lnon(S, [(6, 16), (8, 17)])
-    c.lnon(S, [(5, 19), (7, 20)])
-    # ears
-    c.shape(F, P((9, 6), (7, 1), (12, 4)), hl=H, sh=S)
-    c.shape(F, P((14, 4), (18, 2), (17, 8)), hl=H, sh=S)
-    # small sad eyes
-    c.pat(9, 9, ["00", "f0"])
-    c.pat(14, 9, ["00", "f0"])
-    c.px(0, (8, 8), (16, 8))
-    # a wisp of memory drawn up the snout
-    c.px(15, (1, 29), (0, 30))
-    c.px(0, (1, 30), (2, 29), (0, 31), (4, 29), (5, 30))
-    c.px(15, (4, 30))
+    # hind leg
+    c.shape(F, P((20, 31), (21, 25), (28, 25), (30, 31)), hl=H, sh=S)
+    c.px(15, (21, 30), (24, 30), (27, 30))
+    # hunched body, the back arched high
+    c.shape(F, E(9, 9, 31, 29), hl=H, sh=S, t=2)
+    c.on(S, [(22, 20), (23, 21), (24, 20), (26, 24), (27, 25), (18, 25), (19, 26)])
+    # three stoppered jars of taken memories, strapped along the hump
+    for x, y in ((10, 4), (17, 0), (24, 4)):
+        c.shape(15, U(E(x, y + 3, x + 6, y + 10), R(x + 2, y + 2, x + 4, y + 3)), hl=False, sh=11)
+        c.shape(4, R(x + 1, y, x + 5, y + 1), hl=7, sh=2)
+        c.px(7, (x + 2, y + 6), (x + 4, y + 7), (x + 3, y + 8))
+        c.px(0, (x + 3, y + 6))
+    c.lnon(1, [(9, 16), (16, 14), (25, 14), (31, 17)])
+    c.lnon(1, [(13, 12), (13, 15)])
+    c.lnon(1, [(20, 11), (20, 14)])
+    c.lnon(1, [(27, 12), (27, 15)])
+    # front leg, long digging claws
+    c.shape(F, L([(13, 21), (12, 27)], 4), hl=H, sh=S)
+    for x in (10, 12, 14):
+        c.shape(15, P((x, 28), (x + 1, 28), (x - 1, 31)), hl=False, sh=False)
+    # low head and a long straight snout, tapering to a point
+    c.shape(F, U(E(5, 12, 14, 21), P((6, 15), (10, 20), (1, 29), (0, 29), (0, 26))), hl=H, sh=S)
+    c.px(0, (1, 27))
+    c.lnon(S, [(5, 21), (7, 22)])
+    c.lnon(S, [(3, 23), (5, 24)])
+    # a small round ear, a small sad eye
+    c.shape(F, E(12, 10, 15, 13), hl=H, sh=S)
+    c.pat(8, 15, ["000", "0f0", " 0"])
+    # a white thread of memory being drawn up into the snout
+    c.px(15, (2, 30), (3, 31), (5, 30))
+    c.px(0, (2, 31), (4, 31), (4, 30), (6, 30), (5, 31))
 
 
 @mon("thorn_knight", 32)
 def thorn_knight(c):
-    F, H, S = 5, 8, 2
-    # legs: rooted greaves
+    F, H, S = 7, 10, 4
+    T = 14                                   # the pale thorns
+
+    def thorn(a, b, t):
+        c.shape(T, P(a, b, t), hl=15, sh=10)
+    # legs: rooted greaves, a thorn at each knee
     c.shape(F, R(11, 22, 14, 29), hl=H, sh=S)
     c.shape(F, R(17, 22, 20, 29), hl=H, sh=S)
     c.shape(F, P((7, 31), (10, 28), (14, 28), (15, 31)), hl=H, sh=S)
     c.shape(F, P((16, 31), (17, 28), (21, 28), (24, 31)), hl=H, sh=S)
-    # thornwood lance (viewer's left)
-    c.shape(8, P((3, 26), (5, 26), (5, 5), (4, 0), (3, 5)), hl=11, sh=4)
-    for a, b in (((3, 8), (1, 6)), ((5, 11), (7, 9)), ((3, 15), (1, 13)), ((5, 19), (7, 17))):
-        c.ln(0, [a, b])
-    # round shield: a slice of trunk (viewer's right)
-    c.shape(12, E(19, 13, 30, 25), hl=14, sh=8, t=2)
-    c.shape(12, E(22, 16, 27, 22), ol=6, hl=False, sh=False)
+    thorn((11, 24), (11, 26), (8, 22))
+    thorn((20, 24), (20, 26), (23, 22))
+    # thornwood lance (viewer's left): a straight bough bristling with thorns
+    c.shape(F, P((3, 27), (5, 27), (5, 5), (4, 0), (3, 5)), hl=H, sh=S)
+    for a, b, t in (((3, 9), (3, 7), (0, 5)), ((5, 12), (5, 10), (8, 8)), ((3, 16), (3, 14), (0, 12)),
+                    ((5, 24), (5, 22), (8, 20))):
+        thorn(a, b, t)
+    # round shield: a slice of trunk, ringed, thorns round the rim (viewer's right)
+    for a, b, t in (((28, 15), (30, 17), (31, 13)), ((29, 21), (29, 23), (31, 24)),
+                    ((24, 25), (26, 25), (26, 28)), ((21, 13), (23, 13), (21, 10))):
+        thorn(a, b, t)
+    c.shape(11, E(19, 13, 30, 25), hl=13, sh=8, t=2)
+    c.shape(11, E(22, 16, 27, 22), ol=5, hl=False, sh=False)
     c.px(5, (24, 19), (25, 19))
-    for a, b, t in (((29, 16), (30, 18), (31, 15)), ((19, 15), (21, 13), (18, 12)), ((27, 24), (29, 23), (30, 26))):
-        c.shape(13, P(a, b, t), hl=False, sh=False)
-    # arms
+    # arm
     c.shape(F, L([(10, 13), (6, 16), (5, 19)], 4), hl=H, sh=S)
     c.shape(F, E(2, 18, 7, 22), hl=H, sh=S)
-    # cuirass with grain
+    # cuirass: bark with grain, a briar wound across it
     c.shape(F, P((9, 11), (22, 11), (21, 19), (19, 24), (12, 24), (10, 19)), hl=H, sh=S, t=2)
     c.lnon(S, [(13, 13), (14, 23)])
-    c.lnon(S, [(16, 12), (16, 23)])
-    c.lnon(H, [(18, 13), (18, 18)])
-    # thorny pauldrons
+    c.lnon(S, [(17, 12), (17, 23)])
+    c.lnon(1, [(11, 21), (20, 13)])
+    c.on(T, [(12, 19), (15, 18), (16, 15), (19, 15)])
+    # pauldrons bristling with thorns
+    for a, b, t in (((5, 10), (7, 8), (2, 5)), ((8, 8), (11, 9), (9, 3)),
+                    ((21, 9), (24, 8), (23, 3)), ((25, 8), (27, 10), (30, 5))):
+        thorn(a, b, t)
     c.shape(F, E(5, 8, 12, 14), hl=H, sh=S)
     c.shape(F, E(19, 8, 26, 14), hl=H, sh=S)
-    for a, b, t in (((6, 9), (8, 8), (4, 4)), ((9, 8), (11, 9), (11, 4)), ((20, 9), (22, 8), (20, 4)),
-                    ((23, 8), (25, 9), (27, 4))):
-        c.shape(11, P(a, b, t), hl=14, sh=7)
     # helm with a slit of light
     c.shape(F, U(E(10, 1, 21, 9), R(10, 5, 21, 11)), hl=H, sh=S, t=2)
     c.shape(0, R(11, 6, 20, 7), ol=None, hl=False, sh=False)
@@ -185,8 +188,10 @@ def thorn_knight(c):
     c.ln(0, [(15, 7), (15, 10)])
     c.ln(0, [(16, 7), (16, 10)])
     c.px(0, (12, 9), (13, 9), (18, 9), (19, 9))
-    # a single thorn-spray crest
-    c.shape(11, P((14, 2), (15, 0), (17, 0), (17, 2)), hl=14, sh=7)
+    # a crown of thorns for a crest
+    thorn((12, 2), (14, 1), (12, -3))
+    thorn((15, 1), (16, 1), (16, -4))
+    thorn((17, 1), (19, 2), (19, -3))
 
 
 def jar(c, x, y, big=False):

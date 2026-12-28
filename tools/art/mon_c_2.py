@@ -217,38 +217,38 @@ def ghost_courtier(s):
 
 @sprite("mon.lost_name", 32)
 def lost_name(s):
-    # a name-strip adrift, its ends curling
-    strip = P([(2, 6), (9, 4), (16, 5), (23, 4), (29, 6), (30, 25), (23, 23), (16, 24), (9, 23), (1, 25)])
-    s.put(strip, "e", "f", "b", k=1)
-    s.put(P([(1, 25), (4, 24), (3, 29)]), "b", "d", "8"); s.put(P([(30, 25), (27, 24), (28, 29)]), "9", "b", "7")
-    # the word, in heavy letters nobody can read any more
+    # the word itself, adrift: four heavy letters nobody can read any more, grown together
     INK = "1"
-    def word(y0, y1):
-        h = y1 - y0
-        s.ln([(4, y0), (4, y1)], INK, 2); s.ln([(4, y0), (7, y0 + h * .4), (5, y0 + h * .7)], INK)
-        s.ln([(9, y0), (9, y1), (12, y1)], INK, 2); s.ln([(12, y0), (12, y0 + h * .5)], INK)
-        s.ln([(15, y0), (15, y1)], INK, 2); s.ln([(14, y0), (18, y0)], INK); s.ln([(18, y0 + h * .4), (18, y1)], INK)
-        s.ln([(20, y0), (23, y0), (20, y1), (23, y1)], INK, 1.6)
-        s.ln([(26, y0), (26, y1)], INK, 2); s.ln([(26, y0 + h * .6), (28, y0 + h * .2)], INK)
-    word(7, 12)
-    for x0, x1 in ((4, 7), (9, 13), (15, 18), (20, 23), (26, 28)):  # only the feet of the letters below
-        s.ln([(x0, 21), (x1, 21)], INK); s.ln([(x0, 19), (x0, 21)], INK)
-    # it has split along its middle into a mouth
-    for x in range(2, 30):
-        ph = (x - 2) % 4
-        up = 14 + (0, 1, 2, 1)[ph]
-        dn = 18 - (2, 1, 0, 1)[ph]
-        for y in range(up, dn + 1):
-            s.set(x, y, 0)
-        s.set(x, up - 1, 15); s.set(x, dn + 1, 15)
-    s.ln([(2, 14), (2, 18)], "0"); s.ln([(29, 14), (29, 18)], "0")
-    s.pxs([(8, 16), (16, 16), (24, 16)], "5")
+    glyphs = [
+        [[(2, 5), (2, 26)], [(2, 5), (7, 8), (3, 12)], [(2, 26), (6, 24)]],
+        [[(10, 6), (10, 26), (14, 26)], [(14, 5), (14, 10)]],
+        [[(17, 5), (22, 5)], [(19, 5), (19, 26)], [(22, 20), (22, 26)], [(17, 26), (19, 26)]],
+        [[(25, 5), (30, 5), (25, 26), (30, 26)]],
+    ]
+    word = set()
+    for g in glyphs:
+        for stroke in g:
+            word |= L(stroke, 2.2)
+    word &= R(1, 4, 30, 27)
+    s.put(word, INK, None, None, o=None)
+    # half rubbed away: pale scuffs through the strokes, a smear dragged off to one side
+    for y, x0, x1 in ((8, 9, 22), (23, 4, 20)):
+        for x in range(x0, x1):
+            if (x, y) in word and x % 3:
+                s.px(x, y, "9")
+    # it has split across its middle into a mouth full of teeth
+    mouth = P([(2, 16), (5, 13), (26, 13), (29, 16), (26, 19), (5, 19)])
+    s.put(grow(mouth), "f", o="0")
+    s.put(mouth, "0", o=None)
+    for x in range(5, 26, 4):
+        s.put(P([(x, 13), (x + 2, 13), (x + 1, 15)]), "f", o=None)
+    for x in range(7, 24, 4):
+        s.put(P([(x, 19), (x + 2, 19), (x + 1, 17)]), "f", o=None)
     # the dots of two letters are its eyes
-    s.put(E(7.5, 1.8, 2, 1.8), "f", o="0"); s.put(E(22.5, 1.8, 2, 1.8), "f", o="0"); s.pxs([(8, 2), (22, 2)], "0")
+    s.put(E(7.5, 1.8, 2.4, 1.8), "f", o="0"); s.put(E(23.5, 1.8, 2.4, 1.8), "f", o="0"); s.pxs([(8, 2), (23, 2)], "0")
     # ink runs from it
-    for x, l in ((6, 3), (13, 4), (19, 2), (25, 3)):
-        y0 = max(y for xx, y in strip if xx == x) + 2
-        s.ln([(x, y0), (x, y0 + l)], "1"); s.px(x, y0 + l + 1, "0")
+    for x, l in ((3, 3), (12, 2), (19, 3), (27, 2)):
+        s.ln([(x, 28), (x, 28 + l)], "1"); s.px(x, 29 + l, "0")
 
 
 @sprite("mon.erased_thing", 32)

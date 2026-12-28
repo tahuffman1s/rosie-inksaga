@@ -52,18 +52,22 @@ def toad_knight(s):
     s.put(E(15.5, 22, 10.5, 7.5), "8", "b", "5", k=2)                # body
     s.put(E(15.5, 24, 7, 5), "d", "f", "a")                          # pale belly
     s.pxs([(11, 23), (14, 26), (19, 24), (17, 22)], "a")
-    s.put(E(15.5, 13.5, 10, 6), "8", "b", "5")                       # wide head
-    s.ln([(7, 16), (11, 18), (20, 18), (24, 16)], "0")               # grim mouth
-    s.pxs([(13, 14), (18, 14)], "3")
-    helm = (E(15.5, 8, 6, 6.5) & R(0, 0, 31, 8)) | R(14, 8, 17, 11)
-    s.put(helm, "c", "f", "8", k=1)
-    s.put(E(8, 10, 3.6, 3.6), "8", "b", "5", m2=True)                # bulging eyes, either side of the helm
-    s.put(E(8, 10, 2.2, 2.2), "f", o="0", m2=True)
-    s.pxs([(8, 10), (9, 10)], "0", m2=True)
-    s.put(P([(15, 1), (16, 1), (18, 0), (20, 2), (17, 3)]), "5", "8", o="0")   # crest
-    s.put(R(15, 1, 16, 2), "5", o="0")
-    s.put(E(5, 21, 3.5, 4.5), "c", "f", "8")                         # little round shield
-    s.px(5, 21, "3"); s.pxs([(4, 20), (6, 22), (4, 22), (6, 20)], "8")
+    s.put(E(15.5, 14, 10.5, 6), "8", "b", "5")                       # wide head
+    s.ln([(7, 17), (11, 19), (20, 19), (24, 17)], "0")               # grim mouth
+    # a proper steel helmet: a broad dome pulled down over the whole head, a riveted
+    # brim, a nasal bar, and two holes cut for the eyes to bulge through
+    s.put(P([(14, 2), (17, 2), (19, 0), (22, 1), (20, 4), (17, 5), (14, 5)]), "4", "7", "2", o="0")   # crest
+    dome = E(15.5, 11, 11, 9) & R(0, 0, 31, 11)
+    s.put(dome, "c", "f", "8", k=2)
+    s.ln([(15, 3), (15, 10)], "f"); s.ln([(16, 3), (16, 10)], "8")    # the ridge
+    s.put(R(3, 12, 28, 13), "a", "d", "6", o="0")                    # brim
+    s.pxs([(5, 12), (9, 12), (13, 12), (18, 12), (22, 12), (26, 12)], "3")
+    s.put(R(14, 14, 17, 17), "c", "f", "8", o="0")                   # nasal
+    s.put(E(8, 8, 3.6, 3.6), "8", "b", "5", m2=True)                 # bulging eyes
+    s.put(E(8, 8, 2.2, 2.2), "f", o="0", m2=True)
+    s.pxs([(8, 8), (9, 8)], "0", m2=True)
+    s.put(E(5, 22, 3.5, 4.5), "c", "f", "8")                         # little round shield
+    s.px(5, 22, "3"); s.pxs([(4, 21), (6, 23), (4, 23), (6, 21)], "8")
     s.put(E(25.5, 20, 2.3, 2.3), "8", "b", "5")                      # hand on the lance
 
 
@@ -139,25 +143,26 @@ def ghost_scribe(s):
 @sprite("mon.regret", 32)
 def regret(s):
     c = 15.5
-    body = P([(9, 18), (22, 18), (28, 30), (3, 30)])
+    body = P([(9, 19), (22, 19), (28, 30), (3, 30)])
     s.put(body, "5", "8", "3", k=2)                                  # slumped on its knees
-    s.ln([(15, 25), (15, 29)], "3"); s.ln([(16, 25), (16, 29)], "8")
-    s.put(E(c, 10, 7, 7.5), "c", "e", "9", k=2)                      # bowed grey head
-    hair = (E(c, 8, 8, 7) - E(c, 15, 9, 8)) | L([(8, 8), (7, 14), (8, 18)], 2.4) | L([(23, 8), (24, 14), (23, 18)], 2.4)
+    s.ln([(15, 26), (15, 29)], "3"); s.ln([(16, 26), (16, 29)], "8")
+    s.put(E(c, 11, 7, 7.5), "b", "d", "8", k=2)                      # bowed grey head
+    hair = (E(c, 9, 8, 7) - E(c, 15, 9, 8.5)) | L([(8, 9), (7, 15), (8, 19)], 2.4) | L([(23, 9), (24, 15), (23, 19)], 2.4)
     s.put(hair, "3", "5", "1")                                       # lank dark hair
-    s.pxs([(12, 3), (16, 2), (19, 4)], "7")
+    s.pxs([(12, 4), (16, 3), (19, 5)], "7")
+    s.ln([(13, 17), (14, 16), (17, 16), (18, 17)], "0")               # a mouth turned down, under the hands
     for a in (-1, 1):                                               # bare forearms up to the face
-        s.put(L([(c + a * 9.5, 26), (c + a * 9, 21), (c + a * 3.5, 15)], 3.6), "d", "f", "a")
-        s.put(L([(c + a * 10, 27), (c + a * 10, 23)], 5), "5", "8", "3")     # sleeve fallen back to the elbow
-    hands = R(10, 8, 21, 15)
-    s.put(hands, "f", "f", "d")
-    for x in (11, 13, 18, 20):
-        s.ln([(x, 8), (x, 12)], "6")
-    s.ln([(15, 8), (15, 14)], "2"); s.ln([(16, 8), (16, 14)], "2")    # the dark between the two hands
-    s.pxs([(10, 7), (12, 7), (14, 7), (17, 7), (19, 7), (21, 7)], "0")
-    s.pxs([(10, 8), (21, 8), (14, 8), (17, 8)], "0")                  # fingertips of unequal length
-    s.ln([(13, 18), (14, 17), (17, 17), (18, 18)], "0")               # a mouth turned down
-    for x, y in ((12, 17), (20, 18), (11, 21)):                      # tears
+        s.put(L([(c + a * 9.5, 27), (c + a * 9, 22), (c + a * 4.5, 16)], 3.6), "d", "f", "a")
+        s.put(L([(c + a * 10, 28), (c + a * 10, 24)], 5), "5", "8", "3")     # sleeve fallen back to the elbow
+    # two hands pressed over the eyes: separate pale ovals, smaller than the face, so the
+    # brow shows above them and the mouth below (hands, not a visor)
+    for a in (-1, 1):
+        s.put(E(c + a * 3.4, 12.5, 2.7, 3.7), "f", "f", "c")
+        for fx in (2.4, 4.4):                                       # the fingers, parted
+            x = int(round(c + a * fx))
+            s.ln([(x, 9), (x, 11)], "6")
+        s.px(int(round(c + a * 1.2)), 15, "c")                       # heel of the thumb
+    for x, y in ((11, 17), (20, 18), (12, 21)):                      # tears
         s.px(x, y, "f"); s.px(x, y + 1, "f"); s.px(x, y + 2, "0")
     s.ln([(2, 31), (29, 31)], "9")
 
@@ -206,7 +211,7 @@ def hydra(s):
                 s.px(x, y, "8")
     for pts, (hx, hy), a in necks:
         if a == 0:
-            s.put(E(hx, hy, 7, 6.5), "7", "a", "4", k=2)
+            s.put(E(hx, hy, 7, 6.5), "a", "d", "6", k=2)
             s.put(P([(18, 10), (29, 10), (27, 16), (20, 16)]), "0", o="0")       # open mouth
             for x in (19, 22, 25, 27):
                 s.put(P([(x, 10), (x + 1, 10), (x + .5, 13)]), "f", o=None)
@@ -216,15 +221,25 @@ def hydra(s):
             s.pxs([(22, 8), (25, 8)], "2")
             s.put(P([(17, 3), (15, 0), (20, 2)]), "c", o="0"); s.put(P([(30, 3), (32, 0), (27, 2)]), "c", o="0")
         else:
-            hx, hy = int(hx), int(hy)
-            s.put(E(hx + .5, hy, 6, 5), "7", "a", "4", k=2)
-            s.put(P([(hx - 4, hy + 1), (hx + 5, hy + 1), (hx + 3, hy + 5), (hx - 2, hy + 5)]), "0", o="0")
-            for x in (-3, 0, 3):
-                s.put(P([(hx + x, hy + 1), (hx + x + 1, hy + 1), (hx + x + .5, hy + 3)]), "f", o=None)
-            for ex in (hx - 3, hx + 3):
-                s.put(R(ex, hy - 3, ex + 1, hy - 2), "f", o="0")
-            s.pxs([(hx - 2 + (a > 0), hy - 2), (hx + 3 + (a > 0), hy - 2)], "0")
-            s.ln([(hx - 4, hy - 5), (hx - 1, hy - 4)], "0"); s.ln([(hx + 5, hy - 5), (hx + 2, hy - 4)], "0")
+            # side heads: serpent heads in profile, turned outward, jaws agape
+            ax, ay = (11, 15) if a < 0 else (36, 18)
+
+            def T(pts):
+                return [(ax - a * x, ay + y) for x, y in pts]     # a=-1: as drawn (faces left)
+            s.put(P(T([(0, -3), (-9, -3), (-9, 4), (-1, 3)])), "1", o=None)                # the dark of the gape
+            s.put(P(T([(3, 1), (4, -5), (1, -9), (-4, -9), (-8, -7), (-11, -4), (-10, -3), (-3, -2), (0, 1)])),
+                  "a", "d", "6", k=2 if a < 0 else 1)                                      # skull and upper jaw
+            s.put(P(T([(2, 1), (-2, 1), (-8, 4), (-9, 5), (-4, 6), (2, 4)])), "9", "c", "5")   # lower jaw
+            for fx, fl in ((-9, 4), (-6, 3)):
+                s.put(P(T([(fx, -3), (fx + 1, -3), (fx + .5, -3 + fl)])), "f", o=None)       # fangs
+            s.put(P(T([(-6, 4), (-5, 4), (-5.5, 2)])), "f", o=None)
+            s.put(P(T([(-4, -7), (-1, -6), (-1, -5), (-3, -5)])), "f", o="0")              # a slit eye under a brow
+            (ex, ey), = T([(-2, -6)])
+            s.px(ex, ey, "0")
+            s.ln(T([(-6, -8), (0, -5)]), "0")
+            (nx, ny), = T([(-9, -5)])
+            s.px(nx, ny, "0")
+            s.ln(T([(-4, 2), (-10, 1), (-12, -1)]), "3"); s.ln(T([(-10, 1), (-12, 2)]), "3")   # forked tongue
     for x in (3, 12, 30, 40):
         s.ln([(x, 44), (x + 4, 44)], "e")
     s.ln([(16, 42), (30, 42)], "c")

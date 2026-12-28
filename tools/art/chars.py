@@ -701,7 +701,11 @@ def corwin(f):
         c.p(11, 7, "f")
         c.h(5, 8, 2, "e")                    # thinning on top
     else:
-        c.st(5, 8, ["ffff ", "f55ff", "f5f5f", "f55ff", " fff "])
+        # profile: the body stays in view; the shield hangs on his back, seen edge-on,
+        # and the sword hilt juts forward at the hip
+        c.st(9, 8, ["fff", "f5f", "f5f", "f5f", "ff "])
+        c.p(8, 8, "3")                       # shield strap over the shoulder
+        c.p(4, 11, "4"); c.p(3, 11, "f")     # hilt and pommel
     return c, None
 
 
@@ -754,8 +758,11 @@ def elowen(f):
         c.p(8, 5, "f"); c.p(9, 5, "f")
         c.v(4, 8, 9, "f")
     else:
-        c.r(7, 8, 8, 9, "f")                 # bandaged arm
-        c.h(7, 8, 10, "e")
+        c.r(7, 8, 8, 10, "5")                # arm held forward to the bow
+        c.h(6, 7, 9, "f")                    # bandaged forearm
+        c.p(5, 9, "e")
+        c.r(10, 8, 11, 11, "3")              # quiver on her back
+        c.p(10, 7, "f"); c.p(11, 7, "f")
 
     def post(c):
         if f == "d":                         # bow in her left hand (viewer's right)
@@ -768,10 +775,13 @@ def elowen(f):
                          (1, 11), (1, 12), (2, 13)):
                 c.p(x, y, "1")
             c.p(3, 10, "e"); c.p(2, 10, "0")
-        else:                                # bow slung on her back
-            for x, y in ((12, 5), (13, 6), (14, 7), (14, 8), (14, 9),
-                         (14, 10), (14, 11), (13, 12), (12, 13)):
+        else:                                # bow held out in front: a clear D
+            for x, y in ((3, 6), (2, 6), (1, 7), (0, 8), (0, 9), (0, 10), (0, 11),
+                         (1, 12), (2, 13), (3, 13)):
                 c.p(x, y, "1")
+            for y in range(7, 13):           # the string
+                c.p(3, y, "5")
+            c.p(4, 9, "0"); c.p(3, 9, "e")
     return c, post
 
 
@@ -779,7 +789,9 @@ def brakka(f):
     c = person(f=f, build="dvarrin", skin="e", hair=("braids", "5"),
                outfit=("armour", "a", "c"), legs="6", shoes="2", belt="3")
     hx0, hx1, hy0, hy1, bx0, bx1, by0, by1 = c.geo
-    maul = ["ccccc", "c6663", "c6663", "63333"]
+    # Counter-argument: a square iron head with bright striking faces, set
+    # square on a pale wooden haft (so it reads as a hammer, not a flag)
+    maul = ["  b  ", "c999c", "94443", "42222"]
     if f == "d":
         c.h(3, 12, 5, "5")                   # brow band with a stud
         c.p(7, 5, "f"); c.p(8, 5, "f")
@@ -797,20 +809,20 @@ def brakka(f):
         c.h(7, 8, 8, "f"); c.p(6, 8, "3"); c.p(9, 8, "3")
         c.st(10, 0, maul)                    # Counter-argument, held high
     elif f == "u":
-        c.st(10, 0, maul)
+        c.st(1, 0, maul)
         c.h(3, 12, 5, "3")
     else:
         c.h(3, 11, 5, "5")
         c.st(8, 0, maul)
 
     def post(c):
-        if f in ("d", "u"):
-            c.v(13, 4, 8, "2")
-            c.p(12, 5, "0"); c.p(14, 5, "0"); c.p(12, 6, "0"); c.p(14, 6, "0")
-        else:
-            c.v(10, 4, 10, "2")
-            c.p(9, 5, "0"); c.p(11, 5, "0")
-            c.p(10, 10, "e")
+        hx = {"d": 12, "u": 3, "l": 10}[f]
+        y1 = 10 if f == "l" else 9
+        c.v(hx, 4, y1, "b")
+        for y in range(4, y1 + 1):
+            c.p(hx - 1, y, "0"); c.p(hx + 1, y, "0")
+        c.p(hx, y1, "e")                     # her fist on the haft
+        c.p(hx, y1 + 1, "0")
     return c, post
 
 
@@ -915,12 +927,16 @@ def isolde(f):
     def post(c):
         # the crest is struck through with a black bar
         if f == "l":
-            c.h(6, 10, 1, "0"); c.p(6, 0, "c")
+            c.h(5, 10, 0, "e"); c.p(5, 0, "f")   # a long comb, front to back
+            c.p(4, 0, "0"); c.p(11, 0, "0")
+            c.h(5, 11, 1, "0")
+            c.p(11, 2, "e"); c.p(12, 2, "0"); c.p(11, 3, "0")
             c.v(3, 6, 14, "1")               # greatsword held point down
             c.p(3, 5, "9"); c.h(2, 4, 9, "9")
         else:
-            c.h(6, 9, 1, "0")
-            c.p(7, 0, "c"); c.p(8, 0, "c")
+            c.h(6, 9, 0, "e"); c.p(6, 0, "f")    # a broad pale comb
+            c.p(5, 0, "0"); c.p(10, 0, "0")
+            c.h(5, 10, 1, "0")
             if f == "d":
                 c.v(14, 3, 11, "b")          # greatsword, upright
                 c.p(14, 2, "f")
@@ -1309,10 +1325,24 @@ c = person(skin="e", hair=("long", "8"), outfit=("tunic", "b", "f"), legs="5", b
            sleeves="6")
 hat(c, "d", "cap", "6", "c")
 c.p(11, 0, "f"); c.p(12, 0, "f"); c.p(12, 1, "f") if False else None      # feather
-c.r(6, 10, 9, 12, "8"); c.p(6, 10, None); c.p(9, 10, None)   # lute body
-c.p(7, 11, "2"); c.p(8, 11, "2"); c.h(6, 9, 10, "8")
-c.p(10, 9, "8"); c.p(11, 8, "8"); c.p(12, 7, "8")            # lute neck
-c.p(3, 11, None); c.p(5, 11, "e")
+c.p(3, 11, None)
+# a lute held across the body: pale pear-shaped bowl low on his right, a dark
+# neck rising to the far shoulder, a bent peg head; everything ringed in black
+LUTE = [(x, 10) for x in (5, 6, 7)] + [(x, y) for y in (11, 12) for x in (4, 5, 6, 7, 8)] \
+    + [(x, 13) for x in (5, 6, 7)]
+NECK = [(9, 10), (10, 9), (11, 8), (12, 7), (13, 6)]
+for x, y in LUTE + NECK:
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        if c.get(x + dx, y + dy) is not None:
+            c.p(x + dx, y + dy, "1")
+for x, y in LUTE:
+    c.p(x, y, "f")
+for x, y in NECK:
+    c.p(x, y, "7")
+c.p(6, 11, "1"); c.p(6, 12, "1")                             # sound hole
+c.p(8, 12, "c"); c.p(7, 13, "c")
+c.p(14, 5, "7"); c.p(14, 6, "7")                             # peg head
+c.p(9, 11, "e"); c.p(11, 9, "e")                             # strumming and fretting hands
 add("char.bard.d", c)
 
 # ---- Sylvar

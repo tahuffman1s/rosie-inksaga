@@ -200,36 +200,44 @@ def ghost_knight(c):
 
 @mon("faded_soldier", 32)
 def faded_soldier(c):
-    F, H, S = 9, 12, 6
-    # legs, slumped
-    c.shape(7, R(11, 22, 14, 29), hl=10, sh=4)
-    c.shape(7, R(17, 22, 20, 29), hl=10, sh=4)
-    c.shape(4, P((9, 30), (10, 28), (14, 28), (14, 30)), hl=7)
-    c.shape(4, P((17, 30), (17, 28), (21, 28), (22, 30)), hl=7)
-    # sword hanging loose (viewer's right), point on the ground
-    c.shape(13, P((25, 20), (27, 20), (29, 29), (29, 31), (27, 29)), hl=15, sh=9)
-    c.shape(5, L([(23, 20), (28, 19)], 2), hl=8)
+    F, H, S = 8, 11, 5
+    # legs
+    c.shape(6, R(10, 23, 13, 29), hl=9, sh=3)
+    c.shape(6, R(17, 23, 20, 29), hl=9, sh=3)
+    c.shape(3, P((8, 31), (9, 28), (13, 28), (14, 31)), hl=6)
+    c.shape(3, P((16, 31), (17, 28), (21, 28), (22, 31)), hl=6)
+    # sword hanging loose from the hand (viewer's right), its point trailing on the ground
+    c.shape(14, P((24, 23), (26, 22), (31, 30), (30, 31)), hl=15, sh=10)
+    c.shape(4, L([(22, 25), (27, 21)], 2), hl=7)
     # arms hanging
-    c.shape(F, L([(10, 13), (8, 18), (8, 22)], 3), hl=H, sh=S)
-    c.shape(13, E(6, 22, 9, 25), sh=10)
-    c.shape(F, L([(21, 13), (24, 17), (25, 19)], 3), hl=H, sh=S)
-    c.shape(13, E(23, 17, 26, 20), sh=10)
-    # tabard over mail
-    c.shape(F, P((10, 11), (21, 11), (22, 24), (9, 24)), hl=H, sh=S, t=2)
-    c.shape(12, P((13, 11), (18, 11), (19, 25), (16, 27), (12, 25)), hl=14, sh=9)
-    # the device on the tabard is rubbed out
-    c.on(10, [(14, 16), (15, 17), (16, 16), (17, 18), (15, 19), (14, 20), (16, 21)])
-    c.shape(4, R(10, 20, 21, 21), ol=None, hl=False, sh=False)
-    # head: a face smudged away
-    c.shape(13, E(10, 3, 21, 14), hl=14, sh=10)
-    c.on(10, [(12, 9), (13, 9), (14, 10), (17, 9), (18, 10), (19, 10), (14, 12), (15, 12), (16, 13), (17, 12)])
-    c.on(11, [(12, 10), (16, 9), (20, 11), (15, 10)])
+    c.shape(F, L([(8, 16), (6, 20), (6, 23)], 3), hl=H, sh=S)
+    c.shape(13, E(4, 23, 8, 26), sh=10)
+    c.shape(F, L([(23, 16), (25, 19), (25, 21)], 3), hl=H, sh=S)
+    c.shape(13, E(23, 20, 27, 23), sh=10)
+    # mail coat
+    c.shape(F, P((9, 14), (22, 14), (23, 25), (8, 25)), hl=H, sh=S, t=2)
+    for y in (17, 19, 21):
+        c.on(S, [(9, y), (22, y)])
+    # dark tabard; the device on it is a pale rubbed-out patch
+    c.shape(4, P((11, 14), (20, 14), (21, 26), (16, 28), (10, 26)), hl=6, sh=2)
+    c.shape(12, E(13, 17, 18, 22), ol=None, hl=False, sh=False)
+    c.on(9, [(14, 19), (16, 21), (17, 18), (15, 20)])
+    c.shape(1, R(10, 23, 21, 23), ol=None, hl=False, sh=False)
+    # pauldrons
+    c.shape(10, E(5, 13, 11, 18), hl=13, sh=6)
+    c.shape(10, E(20, 13, 26, 18), hl=13, sh=6)
+    # head: no face at all, only the smear where it was dragged away
+    c.shape(14, E(10, 4, 21, 15), hl=15, sh=11)
+    c.ln(11, [(13, 10), (19, 10)])
+    c.ln(11, [(15, 12), (20, 12)])
+    c.px(9, (14, 10), (18, 12))
+    c.px(11, (23, 10), (24, 10), (26, 10), (23, 12), (25, 12), (28, 11))
     # kettle helm
-    c.shape(7, E(11, 0, 20, 8), hl=10, sh=4)
-    c.shape(7, L([(8, 6), (23, 6)], 2), hl=10, sh=4)
+    c.shape(6, E(11, 0, 20, 8), hl=10, sh=3)
+    c.shape(6, L([(8, 6), (23, 6)], 2), hl=10, sh=3)
     # fading: bits of him drifting off
-    c.px(9, (4, 12), (27, 10), (5, 28))
-    c.px(0, (3, 12), (5, 12), (4, 11), (4, 13), (26, 10), (28, 10), (27, 9), (27, 11), (4, 28), (6, 28), (5, 27), (5, 29))
+    c.px(9, (3, 12), (3, 29))
+    c.px(0, (2, 12), (4, 12), (3, 11), (3, 13), (2, 29), (4, 29), (3, 28), (3, 30))
 
 
 def robe(c, F, H, S, hem=30):

@@ -220,11 +220,11 @@ def nib():
     body = shoulders(4, y=27, w=9, hi=6, lo=2)
     h = L()
     h.ell(4, 9, 27, 26, sk)
-    h.ell(4, 3, 12, 12, sk).ell(19, 3, 27, 12, sk)                      # eye mounds
+    h.ell(3, 3, 11, 12, sk).ell(20, 3, 28, 12, sk)                      # eye mounds
     h.shade_right(sk, sh, 2)
     h.ell(8, 19, 23, 27, be)                                            # pale throat
-    h.rows(5, 5, [".1111.", "1ffff1", "1f000f", "1ffff1", ".1111."])     # left eye, open
-    h.rows(21, 5, ["......", "111111", "1f000f", "1ffff1", ".1111."])   # right eye, lid dropped: sly
+    h.rows(4, 5, [".1111.", "1ffff1", "1f000f", "1ffff1", ".1111."])     # left eye, open
+    h.rows(22, 5, ["......", "111111", "1f000f", "1ffff1", ".1111."])   # right eye, lid dropped: sly
     h.rows(5, 16, ["2.....................",
                    ".2....................",
                    "..222...............22",
@@ -234,11 +234,11 @@ def nib():
     h.px(0xb, (7, 12), (8, 11), (6, 14), (10, 13))
     h.px(sh, (20, 14), (23, 15), (12, 14), (9, 15))                     # warts
     hat = L()                                                           # a small hat, tipped
-    hat.poly([(13, 7), (14, 2), (18, 1), (19, 7)], 3)
-    hat.poly([(12, 8), (20, 7), (20, 8), (12, 9)], 3)
-    hat.rows(14, 5, ["ccccc"], only=True)
-    hat.px(6, (15, 2), (15, 3))
-    fe = L().poly([(18, 3), (21, 0), (22, 1), (20, 4)], 0xf)
+    hat.poly([(14, 8), (14, 3), (17, 2), (18, 8)], 3)                   # (small: it sits between the
+    hat.poly([(13, 9), (19, 8), (19, 9), (13, 10)], 3)                  #  eyes and touches neither)
+    hat.rows(14, 6, ["ccccc"], only=True)
+    hat.px(6, (15, 3), (15, 4))
+    fe = L().poly([(17, 3), (18, 0), (19, 0), (19, 2)], 0xf)
     ker = L().poly([(9, 27), (22, 27), (16, 31)], 0xc)
     ker.rows(11, 28, ["4.4.4.4.4.", ".4.4.4.4.."], only=True)
     return [body, h, ker, hat, fe]
@@ -326,27 +326,30 @@ def osric():
 
 @face
 def hesper():
-    sk, sh = 0xc, 9
+    # an old woman, round-faced and kind: a great silver bun, half-moon spectacles,
+    # a pale scholar's robe (nothing like Vael's black, or Ferrun's hood)
+    sk, sh = 0xd, 0xa
     P = {"k": sk, "s": sh}
-    col = L().poly([(6, 31), (7, 15), (11, 20), (20, 20), (24, 15), (25, 31)], 4)   # tall collar
-    col.rows(7, 16, ["8................2", "8................2", ".8..............2.", ".8..............2."], only=True)
-    col.rows(8, 20, ["8"] * 11, only=True)
-    body = shoulders(4, y=27, w=14, hi=7, lo=2)
+    col = L().poly([(5, 31), (6, 16), (11, 21), (20, 21), (25, 16), (26, 31)], 8)   # tall collar
+    col.rows(6, 17, ["b..................5", "b..................5", ".b................5.", ".b................5."], only=True)
+    body = shoulders(8, y=27, w=14, hi=0xb, lo=5)
     body.rows(14, 27, ["f..f", "f..f", ".ff.", ".ff.", ".ff."])
-    h = head(sk, sh, top=7, bot=24, hw=7, jawy=16, chinw=3)
-    eyes(h, 14, ["3333", "kf0k", ".ss.", "s..s"], x=10, pal=P)                # tired: bags under bags
-    h.rows(9, 12, ["..555", "55..."], mirror=True)
-    h.rows(15, 16, [".s", ".s", "ss"], P)
-    h.rows(13, 21, [".4444.", "s....s"], P)
-    h.rows(11, 9, ["ss.sss.ss.", ".........."], P)
-    h.px(sh, (11, 19), (20, 19), (12, 20), (19, 20))                         # lines by the mouth
+    h = head(sk, sh, top=8, bot=24, hw=8, jawy=18, chinw=5, square=0.3)
+    eyes(h, 15, ["3333", "kf0k"], x=10, pal=P)
+    h.rows(9, 14, ["222222", "2....2", "2....2", ".2222."], mirror=True)          # half-moon spectacles
+    h.px(2, (15, 15), (16, 15))
+    h.rows(10, 12, ["..55", "55.."], mirror=True)                              # mild brows
+    h.rows(15, 17, [".s", "ss"], P)
+    h.rows(12, 21, ["4......4", ".444444."], P)                                # a tired, kind smile
+    h.rows(11, 10, ["ss.ss.ss.s"], P)                                         # a lined forehead
+    h.px(sh, (10, 19), (21, 19), (10, 20), (21, 20))                          # lines by the mouth
     hair = L()
-    hair.poly([(8, 14), (8, 9), (10, 6), (14, 5), (18, 5), (21, 6), (23, 9), (23, 14), (22, 10), (18, 8), (13, 8), (9, 10)], 0xf)
-    hair.ell(12, 0, 19, 6, 0xf)                                              # silver hair, pinned up
-    hair.rows(9, 1, ["....ccc.b.....", "...c.....b....", "...c.....b....", "....c...b.....",
-                     ".....bbb......", "..cc.....bb...", ".c..........b.", "c............b"], only=True)
-    pin = L().line([(10, 1), (21, 4)], 3)
-    return [col, body, neck(sk, sh, y0=22), ears(sk, sh, y=14, hw=7), h, pin, hair]
+    hair.poly([(6, 17), (6, 10), (9, 6), (14, 5), (18, 5), (22, 6), (25, 10), (25, 17), (23, 12), (19, 9), (12, 9), (8, 12)], 0xf)
+    hair.ell(10, 0, 21, 7, 0xf)                                              # silver hair, pinned up in a bun
+    hair.rows(9, 1, ["....ccc..b....", "...c......b...", "...c......b...", "....c....b....",
+                     ".....bbbb.....", "..cc.....bb...", ".c..........b.", "c............b"], only=True)
+    pin = L().line([(8, 1), (23, 5)], 3)
+    return [col, body, neck(sk, sh, y0=22), ears(sk, sh, y=15, hw=8), h, pin, hair]
 
 
 @face
@@ -423,24 +426,27 @@ def pryce():
 
 @face
 def vael():
-    sk, sh = 0xb, 8
+    # a gaunt man in his fifties in a grey coat: a long narrow face, iron-grey hair combed
+    # back from a widow's peak, grey only at the temples, heavy brows, a mouth like a ruled line
+    sk, sh = 0xc, 9
     P = {"k": sk, "s": sh}
-    body = shoulders(2, y=26, w=12, hi=5, lo=1)
-    col = L().poly([(11, 28), (11, 22), (15, 25), (16, 25), (20, 22), (20, 28)], 2)   # plain high collar
-    col.rows(11, 23, ["5........1", "5........1", ".5......1.", ".5......1."], only=True)
+    body = shoulders(4, y=25, w=15, drop=2, hi=7, lo=2)                       # the grey scholar's coat
+    col = L().poly([(10, 28), (10, 21), (15, 25), (16, 25), (21, 21), (21, 28)], 2)   # plain high collar
+    col.rows(10, 22, ["5..........1", "5..........1", ".5........1.", ".5........1."], only=True)
     col.px(0xf, (15, 26), (16, 26), (15, 27), (16, 27))
-    h = head(sk, sh, top=4, bot=24, hw=6, jawy=15, chinw=3, square=0.2)
-    eyes(h, 14, ["3333", "k0fk", "ssss"], x=11, pal=P, mirror=False)
-    eyes(h, 14, ["3333", "kf0k", "ssss"], x=17, pal=P, mirror=False)
-    h.rows(10, 11, ["...44", ".44..", "4...."], mirror=True)                    # brows lifted inside: grief
+    h = head(sk, sh, top=3, bot=25, hw=6, jawy=14, chinw=2, square=0.1)
+    eyes(h, 14, ["1111", "k0fk", "ssss"], x=11, pal=P, mirror=False)
+    eyes(h, 14, ["1111", "kf0k", "ssss"], x=17, pal=P, mirror=False)
+    h.rows(10, 11, ["...11", ".111.", "11..."], mirror=True)                    # heavy brows lifted inside: grief
     h.rows(15, 15, [".s", ".s", ".s", ".s", "ss"], P)
-    h.rows(13, 21, ["444444"], P)                                             # a ruled line of a mouth
-    h.rows(11, 17, ["s", ".s", ".s", ".s"], P)                                 # hollow cheeks
-    h.rows(20, 17, ["s", "s.", "s.", "s."], P)
-    h.rows(12, 7, ["sss..sss", "........", ".ssssss."], P)
-    hair = L()                                                               # grey, short, exact
-    hair.poly([(9, 12), (9, 6), (11, 3), (15, 2), (20, 3), (22, 6), (22, 12), (21, 7), (19, 5), (16, 4), (13, 5), (11, 7)], 8)
-    hair.rows(10, 3, ["...ccc......", ".cc.......5.", "c..........5", "c..........5"], only=True)
+    h.rows(13, 21, ["222222"], P)                                             # a ruled line of a mouth
+    h.rows(11, 17, ["s", ".s", ".s", ".s", ".s"], P)                           # hollow cheeks
+    h.rows(20, 17, ["s", "s.", "s.", "s.", "s."], P)
+    hair = L()                                                               # dark, short, exact
+    hair.poly([(9, 13), (9, 5), (11, 2), (15, 1), (20, 2), (22, 5), (22, 13), (21, 8), (19, 6), (16, 9), (15, 9),
+               (12, 6), (10, 8)], 5)
+    hair.rows(10, 2, ["...888......", ".88.......3.", "8..........3", "8..........3"], only=True)
+    hair.rows(9, 9, ["a............a", "a............a", "a............a"], only=True)   # grey at the temples
     return [body, neck(sk, sh, x0=14, x1=17, y0=22), ears(sk, sh, y=14, hw=6), h, col, hair]
 
 
@@ -464,11 +470,12 @@ def dele():
     m.rows(10, 11, [".00.", "0000", "0..0"])                                # laughing eyes
     m.rows(18, 11, [".ff.", "ffff", "f..f"])
     m.rows(11, 14, ["0", "0"])                                              # harlequin's tear
-    m.rows(10, 17, ["0..........f",
-                    "00........ff",
-                    "0f0f0f1f1f1f",
-                    ".00000fffff.",
-                    "...000fff..."])                                        # the grin, all the way round
+    m.rows(9, 16, ["0............f",
+                   "00..........ff",
+                   ".00........ff.",
+                   "..00000fffff..",
+                   "...0000ffff..."])                                       # the grin, all the way round:
+    m.px(0xf, (13, 19)); m.px(1, (18, 19))                                  # one bold crescent, one tooth gap a side
     body = L().poly([(4, 31), (6, 27), (13, 25), (18, 25), (25, 27), (27, 31)], 0xf)
     for i in range(-2, 8):                                                  # motley diamonds
         for y in range(25, 32):
@@ -675,7 +682,8 @@ def marisol():
 
 @face
 def ferrun():
-    sk, sh = 0xb, 8
+    # a very old blind monk: deep hood, closed eyes, and a long white beard down his chest
+    sk, sh = 0xa, 7
     P = {"k": sk, "s": sh}
     hood = L()
     hood.poly([(1, 31), (3, 24), (6, 12), (9, 5), (14, 2), (18, 2), (22, 5), (25, 12), (28, 24), (30, 31)], 6)
@@ -686,13 +694,16 @@ def ferrun():
     dark = L().poly([(8, 23), (8, 10), (11, 6), (20, 6), (23, 10), (23, 23), (16, 27)], 2)
     h = head(sk, sh, top=7, bot=24, hw=7, jawy=17, chinw=4)
     eyes(h, 14, ["2..2", ".22."], x=10, pal=P)                                   # closed, at peace
-    h.rows(10, 11, ["..ff", "ff.."], mirror=True)                                # white brows
+    h.rows(9, 11, ["..fff", "fff..", "f...."], mirror=True)                     # bushy white brows
     h.rows(15, 14, [".s", ".s", ".s", "ss"], P)
-    h.rows(12, 20, ["4......4", ".444444."], P)
     h.rows(11, 8, ["ssssssssss", "3ssssssss3"], P, only=True)
-    h.px(sh, (10, 17), (11, 18), (21, 17), (20, 18), (9, 15), (22, 15))
-    cord = L().rows(14, 28, ["f..f", ".ff.", ".ff.", ".ff."])
-    return [hood, (dark, None), h, (cord, 2)]
+    h.px(sh, (10, 16), (11, 17), (21, 16), (20, 17), (9, 15), (22, 15))
+    beard = L().poly([(9, 19), (12, 18), (19, 18), (22, 19), (23, 25), (19, 31), (12, 31), (8, 25)], 0xf)
+    beard.rows(9, 19, ["..............", "...cc....cc...", ".c..........c.", ".c...c..c...c.", ".c...c..c...c.",
+                       "..c..c..c..c..", "..c..c..c..c..", "...c.c..c.c...", "...c.c..c.c...", "....c....c....",
+                       "....c.cc.c....", ".....c..c....."], only=True)
+    beard.rows(13, 20, ["444444"])                                             # the mouth, in the beard
+    return [hood, (dark, None), h, beard]
 
 
 @face
