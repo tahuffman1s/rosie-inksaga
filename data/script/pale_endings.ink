@@ -5,7 +5,7 @@
 [script col_end_stet]
 script:
   * You hold the Crown in both hands. The people of Asterane made it, and it can change anything.
-  * You think of the well that went white. You think of the lane, and Osric's lamp falling to the ground. You think of Nib's village. None of it should have happened. But it did, and it belongs to the people who lived through it.
+  * You think of the well that went white. You think of the lane, and Osric's lamp falling to the ground. You think of Nib's village.
   * You break the Crown across your knee, like a stick for the fire.
   fx flash
   * It breaks cleanly in two. Now the halves are only metal. The five Plumes come loose from the pen. They are only feathers.
@@ -15,8 +15,8 @@ script:
   choice
     "They're ours. You don't get to take them away."
       col_editor: No. I see that. I was only the editor. It was never my book.
-    "I'm a lamplighter. I can't stop the dark. I can help people see each other in it."
-      col_editor: ... Yes. That is what they did in every world, the ones who kept the lamps. Now I understand it.
+    "I'm a lamplighter. I don't stop it getting dark."
+      col_editor: ... No. They never did, the ones who kept the lamps. They only went round again the next night.
     "The world isn't ready. It never will be. Let it live anyway."
       col_editor: The other five said that to me once, and I would not sign. Perhaps I should have signed, and stayed to help.
   col_editor: Then I shall go back under the page. You have broken what locked me in, so I am free to leave. But the erased are still down there, and they want somebody to listen.
@@ -24,7 +24,7 @@ script:
   * He sinks down through the Last Page. Where he stood there is a thin round place, as wide as a well. You can see through it. It does not close.
   * All over the world, the other thin places stay open too: old wells, standing stones, a cupboard in Hollowmere. The erased cannot come home. But now people can go and visit them.
   if party mari
-    mari: So it stays as it is. Even us, underneath. ... You have done what I did, {wren}. You could have written that line, and you did not. It will hurt for a long time. But it does get easier.
+    mari: So it stays as it is. Even us, underneath. ... You have done what I did, {wren}. You could have written that line, and you did not. Sit down for a moment. It makes one's knees go.
   col_vael_after: Then she stays gone.
   choice
     "She's with the others you erased, under the page. Did you never go and look?"
@@ -53,8 +53,8 @@ script:
     fx light
     * Highcalder, in spring. Almost a year has passed.
     * You are in a little square behind the Low Wards, by the oldest well in the city. Hesper Lune threw you the key to it once. Nobody needs a key now. There is a lamp over it, and every evening people wait here in a queue.
-    * They bring lanterns and parcels, with bread, letters, a child's drawing. At dusk they go down the stair to see the people they lost. At dawn they must come back up. They have been crying, and they are happy. The erased cannot come up with them.
-    * Nothing was undone. The dead are still dead, and the erased are still erased. But now people know where the erased are, and they can go and see them.
+    * They bring lanterns and parcels, with bread, letters, a child's drawing. At dusk they go down the stair to see the people they lost. At dawn they must come back up, with their baskets empty. The erased cannot come up with them.
+    * The dead are still dead, and the erased are still erased. But people know where the erased are now.
     * You have a parcel under your arm, with lamp-oil and one of Marta's seed-cakes. Someone is waiting for you.
 
 [npc col_e1_rosalind]
@@ -85,7 +85,6 @@ sprite = char.isolde
 face = face.isolde
 script:
   col_e1_isolde: They put my name back on the rolls. I asked them to leave the line through it, so people can see it was erased, and when, and when it came back.
-  col_e1_isolde: I don't want to hide what I did.
   col_e1_isolde: Kerr. Isolde Kerr. You remembered it for me when nobody else could. Thank you.
 
 [npc col_e1_saffi]
@@ -103,9 +102,9 @@ sprite = char.elowen
 face = face.elowen
 script:
   col_e1_elowen: It has stopped. The bare place on my wrist has not grown since the night you broke the Crown.
-  col_e1_elowen: But the lost writing has not come back. Forty years of my life are written nowhere now. Only you remember them. I am glad that somebody does.
+  col_e1_elowen: But the lost writing has not come back. Forty years of my life are written nowhere now. Only you remember them. Some evenings I may ask you.
   if jars_kept
-    col_e1_elowen: My mother is still in the Glade, smiling. I tell her my name every time I visit, and she is always pleased to meet me. It does not hurt as much as it did.
+    col_e1_elowen: My mother is still in the Glade, smiling. I tell her my name every time I visit, and she is always pleased to meet me.
   col_e1_elowen: Sometimes I go down to the other side. There are Sylvar there who were forgotten before I was born. I read them my arm, and they read me theirs. It takes all season. We are in no hurry.
 
 [npc col_e1_brakka]
@@ -139,7 +138,7 @@ script:
   col_e1_mari: I was waiting for you. I thought we might go down together. I am going home.
   col_e1_mari: I do not belong on this side of the page. I can see right through my own hand now. Down there I am quite solid, and it is where I am from.
   col_e1_mari: Do not be sad. I had a whole year of dogs and bread. And I may come up for an hour, now and then. I have asked the Warden to tell me when it looks like rain.
-  col_e1_mari: I have still not seen it. I am glad there is something left to look forward to.
+  col_e1_mari: I have still not seen it. They tell me it is mostly a nuisance.
 
 [npc col_e1_widow]
 name = The Woman from Mosswater
@@ -148,14 +147,14 @@ face = face.folk.villager_f.0
 script:
   col_e1_widow: You were at the monastery. You told me there were lamps down there.
   col_e1_widow: You were right. He's got a room over a cobbler's. He doesn't always know me yet. But he's glad when I come, and he keeps the good chair free for me.
-  col_e1_widow: It isn't what we had. But I can see him. I walked four months just to hear his name read.
+  col_e1_widow: I walked four months just to hear his name read. Now he asks me if I've wiped my feet.
 
 [script col_ep1_end]
 script:
   * The stair goes round the inside of the well. Names are carved all the way down, and you read them as you go. Tobias Reed. The Moot Oak. The Hallets. You remember more of them than anyone alive.
   * Near the bottom, up and down change places. You climb out of a well that flows upward, into a street under a dark sky. Every lamp in the street has been trimmed.
   if vrs_met_lis
-    * At the far end of the street a tall grey man is holding a ladder steady with both hands. A girl of nine stands at the top. She is trimming a wick, and telling him what he is doing wrong. He still has ink on his cuffs. He looks happy.
+    * At the far end of the street a tall grey man is holding a ladder steady with both hands. A girl of nine stands at the top. She is trimming a wick, and telling him what he is doing wrong. He still has ink on his cuffs.
     * There is a doorpost beside them. It has many notches, all at the same height. Now there is a new one, a finger higher.
   else
     * At the far end of the street a tall grey man goes from door to door with a borrowed lantern. He asks a question. People shake their heads. He thanks them and knocks at the next door. He has been looking for a year.
@@ -168,10 +167,9 @@ script:
       "Osric": Which sentence? I say a lot of things.
   "Osric": "Run, {wren}, and don't forget your scarf." That was all. It was cold for April, and you never wore one. What did you think it was?
   * You tell him what you thought it was. It takes a while. He comes down the ladder to listen.
-  "Osric": Well. I'm sorry it wasn't something grander. I only wanted you to be warm.
+  "Osric": Well. I'm sorry it wasn't something grander.
   "Osric": Come in. I know you can't stay, but there's time for tea. Tell me everything. Start with the knight. I liked the sound of the knight.
   * Above you, on the other side of the page, it is getting dark in Highcalder. Somebody is lighting the lamps.
-  * The world was left as it was, with all its mistakes and all its dead. But there are open doors now, and a lamp at every one.
   * Stet: let it stand.
   ending 1
 
@@ -180,7 +178,7 @@ script:
 [script col_end_rewrite]
 script:
   * You put the Crown on.
-  * It fits. Nothing else in your life was ever made to fit you.
+  * It fits.
   * Now you can see the whole page of the world, and how easy it is to change. You could make the well clear again. You could let Osric walk home down the lane. You could let Liesel's father reach her in time.
   if party mari
     mari: {wren}. No. It is the same mistake. Please do not
@@ -279,7 +277,7 @@ face = face.corwin
 script:
   "Ser Corwin Hale": Good day. I'm Knight-Commander Hale. I'm riding through the Vale to see that all is well. All is well. It always is. I've sent the same report for thirty years.
   "Ser Corwin Hale": I've never lost a man. I've never had to make a hard choice, either. I read about the old commanders sometimes, and the things they had to decide. It sounds dreadful.
-  * He is sober, and his armour is perfect. He looks at you politely. He does not call you lamplighter. He has no idea who you are.
+  * He is sober, and his armour is perfect. He looks at you politely. He does not call you lamplighter.
 
 [npc col_e2_isolde]
 name = The Knight-Captain
@@ -305,7 +303,7 @@ face = face.folk.dog.1
 script:
   * A brown dog is lying on the lamp-house step. It lifts its head and looks at you. Nobody else in Hollowmere has really looked at you.
   * It gets up and comes over. It sniffs the left side of your coat, where the page is. The page is still warm.
-  * It sits down at your feet and will not go away. It does not know who you are. It likes you anyway.
+  * It sits down at your feet and will not go away.
 
 [npc col_e2_singer]
 name = A Murkin Pedlar
@@ -323,7 +321,7 @@ face = face.vael
 script:
   "Vaughn Vael": Good afternoon. We're on holiday. Excuse my inky hands, I can never get them clean. I work in the Royal Archive. It's dull work. Nothing is ever lost, so I mostly dust.
   "Vaughn Vael": That's my daughter on the bridge. Liesel. She's nine. She's been nine for... well, it feels like a long time. It's a lovely age. I'd like her to stay nine for ever.
-  * He smiles at you. He looks rested and happy. He has never lost anyone. He has never left a baby on a doorstep.
+  * He smiles at you. He has put on a little weight.
   "Vaughn Vael": Do I know you? No. Silly of me. For a moment I thought... no. You have my wife's chin, that's all. I must need my tea.
 
 [npc col_e2_liesel]
@@ -345,7 +343,7 @@ script:
   "Liesel": They look like somebody.
   * She goes on waving until her father lifts her down. You wave back.
   * It is getting dark. All along the green the lamps of Hollowmere come on by themselves. In the window of the lamp-house, Osric puts out one cup. He stops for a moment. Then he puts out a second one.
-  * It is a kind world. Nobody here has died, and nobody has been erased. Nobody is brave, because nobody has ever needed to be. Nobody sings.
+  * It is a kind world. Nobody here has died, and nobody has been erased. Nobody sings.
   * You are the only one here whom nobody wrote. You have no name in this world and no home. You have a dog, and a warm page inside your coat.
   * You cross the bridge. Behind you Liesel is telling her father that she is going to ask harder.
   * Rewrite.
@@ -412,7 +410,7 @@ script:
     * Highcalder, a year later. The sun is going down.
     * At this hour you can see two cities. There are the slate roofs and chimneys of Highcalder. Over them, very faint, stand the tall towers of Asterane. The sky has two sets of stars.
     * The erased came home. They are ghost-text now. They are pale, and you can see through them a little, and they cannot lift anything heavy. But people can see them and talk to them, and they are in every street.
-    * The world is not perfect. People still die, and the monks still read their names. But nobody is forgotten any more.
+    * People still die, and the monks still read their names.
     * You have a taper in your hand. There are twice as many lamps as there used to be. Half of them are ghost-lamps, for the other half of the town. You light them all.
 
 [npc col_e3_osric]
@@ -426,7 +424,7 @@ script:
     "Os. The lane. 'Run, and don't.' Don't what?"
       "Osric": Don't forget your scarf. It was April, and you never wore one! Have you been worrying about that for two years? Oh, child. I'm sorry.
     "You knew what I was. All along."
-      "Osric": I knew you were a baby in a cupboard. I guessed the rest. It never mattered to me.
+      "Osric": I knew you were a baby in a cupboard, and you were hungry. I guessed the rest.
   "Osric": Vaughn came by. He stood on the step for ten minutes before he knocked. I told him he was nineteen years late. He laughed. I haven't heard him laugh since we were students. Then he sat in my good chair and cried.
   "Osric": Go on up the hill. They're all out tonight. And Mari's been at the top since noon, looking at the sky.
 
@@ -437,7 +435,7 @@ face = face.corwin
 script:
   col_e3_corwin: My second company's back. All of them. They're pale as milk, and they still argue about whose turn it is to stand guard. I read out the roll this morning, and they answered. I've waited ten years for that.
   col_e3_corwin: The village on the Greywatch road is back too. They know what I did. Last week their headman came up to me in the market. He said: "You were the last to leave. I watched you." Then he bought me a drink. I told him why I don't drink now, so he drank it for me.
-  col_e3_corwin: I'm Knight-Commander again. I've got two garrisons now, a living one and a ghost one. Don't thank me. Thank the armour. ... I'm happy, Wren. I'd forgotten what it was like.
+  col_e3_corwin: I'm Knight-Commander again. I've got two garrisons now, a living one and a ghost one. ... I've had the armour cleaned, Wren. Did you notice?
 
 [npc col_e3_isolde]
 name = Dame Isolde
@@ -456,7 +454,7 @@ face = face.saffi
 script:
   col_e3_saffi: Three things. One: the Blank Stacks aren't blank any more! If you hold a page up to a lamp, you can see the old words under the new ones. Every book is two books now. My aunt has to do the whole catalogue again. She's so happy she can't sleep.
   col_e3_saffi: Two: I teach at the Athenaeum now. My subject is books with other books underneath. I invented it, and I'm the only one who teaches it. So I'm the best in the world!
-  col_e3_saffi: Three: Hesper's over there. She won't come any closer. She did a terrible thing, and she also saved my life. I used to think I had to choose which one was true. Now I think they both are.
+  col_e3_saffi: Three: Hesper's over there. She won't come any closer. I've saved her a chair. I've been saving it since three o'clock.
 
 [npc col_e3_hesper]
 name = Hesper Lune
@@ -465,8 +463,8 @@ face = face.hesper
 script:
   "Hesper Lune": {wren}. You don't have to talk to me. I would understand.
   "Hesper Lune": I gave him the Plumes. My husband and my son were dead, and he said he could write a world where they weren't. So I handed the Plumes over. Now they stand at my gate every evening, pale as paper, and ask me if I've eaten.
-  "Hesper Lune": I was so sorry, and it was not enough. I have time now to do better. The Queen has me teaching her the law. She says I know all about breaking it. She will be a very good queen.
-  "Hesper Lune": Osric says I should stop saying sorry to you and come to supper. He makes it sound so easy.
+  "Hesper Lune": The Queen has me teaching her the law. She says I know all about breaking it.
+  "Hesper Lune": Osric says I should stop saying sorry to you and come to supper.
 
 [npc col_e3_elowen]
 name = Elowen
@@ -478,7 +476,7 @@ script:
   col_e3_elowen: Now there are two kinds of writing on my arm. One is what I remember. The other is what a friend remembered for me. The Reeve says no Sylvar has ever had that before. She tells me so every time we meet.
   if jars_kept
     col_e3_elowen: My mother woke, and you did not even need to break the jars. What she gave away came back to her, as ghost-ink. She is sad again, but she says it is easier to carry now. She knows my name.
-  col_e3_elowen: I am not afraid of being forgotten any more. I think I will stay here for a hundred years or so, and live as your people do.
+  col_e3_elowen: I think I will stay here for a hundred years or so. Your buns are better than ours.
 
 [npc col_e3_brakka]
 name = Brakka
@@ -507,7 +505,7 @@ face = face.tom
 script:
   "A man with a name": Evening! Have we met? Yes, we have. You're the one who helped me. I'd know you anywhere.
   "A man with a name": I won't tell you my name. You know it. You gave it back to me. But I tell everyone else, twice. I stop them in the road and tell them.
-  "A man with a name": Do you know what the best part is? People ASK me now. A man at the inn said, "And what's your name?" I had to sit down. Nobody had asked me that for longer than three kings.
+  "A man with a name": People ASK me now. A man at the inn said, "And what's your name?" I had to sit down. Nobody had asked me that for longer than three kings.
 
 [npc col_e3_oblivar]
 name = A Reader on a Bench
@@ -517,8 +515,8 @@ script:
   * A very tall person in a plain robe is sitting on a bench, reading a cheap song-sheet. There is a pen in one sleeve, with its cap on. The face is a blank circle.
   "The reader": Hush. I am at the part where the miller's third daughter comes back. For a while there were only two. That verse was lost, and last spring it came back.
   "The reader": The second line is too long. Whoever wrote it loved her, and did not want to leave anything out.
-  "The reader": I am not going to fix it. I have read it four times. I like that line best.
-  "The reader": I read for pleasure now, little blank. It is very difficult. I keep wanting to correct things. But I read this whole song and did not write one note. And I did not know how it would end. I had forgotten how good that is.
+  "The reader": I am not going to fix it. I have read it four times.
+  "The reader": I read for pleasure now, little blank. It is very difficult. I keep wanting to correct things. But I read this whole song and did not write one note. And I did not know how it would end.
 
 [npc col_e3_rosalind]
 name = Queen Rosalind
@@ -536,8 +534,8 @@ face = face.vael
 script:
   col_e3_vael: I am writing down every name I erased, and who each person was. The Queen ordered it, and she is right. It will take the rest of my life.
   col_e3_vael: I work here on the steps, so that anyone can come and tell me what I got wrong. They come every day. I write down what they say.
-  col_e3_vael: She is nine. She will always be nine. I shall be an old man, and she will still be nine, and correcting my spelling. I can bear that. It is much more than I deserve.
-  col_e3_vael: And you. I never gave you a name. I have thought of forty, and none of them fits you. You already had one. I only want to say that I am glad you lived. I am proud of you. I know I have no right to be.
+  col_e3_vael: She is nine. She will always be nine. I shall be an old man, and she will still be nine, and correcting my spelling.
+  col_e3_vael: And you. I never gave you a name. I have thought of forty, and none of them fits you. You already had one. ... Would you sit down a minute? I have only the step.
 
 [npc col_e3_liesel]
 name = Liesel Vael
@@ -564,10 +562,10 @@ script:
   col_e3_mari: Oh.
   col_e3_mari: It is not like snow at all. We wrote eleven books about it, and none of them said it had a SMELL.
   * The rain does not go through her. It runs down her face and off her chin. She holds out both hands and watches them fill.
-  col_e3_mari: It is on both of us. The same rain! I am getting wet, in a real city, with my friend. I am so happy, and I have no idea what happens next.
+  col_e3_mari: It is on both of us. The same rain! It has gone down my neck. Is it meant to go down one's neck?
   choice
-    "Neither have I. That's the good part."
-      col_e3_mari: Yes. You taught me that. Stay here with me for a while.
+    "It always does."
+      col_e3_mari: Good. Stay here with me for a while.
     "You'll catch cold. It's a thing we have."
       col_e3_mari: A cold! We wrote about those. I should be honoured. Do they also have a smell?
     "(Say nothing. Hold out your hands too.)"

@@ -111,7 +111,7 @@ script:
   elif !knows_origin
     lst_bede: The Abbot has been at the monastery since spring. He said: when the blank sheet arrives, send it up while it is warm. I think he means you.
   else
-    lst_bede: You have read your page, then. I can see it in how you walk. I hope it was good news as well as heavy news.
+    lst_bede: You have read your page, then. I can see it in how you walk. Did they give you anything to eat up there?
 
 [npc lst_ithiel]
 name = Warden Ithiel
@@ -120,7 +120,7 @@ face = face.folk.sylvar_f.2
 script:
   if q.mq09 < 90
     lst_ithiel: Two hundred archers of the Thornwald are here, lamplighter. We came because you broke the jars and gave us our memories back, even the sad ones.
-    lst_ithiel: I had forgotten my sister's death for sixty years. Now I wake up at night and miss her. I would not give that back.
+    lst_ithiel: I had forgotten my sister's death for sixty years. Now I wake up at night and say her name.
     lst_ithiel: We have cleared the start of the White Road. There were white stalkers in the ditch on the second league. We shot them all.
     if party elowen
       elowen: Ithiel. You have your sleeves rolled up. We do not show our arms to strangers.
@@ -157,7 +157,7 @@ face = face.folk.dvarrin_f.3
 script:
   lst_hammer2: Do you know what I miss? Echoes. Shout in a proper hall and the mountain answers you. Shout out here and you hear nothing.
   if knows_origin
-    lst_hammer2: They say you've no True Name. So the gods never wrote you down at all? I can't make sense of it. But if it keeps you from being erased, I'm glad.
+    lst_hammer2: They say you've no True Name. So the gods never wrote you down at all? I can't make sense of it.
 
 [npc lst_layla]
 name = Scribe-Sergeant Layla
@@ -258,7 +258,7 @@ script:
   else
     * A small brown dog is lying at the edge of a square of white ground. He is waiting for someone.
     if party mari
-      mari: There it is. A dog. ... He is so sure that someone will come back. I am glad I saw him.
+      mari: There it is. A dog. ... May I touch its ear?
 
 [npc lst_odile]
 name = Gran Odile
@@ -268,7 +268,7 @@ script:
   lst_odile: I sweep this step every morning. It's the Coombes' step. There's only half of it left, so I sweep the half.
   lst_odile: He'll tell you the house was always that size. Don't argue with him. I did, and he cried, and he didn't know why.
   if knows_origin
-    lst_odile: You look better today, dear. Like someone who's come home. Good. Wipe your feet.
+    lst_odile: You look better today, dear. Good. Wipe your feet.
 
 [npc lst_garrick]
 name = Garrick Fenn
@@ -303,7 +303,7 @@ script:
       quest pal_hunt 100
     else
       lst_garrick: Is it done? ... Aye. I can tell. It doesn't feel as if anyone's watching my door.
-      lst_garrick: Here's the fifteen hundred. I thought I'd be glad. I feel sad instead, and I don't know why.
+      lst_garrick: Here's the fifteen hundred. Count it, would you? My hands aren't right tonight.
       gold 1500
       xp 3000
       quest pal_hunt 100
@@ -374,7 +374,7 @@ script:
   "The stool": PETRA PELL. SHE COUNTED THE EAST SIDE OF TOWN AND HER BROTHER COUNTED THE WEST, AND THEY MET AT THE WELL TO ADD IT UP.
   if q.lst_census == 10
     set lst_chair3
-    * So the clerk had a sister. She is still in his numbers, and he does not know it.
+    * So the clerk had a sister.
   else
     * Somebody still dusts it.
 
@@ -394,8 +394,8 @@ script:
       gold 800
     "The third was only a chair."
       lst_pell: Only a chair.
-      * He looks at you over his spectacles for a long moment.
-      lst_pell: Then the book will stay out by one, and I will live with it. Two names is two more than I had. Thank you. I think you are being kind to me, and I will not ask why.
+      * He looks at you over his spectacles.
+      lst_pell: Then the book will stay out by one. Two names is two more than I had. Thank you.
       give iron_tongue
       gold 800
   xp 3500
@@ -448,9 +448,9 @@ script:
     lst_rosalind: It's dead. I heard the dogs stop barking. Go to your fire, {wren}. I've kept it ready for you for a week.
     lst_rosalind: Tonight, be with your friends. Tomorrow I'm going to ask a great deal of you, and I'd like you to have slept.
   else
-    lst_rosalind: I was nineteen when this started. I'm still nineteen. It feels much longer.
+    lst_rosalind: I was nineteen when this started. I'm still nineteen. I checked.
     lst_rosalind: Whatever you decide up there, I'll stand by it. Other people have always tried to decide for me. You never did. You just told me what you'd seen.
-    lst_rosalind: That's why I trust you with this. Go on up. Caldermark will hold the shoulder of the mountain.
+    lst_rosalind: Go on up. Caldermark will hold the shoulder of the mountain.
 
 [script lst_council]
 script:
@@ -498,7 +498,7 @@ script:
   else
     lst_rosalind: The corsairs stole my rider's horse, sold it back to her, and sent their best wishes. I'm told that means no.
   if allies >= 4
-    lst_rosalind: I asked five peoples for help, and almost all of them came. That has never happened before. Thank you, {wren}. They came because of you.
+    lst_rosalind: I asked five peoples for help, and almost all of them came. We've had to borrow chairs.
   elif allies >= 2
     lst_rosalind: It's not everyone I asked, but it's enough to try with.
   else
@@ -534,7 +534,7 @@ script:
   elif q.mq10 == 0
     lst_vesper: You have your page with you. I can feel the warmth of it from here.
     lst_vesper: I will tell you what we believe. When you die, Morrow reads your life from beginning to end, and pays attention to every word. That is all we promise. I think it is a great deal.
-    lst_vesper: But you have no page in her book. Nobody wrote your story. I used to think that was very sad. Now I think it means you are free to decide it yourself.
+    lst_vesper: But you have no page in her book. I have looked twice. So I can tell you nothing at all, and I am not used to that.
   else
     lst_vesper: I will be at the second camp, as high as they can carry an old woman. I will have hot water ready when you come down. If you do not come down, I will read your name every night.
 
@@ -556,7 +556,7 @@ face = face.dorrin
 script:
   lst_dorrin: I said we should shut the gates. I lost the vote, four hammers to three, and now I'm standing in the snow at my age. I still say I was right.
   lst_dorrin: But I saw something on the road north. A village with one wall left, and on it someone had written in chalk: "we were here." Chalk washes off. They wrote it anyway.
-  lst_dorrin: I had my masons cut it into the stone. It took an hour. If that's what we're marching for, then I'll march.
+  lst_dorrin: I had my masons cut it into the stone. It took an hour. The whole column stood about in the snow and waited.
   if party brakka
     brakka: You old softie. You did that for strangers, and for free.
     lst_dorrin: I sent the Moot the bill. Don't fuss.
@@ -579,7 +579,7 @@ face = face.marisol
 script:
   lst_marisol: Look how serious they all are. A Dvarrin, a Sylvar, a scribe and a nun. It sounds like the start of a joke.
   lst_marisol: I'll tell you why I came, lamplighter. I've run away from trouble all my life. Then I heard this Vael means to rub out the sea, because it made his little girl sad.
-  lst_marisol: Well, he can't have it. I love the sea. So this time I'm not running.
+  lst_marisol: Well, he can't have it. I keep my ships there.
   if q.mq09 >= 70 and q.mq09 < 90
     lst_marisol: My harpoons are on the ridge over that glacier. When you go in after the big one, don't worry about the little ones. We'll take care of them.
 
@@ -658,9 +658,9 @@ script:
     lst_oldsoldier: Commander.
     corwin: Dunmore. I'm not a commander now. I resigned.
     lst_oldsoldier: I was there. You came last over the bridge, holding them off with a broken shield-arm. You gave the order because you'd been given it. I've had nine years to decide who I blame, and it isn't you.
-    corwin: ... Thank you, Dunmore. I needed to hear that.
+    corwin: ... Can I get you another, Dunmore?
   else
-    lst_oldsoldier: We left a village behind. We were ordered to. I hated the knight who gave the order for a year. Then I saw that it hurt that knight more than any of us.
+    lst_oldsoldier: We left a village behind. We were ordered to. I hated the knight who gave the order for a year. Then I saw him in Brindleford, asleep on a table.
 
 [npc lst_cook]
 name = Fonz Marrow
@@ -697,7 +697,7 @@ script:
         lst_cook: Upward? I won't ask. ... It tastes just like when I was small. That's it. That's her stew!
       "All I have is a story."
         * You tell him where you have been while he stirs: Hollowmere, the bridge, the forest, the desert, the sea, and the other side of the world. He listens to all of it.
-        lst_cook: That'll do. I think that's what she meant all along. It just has to be someone new at the table.
+        lst_cook: That'll do. ... It does taste different. I don't know how. I only stirred it.
     if party brakka
       brakka: Is there meat in that? I can't smell meat. A stew needs meat.
       lst_cook: It says "you don't complain".
@@ -941,7 +941,7 @@ script:
   "Faded woman": ... corners to corners, and then you ... corners to ...
   if party elowen
     elowen: I know how this begins. You forget the small things first, like how you fold and how you sign your name. The large things go later.
-    elowen: It has started in me too. I am not as far along as she is. But I know where it leads.
+    elowen: It has started in me too. I am not as far along as she is.
 
 [npc lst_greyman]
 name = A Faded Soldier
@@ -952,7 +952,7 @@ script:
   if party corwin
     corwin: You're relieved, soldier. This is Commander Hale. Stand down.
     * The grey man's shoulders drop a little. It is the first time he has moved in nine years.
-    corwin: ... Nobody ever told them it was over. He's been holding that road all this time.
+    corwin: ... Nobody told them. Nine years, and nobody told them.
   else
     * He stands to attention at the foot of his bed. His boots have worn two marks in the floor.
 
@@ -1001,8 +1001,8 @@ script:
     "Because you don't hang children, Captain."
       lst_capt: No. I don't. Thank you for saying it.
   if party corwin
-    corwin: Captain. I once followed an order because it was easier than thinking about it, and a village died. That girl walked away from hers. She's a better soldier than I was.
-    lst_capt: Ser. ... I'll remember that.
+    corwin: Captain. That girl was given an order and walked away from it. I'd have her in my company.
+    lst_capt: Ser. ... You haven't got a company.
   lst_capt: She works for Amity, and she sleeps where Amity can see her. I'm locking up the mask. If she tells you anything about the Road, she tells me too. Go and let her know before I change my mind.
   * You go back and tell Edda. She was so sure it would be bad news that she needs a moment to believe you.
   lst_edda: Then I owe you. There's a gate on the fourth league, with a paladin and two Hierophants. Say "stet nihil" when they stop you. It means "let nothing stand". They'll think you're one of them and let you through.

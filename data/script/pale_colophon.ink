@@ -18,7 +18,7 @@ script:
       * You cast Kindle three times. They are not real lamps, but they light up yellow. It is the only colour on the mountain. The white figure looks at them and stops talking.
       set col_lit_lamps
     "(Walk past. It isn't him.)"
-      * You walk past it. It is very hard to do.
+      * You walk past it. Your boots are loud on the white grass.
   * Blank masks come out of the white mill road, just as they did that night. This time you can fight them.
   battle white_knight white_knight errata_shade noflee
   * The green is quiet. Behind you the white figure has put down its lamp. It does not speak again.
@@ -28,7 +28,7 @@ script:
 script:
   * A white bridge with a toll-bar across it. A white sergeant holds up his hand. NO WRIT, NO CROSSING. Beyond it is a white inn. Through the window you see a big man asleep on a table, beside a tankard.
   if party corwin
-    corwin: That's me. That's what I looked like. ... Thank you for not leaving me there.
+    corwin: That's me. That's what I looked like. ... Nobody told me about the dribble.
   * Right behind the inn there is a stair, and at the top of it stands Greywatch keep, with grey soldiers walking round it. The real places are days apart. Here they are side by side.
   * Something is sitting on the stair, swinging its legs. It wears black and white motley and holds a quill as long as a scythe. It has a grin but no face.
   "The shade of Mister Dele": Stet, stet, stet... no.
@@ -47,7 +47,7 @@ script:
   * You see a white cottage, full of shelves. On the shelves are empty jars with neat labels. A stout, smiling woman in a shawl stands in the doorway. Her shadow is a hole.
   "The shade of Mother Lacuna": Oh, don't look at me like that, duck. They ASKED me to.
   if party elowen
-    elowen: That is not really Lacuna. I am glad. I have nothing left to say to her.
+    elowen: That is not really Lacuna. The real one would have offered us tea.
   if jars_smashed
     * The jars are empty because you smashed the real ones. The memories went home. The shade keeps counting the jars and cannot find what it is looking for.
   else
@@ -126,7 +126,7 @@ sprite = char.dvarrin_guard
 face = face.folk.dvarrin_guard.7
 script:
   col_greta: We've cut words into four hundred and twelve steps between here and the foot. I'd have done them all, but above this camp the stone isn't solid. The chisel goes in and there's nothing behind it.
-  col_greta: I'll be honest. I voted against coming. I was one of the three. I was wrong. Those stairs are the best work I've ever done.
+  col_greta: I'll be honest. I voted against coming. I was one of the three. Did you see the lettering on step nine? That's mine.
   if party brakka
     col_greta: Ironvow. Your carving is untidy, and your uncle's proud of you. He said I should only tell you the first part.
 
@@ -136,7 +136,7 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.2
 script:
   col_ithiel: No trees grow this high up. So we planted one. It is a small rowan, in a pot, by the tent. We are guarding it.
-  col_ithiel: Please do not laugh. Every forest was small once.
+  col_ithiel: Please do not laugh. It has a name, but we have not agreed on it yet.
 
 [npc col_stonewife]
 name = Mother Garrow
@@ -178,7 +178,7 @@ script:
   else
     * The white fire goes out. You put the book back on its shelf. The real one burned a year ago.
     if party saffi
-      saffi: I know every book we lost. When this is over I'm going to write down all the titles from memory. It'll take the rest of my life. Good. I want to do it.
+      saffi: I know every book we lost. When this is over I'm going to write down all the titles from memory. I've got as far as C.
   xp 3800
 
 [script col_echo_6]
@@ -226,7 +226,7 @@ script:
       isolde: You. Strikethrough. I have a name. It's Kerr. I'm taking it back.
       * The shade does not answer.
     if party corwin
-      corwin: She wore that armour for nine years, and I never saw who was under it. There's nobody in this one. She's down here, with the living.
+      corwin: She wore that armour for nine years, and I never saw who was under it. There's nobody in this one.
     battle errata_shade white_knight noflee
     * The crossed-out crest lies on the bridge. Someone has drawn a mark beside it. It is the mark an editor uses to say: put this back.
   else
@@ -241,10 +241,10 @@ script:
       "Dame Isolde": I had hoped Hale would be with you. It doesn't matter. Draw.
     battle isolde_2 white_knight white_knight noflee
     * She goes down on one knee. The sword lies on the bridge between you. She does not reach for it.
-    "Dame Isolde": Don't say it. It's too late for me. Go up. He's waiting. He's kinder than I was. That's why he's worse.
-    * She gets up slowly and walks away, down the mountain, the way you came. She does not look back. You do not see her again.
+    "Dame Isolde": Don't say it. It's too late for me. Go up. He's waiting. He'll be very polite.
+    * She gets up slowly and walks away, down the mountain, the way you came. You do not see her again.
     if party corwin
-      corwin: Kerr. Isolde Kerr. Knight-Captain. ... I said it out loud. I hope she heard.
+      corwin: Kerr. Isolde Kerr. Knight-Captain. ... She didn't turn round.
   * Beyond the bridge there are a fire and some tents. Above them is the top of the mountain.
   xp 4500
 
@@ -335,7 +335,7 @@ script:
     * It is a hair-ribbon. It was blue once. It is tied round a pebble in a scholar's knot. You have seen that knot before, on the blanket you were left in. The ribbon has been here for twelve winters.
     * Vael left it. He climbed up here after Liesel died, before the Crown and before the Redactors. He left her ribbon on the cairn, just as other people do. Then he went on.
     if party mari
-      mari: He was only a sad father that day. I wish I had met him then. I think I could have talked to him.
+      mari: He was here, then. He must have knelt just there.
     choice
       "(Take the ribbon. He should see it again.)"
         give col_ribbon
@@ -387,7 +387,6 @@ script:
   if mari_joined
     * The faintest one is holding a piece of bread up to the fire. You can see the light through her hand.
   * One log is empty. It is yours. The mountain has drawn every place and every person you have met, but it could not draw you.
-  * Vael cannot read you and he cannot write you. You are the one thing in the world he cannot erase.
   if party corwin
     corwin: So that's it. He's got the whole world on his page except for one empty seat. ... He's going to hate that. Good.
   if party saffi
@@ -475,13 +474,13 @@ script:
   if party mari
     mari: I can tell you. I held that pen when I was fourteen. In your world nothing would ever surprise anyone. Nothing would ever change. I know, because I lived in it. It was called Asterane.
   if party corwin
-    corwin: I'd give anything to have that village back. But not like this. You'd wipe out every person alive today to do it. I won't pay for my mistake with their lives.
+    corwin: I'd give anything to have that village back. But not like this. There's a cook down there peeling forty pounds of turnip for the whole town. What happens to him?
   if party elowen
     elowen: You would make my arm whole. But it would tell some other life, not mine. I want to keep my own.
   if party nib
     nib: Forty houses, back? ... Nib wants that. Nib wants it so much. But in the kind world nobody would sing about them, because nobody would know they could be lost. Nib does not know if that is better. Nib thinks you do not know either.
   if party isolde
-    isolde: You told me it was only a line through a word. But my mother forgot me. You never count the people who are left. You only count your daughter.
+    isolde: It was only a line through a word, you told me. My mother asked me what I was selling.
   choice
     "It wouldn't be her. It'd be someone you wrote, with her name."
       col_vael: ... You would know. You are the only one who would.
@@ -506,7 +505,7 @@ script:
   battle vael_3 noflee
   * He stops. The knife is an inch from your coat, right over the place where the page is. He can feel that it is warm.
   col_vael: ... It took.
-  col_vael: I thought you were lost. I thought it had failed. I sat in that room for three nights writing her name. I got one thing right in my whole life. And I left it on a doorstep and went away to end the world.
+  col_vael: I thought you were lost. I thought it had failed. I sat in that room for three nights writing her name. ... Was it warm enough? The cupboard?
   * The knife falls on the Last Page and leaves no mark. Vaughn Vael sits down beside it and puts his inky hands over his face.
   if col_ribbon_shown
     * After a while he holds out one hand. You put the ribbon in it. His fingers close.

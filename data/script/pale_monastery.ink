@@ -60,7 +60,7 @@ script:
   if knows_origin
     asm_oldmonk: I met him, you know. Vael. It was twelve winters ago. A tall man in an archivist's coat came through the snow. He asked to see the first name on the true list. It was a child's.
     asm_oldmonk: He read it standing up. He asked if he might add something beside it. I said he must ask the Abbot. He left a folded sheet on the lectern and walked out into the snow with no hat.
-    asm_oldmonk: I have often wished I had said something kind to him. All I said was "mind the step".
+    asm_oldmonk: I told him to mind the step.
   else
     asm_oldmonk: I have looked after this graveyard since before the first village went blank. I remember when you could read all the stones.
 
@@ -148,7 +148,7 @@ script:
     asm_ferrun: It is gone. The Road will be safe again by spring. Go back to Lastlight, child. Your friends are waiting for you at a fire.
   else
     asm_ferrun: I am too old for the mountain. I will stay here and read. If there is still something to read tomorrow night, I will know that you won.
-    asm_ferrun: At the top you may have to choose between what is kind and what is true. Take your time, child. I have read ten thousand lives, and people who chose badly were nearly always in a hurry.
+    asm_ferrun: Take your time at the top, child. Eat something first. I have read ten thousand lives, and you would be surprised how often that was the trouble.
 
 [script asm_ferrun_meets]
 script:
@@ -185,12 +185,12 @@ script:
   asm_ferrun: You will want to know what you are. Tomorrow, on the mountain, Vael will tell you, and he will sound very sure. So let me tell you first. Then you can make up your own mind.
   asm_ferrun: You are not his daughter. He tried to write her back, and it did not work. And you are not a copy of her. You were always somebody else.
   asm_ferrun: Liesel was nine, and she asked for a brother or sister. Three nights after she was gone, her father wrote that wish down with a piece of the pen that wrote the world. He did not know how to finish it, so he stopped. That was you.
-  asm_ferrun: The gods wrote everyone else's life from start to finish. They made me blind, and they gave your knight his long guilt. They never wrote yours. Osric brought you up, and you did the rest yourself.
+  asm_ferrun: The gods wrote everyone else's life from start to finish. They made me blind, and they gave your knight his long guilt. They never wrote yours.
   choice
     "Osric knew, and he raised me anyway."
-      asm_ferrun: He knew from the first night. He wrote to me: "I have been holding it for an hour, and it simply is." He loved you, child. It was never a duty to him.
+      asm_ferrun: He knew from the first night. He wrote to me: "I have been holding it for an hour, and it simply is." Then there were four pages about milk.
     "So I'm a name-day present that got lost in the post."
-      asm_ferrun: Seven years early, and at the wrong address. Yes. But Osric kept you, and fed you, and taught you to trim a wick. I think you were lucky.
+      asm_ferrun: Seven years early, and at the wrong address. Yes. Osric taught you to trim a wick. He complained of your wicks in every letter.
     "He doesn't know I lived."
       asm_ferrun: No. He believes nothing can live unwritten. His whole plan depends on that. He has looked for "the blank" for nine years, and he never thought it might be a person.
   asm_ferrun: Now, we must be quick. The list goes to Lastlight tonight by sledge. With it the Order can read the names of the whole army on the way up the mountain, and keep them from being erased.
@@ -404,7 +404,7 @@ script:
   "Hollow brother": I came down to stop him, I think. I was very angry about something. He asked me what it was, and I told him, and now I cannot remember it.
   "Hollow brother": I feel so much better. I keep trying to think what it was. But it is gone, and it is very peaceful.
   if party elowen
-    elowen: I have seen that smile before, on my mother. Do not envy him. He has lost everything that made him who he was.
+    elowen: I have seen that smile before, on my mother. Do not smile back.
 
 [script asm_rub_shelfmark]
 script:
@@ -465,7 +465,7 @@ script:
   if party saffi
     saffi: I wanted to hate him the whole time. Now I can't even do that properly.
   if party nib
-    nib: He was the only one of them who was ever sorry. Nib does not know what to think.
+    nib: Nib is not going to take his gloves.
   xp 9000
   give sovereign_remedy
   * Behind the desk the stair goes down once more, to a room with a single lectern.
@@ -524,7 +524,6 @@ script:
   * That is all. The rest of the page is empty.
   fx blank
   * So now you know. You were Liesel Vael's name-day gift. She asked for a brother or sister. After she was erased, her father wrote you, with a piece of the pen that wrote the world. You arrived at a lamplighter's door, seven years too early, and Osric kept you.
-  * The gods never wrote you. You are here anyway.
   choice
     "(Fold the page and put it inside your coat.)"
       * You feel it there, warm against your ribs.

@@ -41,7 +41,7 @@ script:
         * Both ears come up. They are turning grey. One of them is torn, from an old fight with a badger.
         * The dog comes forward slowly, one step at a time. It puts its nose against the collar and whines.
         if party mari
-          mari: Oh. He was nearly gone, and he came back when he heard his name.
+          mari: He knows his name. Look! He knows it.
         if party nib
           nib: Nib likes this dog. Do not tell the dog.
         * You buckle the collar on. The rest of the pack gets up and goes away north. The grey dog turns toward Lastlight and trots off home.
@@ -209,7 +209,7 @@ script:
   * The white drains out of the cavern. Behind it there is only ordinary blue ice. In the ice, small and clear, is the rest of the unfinished word.
   * You cannot read it yet. But it was not there before.
   if party mari
-    mari: It was the hole that was left when they cut Liesel out of the world. It has been open for twelve years. I hope it can rest now.
+    mari: It was the hole that was left when they cut Liesel out of the world. It has been open for twelve years.
   * Something falls on your face through the hole in the roof. It is cold and wet, and it melts. It is ordinary snow, from an ordinary sky.
   xp 12000
   give sovereign_remedy
