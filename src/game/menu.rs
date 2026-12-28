@@ -804,6 +804,15 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
         (Tab::System, _) => {
             let s = g.save.settings.clone();
             let yes = |b: bool| if b { "On" } else { "Off" };
+            let screen = g.screen.clone();
+            // (Tapped, it is counted again.)
+            let mut told = format!("Top-up {}. Sent {} direct, {} other. Busy {}.", if screen.top_up { "on" } else { "off" }, screen.direct, screen.other, screen.busy);
+            if screen.failed > 0 {
+                told.push_str(&format!(" Failed {}.", screen.failed));
+            }
+            if let Some(t) = screen.warmth {
+                told.push_str(&format!(" {t} °C."));
+            }
             let rows = [
                 (500, "icon.quill", "Save game", "", ""),
                 (501, "icon.boot", "Walking speed", ["Slow", "Normal", "Fast"][(s.stride.clamp(1, 3) - 1) as usize], ""),
@@ -817,16 +826,16 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 (503, "icon.lamp", "Dim light in caves", yes(s.living_lamp), "The front light follows the game."),
                 (502, "icon.page", "Flip reader on the Verso", yes(s.turn_reader), "Play upside down on the other side of the world."),
                 (512, "icon.quill", "Draw spells", yes(s.draw), "Trace a symbol to cast. Off: just choose the spell."),
+                (513, "icon.page", "Screen", if screen.way.is_empty() { "-" } else { screen.way }, &told),
                 (505, "icon.x", "Save and quit to title", "", ""),
             ];
             for (k, (id, icon, label, value, sub)) in rows.iter().enumerate() {
-                let r = rect(60, 140 + k as i32 * 62, W - 120, 60);
+                let r = rect(60, 140 + k as i32 * 60, W - 120, 58);
                 row_in(g, r, *id, &Row { icon, title: label, right: value, sub, on: false }, 1);
             }
             let t = g.save.play_s;
-            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 950, W - 120, 30), Align::Center, Some(1));
-            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. If you know a symbol by heart, draw it over the enemy to cast at once. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 980, W - 140, 60), Align::Center, None);
-            note(g, 1032);
+            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 988, W - 120, 30), Align::Center, Some(1));
+            note(g, 1022);
         }
     }
 }

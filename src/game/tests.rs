@@ -536,3 +536,13 @@ fn the_coin_and_the_flag_rest() {
     assert!(turns(&mut g, coin, 1000) > 3, "the coin turns over once");
     assert_eq!(turns(&mut g, coin, 60_000), 0);
 }
+
+#[test]
+fn two_may_share_a_place_in_turn() {
+    let mut g = game(None);
+    let who = |g: &Game| g.map.ents.iter().filter(|e| e.sym == '1' && g.ent_live(e)).filter_map(|e| if let EntKind::Npc(n) = &e.kind { Some(n.clone()) } else { None }).collect::<Vec<_>>();
+    g.load_map("hcl_ath_lobby");
+    assert_eq!(who(&g), ["hcl_saffi"]);
+    g.save.set("saffi_joined", 1);
+    assert_eq!(who(&g), ["hcl_porter"]);
+}

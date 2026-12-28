@@ -139,6 +139,7 @@ pub struct Game {
     onward: Option<(i32, i32)>,
     pub now_unix: i64,
     pub utc_offset: i32,
+    pub screen: Screen,
     pub battery: Option<u8>,
     pub dirty: Dirty,
     pub(crate) hits: Vec<(Rect, u32)>,
@@ -378,6 +379,23 @@ pub fn skill_name(id: &str) -> &'static str {
     SKILLS.iter().find(|s| s.0 == id).map_or("", |s| s.1)
 }
 
+/// How the picture gets to the panel, for the page of options (`main.rs` fills it in).
+#[derive(Clone, Debug, Default)]
+pub struct Screen {
+    /// What moves is sent in this way now: `Direct`, `Fast` or `A2`. Empty: nothing yet.
+    pub way: &'static str,
+    /// The display drives a little further what the quick modes left short.
+    pub top_up: bool,
+    /// Pictures sent since the game was opened: direct, and in another way.
+    pub direct: u32,
+    pub other: u32,
+    /// How often the panel had no room, and how often it failed.
+    pub busy: u32,
+    pub failed: u32,
+    /// Degrees, where the panel says.
+    pub warmth: Option<i32>,
+}
+
 /// How many games can be kept.
 pub const SLOTS: usize = 3;
 
@@ -475,6 +493,7 @@ impl Game {
             now_unix: 1_798_000_000,
             utc_offset: 0,
             battery: None,
+            screen: Default::default(),
             dirty: Dirty::Full,
             hits: Vec::new(),
             save_dir,
