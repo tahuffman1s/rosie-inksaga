@@ -35,7 +35,7 @@ most one raw section (`script:` or `grid:`), and it comes last.
 ```text
 [npc brf_innkeeper]
 name = Hobb Tanner
-sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l, or a mon.* one for a beast in a scene
+sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l, or a monster (mon.quillboar)
 face = face.hesper             # their portrait; without the line, run tools/art/assign_faces.py
 move = wander                  # optional: strolls a step now and then over open ground near where they stand. Default: stands
 script:
@@ -164,6 +164,10 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene put stet 12,4`, `scene lift stet` | one of the `THINGS` of `scene.rs` stands there; it is gone again. On a map: `A = thing crown on a if !crown_taken` (also `ribbon`, `pennants`, `circle`) |
 | `scene white MAP 3,4 2x2` | white at once, without looking on |
 | `scene hide hero` | the leader is not shown: for a scene at another place, after a `warp` there |
+| `scene slay NPC` | like `fall`, and they lie there whatever their `if` on the map says next, until it is entered again |
+| `scene home`, `scene home NPC` | everybody (or this one) is again where the map has them |
+| `scene sleep NPC` | with shut eyes, until `scene rise NPC`. A `[npc]` with `move = asleep` sleeps until a scene wakes them |
+| `scene put tile.home.candle 5,4`, `scene take 5,4` | this picture stands there until the map is entered again; whatever thing is there is gone (also one of the map) |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left; in a room it is dark then |
@@ -375,6 +379,8 @@ J = prop icon.crown 0.8                   # a picture of that size, nothing to b
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 J = thing cart if !cheese_sold             # it only stands there: cart catapult seal fire, or a tile without a letter (`in.forge.door`)
 J = thing lampshade if x                  # a thing, drawn as `tile.lampshade`; touched, it runs `thing_lampshade`. `thing board`: the notice board (else the game finds a place)
+J = thing tile.home.candle                # only to be looked at: any picture (`mon.scarecrow`, `icon.sword`)
+K = thing cold on l if !lit_it            # a lamp that is out while this is so
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 K = show tile.fire 1.5 on . if city_burns # a picture that stands there (`fx.smoke`: a column of it); nobody walks through
 grid:

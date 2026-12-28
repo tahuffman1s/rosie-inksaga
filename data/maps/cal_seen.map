@@ -1,0 +1,40 @@
+# What a scene of Caldermark needs to be seen: lamps that are out, beasts, things that lie about.
+
+[more hlm_village]
+at 20,4 = thing cold on l if !hlm_lamp1 or hlm_out1 or osric_taken and !hlm_again1 and !hlm_lit_for_osric
+at 29,4 = thing cold on l if !hlm_lamp2 or hlm_out2 or osric_taken and !hlm_again2 and !hlm_lit_for_osric
+at 24,10 = thing cold on l if !hlm_lamp3 or hlm_out3 or osric_taken and !hlm_again3 and !hlm_lit_for_osric
+at 20,17 = npc hlm_boar on " if q.mq00 == 50
+at 22,26 = npc hlm_old_sow on , if q.hlm_sow == 10
+at 25,25 = npc hlm_piglet_a on , if hlm_piglets or hlm_piglets_spared
+at 25,27 = npc hlm_piglet_b on , if hlm_piglets or hlm_piglets_spared
+at 26,26 = npc hlm_piglet_c on , if hlm_piglets or hlm_piglets_spared
+at 26,25 = npc hlm_piglet_d on , if hlm_piglets or hlm_piglets_spared
+
+[more brf_town]
+at 12,21 = thing tile.prop.bell on % if q.brf_sixth < 20
+at 10,21 = npc brf_heifer on " if !aldric_dead
+at 10,22 = npc brf_heifer on " if !aldric_dead
+at 14,21 = npc brf_heifer on " if !aldric_dead
+at 14,22 = npc brf_heifer on " if !aldric_dead
+at 10,20 = npc brf_heifer on " if !aldric_dead
+at 4,21 = npc brf_ox on " if !aldric_dead
+at 6,21 = npc brf_ox on " if !aldric_dead
+at 31,20 = thing mon.scarecrow on "
+at 31,19 = npc brf_crow on " if q.brf_rings < 20
+at 30,21 = npc brf_crow on " if q.brf_rings < 20
+at 31,21 = npc brf_crow on " if q.brf_rings < 20
+
+[more brf_inn]
+at 10,7 = thing icon.sword if !corwin_joined
+
+[more hcl_wards]
+at 20,19 = thing cold on l if !hcl_dark1
+at 29,22 = thing cold on l if !hcl_dark2
+at 19,24 = thing cold on l if !hcl_dark3
+at 29,26 = thing cold on l if !hcl_dark4
+
+[more hcl_keep_throne]
+at 10,3 = thing tile.prop.kingcandle if !aldric_dead
+at 10,4 = thing tile.prop.kingcandle.out if aldric_dead
+at 5,3 = thing tile.chest if party corwin

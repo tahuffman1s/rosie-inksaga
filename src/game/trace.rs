@@ -115,9 +115,9 @@ impl Trace {
     /// The time that is left, as a bar.
     pub fn paint_time(&self, g: &mut Game, r: Rect) {
         gfx::bar(&mut g.canvas, r, 1, 1, 0);
-        let full = g.grab(r, None);
+        let full = g.grab(r);
         gfx::bar(&mut g.canvas, r, 0, 1, 0);
-        let empty = g.grab(r, None);
+        let empty = g.grab(r);
         g.stage.cast.push(Actor { blink: Some(empty), ..Actor::new(full, r.x, r.y, 1, Act::Drain { since: self.since, takes: self.limit }, r) });
     }
 }

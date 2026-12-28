@@ -17,8 +17,8 @@ C = warp brf_chapel B on +
 W = warp brf_smithy B on +
 D = warp brf_marren B on +
 E = warp brf_pawn B on +
-B = npc brf_sergeant on = if !corwin_joined
-S = npc brf_sergeant on : if corwin_joined
+B = npc brf_sergeant on = if !corwin_joined or !brf_vouched and q.mq01 < 50
+S = npc brf_sergeant on : if corwin_joined and brf_vouched or corwin_joined and q.mq01 >= 50
 7 = npc brf_tollman
 1 = npc brf_cheesewife
 2 = npc brf_pedlar
@@ -52,23 +52,23 @@ t..rrrrrrr.rrrrr..rrrrr"~~".rrrr.t
 t.,rrrrrrr.rrrrr.,rrrrr"~~".rrrr.t
 t.l#v#I#v#0#vLv#lu#vTv#"~~".#C##.t
 t,....:::::::::::::::.."~~":::...t
-t...*,:,.l___:_K____:.."~~":rrrr.t
+t...*R:,.l___:_K____:.."~~":rrrr.t
 t..N..:..__cc_w__x___.M"~~":rrrr.t
 t...*.:J.__1______2__.."~~":rrrr.t
-t.....:.._____:_3___l,."~~":#H##lt
+t.....:.._____:_3___lt."~~":#H##lt
 t....,:.......:........"~~":7....t
 ::A:::::::::::::::::::::B=:S::::::
 t...9..*,..:.....,.P:.8"~~",.:O..t
-t..........:.R...*..:F."~~"..:...t
+t..........:.....*..:F."~~"..:...t
 t..,....,..:........:*."~~"ff.ffft
 t........,.:.....,..:.."~~"f".""ft
 t.:::::::::::::::::::.."~~"f".""ft
-t,...Q.*X...G..5.rrrrr."~~"f".Y"ft
-t.ff.fff.ff.fff..rrrrr."~~"f""""ft
-t.f""""f.f"V""f.u#vWv#n"~~"f"""|ft
-t.f""""f.f""%"f....:..."~~"f""""ft
-t.f""""f.f""""f.:::::::"~~"fffffft
-t.ffffff.ffffff.,:...:."~~"......t
+t,...Q.*X...G..5.rrrrr."~~"f".""ft
+t.ff.fff.ff.ffff.rrrrr."~~"f""""ft
+t.f""""f.f"V"""fu#vWv#n"~~"f""Y|ft
+t.f""""f.f""%""f...:..."~~"f""""ft
+t.f""""f.f"""""f:::::::"~~"fffffft
+t.ffffff.fffffff,:...:."~~"......t
 t...*..*........rrr.rrr"~~"....Z.t
 t.ff.fff..,.xx..rrr.rrr"~~".ttt*.t
 t.f"6"6f.4.*u...#D#.#EU"~~".,tt..t

@@ -1047,7 +1047,7 @@ impl Game {
         self.crimes.awake = false;
         self.cell_door(false);
         self.go(JAIL, "A");
-        let first = if again { vec!["law_in_again".to_string()] } else { vec!["law_in".to_string(), format!("law_in_{hold}")] };
+        let first = if again { vec!["law_in_again".to_string(), "law_in_rest".into()] } else { vec!["law_in".to_string(), format!("law_in_{hold}"), "law_in_rest".into()] };
         let b: Vec<Stmt> = first.iter().filter_map(|s| self.db.scripts.get(s)).flat_map(|b| voiced(self, b, "law_warder", 0, 0).iter().cloned().collect::<Vec<_>>()).collect();
         self.run(Rc::new(b));
     }

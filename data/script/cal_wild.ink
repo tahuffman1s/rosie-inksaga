@@ -52,12 +52,21 @@ script:
 [script bar_guardian]
 script:
   if !bar_guardian_done
+    scene slay bar_knight
+    scene stand bar_knight 28,18
     * The last chamber of the barrow. A knight lies on a stone bed next to a rotten flag. He is a ghost, drawn in pale lines, and there is tiny writing all over his armour. It is the story of his life.
-    * You step inside with your light, and he sits up. Two crowned ghosts come out of the walls. Their eyes glow.
+    scene rise bar_knight
+    scene wait 4
+    scene stand bar_wight_a 27,17
+    scene stand bar_wight_b 30,17
+    * Two crowned ghosts have come out of the walls.
     "The Palimpsest Knight": WHO READS US?
     battle palimpsest_knight barrow_wight barrow_wight
     if won
-      * The writing runs off his armour like water. The knight lies down again.
+      scene hide bar_wight_a
+      scene hide bar_wight_b
+      scene slay bar_knight
+      * The writing runs off his armour like water.
       * There are stairs behind the stone bed. They lead down to a long, dry passage under the hills. The builders left their mark on the walls. It is much older than Caldermark.
       * The air from the passage smells of canal water.
       set bar_guardian_done
@@ -66,7 +75,11 @@ script:
       if party corwin
         corwin: The old kings' road! They say it comes out under Highcalder, by the oldest well. I used to tell that story to the recruits. I never thought it was true.
     else
-      * You are driven back up the passage. The knight lies down again behind you.
+      scene hero 29,24
+      scene hide bar_wight_a
+      scene hide bar_wight_b
+      scene slay bar_knight
+      * You are back in the passage. Behind you it is quiet again.
   else
     * There is only dust on the stone bed. The stairs behind it lead down. You can smell canal water.
 
@@ -194,7 +207,7 @@ script:
       "Sing it. It belongs in the song."
         take cal_verse
         cal_cantor: Then tomorrow we will sing six verses. I do not know what the Prior will say.
-        * He sings it once, very quietly, to try it. The song is complete now. The lamps on the altar burn a little brighter.
+        * He sings it once, very quietly, to try it. Nobody stops for four beats.
         set cal_verse_sung
         give seed_will
         rep monks 3
@@ -307,19 +320,33 @@ script:
 [script cal_crypt_end]
 script:
   if !cal_crypt_done
-    * The lowest chamber. There are stone seats all round it. A dead monk sits in every one, and they are all singing the Lauds of the Hand. They sing six verses.
-    * A dead man with a crown sits on a chair in the middle, with a ghostly knight on each side. He beats time with his staff. Then he sees your light and stops. The singing stops too.
+    scene stand cal_first_prior 3,24
+    scene stand bar_knight 2,25
+    scene stand cal_dead_monk_a 2,23
+    scene stand cal_dead_monk_b 5,24
+    scene stand cal_dead_monk_c 4,26
+    * The lowest chamber. The dead monks are all singing the Lauds of the Hand. They sing six verses.
+    * The one with the crown beats time with his staff. Then he sees your light and stops. The singing stops too.
     "The First Prior": YOU DO NOT KNOW THE WORDS. YOU ARE NOT IN THE BOOK. YOU ARE NOT IN ANY BOOK.
     battle palimpsest_knight palimpsest_knight barrow_wight
     if won
-      * The staff falls. One by one the monks bow their heads. Now they are only bones.
-      * A little lantern lies on the chair. It is five hundred years old, and there is a dent in it. It must have been Saint Aumra's.
+      scene hide bar_knight
+      scene slay cal_first_prior
+      * The staff falls.
+      scene hide cal_dead_monk_a
+      scene hide cal_dead_monk_b
+      scene hide cal_dead_monk_c
+      scene hide cal_first_prior
+      scene put lantern 3,24
+      * There are only bones on the seats, and a little lantern. It is five hundred years old, and there is a dent in it. It must have been Saint Aumra's.
+      scene take 3,24
       give dawn_ward
       give phoenix_quill
       set cal_crypt_done
       xp 400
       rep monks 3
     else
-      * You run back up the stairs. Below you, the singing starts again from the first verse.
+      scene hero 4,18
+      * You run. Behind you, the singing starts again from the first verse.
   else
     * The seats are quiet. The monks have finished their song.

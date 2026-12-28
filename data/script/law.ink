@@ -445,6 +445,7 @@ script:
 name = Warder Gudgeon
 sprite = char.guard
 face = face.folk.guard.0
+move = asleep
 script:
   if law_open
     * He snores.
@@ -483,6 +484,7 @@ script:
 
 [script law_in]
 script:
+  scene rise law_warder
   if law_carried
     * Somebody drops you on straw.
     law_warder: That one's heavy. Who's got the book? Name... name... I'll put "ditto".
@@ -560,8 +562,14 @@ script:
   else
     law_warder: {days} days. I think. Tell me if it feels longer. I can't always tell, on this side.
 
+# He has said his piece and put his cheek back on the book.
+[script law_in_rest]
+script:
+  scene sleep law_warder
+
 [script law_in_again]
 script:
+  scene rise law_warder
   law_warder: Back in. And I'm adding a day, because I'd only just dropped off.
   if rand < 50
     law_cellmate: You were nearly at the table! I was cheering. Quietly.
@@ -601,6 +609,7 @@ script:
 
 [script law_wakes]
 script:
+  scene rise law_warder
   if rand < 34
     law_warder: Mm? Pru? ...You're not Pru.
   elif rand < 50
@@ -612,6 +621,7 @@ script:
       law hush
       if law_ok
         law_warder: Oh. Good. I was worried for a... mm...
+        scene sleep law_warder
       else
         law_warder: I never dream in colour. Back you go, come on.
         run law_caught

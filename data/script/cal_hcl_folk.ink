@@ -390,6 +390,7 @@ script:
 name = Sleeping Student
 sprite = char.scholar
 face = face.folk.scholar.1
+move = asleep
 script:
   * He has fallen asleep on "A Concordance of Storm Glyphs", volume nine. There is drool on the page.
 
@@ -434,7 +435,7 @@ script:
     "A room."
       inn 25
     "Does anyone play cards?"
-      hcl_orla: There's a student by the window who plays Blot when he should be reading.
+      hcl_orla: There's a student over there who plays Blot when he should be reading.
       cards student
     "What's the talk?"
       if aldric_dead
@@ -838,7 +839,8 @@ script:
     * You tell him about Tam, and about the clerk with the bit of string. Father Ansel turns the candle over and looks at the seal.
     hcl_ansel: It is good work. Leave it with me. People come here in the dark now, and we are short of candles.
     take hcl_false_candle
-    * He puts it on the altar and lights it. A woman in the last pew looks up.
+    scene put tile.home.candle 7,4
+    * He lights it. A woman in the last pew looks up.
     rep monks 2
     set hcl_candle_end 3
     quest hcl_candle 100
@@ -850,7 +852,13 @@ script:
       "Tell me."
         hcl_ansel: I would burn it here on the altar, and pray for the King's health. The doors would be open. Then everyone could see how long such a short candle really burns.
         take hcl_false_candle
-        * Father Ansel lights the short candle from the altar lamp. It burns for hours. By evening half of King's Hill has come to see it and to pray for the King.
+        scene put tile.home.candle 7,4
+        * Father Ansel lights the short candle from the altar lamp. It burns, and it goes on burning.
+        if hour < 18
+          time until 18
+        scene come hcl_lady_stroll 6,6
+        scene come hcl_old_soldier 10,6
+        * By evening half of King's Hill has come to see it and to pray for the King.
         give well_water 2
         rep monks 2
         rep crown 2
@@ -899,6 +907,7 @@ script:
         hcl_ottoline: I never opened it. I was too embarrassed. Hodge! Bring the book, and give it to this person.
       "I can see it from here. It's holding up the fire-screen."
         hcl_ottoline: Hodge, is that a book? I thought it was a brick. Give it to this person.
+    scene walk hcl_butler 9,6
     hcl_butler: Here is the book, my lady. I dust it every year.
     give hcl_book_etiquette
     set hcl_bk_dukes
@@ -972,7 +981,7 @@ name = Wards Cat
 sprite = char.cat
 face = face.folk.cat.1
 script:
-  * A one-eared tomcat sits on a wall. Part of the wall has turned white. The cat keeps away from that part.
+  * A one-eared tomcat. It keeps an eye on the white patch.
 
 [npc hcl_w_wellwife]
 name = Mother Dunk
@@ -1021,7 +1030,7 @@ script:
   elif hcl_bk_best == 1
     hcl_posy: I can still remember most of them. Wolf, bear, boar, bat. I forgot how you spell "wyrm".
   elif q.hcl_overdue == 10
-    * A girl of about seven sits under the table with a big book on her knees. She moves her finger along the words. Someone has written the name under every picture in pencil. The writing gets better from page to page.
+    * A girl of about seven sits on the floor with a big book on her knees. She moves her finger along the words. Someone has written the name under every picture in pencil. The writing gets better from page to page.
     hcl_posy: This is the quillboar. Q, U, I, L, L. It has feathers, but it's a pig. Are you taking my book?
     choice
       "It belongs to the library, Posy. They want it back."
@@ -1159,9 +1168,9 @@ script:
 script:
   if q.hcl_darkrow == 10 and !hcl_dark1
     * The west lamp of Dark Row. It is dry and covered in soot. You clean it and fill it.
+    set lamp_at 11
     run kindle_lamp
-    * The lamp is lit for the first time since winter. The shadows move back a little.
-    set hcl_dark1
+    * It is the first light in here since the winter.
     add hcl_darklamps 1
     run hcl_dark_count
   elif hcl_dark1
@@ -1173,9 +1182,9 @@ script:
 script:
   if q.hcl_darkrow == 10 and !hcl_dark2
     * The lamp in the middle of the wall. Somebody has hung a dead rat on it. You take the rat away and fill the lamp.
+    set lamp_at 12
     run kindle_lamp
-    * That makes two. Now you can see all the way down the lane.
-    set hcl_dark2
+    * That makes two.
     add hcl_darklamps 1
     run hcl_dark_count
   elif hcl_dark2
@@ -1186,17 +1195,28 @@ script:
 [script hcl_dark3]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark3
-    * The sharp bend. The lamp here is wet and slimy. Something moves in the dark under it. You raise your lantern and see two white eyes. Then four. Then a shape like a dog, made of ink.
+    * The sharp bend. The lamp here is wet and slimy. Something moves in the dark under it.
+    scene stand hcl_blot_a 24,24
+    scene wait 5
+    scene stand hcl_blot_b 23,25
+    scene wait 5
+    scene stand hcl_row_hound 22,24
+    * It is made of ink, all of it, and it drips.
     battle blot blot inkhound
     if won
-      * They melt and run away between the cobbles. You wipe the lamp with your sleeve and fill it. Your hand shakes a little.
+      scene hide hcl_row_hound
+      scene hide hcl_blot_a
+      scene hide hcl_blot_b
+      * There is a puddle between the cobbles, and then there isn't. You wipe the lamp with your sleeve and fill it. Your hand shakes a little.
+      set lamp_at 13
       run kindle_lamp
       * That makes three.
-      set hcl_dark3
       add hcl_darklamps 1
       run hcl_dark_count
     else
-      * You run back out of the bend. It goes dark again behind you.
+      scene hero 25,24
+      scene home
+      * You run. When you look back, there is nothing under the lamp. Something drips.
   elif hcl_dark3
     * The lamp is burning well. There is a stain on the cobbles under it, shaped like a dog.
   else
@@ -1206,9 +1226,9 @@ script:
 script:
   if q.hcl_darkrow == 10 and !hcl_dark4
     * The far corner. This is the last lamp of Dark Row. You fill it.
+    set lamp_at 14
     run kindle_lamp
     * That makes four. Somewhere behind the wall a shutter opens, and a woman says, "Well, I never!"
-    set hcl_dark4
     add hcl_darklamps 1
     run hcl_dark_count
   elif hcl_dark4

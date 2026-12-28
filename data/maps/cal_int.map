@@ -5,6 +5,7 @@ name = The Lamplighter's House
 theme = house
 kind = interior
 encounters = -
+enter = hlm_home_enter
 B = warp hlm_village H on +
 A = mark
 O = npc hlm_osric if q.mq00 == 80
@@ -168,7 +169,9 @@ B = warp brf_town I on +
 5 = npc brf_cook
 2 = npc brf_corwin if !corwin_joined
 3 = npc brf_bully if !corwin_joined
-4 = npc brf_drinker
+0 = npc brf_bully_b if !corwin_joined
+4 = npc brf_drinker on q
+9 = npc brf_wat on q
 6 = npc brf_bard
 7 = npc brf_maid
 C = warp brf_inn_up A on >
@@ -182,8 +185,8 @@ grid:
 ##cccc1........##
 ##.......mq3...##
 ##.......2.....##
-##..qmq...3....##
-##..4......8.6.##
+##..4m9...0....##
+##.........8.6.##
 ##x...........p##
 ########B########
 #################
@@ -383,8 +386,8 @@ grid:
 #################
 ########C########
 ###kk.|._.|.kk###
-###...cc_.....###
 ###.....1.....###
+###...ccccc...###
 ###..|.._..|..###
 ###....._.....###
 ###.2..._...3.###
@@ -467,6 +470,7 @@ B = warp hcl_city I on +
 5 = npc hcl_inn_gossip
 6 = npc hcl_inn_minstrel
 7 = npc hcl_inn_sailor
+8 = npc hcl_inn_student on q
 grid:
 #################
 #################
@@ -474,7 +478,7 @@ grid:
 ##uu.kk.h.kk.uu##
 ##.2...........##
 ##cccc1........##
-##.......mq.qmq##
+##.......mq.8mq##
 ##.......3...4.##
 ##..qmq........##
 ##...5..7......##

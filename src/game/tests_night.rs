@@ -213,8 +213,10 @@ fn they_walk_home_and_come_back() {
     // Over the page and back: nobody waits there any more.
     g.night_over_page();
     assert_eq!(g.walkers(), 0);
-    let night = folk_here(&g).len();
-    assert!(night * 2 < day.len(), "{night} of {}", day.len());
+    // (The beasts at the fair stay where they are.)
+    let folk = |of: Vec<(String, (i32, i32))>| of.iter().filter(|f| !life::groups(&g.db.npcs[&f.0].sprite).contains(&"animal")).count();
+    let (night, all) = (folk(folk_here(&g)), folk(day.clone()));
+    assert!(night * 2 < all, "{night} of {all}");
     // In the morning all of them are back, where they were.
     set(&mut g, 5, 59);
     go(&mut g, 2_000);

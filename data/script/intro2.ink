@@ -409,8 +409,8 @@ script:
 
 [npc intro2_cow]
 name = Duchess
-sprite = char.cow
-face = face.folk.cow.0
+sprite = char.duchess
+face = face.folk.duchess.0
 script:
   if intro2_tilly == 1
     * Duchess has a corner of paper in her mouth.

@@ -8,6 +8,7 @@
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
 //! act X Y KIND            as if one had walked up to it (npc) or onto it (trigger)
+//! things | won | lost      the things the game put there; the end of the fight that is on
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
 //! home own HOUSE | home put ITEM X Y [WAY] | home paper ITEM | home arrange | home touch X Y     a house of one's own
 //! days N                  so many days later; board: read the notice board; job WORK: take it on
@@ -78,6 +79,10 @@ fn main() {
             Some("shop") => g.debug_shop(w[1]),
             Some("beat_them") => g.debug_beat(),
             Some("sneak") => g.save.sneak = !g.save.sneak,
+            Some("ents") => g.debug_ents().iter().for_each(|e| println!("{},{} {} {}", e.0, e.1, e.2, e.3)),
+            Some("things") => g.debug_things(),
+            Some("won") => g.debug_over(true),
+            Some("lost") => g.debug_over(false),
             Some("wanted") => {
                 g.save.bounty.insert(w[1].into(), n(2));
             }
@@ -103,7 +108,6 @@ fn main() {
             Some("coffer") => g.debug_coffer(),
             Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
-            Some("ents") => g.debug_ents().iter().for_each(|e| println!("{e:?}")),
             Some("until") => {
                 // Read on until something is said that has this in it (or the mode is that).
                 let (t, want) = (w[1..].join(" "), 400);

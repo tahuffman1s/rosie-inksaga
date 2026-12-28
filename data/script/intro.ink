@@ -8,7 +8,10 @@
 [script intro_kindle]
 script:
   hlm_osric: Right. Before you go near a lamp. I've done the fire and you've done the wicks, ever since that business with the ladder. Today you do both.
-  * He sets his lantern on the bench under the oak and opens the shutter. Then he draws in the lamp-smoke with one finger. Up, and down, like a roof.
+  scene put tile.home.lamp_brass 24,7
+  scene face hlm_osric 24,7
+  scene face hero 24,7
+  * He puts his lantern down under the oak and opens the shutter. Then he draws in the lamp-smoke with one finger. Up, and down, like a roof.
   * The lines hang there and flicker. When one end comes up bright, the other goes out.
   choice
     "What happened to your eyebrow?"
@@ -37,20 +40,26 @@ script:
     choice
       "Again."
         hlm_osric: Good. Slower.
+        scene walk hlm_osric 24,4
         trace kindle
         if won
           fx flash
-          * The wick lights. Osric comes back from behind the tree.
+          * The wick lights. Osric looks round the tree.
+          scene walk hlm_osric 23,8
         else
           fx flash
-          * There is another bang. Osric's hat has a hole in it. He turns it round so that the hole is at the back.
+          * There is another bang. Osric looks round the tree. His hat has a hole in it.
+          scene walk hlm_osric 23,8
+          * He turns it round so that the hole is at the back.
           hlm_osric: It gets better. It did for me. Around forty.
       "You do it."
         * He does it without looking, while he puts your hair out with his other hand.
+  scene take 24,7
 
 [script intro_lamp]
 script:
   trace kindle
+  run lamp_catches
   fx flash
   if hlm_lamps == 0
     if traced >= 75
@@ -78,6 +87,7 @@ script:
 [script kindle_lamp]
 script:
   trace kindle
+  run lamp_catches
   fx flash
   if traced >= 75
     * The wick takes it at once.
@@ -85,6 +95,31 @@ script:
     * It smokes, and then it burns.
   else
     * It bangs, and there is soot on your nose. The second one lights.
+
+# Which lamp it is (`lamp_at`, set by who runs these two): it burns while one reads of it.
+[script lamp_catches]
+script:
+  if lamp_at == 1
+    set hlm_lamp1
+  elif lamp_at == 2
+    set hlm_lamp2
+  elif lamp_at == 3
+    set hlm_lamp3
+  elif lamp_at == 4
+    set hlm_again1
+  elif lamp_at == 5
+    set hlm_again2
+  elif lamp_at == 6
+    set hlm_again3
+  elif lamp_at == 11
+    set hcl_dark1
+  elif lamp_at == 12
+    set hcl_dark2
+  elif lamp_at == 13
+    set hcl_dark3
+  elif lamp_at == 14
+    set hcl_dark4
+  set lamp_at 0
 
 # ================================================================ Hollowmere: the box
 
@@ -195,7 +230,11 @@ script:
       brf_angler: I've had four cups of tea.
     "I suppose so."
       brf_angler: Good. Good, good, good.
-  * He pushes the rod into your hands and walks very fast behind the willow.
+  * He pushes the rod into your hands.
+  scene walk brf_angler 22,9
+  scene hide brf_angler
+  scene hero 22,13
+  scene face hero 23,13
   * The float goes under. The line runs out across the river.
   choice
     "Pull!"
@@ -208,14 +247,18 @@ script:
       "The willow": LET HIM RUN! HE'LL TIRE!
   * The line stops. The float comes up and sits still.
   "The willow": IS HE RESTING? THEN PULL, FOR PITY'S SAKE!
+  scene put icon.fish 23,14 0.7
   * You pull. A brown fish as long as your arm comes up on to the grass. It looks furious.
-  * Old Wybert comes back, doing up his belt. He looks at the fish, and then he looks at you.
+  scene stand brf_angler 22,9
+  scene walk brf_angler 22,12
+  * Old Wybert does up his belt. He looks at the fish, and then he looks at you.
   brf_angler: That's Gerald. I've been after Gerald for eleven years.
   choice
     "He's yours. You had him first."
       brf_angler: I had him first. Yes. That's how I'll tell it.
     "He'd feed four people."
       brf_angler: And then what would I do on Tuesdays?
+  scene take 23,14
   * He puts Gerald back in the river, and you both watch the place for a while.
   brf_angler: Take my brother's rod. I only use it to hold the door. It pulls to the left, and so did he.
   give intro_rod
@@ -355,7 +398,12 @@ script:
       brf_piper: A ribbon. Any colour except white.
     "Isn't the sergeant called Mabel?"
       brf_piper: Yes. That's why nobody will shout for her.
-  * You nail it up at the top. A man reaches past you, takes down the notice next to it, and puts it in his hat. He goes off with a shovel.
+  scene hero 3,7
+  scene face hero 3,6
+  * You nail it up at the top.
+  scene come brf_fairgoer 4,7
+  * A man with a shovel reaches past you, takes down the notice next to it, and puts it in his hat.
+  scene leave brf_fairgoer
   brf_piper: That was the drains. That's two gold, the drains! I'd do it, but Mam says not in these shoes.
   * She reads the rest out loud with her finger on the paper. Rats. Rats. A wolf. Rats, but the writing is nicer.
   set taught_board
@@ -371,7 +419,10 @@ script:
       hcl_goodwife: Oh, he was honest. He fell down the steps of King's Hill.
     "How much does it pay?"
       hcl_goodwife: Not enough. Look at that one, though. Eleven gold for a wolf! I'm in the wrong business.
-  * She runs her finger down the other notices. A boy ducks under her arm, pulls one off, and runs.
+  * She runs her finger down the other notices.
+  scene come hcl_potboy 37,7
+  * A boy ducks under her arm and pulls one off.
+  scene leave hcl_potboy
   hcl_goodwife: That was the wolf. You have to be quick. Give me my eggs. ...There were six.
   * There are six. She counts them twice.
   set taught_board
@@ -381,13 +432,19 @@ script:
 
 [script intro_blot]
 script:
-  brf_hobb: Wat's in the corner. He's just taking Jem's egg money.
+  brf_hobb: Wat's over there. He's just taking Jem's egg money.
+  run intro_blot_hand
+
+[script intro_blot_hand]
+script:
+  scene face brf_drinker 6,8
+  scene face brf_wat 4,8
   * Wat the Drover and Jem Ruddock have three cards each, and a heap of pennies between them. Jem puts two of his back and takes two new ones.
   * Wat pushes five more pennies in. Jem looks at his cards for a long time. Then he pushes in five of his own.
   brf_drinker: Ha! Three anchors! That's a fleet!
-  "Wat the Drover": Two lamps, and the Drowned King. He goes with anybody, the King. So that's three lamps, and lamps beat anchors.
+  brf_wat: Two lamps, and the Drowned King. He goes with anybody, the King. So that's three lamps, and lamps beat anchors.
   brf_drinker: But you scratched your neck! You only do that when you've got nothing!
-  "Wat the Drover": I've got fleas, Jem.
+  brf_wat: I've got fleas, Jem.
   * Jem goes back to his beer. Wat pushes the empty stool out with his foot and looks at you.
   set intro_blot_seen
   choice
@@ -399,7 +456,19 @@ script:
 
 [script intro_law]
 script:
-  * There is a crowd on the square. Sergeant Oxley is standing next to Sly Jocelyn's best grey horse with a wet rag in her hand. The rag is grey. The horse's nose is brown.
+  scene stand brf_horse 11,10
+  scene stand brf_sergeant 12,10
+  scene stand brf_coper 10,10
+  scene stand brf_carter 11,11
+  scene stand brf_fairgoer 9,11
+  scene stand brf_tout 13,11
+  scene face brf_sergeant 10,10
+  scene face brf_coper 12,10
+  scene face brf_carter 11,10
+  scene face brf_fairgoer 9,10
+  scene face brf_tout 13,10
+  scene look 11,10
+  * There is a crowd on the square. Sergeant Oxley has a wet rag in her hand. The rag is grey. So was Sly Jocelyn's best horse, this morning. Now its nose is brown.
   brf_sergeant: This is Ned Carter's horse, Jocelyn.
   brf_coper: Is it? I thought I knew the face.
   brf_sergeant: Ned gets his horse back, and you owe thirty gold for stealing it. Have you got thirty gold?
@@ -408,26 +477,48 @@ script:
   * Sly Jocelyn looks at the road, and the bridge, and the sergeant's stick. Then he sits down and takes off his left boot. There is thirty gold in it.
   if party corwin
     corwin: It's always the left boot.
+  scene walk brf_sergeant 16,12
+  scene home brf_sergeant
   set intro_law_seen
 
 # ================================================================ Highcalder: a purse, and quiet feet
 
 [script intro_purse]
 script:
-  * The Lanternmarket is packed. A gentleman with a fur collar is telling an egg-seller what is wrong with her eggs.
-  * A small girl stands right behind him. When he moves his feet, she moves hers. When he waves his arm, her hand goes into his coat.
+  scene stand hcl_goodwife 23,12
+  scene stand hcl_fur 24,12
+  scene stand hcl_urchin 25,12
+  scene stand hcl_watchman 22,14
+  scene face hcl_goodwife 24,12
+  scene face hcl_fur 23,12
+  scene face hcl_urchin 24,12
+  scene face hcl_watchman 21,14
+  scene look 24,12
+  * The Lanternmarket is packed. A gentleman with a fur collar is telling an egg-seller what is wrong with her eggs. A small girl stands right behind him.
+  scene walk hcl_fur 24,13
+  scene walk hcl_urchin 25,13
+  scene face hcl_fur 23,13
+  scene face hcl_urchin 24,13
+  * When he moves his feet, she moves hers. Then he waves his arm, and her hand goes into his coat.
   * It comes out with a purse. He is still talking about eggs.
   if party saffi
     saffi: Did you SEE that? She just... she's looking at us. Why is she looking at us?
-  * The girl puts a finger to her lips. Watchman Dodd turns round, and she is suddenly very interested in a cabbage.
+  scene face hcl_urchin 25,14
+  * The girl puts a finger to her lips.
+  scene walk hcl_watchman 23,14
+  scene walk hcl_urchin 27,12
+  scene face hcl_urchin 28,12
+  * She is suddenly very interested in a cabbage.
   hcl_watchman: Something the matter?
   choice
     "No."
       hcl_watchman: Good. My feet hurt.
     "That man's purse is gone."
       hcl_watchman: Is it? Did you see who took it?
+      scene hide hcl_urchin
       * You look round. There is only the cabbage.
       hcl_watchman: I'll put down "persons", then. If I'd had my hand on them, it'd be a fine or a cell. I never have my hand on them.
+  scene home
   set intro_purse_seen
 
 [script intro_sneak]
@@ -440,12 +531,25 @@ script:
       hcl_urchin: They did. I had to sweep out the watch-house for a week. They've got a cat.
     "Give it back."
       hcl_urchin: I always do! I drop it round the corner, and he thinks he's an idiot. ...I keep a bit.
+  scene stand hcl_watchman 22,14
+  scene face hcl_watchman 21,14
+  if party corwin
+    scene stand brf_corwin 20,12
+    scene face brf_corwin 20,11
   hcl_urchin: I'm doing Dodd now. Just following, for fun. I got as far as the bridge once. He HUMS. You go last.
-  * She sets off behind the watchman on the sides of her feet. When he stops, she stops. You do the same.
-  * Halfway round the square you step on a cabbage leaf. Dodd lifts his head. Nim stands still, right behind his back, so you stand still too. He scratches his ear and walks on, humming.
+  scene walk hcl_urchin 24,14
+  scene hero 26,14
+  * She goes on the sides of her feet. When he stops, she stops. You do the same.
+  scene walk hcl_watchman 19,14
+  scene walk hcl_urchin 21,14
+  scene hero 23,14
+  scene face hcl_watchman 19,13
+  * You step on a cabbage leaf. Dodd lifts his head. Nim stands still, so you stand still too. He scratches his ear.
+  scene walk hcl_watchman 17,14
   hcl_urchin: You walk like a wardrobe! But he didn't turn round. Stay out of the front of them, that's the bit with the eyes.
   if party corwin
     * Ser Corwin has been standing by the fish stall with his back to you the whole time.
+  scene home hcl_watchman
   set taught_sneak
 
 # Nib can do it too.
@@ -453,10 +557,12 @@ script:
 script:
   * Nib is looking at {wren}'s boots.
   "Nib": Nib heard those boots from the harbour wall. Clop. Clop. Here comes the lamp-person, hide the silver.
+  scene stand intro_crabber near
   * He slips in behind a man with a crab-pot and walks ten steps in the man's shadow. The man does not turn round. Nib comes back with a crab.
   "Nib": Now the lamp-person.
   * You walk ten steps behind the man with the crab-pot. You roll your feet, and you stop when he stops. He does not turn round.
   "Nib": Better! Clop, but a small clop. Nib will give the crab back now.
+  scene leave intro_crabber
   * Nib does not give the crab back.
   set taught_sneak
 
@@ -464,6 +570,7 @@ script:
 
 [script intro_enchant]
 script:
+  scene put icon.bucket 13,11 0.7
   * Clemence is kneeling on the path with a bread knife, a candle and a bucket of water. The knife has a crack down the middle. There are four more like it in the bucket.
   hcl_student_b: Don't talk to me. If I don't hand in a knife that glows by noon, I fail. The kitchen's run out of knives. They're tearing the bread.
   choice

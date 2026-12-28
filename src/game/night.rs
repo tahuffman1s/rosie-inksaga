@@ -878,15 +878,23 @@ impl Game {
     /// The picture of someone who may be asleep on the floor, made once; and what they do
     /// there: nothing.
     pub(crate) fn dozing(&mut self, i: usize, name: &str, s: &Rc<Sprite>, act: Act) -> (Rc<Sprite>, Act) {
-        let Some(pose) = self.night.pose.get(&i).copied() else { return (s.clone(), act) };
-        let (sits, sleeps) = (pose == Pose::Sit, self.abed(i));
+        // (By day, too, if the tale has them so: at a table, and a cat wherever it lies.)
+        let id = if let EntKind::Npc(id) = &self.map.ents[i].kind { id.as_str() } else { "" };
+        let nods = self.staged_sleeps(id);
+        let pose = match self.night.pose.get(&i).copied() {
+            Some(p) => p,
+            None if nods && !is(&self.db, id, "animal") => Pose::Sit,
+            None if nods => Pose::Lie,
+            None => return (s.clone(), act),
+        };
+        let (sits, sleeps) = (pose == Pose::Sit, nods || self.abed(i));
         let make = || {
             let s = if sleeps { eyes_shut(s) } else { s.clone() };
             if sits { crime::kneeling(&s) } else { s }
         };
         let s = self.night.pics.entry(format!("{name} {sits} {sleeps}")).or_insert_with(make).clone();
         let act = match act {
-            Act::Person { phase, from, since, takes, .. } if self.abed(i) => Act::Person { phase, from, since, takes, idle: Idle::None },
+            Act::Person { phase, from, since, takes, .. } if sleeps => Act::Person { phase, from, since, takes, idle: Idle::None },
             a => a,
         };
         (s, act)

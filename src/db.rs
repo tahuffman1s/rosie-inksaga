@@ -121,6 +121,8 @@ pub struct Npc {
     pub white: bool,
     /// So many times as large as a person (a bear, a giant); 0: by their picture.
     pub size: f32,
+    /// By day too, until a scene wakes them.
+    pub asleep: bool,
     pub script: Option<script::Block>,
 }
 
@@ -275,7 +277,9 @@ pub enum EntKind {
     Rub { script: String },
     /// Something hidden (`[secret]`), there once one knows of it.
     Secret(String),
-    /// Something the game puts there by itself: `coffer`, `board`, `evidence` (`Game::load_map`).
+    /// Something the game puts there by itself: `coffer`, `board`, `evidence` (`Game::load_map`);
+    /// or a picture that stands there for the looks of it (`thing tile.home.candle`), or, on a
+    /// lamp, `thing cold`: it is out.
     Thing(String),
     /// A named spot and nothing else (where a warp arrives).
     Mark,
@@ -674,6 +678,8 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         // of its own (a cart).
         // (`board`: else the game finds a place for it, `Game::board_spot`.)
         Some("thing") if crate::game::scene::TOUCHED.contains(&a(1)?.as_str()) || a(1)? == "fire" || crate::game::scene::thing_size(&a(1)?).is_some() => EntKind::Thing(a(1)?),
+        // Any picture by its whole name; and, on a lamp, `cold`: it is out.
+        Some("thing") if a(1)? == "cold" || crate::game::scene::full(&a(1)?) => EntKind::Thing(a(1)?),
         Some("thing") => EntKind::Thing(format!("set:{}", a(1)?)),
         // A picture that stands there and is nothing one would bump into: its sprite, its size.
         Some("prop") => EntKind::Thing(format!(":{} {}", a(1)?, w[2..].join(" "))),
@@ -1055,6 +1061,7 @@ impl Db {
                     wander: b.get("move") == Some("wander"),
                     white: b.int("white", 0) != 0,
                     size: b.get("size").and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    asleep: b.get("move") == Some("asleep"),
                     script: script(errs),
                 };
                 self.npcs.insert(id, n);

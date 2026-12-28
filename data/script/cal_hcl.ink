@@ -14,9 +14,29 @@ script:
   if hesper_erased and !hcl_whitened
     set hcl_whitened
     run hcl_after_the_fall
+  # The white patches of the city: four to begin with (one is in the Wards), more when
+  # Pryce has gone; whole streets are white when it has fallen (above).
+  if !hcl_white_1
+    set hcl_white_1
+    scene white hcl_city 30,6 1x1
+    scene white hcl_city 13,15 1x1
+    scene white hcl_city 44,15 1x1
+  if pryce_exposed and !hcl_white_2
+    set hcl_white_2
+    scene white hcl_city 21,3 1x1
+    scene white hcl_city 7,15 1x1
+    scene white hcl_city 29,25 1x1
+    scene white hcl_city 41,23 1x1
+    scene white hcl_hill 12,13 1x1
+    scene white hcl_hill 10,24 1x1
+    scene white hcl_wards 28,10 1x1
   if q.mq01 >= 10 and q.mq01 < 50
-    * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side. You have never seen a city this big.
-    * The lamps here are lit day and night. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
+    if corwin_joined
+      * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side.
+    else
+      * So this is Highcalder, the capital. You have come up in the middle of it, like a mole.
+    scene look 25,12
+    * You have never seen a city this big. The lamps here are lit day and night. A keep stands on the hill above the city. In its highest window a single small flame is burning.
     * There is a great well of magic ink somewhere under the streets. You can feel it humming through your boots.
     if party corwin
       corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
@@ -110,6 +130,9 @@ script:
 
 [script hcl_saffi_scene]
 script:
+  scene hero 8,7
+  if party corwin
+    scene come brf_corwin 9,9
   * The Porter's Hall of the Athenaeum, the great school of magic. A young woman of about twenty-two sits behind a very large desk. Her sleeves are covered in ink, and she is reading three books at once.
   hcl_saffi: No.
   choice
@@ -134,13 +157,18 @@ script:
     corwin: Scholar, the letter goes to the Archmagister, into her own hand. That's what the man asked for. I'll carry you up there with it if I have to.
     hcl_saffi: You can't CARRY people up the stairs of the Athenaeum. ...Is that sword real? Never mind. I'm coming.
   hcl_saffi: Come on. Bring the letter. Don't touch anything, and if a book talks to you, don't answer. The Archmagister has to see this. And I'm staying in the room, because I found it.
-  * She is already running up the stairs. You follow her.
+  scene leave hcl_saffi
+  * She is already on the stairs.
   warp hcl_ath_study A
+  scene stand hcl_saffi 9,7
+  scene sleep hcl_owl
+  if party corwin
+    scene come brf_corwin 6,9
   run hcl_hesper_scene
 
 [script hcl_hesper_scene]
 script:
-  * The Archmagister's study. There are books up to the ceiling, and an owl asleep on the curtain-rail. A grey-haired woman of about sixty is correcting a pile of papers.
+  * The Archmagister's study. There are books up to the ceiling, and an owl asleep beside the desk. A grey-haired woman of about sixty is correcting a pile of papers.
   hcl_saffi: Archmagister! There's a letter! It's from Osric Vane! It says...
   hcl_hesper: It is addressed to me, Safiya, so I will read it myself. Thank you. You may stay if you are quiet.
   * She breaks the seal and reads the letter standing up. She reads it again. Then she sits down.
@@ -167,6 +195,7 @@ script:
     "Nobody in Hollowmere remembers him. I do."
       hcl_hesper: Now I do too. I had forgotten him completely. I did not think of him once this past month. Then I saw his writing, and it all came back.
   hcl_hesper: Remember that, {wren}. If someone is erased, their own writing can bring back the memory of them, a little. It is not much, but it is all we have.
+  scene rise hcl_owl
   * The owl has woken up. It is staring at you. Saffi has been quiet for as long as she can.
   hcl_saffi: Archmagister, this isn't POSSIBLE! There are proofs! Thessaly's Fourth Proof...
   hcl_hesper: Thessaly never met an Unwritten person. Nor had I. Be quiet, Safiya, and listen.
@@ -187,7 +216,10 @@ script:
   hcl_hesper: It is also the last line left of a very old book. This school burned that book eight hundred years ago. I would like to know why.
   hcl_hesper: I am afraid someone is gathering the Five Plumes, {wren}. Places that used to answer my letters have stopped. One of our border keeps has gone silent. And now Redactors come to your village and look for a quill-knife and someone who remembers.
   hcl_hesper: Show me the knife.
-  * You put it on the desk. She does not touch it. The owl moves three steps away.
+  scene put icon.knife 7,7 0.7
+  * You hold it out. She does not touch it.
+  scene walk hcl_owl 11,9
+  scene take 7,7
   hcl_hesper: ...Put it away. Keep it with you always. Do not lend it to anyone and do not lose it. And please stop trimming lamps with it.
   hcl_hesper: The King must hear about this today. If I go, the Chancellor will smile and say that scholars worry too much. He has done it before. But you saw the Redactors yourself. He cannot say that to you.
   hcl_hesper: Go up to Calder Keep, on King's Hill, through the north arch. Ask to see the King. Use my name, and show them Osric's letter. Then tell him what you told me.
@@ -213,6 +245,9 @@ script:
   give ink_vial 3
   hcl_hesper: One more thing, {wren}. Do not say the word "Unwritten" at court. Just say you saw what happened.
   hcl_hesper: Someone has been looking for a person like you for a very long time. I do not want them to hear about it.
+  scene walk hcl_saffi 9,8
+  scene hide hcl_saffi
+  scene hide brf_corwin
   quest mq01 60
 
 [npc hcl_hesper]
@@ -296,7 +331,7 @@ sprite = char.crow
 face = face.folk.crow.0
 script:
   if plume_leaf or plume_stone or plume_dawn
-    * The owl looks at your coat and moves to the far end of the curtain-rail.
+    * The owl looks at your coat and moves to the far end of the room.
   else
     * A small brown owl. It looks at the knife on your belt and then hides its head under its wing.
 
@@ -355,6 +390,8 @@ script:
     hcl_keep_guard: The King's candle is out. We still stand guard. I don't know what else to do.
   elif pryce_exposed
     hcl_keep_guard: Pryce walked past us every morning for eleven years. He used to ask after my daughter. He knew her name.
+    if hcl_pryce_taken
+      hcl_keep_guard: We locked him up, you know. In the morning the cell was empty. The two at the door couldn't tell me who had been in it. One of them is my brother-in-law.
   else
     hcl_keep_guard: This is Calder Keep. It has stood for four hundred years, and nobody has ever taken it.
 
@@ -454,13 +491,15 @@ script:
 
 [script hcl_court]
 script:
+  scene come hcl_chamberlain 9,10
   * The throne room. They call it the Candle Court. It is small and warm. King Aldric the Ninth sits at the far end with a rug over his knees. He looks old and ill.
-  * A candle burns beside him on an iron stand. It is about as long as your thumb. Everyone is careful not to make a draught.
+  * The candle on the iron stand is about as long as your thumb. Everyone is careful not to make a draught.
   * A young woman in riding clothes stands on his right. This is Princess Rosalind. On his left stands a neat man in grey with a folder. He is Chancellor Pryce.
   hcl_chamberlain: Majesty, the Archmagister has sent a witness about the Fading. From... Hollowmere. In the Tamsin Vale.
   hcl_aldric: Hollowmere. The mill with the green wheel. I rode through there when I was a boy. Come closer. My eyes are bad now.
+  scene hero 8,5
   if party corwin
-    * The King sees Corwin behind you.
+    scene come brf_corwin 8,7
     hcl_aldric: Hale. Corwin Hale. They told me you were a carpenter now.
     corwin: I mend fences, Majesty.
     hcl_aldric: You gave me back your spurs when you left. I kept them for you. They are in that chest.
@@ -504,7 +543,9 @@ script:
   gold 150
   give salve 3
   give tincture 3
-  * As you leave, the Princess is waiting at the door.
+  scene walk hcl_rosalind 7,10
+  scene hero 8,9
+  * The Princess is at the door before you.
   hcl_rosalind: Greywatch is north of here. Go out by the city gate, and follow the road north where it climbs. If you find any records or orders, bring them to me. Pryce had that folder ready very quickly.
   hcl_rosalind: And please come back. Too many people have not.
   if party saffi
@@ -527,7 +568,9 @@ script:
       hcl_pryce_hall: You should have gone straight to the King, you know. His guards would have caught me. Now I have time to leave. Thank you.
       hcl_pryce_hall: Do tell Her Highness that I resign.
       fx blank
-      * He turns and walks away down the Long Hall. Nobody stops him. You shout for the door-warden, but he only asks you who you mean.
+      scene walk hcl_pryce_hall 8,10
+      scene hide hcl_pryce_hall
+      * Nobody stops him. You shout for the Chamberlain, but he only asks you who you mean.
       set hcl_pryce_fled
       set pryce_exposed
       if q.hcl_posy == 10
@@ -541,7 +584,8 @@ script:
 
 [script hcl_court_return]
 script:
-  * The Candle Court. The candle is lower than before. The Princess jumps up as you come in.
+  scene walk hcl_rosalind 7,6
+  * The Candle Court. The candle is lower than before.
   hcl_rosalind: Well?
   choice
     "Greywatch has Faded. All ninety-one men."
@@ -557,19 +601,27 @@ script:
   hcl_aldric: He used to trim that candle for me every morning.
   if hcl_pryce_fled
     hcl_rosalind: Guards! Find the Chancellor and bring him here, now!
-    * The guards are gone for some time. They come back with a folder, a ring of keys, and a smooth white mask with no face. They found the mask on his desk.
+    scene leave hcl_throne_knight
+    scene come hcl_throne_knight 9,8
+    * It took them some time. They have come back with a folder, a ring of keys, and a smooth white mask with no face. They found the mask on his desk.
     hcl_rosalind: He is gone. He took the border maps and the army lists. Somebody warned him.
     * She looks at you, but she does not ask.
     hcl_rosalind: So he knows what we know, and he has a head start. I wanted him in a cell. At least he is out of this room.
     rep crown -1
   else
     hcl_rosalind: Guards! The Chancellor is in the Long Hall. Take him. Do not let him use a pen.
-    * There is a short scuffle outside the door. The guards bring Pryce in. He is straightening his collar.
+    scene leave hcl_throne_knight
+    * There is a short scuffle outside the door.
+    scene come hcl_pryce 10,7
+    scene come hcl_throne_knight 10,9
+    * Pryce is straightening his collar.
     hcl_pryce: Majesty. Highness. So the garrison kept its day-book after all. How annoying.
     hcl_rosalind: You let the Redactors into my father's keep! They are destroying his kingdom!
     hcl_pryce: I opened a door. You are nineteen, Highness. You have never lost anyone you could not live without. When you do, come to us. We can take the pain away.
     hcl_aldric: Take him away, please. I do not want to look at him.
-    * They take him down to the cells. By morning his cell is empty, and two of his guards cannot remember who was in it. But his desk is still there, and his keys open many drawers.
+    scene leave hcl_pryce
+    scene leave hcl_throne_knight
+    * They have taken his keys off him. One of them opens the desk in the Long Hall.
     rep crown 3
     give seed_luck
     set hcl_pryce_taken
@@ -581,9 +633,15 @@ script:
     hcl_aldric: It was not me, Corwin. I never saw it. Nine years! You should have come and shouted at me.
     corwin: ...I'll take those spurs now, sire. If I still can.
     hcl_aldric: You always could. Rosalind, the chest.
+    scene walk hcl_rosalind 5,4
+    scene put tile.chest.open 5,3
+    scene wait 4
+    scene come brf_corwin 9,8
+    * He looks at the spurs for a while, and then he puts them in his pocket.
+    scene walk hcl_rosalind 7,5
   hcl_rosalind: {wren}, the Archmagister has told me about the Plumes. Somebody must reach them before the Redactors do. I cannot send soldiers. They could be erased, and we would never even know we had sent them.
   hcl_rosalind: But you came back from Greywatch. Nobody else has.
-  * She takes a sheet of parchment from the table. It already has three seals on it. She adds two lines and gives it to the King with a pen.
+  * She takes a sheet of parchment out of her sleeve. It already has three seals on it. She adds two lines and gives it to the King with a pen.
   * King Aldric signs it. His hand shakes, and it takes him a long time.
   hcl_aldric: There. I am glad to sign this one.
   give cal_royal_writ

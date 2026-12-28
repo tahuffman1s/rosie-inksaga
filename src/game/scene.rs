@@ -14,7 +14,8 @@
 //! `scene here NPC 12,4` (or `stand`): there at once. `scene troop A 12,4 B 13,4`: several walk at
 //! the same time (`hero` too). Instead of a place, `near` is one beside the leader (`here`, `come`).
 //! `scene put bell 12,4`: a thing (`tile.bell` or `icon.bell`), `scene lift bell` (or `clear`): gone again.
-//! `scene fall` and `scene hide` take several people.
+//! `scene fall` and `scene hide` take several people. `scene slay NPC`: like `fall`, and they lie
+//! there whatever the tale says of them next, until the map is entered again.
 //! `scene white MAP 3,4 2x2`: white at once. `scene hide hero`: a scene elsewhere, without them.
 //!
 //! In a dungeon nobody knows where the leader stands: a place may also be `near` (free, a step or
@@ -29,6 +30,8 @@
 //! `scene foes 8,5 blot blot`: monsters stand there in a row, until `scene foes`.
 //! A place may be `@3` or `@3,-1`: so many tiles ahead of the leader (and to the right).
 //! `set down.NPC`: they lie on the ground for good.
+//! `scene home`: everybody (`scene home NPC`: this one) is again where the map has them.
+//! `scene sleep NPC`: with shut eyes, until `rise`. `scene take 5,4`: whatever thing is there is gone.
 //! The rest: `scene/more.rs`, and (`prop strike tile beside behind near cross`) `prop.rs`.
 
 pub mod more;
@@ -94,6 +97,11 @@ pub(crate) struct Staged {
     pub along: BTreeSet<String>,
     /// Which tiles are others for as long: a number that changes with them.
     pub tiles: usize,
+    /// Which things of the map they are: they lie there, whatever the tale says of them next.
+    lie: BTreeSet<(char, usize)>,
+    /// Who has shut their eyes, and who has opened them.
+    slept: BTreeSet<String>,
+    woken: BTreeSet<String>,
     /// Who came in and is not one of the map's own (or stands in for the one who is).
     pub guests: BTreeSet<String>,
     /// The lamps are out; and that is why it is dark in this room.
@@ -188,7 +196,7 @@ pub fn whom(w: &[&str]) -> (Vec<String>, Option<String>) {
     let ids = |v: &[&str]| v.iter().filter(|s| pair(s, ',').is_none() && !s.starts_with('@') && !["near", "ahead", "hero", "who", "quill", "stays"].contains(s)).map(|s| s.to_string()).collect();
     match w {
         ["troop", rest @ ..] => (rest.iter().step_by(2).filter(|s| **s != "hero").map(|s| s.to_string()).collect(), None),
-        ["here" | "leap" | "walk" | "come" | "stand" | "face" | "leave" | "hide" | "fall" | "rise" | "kneel" | "hero", rest @ ..] => (ids(rest), None),
+        ["here" | "leap" | "walk" | "come" | "stand" | "face" | "leave" | "hide" | "fall" | "slay" | "rise" | "sleep" | "home" | "kneel" | "hero", rest @ ..] => (ids(rest), None),
         ["erase", "who", id, ..] => (vec![id.to_string()], None),
         ["fly", thing, rest @ ..] => (ids(rest), Some(thing.to_string())),
         ["put", thing, rest @ ..] if !full(thing) => (ids(rest), Some(thing.to_string())),
@@ -219,7 +227,7 @@ pub fn fits(w: &[&str]) -> bool {
         ["troop", who @ ..] => !who.is_empty() && who.len() % 2 == 0 && who.chunks(2).all(|c| pair(c[1], ',').is_some()),
         ["white", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some(),
         ["look", at] => pair(at, ',').is_some(),
-        ["leave" | "hide" | "fall", _, ..] | ["rise" | "kneel", _] => true,
+        ["leave" | "hide" | "fall" | "slay", _, ..] | ["rise" | "kneel", _] => true,
         ["clear" | "lift", what] => !full(what),
         ["fly", _, from, to] | ["fly", _, from, to, "stays"] => a_place(from) && a_place(to),
         ["lights", at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
@@ -227,6 +235,8 @@ pub fn fits(w: &[&str]) -> bool {
         ["foes", at, _, ..] => a_place(at),
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
+        ["take", at] if !full(at) => pair(at, ',').is_some(),
+        ["sleep", _] | ["home"] | ["home", _] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
         w => more::fits(w) || super::prop::fits(w),
     }
@@ -367,6 +377,33 @@ impl Game {
                 }
                 self.touch(Dirty::Some);
             }
+            ["home", id] => {
+                let id = *id;
+                self.map.ents.iter_mut().filter(|e| (GUEST..GUEST + 64).contains(&(e.sym as u32)) && matches!(&e.kind, EntKind::Npc(n) if n == id)).for_each(|e| e.kind = EntKind::Mark);
+                let s = &mut self.staged;
+                for of in [&mut s.away, &mut s.fallen, &mut s.guests, &mut s.slept, &mut s.woken] {
+                    of.remove(id);
+                }
+                self.touch(Dirty::Some);
+            }
+            ["home"] => {
+                // (They are not taken off the list: others are known by their place on it.)
+                self.map.ents.iter_mut().filter(|e| (GUEST..GUEST + 64).contains(&(e.sym as u32))).for_each(|e| e.kind = EntKind::Mark);
+                let (dark, looks) = (self.staged.dark, self.staged.looks);
+                self.staged = Staged { dark, looks, ..Default::default() };
+                self.more_set();
+                self.touch(Dirty::Some);
+            }
+            ["sleep", id] => {
+                self.staged.woken.remove(*id);
+                self.staged.slept.insert(id.to_string());
+                self.touch(Dirty::Some);
+            }
+            ["take", at] => {
+                let Some(at) = pair(at, ',') else { return };
+                self.clear_away(at);
+                self.touch(Dirty::Some);
+            }
             ["come" | "stand" | "here", id, at] => {
                 // (Who is simply there is right beside us, not a step off.)
                 let close = w[0] == "here" && *at == "near";
@@ -429,8 +466,11 @@ impl Game {
                     self.play(Scene::of(What::Lights((0..w * h).map(|i| (x + i % w, y + i / w)).collect())));
                 }
             }
-            ["fall", who @ ..] => {
+            ["fall" | "slay", who @ ..] => {
                 let who: Vec<String> = who.iter().map(|id| id.to_string()).collect();
+                for i in who.iter().filter(|_| w[0] == "slay").filter_map(|id| self.on_stage(id)).collect::<Vec<_>>() {
+                    self.staged.lie.insert((self.map.ents[i].sym, self.map.ents[i].nth));
+                }
                 if who.iter().any(|id| id == "hero" || self.on_stage(id).is_some()) && !self.auto_win {
                     self.play(Scene::of(What::Fall(who)));
                 } else {
@@ -440,6 +480,9 @@ impl Game {
             ["rise", id] => {
                 self.staged.fallen.remove(*id);
                 self.staged.knelt.remove(*id);
+                self.staged.lie.clear();
+                self.staged.slept.remove(*id);
+                self.staged.woken.insert(id.to_string());
                 self.touch(Dirty::Some);
             }
             ["face", id, at] => {
@@ -552,7 +595,7 @@ impl Game {
         // (What has a size of its own stands there, the rest lies on the ground.)
         let own = THINGS.iter().position(|t| t.0 == name);
         let sym = own.map_or(SYM + 65, |i| SYM + 0x48 + i as u32);
-        let kind = EntKind::Thing(if own.is_some() { name.to_string() } else { format!("prop:{name}") });
+        let kind = EntKind::Thing(if own.is_some() || matches!(name, "lantern" | "fire") { name.to_string() } else { format!("prop:{name}") });
         self.map.ents.push(Ent { sym: char::from_u32(sym).unwrap_or('?'), x, y, kind, cond: None, nth: 0 });
         self.touch(Dirty::Some);
     }
@@ -560,6 +603,21 @@ impl Game {
     /// The one of this name who is to be seen here.
     pub(crate) fn on_stage(&self, id: &str) -> Option<usize> {
         self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e))
+    }
+
+    /// What was put there, or stood there on the map, is gone.
+    fn clear_away(&mut self, at: (i32, i32)) {
+        self.map.ents.iter_mut().filter(|e| (e.x, e.y) == at && matches!(e.kind, EntKind::Thing(_))).for_each(|e| e.kind = EntKind::Mark);
+    }
+
+    /// Does this one lie where they fell, whatever the tale says of them since?
+    pub(crate) fn staged_lies(&self, e: &Ent) -> bool {
+        self.staged.lie.contains(&(e.sym, e.nth))
+    }
+
+    /// Asleep, though it is not the hour for it?
+    pub(crate) fn staged_sleeps(&self, id: &str) -> bool {
+        self.staged.slept.contains(id) || (self.db.npcs.get(id).is_some_and(|n| n.asleep) && !self.staged.woken.contains(id))
     }
 
     /// The free place nearest to this one (rather beside it than before or behind it) that
@@ -722,14 +780,24 @@ impl Game {
         self.touch(Dirty::Some);
     }
 
+    /// Where the things are that stand on this map (for `inkshot`).
+    pub fn debug_things(&self) {
+        self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Thing(_)) && self.ent_live(e)).for_each(|e| println!("{},{} {:?}", e.x, e.y, e.kind));
+    }
+
+    /// The fight of a script is over (for `inkshot` and the tests).
+    pub fn debug_over(&mut self, won: bool) {
+        self.end_fight(won, !won, true, true);
+    }
+
     /// The night the Redactors come: every lamp of the green is out, and every window.
     pub(crate) fn lamps_out(&self) -> bool {
-        self.staged.dark || self.map.id == "hlm_village" && self.save.var("hlm_night") != 0
+        self.staged.dark || self.map.id == "hlm_village" && self.save.var("hlm_night") > 1
     }
 
     /// This one lamp is out (`out x,y = ...` on the map), until somebody lights it.
     pub(crate) fn lamp_out(&self, x: i32, y: i32) -> bool {
-        self.lamps_out() || self.lamp_empty(x, y) || self.db.maps.get(&self.map.id).is_some_and(|m| m.out.iter().any(|o| (o.0, o.1) == (x, y) && o.2.eval(&self.env())))
+        self.lamps_out() || self.lamp_empty(x, y) || self.map.ents.iter().any(|e| (e.x, e.y) == (x, y) && matches!(&e.kind, EntKind::Thing(t) if t == "cold") && self.ent_live(e)) || self.db.maps.get(&self.map.id).is_some_and(|m| m.out.iter().any(|o| (o.0, o.1) == (x, y) && o.2.eval(&self.env())))
     }
 
     /// Is this a lamp with nothing in it? In Mosswater they burn moths, and the moths have died.
@@ -768,6 +836,7 @@ impl Game {
         self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if matches!(t.as_str(), "fire" | "lantern" | "lampshade" | "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3")) && self.ent_live(e)).count() * 2
             + self.lamps_out() as usize
             + self.db.maps.get(&self.map.id).map_or(0, |m| m.out.iter().filter(|o| o.2.eval(&self.env())).count() * 1000)
+            + self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "cold") && self.ent_live(e)).count() * 1000
             + self.staged.more.colour as usize * 100_000
             + self.shown_lights().len() * 10_000_000
     }

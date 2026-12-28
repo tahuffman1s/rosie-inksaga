@@ -132,6 +132,10 @@ impl Game {
             ["sink", id] => self.grow(id, false),
             ["put", what, at, how @ ..] => {
                 let Some((x, y)) = pair(at, ',') else { return };
+                // (A chest that is open now stands where the shut one stood.)
+                if how.is_empty() {
+                    self.clear_away((x, y));
+                }
                 let kind = EntKind::Thing(format!(":{what} {}", how.join(" ")));
                 self.map.ents.push(Ent { sym: char::from_u32(PROP).unwrap_or('?'), x, y, kind, cond: None, nth: 0 });
             }

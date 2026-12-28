@@ -26,8 +26,9 @@ X = trigger hlm_leave on :
 T = trigger hlm_tobin_door on +
 O = npc hlm_osric if !osric_taken and !hlm_night and q.mq00 < 80
 8 = npc hlm_osric_night if hlm_night and !gone.hlm_osric_night
-5 = npc hlm_dele if hlm_night
-6 = npc hlm_acolyte if hlm_night
+5 = npc hlm_dele if hlm_night >= 2
+6 = npc hlm_acolyte if hlm_night >= 2
+7 = npc hlm_acolyte_b if hlm_night >= 2
 R = npc hlm_reeve if !hlm_night and q.mq00 < 60 or osric_taken
 C = npc hlm_pip if !hlm_night
 J = npc hlm_ames if !hlm_night
@@ -47,7 +48,7 @@ tt.rrrrr..rrrrr...**.......*.."~tt
 t..rrrrr..rrrrr.,...l.....R..l"~tt
 ttf#vHv#f*#vSv#l....1...tt...2"~tt
 tt..:::::::::::::::::::.tt..*."~tt
-tt......:......,...*..:65.6..."~tt
+tt......:......,...*..:65.7..."~tt
 t.ffffff:ffffff.......:O...J.."~tt
 t.f""""":"""""f.,...D.:8..WwW."~tt
 t.f""""":"""""fttt.C.N:.l..W.."~tt
@@ -57,7 +58,7 @@ ttffffff.ffffff.......:,.....Q"~tt
 t....,..*I...........*:....,,..~tt
 t.......,........fffffff.rrrrrZ~tt
 tt..,.......rrrr.f*"*""f.rrrrr.~tt
-t.rrrr.rrrr.rrrr.f"""*"f.rrrrr.~tt
+t.rrrr.rrrr.rrrr.f"""*"G.rrrrr.~tt
 t*rrrr.rrrr.rrrr.f"""""f.#vMv#.~tt
 t.#P##y#F##y#E##lfffGfff...:...~tt
 t..:....:..,.:.....,:.:.B..:...~tt
@@ -65,8 +66,8 @@ tt:::::::::::::::::::::::::K:A:=X:
 t.......,......,...,,,..:...4..~tt
 tt.fff.fffff.....ttttttt,tttttt~tt
 t..f.g.g.g.f.tt..tttttttYtttttt~tt
-t..f.......f..t..ttttt,*,,,tttt~tt
-tt.fg.g.gUgf.*...ttttt,,,,otttt~tt
-tt.fffffffff.....tttttttttttttt~tt
+t..f.......f..t..ttt.,,*,,.tttt~tt
+tt.fg.g.gUgf.*...ttt,,*,.,otttt~tt
+tt.fffffffff.....tttt,.,,.ttttt~tt
 tt.ttt..,..,...t..ttt..tt..tt..~tt
 tttttttttttttttttttttttttttttttttt

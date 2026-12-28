@@ -16,6 +16,8 @@ pub mod turn;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_cal;
+#[cfg(test)]
 mod tests_intro;
 #[cfg(test)]
 mod tests_intro2;
@@ -991,7 +993,7 @@ impl Game {
     }
 
     pub(crate) fn ent_live(&self, e: &Ent) -> bool {
-        if !e.cond.as_ref().is_none_or(|c| c.eval(&self.env())) {
+        if !e.cond.as_ref().is_none_or(|c| c.eval(&self.env())) && !self.staged_lies(e) {
             return false;
         }
         match &e.kind {
@@ -1693,7 +1695,9 @@ impl Game {
         let mut ways = world::Ways::new(&self.map, me, &block);
         self.goal = None;
         self.onward = None;
-        let target_solid = self.solid_ent(tx, ty) || self.ent_at(tx, ty).is_some_and(|e| matches!(e.kind, EntKind::Rub { .. }) && self.save.var(&self.flag_of(e, 'r')) != 0);
+        // (What is only looked at is walked up to, like a lamp.)
+        let picture = self.ent_at(tx, ty).is_some_and(|e| matches!(&e.kind, EntKind::Thing(t) if t == "cold" || t.contains('.')));
+        let target_solid = self.solid_ent(tx, ty) && !picture || self.ent_at(tx, ty).is_some_and(|e| matches!(e.kind, EntKind::Rub { .. }) && self.save.var(&self.flag_of(e, 'r')) != 0);
         let dest = if target_solid {
             self.goal = Some((tx, ty));
             // Stand beside it.
@@ -3453,6 +3457,15 @@ impl Game {
                     if let Some(name) = scene::thing_sprite(name, &|n| self.sprites.has(n)) {
                         still(self, &name, if lies == "prop" { 0.8 } else if name.ends_with("shelf") || name.starts_with("icon") { 1.2 } else { 1.7 });
                     }
+                }
+                EntKind::Thing(what) if what == "cold" => {}
+                EntKind::Thing(what) if scene::full(what) => {
+                    let size = match what.split('.').next() {
+                        Some("icon") => 0.7,
+                        Some("mon") => 1.4,
+                        _ => 1.0,
+                    };
+                    still(self, what, size);
                 }
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };

@@ -46,7 +46,7 @@ def cow(eyes=True, chew=0):
     return im
 
 
-OUT = [("face.folk.cow.0", cow()), ("face.folk.cow.0.blink", cow(False)), ("face.folk.cow.0.talk", cow(True, 1))]
+OUT = [("face.folk.duchess.0", cow()), ("face.folk.duchess.0.blink", cow(False)), ("face.folk.duchess.0.talk", cow(True, 1))]
 text = open(FILE).read().split("; portraits")[0]
 text += "; portraits (tools/art/intro2.py)\n"
 for name, im in OUT:

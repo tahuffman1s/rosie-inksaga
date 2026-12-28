@@ -634,7 +634,8 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             match t.strip_prefix([':', '=']) {
                 Some(p) => cx.sprite(sprites, p.split(' ').next().unwrap_or(p)),
                 None if t.starts_with("set:") => {}
-                None if sprites.has(&format!("icon.{t}")) => {}
+                None if t == "cold" || sprites.has(&format!("icon.{t}")) => {}
+                None if crate::game::scene::full(t) => cx.sprite(sprites, t),
                 None => cx.sprite(sprites, &format!("tile.{t}")),
             }
         }
@@ -800,7 +801,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }
-    for t in std::mem::take(&mut cx.things) {
+    for t in std::mem::take(&mut cx.things).into_iter().filter(|t| t != "lantern") {
         if crate::game::scene::thing_sprite(&t, &|n| sprites.has(n)).is_none() {
             cx.r.missing_sprites.insert(format!("prop.{t}"));
         }
