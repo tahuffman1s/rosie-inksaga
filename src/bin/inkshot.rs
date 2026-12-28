@@ -3,6 +3,7 @@
 //! ```text
 //! new | load              start a new tale / read the save
 //! tap X Y | fwd | back | tick [N] | flip
+//! press X Y               the finger comes down there; hurt HP: the leader's health
 //! stroke X0 Y0 X1 Y1 ..   a finger drawn through the points
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
@@ -34,6 +35,8 @@ fn main() {
                 g.load_save();
             }
             Some("tap") => g.input(Input::Tap(n(1), n(2))),
+            Some("press") => g.press(Some((n(1), n(2)))),
+            Some("hurt") => g.save.heroes[0].hp = n(1),
             Some("fwd") => g.input(Input::Forward),
             Some("back") => g.input(Input::Back),
             Some("flip") => g.input(Input::Flipped),
@@ -103,7 +106,7 @@ fn main() {
             }
             Some(c) => eprintln!("unknown command {c}"),
         }
-        if !matches!(w[0], "wait" | "shot" | "dots") {
+        if !matches!(w[0], "wait" | "shot" | "dots" | "press") {
             g.paint();
         }
     }

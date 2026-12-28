@@ -57,7 +57,9 @@ What moves (`src/game/stage.rs`): `Game::paint` draws what stands still and puts
 the stage as actors; `Game::animate` draws again only the actors that look different now.
 People breathe and walk pixel by pixel, water ripples, the wind goes through grass and
 trees, fires flicker, foes breathe and recoil; all from the one sprite each has. Portraits
-have drawn frames: `<face>.blink` and `<face>.talk`. After 90 seconds without a touch
+have drawn frames: `<face>.blink` and `<face>.talk`. In the menus a
+bar goes to its new length, damage springs up, a button goes in under the finger, and the
+icons that want a look bob; words stand still. After 90 seconds without a touch
 everything stands still, so that the panel may rest.
 
 The game proper never touches the device: `Game::input` and `Game::paint` are

@@ -1,6 +1,7 @@
 //! The book of the company: who they are and what they wear, the satchel, the journal,
 //! the map, and the settings. And the shops.
 
+use super::stage::Act;
 use super::{glyph_word, map, Dirty, Game, Input, Mode, H, W};
 use crate::db::{Shop, STATS};
 use crate::gfx::{self, rect, Blit};
@@ -408,6 +409,9 @@ fn list_row(g: &mut Game, k: usize, id: u32, row: Row) {
 
 pub(crate) fn paint(g: &mut Game, m: &Menu) {
     let db = g.db.clone();
+    if m.tab == Tab::Journal {
+        g.news = false;
+    }
     frame(g, m.tab);
     let note = |g: &mut Game, y: i32| {
         gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::STORY_I, rect(50, y, W - 100, 60), Align::Left, Some(2));
@@ -440,13 +444,14 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 if on {
                     // Seen large below: here as on the map.
                     let sprite = db.heroes.get(id).map(|h| h.sprite.clone()).unwrap_or_default();
-                    g.sprite(&format!("{sprite}.d"), r.x + 20, r.y + 14, 3, Blit::default());
+                    let act = Act::Person { phase: 0, from: (0, 0), since: 0, takes: 0 };
+                    g.icon(&format!("{sprite}.d"), r.x + 20, r.y + 14, 3, act);
                 } else {
                     g.portrait(&face, r.x + 14, r.y + 6, 2, *hp == 0, 0, 0);
                 }
                 gfx::text_in(&mut g.canvas, &mut g.text, name, &gfx::NAME, rect(r.x + 96, r.y + 10, 180, 30), Align::Left, Some(1));
                 gfx::text_in(&mut g.canvas, &mut g.text, &format!("Level {level}{}", if *walks { "" } else { ", in reserve" }), &gfx::SMALL, rect(r.x + 96, r.y + 44, 200, 22), Align::Left, Some(1));
-                g.paint_bars(rect(r.x + 290, r.y + 5, r.w as i32 - 310, 68), *hp, *mhp, *mp, *mmp);
+                g.paint_bars(id, rect(r.x + 290, r.y + 5, r.w as i32 - 310, 68), *hp, *mhp, *mp, *mmp);
                 g.hit(r, 430 + i as u32);
             }
             if using {
@@ -535,7 +540,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             if items.is_empty() {
                 gfx::text_in(&mut g.canvas, &mut g.text, "No items yet.", &gfx::STORY_I, rect(50, 180, W - 100, 40), Align::Left, Some(1));
             }
-            g.sprite("icon.coin", 380, H - 108, 2, Blit::default());
+            g.icon("icon.coin", 380, H - 108, 2, Act::Coin);
             gfx::text_in(&mut g.canvas, &mut g.text, &g.save.gold.to_string(), &gfx::UI_B, rect(422, H - 104, 150, 30), Align::Left, Some(1));
             pager(g, page, pages);
         }
@@ -679,7 +684,7 @@ pub(crate) fn paint_shop(g: &mut Game, s: &ShopUi) {
         gfx::text_in(&mut g.canvas, &mut g.text, "Nothing to sell.", &gfx::STORY_I, rect(50, 180, W - 100, 40), Align::Left, Some(1));
     }
     let gold = g.save.gold.to_string();
-    g.sprite("icon.coin", 326, H - 126, 2, Blit::default());
+    g.icon("icon.coin", 326, H - 126, 2, Act::Coin);
     gfx::text_in(&mut g.canvas, &mut g.text, &gold, &gfx::UI_B, rect(366, H - 122, 150, 30), Align::Left, Some(1));
     gfx::text_in(&mut g.canvas, &mut g.text, &s.note, &gfx::SMALL, rect(326, H - 88, 246, 44), Align::Left, Some(2));
     pager(g, page, pages);

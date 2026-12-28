@@ -25,6 +25,14 @@ pub enum Pose {
     /// The inner part mirrored: a flame.
     Flame,
     Mirror,
+    /// Narrower: this many tenths of its width (a coin that turns).
+    Narrow(i32),
+    /// The cloth of a flag: its columns up and down by turns.
+    Ripple(i32),
+    /// What is above this row is one pixel higher.
+    Lift(i32),
+    /// The first so many columns are of the sprite, the rest of the other one (a bar).
+    Fill(i32),
 }
 
 /// What an actor does with its time (all times in ms).
@@ -45,7 +53,23 @@ pub enum Act {
     Foe { phase: u64, hurt: u64 },
     /// An effect that is seen for a moment.
     Burst { since: u64 },
+    /// An icon that calls for a look: up and down, or to and fro.
+    Bob { phase: u64, every: u64 },
+    Nudge { phase: u64 },
+    /// A coin: turns round once, then lies still for a while.
+    Coin,
+    Flag,
+    /// The crown over the book, which is above this row.
+    Float { row: i32 },
+    /// A bar on its way from so many columns to so many since then. The actor's `blink` is
+    /// the empty bar.
+    Bar { from: i32, to: i32, since: u64 },
+    /// A number that springs up and settles.
+    Pop { since: u64 },
 }
+
+pub const BAR_MS: u64 = 550;
+pub const POP_MS: u64 = 260;
 
 pub const HURT_MS: u64 = 420;
 pub const BURST_MS: u64 = 620;
@@ -74,6 +98,8 @@ struct Drawn {
     how: Blit,
     pose: Pose,
     within: Rect,
+    /// The empty bar under a full one.
+    other: Option<Rc<Sprite>>,
 }
 
 impl PartialEq for Drawn {
@@ -108,6 +134,36 @@ impl Actor {
         };
         match self.act {
             Act::Still => {}
+            Act::Bob { phase, every } => {
+                if awake && (now + phase) / every % 2 == 1 {
+                    y -= s;
+                }
+            }
+            Act::Nudge { phase } => {
+                if awake && (now + phase) / 600 % 2 == 1 {
+                    x += s;
+                }
+            }
+            Act::Coin if awake => {
+                let t = now % 4200 / 110;
+                pose = [Pose::Narrow(6), Pose::Narrow(2), Pose::Narrow(6), Pose::Still, Pose::Narrow(6), Pose::Narrow(2), Pose::Narrow(6)].get(t as usize).copied().unwrap_or(Pose::Still);
+            }
+            Act::Flag if awake => pose = Pose::Ripple((now / 420 % 4) as i32),
+            Act::Float { row } if awake && now / 900 % 2 == 1 => pose = Pose::Lift(row),
+            Act::Coin | Act::Flag | Act::Float { .. } => {}
+            Act::Bar { from, to, since } => {
+                let t = now.saturating_sub(since).min(BAR_MS) as i64;
+                pose = Pose::Fill(from + ((to - from) as i64 * t / BAR_MS as i64) as i32);
+            }
+            Act::Pop { since } => {
+                // Up past its place, and back.
+                y += match now.saturating_sub(since) {
+                    0..=79 => 22,
+                    80..=159 => -10,
+                    160..=POP_MS => -4,
+                    _ => 0,
+                };
+            }
             Act::Person { phase, from, since, takes } => {
                 let t = now.saturating_sub(since);
                 if t < takes {
@@ -178,7 +234,7 @@ impl Actor {
                 y -= (t / 150) as i32 * s;
             }
         }
-        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within })
+        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within, other: if matches!(self.act, Act::Bar { .. }) { self.blink.clone() } else { None } })
     }
 
     /// Does it move from one moment to the next, and not only now and then?
@@ -187,6 +243,8 @@ impl Actor {
             Act::Person { since, takes, .. } => now < since + takes,
             Act::Face { hurt, .. } | Act::Foe { hurt, .. } => hurt > 0 && now < hurt + HURT_MS,
             Act::Burst { since } => now < since + BURST_MS,
+            Act::Bar { from, to, since } => from != to && now < since + BAR_MS,
+            Act::Pop { since } => now < since + POP_MS,
             _ => false,
         }
     }
@@ -202,6 +260,8 @@ pub struct Stage {
     pub lid: Option<Rect>,
     /// Actors before this one belong to the view, and are put up again at a step.
     pub in_view: usize,
+    /// The button under the finger: black for white. Nothing moves meanwhile.
+    pressed: Option<Rect>,
 }
 
 impl Stage {
@@ -210,6 +270,7 @@ impl Stage {
         self.cast.clear();
         self.drawn.clear();
         self.lid = None;
+        self.pressed = None;
         self.in_view = 0;
     }
 
@@ -226,13 +287,25 @@ impl Stage {
         self.drawn.iter_mut().filter(|d| d.as_ref().is_some_and(|d| !d.area().intersect(&r).is_empty())).for_each(|d| *d = None);
     }
 
+    /// The finger is on `r`, or (`None`) is off it again. Did that change the picture?
+    pub fn press(&mut self, c: &mut Canvas, r: Option<Rect>) -> bool {
+        if self.pressed == r {
+            return false;
+        }
+        for r in self.pressed.iter().chain(r.iter()) {
+            c.invert_rect(*r);
+        }
+        self.pressed = r;
+        true
+    }
+
     pub fn quick(&self, now: u64) -> bool {
         self.cast.iter().any(|a| a.quick(now))
     }
 
     /// The actors as they are at `now`. Was anything drawn?
     pub fn act(&mut self, c: &mut Canvas, now: u64, awake: bool) -> bool {
-        if self.under.len() != c.pixels.len() {
+        if self.under.len() != c.pixels.len() || self.pressed.is_some() {
             return false;
         }
         let next: Vec<Option<Drawn>> = self.cast.iter().map(|a| a.at(now, awake)).collect();
@@ -303,6 +376,21 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect) {
             Pose::Lean(k) if y * 8 < h * 5 => sx = x - k.min(1),
             Pose::Flame if (w / 4..w - w / 4).contains(&x) && (h / 8..h * 7 / 8).contains(&y) => sx = w - 1 - x,
             Pose::Mirror => sx = w - 1 - x,
+            Pose::Narrow(k) => {
+                let off = (2 * x + 1 - w) * 10 / k.max(1);
+                sx = (off + w - 1).div_euclid(2);
+                if !(0..w).contains(&sx) {
+                    return None;
+                }
+            }
+            Pose::Ripple(k) if x > w / 3 => sy = y - [0, 1, 1, 0][((x / 2 - k).rem_euclid(4)) as usize],
+            // (The tip of the quill, far to the right, reaches up beside the crown.)
+            Pose::Lift(row) if y < row && x * 6 < w * 5 => {
+                sy = y + 1;
+                if sy >= row {
+                    return None;
+                }
+            }
             _ => {}
         }
         if d.how.mirror {
@@ -317,7 +405,11 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect) {
     for y in y0..=y1 {
         for x in x0..=x1 {
             let Some((sx, sy)) = from(x, y) else { continue };
-            let p = d.spr.px[(sy * w + sx) as usize];
+            let from = match (&d.other, d.pose) {
+                (Some(o), Pose::Fill(k)) if x >= k => o,
+                _ => &d.spr,
+            };
+            let p = from.px[(sy * w + sx) as usize];
             if p == CLEAR {
                 continue;
             }
@@ -375,6 +467,30 @@ mod tests {
         st.open(&mut c, 5000, false);
         assert!((5000..9000).step_by(50).all(|t| !st.act(&mut c, t, false)));
         assert!((9000..12000).step_by(50).any(|t| st.act(&mut c, t, true)));
+    }
+
+    #[test]
+    fn a_bar_goes_to_its_new_length_and_a_button_comes_back_out() {
+        let mut c = Canvas::new(200, 200);
+        let mut st = Stage::default();
+        let flat = |v: u8| Rc::new(Sprite { w: 100, h: 10, px: vec![v; 1000] });
+        let act = Act::Bar { from: 80, to: 20, since: 1000 };
+        st.cast.push(Actor { spr: flat(0), blink: Some(flat(15)), talk: None, x: 50, y: 50, scale: 1, how: Blit::default(), act, within: rect(0, 0, 200, 200) });
+        st.open(&mut c, 1000, false);
+        let full = |c: &Canvas| (0..100).filter(|x| c.pixels[52 * 200 + 50 + x] == 0).count();
+        assert_eq!(full(&c), 80);
+        assert!(st.quick(1100));
+        st.act(&mut c, 1000 + BAR_MS / 2, false);
+        assert!((45..56).contains(&full(&c)), "{}", full(&c));
+        st.act(&mut c, 3000, false);
+        assert_eq!(full(&c), 20);
+        assert!(!st.quick(3000));
+        let was = c.pixels.clone();
+        assert!(st.press(&mut c, Some(rect(40, 40, 60, 60))));
+        assert_ne!(c.pixels, was);
+        assert!(!st.act(&mut c, 4000, true));
+        assert!(st.press(&mut c, None));
+        assert_eq!(c.pixels, was);
     }
 
     #[test]

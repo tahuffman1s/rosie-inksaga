@@ -121,6 +121,10 @@ pub struct Game {
     strolled: u64,
     /// The face that speaks does so until then.
     talks: u64,
+    /// The bars that were shown: whose, how full (columns) they were and are, since when.
+    bars: std::collections::HashMap<String, (i32, i32, u64)>,
+    /// A quest has moved on since the quests were last looked at.
+    news: bool,
 }
 
 pub(crate) struct Env<'a> {
@@ -269,6 +273,8 @@ impl Game {
             slides: std::collections::HashMap::new(),
             strolled: 0,
             talks: 0,
+            bars: std::collections::HashMap::new(),
+            news: false,
         };
         g.paint();
         g
@@ -811,6 +817,7 @@ impl Game {
                     if self.save.var(&key) < stage {
                         let was = self.save.var(&key);
                         self.save.set(&key, stage);
+                        self.news = true;
                         if let Some(q) = db.quests.get(&id) {
                             if stage >= 100 {
                                 self.note(format!("Quest complete: {}.", q.name));
@@ -966,6 +973,7 @@ impl Game {
             self.end_fight(true, false, scripted, nolose);
             return;
         }
+        self.bars.retain(|k, _| !k.starts_with("foe"));
         let duel = self.duel.take();
         let f = fight::Fight::new(&db, &self.save, mons, noflee, nolose, scripted, moon, seed, duel.as_deref());
         self.mode = Mode::Fight(Box::new(f));
@@ -1616,7 +1624,10 @@ impl Game {
     }
     pub(crate) fn icon_button(&mut self, r: Rect, icon: Option<&str>, label: &str, id: u32, on: bool, dim: bool) {
         let icon = icon.and_then(|i| self.sprites.get(i).cloned());
-        gfx::button(&mut self.canvas, &mut self.text, r, icon.as_deref(), label, on, dim);
+        let (x, y) = gfx::button(&mut self.canvas, &mut self.text, r, icon.as_deref(), label, on, dim);
+        if let Some(spr) = icon.filter(|_| on) {
+            self.stage.cast.push(Actor { spr, blink: None, talk: None, x, y, scale: 2, how: Blit::default(), act: Act::Bob { phase: 0, every: 550 }, within: r });
+        }
         if !dim {
             self.hits.push((r, id));
         }
@@ -1650,6 +1661,64 @@ impl Game {
         let how = Blit { pale, ..Default::default() };
         let act = if pale { Act::Still } else { Act::Face { phase, talks, hurt } };
         self.act(face, x, y, scale, how, act, rect(x, y, side, side));
+    }
+
+    /// An icon that is alive (or, where it is not there, nothing).
+    pub(crate) fn icon(&mut self, name: &str, x: i32, y: i32, scale: i32, act: Act) {
+        self.act(name, x, y, scale, Blit::default(), act, rect(0, 0, W, H));
+    }
+
+    /// Have `draw` paint something within `r`, and make an actor of it. What it leaves as it
+    /// was at the corners is see-through.
+    pub(crate) fn act_drawn(&mut self, r: Rect, act: Act, draw: impl FnOnce(&mut Game)) {
+        let was = self.canvas.pixels.clone();
+        draw(self);
+        let spr = self.grab(r, Some(&was));
+        self.canvas.pixels = was;
+        self.stage.cast.push(Actor { spr, blink: None, talk: None, x: r.x, y: r.y, scale: 1, how: Blit::default(), act, within: rect(0, 0, W, H) });
+    }
+
+    /// A part of the picture as a sprite.
+    fn grab(&self, r: Rect, was: Option<&[u8]>) -> Rc<Sprite> {
+        let (w, h) = (r.w as i32, r.h as i32);
+        let mut px = Vec::with_capacity((w * h) as usize);
+        for y in 0..h {
+            for x in 0..w {
+                let i = ((r.y + y) * W + r.x + x) as usize;
+                let corner = (x < 6 || x >= w - 6) && (y < 6 || y >= h - 6);
+                px.push(if corner && was.is_some_and(|b| b[i] == self.canvas.pixels[i]) { gfx::CLEAR } else { self.canvas.pixels[i] / 17 });
+            }
+        }
+        Rc::new(Sprite { w, h, px })
+    }
+
+    /// A bar that goes to its new length and does not jump there. `whose` names it.
+    pub(crate) fn live_bar(&mut self, whose: &str, r: Rect, num: i32, den: i32, grey: u8) {
+        let to = gfx::bar_full(r.w as i32, num, den);
+        // (The same one's bar on another screen may be of another length.)
+        let whose = format!("{whose}.{}", r.w);
+        let now = self.now_ms;
+        let b = self.bars.entry(whose).or_insert((to, to, 0));
+        if b.1 != to {
+            let t = now.saturating_sub(b.2).min(stage::BAR_MS) as i64;
+            *b = (b.0 + ((b.1 - b.0) as i64 * t / stage::BAR_MS as i64) as i32, to, now);
+        }
+        let (from, to, since) = *b;
+        if from == to || now >= since + stage::BAR_MS {
+            gfx::bar(&mut self.canvas, r, num, den, grey);
+            return;
+        }
+        gfx::bar(&mut self.canvas, r, 1, 1, grey);
+        let spr = self.grab(r, None);
+        gfx::bar(&mut self.canvas, r, 0, 1, grey);
+        let empty = self.grab(r, None);
+        self.stage.cast.push(Actor { spr, blink: Some(empty), talk: None, x: r.x, y: r.y, scale: 1, how: Blit::default(), act: Act::Bar { from, to, since }, within: r });
+    }
+
+    /// The finger came down here (or, `None`, it slid away): the button under it goes in.
+    pub fn press(&mut self, at: Option<(i32, i32)>) {
+        let r = at.and_then(|(x, y)| self.hits.iter().rev().find(|(r, _)| r.contains(x, y))).filter(|(_, id)| !(300..324).contains(id)).map(|(r, _)| rect(r.x + 3, r.y + 3, r.w as i32 - 6, r.h as i32 - 9));
+        self.stage.press(&mut self.canvas, r);
     }
 
     fn draw_ink(&mut self) {
@@ -1688,6 +1757,7 @@ impl Game {
             self.paint();
             return;
         }
+        self.stage.press(&mut self.canvas, None);
         let rest = self.stage.cast.split_off(self.stage.in_view);
         self.stage.cast.clear();
         if self.map.dark > 0 {
@@ -1735,7 +1805,7 @@ impl Game {
         if self.map.w == 0 {
             // Before the first page: the Blank.
             self.canvas.fill_rect(VIEW, 255);
-            self.sprite("ui.emblem", W / 2 - 192, 150, 6, Blit::default());
+            self.icon("ui.emblem", W / 2 - 192, 150, 6, Act::Float { row: 28 });
             gfx::rule(&mut self.canvas, 150, 660, W - 300);
             return;
         }
@@ -1879,25 +1949,30 @@ impl Game {
         let env = self.env();
         let (hour, minute, moon) = (env.hour(), env.minute(), env.moon());
         let name = if matches!(self.mode, Mode::Title) { "Inksaga".to_string() } else { self.map.name.clone() };
-        self.sprite("icon.flag", 8, 1, 2, Blit::default());
+        self.icon("icon.flag", 8, 1, 2, Act::Flag);
         gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(46, 5, 430, 30), Align::Left, Some(1));
         self.sprite(&format!("icon.moon.{moon}"), W - 40, 1, 2, Blit::default());
         gfx::text_in(&mut self.canvas, &mut self.text, &format!("{hour}:{minute:02}"), &gfx::UI_B, rect(W - 130, 5, 84, 30), Align::Right, Some(1));
         let gold = self.save.gold.to_string();
         let w = self.text.width(&gold, &gfx::UI_B) as i32;
         gfx::text_in(&mut self.canvas, &mut self.text, &gold, &gfx::UI_B, rect(W - 150 - w, 5, w + 10, 30), Align::Left, Some(1));
-        self.sprite("icon.coin", W - 190 - w, 1, 2, Blit::default());
+        self.icon("icon.coin", W - 190 - w, 1, 2, Act::Coin);
     }
 
     /// Health and Ink, each with its picture: two bars in `r`.
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn paint_bars(&mut self, r: Rect, hp: i32, mhp: i32, mp: i32, mmp: i32) {
+    pub(crate) fn paint_bars(&mut self, whose: &str, r: Rect, hp: i32, mhp: i32, mp: i32, mmp: i32) {
         let half = r.h as i32 / 2;
         let num = 96;
         for (k, (icon, a, b, grey)) in [("icon.heart", hp, mhp, 0u8), ("icon.ink", mp, mmp, 102)].into_iter().enumerate() {
             let y = r.y + k as i32 * half;
-            self.sprite(icon, r.x, y + half / 2 - 16, 2, Blit::default());
-            gfx::bar(&mut self.canvas, rect(r.x + 38, y + half / 2 - 9, r.w as i32 - 38 - num, 18), a, b, grey);
+            if k == 0 && a > 0 && a * 4 <= b {
+                // The heart races when little is left.
+                self.icon(icon, r.x, y + half / 2 - 16, 2, Act::Bob { phase: 0, every: 260 });
+            } else {
+                self.sprite(icon, r.x, y + half / 2 - 16, 2, Blit::default());
+            }
+            self.live_bar(&format!("{whose}.{icon}"), rect(r.x + 38, y + half / 2 - 9, r.w as i32 - 38 - num, 18), a, b, grey);
             gfx::text_in(&mut self.canvas, &mut self.text, &format!("{a}/{b}"), &gfx::NUM, rect(r.x + r.w as i32 - num, y + half / 2 - 11, num, 24), Align::Right, Some(1));
         }
     }
@@ -1906,7 +1981,7 @@ impl Game {
     /// have the room to be seen large.
     fn paint_party(&mut self, r: Rect) {
         let db = self.db.clone();
-        let rows: Vec<(String, String, String, i32, [i32; 4], i32)> = self
+        let rows: Vec<(String, String, String, String, i32, [i32; 4], i32)> = self
             .save
             .active()
             .iter()
@@ -1914,7 +1989,7 @@ impl Game {
                 let s = h.stats(&db);
                 let def = db.heroes.get(&h.id);
                 let need = crate::state::xp_need(h.level);
-                (h.name.clone(), def.map_or(String::new(), |d| d.title.clone()), def.map_or(String::new(), |d| d.face.clone()), h.level, [h.hp, s[0], h.mp, s[1]], (need - h.xp).max(0))
+                (h.id.clone(), h.name.clone(), def.map_or(String::new(), |d| d.title.clone()), def.map_or(String::new(), |d| d.face.clone()), h.level, [h.hp, s[0], h.mp, s[1]], (need - h.xp).max(0))
             })
             .collect();
         let large = rows.len() <= 2;
@@ -1929,12 +2004,12 @@ impl Game {
             if let Some((name, text)) = next {
                 let y = r.y + r.h as i32 / 2;
                 gfx::rule(&mut self.canvas, r.x, y + 8, r.w as i32 - 8);
-                self.sprite("icon.quest", r.x + 6, y + 28, 2, Blit::default());
+                self.icon("icon.quest", r.x + 6, y + 28, 2, Act::Bob { phase: 200, every: 900 });
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(r.x + 48, y + 30, r.w as i32 - 60, 28), Align::Left, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &text, &gfx::SMALL, rect(r.x + 10, y + 64, r.w as i32 - 24, 120), Align::Left, Some(5));
             }
         }
-        for (i, (name, title, face, level, [hp, mhp, mp, mmp], need)) in rows.into_iter().enumerate() {
+        for (i, (id, name, title, face, level, [hp, mhp, mp, mmp], need)) in rows.into_iter().enumerate() {
             let y = r.y + i as i32 * row_h;
             self.portrait(&face, r.x + 6, y + (row_h - 32 * scale) / 2, scale, hp == 0, 0, 0);
             let x = r.x + 32 * scale + 26;
@@ -1943,11 +2018,11 @@ impl Game {
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::HEAD, rect(x, y + 10, w - 90, 40), Align::Left, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::UI_B, rect(x + w - 90, y + 18, 90, 28), Align::Right, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &format!("{title}   {need} XP to next level"), &gfx::SMALL, rect(x, y + 50, w, 22), Align::Left, Some(1));
-                self.paint_bars(rect(x, y + 78, w, 72), hp, mhp, mp, mmp);
+                self.paint_bars(&id, rect(x, y + 78, w, 72), hp, mhp, mp, mmp);
             } else {
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::NAME, rect(x, y + 14, 150, 32), Align::Left, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::SMALL, rect(x, y + 48, 120, 22), Align::Left, Some(1));
-                self.paint_bars(rect(x + 150, y + 8, w - 150, row_h - 16), hp, mhp, mp, mmp);
+                self.paint_bars(&id, rect(x + 150, y + 8, w - 150, row_h - 16), hp, mhp, mp, mmp);
             }
         }
     }
@@ -1959,7 +2034,12 @@ impl Game {
         self.canvas.fill_rect(rect(bx - 10, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
         self.canvas.fill_rect(rect(bx - 6, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
         for (i, (label, icon, id)) in [("Party", "icon.shield", 10u32), ("Items", "icon.bag", 13), ("Quests", "icon.quest", 11), ("Map", "icon.map", 12)].into_iter().enumerate() {
-            self.icon_button(rect(bx + 4, PANEL.y + 28 + i as i32 * 93, 194, 84), Some(icon), label, id, false, false);
+            let r = rect(bx + 4, PANEL.y + 28 + i as i32 * 93, 194, 84);
+            self.icon_button(r, Some(icon), label, id, false, false);
+            if id == 11 && self.news {
+                // There is something new to read.
+                self.icon("icon.star", r.x + 6, r.y + 6, 2, Act::Bob { phase: 0, every: 400 });
+            }
         }
     }
 
@@ -1991,7 +2071,7 @@ impl Game {
         gfx::text_in(&mut self.canvas, &mut self.text, text, &style, rect(x, y, w, PANEL.h as i32 - (y - PANEL.y) - 16), Align::Left, None);
         // A mark that there is more, or that this is all.
         let icon = if more { "icon.arrow.d" } else { "icon.check" };
-        self.act(icon, PANEL.x + PANEL.w as i32 - 62, PANEL.y + PANEL.h as i32 - 50, 2, Blit::default(), if more { Act::Foe { phase: 0, hurt: 0 } } else { Act::Still }, PANEL);
+        self.act(icon, PANEL.x + PANEL.w as i32 - 62, PANEL.y + PANEL.h as i32 - 50, 2, Blit::default(), if more { Act::Bob { phase: 0, every: 500 } } else { Act::Still }, PANEL);
     }
 
     fn paint_choice(&mut self, labels: &[String]) {
@@ -2002,7 +2082,7 @@ impl Game {
             let r = rect(PANEL.x + 30, PANEL.y + 26 + i as i32 * h, PANEL.w as i32 - 60, h - 8);
             gfx::plate(&mut self.canvas, r, 255, 4);
             let (_, th) = self.text.measure(l, &gfx::STORY, Some(r.w - 78), Some(2));
-            self.sprite("icon.arrow.r", r.x + 12, r.y + (r.h as i32 - 36) / 2, 2, Blit::default());
+            self.icon("icon.arrow.r", r.x + 12, r.y + (r.h as i32 - 36) / 2, 2, Act::Nudge { phase: i as u64 * 150 });
             gfx::text_in(&mut self.canvas, &mut self.text, l, &gfx::STORY, rect(r.x + 58, r.y + (r.h as i32 - 4 - th as i32) / 2 - 2, r.w as i32 - 78, r.h as i32), Align::Left, Some(2));
             self.hit(r, 100 + i as u32);
         }
@@ -2017,9 +2097,9 @@ impl Game {
         match &mode {
             Mode::Title => self.paint_title(),
             Mode::Field => {
-                self.paint_status();
                 self.paint_view();
                 self.stage.in_view = self.stage.cast.len();
+                self.paint_status();
                 self.paint_field_panel();
             }
             Mode::Say { name, face, pages, page } => {
@@ -2055,12 +2135,12 @@ impl Game {
                 gfx::rule(&mut self.canvas, 120, 474, W - 240);
                 gfx::text_in(&mut self.canvas, &mut self.text, a, &gfx::HEAD, rect(40, 400, W - 80, 60), Align::Center, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, b, &gfx::BIG, rect(40, 500, W - 80, 200), Align::Center, Some(3));
-                self.sprite("ui.emblem", W / 2 - 64, 200, 2, Blit::default());
+                self.icon("ui.emblem", W / 2 - 64, 200, 2, Act::Float { row: 28 });
             }
             Mode::Namer { name, .. } => self.paint_namer(name),
             Mode::GameOver => {
                 self.page_edge();
-                self.sprite("icon.skull", W / 2 - 64, 220, 8, Blit::default());
+                self.icon("icon.skull", W / 2 - 64, 220, 8, Act::Foe { phase: 0, hurt: 0 });
                 gfx::text_in(&mut self.canvas, &mut self.text, "Defeated", &gfx::BIG, rect(40, 380, W - 80, 80), Align::Center, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, "You can go on from your last save.", &gfx::STORY_I, rect(80, 470, W - 160, 80), Align::Center, None);
                 let has = self.has_save();
@@ -2099,7 +2179,7 @@ impl Game {
 
     fn paint_title(&mut self) {
         self.page_edge();
-        self.sprite("ui.emblem", W / 2 - 128, 110, 4, Blit::default());
+        self.icon("ui.emblem", W / 2 - 128, 110, 4, Act::Float { row: 28 });
         gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG, rect(0, 396, W, 70), Align::Center, Some(1));
         gfx::rule(&mut self.canvas, 150, 480, W - 300);
         gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown", &gfx::HEAD, rect(0, 502, W, 50), Align::Center, Some(1));

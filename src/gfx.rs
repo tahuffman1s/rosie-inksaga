@@ -295,8 +295,9 @@ pub fn plate(c: &mut Canvas, r: Rect, fill: u8, lift: i32) {
 }
 
 /// A button: a raised plate with a word on it, and a picture before the word; black when
-/// `on`, and only an outline of dots when it cannot be pressed.
-pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, label: &str, on: bool, dim: bool) {
+/// `on`, and only an outline of dots when it cannot be pressed. Where its picture belongs is
+/// returned; when `on` it is left out, for the stage to draw it alive.
+pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, label: &str, on: bool, dim: bool) -> (i32, i32) {
     let lift = if on || dim { 0 } else { 4 };
     plate(c, r, if on { 0 } else { 255 }, lift);
     let h = r.h as i32 - lift;
@@ -307,8 +308,9 @@ pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, labe
     let (tw, th) = t.measure(label, &style, Some(r.w), Some(1));
     let iw = if icon.is_some() { 40 } else { 0 };
     let x = r.x + (r.w as i32 - tw as i32 - iw) / 2;
-    if let Some(i) = icon {
-        blit(c, i, x, r.y + (h - 32) / 2, 2, Blit::default());
+    let at = (x, r.y + (h - 32) / 2);
+    if let Some(i) = icon.filter(|_| !on) {
+        blit(c, i, at.0, at.1, 2, Blit::default());
     }
     letters(c, t, label, &style, rect(x + iw, r.y + (h - th as i32) / 2, tw as i32 + 8, th as i32 + 4), Align::Left, Some(1));
     if dim {
@@ -321,6 +323,13 @@ pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, labe
             }
         }
     }
+    at
+}
+
+/// How many columns of a bar `w` wide are full.
+pub fn bar_full(w: i32, num: i32, den: i32) -> i32 {
+    let full = ((w - 6) as i64 * num.clamp(0, den.max(1)) as i64 / den.max(1) as i64) as i32;
+    3 + if num > 0 { full.clamp(2, w - 6) } else { 0 }
 }
 
 /// A bar that is `num` of `den` full, with a notch at every quarter.

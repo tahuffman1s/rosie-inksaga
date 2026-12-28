@@ -503,7 +503,7 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         gfx::plate(&mut g.canvas, rect(r.x + (r.w as i32 - lw) / 2, label.y - 1, lw, 24), 255, 0);
         gfx::text_in(&mut g.canvas, &mut g.text, &foe.name, &gfx::SMALL, label, Align::Center, Some(1));
         if foe.scanned {
-            gfx::bar(&mut g.canvas, rect(r.x, r.y + r.h as i32 + 32, r.w as i32, 10), f.shown_f[i], foe.max_hp(), 0);
+            g.live_bar(&format!("foe{i}"), rect(r.x, r.y + r.h as i32 + 32, r.w as i32, 10), f.shown_f[i], foe.max_hp(), 0);
         }
         if let Some((false, mi, amount)) = f.mark {
             if mi == i {
@@ -511,10 +511,15 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
                     let s = if a >= 0 { format!("{a}") } else { format!("+{}", -a) };
                     let w = g.text.width(&s, &gfx::HEAD) as i32 + 28;
                     let b = rect(r.x + (r.w as i32 - w) / 2, r.y - 58, w, 46);
-                    gfx::plate(&mut g.canvas, b, 255, 3);
-                    gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(b.x, b.y + 2, w, 40), Align::Center, Some(1));
+                    g.act_drawn(b, Act::Pop { since: f.since }, |g| {
+                        gfx::plate(&mut g.canvas, b, 255, 3);
+                        gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(b.x, b.y + 2, w, 40), Align::Center, Some(1));
+                    });
                 }
             }
+        }
+        if matches!((&f.phase, &f.sub), (Phase::Orders, Sub::PickFoe(_))) && foe.alive() {
+            g.icon("icon.arrow.d", r.x + r.w as i32 / 2 - 24, r.y - 54, 3, Act::Bob { phase: 0, every: 380 });
         }
         g.hit(rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 60), 300 + i as u32);
     }
@@ -563,13 +568,19 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         let hurt = if marked.is_some_and(|m| m.2.is_some_and(|a| a > 0)) { f.since } else { 0 };
         g.portrait(&face, x + 16, ry + 10, 2, f.shown_h[i] <= 0, 0, hurt);
         gfx::text_in(&mut g.canvas, &mut g.text, &h.name, &gfx::NAME, rect(x + 94, ry + 12, 160, 30), Align::Left, Some(1));
-        g.paint_bars(rect(x + 254, ry + 8, 300, 68), f.shown_h[i], h.max_hp(), h.mp, h.max_mp());
+        g.paint_bars(&h.id, rect(x + 254, ry + 8, 300, 68), f.shown_h[i], h.max_hp(), h.mp, h.max_mp());
         // Its order, or what ails it.
         let mut ails: Vec<String> = h.status.iter().map(|(s, _)| s.clone()).collect();
         let mut note = String::new();
         if let (Phase::Orders, Some(Some(o))) = (&f.phase, f.orders.get(i)) {
             note = order_word(&db, f, o);
             ails.clear();
+        }
+        if turn && ails.is_empty() {
+            g.icon("icon.arrow.r", x + 94, ry + 42, 2, Act::Nudge { phase: 0 });
+        }
+        if matches!((&f.phase, &f.sub), (Phase::Orders, Sub::PickAlly(_))) {
+            g.icon("icon.arrow.l", x + 212, ry + 26, 2, Act::Nudge { phase: 0 });
         }
         for (k, a) in ails.iter().take(4).enumerate() {
             let icon = format!("icon.st.{a}");

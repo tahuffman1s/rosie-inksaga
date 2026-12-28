@@ -55,7 +55,7 @@ fn quests(g: &mut Game, y: i32) {
     if lines == 0 {
         return;
     }
-    g.sprite("icon.crown", 48, y, 2, Blit::default());
+    g.icon("icon.crown", 48, y, 2, Act::Bob { phase: 200, every: 900 });
     gfx::text_in(&mut g.canvas, &mut g.text, &name, &gfx::UI_B, rect(92, y + 4, W - 140, 28), Align::Left, Some(1));
     gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::UI, rect(50, y + 38, W - 100, lines as i32 * 27), Align::Left, Some(lines));
 }
@@ -68,7 +68,7 @@ fn edge(g: &mut Game, r: Rect) {
 
 /// An arrow that points at a place, and does not keep still.
 fn pointer(g: &mut Game, x: i32, y: i32) {
-    g.act("icon.arrow.d", x - 24, y - 50, 3, Blit::default(), Act::Foe { phase: 0, hurt: 0 }, rect(0, 0, W, H));
+    g.act("icon.arrow.d", x - 24, y - 50, 3, Blit::default(), Act::Bob { phase: 0, every: 450 }, rect(0, 0, W, H));
 }
 
 // ---------------------------------------------------------------- the place

@@ -276,13 +276,16 @@ impl RosieApp for App {
         true
     }
 
-    fn touch(&mut self, t: Touch, _: &mut Ctx) -> Option<Msg> {
+    fn touch(&mut self, t: Touch, cx: &mut Ctx) -> Option<Msg> {
         let (x, y) = self.game.from_panel(t.x, t.y);
         match t.phase {
             TouchPhase::Down => {
                 if self.finger.is_none() {
                     self.finger = Some(t.id);
                     self.stroke = vec![(x, y)];
+                    // Its button goes in at once, before anything is worked out.
+                    self.game.press(Some((x, y)));
+                    self.send(cx);
                 }
                 None
             }
@@ -295,6 +298,10 @@ impl RosieApp for App {
                     return None;
                 }
                 self.stroke.push((x, y));
+                if self.stroke.len() == 4 {
+                    // A stroke, not a tap.
+                    self.game.press(None);
+                }
                 // Ink follows the finger once it is plainly a stroke.
                 (self.game.wants_ink() && self.stroke.len() > 3).then_some(Msg::In(Input::Ink(last, (x, y))))
             }
@@ -303,6 +310,7 @@ impl RosieApp for App {
                     return None;
                 }
                 self.finger = None;
+                self.game.press(None);
                 let s = std::mem::take(&mut self.stroke);
                 let (a, b) = (*s.first()?, (x, y));
                 let far = s.iter().map(|p| (p.0 - a.0).abs().max((p.1 - a.1).abs())).max().unwrap_or(0).max((b.0 - a.0).abs().max((b.1 - a.1).abs()));
