@@ -3511,7 +3511,7 @@ impl Game {
     fn paint_ending(&mut self, n: i32, page: usize) {
         self.page_edge();
         let (title, line) = match n {
-            2 => ("Rewrite", "A kind world, and no one in it who remembers the price."),
+            2 => ("Rewrite", "A kind world. Liesel is nine."),
             3 => ("Palimpsest", "Let both sides be read."),
             _ => ("Stet", "Let it stand."),
         };

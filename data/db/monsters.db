@@ -2076,7 +2076,7 @@ immune = sleep stun doom silence
 skills = erase:3 drain_m:2 curse:2 oblivion:1 heal_self:1
 drops = seed_life:100
 steal = phoenix_quill
-desc = He has lost the Crown and the pen. He is a tired man with his daughter's name written on his arm in blood. Nobody else remembers her, and he will not let her go.
+desc = He has lost the Crown and the pen. He is a tired man with his daughter's name written on his arm in blood. Nobody else remembers her.
 
 [monster the_editor]
 name = Oblivar, the Editor

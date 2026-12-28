@@ -374,7 +374,7 @@ script:
       corwin: She did. And then she stood in a gate alone so that we could run. I don't know how to add that up.
       corwin: I don't think I have to.
     "She saved us."
-      corwin: At the end. It's never too late for that. I've had to believe it myself.
+      corwin: At the end. Hm. She might have started sooner.
 
 [chat e02_mari_dog]
 where = road
@@ -456,7 +456,7 @@ script:
     "Is anyone afraid?"
       * Every hand goes up. Then somebody laughs, and it is easier.
     "Tell me a story. Any story."
-      * They all start at once. It takes a long time, and it is a good night.
+      * They all start at once. Nib's has a chorus.
 
 [chat f03_elowen_warm]
 where = inn

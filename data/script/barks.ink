@@ -323,7 +323,7 @@ script:
   I beat you at draughts in the spring of '62. / You cheated in the spring of '62.
   Is that your good ear? / What?
   We used to dance here. / You used to fall over here.
-  Young people walk so fast. / They don't know where it goes yet.
+  Young people walk so fast. / They'll miss the step. / ...There he goes.
   Do you remember old... old... / No. / Neither do I.
 
 [bark elder_child]
@@ -634,7 +634,7 @@ how = near
 script:
   Go gently.
   May your lamp stay lit.
-  You carry something heavy. Not the bag.
+  Is that bag heavy? Sit a minute.
 
 [bark near_learned]
 who = learned
@@ -815,7 +815,7 @@ when = plume_leaf
 script:
   I remembered my brother's name today. I said it all morning.
   The forest let me through. It has not done that in years.
-  Some of it I would rather have forgotten. But it is mine.
+  Some of it I would rather have forgotten. The goose, for one.
 
 [bark news_stone]
 who = dvarrin dvarrin_guard
@@ -972,7 +972,7 @@ where = lst
 when = q.mq09 < 10 or !crown_taken
 script:
   Keep the lamp lit. That's all we do here. Keep it lit.
-  North of the fence there's nothing. I don't mean nobody. I mean nothing.
+  North of the fence there's nothing. I threw a stone. I never heard it land.
 
 # ================================================================ the party, over the leader
 
@@ -1007,7 +1007,7 @@ script:
 [bark elowen_walk]
 who = elowen
 script:
-  Someone cut this hedge with anger.
+  Someone cut this hedge badly, and then cut it again.
   There was a wood here once. The ground remembers it.
   I would like to stop and listen. No? Very well.
 
