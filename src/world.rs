@@ -173,9 +173,18 @@ pub fn from_def(def: &MapDef) -> Map {
 }
 
 /// The map of this name: drawn, a floor of a dungeon (`<dungeon>_<n>`), or a world.
+/// The symbol of the i-th secret: none that a map can have.
+pub fn secret_sym(i: usize) -> char {
+    char::from_u32(0xE000 + i as u32).unwrap_or('?')
+}
+
 pub fn build(db: &Db, id: &str) -> Option<Map> {
     if let Some(def) = db.maps.get(id) {
-        return Some(from_def(def));
+        let mut m = from_def(def);
+        for (i, s) in db.secrets.values().enumerate().filter(|(_, s)| s.map == id) {
+            m.ents.push(Ent { sym: secret_sym(i), x: s.at.0, y: s.at.1, kind: EntKind::Secret(s.id.clone()), cond: s.cond.clone(), nth: 0 });
+        }
+        return Some(m);
     }
     if let Some(w) = db.worlds.get(id) {
         return Some(world(db, w));

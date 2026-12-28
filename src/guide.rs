@@ -74,6 +74,11 @@ impl Guide {
                 g.way(&m.id, &p.world, Hop::Edge);
             }
         }
+        for (i, s) in db.secrets.values().enumerate() {
+            if let Some((q, stage)) = &s.quest {
+                g.marks.entry(q.clone()).or_default().push(Mark { stage: *stage, map: s.map.clone(), sym: Some(crate::world::secret_sym(i)) });
+            }
+        }
         for d in db.dungeons.values() {
             let floor = |n: i32| format!("{}_{n}", d.id);
             for (n, e) in &d.ents {

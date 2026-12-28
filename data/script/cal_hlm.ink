@@ -585,6 +585,20 @@ sprite = char.child_m
 face = face.folk.child_m.1
 move = wander
 script:
+  if q.hq_spoon == 20
+    hlm_pip: How did you... did the HEN tell you?
+    choice
+      "I heard you. Marta has been looking for it."
+        hlm_pip: I was only keeping it safe. I'll give it back. I'll say sorry, too.
+      "Good hiding place. But it isn't yours."
+        hlm_pip: It WAS a good hiding place. Fine. I'll take it back.
+    take hq_spoon
+    hlm_pip: Here. You can have my real treasure. I found it in the stream.
+    give tincture 3
+    gold 40
+    xp 30
+    quest hq_spoon 100
+    end
   if hlm_button_ask == 1 and !hlm_button_home
     run hlm_button_pip
   elif hlm_button_home == 2

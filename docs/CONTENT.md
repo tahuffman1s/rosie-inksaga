@@ -210,6 +210,23 @@ script:
 Heard once each, tried in the order of their ids (`data/script/chatter.ink`). At most three
 companions, two or three answers, short. Fish are `[fish id]` in `data/db/fish.db`.
 
+### Said in passing
+
+```text
+[bark elder_child]
+who = elder                 # ids of people, sprites, or groups (folk child elder guard animal ...); or heroes
+with = child                # optional: who answers; ` / ` parts the turns
+where = hlm brf             # optional: maps, regions (the start of a map's id), themes, kinds
+when = rain and !aldric_dead    # optional: the hour, the weather, the story
+how = near                  # optional: near (to the player who comes by), talk (before their own words)
+once = heard_spoon          # optional: gives something away, and sets this
+quest = hq_spoon 10         # optional: and begins this
+script:
+  Slow down! You'll break your neck! / I only broke my arm last time!
+```
+
+A `[secret id]` (`map at when gives quest text`) lies on a map, unseen until its `when` is true.
+
 ### Scripts on their own
 
 ```text

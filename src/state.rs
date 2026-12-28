@@ -105,7 +105,7 @@ pub struct Save {
     /// Places entered at least once.
     #[serde(default)]
     pub found: BTreeSet<String>,
-    #[serde(default)]
+    #[serde(default, with = "signed")]
     pub rng: u64,
     #[serde(default)]
     pub settings: Settings,
@@ -114,6 +114,9 @@ pub struct Save {
     /// What the leader looks like, if not as Wren is drawn.
     #[serde(default)]
     pub look: Option<crate::game::look::Look>,
+    /// The lines of the street that were heard lately.
+    #[serde(default)]
+    pub heard: Vec<u32>,
     /// The endings seen, in this game and those before it.
     #[serde(default)]
     pub endings: BTreeSet<i32>,
@@ -144,6 +147,18 @@ pub struct Save {
     /// The companions of the game before, who come back as they were (New Game Plus).
     #[serde(default)]
     pub old_friends: Vec<Hero>,
+}
+
+/// TOML knows no number as large as half of these are: they are written as signed ones.
+mod signed {
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    pub fn serialize<S: Serializer>(v: &u64, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_i64(*v as i64)
+    }
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<u64, D::Error> {
+        i64::deserialize(d).map(|v| v as u64)
+    }
 }
 
 /// Experience needed to go from `level` to the next.
@@ -362,8 +377,12 @@ impl Save {
         }
     }
 
+    /// `None`: it cannot be written (and nothing must be put in the place of a good save).
+    pub fn try_text(&self) -> Option<String> {
+        toml::to_string(self).map_err(|e| eprintln!("inksaga: the save cannot be written: {e}")).ok()
+    }
     pub fn to_text(&self) -> String {
-        toml::to_string(self).unwrap_or_default()
+        self.try_text().unwrap_or_default()
     }
     pub fn from_text(s: &str) -> Option<Save> {
         let mut s: Save = toml::from_str(s).ok()?;
@@ -401,6 +420,18 @@ mod tests {
         assert_eq!(Save::from_text(&s.to_text()).unwrap().settings.stride, 2);
         s.kind = SAVE_KIND;
         assert_eq!(Save::from_text(&s.to_text()).unwrap().settings.stride, 1);
+    }
+
+    #[test]
+    fn a_save_can_be_written_whatever_the_dice_are() {
+        let mut s = Save::default();
+        for _ in 0..200 {
+            s.rand(6);
+            let b = Save::from_text(&s.try_text().expect("written")).expect("read");
+            assert_eq!(b.rng, s.rng);
+        }
+        s.rng = u64::MAX;
+        assert_eq!(Save::from_text(&s.to_text()).unwrap().rng, u64::MAX);
     }
 
     #[test]

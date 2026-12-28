@@ -585,6 +585,16 @@ name = Dredge the Rope-Mender
 sprite = char.murkin_a
 face = face.folk.murkin_a.4
 script:
+  if q.hq_mug == 20
+    * You put the bell on the bench. It rings once, though nobody has touched it.
+    pdw_dredge: That is not Dredge's bell. That is... it was for calling somebody to lunch.
+    pdw_dredge: Dredge does not remember who. But Dredge will hang it here, and ring it at noon.
+    take hq_bell
+    pdw_dredge: Take this rope money, big-folk. All of it. It is a good day.
+    gold 700
+    xp 900
+    quest hq_mug 100
+    end
   * He is splicing rope with two bone needles. There are two stools at his bench, and two mugs. He keeps passing the finished rope to his left, but nobody is there to take it. It has piled up on the planks.
   pdw_dredge: Dredge mends rope. All kinds. "A rope is like a friend, they say: / it holds until it... frays away." It is carved on the bench. Dredge does not know who wrote it.
   if pdw_jump_done

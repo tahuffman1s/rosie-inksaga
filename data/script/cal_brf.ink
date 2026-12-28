@@ -363,6 +363,16 @@ name = Peg Suds
 sprite = char.villager_f
 face = face.folk.villager_f.1
 script:
+  if q.hq_ring == 20
+    * You hold out the ring. Peg looks at it for a long time before she takes it.
+    brf_washer: My Tam gave me this. The odd thing is that I'd forgotten his face this spring. And now it's come back.
+    take hq_ring
+    brf_washer: You take this. He'd want you to have it. He was always giving things away.
+    gold 150
+    give salve
+    xp 120
+    quest hq_ring 100
+    end
   if corwin_joined
     brf_washer: I washed that knight's one shirt every Monday for nine years. He paid me by mending buckets. I have a lot of buckets.
   else

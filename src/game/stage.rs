@@ -6,6 +6,7 @@
 //! faces, which have drawn ones (`<face>.blink`, `<face>.talk`).
 
 use super::diorama::{Diorama, VW};
+use super::life::{Idle, COMES_MS, GOES_MS};
 use super::VIEW;
 use crate::gfx::{rect, Blit, Sprite, CLEAR};
 use rosie_app::rosie_platform::Rect;
@@ -42,7 +43,8 @@ pub enum Pose {
 pub enum Act {
     Still,
     /// A person who stands (breathes), or walks from a place on the screen to theirs.
-    Person { phase: u64, from: (i32, i32), since: u64, takes: u64 },
+    /// Standing, they do what their kind does (`idle`); the actor's `blink` is their side.
+    Person { phase: u64, from: (i32, i32), since: u64, takes: u64, idle: Idle },
     /// `row` is the tile's row on the map: rows ripple against each other.
     Water { row: i32 },
     /// Grass, flowers, bushes, trees: the wind comes over the page in gusts.
@@ -72,6 +74,8 @@ pub enum Act {
     Fall { seed: u64, snow: bool },
     /// Smoke from a chimney: puffs that rise, spread and thin out.
     Smoke { phase: u64 },
+    /// A speech bubble: it runs together out of drops, and dries up into them.
+    Bubble { since: u64, life: u64 },
     /// A number that springs up and settles.
     Pop { since: u64 },
 }
@@ -201,7 +205,21 @@ impl Actor {
                     _ => 0,
                 };
             }
-            Act::Person { phase, from, since, takes } => {
+            Act::Bubble { since, life } => {
+                let t = now.saturating_sub(since);
+                if t >= life {
+                    return None;
+                }
+                let left = life - t;
+                if t < COMES_MS {
+                    how.thin = if t * 2 < COMES_MS { 10 } else { 5 };
+                } else if left < GOES_MS {
+                    let k = ((GOES_MS - left) * 7 / GOES_MS) as i32;
+                    how.thin = [2, 4, 6, 8, 10, 12, 14][k.clamp(0, 6) as usize];
+                    y -= k * 3;
+                }
+            }
+            Act::Person { phase, from, since, takes, idle } => {
                 let t = now.saturating_sub(since);
                 if t < takes {
                     // Whole pixels of the sprite: it keeps to its own grid.
@@ -211,8 +229,42 @@ impl Actor {
                     if t % half < half * 3 / 5 {
                         pose = Pose::Step(((since / half + t / half + phase) % 2) as u8);
                     }
-                } else if breath(phase, 1500) {
-                    pose = Pose::Breath(chest);
+                } else {
+                    // After a while of standing there, something of their own; no two at once.
+                    let every = 6200 + phase % 5300;
+                    let k = (now + phase * 13) % every;
+                    let settled = awake && now > since + takes + 2600;
+                    let mut busy = true;
+                    let mut aside = |right: bool, pose: &mut Pose| {
+                        if let Some(b) = &self.blink {
+                            spr = b;
+                            if right {
+                                *pose = Pose::Mirror;
+                            }
+                        }
+                    };
+                    match (idle, k) {
+                        _ if !settled => busy = false,
+                        (Idle::Look, 0..=899) => aside(false, &mut pose),
+                        (Idle::Look, 1300..=2199) => aside(true, &mut pose),
+                        (Idle::Look, 3400..=3649) => pose = Pose::Breath(chest - 2),
+                        (Idle::Hop, 0..=139 | 300..=439) => y -= 2 * s,
+                        (Idle::Hop, 1500..=2199) => aside(phase % 2 == 0, &mut pose),
+                        (Idle::Hop, 2500..=2639) => y -= s,
+                        (Idle::Peck, 0..=1199) if k / 200 % 2 == 0 => y += s,
+                        (Idle::Peck, 2000..=4199) => pose = Pose::Mirror,
+                        (Idle::Pet, 0..=2599) => pose = Pose::Mirror,
+                        (Idle::Pet, 3200..=3999) if k / 200 % 2 == 0 => pose = Pose::Lean(1),
+                        (Idle::Work, 0..=2399) if k / 300 % 2 == 0 => pose = Pose::Lift(chest),
+                        (Idle::Work, 3300..=3999) => aside(phase % 2 == 0, &mut pose),
+                        (Idle::Guard, 0..=399) => pose = Pose::Step((phase % 2) as u8),
+                        (Idle::Guard, 1200..=2399) => aside(phase % 2 == 0, &mut pose),
+                        (Idle::Float, _) if k / 1100 % 2 == 0 => y -= s,
+                        _ => busy = false,
+                    }
+                    if !busy && breath(phase, 1500) {
+                        pose = Pose::Breath(chest);
+                    }
                 }
             }
             Act::Water { row } if awake => {
@@ -338,6 +390,12 @@ impl Actor {
             _ => false,
         }
     }
+}
+
+/// A number below 16 for each place: which spots go first.
+fn spot(x: i32, y: i32) -> u8 {
+    let n = (x as u32).wrapping_mul(0x9E37_79B1) ^ (y as u32).wrapping_mul(0x85EB_CA77);
+    ((n ^ (n >> 15)).wrapping_mul(0xC2B2_AE3D) >> 28) as u8
 }
 
 #[derive(Default)]
@@ -555,7 +613,8 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
                 _ => &d.spr,
             };
             let p = from.px[(sy * w + sx) as usize];
-            if p == CLEAR {
+            // Drops: spots of it are not there, in the same places each time.
+            if p == CLEAR || (d.how.thin > 0 && spot(sx / 3, sy / 3) < d.how.thin) {
                 continue;
             }
             let dot = rect(d.x + x * s, d.y + y * s, s, s).intersect(&part);
@@ -579,7 +638,7 @@ mod tests {
     }
 
     fn walker(from: (i32, i32), since: u64) -> Actor {
-        Actor { spr: dot(), blink: None, talk: None, x: 60, y: 60, scale: 3, how: Blit::default(), act: Act::Person { phase: 0, from, since, takes: 200 }, within: rect(0, 0, 200, 200), on: On::Screen }
+        Actor { spr: dot(), blink: None, talk: None, x: 60, y: 60, scale: 3, how: Blit::default(), act: Act::Person { phase: 0, from, since, takes: 200, idle: Idle::None }, within: rect(0, 0, 200, 200), on: On::Screen }
     }
 
     #[test]

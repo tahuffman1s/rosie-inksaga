@@ -224,6 +224,19 @@ sprite = char.child_m
 face = face.folk.child_m.1
 move = wander
 script:
+  if q.hq_mitten == 20
+    lst_pip: My mitten! You went past the TREES?
+    choice
+      "Only a little way."
+        lst_pip: That's further than the captain goes!
+      "Don't you do it, though."
+        lst_pip: I won't. ...I won't AGAIN.
+    take hq_mitten
+    lst_pip: You can have this. A soldier gave it to me. He doesn't need it now.
+    give draught 2
+    xp 3000
+    quest hq_mitten 100
+    end
   if lst_lamp_bright
     lst_pip: The Lamp's bigger! You can see it from the privy now. I checked.
   else

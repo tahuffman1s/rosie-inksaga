@@ -4,6 +4,7 @@
 use crate::data::{parse_blocks, words, Block};
 use crate::script::{self, parse_cond, Cond};
 use std::collections::BTreeMap;
+use std::rc::Rc;
 
 pub const STATS: [&str; 8] = ["hp", "mp", "atk", "def", "mag", "res", "spd", "lck"];
 pub const SCHOOLS: [&str; 9] = ["ember", "rime", "storm", "stone", "leaf", "dawn", "dusk", "blank", "tech"];
@@ -141,6 +142,40 @@ pub struct Chat {
     pub script: script::Block,
 }
 
+/// What people say in passing.
+#[derive(Clone, Debug, Default)]
+pub struct Bark {
+    pub id: String,
+    /// Ids of people, sprites, groups (`game::life::groups`), or heroes.
+    pub who: Vec<String>,
+    /// To one of these, who answers every second part of a line.
+    pub with: Vec<String>,
+    /// Maps, regions (what a map's id begins with), themes, kinds; empty: anywhere.
+    pub at: Vec<String>,
+    pub cond: Option<Cond>,
+    /// Said to the player who comes near.
+    pub near: bool,
+    /// Said before their own words, when they are spoken to.
+    pub talk: bool,
+    /// Said until this is set, which it then is; and the quest it begins.
+    pub once: Option<String>,
+    pub quest: Option<(String, i32)>,
+    pub lines: Vec<String>,
+}
+
+/// Something hidden on a map until one has heard of it.
+#[derive(Clone, Debug, Default)]
+pub struct Secret {
+    pub id: String,
+    pub map: String,
+    pub at: (i32, i32),
+    pub cond: Option<Cond>,
+    pub item: String,
+    pub n: i32,
+    pub quest: Option<(String, i32)>,
+    pub text: String,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Fish {
     pub id: String,
@@ -201,6 +236,8 @@ pub enum EntKind {
     Thin { map: String, to: String },
     /// Something hidden that a rubbing shows.
     Rub { script: String },
+    /// Something hidden (`[secret]`), there once one knows of it.
+    Secret(String),
     /// A named spot and nothing else (where a warp arrives).
     Mark,
 }
@@ -315,6 +352,8 @@ pub struct Db {
     pub themes: BTreeMap<String, Theme>,
     pub templates: BTreeMap<String, MapDef>,
     pub chats: BTreeMap<String, Chat>,
+    pub barks: Vec<Rc<Bark>>,
+    pub secrets: BTreeMap<String, Secret>,
     pub fish: BTreeMap<String, Fish>,
     pub gamblers: BTreeMap<String, Gambler>,
     /// Where each block was defined (for messages).
@@ -323,6 +362,18 @@ pub struct Db {
 
 fn list(s: &str) -> Vec<String> {
     s.split_whitespace().map(|x| x.to_string()).collect()
+}
+
+/// `quest = id stage`.
+fn quest_stage(s: Option<&str>, errs: &mut Vec<String>, at: &str) -> Option<(String, i32)> {
+    let w = list(s?);
+    match (w.first(), w.get(1).and_then(|n| n.parse().ok())) {
+        (Some(q), Some(n)) => Some((q.clone(), n)),
+        _ => {
+            errs.push(format!("{at}: quest = id stage"));
+            None
+        }
+    }
 }
 
 fn pairs(s: &str, default: i32, errs: &mut Vec<String>, at: &str) -> Vec<(String, i32)> {
@@ -698,6 +749,27 @@ impl Db {
                     }
                     None => errs.push(format!("{at}: no `script:` section")),
                 }
+            }
+            "bark" => {
+                let cond = b.get("when").and_then(|c| parse_cond(c).map_err(|e| errs.push(format!("{at}: when = {c}: {e}"))).ok());
+                let lines: Vec<String> = b.raw_named("script").map(|l| l.iter().map(|(_, t)| t.trim().to_string()).filter(|t| !t.is_empty() && !t.starts_with('#')).collect()).unwrap_or_default();
+                if lines.is_empty() {
+                    errs.push(format!("{at}: no lines under `script:`"));
+                }
+                let way = b.str("how", "");
+                let once = b.get("once").map(|s| s.to_string());
+                self.barks.push(Rc::new(Bark { id, who: list(b.get("who").unwrap_or("folk")), with: list(b.get("with").unwrap_or("")), at: list(b.get("where").unwrap_or("")), cond, near: way == "near", talk: way == "talk", once, quest: quest_stage(b.get("quest"), errs, &at), lines }));
+            }
+            "secret" => {
+                let cond = b.get("when").and_then(|c| parse_cond(c).map_err(|e| errs.push(format!("{at}: when = {c}: {e}"))).ok());
+                let xy: Vec<i32> = b.get("at").unwrap_or("").split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                let item = list(b.get("gives").unwrap_or(""));
+                if xy.len() != 2 {
+                    errs.push(format!("{at}: at = x,y"));
+                    return;
+                }
+                let s = Secret { id: id.clone(), map: b.str("map", ""), at: (xy[0], xy[1]), cond, item: item.first().cloned().unwrap_or_default(), n: item.get(1).and_then(|n| n.parse().ok()).unwrap_or(1), quest: quest_stage(b.get("quest"), errs, &at), text: b.str("text", "You found something.") };
+                self.secrets.insert(id, s);
             }
             "fish" => {
                 let size: Vec<i32> = list(b.get("size").unwrap_or("")).iter().filter_map(|x| x.parse().ok()).collect();

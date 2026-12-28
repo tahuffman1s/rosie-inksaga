@@ -293,3 +293,129 @@ fn night_weather_and_battles_everywhere() {
     println!("{n:?}");
     assert!(n[&Weather::Clear] > 600 && n[&Weather::Rain] > 60 && !n.contains_key(&Weather::Snow));
 }
+
+/// Let time go by in the street; what is said, by whom.
+fn street(g: &mut Game, seconds: u64) -> Vec<String> {
+    let mut said = Vec::new();
+    let mut was = g.save.heard.len();
+    for _ in 0..seconds * 4 {
+        g.now_ms += 250;
+        if g.toast.is_some() {
+            g.input(Input::Tick);
+        }
+        g.animate();
+        if g.save.heard.len() != was {
+            was = g.save.heard.len();
+            said.push(g.save.heard[was - 1]);
+        }
+    }
+    said.iter().filter_map(|h| g.db.barks.iter().flat_map(|b| &b.lines).find(|l| super::life::line_id(l) == *h)).cloned().collect()
+}
+
+#[test]
+fn the_street_talks_and_does_not_repeat_itself() {
+    let mut g = game(None);
+    g.save.party = vec!["wren".into(), "saffi".into(), "nib".into()];
+    g.forced = Some((12, Weather::Clear));
+    g.debug_go("brf_town", "0,0");
+    g.vm = None;
+    g.pending.clear();
+    g.mode = Mode::Field;
+    g.debug_put(8, 11);
+    g.paint();
+    let all = street(&mut g, 420);
+    println!("{} lines in seven minutes: {:#?}", all.len(), &all[..12.min(all.len())]);
+    assert!(all.len() > 35, "{}", all.len());
+    let mut once = all.clone();
+    once.sort();
+    once.dedup();
+    assert_eq!(once.len(), all.len(), "nothing is heard twice");
+    // At night, in the rain, other things are said.
+    let about = |g: &Game, l: &str| g.db.barks.iter().find(|b| b.lines.iter().any(|x| x == l)).unwrap().id.clone();
+    assert!(all.iter().all(|l| !about(&g, l).contains("night") && !about(&g, l).contains("rain")));
+    g.forced = Some((23, Weather::Rain));
+    let wet = street(&mut g, 240);
+    assert!(wet.iter().any(|l| about(&g, l).contains("rain") || about(&g, l).contains("night")), "{wet:?}");
+    // And it is written down with the save.
+    let text = toml::to_string(&g.save).expect("it can be written");
+    assert!(Save::from_text(&text).expect("and read").heard.len() >= all.len());
+}
+
+#[test]
+fn every_secret_can_be_heard_and_found() {
+    let mut g = game(None);
+    let db = g.db.clone();
+    for (k, v) in [("q.mq01", 60), ("q.mq09", 10)] {
+        g.save.set(k, v);
+    }
+    let mut heard = 0;
+    for b in db.barks.iter().filter(|b| b.once.is_some()) {
+        let flag = b.once.clone().unwrap();
+        // Somewhere on some map there is one who says it.
+        let mut out = false;
+        'maps: for m in db.maps.values().filter(|m| b.at.iter().any(|a| *a == m.id || m.id.split('_').next() == Some(a)) && m.kind == "town") {
+            for (hour, w) in [(23, Weather::Rain), (12, Weather::Clear)] {
+                g.forced = Some((hour, w));
+                g.load_map(&m.id);
+                for i in 0..g.map.ents.len() {
+                    g.debug_put(g.map.ents[i].x, g.map.ents[i].y);
+                    let people = g.people();
+                    if people.contains(&i) && b.cond.as_ref().is_none_or(|c| c.eval(&g.env())) && g.is_any(i, &b.who) {
+                        let to = if b.with.is_empty() { None } else { people.iter().copied().find(|p| *p != i && g.is_any(*p, &b.with)) };
+                        if b.with.is_empty() || to.is_some() {
+                            g.paint();
+                            g.begin_bark(Some(i), to, b.clone(), b.lines[0].clone());
+                            assert!(g.live());
+                            assert!(g.bubbles() > 0);
+                            for _ in 0..80 {
+                                g.now_ms += 250;
+                                g.live();
+                            }
+                            out = true;
+                            break 'maps;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(out, "{}: nobody is there to say it", b.id);
+        assert_eq!(g.save.var(&flag), 1, "{}", b.id);
+        heard += 1;
+    }
+    assert!(heard >= 12);
+    for s in db.secrets.values() {
+        // It lies there now, one can walk to it, and a step onto it finds it.
+        g.load_map(&s.map);
+        g.vm = None;
+        g.mode = Mode::Field;
+        let (x, y) = s.at;
+        assert!(g.map.ents.iter().any(|e| (e.x, e.y) == s.at && matches!(e.kind, EntKind::Secret(_)) && g.ent_live(e)), "{}", s.id);
+        assert!(g.can_walk(x, y), "{}", s.id);
+        let from = [(1, 0), (-1, 0), (0, 1), (0, -1)].into_iter().map(|(a, b)| (x + a, y + b)).find(|p| g.can_walk(p.0, p.1)).unwrap();
+        g.debug_put(from.0, from.1);
+        g.step(x, y);
+        for _ in 0..12 {
+            if g.mode_name() == "say" {
+                g.input(Input::Forward);
+            }
+        }
+        assert_eq!(g.save.var(&format!("secret.{}", s.id)), 1);
+        assert!(!g.map.ents.iter().any(|e| (e.x, e.y) == s.at && matches!(e.kind, EntKind::Secret(_)) && g.ent_live(e)), "it is found once");
+        // The quest it belongs to is finished by the one who spoke of it.
+        if let Some((q, _)) = &s.quest {
+            let who = db.barks.iter().find(|b| b.quest.as_ref().is_some_and(|x| x.0 == *q)).unwrap().who[0].clone();
+            g.vm = None;
+            g.run(db.npcs[&who].script.clone().unwrap());
+            for _ in 0..40 {
+                match g.mode_name() {
+                    "say" => g.input(Input::Forward),
+                    "choice" => {
+                        assert!(tap(&mut g, 100));
+                    }
+                    _ => break,
+                }
+            }
+            assert_eq!(g.save.var(&format!("q.{q}")), 100, "{q}");
+        }
+    }
+}

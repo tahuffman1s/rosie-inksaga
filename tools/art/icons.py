@@ -613,6 +613,8 @@ def world():
         ALL.append((f"tile.{name}", stack(16, [(c, 1)])))
     s = N().ell(3, 8, 8, 12, 0xd).ell(6, 4, 12, 9, 0xe).ell(9, 1, 14, 5, 0xf)
     s.px(0xb, (7, 9), (11, 8), (5, 11), (13, 4))
+    m = L(16).ell(3, 9, 12, 14, 0xb).px(8, (5, 13), (8, 13), (10, 12)).px(0xf, (5, 10), (6, 10)).line([(9, 5), (9, 9)], 0xf).line([(7, 7), (11, 7)], 0xf).px(0xf, (9, 7))
+    ALL.append(("tile.secret", stack(16, [m])))
     ALL.append(("fx.smoke", stack(16, [(s, 9)])))
     r = L(6, 12).line([(4, 0), (1, 11)], 0).line([(5, 0), (2, 11)], 0xf)
     ALL.append(("fx.rain", r))

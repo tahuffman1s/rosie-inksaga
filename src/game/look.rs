@@ -232,7 +232,7 @@ pub(crate) fn paint(g: &mut Game, m: &Maker) {
     for (i, side) in ["d", "l", "u"].into_iter().enumerate() {
         let (x, y) = (372 + i as i32 * 138, 122);
         g.canvas.fill_rect(rect(x + 12, y + 92, 72, 5), 0);
-        let act = Act::Person { phase: i as u64 * 400, from: (x, y), since: 0, takes: 0 };
+        let act = Act::Person { phase: i as u64 * 400, from: (x, y), since: 0, takes: 0, idle: super::life::Idle::Look };
         g.act(&format!("char.wren.{side}"), x, y, 6, Blit::default(), act, rect(0, 0, W, H));
     }
     g.sprites = was;

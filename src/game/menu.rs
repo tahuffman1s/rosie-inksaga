@@ -541,7 +541,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 if on {
                     // Seen large below: here as on the map.
                     let sprite = db.heroes.get(id).map(|h| h.sprite.clone()).unwrap_or_default();
-                    let act = Act::Person { phase: 0, from: (0, 0), since: 0, takes: 0 };
+                    let act = Act::Person { phase: 0, from: (0, 0), since: 0, takes: 0, idle: super::life::Idle::Look };
                     g.icon(&format!("{sprite}.d"), r.x + 20, r.y + 14, 3, act);
                 } else {
                     g.portrait(&face, r.x + 14, r.y + 6, 2, *hp == 0, 0, 0);

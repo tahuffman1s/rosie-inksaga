@@ -17,7 +17,7 @@ pub struct Report {
 }
 
 /// Variables the game itself answers; scripts may read them without setting them.
-pub const BUILTIN_VARS: [&str; 20] = ["rain", "snowing", "foggy", "outdoors", "gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
+pub const BUILTIN_VARS: [&str; 24] = ["hurt", "again", "fish_kinds", "blot_won", "rain", "snowing", "foggy", "outdoors", "gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
 
 struct Ctx<'a> {
     db: &'a Db,
@@ -237,10 +237,11 @@ impl Ctx<'_> {
                 EntKind::Trigger { script, .. } => format!("trigger {script}"),
                 EntKind::Thin { .. } => "a thin place".into(),
                 EntKind::Rub { script } => format!("rubbing {script}"),
+                EntKind::Secret(s) => format!("secret {s}"),
                 EntKind::Mark => "a mark".into(),
             };
             let ok = match e.kind {
-                EntKind::Warp { .. } | EntKind::Trigger { .. } | EntKind::Mark | EntKind::Thin { .. } => seen[(e.y * m.w + e.x) as usize],
+                EntKind::Warp { .. } | EntKind::Trigger { .. } | EntKind::Mark | EntKind::Secret(_) | EntKind::Thin { .. } => seen[(e.y * m.w + e.x) as usize],
                 _ => near(e.x, e.y),
             };
             if !ok && m.kind != "world" {
@@ -286,7 +287,7 @@ impl Ctx<'_> {
                     }
                     self.used_scripts.insert(script.clone());
                 }
-                EntKind::Sign(_) | EntKind::Mark => {}
+                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
             }
         }
     }
@@ -449,6 +450,60 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             cx.cond(&at, w);
         }
         cx.script(&at, &c.script);
+    }
+    for b in &db.barks {
+        let at = at_of("bark", &b.id);
+        if let Some(w) = &b.cond {
+            cx.cond(&at, w);
+        }
+        if let Some(f) = &b.once {
+            cx.written.insert(f.clone());
+        }
+        for w in b.who.iter().chain(&b.with) {
+            let known = db.npcs.contains_key(w) || db.heroes.contains_key(w) || sprites.has(&format!("char.{w}.d")) || crate::game::life::GROUPS.contains(&w.as_str());
+            if !known {
+                cx.err(&at, format!("nobody is called {w:?}, and it is no sprite or group"));
+            }
+        }
+        for a in &b.at {
+            if !db.maps.keys().any(|m| m == a || m.split('_').next() == Some(a)) && !db.themes.contains_key(a) && !["town", "field", "dungeon", "interior", "world"].contains(&a.as_str()) {
+                cx.err(&at, format!("where: no map, region, theme or kind {a:?}"));
+            }
+        }
+        for l in &b.lines {
+            for p in l.split(" / ") {
+                if p.chars().count() > 110 {
+                    cx.err(&at, format!("too long for a bubble ({}): {p}", p.chars().count()));
+                }
+            }
+            if b.with.is_empty() == l.contains(" / ") {
+                cx.warn(&at, format!("a talk of two needs `with =` and ` / ` in its lines: {l}"));
+            }
+        }
+        if let Some((q, n)) = &b.quest {
+            cx.used_quests.insert(q.clone());
+            if !db.quests.get(q).is_some_and(|q| q.stages.iter().any(|s| s.0 == *n)) {
+                cx.err(&at, format!("no quest {q} with a stage {n}"));
+            }
+        }
+    }
+    for s in db.secrets.values() {
+        let at = at_of("secret", &s.id);
+        if !db.maps.contains_key(&s.map) {
+            cx.err(&at, format!("no map {:?}", s.map));
+        }
+        if let Some(w) = &s.cond {
+            cx.cond(&at, w);
+        }
+        if !s.item.is_empty() && s.item != "gold" && !db.items.contains_key(&s.item) {
+            cx.err(&at, format!("no item {:?}", s.item));
+        }
+        if let Some((q, n)) = &s.quest {
+            cx.used_quests.insert(q.clone());
+            if !db.quests.get(q).is_some_and(|q| q.stages.iter().any(|s| s.0 == *n)) {
+                cx.err(&at, format!("no quest {q} with a stage {n}"));
+            }
+        }
     }
     for f in db.fish.values() {
         let at = at_of("fish", &f.id);

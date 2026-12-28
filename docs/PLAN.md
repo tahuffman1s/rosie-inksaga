@@ -45,6 +45,7 @@ src/game/map.rs    the maps in the menu
 src/game/sky.rs    the time of day, lamp light and the weather
 src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
+src/game/life.rs   idle people: what they do and say in passing, and what one overhears
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -101,6 +102,11 @@ empty is the main one. **New Game Plus** (`Save::begin_again`) keeps levels, spe
 gold and the books, and leaves key items and the story behind; companions wait in
 `old_friends` until they join again. **Last time...** is shown when a save is opened that
 has lain for three hours: the `past =` of each finished chapter, `Save::log`, and what is next.
+
+**The talk of the street** (`src/game/life.rs`): every few seconds someone on the page says a
+line of a `[bark]` in a bubble that dries up into spots; the lines heard (the last 700) are in
+the save and are not said again. A bark with `once =` gives something away: it sets a flag,
+which makes a `[secret]` appear on a map or begins a quest. `tests.rs` hears and finds them all.
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

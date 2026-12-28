@@ -930,6 +930,19 @@ name = Omid the poet
 sprite = char.bard
 face = face.folk.bard.1
 script:
+  if q.hq_page == 20
+    zah_poet: You found it! You didn't read it, did you?
+    choice
+      "It's the best thing I've read in years."
+        zah_poet: Truly? ...Would you say that again, slowly?
+      "I read it. The third line doesn't rhyme."
+        zah_poet: It isn't SUPPOSED to rhyme! ...Does it not rhyme? Oh no.
+    take hq_page
+    zah_poet: A poet has no money. But my mother sells medicine.
+    give salve 3
+    xp 500
+    quest hq_page 100
+    end
   if q.zah_verse == 0
     zah_poet: "City of scrolls, where even the sparrows are lettered..." Do you know it? It's my Ode. It has seven verses. All the children have to learn it, poor things.
     zah_poet: Seven verses, but I only know six. One, two, three, then five, six, seven. The fourth is missing. I wrote it, and I can't remember it. Nobody else can either. They don't even notice.

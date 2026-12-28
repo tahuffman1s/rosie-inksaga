@@ -120,6 +120,8 @@ pub struct Blit {
     pub dim: u8,
     /// Seen through: 0 not at all, 255 there is nothing of it.
     pub glass: u8,
+    /// So many of its spots, of 16, are missing.
+    pub thin: u8,
 }
 
 impl Blit {
