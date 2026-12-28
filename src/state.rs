@@ -438,9 +438,14 @@ impl Save {
         self.log.drain(..over);
     }
 
+    /// They go. Should they ever come back (another time the tale is begun, too), it is as
+    /// they were, with what they wear.
     pub fn leave(&mut self, id: &str) {
         self.party.retain(|p| p != id);
-        self.heroes.retain(|h| h.id != id);
+        if let Some(i) = self.heroes.iter().position(|h| h.id == id) {
+            let h = self.heroes.remove(i);
+            self.old_friends.push(h);
+        }
     }
 
     pub fn heal_all(&mut self, db: &Db) {

@@ -169,7 +169,8 @@ impl Battle {
                 sprite: db.heroes.get(&h.id).map(|d| d.face.clone()).unwrap_or_default(),
                 level: h.level,
                 stats,
-                hp: h.hp.min(stats[0]),
+                // (To a duel one gets up.)
+                hp: h.hp.min(stats[0]).max(duel.is_some() as i32),
                 mp: h.mp.min(stats[1]),
                 status: Vec::new(),
                 buffs: Vec::new(),
@@ -781,14 +782,16 @@ impl Battle {
                 let tm = self.get(who);
                 tm.hp = tm.max_hp();
                 tm.mp = tm.max_mp();
-                steps.push(Step { text: format!("{} is fully healed.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                let h = tm.hp - t.hp;
+                steps.push(Step { text: format!("{} is fully healed.", t.name), who: Some(who), amount: Some(-h), fx: "heal".into(), by: None });
             }
             "revive" => {
                 let tm = self.get(who);
                 if tm.hp == 0 {
                     tm.hp = (tm.max_hp() * num.clamp(1, 100) / 100).max(1);
                     tm.status.clear();
-                    steps.push(Step { text: format!("{} is revived.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                    let hp = tm.hp;
+                    steps.push(Step { text: format!("{} is revived.", t.name), who: Some(who), amount: Some(-hp), fx: "heal".into(), by: None });
                 } else {
                     steps.push(Step { text: "Nothing happens.".into(), ..Default::default() });
                 }
