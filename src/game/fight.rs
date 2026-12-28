@@ -66,6 +66,8 @@ impl Fight {
         let names: Vec<String> = b.foes.iter().map(|f| f.name.clone()).collect();
         let msg = match names.len() {
             0 => "No enemies.".to_string(),
+            // (People seldom begin it.)
+            _ if b.foes.iter().all(|f| f.id.starts_with("folk:")) => format!("{} won't go down easily.", names[0]),
             1 => format!("{} attacks!", names[0]),
             _ => format!("{} and {} more attack!", names[0], names.len() - 1),
         };
