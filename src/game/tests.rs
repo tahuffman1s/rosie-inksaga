@@ -790,6 +790,7 @@ fn the_night_on_the_green() {
             ("The Moot Oak is gone", g.map.tile(24, 5) == '%' && g.map.tile(25, 6) == '%'),
             ("A wall of flame", fires(&g) == 10 && osric(&g)),
             ("Osric is gone", fires(&g) == 0 && !osric(&g)),
+            ("there is only one bed", g.map.id == "hlm_home" && !g.map.ents.iter().any(|e| matches!(&e.kind, EntKind::Npc(n) if n == "hlm_osric") && g.ent_live(e))),
             ("You go outside", g.map.id == "hlm_village"),
             ("You have your quill-knife", g.map.id == "hlm_home"),
         ] {
@@ -799,7 +800,7 @@ fn the_night_on_the_green() {
             }
         }
     }
-    assert_eq!((scenes >= 8, told.len()), (true, 6), "{scenes} {told:?}");
+    assert_eq!((scenes >= 8, told.len()), (true, 7), "{scenes} {told:?}");
     assert!(!g.lamps_out() && g.save.var("q.mq00") == 90);
     // Whoever wants the lamps lit for him lights them; then the vale is seen, not only named.
     g.debug_go("hlm_village", "K");

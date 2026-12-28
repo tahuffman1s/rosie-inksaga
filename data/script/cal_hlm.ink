@@ -355,7 +355,7 @@ script:
 
 [script hlm_home_enter]
 script:
-  if q.mq00 == 80 and !hlm_waited
+  if q.mq00 == 80 and !hlm_waited and !osric_taken
     scene hide hlm_osric
     scene hero 10,8
     * You put the kettle on and wait. It boils dry. You put it on again.

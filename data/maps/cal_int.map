@@ -8,7 +8,7 @@ encounters = -
 enter = hlm_home_enter
 B = warp hlm_village H on +
 A = mark
-O = npc hlm_osric if q.mq00 == 80
+O = npc hlm_osric if q.mq00 == 80 and !osric_taken
 X = trigger hlm_chair touch on q
 C = chest tincture 2 if osric_taken
 K = trigger hlm_cupboard_look touch
