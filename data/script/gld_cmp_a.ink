@@ -19,7 +19,7 @@ sprite = char.corwin
 face = face.corwin
 script:
   if q.cmp_struck == 0 and has_writ
-    * Corwin is standing by the wall of hooks with a cup in his hand. He isn't drinking from it. He looks worried.
+    * Corwin is standing by the wall of hooks with a cup in his hand. He isn't drinking from it.
     cmp_corwin: Every hall has a wall like this. There's a hook with your name on it, and they turn it to the wall if you don't come home.
     cmp_corwin: Nine years ago I spoke at Isolde Kerr's funeral. There was an empty coffin with her shield on it. I said she was the best of us. And she was there, standing at the back.
     cmp_corwin: She's alive, lamplighter. She's working for the Redactors, and she's scored out her own crest. Isolde never did anything without a reason. I want to know what it was.
@@ -27,7 +27,7 @@ script:
     cmp_corwin: If anyone got out of that village, they went south. The first open door on that road is the Lodge at Highcalder, and Bram writes down everyone who comes in. I want to read his book for 1190. I don't want to do it alone.
     choice
       "Then we'll read it together."
-        cmp_corwin: Hm. Thank you. That means a lot to me.
+        cmp_corwin: Hm. Thank you.
       "You, asking for help? Shall I fetch a doctor?"
         cmp_corwin: Fetch a bottle, it's cheaper. ... No. Don't. I've stopped.
       "You should have looked nine years ago."
@@ -62,7 +62,7 @@ script:
   elif gld_hall == 6
     cmp_corwin: I don't like boats. You can talk sense to a horse.
   elif gld_hall == 8
-    cmp_corwin: It's bitterly cold. I mended fences for nine years so I'd never have to stand guard like this again. And do you know, lamplighter, I'm glad to be here. I feel useful.
+    cmp_corwin: It's bitterly cold. I mended fences for nine years so I'd never have to stand guard like this again. And do you know, lamplighter, I slept like a baby.
   elif cmp_struck_name_done
     cmp_corwin: "Don't brood," she says. Hm. I'm not. I'm oiling a strap.
   elif !has_writ
@@ -119,7 +119,7 @@ script:
   cmp_wenna: She went back for us again and again, twelve times in all. The last time, a man was waiting on our side. A quiet man in a grey coat, like a scholar. They talked for a long time. Then she drew her sword and held it out to him, handle first.
   cmp_wenna: He didn't take it. He nodded at the twelve of us and said something. She looked at us. Then she went to the bridge rail and cut something in the stone with that sword. One stroke.
   cmp_wenna: After that I couldn't remember her face. I still can't. She saved my life, and I can't remember her face.
-  * Corwin stands very still. He is thinking aloud.
+  * Corwin stands very still.
   cmp_corwin: That was Vael. He threatened the twelve, so she gave him her word to serve him. Then she struck out her own name. That way nobody could ever trace them through her. She did it to keep them safe.
   cmp_corwin: Mistress. I was in command at Greywatch that night. I gave the order to fall back. I'm the one who left you there.
   * The old woman looks at him for a long time. A pot boils over behind her, and she lets it.
@@ -170,7 +170,7 @@ script:
   if party corwin
     * Corwin reads it twice. He puts his hand flat on the rail.
     corwin: "Don't brood." ... Nine years. She left me a message here, and I never came to read it.
-    corwin: I thought she'd died because I left. But she lived, and she saved twelve people. Then she paid for it, all alone, and I never knew. She wasn't even angry with me.
+    corwin: She lived. She got twelve people out, and paid for it, and left me a note. A rude one.
     choice
       "She left you a message, Corwin. She wanted you to know."
         corwin: And she left it on the one bridge I was too ashamed to cross. That's just like Isolde.
@@ -326,7 +326,7 @@ script:
   cmp_saffi: Sit there and listen. I'm going to read you every note that's left. The Fading can't make you forget, so if you've heard them, they're safe. That's the plan. It's a good plan.
   cmp_saffi: Page three. "Kindle. S. drew this on the nursery wall and burned the wall down." Page seven. "Mend: she won't learn this one. She thinks it is for people who make mistakes." ... I did think that. I still can't do it.
   cmp_saffi: Page twelve is Glint, the first light. She wrote: "S., you will read this at seventeen and think you are too old for it. You are not. Nobody is too old for page twelve."
-  cmp_saffi: I'm seventeen. I only learned Glint this year. ... She couldn't have known that. She just knew me.
+  cmp_saffi: I'm seventeen. I only learned Glint this year. ... How did she know THAT?
   * She turns the page. The pencil is so faint here that she has to hold the book close to the lamp.
   cmp_saffi: This is the last one. Page fourteen, at the bottom. "S., when you are grown I should like you to know that I"
   cmp_saffi: That's all. It just stops. ... There was more. I read it when I was nine, and I didn't understand it. Now it's gone, and I can't remember what it said.
@@ -340,8 +340,8 @@ script:
   * She takes a pencil from behind her ear and writes underneath, small and fast.
   cmp_saffi: "Mother. One: you were wrong about page forty. Two: you were right about everything else, which is very annoying. Three: I should like you to know that I"
   * The pencil stops. Saffi looks at what she has written. Then she gives a small laugh.
-  cmp_saffi: Oh. I can't finish it either. It's too big to write down. I think she never finished it. I think she just stopped there, and she knew I'd understand one day.
-  cmp_saffi: (quiet) At home nobody ever told me no, except her. I thought it meant I wasn't good enough. But that's just how she talked to the things she loved.
+  cmp_saffi: Oh. I can't finish it either.
+  cmp_saffi: (quiet) She wrote "No" on my toast once. In jam.
   take cmp_book_three
   give cmp_mothers_primer
   * There is one more note on the next page, beside the glyph for Hasten: "S. will like this one. Everyone else, look out."
@@ -379,7 +379,7 @@ script:
     cmp_elowen: They will be gone by midsummer. I made his gravestone myself. It is in Harrow Holt, where his cabin was. I would like to stand there once more while I still know who he was. Will you come with me?
     choice
       "Of course. And I'll remember him afterwards."
-        cmp_elowen: You never met him. ... No, I see. You will remember him for me. Thank you. That is very kind.
+        cmp_elowen: You never met him. ... No, I see. You will remember him for me. Thank you.
       "A human who couldn't set a snare. You do like hopeless humans."
         cmp_elowen: I have liked one hopeless human in two hundred and ten years. ... Perhaps two.
       "Then we should go before midsummer."
@@ -393,7 +393,7 @@ script:
     if jars_kept
       cmp_elowen: My mother walked past this window this morning. She was smiling, and she did not know me. They tell me it was her choice. I am trying to accept it.
     elif jars_smashed
-      cmp_elowen: My mother shouted at me this morning about my boots. She has not done that for forty years. I had forgotten how much I disliked it. I am so happy.
+      cmp_elowen: My mother shouted at me this morning about my boots. She has not done that for forty years. I had forgotten how much I disliked it. I have left them muddy.
     else
       cmp_elowen: I hung my first token on that branch a hundred and sixty years ago. Tamsel says it is still there. The tree has grown over it.
   elif gld_hall == 1
@@ -422,7 +422,7 @@ script:
   * A cabin stood in this clearing once. Only the chimney is left. Three grey figures guard a low stone covered in moss. Two of them are Sylvar, and the skin of their arms is completely bare.
   elowen: That is Ysmeine. She guarded the south woods after me. And that is Corrow, who could never learn to whistle. They have forgotten everything except that they must guard this place. They do not know why.
   elowen: Look at them, {wren}. That will happen to me. It is very quiet. I thought it would look more like a fight.
-  * The grey wardens turn and raise their bows. They are not angry. They only know that they must guard this place.
+  * The grey wardens turn and raise their bows.
   battle faded_warden faded_warden thorn_knight
   if won
     set cmp_holt_won
@@ -483,4 +483,4 @@ script:
   xp 1000
   rep wardens 3
   quest cmp_arm 100
-  cmp_elowen: I used to think that being forgotten was the end. It is not. He left me something, and so can I. Lace up my sleeve, would you? My hands are shaking. Please do not mention it.
+  cmp_elowen: Lace up my sleeve, would you? My hands are shaking. Please do not mention it.

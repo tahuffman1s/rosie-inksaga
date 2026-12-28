@@ -211,7 +211,7 @@ script:
     cmp_nib: Nib's song has forty houses, and they are all of them damp. This place has four houses, and they are all of them FROZEN. Nib is trying to make a verse. Nothing rhymes with "chilblain".
   elif q.cmp_houses >= 100
     if mari_joined
-      cmp_nib: Mari says Nib's forty houses are still there on the other side, with a bell. Nib asked if it goes TUNK. She said, "I am afraid so." Nib has been smiling ever since.
+      cmp_nib: Mari says Nib's forty houses are still there on the other side, with a bell. Nib asked if it goes TUNK. She said, "I am afraid so." Nib made her say it again.
     else
       cmp_nib: Forty verses. Nib sings the last one quietly, and only when he wants to.
   else
@@ -235,7 +235,7 @@ script:
     "All that jumping, and you jumped over your own house."
       cmp_nib: ... Nib did. Yes. That is a good line. It is a sad line. Nib may put it in a song.
     "It's gone whether you sing it or not. So sing it."
-      cmp_nib: ... Yes. Nib knows. Nib has always known. Nib needed someone to say it.
+      cmp_nib: ... Yes. Nib knows.
   give cmp_tally
   * There is something else on the stick. A red cord is tied through a hole at the end, in a special knot.
   gld_mudge: That is a pawnshop knot. They PAWNED something, to get money for a bounty. The cord is from Ines of the Three Balls, in Port Sable. And here is what they wanted, scratched on the back: "A tall thin laughing man stands by the crooked heron-post and watches our houses. Please come soon."
@@ -256,7 +256,7 @@ script:
       nib: No.
       nib: Nib steals sparkles that nobody is watching. But that bell is OURS. Nib will not take it out of the window. Nib will take it out of the front door.
       * He begins to empty his pockets onto the counter. There are rings, three watches, a captain's buckle and somebody's gold tooth. It goes on for some time. The heap is worth much more than four hundred gold.
-      nib: Nib has stolen sparkles for nine years, and he never knew what for. Now he knows. It was for this. Count it, pawn-woman. Nib will wait. Nib wants a RECEIPT.
+      nib: Count it, pawn-woman. Nib will wait. Nib wants a RECEIPT.
       cmp_pawnbroker: ... I've been in this trade for thirty years, and no thief has ever paid me too much before. What name shall I put on the ticket?
       nib: Write: "The Lower Lilies. Paid in full."
       set cmp_bell_got
@@ -343,7 +343,7 @@ script:
   elif gld_hall == 7
     cmp_mari: A small green gentleman offered me a fly. I said no, thank you. So he offered me a larger one.
   elif gld_hall == 8
-    cmp_mari: A child here curtsied to me and fell over. It was very kind of her. ... The other side is close here. I can feel my old home through the floor. I thought it would pull me back, but it does not. I think I live here now.
+    cmp_mari: A child here curtsied to me and fell over. It was very kind of her. ... The other side is close here. I can feel my old home through the floor. I thought it would pull me back, but it does not. May I have a hook for my cloak?
   elif q.cmp_dog >= 100
     cmp_mari: I have added a line to our page on dogs. "See also: HOME." It is not very scholarly. I am leaving it in.
   else
@@ -374,7 +374,7 @@ script:
   * Button gets up slowly, walks over and puts his nose in her hand. It goes through her hand a little. He does not seem to mind.
   cmp_mari: Oh.
   cmp_mari: He is looking at me. Really at ME. Most people here look straight through me, {wren}. He does not. Are all dogs like this? And you just have them in the street?
-  * She kneels down. Button leans on her. She is hardly solid enough to lean on, but somehow it works.
+  * She kneels down. Button leans on her. She is hardly solid enough to lean on. He leans anyway.
   cmp_mari: He is waiting for someone. I can read it in the air beside him. A man used to stand just there. He came every evening and said one word. I can almost hear it. ... Button. He was saying his name.
   if tom_named
     cmp_mari: It was Master Cartwright. Of course it was. Everyone else forgot him, {wren}, but nobody can make a dog forget. So he waited for nine years.
@@ -425,4 +425,4 @@ script:
   give seed_life
   xp 3500
   quest cmp_dog 100
-  cmp_mari: We were very happy in Asterane, {wren}. But we did not have dogs. I think we missed something.
+  cmp_mari: We were very happy in Asterane, {wren}. But we did not have dogs.

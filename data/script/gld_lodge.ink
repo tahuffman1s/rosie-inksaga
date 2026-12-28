@@ -61,7 +61,7 @@ script:
       rep lodge 3
     else
       gld_hetty: She's dead, then. That's what the notice asked for. Were there piglets in his pen? ... Yes. I thought there might be.
-      gld_hetty: Here's Pike's forty. I won't add to it. You did what the notice said. Next time, find out the reason behind it first.
+      gld_hetty: Here's Pike's forty. I won't add to it.
       gold 40
       rep lodge 1
     xp 90
@@ -178,7 +178,7 @@ script:
         gld_bram: "Mother. I have taken the Downs job because nobody else would, and because I am tired of always being careful. If this goes badly, the money under the third floorboard is for the roof. Do not let Bram blame himself. He will try."
         gld_bram: ... He knew me well. It isn't cruel. I'll give it to her open, and tell her I read it. I don't want to lie to her.
       "Burn it. Let her remember him as he was."
-        gld_bram: No. I won't do that. Don't ask me again. We don't decide what people are strong enough to know. That's what the Redactors do.
+        gld_bram: No. I won't do that. She's out there with the sheets. I'd have to walk past her. Don't ask me again.
         set gld_voss_sealed
     take gld_voss_letter
     gold 150
@@ -314,7 +314,7 @@ script:
     gld_tamsel: Harrow Holt is to the south and west, where the Thornwald thins out near the marsh. Her den is deep inside. Do you have the honey?
   elif q.gld_l04 == 20
     if gld_bear_saved
-      gld_tamsel: A memory-eater was riding on her back and drinking her memories. So she was not raiding the stores. She was looking for something and could not remember what. I know many people like that this year.
+      gld_tamsel: A memory-eater was riding on her back and drinking her memories. So she was not raiding the stores. She was looking for something and could not remember what.
       gld_tamsel: The families will pay you for killing the real pest, and I will add to it. In the spring I will take her some honey and see if she knows me.
       gold 220
       give bow_4
@@ -923,8 +923,8 @@ script:
     * Bram looks at the hand first. He puts it in his pocket and does not speak of it.
     gld_bram: Hask. Eleven notches. She always said it was twelve. Dunn. Merrow, and Merrow. And Wick. Nine days. He didn't even have a notch.
     * He turns the five hooks to face the room, one at a time. Nobody in the hall is talking.
-    gld_bram: There. They've come home. That's what we promise. It took me thirty-one years, and I needed your help.
-    gld_bram: Take this. I had it made years ago for whoever brought them back. It's five new tokens, and a sixth in oak for me. They'll walk with you now. They were good friends.
+    gld_bram: There. They've come home. Kit, get six cups.
+    gld_bram: Take this. I had it made years ago for whoever brought them back. It's five new tokens, and a sixth in oak for me. They'll walk with you now. Dunn will want to sing.
     give gld_company_token
     give sword_6
     give seed_might

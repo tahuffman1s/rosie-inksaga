@@ -71,7 +71,7 @@ script:
       gld_ibid: And nobody saw you. He will think he lost it. All forty-three will get their money back in an envelope, out of Gant's own strongbox. Keel is dealing with that.
     else
       gld_ibid: That was noisy. He will know it was taken. Well, let him. All forty-three will get their money back in an envelope, out of Gant's own strongbox.
-    gld_ibid: That is why we do this, {wren}. We give it back. You are one of us now.
+    gld_ibid: You are one of us now. Mind the wet glue.
     set gld_marginal
     rep marginals 5
     gold 60
@@ -132,7 +132,7 @@ script:
       * Next to the box is Crale's strongbox. The lock is a simple kind. Osric used to open one like it with a lamp-hook when he had lost the key.
       choice
         "The job is the weights. Leave the box."
-          * You leave it alone. It is not easy.
+          * You leave it alone, and go out past the sacks.
         "Open it. He stole every coin in there." 
           gold 200
           set gld_took_crale
@@ -323,7 +323,7 @@ script:
         gld_fingers: Thank you. Not many people would say it. We're friends again. Go on, before I get soft.
         set gld_accused 0
       "It was a fair guess."
-        gld_fingers: Maybe it was. But people get hanged because of fair guesses. Remember that.
+        gld_fingers: Maybe it was. My uncle was hanged for a fair guess.
   elif gld_footnote_known
     gld_fingers: You know who it is, don't you? I can tell. Don't say it. I like not knowing.
   elif gld_marginal
@@ -425,7 +425,7 @@ script:
   gld_maud_den: Then I found a boy who was good with locks, and I gave him better work. Then there were two. Then there was a den. Then someone in Zahirat asked how it's done. Now I've a man in the Calligarch's laundry, and I still have to be at the stall by six.
   choice
     "Why 'the Footnote'?"
-      gld_maud_den: Because nobody reads the footnotes, dear. The big print says "the King's Peace". The little print at the bottom says "*except in the Low Wards". Somebody has to look after the people in the little print.
+      gld_maud_den: Because nobody reads the footnotes, dear. The big print says "the King's Peace". The little print at the bottom says "*except in the Low Wards".
     "Why tell me?"
       gld_maud_den: Because I'm seventy-three, dear, and the Fading is eating the world. If it takes me, nobody will remember there was a Footnote. The slips will just stop. I wanted to tell someone who can't be made to forget. That's you. I asked about you.
     "Does the Princess know her maid buys from a spy?"

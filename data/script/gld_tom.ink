@@ -44,7 +44,7 @@ script:
   * You rub the bedpost and find words cut with a knife. "T.C. HIS BED. KEEP OFF, PELL." Below are marks for a child's height: "BESS, 3." "BESS, 4." "BESS, 5, AND CHEEKY." They stop at six.
   * There is a dog's bowl on the floor by the bed. Someone has painted a name on it: BUTTON.
   if party saffi
-    saffi: His initials were T.C. He had a daughter called Bess and a dog called Button. And someone still makes his bed and doesn't know why. I don't want to make a list of this one. He was a real person.
+    saffi: His initials were T.C. He had a daughter called Bess and a dog called Button. And someone still makes his bed and doesn't know why. I don't want to make a list of this one.
   run tom_check
 
 [script tom_clue_tag]
@@ -141,7 +141,7 @@ script:
     "She trims the lamp at Lastlight. Her name is Wynn." if tom_c6
       "Thomas Cartwright": She trims the lamp! Ha! Good for her. ... Wynn. That's a good name.
     "Someone caught her. She lived."
-      "Thomas Cartwright": She lived. ... Then I did what I went there for. Good. That's good.
+      "Thomas Cartwright": She lived. ... Good. That's good.
     "Yes. You finished the job."
       "Thomas Cartwright": Finished it. Aye. That's what they always ask at the hall. Did you finish the job? I did.
   cmp_mari: I cannot bring him back to your side. I do not know how. But he has his name again, so he is not lost. He can go home now.
@@ -164,7 +164,7 @@ face = face.tom
 script:
   * The second bed looks empty, but there is a dent in the blanket. A very old dog is lying across the foot of it, as if across somebody's feet.
   if q.cmp_dog >= 100
-    * Button opens one eye, thumps his tail twice and goes back to sleep. He is not waiting any more.
+    * Button opens one eye, thumps his tail twice and goes back to sleep.
   if hesper_erased
     * There is a new line on the bedpost, under BESS, 5, AND CHEEKY: "BESS, 15. TALL, I'M TOLD." And under that, freshly cut: "HIGHCALDER'S HURT. BRAM'S HOLDING ON. WISH I COULD HELP."
   else

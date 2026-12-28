@@ -145,7 +145,7 @@ script:
     rep lamplit 4
     xp 650
     quest gld_o06 100
-    gld_ottoline: And you still remembered his whole name. You are the only one who could. That must be hard for you, {wren}.
+    gld_ottoline: And you still remembered his whole name. You are the only one who could.
   elif q.gld_o07 == 0
     gld_ottoline: The Sootwater Mill is on the coast road below Port Sable. It has ground our lumen for a hundred years. The last three casks were only grey water, and the carter says nobody came out to meet him.
     gld_ottoline: There are two glyph stones there, in the wheel-house and the under-race. Rub them. And find out what has happened to the miller. Her name is Corbel.
@@ -254,7 +254,7 @@ script:
       learn saffi slow_time
       gld_ottoline: And here is something for Miss al-Zahir, from my own notebook. It is a Dusk glyph that slows things down.
     quest gld_o10 100
-    gld_ottoline: Go on. The world needs you. And I have a thirty-first column to draw.
+    gld_ottoline: Go on. I have a thirty-first column to draw.
   else
     gld_ottoline: I have no more work for you. That has not happened since 1171! But there are still stones nobody has rubbed, {wren}. Look for odd patches on walls, and keep some paper with you.
 
@@ -367,7 +367,7 @@ script:
   elif q.gld_o08 >= 20 and gld_ash_reported
     gld_benedick: I am dismissed. She wrote down the reasons, and they were fair. I am to clear my desk by... I forget when. I forget a great deal now. I have this wedding ring, and I don't know who gave it to me.
   elif q.gld_o08 >= 20
-    gld_benedick: I am putting the misprinted books in order, all nine thousand of them. It's a punishment, but I enjoy it. They are full of mistakes, and somebody kept them all anyway. I'm glad they did.
+    gld_benedick: I am putting the misprinted books in order, all nine thousand of them. It's a punishment. There is a cookery book here that asks for two pounds of wolf.
   elif gld_ash_has_blank
     gld_benedick: The rubbing is locked up. I haven't opened the box. I think about it a lot. But I haven't opened it.
   elif hesper_erased
@@ -650,7 +650,7 @@ script:
   if party saffi
     saffi: "O.Q." That's a Quillfeather! It must be Ottoline's great-great-great-grandmother. I bet she told everyone to wipe their feet too.
   if party mari
-    mari: We had no warnings like this in Asterane. We thought that everything we made was good. That is one reason we are gone.
+    mari: We had no warnings like this in Asterane. We thought that everything we made was good.
   if q.gld_o09 == 10
     quest gld_o09 20
 
@@ -688,4 +688,4 @@ script:
     if party saffi
       saffi: Three things. One: I'm never crossing anything out again. Two: yes, I am, I do it all the time. Three... three, I'm going to keep what I cross out. In a box, with a label. Then it won't get angry.
     if party mari
-      mari: In Asterane we kept only the things we were proud of. We hid the rest, as your Order did. We should have been more honest.
+      mari: In Asterane we kept only the things we were proud of. I wonder where we put the rest.
