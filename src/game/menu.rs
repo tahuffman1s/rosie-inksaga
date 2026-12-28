@@ -73,7 +73,7 @@ fn row_rect(k: usize) -> Rect {
 }
 
 /// The picture of an item.
-fn icon_of(it: &crate::db::Item) -> String {
+pub(super) fn icon_of(it: &crate::db::Item) -> String {
     if !it.icon.is_empty() {
         return if it.icon.starts_with("icon.") { it.icon.clone() } else { format!("icon.{}", it.icon) };
     }

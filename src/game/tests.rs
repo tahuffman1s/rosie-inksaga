@@ -4,7 +4,7 @@ use super::look::{Look, PARTS};
 use super::sky::Weather;
 use super::*;
 
-fn game(dir: Option<PathBuf>) -> Game {
+pub(super) fn game(dir: Option<PathBuf>) -> Game {
     let files = crate::data::from_dir(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/data"))).unwrap();
     let mut g = Game::new(Rc::new(Db::load(&files).0), Rc::new(Sprites::load(&files).0), dir);
     g.new_game();
@@ -22,7 +22,7 @@ fn game(dir: Option<PathBuf>) -> Game {
 }
 
 /// Tap the thing of this number, as it was painted.
-fn tap(g: &mut Game, id: u32) -> bool {
+pub(super) fn tap(g: &mut Game, id: u32) -> bool {
     g.paint();
     let Some(r) = g.hits.iter().rev().find(|h| h.1 == id).map(|h| h.0) else { return false };
     g.input(Input::Tap(r.x + r.w as i32 / 2, r.y + r.h as i32 / 2));

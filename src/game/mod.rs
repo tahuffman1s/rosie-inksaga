@@ -11,13 +11,15 @@ mod trace;
 pub mod turn;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_lock;
 mod crime;
 mod craft;
 mod fight;
 pub mod folk;
 mod jobs;
-mod lock;
-mod pocket;
+pub mod lock;
+pub mod pocket;
 pub mod sky;
 mod map;
 mod menu;
@@ -702,8 +704,8 @@ impl Game {
         self.hush();
         self.save.map = id.to_string();
         // What is not drawn on the maps: a strongbox, a notice board.
-        for (what, at) in [("coffer", self.coffer()), ("board", self.board_spot())] {
-            if let Some((x, y)) = at {
+        for what in ["board", "coffer"] {
+            if let Some((x, y)) = if what == "board" { self.board_spot() } else { self.coffer() } {
                 self.map.ents.push(Ent { sym: '\u{E800}', x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
             }
         }
@@ -2974,7 +2976,8 @@ impl Game {
                     still(self, if open { "tile.chest.open" } else { "tile.chest" }, 0.95);
                 }
                 EntKind::Thing(what) => {
-                    still(self, &format!("tile.{what}"), if what == "board" { 1.3 } else { 0.95 });
+                    let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
+                    still(self, &format!("tile.{what}{open}"), if what == "board" { 1.3 } else { 0.95 });
                 }
                 EntKind::Secret(_) => {
                     still(self, "tile.secret", 0.9);

@@ -227,6 +227,14 @@ script:
 
 A `[secret id]` (`map at when gives quest text`) lies on a map, unseen until its `when` is true.
 
+### Strongboxes and pockets
+
+`data/db/pockets.db`: a `[habit id]` (`who`, then any number of `busy idle quiet look caught gone`)
+is what people do and say while a hand is in their pocket. A `[coffer id]` (`who items`) is what
+lies in the strongboxes of such people. `who` is as for barks, or `all`; the first block that fits
+counts. Which rooms have a strongbox, where it stands and its key (`key_<map>`) follow from the
+map (`src/game/lock.rs`): nothing is written for it.
+
 ### Scripts on their own
 
 ```text

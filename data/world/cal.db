@@ -213,7 +213,7 @@ items = lozenge strong_tea spark_stone smoke_bomb lucky_coin
 
 [shop brf_pawn]
 name = Quill & Pledge
-items = ring_guard wakeful_pin old_coin tincture
+items = ring_guard wakeful_pin old_coin tincture lockpick
 
 [shop hcl_general]
 name = Marlow's Provisions
@@ -237,7 +237,7 @@ items = strong_tea burn_balm fire_flask ember_ward spark_stone
 
 [shop hcl_tinker]
 name = The Tinker's Tray
-items = stone_ward ring_guard wakeful_pin frost_flask smoke_bomb
+items = stone_ward ring_guard wakeful_pin frost_flask smoke_bomb lockpick
 
 [shop hcl_herbs]
 name = Leaf and Root

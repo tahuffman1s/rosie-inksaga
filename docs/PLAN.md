@@ -45,6 +45,7 @@ src/game/map.rs    the maps in the menu
 src/game/sky.rs    the time of day, lamp light and the weather
 src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
+src/game/lock.rs   locks and strongboxes          src/game/pocket.rs  picking pockets
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
