@@ -672,7 +672,9 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thing") => EntKind::Thing(format!("set:{}", a(1)?)),
         // A picture that stands there and is nothing one would bump into: its sprite, its size.
         Some("prop") => EntKind::Thing(format!(":{} {}", a(1)?, w[2..].join(" "))),
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing prop)")),
+        // A picture that stands there (`game/prop.rs`).
+        Some("show") => crate::game::prop::show(&a(1)?, w.get(2).map(|s| s.as_str())).ok_or("`show SPRITE [SIZE]`")?,
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing prop show)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -772,17 +774,12 @@ impl Db {
     /// `tiles 27,24 = rrrr` (tiles, from there to the right).
     fn add_more(&mut self, errs: &mut Vec<String>) {
         for (at, map, props) in std::mem::take(&mut self.more) {
-            let Some(m) = self.maps.get_mut(&map) else {
-                // A floor of a dungeon: where things are there is seen with `inkcheck map`.
-                let floor = map.rsplit_once('_').and_then(|(d, n)| Some((self.dungeons.get_mut(d)?, n.parse::<i32>().ok()?)));
-                let Some((d, n)) = floor else {
-                    errs.push(format!("{at}: no map {map:?}"));
-                    continue;
-                };
+            // A floor of a dungeon (`inkcheck map` shows what is where).
+            if let Some((d, n)) = map.rsplit_once('_').filter(|_| !self.maps.contains_key(&map)).and_then(|(d, n)| Some((self.dungeons.get_mut(d)?, n.parse::<i32>().ok()?))) {
                 for (k, v) in &props {
                     let spot = k.split_once(' ').and_then(|(w, xy)| Some((w, xy.split_once(',')?))).and_then(|(w, (x, y))| Some((w, x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?)));
                     match spot {
-                        Some(("tiles", x, y)) => d.tiles.extend(v.chars().enumerate().map(|(i, c)| (n, x + i as i32, y, c))),
+                        Some(("tiles", x, y)) => d.tiles.extend(v.chars().zip(x..).map(|(c, x)| (n, x, y, c))),
                         Some(("at", x, y)) => match parse_ent(char::from_u32(MORE + d.more.len() as u32).unwrap_or('?'), v) {
                             Ok(e) => d.more.push((n, x, y, e)),
                             Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
@@ -790,6 +787,10 @@ impl Db {
                         _ => errs.push(format!("{at}: {k}: `at x,y` or `tiles x,y`")),
                     }
                 }
+                continue;
+            }
+            let Some(m) = self.maps.get_mut(&map) else {
+                errs.push(format!("{at}: no map {map:?}"));
                 continue;
             };
             for (k, v) in &props {
@@ -879,7 +880,8 @@ impl Db {
     fn add(&mut self, b: &Block, errs: &mut Vec<String>) {
         let at = b.at();
         let key = format!("{} {}", b.kind, b.id);
-        if let Some(prev) = self.origin.insert(key, at.clone()) {
+        // (Several files may add to one map.)
+        if let Some(prev) = self.origin.insert(key, at.clone()).filter(|_| b.kind != "more") {
             errs.push(format!("{at}: defined before at {prev}"));
             return;
         }
@@ -1187,9 +1189,9 @@ impl Db {
                     world: b.get("world").map(|s| s.to_string()),
                     up: link("up"),
                     down: link("down"),
-                    tiles: Vec::new(),
-                    more: Vec::new(),
                     ents: Vec::new(),
+                    more: Vec::new(),
+                    tiles: Vec::new(),
                     at: at.clone(),
                 };
                 let mut sym = b'a';

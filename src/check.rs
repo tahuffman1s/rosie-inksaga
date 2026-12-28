@@ -285,6 +285,10 @@ impl Ctx<'_> {
         let open = |x: i32, y: i32| m.inside(x, y) && seen[(y * m.w + x) as usize];
         let near = |x: i32, y: i32| open(x, y) || [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| open(x + dx, y + dy) || (matches!(m.tile(x + dx, y + dy), 'c' | 'm') && open(x + 2 * dx, y + 2 * dy)));
         for e in &m.ents {
+            // (Smoke over a roof, a fire on the water.)
+            if matches!(&e.kind, EntKind::Thing(t) if crate::game::prop::shown(t).is_some()) {
+                continue;
+            }
             let what = match &e.kind {
                 EntKind::Npc(n) => format!("npc {n}"),
                 EntKind::Warp { map, .. } => format!("the way to {map}"),

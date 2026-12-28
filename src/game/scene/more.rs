@@ -24,7 +24,7 @@ use std::collections::{BTreeMap, VecDeque};
 use std::rc::Rc;
 
 /// The symbol of what is put there.
-const PROP: u32 = super::SYM + 0x60;
+const PROP: u32 = super::SYM + 0x40 + 0x18;
 
 pub(crate) enum More {
     /// Several at once, and whether they are away then.

@@ -44,14 +44,19 @@ script:
 
 [script zah_enter]
 script:
+  if library_burned and !zah_dome_down
+    run zah_dome_falls
   if has_writ and q.mq04 == 0
     run qas_begin
   if q.mq04 == 10
-    * You reach Zahirat. Blue domes rise behind a high white wall. The biggest dome is the Great Library. It is covered in tiles with huge letters on them.
-    * Carts are waiting at the gate. Clerks count the carts, and a captain watches the clerks.
+    scene look 25,20
+    * You reach Zahirat. The big building in the middle of the city is the Great Library. Its dome is covered in tiles with huge letters on them.
+    scene look 2,22
+    * At the gate a captain is writing down everything that goes in.
     run qas_saffi_forward
     if party saffi
-      * Saffi has pulled her hood up. It is noon and very hot. Nobody else is wearing a hood.
+      scene beside crew_saffi
+      * Saffi has pulled her hood up. It is very hot. Nobody else is wearing a hood.
       choice
         "You've gone quiet."
           saffi: I'm saving my breath. It's hot.
@@ -84,10 +89,13 @@ script:
     quest mq04 20
   elif q.mq04 == 70 and !zah_smoke_seen
     set zah_smoke_seen
-    * You smell smoke a mile from the city. It is burning paper. Grey ash is blowing over the white wall and falling on the road like snow.
-    * The gate is open and the clerks have left their desks. A flake of ash lands on your sleeve. For a moment you can read a word on it.
+    scene look 25,20
+    * The Great Library is burning.
+    scene look 2,22
+    * Ash is falling on the road like snow. A flake of it lands on your sleeve. For a moment you can read a word on it.
     if party saffi
-      saffi: That's the Library. No, she stopped the order. I saw her sign the paper! They can't burn it now, it isn't LAWFUL...
+      scene beside crew_saffi
+      saffi: That's the Library! No, she stopped the order. I saw her sign the paper! They can't burn it now, it isn't LAWFUL...
     if party corwin
       corwin: Worry about the law later. Run!
     * The Great Library is east along the avenue, north of the fountain.
@@ -200,8 +208,9 @@ script:
 
 [script zah_throne_scene]
 script:
+  scene hero 8,5
   zah_hashim: (very loudly) The bearer of a Writ of the Crown of Caldermark! No title given! And some other people!
-  * The Calligarch does not look up. She is reading a paper. Two clerks kneel beside her with more papers.
+  * The Calligarch does not look up. She is reading a paper at her desk.
   * A thin man in white robes stands in the shadow to the left of her throne. He is wearing gloves. He smiles at you kindly, like a doctor.
   zah_nasrin: (signing, still not looking up) Caldermark. This is Princess Rosalind's seal, not the King's. So the King is very ill.
   zah_nasrin: I have read your Writ. I read everything that comes to this desk. It asks for free passage, but it does not say why you are here. Why is that?
@@ -220,6 +229,7 @@ script:
   zah_sallow: But it spreads. Put a blank page next to a good one, and by morning both are blank. So we must separate the sick books from the healthy ones, and burn the sick ones. Fire is very clean.
   zah_nasrin: Brother Sallow is my physician. He has treated three plague towns near the Pale. I signed the order to burn the lower stacks on the first of the month.
   run qas_saffi_forward
+  scene beside crew_saffi 9,5
   * Beside you, Saffi pushes back her hood.
   if party saffi
     zah_nasrin: (she stops writing) ...
@@ -278,7 +288,7 @@ script:
   zah_nasrin: You have seven days, Safiya. Go below, and take your lamplighter. If something else is causing this, bring it up here and put it on my desk. I will look at it.
   zah_sallow: Of course. Let her look. But I would not go below the third floor, my dears. It is much worse there.
   if party saffi
-    saffi: (whispering, as you turn to go) She hasn't eaten. There's a full plate under that table.
+    saffi: (whispering, as you turn to go) She hasn't eaten. She only squares her papers like that when she hasn't eaten.
   * The stair to the Blank Stacks is in the south-west corner of the Great Library.
   quest mq04 30
 
@@ -289,8 +299,13 @@ script:
   if q.mq04 == 70
     run zah_fire_arrive
   elif q.mq04 == 75
-    * The doors are hot, but you go in anyway.
     warp zah_lib_fire A
+  elif library_saved and !zah_lib_scorched
+    set zah_lib_scorched
+    tile zah_library 13,1 z
+    tile zah_library 15,1 z
+    tile zah_library 14,5 z
+    tile zah_library 15,9 z
   elif !zah_lib_seen
     set zah_lib_seen
     * It is cool and dim in here, and very quiet. Hundreds of people are reading. The shelves go all the way up into the dome.
@@ -353,7 +368,9 @@ script:
 [script qas_stacks_heart]
 script:
   * The fourth floor does not smell of books. It does not smell of anything.
-  * A dozen censers hang on long chains between the shelves. Thin white smoke comes out of them. Every book the smoke has touched is blank. A scroll lies open on a stand. As you watch, a line of its ink fades and is gone.
+  * Censers hang on long chains between the shelves. Thin white smoke comes out of them. Every book the smoke has touched is blank. A scroll lies open on a stand. As you watch, a line of its ink fades and is gone.
+  scene near qas_censer_man
+  scene near qas_censer_boy
   * Two men in white robes are looking after the censers. At the end of the aisle lies a bookwyrm as big as a hay-cart. It is eating the blank pages.
   if party saffi
     saffi: The books aren't sick! He's doing it with that SMOKE. He's been poisoning the Library, and then telling everyone it's ill...
@@ -364,9 +381,12 @@ script:
     corwin: I've seen this smoke before, at Greywatch, in the barracks. Men breathed it and forgot where the door was. Cover your faces. Shields up.
   "Censer priest": Hush. The books are resting. You will wake the words, and they were so nearly gone...
   battle censer_priest censer_priest bookwyrm noflee
+  scene hide qas_censer_man
+  scene hide qas_censer_boy
   * The wyrm falls with a crash, and the white smoke thins. On the nearest shelf, the title of a book slowly comes back.
   give qas_censer
   if party saffi
+    scene beside crew_saffi
     saffi: It's still warm. They filed off the maker's mark, but they missed one under the ring. It's a closed eye. That's Morrow's sign, with a line through it. No real abbey uses that.
     saffi: My aunt said she'd look at it if I put it on her desk. I want to see her face.
   if party elowen
@@ -376,12 +396,15 @@ script:
 
 [script zah_censer_scene]
 script:
+  scene prop tile.show.censer 7,2 0.9
   * You put the censer on the Calligarch's desk, on top of the paper she is signing. It is still smoking. As you watch, the paper turns completely white.
   zah_nasrin: (she watches it happen) ...
   zah_nasrin: That was the Tamar water-grant. It was four generations old, and I knew it by heart. I... no. I can't remember it now.
   zah_nasrin: Chamberlain. Bring me my physician. Now.
+  scene walk zah_hashim 6,3
   zah_hashim: Eminence, Brother Sallow has gone. He left at dawn. He said he had an urgent patient.
   if party saffi
+    scene beside crew_saffi
     saffi: Aunt. You read that order. You read every line, I KNOW you did.
     zah_nasrin: I read it twice. He did not trick me, Safiya. I was afraid for the Library, and he said he could fix it. So I signed.
     zah_nasrin: Other Calligarchs signed bad orders because they did not read them. I have no such excuse.
@@ -395,6 +418,7 @@ script:
     zah_nasrin: It will be moved. There is a procedure for moving palace stores.
     corwin: There's always a procedure. That's what worries me.
   take qas_censer
+  scene strike tile.show.censer
   zah_nasrin: Now, your Plume. I said I would not open the founder's door, and I will not. But my niece is also of his blood. If she opens it on her travels, I will not stop her.
   zah_nasrin: The Tomb is beyond the Singing Dunes. The dunes move, so there is no road. Only the Serrak know the way, and they do not answer my letters. I have written eleven.
   if party saffi
@@ -474,7 +498,7 @@ script:
 
 [npc qas_cairn]
 name = A cairn of glass
-sprite = char.ghost
+sprite = char.cairn
 face = face.folk.ghost.2
 script:
   if qas_cairn_done
@@ -525,10 +549,12 @@ script:
         qas_trialkeeper: It was a name-stone, my own grandmother's. I thought it was pretty. Do not pity me. Fight me, or go back.
     battle serrak_exile serrak_exile sand_wraith
     if won
-      * Zhirr sits down in the sand, breathing hard. Then Zhirr looks past you at the side of the dune. The wind has drawn line after line in the sand.
+      scene fall qas_trialkeeper
+      * Zhirr drops down in the sand, breathing hard. Then Zhirr looks past you at the side of the dune. The wind has drawn line after line in the sand.
       qas_trialkeeper: There. That is the last page. I have stood with my back to it for thirty years. Read it to me. I never learned how.
       * The lines are not letters. But as you stand there in the wind, you understand them.
       * NOTHING HERE IS KEPT. THE WIND TAKES EVERY TRACK. THE WALKING IS THE RECORD. WALK WELL.
+      scene rise qas_trialkeeper
       choice
         "It says the walking is the record. Walk well."
           qas_trialkeeper: ...And I have stood still for thirty years. (The dry click.) So the Elder can make a joke after all.
@@ -564,6 +590,7 @@ script:
     qas_hesht: And you took nothing. The cairn is whole. You are the first softskins to pass it with empty hands.
     set qas_trial_honour
     rep calligarchy 2
+  scene come qas_ssevrik 7,12
   qas_hesht: Ssevrik. You read the dunes well, and you talk too much. Go with them.
   qas_ssevrik: I talk just enough, Elder. For three people.
   set qas_guide
@@ -571,10 +598,17 @@ script:
   if party saffi
     saffi: Thank you, Elder. Truly. I'll have it written into the... no. I'll just remember it.
     qas_hesht: Good. That one learns.
-  * A Serrak child runs into the tent, too out of breath to speak, and points north.
-  * You go outside. Far to the north, beyond the dunes, a thick column of grey smoke is rising. It is a day's march away.
+  scene come qas_hatchling 9,12
+  * The child is too out of breath to speak. It points north.
+  warp qas_dunes_camp 6,6
+  set qas_smoke_seen
+  scene cross qas_ssevrik 7,6 7,6
+  scene face hero 6,0
+  scene face qas_ssevrik 7,0
+  * Far to the north, beyond the dunes, something is burning. It is a day's march away.
   qas_ssevrik: That is not a cook-fire. That is not a caravan. Something very big is burning.
   if party saffi
+    scene beside crew_saffi
     saffi: The oil! The oil in the east court! She put the order on hold, and he's burned it ANYWAY...
   if party corwin
     corwin: I knew it. On your feet. We march through the night.
@@ -610,38 +644,56 @@ script:
 
 [script zah_fire_arrive]
 script:
-  * The square in front of the Library is full of people. Nobody is moving.
-  * Smoke pours from the east windows. You can hear the fire behind the great doors. Four hundred clerks, copyists and readers stand by the fountain. They are looking at a paper nailed to the door.
+  warp zah_city 25,22
+  scene cross zah_registrar 26,21 26,21
+  scene face hero 25,19
+  * The square is full of clerks, copyists and readers. Nobody is moving. They are looking at a paper nailed to the door.
   * It has the Calligarch's seal. It is the order from the first of the month.
   zah_registrar: (hoarse) This fire is legal. The Calligarch put the order on hold, but only the Keeper was told. The Physician had the torches, and he says the order was never cancelled. He is right.
   zah_registrar: We may not put out a legal fire without a counter-order. We have sent to the Bureau for one. Window Two is thinking about it.
   run qas_saffi_forward
   if party saffi
+    scene beside crew_saffi 25,24
+    scene face hero 25,24
     * Saffi climbs onto the edge of the Scribes' Fountain. She is shaking. She pushes her hood all the way off.
     saffi: Three things! One! I am Safiya al-Zahir, of the blood of the First Calligarch, and I am giving you a counter-order NOW!
     saffi: Two! If anyone wants it in writing, I'll write it AFTERWARDS! I'll sign it as often as you like!
     saffi: Three! BUCKETS!
   else
+    scene beside crew_saffi 25,24
+    scene face hero 25,24
     "Saffi": (from the edge of the fountain, hood off, shaking) I am Safiya al-Zahir, of the blood, and I am giving you a counter-order NOW! I'll put it in writing afterwards! BUCKETS!
-  * The Registrar looks at his paper, then at her. He takes off his robe, dips it in the fountain and runs at the doors. Now everybody is moving.
+  * The Registrar looks at his paper, then at her. He takes off his robe, dips it in the fountain and runs at the doors.
+  scene leave zah_registrar
+  scene walk zah_watch_fire_a 24,21
+  scene walk zah_watch_fire_b 24,23
+  scene walk zah_watch_fire_c 26,21
+  * Now everybody is moving.
   set qas_fire 1
   if party corwin
     corwin: Two lines! Full buckets up the left, empty ones down the right! You there, PUT THE LEDGER DOWN and take a bucket! Move!
   if zah_watch
-    * Someone shouts back from inside. It is Parviz and his Readers' Watch! They were in there when the fire started. They have been fighting it with sand and wet carpets for half an hour. Ibid the cat is sitting on the catalogue.
+    scene come zah_parviz 26,20
+    * It is Parviz, from the Readers' Watch! They were in there when the fire started. They have been fighting it with sand and wet carpets for half an hour. Ibid the cat is sitting on the catalogue. He takes a bucket and goes back in.
+    scene leave zah_parviz
     add qas_fire 1
   if qas_trial_honour
+    scene cross qas_ssevrik 19,22 22,22
     qas_ssevrik: Hss. Three of my people are at the east gate with salt-sleds. Sand kills fire better than water. And you took nothing from us, so we will help. (He whistles twice.)
-    * Soon there are Serrak in the square, pulling sleds full of sand. They go straight in.
+    scene cross zah_watch_fire_sled 18,22 22,21
+    * The Serrak pull sleds full of sand. They are going straight in.
     add qas_fire 1
   if q.zah_arena == 100 and !zah_arena_thrown
-    * Someone roars from the north avenue. It is Khalid, with a water-barrel on each shoulder. All the fighters of the Arena are behind him, rolling more barrels.
+    scene cross zah_khalid 33,22 27,22
+    * It is Khalid, with a water-barrel on each shoulder. All the fighters of the Arena are behind him, rolling more barrels.
     zah_khalid: You've cheered me for forty years! Now come and help me carry these!
     add qas_fire 1
   * The line is formed. The east hall is lost, but the dome can still be saved. People saw Brother Sallow go inside with a censer and a taper. You may have time for one thing before you go after him.
   choice
     "Open the Founder's Cistern." if qas_knows_cistern
+      scene hero 20,20
       * The valve-house is at the top of an iron stair on the side of the Library. You run up.
+      scene shake
       if qas_cistern_fixed
         * The new bronze wheel turns easily. Somewhere above you a gate bangs open. Forty thousand gallons of water pour down through the ceilings of the lower stacks.
         if party saffi
@@ -650,25 +702,36 @@ script:
       else
         * The old wheel is green with age. You push as hard as you can. It turns a little, shrieks, and comes off in your hands, just as Mirza said it would. The cistern is full, and you can't open it. You have lost precious minutes.
         add qas_fire -1
+      quest mq04 75
+      warp zah_lib_fire A
     "Get the copyists out of the east room first."
-      * The east reading room is burning badly. A dozen young copyists are trapped at the far end, behind a fallen shelf. They are all still holding their books.
-      * You get them out. It takes several minutes, and your eyebrows are gone. The copyists run straight to the bucket line to help.
+      warp zah_lib_fire A
+      * The young copyists are trapped in the corner, behind a fallen shelf. They are all still holding their books.
+      scene hero 12,13
+      scene shake
+      set qas_shelf_up
+      scene hero 12,12
+      * It takes you several goes to lift the shelf, and your eyebrows are gone.
+      scene leave zah_watch_copyist_a
+      scene hide zah_watch_copyist_b
+      * The copyists run straight to the bucket line to help.
       set qas_copyists_saved
       xp 200
+      quest mq04 75
     "No time. Go after Sallow."
-      * You go in.
-  quest mq04 75
-  warp zah_lib_fire A
+      quest mq04 75
+      warp zah_lib_fire A
 
 [npc zah_sallow_fire]
 name = Brother Sallow
 sprite = char.sallow
 face = face.sallow
 script:
-  * Sallow is standing in the middle of the great hall, under the dome, where there is no smoke. He holds a censer in one hand and a taper in the other. The shelves are burning all around him. He is humming.
+  * Sallow holds a censer in one hand and a taper in the other. The shelves are burning all around him. He is humming.
   zah_sallow_fire: There you are. Mind the floor, it is hot. You must be so tired.
   zah_sallow_fire: I did try the quiet way. A little smoke, one floor at a time. Nobody would have felt a thing. One morning the whole city would have woken up with nothing to remember. But you had to go downstairs.
   if party saffi
+    scene beside crew_saffi
     saffi: She put the order on HOLD! You had no right!
     zah_sallow_fire: She did. But she never cancelled it. She could not bear to say she had been wrong, the poor woman. I could have taken that pain away too.
   choice
@@ -684,39 +747,75 @@ script:
   if party elowen
     elowen: A woman in a glade spoke as you do. Now my mother smiles and does not know me. If you raise that censer, I will shoot you.
   battle brother_sallow noflee
-  * The censer rolls away across the floor and goes out. Sallow is down on one knee. His gloves are burned through. He is still smiling.
+  scene fall zah_sallow_fire
+  * The censer rolls away across the floor and goes out. Sallow is down. His gloves are burned through. He is still smiling.
   zah_sallow_fire: Oh, well done. But that hurt you too, didn't it? And you will remember it. I would have spared you that.
-  fx shake
-  * A beam breaks overhead. A burning bookcase falls between you, and the end of it lands on Brother Sallow's legs. He does not cry out.
+  scene behind crew_saffi
+  scene hero 8,4
+  scene face hero 8,2
+  scene shake
+  scene fire 7,3 3
+  * A beam has broken overhead. A burning bookcase lies between you, and the end of it is on Brother Sallow's legs. He does not cry out.
   zah_sallow_fire: Ah. That is all right. Go on, my dears. They need you out there. I am quite comfortable.
   choice
     "Get him out. Nobody burns."
-      * It takes three of you, and it takes too long. He thanks you all the way to the door, and asks if you are sleeping well.
-      set qas_sallow_spared
+      scene hide zah_sallow_fire
+      scene hero 8,10
+      * It takes three of you to carry him, and it takes too long. He thanks you all the way to the door, and asks if you are sleeping well.
       add qas_fire -1
+      warp zah_city 25,21
+      scene cross zah_sallow_fire 24,21 24,21
+      scene cross zah_watch_fire_guard 21,21 23,21
       * The Inkguard arrest him on the steps. While you were carrying him out, another gallery caught fire.
+      scene hide zah_sallow_fire
+      scene leave zah_watch_fire_guard
+      set qas_sallow_spared
     "Leave him. We have to save the books."
-      * You leave him. When you look back from the door, the bookcase has burned through. There is nobody under it. There is only a pair of white gloves, laid neatly side by side.
-      set qas_sallow_left
+      run zah_sallow_gone
+      * The bookcase has burned through. There is nobody under it. There is only a pair of white gloves, laid neatly side by side.
     "Leave him. He started this fire."
-      * You go. Behind you, he begins to hum again. Later the Inkguard search the hall. They find the bookcase, and a pair of white gloves laid neatly side by side. They do not find a body.
-      set qas_sallow_left
+      * Behind you, he begins to hum again.
+      run zah_sallow_gone
+      * The humming has stopped. There is nobody under the bookcase. There is only a pair of white gloves, laid neatly side by side.
   run zah_fire_result
+
+[script zah_sallow_gone]
+script:
+  scene hero 8,10
+  scene hide zah_sallow_fire
+  scene out
+  set qas_sallow_left
+  scene prop tile.show.gloves 8,3 0.9
+  scene face hero 8,2
 
 [script zah_fire_result]
 script:
-  warp zah_city 25,21
+  if !qas_sallow_spared
+    warp zah_city 25,21
+  * It takes the rest of the day.
+  fx dark
   time until 18
   if qas_fire >= 2
     set library_saved
-    * It takes the rest of the day, with buckets and sleds of sand. At last the roaring stops. The fire is out.
+    fx light
+    * At last the roaring stops. The fire is out.
     * The east reading room is gone, and nine bays of the upper gallery. But the dome still stands. The shelves under it are black with soot and dripping wet, and full of books. The Great Library of Zahirat is saved.
     if qas_cistern_fixed and qas_knows_cistern
+      scene cross zah_mirza 24,24 24,24
       * Old Mirza is sitting on the edge of the fountain, laughing and crying. He tells everyone who passes that all it needed was one bronze valve-wheel.
     if zah_watch
+      scene come zah_parviz 26,20
       * Parviz comes out last, black with soot. He has the cat inside his robe.
   else
+    fx light
+    * It is not enough. There were too few people and too little time.
+    scene shake
+    run zah_dome_falls
     set library_burned
+    scene cross zah_yusra 27,22 27,22
+    scene prop tile.show.books 28,22
+    scene prop tile.show.books 29,23
+    scene prop tile.show.books 26,23
     tile zah_library 1,1 z
     tile zah_library 2,1 z
     tile zah_library 3,1 %
@@ -734,17 +833,18 @@ script:
     tile zah_library 5,9 z
     tile zah_library 12,9 %
     tile zah_library 14,9 z
-    * It takes the rest of the day, and it is not enough. There were too few people and too little time. A little before sunset, the dome falls in.
-    * A few thousand books are saved. They lie in heaps on the wet stones of the square. Keeper Yusra stands over them with the catalogue in her arms.
+    * A little before sunset, the dome has fallen in. A few thousand books are saved. Keeper Yusra stands over them with the catalogue in her arms.
     if qas_sallow_spared
       * Your arms ache. The man was heavier than he looked, and it took a long time to get him to the steps.
     * Ash falls on Zahirat all night. For a moment you can read a word on every flake.
-  * Toward evening, a woman comes down from the palace, alone and on foot. Her sleeves are pinned back, and her arms are black with soot. It is the Calligarch.
+  scene cross zah_nasrin 33,21 27,21
+  * The Calligarch has come down from the palace, alone and on foot. Her sleeves are pinned back, and her arms are black with soot.
   if library_saved
     zah_nasrin: I carried water from the palace cistern, by the back stair. Nobody recognised me. Someone told me I was holding the bucket wrong.
   else
     zah_nasrin: I came down to carry water, but I came too late. I was writing the paper to cancel the order. I wanted the words to be right. (She looks at the place where the dome was.) They were right.
   run qas_saffi_forward
+  scene beside crew_saffi 26,21
   if party saffi
     saffi: Aunt.
     zah_nasrin: Wait. I want to say this without notes.
@@ -765,18 +865,81 @@ script:
   rep calligarchy 10
   xp 900
   heal
-  * Ssevrik is waiting at the south gate. The Tomb of the First Calligarch is marked on your map. It is south-east of the city, beyond the dunes.
+  * Ssevrik has gone ahead. The Tomb of the First Calligarch is marked on your map. It is south-east of the city, beyond the dunes.
   quest mq04 80
+
+[script zah_dome_falls]
+script:
+  set zah_dome_down
+  tile zah_city 19,15 z
+  tile zah_city 20,15 %
+  tile zah_city 21,15 z
+  tile zah_city 22,15 z
+  tile zah_city 23,15 z
+  tile zah_city 24,15 z
+  tile zah_city 25,15 %
+  tile zah_city 26,15 z
+  tile zah_city 27,15 z
+  tile zah_city 28,15 z
+  tile zah_city 29,15 z
+  tile zah_city 30,15 z
+  tile zah_city 31,15 %
+  tile zah_city 19,16 z
+  tile zah_city 20,16 z
+  tile zah_city 21,16 z
+  tile zah_city 22,16 %
+  tile zah_city 23,16 %
+  tile zah_city 24,16 z
+  tile zah_city 25,16 z
+  tile zah_city 26,16 z
+  tile zah_city 27,16 %
+  tile zah_city 28,16 z
+  tile zah_city 29,16 z
+  tile zah_city 30,16 %
+  tile zah_city 31,16 z
+  tile zah_city 19,17 %
+  tile zah_city 20,17 z
+  tile zah_city 21,17 z
+  tile zah_city 22,17 z
+  tile zah_city 23,17 z
+  tile zah_city 24,17 %
+  tile zah_city 25,17 %
+  tile zah_city 26,17 z
+  tile zah_city 27,17 z
+  tile zah_city 28,17 z
+  tile zah_city 29,17 z
+  tile zah_city 30,17 %
+  tile zah_city 31,17 z
+  tile zah_city 19,18 z
+  tile zah_city 20,18 z
+  tile zah_city 21,18 %
+  tile zah_city 22,18 z
+  tile zah_city 23,18 z
+  tile zah_city 24,18 z
+  tile zah_city 25,18 z
+  tile zah_city 26,18 z
+  tile zah_city 27,18 z
+  tile zah_city 28,18 %
+  tile zah_city 29,18 z
+  tile zah_city 30,18 z
+  tile zah_city 31,18 z
 
 # ================================================================ the Tomb
 
 [script qas_tomb_open]
 script:
   run qas_saffi_forward
+  scene hero 7,4
+  scene beside crew_saffi 8,3
+  scene face crew_saffi 8,2
+  scene face hero 8,2
   * The door is one slab of white stone. It has no handle and no keyhole. One line of very old writing is cut across it, low down, where a child could read it.
   if party saffi
     saffi: "Let the one who comes read aloud what I could not." Hm. No keyhole. It could be three things. One: a ward that opens to a word. Two: a ward that wants blood, and ugh. Three...
-    * She leans her hand on the stone while she talks. The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
+    * She leans her hand on the stone while she talks.
+    set qas_slab
+    scene wait 3
+    * The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
     saffi: ...Three, it just knows me. And I had so many ideas to try!
     choice
       "Ready?"
@@ -787,18 +950,22 @@ script:
         saffi: "First the lamp, then the eye, then the hand." Light it, read it, sign it. He had that cut under all his statues. It may help us in there. Come on.
   else
     "Saffi": "Let the one who comes read aloud what I could not." No keyhole. It could be three things...
-    * She leans her hand on the stone while she talks. The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
+    * She leans her hand on the stone while she talks.
+    set qas_slab
+    scene wait 3
+    * The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
     "Saffi": ...Or it just knows me. Come on. I'm coming with you. He's my ancestor.
   qas_ssevrik_tomb: I will wait here. I do not go under stone.
   quest mq04 90
 
 [script qas_tomb_r1]
 script:
-  * You come to a bronze door. In front of it stands a tall silver mirror that can be turned. A beam of daylight falls on it from a shaft in the roof. There is some writing:
+  * In front of the bronze door stands a tall silver mirror that can be turned. A beam of daylight falls on it from a shaft in the roof. There is some writing:
   * "I AM LIT AND MAKE NO LIGHT. I SHOW THE SCHOLAR HIS FACE AND KEEP NONE OF MY OWN. THE VAIN MAN TURNS ME ONE WAY, THE WISE ANOTHER. TURN ME."
   choice
     "Turn the mirror to shine the light on the door."
-      * The light moves across the wall and onto the bronze. Two words appear in the metal: READ ON. The door swings open.
+      * The light moves across the wall and onto the bronze. Two words appear in the metal: READ ON.
+      set qas_r1
       if party saffi
         saffi: The vain man lights himself. The wise one lights the page. Hesper would have liked him.
       xp 250
@@ -806,42 +973,47 @@ script:
       * You see your own face, brightly lit. On both sides of you, stone feet begin to move.
       "Mirror guardian": THE VAIN MAN LIGHTS HIMSELF.
       battle mirror_guardian tomb_scarab tomb_scarab
-      * The fight has knocked the mirror round to face the door. The bronze door opens.
+      set qas_r1
+      * The fight has knocked the mirror round to face the door. The bronze door is open.
     "Cover the shaft. Put the light out."
       * It goes dark. A dry voice says: "HE WHO WILL NOT LIGHT THE LAMP SHALL NOT READ." You hear stone feet moving.
       battle mirror_guardian mirror_guardian
       * When the dust settles, the daylight is back on the mirror, and the mirror shines on the door. The bronze door opens.
-  set qas_r1
+      set qas_r1
 
 [script qas_tomb_r2]
 script:
-  * The second door is black stone. There are three bronze plates in it: a LAMP, an open EYE, and a HAND holding a pen. Under them is written: "IN THE ORDER I LEARNED TOO LATE."
+  * This door is black stone. There are three bronze plates in it: a LAMP, an open EYE, and a HAND holding a pen. Under them is written: "IN THE ORDER I LEARNED TOO LATE."
   if party brakka
     brakka: Pressure plates. Good work, too. Press them in the wrong order and something nasty will happen. Don't ask me which order. He was your Calligarch.
   choice
     "Lamp. Then the eye. Then the hand."
       * You press the plates. Each one rings as it sinks: low, middle, high. Light it, read it, and only then sign it. The black door opens.
+      set qas_r2
       if party saffi
         saffi: "The order I learned too late." So he signed things without reading them too! We put his words on all those statues, and he was telling us he was sorry.
       xp 300
     "Hand. Then the eye. Then the lamp."
       * That means you sign first, then read, then light the lamp. It is the wrong order. The plates ring badly. Sand pours out of the walls, and there are things in it.
       battle sand_wraith sand_wraith tomb_scarab tomb_scarab
+      set qas_r2
       * The sand drains away. The plates sink by themselves, in the right order: lamp, eye, hand. The door opens.
     "Eye. Then the lamp. Then the hand."
       * You can't read in the dark, before the lamp is lit. The second plate rings badly. The floor shakes, and something comes up out of it.
       battle glass_serpent glass_serpent sand_wraith
+      set qas_r2
       * The plates sink by themselves, in the right order: lamp, eye, hand. The door opens.
   set qas_r2
 
 [script qas_tomb_r3]
 script:
-  * The third door is a wall of small shelves, from floor to roof. There are thousands of sealed scrolls in them, grey with dust. In the middle is a brass plate:
+  * A wall of small shelves is in the way, from floor to roof. There are thousands of sealed scrolls in them, grey with dust. In the middle is a brass plate:
   * "I HOLD TEN THOUSAND WORDS AND HAVE SAID NONE. OPEN ME AND I BEGIN. CLOSE ME AND I WAIT. I AM WHAT THE CALLIGARCH FEARED MORE THAN FIRE. NAME ME, AND PASS."
   choice
     "A locked library."
       * Nothing happens. Then some of the scrolls unroll themselves. They have teeth.
       battle scroll_mimic scroll_mimic scroll_mimic paper_golem
+      set qas_r3
       * One real scroll falls open at your feet. It is a letter to the Calligarch, a thousand years old, asking for help with a wall. Nobody had ever broken the seal. The wall of shelves swings back.
     "An unread book."
       * The brass plate rings. The dust lifts from all the scrolls at once. You can see that every seal is whole. Nobody ever opened any of these.
@@ -849,22 +1021,25 @@ script:
         saffi: They're petitions! People asking the Calligarch for help. "A widow of Tamar, about a well." "The saltmen, about wages." He never read them. He had them buried with him.
         saffi: He wasn't afraid of fire. He was afraid of THESE.
       xp 350
+      set qas_r3
       * The wall of shelves swings back.
     "A grave."
       * "NO," says the brass plate. "A GRAVE HAS BEEN READ TO THE END." The scrolls begin to move.
       battle scroll_mimic scroll_mimic sand_wraith
+      set qas_r3
       * The wall of shelves swings back anyway.
   set qas_r3
 
 [script qas_tomb_guard]
 script:
-  * You enter a long gallery. Statues with shiny shields stand on both sides. You can see yourself in the shields, but your reflections are one step behind you. At the far end they stop, turn round and climb out.
+  scene hero 9,7
+  * Statues with shiny shields stand on both sides. You can see yourself in the shields, but your reflections are one step behind you. Then they stop, turn round and climb out.
   "Mirror guardian": WHO COMES TO THE PEN MUST PASS US. WE HAVE READ YOU. YOU ARE... (a grinding pause) ...WE CANNOT READ THIS ONE.
   "Mirror guardian": THIS IS AGAINST THE RULES. YOU WILL BE REMOVED.
   if party corwin
     corwin: Get behind me. They'll throw back whatever you throw at them, so be careful with your magic.
   battle mirror_guardian mirror_guardian ink_elemental noflee
-  * The shields fall to the floor and are only bronze. At the end of the gallery a last stair goes down. There is light at the bottom, like early morning.
+  * The shields fall to the floor and are only bronze. A last stair goes down. There is light at the bottom, like early morning.
   set qas_r4
 
 [npc qas_djinn]
@@ -872,16 +1047,19 @@ name = The Unread
 sprite = char.ghost
 face = face.folk.ghost.0
 script:
-  if plume_dawn
-    * There is a heap of scrolls here, with their seals broken. On the top one someone has written in a hurry: "Granted. S."
-  else
-    run qas_djinn_scene
+  run qas_djinn_scene
+
+[npc qas_letters]
+name = A heap of scrolls
+sprite = char.scrolls
+face = face.folk.ghost.0
+script:
+  * There is a heap of scrolls here, with their seals broken. On the top one someone has written in a hurry: "Granted. S."
 
 [script qas_djinn_scene]
 script:
-  * The burial chamber is round. In the middle is a plain stone desk with a pen-stand on it. In the pen-stand is a single white feather. It fills the room with morning light. It is the Plume of Dawn.
-  * There is no body. The whole room is waist-deep in sealed scrolls.
-  * The scrolls begin to move. They rise up and turn into a body with four arms and a head. The face is a blank sheet of paper. It speaks with ten thousand voices.
+  * There is a plain stone desk, and beside it a single white feather that fills the room with morning light. It is the Plume of Dawn.
+  * There is no body. There are sealed scrolls everywhere. A great many of them have gathered into a body with four arms and a head. The face is a blank sheet of paper. It speaks with ten thousand voices.
   qas_djinn: A PETITIONER. SAY WHAT YOU WANT. YOU MUST WAIT YOUR TURN.
   qas_djinn: YOUR TURN IS AFTER OURS. WE HAVE BEEN WAITING ELEVEN HUNDRED YEARS.
   choice
@@ -905,9 +1083,12 @@ script:
   if party brakka
     brakka: A complaint with FOUR ARMS! I like it. I'm still going to hit it. Up!
   battle unread_djinn noflee
+  scene fall qas_djinn
   * The great shape falls apart into loose scrolls. But it is not finished. The paper moves, and the blank face begins to form again.
+  scene rise qas_djinn
   qas_djinn: WE... ARE STILL... UNREAD. YOU CAN SCATTER US FOR EVER. HITTING US IS NOT AN ANSWER.
   if party saffi
+    scene beside crew_saffi
     saffi: No. It isn't, is it? Wait. Wait! "Let the one who comes read aloud what I could not." It was on the DOOR! We have to READ them!
     * She picks up the nearest scroll. Her hands are shaking. She breaks the seal and reads it all. Then she reads it aloud.
     saffi: "To the Calligarch, from Roshan, a widow of Tamar. My husband is dead, and the Warden has taken his share of the east well. I have four children and a row of date palms. I ask for one dipper of water a day, until the eldest is grown. I can pay in dates."
@@ -919,10 +1100,12 @@ script:
     saffi: No. But I can have you all carried up and put on my aunt's desk. She reads everything. And I'll read some too, on the road. I'll take a sack.
     qas_djinn: A sack. (The paper rustles. It may be laughing.) ELEVEN CALLIGARCHS, AND YOU ARE THE FIRST TO ANSWER US. TAKE THE PEN, SAFIYA. WE NEVER WANTED IT.
   else
-    * Saffi steps past you, picks up the nearest scroll and breaks the seal. She reads it aloud. It is from a widow of Tamar, who asks for one dipper of water a day from a well.
+    scene beside crew_saffi
+    * Saffi picks up the nearest scroll and breaks the seal. She reads it aloud. It is from a widow of Tamar, who asks for one dipper of water a day from a well.
     "Saffi": Granted. Two dippers. It's eleven hundred years late and I'm sorry. The rest are going up to my aunt's desk. She reads everything.
     qas_djinn: (one voice now, an old woman's) Two dippers. That is generous. TAKE THE PEN. WE NEVER WANTED IT.
-  * The scrolls lie still. You take the shining feather from the stone desk.
+  scene fall qas_djinn
+  * The scrolls lie still. You take the shining feather.
   fx light
   give plume_dawn_item
   set plume_dawn
@@ -932,16 +1115,23 @@ script:
   if party corwin
     corwin: Don't wave it at me, lamplighter. There are things I'd rather not say out loud.
   * By the light of the Plume you see a narrow stair behind the desk. It goes straight up to the door.
-  warp qas_tomb_gate A
+  if night
+    time until 8
+  warp qas_tomb_gate 8,4
   run qas_pledge
 
 [script qas_pledge]
 script:
-  * You come out into bright daylight. Ssevrik is waiting where you left him, but he is not alone.
-  * Forty Inkguard stand in front of the Tomb with an empty litter. The Chamberlain is holding a parasol and looks unhappy. In front of them all stands the Calligarch of Qasreth, with dust on her robe.
+  scene cross zah_nasrin 8,7 8,7
+  scene cross zah_hashim 6,8 6,8
+  scene cross zah_watch_fire_guard 6,12 6,12
+  scene cross qas_watch_guard 10,12 10,12
+  scene face hero 8,7
+  * Ssevrik is waiting where you left him, but he is not alone. The Chamberlain looks unhappy. In front of the Inkguard stands the Calligarch of Qasreth, with dust on her robe.
   qas_ssevrik_tomb: She walked the last mile. I told her the litter would sink in the sand. It would not. I wanted to see if she would walk.
   zah_nasrin: I could not sit in that hall and wait for news.
   * She sees the Plume. In its light every line on her face shows.
+  scene beside crew_saffi
   zah_nasrin: So that is the Plume. ...What was in there, Safiya? What did he leave?
   if party saffi
     saffi: His letters. Ten thousand and thirty-nine petitions that he never answered. I promised that you'd read them. They're coming up the stair this week.
@@ -985,6 +1175,10 @@ script:
   rep calligarchy 15
   gold 1500
   give sovereign_remedy 2
+  * The Calligarch turns north. She sends the litter home empty, and walks.
+  scene leave qas_watch_guard
+  scene hide zah_hashim
+  scene leave zah_nasrin
+  scene hide zah_watch_fire_guard
   quest mq04 100
-  * The Calligarch and her guards turn north. She walks beside the litter for as long as you can see her.
   run plume_check

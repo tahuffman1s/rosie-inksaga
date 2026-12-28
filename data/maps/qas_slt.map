@@ -69,7 +69,8 @@ name = The Overseer's Office
 theme = house
 kind = interior
 D = warp slt_town F on +
-V = npc slt_overseer
+V = npc slt_overseer if q.slt_strike < 100 or slt_paid_families
+V = sign "The Overseer's desk is bare. A paper seal of the Calligarch's Audit is pasted across the drawers." if q.slt_strike == 100 and !slt_paid_families
 C = npc slt_paymaster
 grid:
 #################
@@ -95,7 +96,7 @@ kind = interior
 D = warp slt_town I on +
 I = npc slt_innkeeper
 S = npc slt_drunk
-G = npc slt_auditor
+G = npc slt_auditor if q.slt_strike < 100 or slt_paid_families
 grid:
 #################
 #################

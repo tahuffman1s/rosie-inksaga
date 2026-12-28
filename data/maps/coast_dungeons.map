@@ -62,7 +62,7 @@ f2 = npc psb_drowned_squatter
 f3 = rub psb_rub_drowned_wall
 f3 = chest seed_guard 1
 f3 = chest psb_marked_deck 1
-f4 = npc psb_drowned_verger
+f4 = npc psb_drowned_verger if !psb_verger_done
 f4 = chest heavy_6 1
 f4 = chest gold 400
 
@@ -132,6 +132,33 @@ f1 = chest draught 1
 f1 = chest gold 260
 f2 = chest maul_6 1
 f2 = rub isl_rub_wreck_log
-f3 = npc isl_wreck_purser
+f3 = npc isl_wreck_purser if !isl_purser_done
 f3 = chest draught 2
 f3 = chest seed_life 1
+
+[more isl_lantern_3]
+at 28,3 = show tile.home.bed_quilt 1.4 on . if !isl_hag_dead and !isl_mattress
+
+[more isl_lantern_5]
+at 6,11 = show tile.show.lens 2.2 on . if !isl_hag_dead or isl_lamp_wait
+at 6,11 = show tile.show.lamp 2.2 on . if isl_hag_dead and !isl_lamp_wait
+at 8,11 = npc isl_watch_jem if isl_hag_dead and !isl_lamp_wait
+
+[more isl_teeth_3]
+tiles 29,6 = mm
+at 30,4 = npc isl_hale
+at 29,5 = npc isl_watch_dinner if !isl_hale_beaten
+at 30,3 = npc isl_watch_dinner if !isl_hale_beaten
+
+[more isl_wreck_3]
+at 7,24 = show tile.obj.barrel 1.1 if !isl_purser_done
+
+[more psb_drowned_4]
+tiles 3,3 = ----
+tiles 3,4 = -----
+tiles 3,5 = -----
+tiles 3,6 = --
+tiles 6,6 = --
+tiles 3,7 = -----
+tiles 3,8 = -----
+at 5,4 = show tile.show.bell 2 on -

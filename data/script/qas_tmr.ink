@@ -46,7 +46,7 @@ sprite = char.farmer
 face = face.folk.farmer.7
 script:
   if q.tmr_wells == 100
-    tmr_ostler: Forty mules watered and gone. The yard's quiet now. I miss them, but I don't miss the smell.
+    tmr_ostler: Forty mules watered, and they leave tomorrow. I'll miss them, but I won't miss the smell.
   else
     tmr_ostler: I've got forty of Idris Bey's mules in my yard, and the Warden won't give them enough water. They're thirsty. They keep staring at me.
 
@@ -57,7 +57,7 @@ face = face.folk.child_m.2
 move = wander
 script:
   if tmr_wells_truth and !tmr_wells_quiet
-    tmr_waterboy: We're digging by the grove! The lizard man walked round and round with his eyes shut, and then he said HERE, and the ground was damp! I've got my own spade. It's a spoon.
+    tmr_waterboy: We're digging by the grove! The lizard man said HERE, and the ground really was damp! I've got my own spade. It's a spoon.
   else
     tmr_waterboy: I hand out the water. One dipper for a person, two for a mule. Nobody gets three. I don't make the rules.
 
@@ -67,9 +67,9 @@ sprite = char.villager_f
 face = face.folk.villager_f.0
 script:
   if tmr_wells_truth and !tmr_wells_quiet
-    tmr_washer: The Warden stood up at the pool and read out the true levels, three years of them. Nobody said a word. Then old Samira said, "Well, I knew that," and everybody laughed.
+    tmr_washer: "Well, I knew that!" Three years of true levels, and that's what old Samira says. I'm still laughing.
   elif q.tmr_wells == 100
-    tmr_washer: The caravan's gone, and the Warden's letting a bit more water out. She looks better. She hadn't been sleeping.
+    tmr_washer: The caravan can go at last, and the Warden's letting a bit more water out. She looks better. She hadn't been sleeping.
   else
     tmr_washer: See the stone step at the pool's edge? I've washed clothes there for twenty years. This spring I have to kneel one step lower to reach the water. But the Warden's ledger says the level hasn't changed.
 
@@ -166,7 +166,10 @@ name = A mule
 sprite = char.horse
 face = face.folk.horse.1
 script:
-  * The mule looks at you, then at the pool, then at you again. It is thirsty.
+  if q.tmr_wells == 100
+    * The mule has had its water. It does not look at you.
+  else
+    * The mule looks at you, then at the pool, then at you again. It is thirsty.
 
 [npc tmr_drover]
 name = Bijan the drover
@@ -342,6 +345,39 @@ script:
     set tmr_ledger_seen
     xp 100
 
+[script tmr_pool_reading]
+script:
+  fx dark
+  time until 12
+  warp tmr_oasis 12,9
+  scene cross tmr_halima 14,9 14,9
+  scene cross tmr_waterboy 15,8 15,8
+  scene cross tmr_samira 11,8 11,8
+  scene cross tmr_serrak 9,9 9,9
+  scene face hero 14,9
+  scene face tmr_samira 14,8
+  scene face tmr_serrak 14,9
+  scene face tmr_waterboy 15,9
+  * Halima reads from the true book, one line after another. It takes a long time. Nobody says a word.
+  tmr_halima: "Level: down a finger." "Level: down a finger." And the last. "East spring: gone."
+  tmr_samira: Well, I knew that.
+  * Everybody laughs.
+  tmr_waterboy: Do I still use the same dipper?
+  tmr_halima: ...Yes, Navid. The same dipper.
+  if tmr_serrak_met
+    tmr_halima: Kessh. I should have asked you three years ago. Where is the water?
+  else
+    tmr_halima: There is a man here who sits by the pool and listens to it. Kessh, I have never asked you. Where did the water go?
+  tmr_serrak: East. Come.
+  warp tmr_oasis 11,23
+  scene cross tmr_halima 10,22 10,22
+  scene cross tmr_serrak 10,24 13,24
+  * Kessh walks round the grove with his eyes shut. At the gap in the third row he stops.
+  tmr_serrak: Here.
+  scene cross tmr_waterboy 9,23 12,24
+  tile tmr_oasis 14,24 -
+  * Nobody leaves Tamar. They have all gone to fetch spades.
+
 [npc tmr_halima]
 name = Water-Warden Halima
 sprite = char.qasrethi_f
@@ -359,12 +395,12 @@ script:
           tmr_halima: And the Serrak says the water has only moved, and he could find it. For three years I never asked him.
         tmr_halima: Very well. I shall stand at the pool at noon and read out the true book, all of it. Then they can choose. If they stay, we dig.
         set tmr_wells_truth
+        run tmr_pool_reading
         give tmr_water_token
         gold 120
         xp 350
         rep calligarchy 3
         quest tmr_wells 100
-        * Nobody leaves. Somebody goes to fetch spades.
       "Keep your secret. But ask the Serrak where the water went." if tmr_serrak_met
         tmr_halima: Ask the... The Dominion does not ask. It sends surveyors. (A long breath.) And they have found nothing in three years, while he sat by the pool and knew. Very well. Quietly. Tonight.
         tmr_halima: I shall give Idris his water and say the well is "cleared". If the Serrak finds water, I can write that the level has risen, and it will be true. You are asking me to lie for one more week. I can do that.
@@ -380,11 +416,12 @@ script:
         gold 200
         xp 200
         quest tmr_wells 100
+    scene near tmr_idris
+    * Idris Bey pays you what he promised. He counts it twice.
     if tmr_idris_80
       gold 80
     else
       gold 50
-    * Idris Bey pays you what he promised. He counts it twice.
   elif tmr_wells_truth and !tmr_wells_quiet
     tmr_halima: I read out the true book. Thirty-four false entries, aloud, to the whole oasis. When I finished, the dipper-boy asked if he should go on using the same dipper. I said yes. That was the only question. I had been afraid of it for three years.
     tmr_halima: We struck damp sand by the grove on the second day. I have written it in the ledger.

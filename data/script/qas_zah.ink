@@ -727,7 +727,8 @@ script:
     heal
     if zah_rank >= 5
       zah_arena_master: That's five wins. It's in the ledger. Only Khalid is left.
-      * A very big old man has come to the edge of the pit. He looks you up and down.
+      scene near zah_khalid
+      * A very big old man looks you up and down.
       zah_khalid: You. I want a word. Quietly, or they'll start betting on it.
       zah_khalid: Don't hold back. I've waited forty years for someone who won't. Don't you dare go easy on me.
       quest zah_arena 20
@@ -739,15 +740,19 @@ script:
 
 [script zah_arena_final]
 script:
-  * You stand on the sand, with people on every side. Khalid the Unblotted comes slowly down the steps. He has a scimitar in each hand.
+  scene hero 7,10
+  scene face hero 7,7
+  * There are people on every side. Khalid the Unblotted has a scimitar in each hand.
   zah_khalid: Forty years, and eleven hundred fights. Do you know what I wanted to be? A baker. My father had an oven. Then I won once, and they wrote it down.
   zah_khalid: Now then. Fight me properly.
   choice
     "I will."
       battle arena_champion nolose
       if won
-        * Khalid is on his back in the sand, looking at the sky. The Arena is silent. Then he begins to laugh, and the whole crowd cheers.
+        scene fall zah_khalid
+        * The Arena is silent. Then Khalid begins to laugh, and the whole crowd cheers.
         zah_khalid: THERE it is! Write it down! In red! Khalid the Blotted! Oh, that's better.
+        scene rise zah_khalid
         zah_khalid: Here, take my left sword. I don't need two any more. I'm going to open a bakery. Come by for some bread. It'll be bad at first.
         give zah_unblotted_blade
         gold 600
@@ -756,7 +761,9 @@ script:
         quest zah_arena 100
       else
         heal
-        * You wake up on the bone-setter's table. Khalid is sitting beside you, peeling an orange.
+        scene hero 4,13
+        scene cross zah_khalid 5,12 5,12
+        * You wake up beside the bone-setter. Khalid is sitting with you, peeling an orange.
         zah_khalid: That was close. No, it wasn't. I'm being kind. But you didn't hold back, and I thank you for that. Try again when you can. I'll be here.
     "(Take the bookmaker's gold: slip in the third exchange.)" if zah_bribe_offered
       * You fight two good exchanges. In the third you slip on the sand, just as you were told to. Khalid taps your shoulder with his sword. The crowd roars, and the clerk writes it down.
@@ -1105,3 +1112,87 @@ script:
     xp 150
     if party saffi
       saffi: That's not in any history book! They always told us that the Founder struck the rock and water came out. But there was already a well here, and the people of Asterane built it. ...We took it, and we never said thank you.
+
+# ================================================================ the day of the fire
+
+[npc zah_watch_fire_a]
+name = A clerk of the Library
+sprite = char.scholar
+face = face.folk.scholar.2
+script:
+  if q.mq04 == 70
+    zah_watch_fire_a: It's a legal fire. There's a seal on it. We can't.
+  else
+    zah_watch_fire_a: Full ones left! Mind your feet!
+
+[npc zah_watch_fire_b]
+name = A reader
+sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.3
+script:
+  if q.mq04 == 70
+    zah_watch_fire_b: I was on the last chapter.
+  else
+    zah_watch_fire_b: Next bucket! Next!
+
+[npc zah_watch_fire_c]
+name = A copyist
+sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.4
+script:
+  if q.mq04 == 70
+    zah_watch_fire_c: The east room has gone up. There are people in there!
+  else
+    zah_watch_fire_c: Don't stop, it's hotter if you stop.
+
+[npc zah_watch_fire_d]
+name = A door clerk
+sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
+script:
+  if q.mq04 == 70
+    zah_watch_fire_d: Somebody has gone to ask at Window Two.
+  else
+    zah_watch_fire_d: I've got a bucket. It has a hole in it. I'm running faster.
+
+[npc zah_watch_fire_guard]
+name = Inkguard
+sprite = char.qasrethi_guard
+face = face.folk.qasrethi_guard.2
+script:
+  zah_watch_fire_guard: Stand back, please.
+
+[npc zah_watch_fire_sled]
+name = A Serrak with a sand-sled
+sprite = char.serrak
+face = face.folk.serrak.3
+script:
+  zah_watch_fire_sled: Sand. Move.
+
+[npc zah_watch_copyist_a]
+name = A young copyist
+sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.1
+script:
+  zah_watch_copyist_a: Take the books first!
+
+[npc zah_watch_copyist_b]
+name = A young copyist
+sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.4
+script:
+  zah_watch_copyist_b: I can't feel my eyebrows.
+
+[npc zah_cat_above]
+name = Ibid
+sprite = char.cat
+face = face.folk.cat.2
+script:
+  * Ibid is asleep on the catalogue. The end of her tail is singed.
+
+[npc zah_watch_reader]
+name = A reader of the Watch
+sprite = char.scholar
+face = face.folk.scholar.4
+script:
+  zah_watch_reader: (loudly, to a shelf) "Barley, eastern districts. The harvest was poor. Barley, western districts. The harvest was also poor."

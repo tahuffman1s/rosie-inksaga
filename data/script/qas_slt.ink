@@ -179,8 +179,6 @@ script:
         slt_overseer: Why would I? They were just names on a list. ...I hear how that sounds.
   elif slt_paid_families
     slt_overseer: I went down to the left gallery myself, before they walled it. I stood at the white patch with a lamp. I wanted to see where those men had gone. There was nothing there at all. I ran. I left the lamp.
-  elif q.slt_strike == 100
-    * The Overseer's desk is bare. A paper seal of the Calligarch's Audit is pasted across the drawers.
   elif q.slt_strike >= 10
     slt_overseer: The men are lazy, and Rostam cannot count. I have written to Zahirat for a new foreman. I expect an answer within the year.
   else
@@ -207,7 +205,7 @@ script:
     "A bed."
       inn 12
     "Who's the man with the ink on his cuffs?"
-      if q.slt_strike == 100
+      if q.slt_strike == 100 and !slt_paid_families
         slt_innkeeper: He's gone back to Zahirat with his ledgers. He tipped me exactly one tenth.
       else
         slt_innkeeper: He says he's here to buy salt, but he hasn't bought any. And he read every Company notice on that wall, even the small print. I think he's from the law.
@@ -243,6 +241,7 @@ script:
         gold 400
         rep calligarchy 6
         xp 400
+        scene leave slt_auditor
         quest slt_strike 100
       "Nothing. Wrong table."
         slt_auditor: As you like. I am here until the ninth, if you change your mind.
@@ -359,8 +358,8 @@ script:
 
 [script slt_mine_deep]
 script:
-  * The left gallery ends in a wall of salt that glitters in your lamp. One patch, as long as a cart, does not glitter. It is pure white, and your light does not show on it.
-  * In front of the patch stand three lamps in a row, still burning. A pick lies neatly beside each one. A brass tag hangs on each pick.
+  * The left gallery ends in a wall of salt that glitters in your lamp. One patch, as long as a cart, does not glitter. Your light does not show on it.
+  * Three lamps stand in a row, still burning. A pick lies neatly beside each one. A brass tag hangs on each pick.
   * Three sets of footprints lead in. None lead out.
   if party corwin
     corwin: These lamps are still lit. They only hold oil for one shift, and it's been three days. That's not right.

@@ -101,7 +101,12 @@ script:
       "Ready."
         battle press_ganger press_ganger corsair_gunner noflee nolose
         if won
-          * Madge goes backwards through the rail and takes a yard of fence with her. The crowd roars.
+          scene tile 13,26 z
+          scene shake
+          scene tile 13,26 .
+          scene walk isl_ring_champion 14,26
+          scene fall isl_ring_champion
+          * Madge has gone backwards through the rail and taken a yard of fence with her. The crowd roars.
           isl_ring_champion: Ow. No, leave me, I'm comfortable. The purse is on the post. And take this ring off my finger. You've earned it.
           gold 400
           give ring_might
@@ -790,9 +795,6 @@ name = Purser Venn
 sprite = char.ghost
 face = face.folk.ghost.3
 script:
-  if isl_purser_done
-    * The strong-room is empty. A loop of rope lies on the deck, still knotted.
-    end
   * This is the strong-room of the Sovereign Remedy. The floor slopes, and the water is ankle-deep. A cask is roped to a ring in the wall. A ghost in a purser's coat is roped to the cask. His hand moves as if he is writing in a book, but there is no book.
   "Purser Venn": One cask, sovereign remedy, sealed with the Queen's mark. Present and correct. One cask. Present and... who's there? Is it the boat? Have we landed?
   "Purser Venn": I must put it into the physician's own hand. Queen Maud is dying. Every hour counts.
@@ -845,11 +847,17 @@ script:
     corwin: There's nothing here. I don't like it.
   choice
     "(Heave to, and wait.)"
-      * A long time passes. Then, far down, a pale circle as big as a mill-wheel opens. It turns and looks up. It is an eye.
-      * It has seen the ship. It comes up slowly to look.
+      scene wait 6
+      scene prop icon.eye 8,2 1.6
+      * Far down, a pale circle as big as a mill-wheel has opened. It turns and looks up. It is an eye.
+      scene strike icon.eye
+      scene prop icon.eye 8,3 3
+      scene shake
+      * It has seen the ship. It is coming up to look.
       if party brakka
         brakka: THAT is from the first world. It's older than the law. I can't take it to court, so I'm going to have to hit it. Oh, GOOD.
       battle kraken
+      scene strike icon.eye
       if won
         * The Kraken's arms slide off the rail, one at a time. The eye turns grey, and then it closes. The Kraken is dead.
         set isl_kraken_dead
@@ -860,6 +868,11 @@ script:
         if q.isl_q_kraken < 20
           quest isl_q_kraken 20
       else
-        * The ship turns away, and the Maw falls behind.
+        warp @world isl_maw
+        * The Maw falls behind.
     "(Come about. Not today.)"
-      * The ship turns away. Behind you, far down, something pale opens and closes once.
+      scene prop icon.eye 8,2 1.6
+      scene wait 6
+      scene strike icon.eye
+      * Far down, something pale has opened and closed once.
+      warp @world isl_maw

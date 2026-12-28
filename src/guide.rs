@@ -81,8 +81,8 @@ impl Guide {
         }
         for d in db.dungeons.values() {
             let floor = |n: i32| format!("{}_{n}", d.id);
-            for (n, e) in &d.ents {
-                g.thing(db, &floor(*n), e);
+            for (n, e) in d.ents.iter().map(|e| (e.0, &e.1)).chain(d.more.iter().map(|e| (e.0, &e.3))) {
+                g.thing(db, &floor(n), e);
             }
             for n in 1..d.floors {
                 g.way(&floor(n), &floor(n + 1), Hop::Sym('>'));

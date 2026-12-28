@@ -74,7 +74,7 @@ face = face.folk.redactor.1
 script:
   psb_redactor_asker: Good day. We are looking for a Murkin, a frog, about so high. He wears a waistcoat of lily pads and he speaks in rhyme. He has something that belongs to our employer. There is a large reward.
   if party nib
-    * Nib is hiding behind a rain-barrel and trying hard to look like another one.
+    * Nib is hiding behind you and trying hard to look like a rain-barrel.
   choice
     "Never seen him."
       psb_redactor_asker: No. Nobody here ever has. We shall ask again tomorrow, and the day after that.
@@ -84,6 +84,7 @@ script:
       psb_redactor_asker: Ah. Then we do not need to pay you. We will simply take him.
       battle redactor_censor censer_priest redactor_acolyte redactor_acolyte
       if won
+        scene fall psb_redactor_asker
         * The masks crack. There are no faces under them.
         set psb_askers_gone
         xp 500
@@ -733,6 +734,9 @@ script:
         quest psb_q_cylinder 100
       "(Say nothing of the promise. Hand it over.)"
         psb_doctor_pell: Oh, listen to that! It's beautiful. I'll have it all written down by morning.
+        fx dark
+        time until 8
+        fx light
         * By morning she has written it down. She plays it to you from the page on a little reed organ. Every note is right, but it sounds dull. It isn't the song you heard at Merrowdeep.
         psb_doctor_pell: Strange. It was better on the wax. I must have the speed wrong. I'll keep working on it.
         take psb_full_cylinder
@@ -813,6 +817,7 @@ script:
       take psb_pickled_whelk 2
       take gul_gull_egg
       time 120
+      warp psb_city 6
       quest psb_q_stew 20
     else
       psb_cook_barnaby: I need two smoked eels and two pickled whelks. Brill has both at the Fish Hall. And a gull's egg. There's a girl in Gullsworth called Tansy who climbs for them.
@@ -946,16 +951,21 @@ script:
 
 [script psb_drowned_ambush]
 script:
-  * This is Cordwainers' Lane, waist-deep in water. Ahead, four people in grey are wading from house to house with boat-hooks, searching everything that floats. One of them is humming.
+  scene near psb_watch_grey_a
+  scene near psb_watch_grey_b
+  * People in grey are wading from house to house with boat-hooks, searching everything that floats. One of them is humming.
   if party nib
     nib: Nib had a hiding place here, under the third step of the chandler's shop. Nib kept things in it. They have found the third step!
     "Grey figure": There he is, with the lamp-bearer. Our employer will be so pleased. Do we need the others? No. Erase them.
   else
     "Grey figure": The lamp-bearer. We cannot erase that one. But we can erase the friends.
   battle redactor_censor censer_priest redactor_censor censer_priest noflee
+  scene hide psb_watch_grey_a
+  scene hide psb_watch_grey_b
   * Four empty masks float away on the tide.
   xp 700
   if party nib
+    scene beside crew_nib
     * Under the third step of the chandler's there is still a hole, with a tobacco tin in it. Nib opens it, turns away so nobody can see, and counts what is inside. Then he shuts it again.
     nib: All there. Nib is not saying what. It is private.
 
@@ -1006,10 +1016,7 @@ name = The Drowned Verger
 sprite = char.ghost
 face = face.folk.ghost.2
 script:
-  if psb_verger_done
-    * The bell hangs still. The water under it is calm.
-    end
-  * This is Saint Aumra's-by-the-Wall. The chapel is full of water. In the broken tower a green old bell still hangs. A ghost in a ragged verger's gown stands under it, up to his chest in the water, and pulls the rope very slowly.
+  * This is Saint Aumra's-by-the-Wall. The chapel is full of water. In the broken tower a green old bell still hangs. A ghost in a ragged verger's gown stands under it and pulls the rope very slowly.
   "The Drowned Verger": ...and Margery Tull, lacemaker. And the Coombe children, three. And old Pask. And... and the next. There is a next. I had it.
   * He has not noticed the party. He is reading from a list in his other hand. The list is a blank, wet sheet of paper.
   "The Drowned Verger": The names went white on the page, one after another. I ring the bell for them anyway. If I stop, who will remember them? I had the next one. A girl. I christened her.
@@ -1019,11 +1026,13 @@ script:
       "The Drowned Verger": I can't get to the end. The names keep disappearing. There are so many, and I am so slow. She always said I was slow.
       choice
         "Let me help you. One last ring, for all of them together."
-          * {wren} wades in and takes the rope below his hands. It is very heavy. They pull together. The bell of Saint Aumra's rings once, loud and clear, out over the drowned streets and all through the town.
+          * {wren} takes the rope below his hands. It is very heavy. They pull together.
+          scene shake
+          * The bell of Saint Aumra's rings once, loud and clear, out over the drowned streets and all through the town.
           "The Drowned Verger": Ah. That's how it should sound. Tell Edith I got the bell. Tell her not to wait.
-          * The ghost is gone. His empty gown floats on the water. {wren} is still holding the rope, with his knot in it.
           set psb_bell_rung
           set psb_verger_done
+          * The ghost is gone. His empty gown floats on the water. {wren} is still holding the rope, with his knot in it.
           give psb_chapel_bell_rope
           xp 1100
           quest psb_q_bell 20

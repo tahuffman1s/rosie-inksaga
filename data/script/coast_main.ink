@@ -31,7 +31,10 @@ script:
 [script psb_got_ship]
 script:
   set has_ship
-  fx page
+  if psb_ship == 1
+    warp psb_city 40,25
+  elif psb_ship == 2
+    warp psb_city 41,5
   * You have a ship! Walk into the water from any shore to set sail. When you land, she will wait for you there.
   if q.mq05 >= 30 and q.mq05 < 40
     quest mq05 40
@@ -47,15 +50,18 @@ script:
     title "Chapter Five" "The Blotted Flag"
     set chapter 5
     * Port Sable. The air smells of tar, fish and hot pitch, and of the sea. {wren} has only ever read about the sea.
-    * The road ends at the harbour, in a crowd of masts. Beyond them there is only water.
+    scene look 41,17
+    * The road ends at the harbour. Beyond the ships there is only water.
     if party corwin
       corwin: A free city. That means nobody is in charge and everyone will charge you. Keep a hand on your purse, lamplighter.
+    scene look 25,6
     if party saffi
       saffi: That hall with the pillars is the Harbourmoot. They will have records. Also, I think somebody is watching my bag.
     if party elowen
       elowen: So much water. I had been told about it, but I did not believe it.
     if party brakka
       brakka: A whole city built on PLANKS. On purpose! Who said that was safe?
+    scene look 2,9
     * The Plume of Tides was given to the sea-folk. Somebody here must know what they did with it.
     quest mq05 10
   elif !psb_seen
@@ -136,15 +142,20 @@ script:
 
 [script psb_nib_scene]
 script:
-  * The Moot steps are busy with porters, petitioners and a man selling whelks from a bucket. Somebody small bumps into {wren}, croaks "sorry" and hurries on.
+  scene cross crew_nib 31,8 27,6
+  * Somebody small bumps into {wren}, croaks "sorry" and hurries on.
+  scene walk crew_nib 21,6
   * {wren} reaches for the Stylus. It is gone!
   choice
     "Stop! Thief!"
       * Nobody on the steps even turns round.
     "Nicely done. Now give it back."
-      * The small figure is already ten yards off. He waves one webbed hand and does not slow down.
+      * The small figure waves one webbed hand and does not slow down.
     "..."
       * {wren} is already running.
+  scene hero 22,6
+  scene face hero 21,6
+  scene face crew_nib 21,9
   * By the statue, the thief stops to see what he has won. He is a Murkin, a frog person, in a waistcoat of stitched lily pads. He shakes the quill-knife out of its oilcloth and looks at it.
   * An eye opens on the knife and looks back at him.
   "Small wet person": AAAAAAAAH!
@@ -166,8 +177,12 @@ script:
     brakka: HA! He threw it back! A thief with manners. Can we keep him?
   if party saffi
     saffi: That is the worst excuse I have ever heard. I rather like him.
+  scene face crew_nib 23,6
   * Then the frog stops talking. He is staring past {wren}, down the square.
-  * Two figures in grey cloaks are speaking to the whelk-seller. One holds up a hand to show how tall Nib is. The nearer one turns. Under the hood there is no face, only a smooth white mask.
+  scene cross psb_watch_grey_a 25,14 25,9
+  scene cross psb_watch_grey_b 25,14 26,8
+  scene face hero 25,8
+  * Two figures in grey cloaks are speaking to the crier. One holds up a hand to show how tall Nib is. The nearer one turns. Under the hood there is no face, only a smooth white mask.
   if party elowen
     elowen: Redactors. Mister Dele's servants. They used to hide, and now they walk about in daylight.
   "Nib": Oh, mud and lilies. The white-faces. They are looking for a frog. Nib knows which frog.
@@ -189,9 +204,12 @@ script:
       "Nib": That is the best wage anyone ever offered Nib. Nib accepts!
     "Fine. But touch the knife again and you'll be sorry."
       "Nib": Nib will not touch it. Nib does not even want to look at it.
+  scene hide crew_nib
   join nib
   set nib_joined
-  * Nib joins the party. The two grey cloaks have moved on towards the market, asking everyone about a frog.
+  scene leave psb_watch_grey_a
+  scene leave psb_watch_grey_b
+  * The two grey cloaks have moved on towards the market, asking everyone about a frog.
   if has_ship
     "Nib": The lamp-person has a boat ALREADY? Then why are we standing here? South, to Corsair's Rest! Then on to the Wrecker's Teeth, where the Admiral lives.
     quest mq05 40
@@ -279,6 +297,7 @@ script:
             run psb_got_ship
             end
           "Mother Careen should see this."
+            scene cross psb_mother_careen 9,2 9,4
             * Mother Careen turns the deck over, counts the kings, and puts down her cloth.
             psb_mother_careen: Ambrose. Twenty years I've watched you win. I KNEW it was the cards.
             psb_mother_careen: League law. A captain caught cheating at cards loses his ship to whoever caught him. Up you get, Ambrose. The whelk-boats are hiring.
@@ -404,12 +423,23 @@ script:
 
 [script psb_duel]
 script:
-  * The duelling pier sticks out into the harbour off Low Street. Half the tavern comes along to watch, carrying their drinks. People are already betting, mostly against you.
+  warp psb_city 41,33
+  scene cross psb_captain_brannigan 37,32 42,32
+  scene cross psb_flag_corsair_a 36,33 39,33
+  scene face hero 43,33
+  scene face psb_captain_brannigan 41,32
+  * Half the tavern has come along to the duelling pier to watch, carrying their drinks. People are already betting, mostly against you.
   psb_captain_brannigan: Crew against crew. No killing. The first side in the water loses. Aunt Sixes says Nix, the god of luck, loves a fair fight. Let's give him one.
   battle corsair corsair_gunner press_ganger corsair noflee nolose
   if won
-    * Brannigan's bosun goes off the end of the pier with a huge splash. Hester sits down on the planks, soaked, and laughs until she has to hold her ribs.
-    psb_captain_brannigan: Oh, that was good. That's the best fight I've had in years. She's yours. The Regret Nothing, end of the long pier, the one with the red rail.
+    scene walk psb_pier_second 45,33
+    scene hide psb_pier_second
+    scene prop fx.splash 46,33 1.6
+    scene shake
+    scene strike fx.splash
+    scene fall psb_captain_brannigan
+    * Brannigan's bosun has gone off the end of the pier with a huge splash. Hester lies on the planks, soaked, and laughs until she has to hold her ribs.
+    psb_captain_brannigan: Oh, that was good. That's the best fight I've had in years. She's yours. The Regret Nothing, up at the north pier, the one with the red rail.
     psb_captain_brannigan: Don't thank me. One day I'll win her back from you.
     set psb_ship 2
     xp 800
@@ -446,7 +476,7 @@ stage 20 = The Lantern Hag is dead and the light is burning. Tell Harbourmistres
 
 [script isl_lantern_keeper_scene]
 script:
-  * The door on this landing has been blocked from inside with a mattress. Somebody behind it whispers:
+  * In the corner of the landing a mattress is leaning against a door. Somebody behind it whispers:
   "Voice behind the door": If you're her, there's nobody in here. If you're not her, run!
   choice
     "Jem Harrow? Your wife sent the town looking."
@@ -455,6 +485,9 @@ script:
       "Voice behind the door": I'm a LIVE keeper. Three pilots went up these stairs, all braver than me. I heard what happened to them.
     "What's up there?"
       "Voice behind the door": She came up out of the sea on the night of the big tide, and she took the lamp. She didn't break it. She picked it up and held it, like a baby.
+  set isl_mattress
+  scene cross isl_watch_jem 28,3 28,3
+  scene face isl_watch_jem 28,4
   * The mattress moves. One eye and a great deal of beard look out.
   "Jem Harrow": She sits at the top with the lamp in her arms and won't let anyone light it. She says the light hurts, and it makes the ships look at her. She's a brine hag as big as a barn, and she's SHY.
   "Jem Harrow": If you're going up, remember that she hates anything bright. She'll go for whoever is carrying a light. But the lamp has to be lit. I wish I were brave enough.
@@ -462,6 +495,8 @@ script:
     elowen: Stay here where it is safe, keeper. Say your log over again. We will want to hear it.
   if party nib
     nib: A shy hag. Nib once knew a shy pike. It still ate his cousin.
+  scene hide isl_watch_jem
+  set isl_mattress 0
   if q.gul_q_light < 10
     quest gul_q_light 10
 
@@ -470,7 +505,7 @@ name = The Lantern Hag
 sprite = char.merrow
 face = face.folk.merrow.5
 script:
-  * The lamp room. The great lens is dark. Under the glass sits something huge and wet, hung with old net. It is holding the lighthouse lamp in its arms.
+  * The great lens is dark. In front of it sits something huge and wet, hung with old net. It is holding the lighthouse lamp in its arms.
   "The Lantern Hag": Shhh. Shhh, now. It's sleeping. I got it to sleep.
   "The Lantern Hag": It took me a month. It kept opening its eye. Round and round, all night, looking. And the ships would come to see what it was looking at. And it was always me.
   choice
@@ -482,15 +517,22 @@ script:
       "The Lantern Hag": Don't. Don't be kind to me. You're all lamps, you people. You come up here and you LOOK.
   * She stands up. She is enormous.
   battle lantern_hag noflee
+  scene prop tile.show.net 6,13 1.4
+  set isl_lamp_wait
   set isl_hag_dead
   * The hag falls apart like a wave. Then there is only water running down the stairs, and a great heap of net.
   * The lamp is on the floor, unbroken, but its wick is wet. {wren} has lit plenty of wet wicks at home.
   fx light
   run kindle_lamp
+  set isl_lamp_wait 0
+  fx flash
   * The great lens turns, and for the first time in a month the light shines out over the sea.
-  * Jem Harrow comes up the stairs. He looks at the light for a while. Then he starts to polish the brass with his sleeve.
+  scene come isl_watch_jem 7,13
+  scene face isl_watch_jem 7,12
+  * Jem Harrow looks at the light for a while. Then he starts to polish the brass with his sleeve.
   "Jem Harrow": I'll take it from here. It's my watch. It's been my watch all month, and I spent it under a mattress.
   "Jem Harrow": Take her net with you. It's the best rope I ever saw, but I don't want it in my tower.
+  scene strike tile.show.net
   give isl_hags_net
   xp 1200
   if party corwin
@@ -518,13 +560,17 @@ script:
       gul_okoro: Right. Out of my yard, all of you. Come back when the hammering stops. Prentice! PRENTICE! Heat the pitch!
       take psb_salvage_deed
       take isl_hags_net
-      time until 8
       fx dark
-      * The hammering goes on all day and all night. In the morning Okoro walks round and round the hull, looking for faults. At last she cannot find any.
-      fx light
+      * The hammering goes on all day and all night.
+      time until 8
+      set psb_ship 3
+      warp gul_town 22,25
+      scene cross gul_okoro 22,26 23,25
+      scene prop char.ship.l 26,24 2.6
+      scene face hero 26,25
+      * In the morning Okoro walks round and round the hull, looking for faults. At last she cannot find any.
       gul_okoro: There. Marginal Gains. She'll never be pretty and she'll never be fast, but she'll get you home.
       gul_okoro: And don't hit the Rock. It's lit now, so you've no excuse.
-      set psb_ship 3
       xp 600
       if party brakka
         brakka: Pegged, not nailed. Tight joints. Grain all one way. I take back what I said about planks. This is proper work!
@@ -575,9 +621,11 @@ script:
     * Somewhere in the gatehouse a ship's bell rings on its own. The boatswain takes off his hat.
     isl_gate_boatswain: That's it. That's the real one. My gran used to sing that when the boats were late. I haven't heard the low part since I was a boy.
     isl_gate_boatswain: You're sung in, and I'm the witness. The Teeth are open to you, Captain. Go straight on and up. The lads inside will fight you. It's nothing personal. She only wants to see people who can get past them.
+    scene leave isl_gate_boatswain
     set isl_sung_in
     rep flag 5
     if party nib
+      scene beside crew_nib
       nib: The lamp-person can SING! Badly! But Nib is a professional, and Nib was moved.
     if q.mq05 >= 40 and q.mq05 < 70
       quest mq05 70
@@ -626,7 +674,7 @@ script:
     * {wren} holds out the whelk shell. The Tide-Singer does not take it. She bends down, puts her ear to it, and closes her eyes.
     isl_tide_singer: Oh. There you are. There you are, old stone. We have sung without you for a year, and every song was wrong.
     * She tips the shell into the pool. Nothing seems to come out. But the humming in the cave drops, deeper and deeper, until it is whole again.
-    fx shake
+    scene shake
     * The choir sings. Their bass has not opened his mouth in a year. Now he opens it, and the low note goes through the rock and the water and everyone in the cave.
     isl_tide_singer: You asked for a verse, dry-foot. We do not give them away to everyone. But you carried the low note up out of the dark, and you have earned one. Stand there and hear it.
     take isl_low_voice
@@ -692,14 +740,18 @@ script:
 
 [script isl_teeth_bosun_scene]
 script:
-  * A long gun-deck from some old warship, with tables down the middle. The afternoon watch looks up from its dinner.
+  scene hero 33,4
+  scene face hero 30,4
+  * A long gun-deck from some old warship. The afternoon watch looks up from its dinner.
   "The Admiral's Bosun": Well, look at this. Visitors. They came up the front stair, and they're still on their feet.
   "The Admiral's Bosun": You know the rule, lads. Anybody who gets this far has to fight us before they see the Admiral. Finish your soup, then finish them.
   if party nib
     nib: Bosun Hale! It is Nib! Nib who sang at the bosun's wedding!
     "The Admiral's Bosun": You sang at my wedding and left with the spoons. Lads, get the frog first.
   battle press_ganger press_ganger corsair_gunner corsair noflee
-  * The bosun sits down heavily in the ruins of the dinner and waves at the far stair.
+  set isl_hale_beaten
+  scene fall isl_hale
+  * The bosun lies in the ruins of the dinner and waves at the stair.
   "The Admiral's Bosun": Go on up. You'll do. Tell her Hale said so. And tell her the soup was cold again. She never listens to me.
   xp 900
 
@@ -805,15 +857,17 @@ script:
 
 [script isl_vance_blades]
 script:
-  isl_vance: Clear the carpet. NOT with your boots, Dobbin. Roll it up. Thank you.
+  isl_vance: Clear the floor. Not the hat, Dobbin. The hat stays on.
   isl_vance: It's my rapier and pistol against whatever you've brought. We go on until one side can't. All of you against me, Captain. That should be about even.
   if party corwin
     corwin: All of us against one? That's not a fair duel.
     isl_vance: Sweet old knight. If it troubles you, fight me badly.
   battle admiral_vance noflee nolose
   if won
-    * The Admiral sits down on the rolled carpet with her hat over one eye. Her rapier is on the other side of the room.
+    scene fall isl_vance
+    * The Admiral's hat is over one eye. Her rapier is on the other side of the room.
     isl_vance: Oh, well done. VERY well done! Hale said you'd do. Hale's never right. I'll have to promote him.
+    scene rise isl_vance
     isl_vance: That's blades. Get your breath back. You'll need it for the next one.
     set isl_r1
     xp 1500
@@ -874,7 +928,14 @@ script:
 [script isl_vance_nerve]
 script:
   isl_vance: Nerve. Dobbin, bring the keg.
-  * The cabin boy rolls a powder keg to the middle of the floor and sets a chair on either side of it. The court has seen this before. Everyone moves back against the walls.
+  scene cross isl_court_cabin_boy 13,9 9,8
+  scene prop tile.show.keg 8,8 1.3
+  scene tile 6,8 q
+  scene tile 10,8 q
+  * The court has seen this before. Everybody finds something to do by the walls.
+  scene walk isl_court_cabin_boy 13,9
+  scene walk isl_vance 10,8
+  scene face isl_vance 8,8
   isl_vance: Forty pounds of the best gunpowder, and a slow fuse. You sit there, I sit here, and I light it. The first one to leave the chair loses. If neither of us leaves, well, we'll find out.
   if party corwin
     corwin: Lamplighter. I've followed you everywhere and never complained. Have you really thought about this?
@@ -882,10 +943,13 @@ script:
     saffi: That is a real fuse. I can see the powder. I had a third thing to say, but I am too frightened.
   if party elowen
     elowen: I will stand beside your chair. Do not argue.
-  * She lights the fuse with her cigar. It hisses. It is about as long as your forearm.
+  scene hero 6,8
+  scene face hero 8,8
+  scene prop tile.fire 8,7 0.7
+  * She has lit the fuse with her cigar. It hisses. It is about as long as your forearm.
   choice
     "(Sit still.)"
-      * {wren} sits. The Admiral smiles across the keg. The fuse is as long as a hand.
+      * The Admiral smiles across the keg. The fuse is as long as a hand.
     "(Stand up.)"
       run isl_vance_nerve_lost
       end
@@ -902,8 +966,10 @@ script:
   isl_vance: You're a lamplighter. You're watching the flame, not me. What do you see?
   choice
     "It's a wick, and I know wicks. (Sit still.)"
+      scene strike tile.fire
       * The spark reaches the keg, flickers, and goes out against a plug of wet clay.
     "I'm thinking of my father. He stood his ground. (Sit still.)"
+      scene strike tile.fire
       * The spark reaches the keg. {wren} does not move. The spark flickers, and goes out against a plug of wet clay.
     "(Stand up.)"
       run isl_vance_nerve_lost
@@ -919,13 +985,18 @@ script:
 
 [script isl_vance_nerve_lost]
 script:
-  * {wren} jumps out of the chair. The Admiral reaches over and calmly pinches out the fuse.
+  scene hero 6,10
+  scene strike tile.fire
+  * The Admiral reaches over and calmly pinches out the fuse.
   isl_vance: There. No shame in it. I told you I never lose this one. Have a drink, look at the sea, and sit down again when you're ready.
 
 [script isl_vance_nerve_cheat]
 script:
-  * Nib slips under the table. The fuse hisses for a moment longer. Then it goes out, a full hand short of the keg, and there is a faint smell of pond.
-  * The Admiral looks at the dead fuse. She looks at {wren}. She does not bother to look under the table.
+  scene beside crew_nib 7,9
+  scene strike tile.fire
+  * The fuse goes out, a full hand short of the keg, and there is a faint smell of pond.
+  scene behind crew_nib
+  * The Admiral looks at the dead fuse. She looks at {wren}. She does not bother to look behind {wren}.
   isl_vance: Hm.
   isl_vance: I'll call that your round. I'm a pirate, so I can't complain about cheating. We cheated to win the Plume in the first place.
   isl_vance: But just this once I wanted a fair game. Never mind. Come along, Captain. You've got what you came for.
@@ -949,7 +1020,10 @@ script:
   isl_vance: The Blot's Daughter was a little cutter with a patched sail, and my first command. The day they made me Admiral, she sank off the Maw in a flat calm, with nobody aboard. That was Nix collecting. But I never GAVE her to him. So the debt was never paid.
   isl_vance: My luck's been getting worse for twenty years. Four ships gone this year. And I held on to that feather and told myself it would be enough.
   * She picks up the bell and rings it once. It makes a small, bright sound. Half the court take off their hats.
-  * Then she opens the stern window and throws the bell as far as she can, out into the sea.
+  scene walk isl_vance 8,2
+  scene face isl_vance 8,0
+  * She opens the stern window and throws the bell as far as she can, out into the sea.
+  scene face isl_vance 8,5
   isl_vance: There. She's yours, Nix, you old thief. I'm giving her to you. The debt is paid.
   isl_vance: Well, Captain. The debt's gone, and I don't need a lucky feather any more. I'm not going to haggle with you after that. The Plume's yours. Come and watch me take it down.
   take isl_daughters_bell
@@ -962,11 +1036,14 @@ script:
 
 [script isl_plume_scene]
 script:
-  * The Admiral is halfway to the door, calling for her boat, when the window behind her turns orange.
   fx flash
-  * Down in the harbour, a ship is burning. Then two. The fire jumps from mast to mast along the whole fleet.
-  isl_court_mate: Fire! Fire in the harbour! Admiral, the Unpaid Debt's alight! She's burning at the bow!
-  * On the foredeck of the flagship, in front of the flames, a figure in black and white is turning cartwheels.
+  scene prop tile.fire 6,1 0.9
+  scene prop tile.fire 8,1 1
+  scene prop tile.fire 10,1 0.9
+  scene walk isl_court_mate 6,2
+  scene face isl_court_mate 6,0
+  isl_court_mate: Fire! Fire in the harbour! It's jumping from mast to mast! Admiral, the Unpaid Debt's alight!
+  isl_court_mate: There's a man on her foredeck, all in black and white. He's turning cartwheels!
   if party nib
     nib: ...Oh. He has come himself. He never comes himself.
   isl_vance: That's my SHIP! Three hundred years of my family's luck, and that motley bastard is doing handsprings on it!
@@ -979,12 +1056,15 @@ name = Mister Dele
 sprite = char.dele
 face = face.dele
 script:
-  * The foredeck of the Unpaid Debt. Everything behind you is on fire. At the bow is the figurehead, a woman with a blotted face. Around her neck, on a tarred cord, hangs one long grey feather. It is the Plume of Tides.
-  * Mister Dele is sitting on the rail beside it, swinging his legs. He is writing in the air with a quill as long as a boat-hook.
+  scene hero 8,5
+  scene face hero 8,3
+  * At the bow is the figurehead, a woman with a blotted face. One long grey feather hangs from her on a tarred cord. It is the Plume of Tides.
+  * Mister Dele is writing in the air with a quill as long as a boat-hook.
   isl_dele_deck: Insert lamplighter here. And there you are! I do love it when people do as they're told.
   isl_dele_deck: I'm not really here for you. His lordship does want the feather. But I came all this way, in a BOAT, for a frog.
   if party nib
-    * Nib comes out from behind {wren}'s legs. He is shaking, but he does not go back.
+    scene beside crew_nib
+    * Nib is shaking, but he does not go back.
     nib: Nib is here, scratchy man.
     isl_dele_deck: Stet! There's my little mistake. Do you know how long I've been looking for you? You took something of mine, frog.
     nib: You took something of Nib's first.
@@ -1014,7 +1094,8 @@ script:
       saffi: I am going to set fire to you. I am not even going to explain how.
   else
     isl_dele_deck: Where IS he? I was told he travelled with you. A small wet frog in a waistcoat. He took something out of my pocket. Before that, I erased his village. Forty houses and a bell, in the fen. I did it for a bet. Sixpence!
-    * From the boat behind you, a small voice says: "Nib remembers a place with forty lily-houses and a bell." Mister Dele claps his hands.
+    scene come crew_nib 7,11
+    "Nib": Nib remembers a place with forty lily-houses and a bell.
     isl_dele_deck: There he is! I'll do you first, lamplighter, and then him.
   isl_dele_deck: I've got a ship, a fire and an audience. Let's see what stays. Stet... stet... no.
   * He draws the quill through the air between you. It leaves a white line where there is nothing at all, no smoke and no ship.
@@ -1024,8 +1105,11 @@ script:
   * The great quill breaks. Mister Dele stares at the two halves. Then he looks at the party. For the first time since Hollowmere, he is not laughing.
   isl_dele_deck: ...Stet. Stet, stet, STET! You can stay. For now.
   isl_dele_deck: I'll see you again, frog. Third time, I'll get you.
-  * He steps backward off the rail. There is no splash. A white line hangs in the smoke for a moment, then closes.
+  scene walk isl_dele_deck 7,2
+  scene hide isl_dele_deck
+  * He has stepped backward off the rail. There is no splash. A white line hangs in the smoke for a moment, then closes.
   if party nib
+    scene beside crew_nib
     * Nib stands looking at the place for a while. Then he puts the little knife away.
     nib: He remembered it. The scratchy man remembered the heron-post. Nib did not think anybody else knew about the heron-post.
     nib: Nib hates that it was him. But now two people remember. And there is the song. So that is three.
@@ -1036,9 +1120,14 @@ script:
         nib: Here? The boat is on fire, lamp-person. ...Later. Nib will teach it later. The chorus is terrible.
       "You stood your ground."
         nib: Nib's legs forgot to jump. Nib will talk to them about it.
-  * A longboat bumps alongside. Admiral Vance climbs over the rail with her hat on fire. She puts it out against the mast and walks to the bow of her burning ship.
+  scene cross isl_vance 11,6 9,3
+  scene face isl_vance 9,2
+  * Admiral Vance has climbed over the rail with her hat on fire. She puts it out against the mast.
   isl_vance: Three hundred years.
+  set isl_plume_cut
+  scene shake
   * She cuts the cord with her rapier, and the Plume of Tides comes free. The whole ship sinks a little lower in the water.
+  scene face isl_vance 9,5
   if isl_vance_fair
     isl_vance: You got it fairly, with witnesses. That's more than any Vance could say. It's yours, Captain. Go and use it. And when the last fight comes, look out to sea. I'll bring every ship I have left.
   else

@@ -172,6 +172,9 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene fly THING 4,5 hero` (`stays`) | something goes through the air: `arrow slab light`, or an icon (`plume.leaf`) |
 | `scene put THING near`, `scene clear THING` | it lies there, in nobody's way (`brooch jar arrow`, or an icon), and is gone again |
 | `scene lights 3,4 6x2` | a light goes up from each of these tiles |
+| `scene beside NPC` (or `NPC 3,4`), `scene behind NPC` | one of the party, who are all where the leader is, steps out to a free place next to them; and back (by itself when the script ends) |
+| `scene near NPC`, `scene cross NPC 3,4 5,6` | like `come`, but to a free place by the leader (in a dungeon); on at the first place and to the second |
+| `scene prop SPRITE 3,4 1.2`, `scene strike SPRITE`, `scene tile 3,4 z` | a picture stands there, so large; gone again; another tile. All three until the map is entered anew. For good: `A = show SPRITE 1.2 on . if ..` on the map |
 | `scene look 20,4` | the page of that place is shown until the script ends |
 | `scene friends 6,8 10,8 8,9`, `scene friends in` | those who go with the leader (at most three) step out and stand there; they come back (`[npc party_corwin]` and so on) |
 | `scene come A 6,4 B 8,4` | several at once; whom the map has too, but whose `if` does not hold, stays away |
@@ -306,7 +309,8 @@ they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =
 `data/maps/homes.map` has the rooms (`[map home_<house>]`: bare floor, one door), and puts doors
 and sellers on the maps of the towns with `[more <map>]` blocks, which any file may have:
 `tiles 27,24 = rrrr` (tiles from there to the right) and `at 29,26 = warp home_brf A on + if ..`
-(a thing, written as on a map, without needing a symbol). `data/db/home.db` has the furniture
+(a thing, written as on a map, without needing a symbol). Such a block may be for a floor of a dungeon too
+(`[more qas_tomb_5]`; what is where: `inkcheck map qas_tomb_5`). `data/db/home.db` has the furniture
 (`[item]` of the kind `home` and a `[piece]` of the same id), the `[house]`s; `home_post.db` the
 shops, `[letter]`s and the books. `home_is_<tag>` and `home_win_<tag>` can be asked in a `when`.
 ### People to know well
@@ -358,6 +362,7 @@ J = prop icon.crown 0.8                   # a picture of that size, nothing to b
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 J = thing cart if !cheese_sold             # it only stands there: cart catapult seal fire, or a tile without a letter (`in.forge.door`)
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
+K = show tile.fire 1.5 on . if city_burns # a picture that stands there (`fx.smoke`: a column of it); nobody walks through
 grid:
 tttttttttttttttttt
 t....rrrr..:.....t

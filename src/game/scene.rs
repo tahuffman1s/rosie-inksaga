@@ -23,7 +23,7 @@
 //! `scene fly THING 4,5 hero [stays]`: a thing goes through the air (`arrow slab light`, or an icon).
 //! `scene put THING 4,5`, `scene clear THING`: it lies there, or no more. `scene lights 3,4 6x2`:
 //! a light goes up from each of these tiles.
-//! The rest: `scene/more.rs`.
+//! The rest: `scene/more.rs`, and (`prop strike tile beside behind near cross`) `prop.rs`.
 
 pub mod more;
 
@@ -39,7 +39,7 @@ use std::rc::Rc;
 /// The symbols of what is put on the map here.
 const SYM: u32 = 0xEB00;
 /// And of those who come in.
-const GUEST: u32 = SYM + 0x80;
+pub(crate) const GUEST: u32 = SYM + 0x80;
 /// So many beats until all of it is white, and then a few to look at it.
 const WIPE: i32 = 12;
 const HOLD: i32 = 3;
@@ -76,11 +76,15 @@ const RISE: i32 = 8;
 #[derive(Default)]
 pub(crate) struct Staged {
     /// Who is not here any more, and who lies on the ground.
-    away: BTreeSet<String>,
-    fallen: BTreeSet<String>,
+    pub away: BTreeSet<String>,
+    pub fallen: BTreeSet<String>,
     knelt: BTreeSet<String>,
+    /// Who stepped out from behind the leader (`prop.rs`).
+    pub along: BTreeSet<String>,
+    /// Which tiles are others for as long: a number that changes with them.
+    pub tiles: usize,
     /// Who came in and is not one of the map's own (or stands in for the one who is).
-    guests: BTreeSet<String>,
+    pub guests: BTreeSet<String>,
     /// The lamps are out.
     dark: bool,
     /// The view is this much out of its place.
@@ -203,7 +207,7 @@ pub fn fits(w: &[&str]) -> bool {
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
-        w => more::fits(w),
+        w => more::fits(w) || super::prop::fits(w),
     }
 }
 
@@ -212,6 +216,9 @@ impl Game {
         let what = self.absolute(what);
         let w: Vec<&str> = what.split_whitespace().collect();
         let quill = w.last() == Some(&"quill");
+        if self.prop_scene(&w) {
+            return;
+        }
         match w.as_slice() {
             w if more::fits(w) => self.scene_more(w),
             ["erase", "who", id, ..] => {
@@ -480,13 +487,14 @@ impl Game {
     }
 
     /// The one of this name who is to be seen here.
-    fn on_stage(&self, id: &str) -> Option<usize> {
+    pub(crate) fn on_stage(&self, id: &str) -> Option<usize> {
         self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e))
     }
 
     /// Somebody who is not one of the map's own stands there.
-    fn guest(&mut self, id: &str, (x, y): (i32, i32)) -> usize {
+    pub(crate) fn guest(&mut self, id: &str, (x, y): (i32, i32)) -> usize {
         self.staged.away.remove(id);
+        self.staged.fallen.remove(id);
         self.staged.guests.insert(id.to_string());
         let own = |e: &Ent| (GUEST..GUEST + 64).contains(&(e.sym as u32));
         self.map.ents.iter_mut().filter(|e| own(e) && matches!(&e.kind, EntKind::Npc(n) if n == id)).for_each(|e| e.kind = EntKind::Mark);
@@ -506,7 +514,7 @@ impl Game {
         self.staged.away.contains("hero")
     }
 
-    fn hide(&mut self, id: &str) {
+    pub(crate) fn hide(&mut self, id: &str) {
         self.staged.away.insert(id.to_string());
         self.staged.guests.remove(id);
         self.touch(Dirty::Some);
@@ -543,7 +551,7 @@ impl Game {
     }
 
     /// The way for somebody from here to there, past all who stand about.
-    fn way_of(&self, from: (i32, i32), to: (i32, i32), who: Option<usize>) -> Option<VecDeque<(i32, i32)>> {
+    pub(crate) fn way_of(&self, from: (i32, i32), to: (i32, i32), who: Option<usize>) -> Option<VecDeque<(i32, i32)>> {
         self.way_past(from, to, &[who])
     }
 
@@ -553,7 +561,7 @@ impl Game {
     }
 
     /// The doors and the edges of the page that is shown, the nearest to `from` first.
-    fn ways_out(&self, from: (i32, i32)) -> Vec<((i32, i32), usize)> {
+    pub(crate) fn ways_out(&self, from: (i32, i32)) -> Vec<((i32, i32), usize)> {
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
         let door = |x: i32, y: i32| self.map.ents.iter().any(|e| (e.x, e.y) == (x, y) && matches!(e.kind, EntKind::Warp { .. }));
         let mut out: Vec<((i32, i32), usize)> = (0..PAGE_W * PAGE_H)
@@ -567,7 +575,7 @@ impl Game {
     }
 
     /// This one of the map goes there on foot, if there is a way; else they just are there.
-    fn send_to(&mut self, i: usize, to: (i32, i32), off: bool) {
+    pub(crate) fn send_to(&mut self, i: usize, to: (i32, i32), off: bool) {
         let at = (self.map.ents[i].x, self.map.ents[i].y);
         let seen = self.seen(at.0, at.1) || self.seen(to.0, to.1);
         match self.way_of(at, to, Some(i)).filter(|w| seen && !self.auto_win && !w.is_empty()) {
@@ -660,6 +668,7 @@ impl Game {
         if self.map.theme == "mine" && self.map.dark > 0 {
             out.extend((0..self.map.w * self.map.h).filter(|i| self.map.tiles[*i as usize] == '%').map(|i| ((i % self.map.w, i / self.map.w), 1.5)));
         }
+        out.extend(self.shown_lights());
         out.extend(self.save.tiles.iter().filter(|t| t.0 == self.map.id && t.3 == '%').map(|t| ((t.1, t.2), 1.5)));
         out
     }
@@ -670,6 +679,7 @@ impl Game {
             + self.lamps_out() as usize
             + self.db.maps.get(&self.map.id).map_or(0, |m| m.out.iter().filter(|o| o.2.eval(&self.env())).count() * 1000)
             + self.staged.more.colour as usize * 100_000
+            + self.shown_lights().len() * 10_000_000
     }
 }
 
