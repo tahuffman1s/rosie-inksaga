@@ -419,7 +419,7 @@ script:
       heart tobias cool 5
     "No. I can't. I'm sorry."
       * He nods. He picks the notes up again, all the way back, round both corners. He leaves the one with the dog.
-      heart tobias cool 20
+      heart tobias cool 10
 
 
 [script hrt_tobias_wed]

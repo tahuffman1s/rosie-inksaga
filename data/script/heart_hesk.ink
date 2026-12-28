@@ -433,7 +433,7 @@ script:
       pdw_bask: No. All right.
       * He looks at the hydra. He takes the cloak off it, and puts it on, though it is wet.
       pdw_bask: It was a good hydra, though?
-      heart hesk cool 20
+      heart hesk cool 10
 
 
 [script hrt_hesk_wed]

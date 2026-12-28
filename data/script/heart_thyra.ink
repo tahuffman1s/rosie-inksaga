@@ -426,7 +426,7 @@ script:
     "No, Thyra."
       * She puts the cloth back. She does it very neatly.
       grv_advocate: Are there grounds? ...No. No, there needn't be. It was a good case. I'd have taken it for nothing.
-      heart thyra cool 20
+      heart thyra cool 10
 
 
 [script hrt_thyra_wed]

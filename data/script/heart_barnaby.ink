@@ -422,7 +422,7 @@ script:
     "No. I can't."
       * He takes the shade back and smooths it out on the slab, very flat.
       hcl_stall_fish: No. Thank you for looking in the fish. Most people wouldn't have.
-      heart barnaby cool 20
+      heart barnaby cool 10
 
 
 [script hrt_barnaby_wed]

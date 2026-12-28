@@ -22,7 +22,7 @@ panel is good at. The design leans on it:
 | Sixteen greys, crisp pixels | 16x16 pixel art at x3 and x4, a serif face for the story |
 | A slow panel | The world is shown a **page** (17x15 tiles) at a time and turns like a page at its edge; only what moves is redrawn |
 | Front light | The lamp: dims in dark places and when a scene goes dark, leaps for a moment with lightning (a setting turns it off; the reader's own level is put back on leaving) |
-| Clock | Day and night follow the real clock (inns shift it); the **real moon** swells Dusk and Leaf magic when full and Dawn when new |
+| Clock | A day of the game is 24 minutes of walking about (inns shift it; it stands still in talk, fights and menus); the **moon** goes by those days and swells Dusk and Leaf magic when full and Dawn when new |
 | Battery, sleep | Saved at every door; at a tenth of the battery the game says "the lamp is low" once and saves; sleep and wake resume |
 
 ## 2. Architecture

@@ -444,7 +444,7 @@ script:
     "No. I'm sorry."
       * He nods. He looks at the roof.
       tmr_serrak: It will keep the goats dry. They will not know what it was.
-      heart kessh cool 20
+      heart kessh cool 10
 
 
 [script hrt_kessh_wed]

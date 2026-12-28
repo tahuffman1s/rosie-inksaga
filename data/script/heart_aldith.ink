@@ -419,7 +419,7 @@ script:
       brf_smith: Right. Right you are.
       * She looks at the holes for a bit.
       brf_smith: It'd do for a colander.
-      heart aldith cool 20
+      heart aldith cool 10
 
 
 [script hrt_aldith_wed]

@@ -46,6 +46,10 @@ const SKINS: [(u8, u8); 6] = [(14, 11), (12, 9), (11, 8), (9, 6), (7, 5), (6, 4)
 const TONES: [[u8; 3]; 5] = [[1, 2, 5], [2, 4, 8], [4, 6, 10], [7, 10, 14], [10, 14, 15]];
 const CLOTHS: [[u8; 3]; 5] = [[1, 2, 5], [2, 4, 7], [4, 7, 10], [7, 10, 13], [10, 13, 15]];
 
+/// The drawn portrait of the hero, as near as the parts come to it: what is called what on
+/// the page, and where one begins who changes something.
+const DRAWN: Look = Look { skin: 0, face: 0, eyes: 1, hair: 0, tone: 1, extra: 0, wear: 0, cloth: 1 };
+
 impl Look {
     fn part(&mut self, i: usize) -> &mut u8 {
         match i {
@@ -159,7 +163,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         Some(id) if (800..816).contains(&id) => {
             let (i, up) = ((id - 800) as usize / 2, id % 2 == 1);
             let n = PARTS[i].1.len() as u8;
-            let look = m.look.get_or_insert_with(Look::default);
+            let look = m.look.get_or_insert(DRAWN);
             let p = look.part(i);
             *p = if up { (*p + 1) % n } else { (*p + n - 1) % n };
         }
@@ -244,10 +248,10 @@ pub(crate) fn paint(g: &mut Game, m: &Maker) {
         gfx::text_in(&mut g.canvas, &mut g.text, label, &gfx::SMALL, rect(x + 80, y + 8, w - 160, 24), Align::Center, Some(1));
         gfx::text_in(&mut g.canvas, &mut g.text, value, &gfx::UI_B, rect(x + 80, y + 34, w - 160, 30), Align::Center, Some(1));
     };
-    let mut l = m.look.unwrap_or_default();
+    let mut l = m.look.unwrap_or(DRAWN);
     for (i, (label, names)) in PARTS.iter().enumerate() {
         let (x, y) = (48 + (i as i32 / 4) * 372, 412 + (i as i32 % 4) * 88);
-        let value = if m.look.is_some() { names[*l.part(i) as usize % names.len()] } else { "Wren's own" };
+        let value = names[*l.part(i) as usize % names.len()];
         cell(g, x, y, 356, label, value, 800 + i as u32 * 2);
     }
     if let Some(k) = m.gift {
@@ -255,7 +259,7 @@ pub(crate) fn paint(g: &mut Game, m: &Maker) {
     }
     g.button(rect(48, 862, 220, 84), "Surprise me", 820, false, false);
     g.icon_button(rect(292, 862, 240, 84), Some("icon.check"), "Done", 823, false, false);
-    g.button(rect(556, 862, 220, 84), "Classic Wren", 821, false, m.look.is_none());
+    g.button(rect(556, 862, 220, 84), "Reset", 821, false, m.look.is_none());
     let hint = if m.gift.is_some() { "You can change your look and name later, under Party." } else { "Your friends will pretend not to notice." };
     gfx::text_in(&mut g.canvas, &mut g.text, hint, &gfx::STORY_I, rect(60, 980, W - 120, 40), Align::Center, Some(1));
 }

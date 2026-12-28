@@ -155,14 +155,13 @@ pub fn from_def(def: &MapDef) -> Map {
     for (y, row) in def.grid.iter().enumerate() {
         for (x, &ch) in row.iter().enumerate() {
             if ch.is_ascii_uppercase() || ch.is_ascii_digit() {
-                match def.ents.iter().find(|e| e.sym == ch) {
-                    Some(e) => {
-                        let nth = counts.entry(ch).or_insert(0usize);
-                        m.ents.push(Ent { sym: ch, x: x as i32, y: y as i32, kind: e.kind.clone(), cond: e.cond.clone(), nth: *nth });
-                        *nth += 1;
-                        m.tiles.push(e.under.unwrap_or(def.floor));
-                    }
-                    None => m.tiles.push(def.floor),
+                // (Several may share a place, each at its time.)
+                let mut here = def.ents.iter().filter(|e| e.sym == ch).peekable();
+                m.tiles.push(here.peek().and_then(|e| e.under).unwrap_or(def.floor));
+                if here.peek().is_some() {
+                    let nth = counts.entry(ch).or_insert(0usize);
+                    m.ents.extend(here.map(|e| Ent { sym: ch, x: x as i32, y: y as i32, kind: e.kind.clone(), cond: e.cond.clone(), nth: *nth }));
+                    *nth += 1;
                 }
             } else {
                 m.tiles.push(ch);

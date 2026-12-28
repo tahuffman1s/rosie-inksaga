@@ -150,7 +150,8 @@ struct Drawn {
 
 impl PartialEq for Drawn {
     fn eq(&self, o: &Drawn) -> bool {
-        Rc::ptr_eq(&self.spr, &o.spr) && (self.x, self.y, self.scale, self.pose, self.how, self.on) == (o.x, o.y, o.scale, o.pose, o.how, o.on)
+        // (A picture that was made anew may still be the same one.)
+        (Rc::ptr_eq(&self.spr, &o.spr) || (self.spr.w == o.spr.w && self.spr.px == o.spr.px)) && (self.x, self.y, self.scale, self.pose, self.how, self.on) == (o.x, o.y, o.scale, o.pose, o.how, o.on)
     }
 }
 

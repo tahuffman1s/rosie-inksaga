@@ -34,8 +34,8 @@ const GIFTS: i32 = 14;
 /// Topics to talk about, one a day; and things that come up in a marriage.
 const TOPICS: i32 = 5;
 const MATTERS: i32 = 3;
-/// Nobody was left waiting who was not kept waiting while the player played on (seconds).
-const WAITED: u64 = 1200;
+/// So many evenings they come and wait (a day is short, and one may be a long way off).
+pub const WAITS: i64 = 3;
 /// What one asks to marry with.
 pub const SHADE: &str = "paper_shade";
 /// So much closer two people come in a day, whatever they do.
@@ -366,34 +366,39 @@ impl Game {
 
     // ------------------------------------------------------------ where they are
 
-    /// Where the one the hero married lives: map and tile. For now the place they always
-    /// lived in. (With a house: `self.home().and(self.spouse_spot())` first.)
-    pub(crate) fn spouse_place(&self) -> Option<(String, (i32, i32))> {
-        let npc = self.save.spouse.as_ref()?;
-        self.old_home(npc)
+    /// The map on which the one the hero married lives. For now that is where they always
+    /// lived. (With a house: `self.home().map(|h| h.map)` before that.)
+    pub(crate) fn spouse_place(&self) -> Option<String> {
+        self.old_home(self.save.spouse.as_ref()?)
     }
 
-    fn old_home(&self, npc: &str) -> Option<(String, (i32, i32))> {
-        let mut out = None;
-        for m in self.db.maps.values() {
-            if let Some(e) = m.ents.iter().find(|e| matches!(&e.kind, EntKind::Npc(i) if i == npc)) {
-                let row = |r: &Vec<char>| r.iter().position(|c| *c == e.sym);
-                out = m.grid.iter().enumerate().find_map(|(y, r)| Some((m.id.clone(), (row(r)? as i32, y as i32))));
-            }
-        }
-        out
+    /// A free place for them there, once its map is loaded and the furniture stands. (With a
+    /// house: `self.spouse_spot()`.)
+    fn spouse_room(&self) -> Option<(i32, i32)> {
+        None
     }
 
-    /// The place they are at now, if it is not where the map has them.
-    fn heart_at(&self, h: &HeartDef) -> Option<(String, (i32, i32))> {
+    /// The map that has them on it from the beginning.
+    fn old_home(&self, npc: &str) -> Option<String> {
+        self.db.maps.values().find(|m| m.ents.iter().any(|e| matches!(&e.kind, EntKind::Npc(i) if i == npc))).map(|m| m.id.clone())
+    }
+
+    /// Does the spouse live somewhere else than before?
+    fn moved_in(&self) -> Option<String> {
+        self.spouse_place().filter(|p| Some(p) != self.old_home(self.save.spouse.as_deref().unwrap_or("")).as_ref())
+    }
+
+    /// The place they are at now, if it is not where the map has them (and the tile, if they
+    /// have more than one place on that map).
+    fn heart_at(&self, h: &HeartDef) -> Option<(String, Option<(i32, i32)>)> {
         if self.feast().is_some_and(|f| f.id == h.id) {
-            return Some((h.wed.0.clone(), (h.wed.1 .0 + 1, h.wed.1 .1)));
+            return Some((h.wed.0.clone(), Some((h.wed.1 .0 + 1, h.wed.1 .1))));
         }
         let s = self.save.hearts.get(&h.id)?;
         if h.busy.as_ref().is_some_and(|c| c.eval(&self.env())) {
             return None;
         }
-        let there = Some((h.haunt.0.clone(), h.haunt.1));
+        let there = Some((h.haunt.0.clone(), Some(h.haunt.1)));
         if self.out().is_some_and(|o| o.id == h.id) {
             return there;
         }
@@ -404,7 +409,7 @@ impl Game {
             return there;
         }
         if self.save.spouse.as_ref() == Some(&h.npc) {
-            return self.spouse_place().filter(|p| Some(p) != self.old_home(&h.npc).as_ref());
+            return self.moved_in().map(|m| (m, None));
         }
         None
     }
@@ -417,7 +422,7 @@ impl Game {
         }
         let Some(h) = self.heart_of(id) else { return e.sym != SYM || self.feast().is_some() };
         match self.heart_at(&h) {
-            Some((m, at)) => e.sym == SYM && m == self.map.id && at == (e.x, e.y),
+            Some((m, at)) => e.sym == SYM && m == self.map.id && at.is_none_or(|p| p == (e.x, e.y)),
             None => e.sym != SYM,
         }
     }
@@ -451,10 +456,8 @@ impl Game {
                 put.push((h.npc.clone(), h.haunt.1));
             }
         }
-        if let (Some(npc), Some((m, at))) = (self.save.spouse.clone(), self.spouse_place()) {
-            if m == self.map.id && self.old_home(&npc) != Some((m, at)) {
-                put.push((npc, at));
-            }
+        if let (Some(npc), true) = (self.save.spouse.clone(), self.moved_in().as_ref() == Some(&self.map.id)) {
+            put.extend(self.spouse_room().map(|at| (npc, at)));
         }
         if let Some(h) = self.feast().filter(|h| h.wed.0 == self.map.id) {
             let s = h.wed.1;
@@ -557,7 +560,6 @@ impl Game {
         let robbed = self.save.taken.get(&format!("wary:{npc}")).copied().unwrap_or(0);
         let wanted = self.wanted();
         let here = self.within(&h) && self.map.id == h.haunt.0;
-        let play = self.save.play_s;
         let first = !self.save.hearts.contains_key(&h.id);
         let mut s = self.save.hearts.get(&h.id).cloned().unwrap_or_default();
         // The days on which nothing had happened yet are long ago.
@@ -586,16 +588,10 @@ impl Game {
                 s.love = PARTED;
             }
             wrong = self.heart_says(&h, "lied");
-        } else if s.date > 0 && today > s.date {
-            if play > s.date_play + WAITED {
-                s.date = 0;
-                s.know -= 8;
-                wrong = self.heart_says(&h, "stood");
-            } else {
-                // Whoever was not there at all did not leave anybody waiting.
-                s.date = today;
-                s.date_play = play;
-            }
+        } else if s.date > 0 && today >= s.date + WAITS {
+            s.date = 0;
+            s.know -= 8;
+            wrong = self.heart_says(&h, "stood");
         } else if wanted > 0 && s.wanted_day + 3 <= today && s.know >= KNOWN {
             s.wanted_day = today;
             s.know -= 2;
@@ -644,7 +640,7 @@ impl Game {
                 out.push(Stmt::Say { who: npc.clone(), text });
             }
             let close = s.love == WED || (s.know >= DEAR && s.love != PARTED);
-            if close && today >= s.kind_day + if s.love == WED { 1 } else { 2 } && self.rand_free(100) < 70 {
+            if close && today >= s.kind_day + if s.love == WED { 2 } else { 3 } && self.rand_free(100) < 70 {
                 out.extend(self.heart_says(&h, "kind"));
                 out.push(Stmt::Heart(format!("{} kind", h.id)));
             }
@@ -704,7 +700,6 @@ impl Game {
         let w: Vec<&str> = what.split_whitespace().collect();
         let Some(h) = w.first().and_then(|id| self.db.hearts.get(*id).cloned()) else { return };
         let today = self.today();
-        let play = self.save.play_s;
         let num = w.get(2).and_then(|n| n.parse::<i32>().ok());
         let mut s = self.save.hearts.get(&h.id).cloned().unwrap_or_default();
         let set = |g: &mut Game, s: Heart| {
@@ -779,7 +774,6 @@ impl Game {
                     self.heart_play(&h, &d);
                 } else {
                     s.date = today;
-                    s.date_play = play;
                     set(self, s);
                     let l = self.heart_says(&h, "later");
                     self.run_in(Rc::new(l));

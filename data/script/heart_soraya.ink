@@ -451,7 +451,7 @@ script:
     "I can't, Soraya."
       * She puts the cloths back on. One, two, three.
       zah_spicer: It's a nice piece, though? You'd say it's a nice piece.
-      heart soraya cool 20
+      heart soraya cool 10
 
 
 [script hrt_soraya_wed]

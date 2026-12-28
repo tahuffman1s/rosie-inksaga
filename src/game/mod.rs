@@ -143,6 +143,7 @@ pub struct Game {
     onward: Option<(i32, i32)>,
     pub now_unix: i64,
     pub utc_offset: i32,
+    pub screen: Screen,
     pub battery: Option<u8>,
     pub dirty: Dirty,
     pub(crate) hits: Vec<(Rect, u32)>,
@@ -175,6 +176,9 @@ pub struct Game {
     /// the map by its number. Where from, since when, and how long it takes.
     slides: std::collections::HashMap<Option<usize>, ((i32, i32), u64, u64)>,
     strolled: u64,
+    cuts: std::collections::HashMap<(usize, usize), (Rc<Sprite>, Rc<Sprite>, Rc<Sprite>)>,
+    /// Thousandths of a second of the game's time that are not a second yet.
+    part: u64,
     /// When this place was entered, and when the gold was last another sum.
     arrived: u64,
     purse: (i32, u64),
@@ -232,8 +236,8 @@ pub struct Lead {
 pub(crate) struct Env<'a> {
     pub save: &'a Save,
     pub db: &'a Db,
-    pub unix: i64,
-    pub offset: i32,
+    /// The game's time, in seconds (`Game::time`).
+    pub time: i64,
     pub verso: bool,
     pub weather: sky::Weather,
     pub outdoors: bool,
@@ -247,15 +251,15 @@ impl Env<'_> {
         if let Some(h) = self.forced {
             return h;
         }
-        let t = self.unix + self.offset as i64 + self.save.clock_shift as i64 * 60;
+        let t = self.time;
         (t.rem_euclid(86_400) / 3600) as i32
     }
     pub fn minute(&self) -> i32 {
-        let t = self.unix + self.offset as i64 + self.save.clock_shift as i64 * 60;
+        let t = self.time;
         (t.rem_euclid(3600) / 60) as i32
     }
     pub fn moon(&self) -> i32 {
-        moon_phase(self.unix + self.save.clock_shift as i64 * 60)
+        moon_phase(self.time)
     }
 }
 
@@ -385,6 +389,23 @@ pub fn skill_name(id: &str) -> &'static str {
     SKILLS.iter().find(|s| s.0 == id).map_or("", |s| s.1)
 }
 
+/// How the picture gets to the panel, for the page of options (`main.rs` fills it in).
+#[derive(Clone, Debug, Default)]
+pub struct Screen {
+    /// What moves is sent in this way now: `Direct`, `Fast` or `A2`. Empty: nothing yet.
+    pub way: &'static str,
+    /// The display drives a little further what the quick modes left short.
+    pub top_up: bool,
+    /// Pictures sent since the game was opened: direct, and in another way.
+    pub direct: u32,
+    pub other: u32,
+    /// How often the panel had no room, and how often it failed.
+    pub busy: u32,
+    pub failed: u32,
+    /// Degrees, where the panel says.
+    pub warmth: Option<i32>,
+}
+
 /// How many games can be kept.
 pub const SLOTS: usize = 3;
 
@@ -482,6 +503,7 @@ impl Game {
             now_unix: 1_798_000_000,
             utc_offset: 0,
             battery: None,
+            screen: Default::default(),
             dirty: Dirty::Full,
             hits: Vec::new(),
             save_dir,
@@ -502,6 +524,8 @@ impl Game {
             asleep: false,
             slides: std::collections::HashMap::new(),
             strolled: 0,
+            cuts: Default::default(),
+            part: 0,
             arrived: 0,
             purse: (-1, 0),
             talks: 0,
@@ -532,7 +556,7 @@ impl Game {
     }
 
     pub(crate) fn env(&self) -> Env<'_> {
-        Env { save: &self.save, db: &self.db, weather: self.weather(), outdoors: self.outdoors(), forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand }
+        Env { save: &self.save, db: &self.db, weather: self.weather(), outdoors: self.outdoors(), forced: self.forced.map(|f| f.0), time: self.time(), verso: self.map.verso, battery: self.battery, rand: &self.rand }
     }
 
     pub(crate) fn touch(&mut self, d: Dirty) {
@@ -676,6 +700,7 @@ impl Game {
     pub fn load_save(&mut self) -> bool {
         let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
+        self.keep_hours();
         self.catch_up(true);
         self.dress();
         self.vm = None;
@@ -714,6 +739,7 @@ impl Game {
         self.notes.clear();
         self.save.rng = (self.now_unix as u64) | 1;
         self.rand.set(self.save.rng.wrapping_mul(31) | 1);
+        self.keep_hours();
         let db = self.db.clone();
         self.save.join(&db, "wren");
         self.mode = Mode::Field;
@@ -1115,7 +1141,7 @@ impl Game {
                 Some(s) => Some(s),
                 None => {
                     let (weather, outdoors) = (self.weather(), self.outdoors());
-                    let env = Env { save: &self.save, db: &self.db, weather, outdoors, forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand };
+                    let env = Env { save: &self.save, db: &self.db, weather, outdoors, forced: self.forced.map(|f| f.0), time: self.time(), verso: self.map.verso, battery: self.battery, rand: &self.rand };
                     self.vm.as_mut().and_then(|vm| vm.next(&env))
                 }
             };
@@ -1197,6 +1223,7 @@ impl Game {
                     if self.save.var(&key) < stage {
                         let was = self.save.var(&key);
                         self.save.set(&key, stage);
+                        self.keep_hours();
                         self.news = true;
                         if let Some(q) = db.quests.get(&id) {
                             if stage >= 100 {
@@ -2942,6 +2969,16 @@ impl Game {
         Cam::on(x0, y0, x1, y1)
     }
 
+    /// A thing without the ground behind it, made once: a picture made anew is another
+    /// picture to the stage, which then draws it again at every step.
+    fn cut(&mut self, spr: &Rc<Sprite>, ground: &Rc<Sprite>) -> Rc<Sprite> {
+        if self.cuts.len() > 300 {
+            self.cuts.clear();
+        }
+        // (The two are kept with it, so that nothing else can come to lie where they are.)
+        self.cuts.entry((Rc::as_ptr(spr) as usize, Rc::as_ptr(ground) as usize)).or_insert_with(|| (cut_out(spr, ground), spr.clone(), ground.clone())).0.clone()
+    }
+
     /// How a tile of this kind moves, if it does.
     fn tile_act(&self, ch: char, x: i32, y: i32) -> Option<Act> {
         let phase = hash(x, y) as u64 % 4000;
@@ -2950,7 +2987,8 @@ impl Game {
             '~' => Act::Water { row: y },
             '-' if !world => Act::Water { row: y },
             '"' | '*' => Act::Wind { at: (x, y), slow: false },
-            't' | 'y' if !matches!(self.map.theme.as_str(), "cave" | "mine") => Act::Wind { at: (x, y), slow: true },
+            // (Trees stand still: a wood of them, each drawn again at every step, is what made
+            // walking slow on the device.)
             'h' | 'l' => Act::Flame { phase },
             _ => return None,
         })
@@ -3020,7 +3058,8 @@ impl Game {
                 if let Some(size) = tall(ch) {
                     let size = if self.map.kind == "world" { size * 0.9 } else { size };
                     let (off, more) = self.grown(ch, mx, my);
-                    self.stand(cut_out(&spr, &ground), ((mx - ox) as f32 + 0.5 + off.0, (my - oy) as f32 + 0.86 + off.1), size * more, plain(mx, my), act, false);
+                    let cut = self.cut(&spr, &ground);
+                    self.stand(cut, ((mx - ox) as f32 + 0.5 + off.0, (my - oy) as f32 + 0.86 + off.1), size * more, plain(mx, my), act, false);
                 } else if let Some(area) = self.stage.dio.area.get(&diorama::id(mx, my)).copied() {
                     let how = Blit { invert, ..Default::default() };
                     self.stage.cast.push(Actor { blink: Some(ground), how, on: On::Ground(diorama::id(mx, my)), ..Actor::new(spr, 0, 0, 3, act, area.intersect(&self.view())) });
@@ -3198,8 +3237,13 @@ impl Game {
 
     /// The name of the place, the hour, the moon and the gold, over the view.
     pub(crate) fn paint_status(&mut self) {
+        if self.map.w == 0 {
+            // Before the first page there is no place, no hour and no purse.
+            return;
+        }
         let env = self.env();
-        let (hour, minute, moon) = (env.hour(), env.minute(), env.moon());
+        // (By tens: a figure that changed every second would wear out its dots.)
+        let (hour, minute, moon) = (env.hour(), env.minute() / 10 * 10, env.moon());
         let within = rect(0, 0, W, H);
         let name = self.map.name.clone();
         let flourish = |c: &mut Canvas, x: i32, y: i32, w: i32| {
@@ -3400,6 +3444,7 @@ impl Game {
         let style = if name.is_empty() { gfx::STORY_I } else { gfx::STORY };
         gfx::text_in(&mut self.canvas, &mut self.text, text, &style, rect(x, y, w, PANEL.h as i32 - (y - PANEL.y) - 16), Align::Left, None);
         // A mark that there is more, or that this is all.
+        let more = more || self.vm.is_some() || !self.pending.is_empty();
         let icon = if more { "icon.arrow.d" } else { "icon.check" };
         self.act(icon, PANEL.x + PANEL.w as i32 - 62, PANEL.y + PANEL.h as i32 - 50, 2, Blit::default(), if more { Act::Bob { phase: 0, every: 500 } } else { Act::Still }, PANEL);
     }
@@ -3491,6 +3536,7 @@ impl Game {
                 gfx::text_in(&mut self.canvas, &mut self.text, a, &gfx::HEAD, rect(40, 400, W - 80, 60), Align::Center, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, b, &gfx::BIG, rect(40, 500, W - 80, 200), Align::Center, Some(3));
                 self.icon("ui.emblem", W / 2 - 64, 200, 2, Act::Float { row: 28 });
+                self.tap_on();
             }
             Mode::Namer { name, .. } => self.paint_namer(name),
             Mode::Maker(m) => look::paint(self, m),
@@ -3531,6 +3577,14 @@ impl Game {
         gfx::frame(&mut self.canvas, rect(16, 16, W - 32, H - 32), 1, 0);
         gfx::frame(&mut self.canvas, rect(20, 20, W - 40, H - 40), 1, 0);
         gfx::corners(&mut self.canvas, rect(8, 8, W - 16, H - 16), knot);
+    }
+
+    /// A page with nothing on it to choose: a finger, and what it does.
+    fn tap_on(&mut self) {
+        let tw = self.text.width("Tap to continue", &gfx::STORY_I) as i32;
+        let x = (W - tw - 50) / 2;
+        self.icon("icon.tap", x, H - 128, 2, Act::Bob { phase: 0, every: 700 });
+        gfx::text_in(&mut self.canvas, &mut self.text, "Tap to continue", &gfx::STORY_I, rect(x + 50, H - 130, tw + 20, 40), Align::Left, Some(1));
     }
 
     fn paint_title(&mut self) {

@@ -123,9 +123,9 @@ A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
 | `party <hero>` | the hero is in the active party |
 | `rep.<faction> >= 10` | standing with a faction |
 | `gold >= 100`, `level >= 12` | money; the hero's level |
-| `night`, `day`, `hour >= 18` | the clock (the device's real time, shifted by rests) |
+| `night`, `day`, `hour >= 18` | the game's own clock: a day is 24 minutes of walking about (`Game::pass`) |
 | `rain`, `snowing`, `foggy`, `outdoors` | the weather, and being under the open sky |
-| `fullmoon`, `newmoon`, `moon == 4` | the real moon's phase, 0 new .. 4 full .. 7 |
+| `fullmoon`, `newmoon`, `moon == 4` | the moon's phase, by the game's days, 0 new .. 4 full .. 7 |
 | `verso` | the party is on the back of the page |
 | `heart.aldith >= 40` | how well the hero knows somebody (0 to 100). `heart.aldith.love`: 1 friends by choice, 2 going out, 3 promised, 4 married, 5 parted. `heart.aldith.before`: close in a game before this |
 | `heart.wed`, `heart.sweet` | married, going out, with anybody. Also `heart.wanted` (all fines), `heart.sword` `heart.coat` `heart.light` (what the hero wears), `heart.dish` `heart.burnt` (in the bag) |

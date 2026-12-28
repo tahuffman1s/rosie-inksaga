@@ -423,7 +423,7 @@ script:
     "No, Hazel. I'm sorry."
       * She nods, and holds quite still for a while.
       ilv_hazel: Thank you for telling me now. I will plant it out. It is a good tree. It did nothing wrong.
-      heart hazel cool 20
+      heart hazel cool 10
 
 
 [script hrt_hazel_wed]

@@ -134,9 +134,8 @@ pub struct Heart {
     pub wary: i64,
     /// Not to be asked again before this day.
     pub cool: i64,
-    /// Going out: for what day it was agreed, how long had been played then, how often, when last.
+    /// Going out: since what day they wait for it, how often, when last.
     pub date: i64,
-    pub date_play: u64,
     pub dates: i32,
     pub date_day: i64,
     pub hurt: bool,
@@ -184,7 +183,11 @@ pub struct Save {
     /// Tiles the story changed for good: map, x, y, tile.
     #[serde(default)]
     pub tiles: Vec<(String, i32, i32, char)>,
-    /// Minutes that rests have moved the game's clock from the real one.
+    /// The game's own time, in its seconds: a day of it is 24 minutes of walking about
+    /// (`Game::pass`). 0: a save from when the clock was the real one.
+    #[serde(default)]
+    pub time: i64,
+    /// Minutes that rests and the tale have moved the clock on.
     #[serde(default)]
     pub clock_shift: i32,
     #[serde(default)]
@@ -465,6 +468,7 @@ impl Save {
             look: self.look,
             blot: self.blot,
             skills: self.skills.clone(),
+            time: self.time,
             clock_shift: self.clock_shift,
             old_loves: self.old_loves.iter().cloned().chain(self.hearts.iter().filter(|h| h.1.know >= 40).map(|h| h.0.clone())).collect(),
             ..Save::default()

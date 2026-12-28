@@ -194,7 +194,6 @@ fn court(g: &mut Game, id: &str) -> i32 {
     let mut days = 0;
     for _ in 0..80 {
         day(g, 20);
-        g.save.play_s += 600;
         days += 1;
         for _ in 0..3 {
             meet(g, id);
@@ -312,12 +311,14 @@ fn it_goes_wrong_as_well() {
         g.step_script();
         read(&mut g, &mut first);
         assert!(g.save.hearts[id].date > 0, "{id}");
+        // One may be late, by a day or two.
         day(&mut g, 12);
         meet(&mut g, id);
         read(&mut g, &mut say("See you"));
-        assert!(know(&g, id) >= 60, "{id}: nobody played, nobody waited");
-        g.save.play_s += 7200;
-        day(&mut g, 12);
+        assert!(know(&g, id) >= 60 && g.save.hearts[id].date > 0, "{id}");
+        for _ in 0..WAITS {
+            day(&mut g, 12);
+        }
         let was = know(&g, id);
         meet(&mut g, id);
         let said = read(&mut g, &mut say("See you"));
@@ -470,6 +471,7 @@ fn the_places_they_go_to() {
         }
         // A stranger does not know of it. A friend finds them there, and nowhere else.
         let evening = h.haunt.2 .0 + 1;
+        assert!(h.haunt.2 .0 < h.haunt.2 .1 && h.haunt.2 .1 <= 22, "{id}: by ten everybody is at home");
         g.forced = Some((evening, sky::Weather::Clear));
         g.load_map(&h.haunt.0);
         assert!(!stands(&g).contains(&h.haunt.1), "{id}");

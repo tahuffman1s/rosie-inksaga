@@ -11,7 +11,7 @@
 
 use inksaga::game::{Dirty, Game, Input, H, W};
 use inksaga::{data, db::Db, gfx::Sprites, panel::Show};
-use rosie_app::rosie_platform::{Key, TouchPhase};
+use rosie_app::rosie_platform::{Waveform, Key, TouchPhase};
 use rosie_app::rosie_ui::widget::{parts, El, ElExt};
 use rosie_app::{run, Ctx, Flow, RosieApp, Touch};
 use std::rc::Rc;
@@ -52,7 +52,7 @@ struct App {
     beat: u64,
     touched: u64,
     started: Instant,
-    /// The minute the status line shows.
+    /// The time the clock shows, in tens of minutes.
     minute: i64,
     /// The low battery has been said once.
     warned: bool,
@@ -168,8 +168,27 @@ impl App {
                 self.flash = false;
                 self.screens = 0;
             }
-        } else if self.show.send(now, &mut display, top_up) == Flush::Failed {
-            eprintln!("inksaga: the display did not take the picture");
+        } else {
+            let direct = display.direct;
+            let sent = self.show.send(now, &mut display, top_up);
+            let s = &mut self.game.screen;
+            s.way = match (direct, quick) {
+                (true, _) => "Direct",
+                (false, Waveform::Fast) => "Fast",
+                _ => "A2",
+            };
+            s.top_up = top_up.is_some();
+            match sent {
+                Flush::Sent { .. } if direct => s.direct += 1,
+                Flush::Sent { .. } => s.other += 1,
+                Flush::Full => s.busy += 1,
+                Flush::Failed => {
+                    s.failed += 1;
+                    eprintln!("inksaga: the display did not take the picture");
+                }
+                _ => {}
+            }
+            s.warmth = cx.platform_mut().display.caps().temperature.map(|t| t as i32);
         }
     }
 
@@ -209,6 +228,7 @@ impl App {
     /// A look: the game's time goes on, and what moved is sent.
     fn go_on(&mut self, cx: &mut Ctx) -> bool {
         let now = self.now_ms();
+        self.game.pass(now.saturating_sub(self.game.now_ms));
         self.game.now_ms = now;
         self.game.asleep = now > self.touched + ASLEEP_MS;
         if self.game.wants_tick() && now >= self.beat {
@@ -219,7 +239,7 @@ impl App {
             let beat = self.game.beat_ms();
             self.beat = if now > self.beat + beat { now + beat } else { self.beat + beat };
         }
-        let minute = self.game.now_unix / 60;
+        let minute = self.game.time() / 600;
         if minute != self.minute && !self.game.lively() {
             self.minute = minute;
             self.game.paint();
