@@ -866,43 +866,80 @@ pub fn world(db: &Db, def: &WorldDef) -> Map {
     m
 }
 
+/// The ways on foot from one place, looked for step by step as they are asked for: one who
+/// taps a thing in a wall has up to four tiles to go to, and none may be reached.
+pub struct Ways<'a> {
+    map: &'a Map,
+    /// Where one cannot stand.
+    block: &'a dyn Fn(i32, i32) -> bool,
+    from: (i32, i32),
+    /// By which of the four steps each tile was come to first (0: not yet, 5: from here).
+    by: Vec<u8>,
+    /// The tiles in the order they were found in, and how many were known when each was.
+    found: Vec<((i32, i32), u32)>,
+    next: usize,
+}
+
+const STEPS: [(i32, i32); 4] = [(0, 1), (1, 0), (-1, 0), (0, -1)];
+
+impl<'a> Ways<'a> {
+    pub fn new(map: &'a Map, from: (i32, i32), block: &'a dyn Fn(i32, i32) -> bool) -> Ways<'a> {
+        let mut w = Ways { map, block, from, by: vec![0; (map.w * map.h) as usize], found: vec![(from, 0)], next: 0 };
+        if map.inside(from.0, from.1) {
+            w.by[(from.1 * map.w + from.0) as usize] = 5;
+        }
+        w
+    }
+
+    /// The shortest way to `b` (which may itself be blocked if it is the first asked for),
+    /// without the start, as steps; at most `limit` tiles are looked at.
+    pub fn to(&mut self, b: (i32, i32), limit: usize) -> Option<Vec<(i32, i32)>> {
+        if self.from == b {
+            return Some(Vec::new());
+        }
+        if !self.map.inside(b.0, b.1) {
+            return None;
+        }
+        let at = |p: (i32, i32)| (p.1 * self.map.w + p.0) as usize;
+        while self.by[at(b)] == 0 {
+            // (With more leave to look, the search goes on from here another time.)
+            if self.next >= self.found.len() || self.found.len() > limit {
+                return None;
+            }
+            let (x, y) = self.found[self.next].0;
+            self.next += 1;
+            let known = self.found.len() as u32;
+            for (k, (dx, dy)) in STEPS.into_iter().enumerate() {
+                let n = (x + dx, y + dy);
+                if self.map.inside(n.0, n.1) && self.by[at(n)] == 0 && (n == b || !(self.block)(n.0, n.1)) {
+                    self.by[at(n)] = k as u8 + 1;
+                    self.found.push((n, known));
+                }
+            }
+        }
+        // It may have been found while more was looked at than is allowed now.
+        if self.found.len() > limit && self.found.iter().find(|f| f.0 == b).is_some_and(|f| f.1 as usize > limit) {
+            return None;
+        }
+        let mut out = vec![b];
+        loop {
+            let p = out[out.len() - 1];
+            let (dx, dy) = STEPS[self.by[at(p)] as usize - 1];
+            let back = (p.0 - dx, p.1 - dy);
+            if back == self.from {
+                break;
+            }
+            out.push(back);
+        }
+        out.reverse();
+        Some(out)
+    }
+}
+
 /// The shortest way on foot from `a` to `b`, without `a`, as steps; `block` says where
 /// one cannot stand. At most `limit` tiles are looked at.
 pub fn path(m: &Map, a: (i32, i32), b: (i32, i32), block: &dyn Fn(i32, i32) -> bool, limit: usize) -> Option<Vec<(i32, i32)>> {
-    if a == b {
-        return Some(Vec::new());
-    }
-    let mut from = std::collections::HashMap::new();
-    let mut q = std::collections::VecDeque::new();
-    q.push_back(a);
-    from.insert(a, a);
-    while let Some((x, y)) = q.pop_front() {
-        if from.len() > limit {
-            return None;
-        }
-        for (dx, dy) in [(0, 1), (1, 0), (-1, 0), (0, -1)] {
-            let n = (x + dx, y + dy);
-            if from.contains_key(&n) || !m.inside(n.0, n.1) {
-                continue;
-            }
-            if n != b && block(n.0, n.1) {
-                continue;
-            }
-            from.insert(n, (x, y));
-            if n == b {
-                let mut out = vec![n];
-                let mut at = (x, y);
-                while at != a {
-                    out.push(at);
-                    at = from[&at];
-                }
-                out.reverse();
-                return Some(out);
-            }
-            q.push_back(n);
-        }
-    }
-    None
+    Ways::new(m, a, block).to(b, limit)
 }
 
 /// Every tile that can be walked to from `from` (the checker).

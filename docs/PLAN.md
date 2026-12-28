@@ -34,6 +34,7 @@ src/db.rs       typed content: heroes, spells, items, monsters, maps, world...
 src/world.rs    maps at run time; generators (dungeons, the world), paths
 src/check.rs    cross-reference and reachability checks      (inkcheck)
 src/gfx.rs      sprites as text, blitting, windows, type
+src/letters.rs  text: set once, and kept as the dots it covers
 src/state.rs    what a save file holds
 src/battle.rs   the rules of a fight (pure: no drawing)
 src/glyph.rs    reading a drawn stroke as a glyph
@@ -41,6 +42,7 @@ src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a 
 src/game/stage.rs  what moves in the picture, and how
 src/game/diorama.rs the map in perspective: ground, walls, roofs, furniture, light, haze
 src/game/turn.rs   every tile seen from its four sides
+src/game/made.rs   sprites made of others (turned, cut out, out of focus), each made once
 src/game/map.rs    the maps in the menu
 src/game/sky.rs    the time of day, lamp light and the weather
 src/game/book.rs   the books under Quests: monsters, fish, the story so far
@@ -91,6 +93,15 @@ People have three sides (`char.<id>.d` `.u` `.l`): the side and the back are mad
 `tools/art/chars.py` from the recipe of the front. Battles are fought in the place itself: `arena`
 in `src/game/fight.rs` lays out a small map of the theme's tiles, seen from lower down
 (`Cam::battle`), the party in front with their backs to us; whoever strikes lunges.
+
+**Speed.** The reader is some twelve times slower than a desk machine. What stands on a page
+(`Land`) is looked up once and drawn again only when the light changes; in the dark only where
+the lamp shines (`Stage::relay`). The panel looks only where the game says it has drawn
+(`Game::drawn_on`): whoever draws on the canvas outside of `Game::paint` and the stage calls
+`Stage::damaged`, and what changes how a tile looks belongs in the key in `Game::look`.
+`src/game/tests_perf.rs` counts the work; by hand, `cargo test --release --lib measure --
+--ignored --nocapture` tells the slowest ten of everything over all maps, and `pictures`
+(`PICTURES=<file>`) writes down what 24,000 pictures look like, to compare before and after.
 
 The quest arrow (`src/guide.rs`) needs nothing from the content: whichever person, trigger
 or rubbing has a script that sets the main quest's next stage is where to go, and the shortest

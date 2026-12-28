@@ -408,7 +408,8 @@ pub struct Db {
     pub works: BTreeMap<String, crate::work::Work>,
     /// Houses, what can stand in them, and who writes.
     pub lore: crate::game::home::Lore,
-    more: Vec<Block>,
+    /// Where it was written, the map, and what it puts there.
+    more: Vec<(String, String, Vec<(String, String)>)>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -696,7 +697,7 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
         // Blank rows inside a grid are rows of void; those before and after it are nothing.
         let first_row = rows.iter().position(|(_, r)| !r.is_empty()).unwrap_or(0);
         let last_row = rows.iter().rposition(|(_, r)| !r.is_empty()).map_or(0, |i| i + 1);
-        let rows: Vec<&(usize, String)> = rows[first_row..last_row.max(first_row)].iter().collect();
+        let rows: Vec<&(usize, &str)> = rows[first_row..last_row.max(first_row)].iter().collect();
         let w = rows.iter().map(|(_, r)| r.chars().count()).max().unwrap_or(0);
         let first = rows.first().map_or(0, |(_, r)| r.chars().count());
         for (n, row) in rows {
@@ -737,13 +738,12 @@ impl Db {
     /// Put what `[more <map>]` adds on its map: `at 29,26 = warp ...` (things), and
     /// `tiles 27,24 = rrrr` (tiles, from there to the right).
     fn add_more(&mut self, errs: &mut Vec<String>) {
-        for b in std::mem::take(&mut self.more) {
-            let at = b.at();
-            let Some(m) = self.maps.get_mut(&b.id) else {
-                errs.push(format!("{at}: no map {:?}", b.id));
+        for (at, map, props) in std::mem::take(&mut self.more) {
+            let Some(m) = self.maps.get_mut(&map) else {
+                errs.push(format!("{at}: no map {map:?}"));
                 continue;
             };
-            for (k, v) in &b.props {
+            for (k, v) in &props {
                 let spot = k.split_once(' ').and_then(|(w, xy)| Some((w, xy.split_once(',')?))).and_then(|(w, (x, y))| Some((w, x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?)));
                 let Some((what, x, y)) = spot.filter(|s| s.2 >= 0 && m.grid.get(s.2 as usize).is_some_and(|r| (0..r.len() as i32).contains(&s.1))) else {
                     errs.push(format!("{at}: {k}: `at x,y` or `tiles x,y`, on the map"));
@@ -796,10 +796,10 @@ impl Db {
 
     /// Read everything. The second value lists what is wrong with the files themselves
     /// (cross-references are [`crate::check`]'s).
-    pub fn load(files: &[(String, String)]) -> (Db, Vec<String>) {
+    pub fn load<S: AsRef<str>>(files: &[(S, S)]) -> (Db, Vec<String>) {
         let mut db = Db::default();
         let mut errs = Vec::new();
-        for (path, text) in files {
+        for (path, text) in files.iter().map(|(p, t)| (p.as_ref(), t.as_ref())) {
             if path.ends_with(".spr") {
                 continue;
             }
@@ -1013,7 +1013,7 @@ impl Db {
                 for (k, v) in &b.props {
                     if let Some(n) = k.strip_prefix("stage ") {
                         match n.trim().parse() {
-                            Ok(n) => q.stages.push((n, v.clone())),
+                            Ok(n) => q.stages.push((n, v.to_string())),
                             Err(_) => errs.push(format!("{at}: {k}: the stage must be a number")),
                         }
                     }
@@ -1083,7 +1083,7 @@ impl Db {
             "gambler" => {
                 self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });
             }
-            "more" => self.more.push(b.clone()),
+            "more" => self.more.push((b.at(), b.id.clone(), b.props.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect())),
             "piece" | "house" | "letter" | "page" => self.lore.read(b, errs),
             "heart" => {
                 self.hearts.insert(id, Rc::new(crate::game::heart::HeartDef::read(b, errs)));
@@ -1189,7 +1189,7 @@ impl Db {
                 let mut w = WorldDef { id: id.clone(), name: b.str("name", &b.id), verso: b.get("side") == Some("verso"), seed: b.int("seed", 1) as u32, like: b.get("like").map(|s| s.to_string()), ..Default::default() };
                 for (k, v) in &b.props {
                     if let Some(c) = k.strip_prefix("enc ").and_then(|c| c.chars().next()) {
-                        w.enc.insert(c, v.clone());
+                        w.enc.insert(c, v.to_string());
                     }
                 }
                 if let Some(rows) = b.raw_named("grid") {
@@ -1208,7 +1208,7 @@ impl Db {
             "theme" => {
                 let mut t = Theme { id: id.clone(), sky: b.str("sky", ""), ground: b.str("ground_bg", ""), ..Default::default() };
                 for (k, v) in &b.props {
-                    if matches!(k.as_str(), "sky" | "ground_bg") {
+                    if matches!(*k, "sky" | "ground_bg") {
                         continue;
                     }
                     match TILE_NAMES.iter().find(|(_, n)| n == k) {

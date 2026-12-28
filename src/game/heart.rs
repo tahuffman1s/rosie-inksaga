@@ -138,7 +138,7 @@ impl HeartDef {
             skill: b.str("skill", ""),
             knack: b.str("knack", ""),
             about: [about("about"), about("close"), about("sweet"), about("wedded"), about("past")],
-            says: b.props.iter().filter_map(|(k, v)| Some((k.strip_prefix("say ")?.trim().to_string(), v.clone()))).collect(),
+            says: b.props.iter().filter_map(|(k, v)| Some((k.strip_prefix("say ")?.trim().to_string(), v.to_string()))).collect(),
             scenes,
         }
     }

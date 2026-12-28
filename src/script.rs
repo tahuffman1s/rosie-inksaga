@@ -187,14 +187,14 @@ fn parse_term(t: &[String]) -> Result<Cond, String> {
     }
 }
 
-struct Line {
+struct Line<'a> {
     n: usize,
     indent: usize,
-    text: String,
+    text: &'a str,
 }
 
 /// A raw section as statements. Errors are "line N: what".
-pub fn parse(lines: &[(usize, String)]) -> Result<Block, Vec<String>> {
+pub fn parse(lines: &[(usize, &str)]) -> Result<Block, Vec<String>> {
     let mut ls = Vec::new();
     let mut errs = Vec::new();
     for (n, raw) in lines {
@@ -205,7 +205,7 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Block, Vec<String>> {
         if raw.contains('\t') {
             errs.push(format!("line {n}: a tab; indent with spaces"));
         }
-        ls.push(Line { n: *n, indent: raw.len() - t.len(), text: t.trim_end().to_string() });
+        ls.push(Line { n: *n, indent: raw.len() - t.len(), text: t.trim_end() });
     }
     let mut pos = 0;
     let indent = ls.first().map_or(0, |l| l.indent);
@@ -221,7 +221,7 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Block, Vec<String>> {
 }
 
 /// The lines under `ls[*pos - 1]` that are indented deeper than `parent`.
-fn child_block(ls: &[Line], pos: &mut usize, parent: usize, errs: &mut Vec<String>) -> Vec<Stmt> {
+fn child_block(ls: &[Line<'_>], pos: &mut usize, parent: usize, errs: &mut Vec<String>) -> Vec<Stmt> {
     match ls.get(*pos) {
         Some(l) if l.indent > parent => {
             let ind = l.indent;
@@ -231,7 +231,7 @@ fn child_block(ls: &[Line], pos: &mut usize, parent: usize, errs: &mut Vec<Strin
     }
 }
 
-fn parse_block(ls: &[Line], pos: &mut usize, indent: usize, errs: &mut Vec<String>) -> Vec<Stmt> {
+fn parse_block(ls: &[Line<'_>], pos: &mut usize, indent: usize, errs: &mut Vec<String>) -> Vec<Stmt> {
     let mut out = Vec::new();
     while let Some(l) = ls.get(*pos) {
         if l.indent < indent {
@@ -243,7 +243,7 @@ fn parse_block(ls: &[Line], pos: &mut usize, indent: usize, errs: &mut Vec<Strin
             continue;
         }
         *pos += 1;
-        let t = l.text.as_str();
+        let t = l.text;
         let (head, rest) = t.split_once(' ').map_or((t, ""), |(a, b)| (a, b.trim()));
         match head {
             "*" => out.push(Stmt::Say { who: String::new(), text: rest.to_string() }),
@@ -256,7 +256,7 @@ fn parse_block(ls: &[Line], pos: &mut usize, indent: usize, errs: &mut Vec<Strin
                 });
                 arms.push((cond, Rc::new(child_block(ls, pos, indent, errs))));
                 while let Some(nl) = ls.get(*pos).filter(|nl| nl.indent == indent) {
-                    let (h, r) = nl.text.split_once(' ').map_or((nl.text.as_str(), ""), |(a, b)| (a, b.trim()));
+                    let (h, r) = nl.text.split_once(' ').map_or((nl.text, ""), |(a, b)| (a, b.trim()));
                     if h == "elif" {
                         *pos += 1;
                         let cond = parse_cond(r).unwrap_or_else(|e| {
@@ -285,7 +285,7 @@ fn parse_block(ls: &[Line], pos: &mut usize, indent: usize, errs: &mut Vec<Strin
                         continue;
                     }
                     *pos += 1;
-                    let w = words(&ol.text);
+                    let w = words(ol.text);
                     let label = w.first().cloned().unwrap_or_default();
                     let cond = match w.get(1).map(|s| s.as_str()) {
                         Some("if") => {
@@ -562,8 +562,8 @@ mod tests {
         }
     }
 
-    fn lines(s: &str) -> Vec<(usize, String)> {
-        s.lines().enumerate().map(|(i, l)| (i + 1, l.to_string())).collect()
+    fn lines(s: &str) -> Vec<(usize, &str)> {
+        s.lines().enumerate().map(|(i, l)| (i + 1, l)).collect()
     }
 
     #[test]

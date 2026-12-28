@@ -402,7 +402,7 @@ fn there_is_somewhere_to_do_it() {
 #[test]
 fn a_script_goes_on_after_it() {
     let mut g = game(None);
-    let lines: Vec<(usize, String)> = ["craft cooking", "set after 1"].iter().enumerate().map(|(i, s)| (i + 1, s.to_string())).collect();
+    let lines = [(1, "craft cooking"), (2, "set after 1")];
     let b = crate::script::parse(&lines).unwrap_or_else(|e| panic!("{e:?}"));
     g.run(b);
     assert_eq!(g.mode_name(), "craft");

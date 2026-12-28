@@ -19,7 +19,8 @@ tusche-rosie = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282d
 tempfile = "3"
 
 [profile.release]
-opt-level = "s"
+# (Not "s": the picture is made dot by dot, and that is what the reader has to do most.)
+opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"

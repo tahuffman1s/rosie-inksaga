@@ -67,7 +67,7 @@ fn corwin_knows_that_isolde_fell() {
 fn a_scene_can_wait_for_an_hour() {
     let mut g = game(None);
     let until = |g: &mut Game, h: i32| {
-        let s = crate::script::parse(&[(1, format!("time until {h}"))]).unwrap();
+        let s = crate::script::parse(&[(1, format!("time until {h}").as_str())]).unwrap();
         g.run(s);
         assert_eq!(g.env().hour(), h);
     };

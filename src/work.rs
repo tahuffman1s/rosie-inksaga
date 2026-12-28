@@ -59,7 +59,7 @@ impl Work {
         };
         const KEYS: [&str; 22] = ["kind", "who", "where", "what", "need", "to", "thing", "named", "with", "when", "tale", "look", "sign", "title", "note", "ask", "done", "read", "found", "hello", "say", "rep"];
         for (k, _) in &b.props {
-            if !KEYS.contains(&k.as_str()) {
+            if !KEYS.contains(k) {
                 errs.push(format!("{at}: {k}: a work has no such thing"));
             }
         }
