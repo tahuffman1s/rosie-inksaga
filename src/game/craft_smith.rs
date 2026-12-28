@@ -153,6 +153,7 @@ impl Bar {
             if q > was {
                 let id = item_id(base, was + 1, enchant);
                 p.becomes(g, &id);
+                g.save.set("won", 1);
                 return Done { item: Some((id, 1)), note: "It hisses in the water. The edge is straight now, and it sits better in the hand.".into(), again: None };
             }
             let note = if q < 0 { "The new metal splits off in the water. What was there before is still sound." } else { "It hisses in the water. It is no better than it was, but no worse." };
@@ -164,6 +165,7 @@ impl Bar {
         }
         let id = item_id(&self.make, q, None);
         g.save.give(&id, 1);
+        g.save.set("won", 1);
         let note = ["It is a bit crooked, but it will hold.", "It hisses in the water and comes out straight.", "You hold it up to the light. There is not a dent in it.", "A hair laid across it falls in two."][q.clamp(0, 3) as usize];
         // (Not everything has an edge.)
         let edge = g.db.items.get(&id).is_some_and(|i| matches!(i.class.as_str(), "sword" | "knife"));
