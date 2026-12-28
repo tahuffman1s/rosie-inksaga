@@ -210,7 +210,7 @@ face = face.folk.villager_f.0
 script:
   if q.msw_ferry == 100
     if msw_ferry_opened
-      msw_nell: He went up to the grave before it was light. He's there now, I expect, telling the boy about the eels. Last night he cried on my apron for an hour. I've got my husband back.
+      msw_nell: He went up to the grave this morning before it was light, and told the boy about the eels. Last night he cried on my apron for an hour. I've got my husband back.
     else
       msw_nell: It's on the dresser, behind the good plates. He asked me this morning what the light was. I said it was a jar of glow-worms. He said "that's nice" and went off whistling. One day he'll ask again, and I'll tell him.
     end
@@ -293,6 +293,20 @@ script:
         * The dog eats the bread and licks your hand. Then it goes back to watching the white ground.
       "Leave it be."
 
+[npc msw_sylvar_buyer]
+name = Ivrel
+sprite = char.sylvar_m
+face = face.folk.sylvar_m.3
+script:
+  msw_sylvar_buyer: I have come to market. I have looked at a cheese. It has been here for six weeks, I am told, and so I have not come too near it.
+
+[npc msw_sylvar_seller]
+name = Rushlin
+sprite = char.sylvar_f
+face = face.folk.sylvar_f.1
+script:
+  msw_sylvar_seller: Moth-silk, leaf-lacquer, bowstaves. The people here keep asking me how I am. I had forgotten that they do that.
+
 [npc msw_wick]
 name = Wick
 sprite = char.villager_m
@@ -303,6 +317,7 @@ script:
   choice
     "Somebody lived there and was erased. You were their friend."
       msw_wick: ... That's a cruel thing to say. I'm going indoors. ... And I'm going to keep that key. Just in case you're right.
+      scene leave msw_wick
     "What sort of pie?"
       msw_wick: Mutton. I don't even like mutton. Somebody must have.
     "I don't know."
@@ -369,25 +384,32 @@ script:
 
 [npc msw_bear]
 name = A Very Large Bear
-sprite = char.dog
-face = face.folk.dog.3
+sprite = mon.bear
+face = face.beast.bear
 script:
-  * A huge bear is sitting in a broken hive with another hive on its head. It is humming. It looks at you in surprise.
+  * A huge bear is sitting among the hives with its nose in one of them. It is humming. It looks at you in surprise.
   if party saffi
-    saffi: That's Ursus immemor, the Forgetful Bear. It forgets everything after an hour. One: it thinks it has never eaten. Two: it will think so again tomorrow. Three: please don't make me set fire to it. It's got a hat.
+    saffi: That's Ursus immemor, the Forgetful Bear. It forgets everything after an hour. One: it thinks it has never eaten. Two: it will think so again tomorrow. Three: please don't make me set fire to it. It's got honey on its nose.
   if party brakka
     brakka: Now THAT is a bear! Look at its arms! Let me wrestle it. Go on. Best of three!
   choice
     "Lay a trail of travel bread away into the wood (3)." if has travel_bread 3
       take travel_bread 3
-      * You lay pieces of bread in a line between the trees. The bear finds the first piece. It is delighted. Then it finds the second.
-      * After ten pieces it is out of sight, still humming. With luck, it will forget the way back.
+      scene put food 27,3
+      scene put food 26,4
+      scene put food 24,4
+      * You lay pieces of bread in a line, away from the hives. The bear finds the first piece. It is delighted.
+      scene walk msw_bear 24,4
+      scene clear food
+      scene leave msw_bear
+      * It has gone after the rest of them, still humming. With luck, it will forget the way back.
       set msw_bear_fed
       quest msw_bear 20
     "Drive it off."
       battle forgetful_bear noflee nolose
       if won
-        * The bear sits down hard and looks at you. Then it lumbers off to the north. The hive is still on its head.
+        scene leave msw_bear
+        * The bear has had enough. It takes a piece of honeycomb with it.
         quest msw_bear 20
       else
         * You wake up in the bracken with a headache and honey in your hair. The bear has gone back to the hive. It does not seem to remember you.
@@ -548,6 +570,7 @@ script:
     msw_marsh: What's this? "Marsh, wid." That's me, I'm a widow. "What Bryn Alder owes her." Bryn doesn't owe me anything. Does he? There is a blank place in my account book. I thought it was the damp.
     choice
       "It's yours. It was taken while you slept. Open it."
+        scene fly light hero msw_marsh
         * Widow Marsh pulls out the stopper. The light runs up her sleeve and is gone.
         * She sits very still. Then she says a very bad word.
         msw_marsh: Three hundred gold! For four winters! And he had it taken out of my head while I SLEPT!
@@ -559,6 +582,7 @@ script:
         gold 150
         give ring_will
         xp 500
+        scene leave msw_marsh
       "Not yet. I want a word with Bryn first."
         msw_marsh: Then have it, and come back. That jar has my name on it, and I want it.
     end
@@ -597,11 +621,16 @@ script:
     choice
       "It's yours, Hob. It's the worst day of your life. I think you need it."
         * Hob Sedge laughs, but he looks unsure. He takes the jar and pulls out the stopper.
+        scene fly light hero msw_hob
         * The light goes into him. He puts the jar down on the table. He looks at the rope on the wall. He looks at the small boots by the door.
         msw_hob: Wat.
         * It is a long time before he can say anything else.
         msw_hob: I went back for the wrong one. The miller's wife was shouting, so I went to her. Wat didn't shout. He'd have been holding the rope and waiting for me, the way I taught him.
         msw_hob: And I paid a woman to take that away, so I could WHISTLE. Get out. ... No, wait. Thank you. Tell Nell... tell her to come in.
+        scene come msw_nell msw_hob
+        scene face msw_nell msw_hob
+        scene face msw_hob msw_nell
+        msw_nell: I'm in, Hob. I was at the door.
         take thw_jar_ferry
         add thw_jars_returned 1
         set msw_ferry_opened

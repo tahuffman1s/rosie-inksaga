@@ -34,10 +34,13 @@ X = chest seed_life
 Y = npc msw_hale_wife
 Z = npc msw_wick
 3 = npc msw_bear on , if q.msw_bear == 10
+L = thing cart
+1 = npc msw_sylvar_buyer if plume_leaf
+2 = npc msw_sylvar_seller if plume_leaf
 grid:
 tttttttttttttt::tttttttttttttttttt
-ttttttttttttttTTtttttttttttttttttt
-tttt,,ttttt..,::,...ttttttt,3.tttt
+tttttttttttttt::tttttttttttttttttt
+tttt,,ttttttttTTttttttttttt,3ptttt
 ttt..*..tt..V,::,......ttt..*..ttt
 tt..rrrr.....,::,..........iW..ttt
 tt..rrrr..y..,::,...y.....*a*...tt
@@ -45,7 +48,7 @@ tt..#Bv#....lG::.l.......M..,...tt
 tt...:........::...........:....tt
 t....::::::::::::::::::::::::....t
 t..y.....m..m.::..m..m.......y...t
-t.......,H....::..I..U..,.....Y..t
+t.......,H.LU.::..I..1..,.2...Y..t
 t""..J..*..f..::..f.........*..""t
 ~~~~~~~--~~~~~==~~~~~~~~~~~-~~~~~~
 ~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~~~~
@@ -57,12 +60,12 @@ t....:........::.........:.......t
 t....:::::::::::::::::::::.......t
 t..y.....OP...::......,.......y..t
 t.rrrrr...*...::.....rrrrr.......t
-t.rrrrr..*w*..::.....rrrrr..fff..t
+t.rrrrr..*w*l.::.....rrrrr..fff..t
 t.#E#v#...*.K.::.....#v#F#..fXf..t
 t..:..........::........:...f"f..t
 t..:::::::::::::::::::::::..f+f..t
 t...,.........::...%%.Z......,...t
-tt.....--R....A:..l.N.........y.tt
+tt.....--R..l.A:..l.N.........y.tt
 ttt.y..--.....::.S.......,....tttt
 tttttttttttttt::tttttttttttttttttt
 

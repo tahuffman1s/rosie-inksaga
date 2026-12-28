@@ -351,7 +351,9 @@ script:
   if !elowen_joined
     ilv_caer: So my daughter brought you up the stair. She never brings people home. She brought a wounded owl once, when she was eighty, and it bit everyone. I hope you are less trouble.
     end
-  if jars_smashed
+  if jars_smashed and !plume_leaf
+    ilv_caer: Maelis is coming home. She sent word from the Glade that she remembers me, and that I am to clear the chairs. I have a great many spoons on the chairs.
+  elif jars_smashed
     ilv_caer: My wife Maelis is home. She sits there by the window, and she is angry, and she cries. Every time Elowen comes in, she reads her arm. It is the best week I have had all year.
     ilv_caer: I am a carver. I made a hundred spoons this summer. Would you like a spoon?
   elif jars_kept
@@ -405,13 +407,20 @@ script:
         take thw_jar_verse
         add thw_jars_returned 1
         set ilv_verse_sung
-        * Ysane calls the choir. They stand in a ring with Wenna in the middle. When the jar is opened, the light spreads out and goes into all of them.
+        scene walk ilv_wenna 8,2
+        scene stand ilv_singer_a 6,2
+        scene stand ilv_singer_b 10,2
+        scene stand ilv_singer_c 8,3
+        * Ysane calls the choir in, and they stand round Wenna.
+        scene lights 6,2 5x1
+        * When the jar is opened, the light spreads out and goes into all of them.
         * Wenna turns red, and so does everyone else, a little. Then somebody starts to sing, and they all know it: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
         ilv_ysane: There. That was not so bad, shared between nine. Take this, from the choir. And if you pass through Mosswater, tell their pennywhistle player that the ninth verse is back.
         give ring_wit
         rep wardens 5
         xp 600
         quest ilv_verse 100
+        scene leave ilv_singer_a ilv_singer_b ilv_singer_c
       "It's hers. She should decide. I'll take it to her."
         ilv_ysane: Hm. Perhaps I fuss over her too much. Go on, then. She is by the wall, pretending to sweep.
     end
@@ -427,6 +436,27 @@ script:
         quest ilv_verse 10
       "I can't help with that."
         ilv_ysane: No. Well. I do not know how to help either, and I am the choir-mistress.
+
+[npc ilv_singer_a]
+name = Chorister
+sprite = char.sylvar_m
+face = face.folk.sylvar_m.1
+script:
+  * He is humming.
+
+[npc ilv_singer_b]
+name = Chorister
+sprite = char.sylvar_f
+face = face.folk.sylvar_f.2
+script:
+  * She is humming.
+
+[npc ilv_singer_c]
+name = Chorister
+sprite = char.sylvar_m
+face = face.folk.sylvar_m.4
+script:
+  * He is humming.
 
 [npc ilv_wenna]
 name = Wenna
@@ -447,6 +477,7 @@ script:
     choice
       "It's the verse, and the night you lost it. You can't have one without the other. Your choice."
         ilv_wenna: Then I want it. Give it to me quickly, please, before I think.
+        scene fly light hero ilv_wenna
         * She pulls out the stopper before she can change her mind. The light goes into her. She shuts her eyes tight and says "oh no, oh *no*," very quietly.
         * Then she opens her eyes and sings, alone and a little flat: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
         ilv_wenna: There. It is back. And I remember that night again, too. It was awful! But thank you. Please take this. It was my grandmother's, and she never forgot a word, so perhaps it is lucky.
@@ -483,6 +514,7 @@ script:
     ilv_faelar: I am Warden-Captain Faelar. If you have business with the wardens, see the Reeve first.
     end
   if q.thw_patrol == 30
+    scene put brooch 5,3
     * You put the three leaf-brooches on the captain's table. He looks at them for a while and does not touch them.
     ilv_faelar: Bren. Oriel. Hask. These are theirs. And you say they are alive.
     ilv_faelar: It is called briar-sleep. A man in my grandmother's patrol slept like that for sixty years, and then he woke and asked for his supper. I will go to the Glade tonight with stretchers and bring them home.
@@ -506,8 +538,11 @@ script:
     choice
       "Order him. Three wardens may be alive out there."
         ilv_faelar: Tamsel. Come here.
-        * The young warden comes over. He sees the jar and goes pale.
+        scene walk ilv_tamsel hero
+        scene face ilv_tamsel ilv_faelar
+        * The young warden sees the jar and goes pale.
         ilv_faelar: I need your report on the autumn watch, and I need it now. That is an order. I am sorry.
+        scene fly light ilv_faelar ilv_tamsel
         * Tamsel's hand shakes so much that the captain has to hold the jar while he opens it. The light goes into him. He stands at attention, with tears running down his face.
         ilv_tamsel: The thorn-nook, sir. North-east corner of the Weeping Glade. It was a Briar Mother. She had Bren before we saw her. Oriel told us to hold. I did not hold, sir. I ran. I heard them calling my name as far as the pool.
         ilv_faelar: Thank you, warden. You may go. ... Lamplighter, you heard him. I cannot leave the city. Will you go?
@@ -579,9 +614,12 @@ script:
     choice
       "Three wardens might still be alive. Only you know where."
         ilv_tamsel: Then I must know it. Stand back, please. I think I am going to be sick.
+        scene fly light hero ilv_tamsel
         * He opens the jar. The light goes into him. He bends over and holds on to the arms-rack with both hands, breathing hard.
         ilv_tamsel: The thorn-nook. It is at the north-east corner of the Weeping Glade. There was a Briar Mother. Oriel told us to hold, and I ran. I heard them calling my name as far as the pool.
         ilv_tamsel: I must tell the captain. No, do not come with me. I have to do this by myself.
+        scene walk ilv_tamsel ilv_faelar
+        scene face ilv_tamsel ilv_faelar
         take thw_jar_patrol
         add thw_jars_returned 1
         set thw_patrol_known
@@ -601,7 +639,9 @@ script:
   ilv_ash: I have shot forty arrows at that post this morning and hit it twice. Last year I could hit a hazelnut at sixty paces. My arm says "learned the long draw", here. So I know that I learned it, but I have forgotten *how*.
   if party elowen
     elowen: Put your feet apart. Further. You are leaning back, so lean forward a little. Now breathe out, and let go.
-    * The novice shoots. The arrow hits the middle of the post.
+    scene face ilv_ash 7,10
+    scene fly arrow ilv_ash 7,10 stays
+    * It hits the middle of the post.
     ilv_ash: ... Would you write that down for me?
     elowen: I will carve it on the post. Guests are asked not to carve, but I live here.
   elif party corwin
@@ -626,7 +666,7 @@ sprite = char.elder_f
 face = face.folk.elder_f.0
 script:
   * An old Sylvar woman sits with her sleeve rolled up to the shoulder, reading her arm aloud: "...in my three hundred and sixth year the frost took the south orchard, and I was secretly glad, because I never liked plums..."
-  ilv_rowan: Do not mind me. I am reading my life while it is still there. I start at the shoulder and go down, and each day there is a little less. A scribe sits behind me and writes it down. She thinks I cannot hear her pen.
+  ilv_rowan: Do not mind me. I am reading my life while it is still there. I start at the shoulder and go down, and each day there is a little less. A scribe comes and sits behind me and writes it down. She thinks I cannot hear her pen.
   if q.ilv_ink == 100
     ilv_rowan: She has copied all of me now, even the plums. I asked to see it. It is only bark-paper, but it is much better than nothing.
 
@@ -782,7 +822,7 @@ script:
       elif elowen_joined
         ilv_innkeeper: Ashbough's daughter has gone with a lamplighter to see the healer. People hope you can bring the others home. They do not like to say it out loud.
       else
-        ilv_innkeeper: Bracken, at the end table, says he has not paid me. I do not remember that he owes me anything. But he insists, so I take his money to keep him happy.
+        ilv_innkeeper: Bracken, who sleeps in the end bed, says he has not paid me. I do not remember that he owes me anything. But he insists, so I take his money to keep him happy.
     "Nothing, thank you."
 
 [npc ilv_korrik]

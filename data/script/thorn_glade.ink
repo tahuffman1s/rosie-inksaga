@@ -40,10 +40,14 @@ script:
       thw_yew: I do not know what her name was before she was called "Mother". She must have had one.
     thw_yew: There are two things you can do with this. You can bury it here, under a stone. Then I will say her name each evening with the others, and it will rest.
     thw_yew: Or you can open it and let the memory go free. But she is far away, and it will not find her. It will go to the nearest person it knows.
-    * A small girl in an apron is lining up empty jars across the grass. Yew looks worried, and does not look at her.
+    scene come thw_dilly 12,20
+    * A small girl in an apron has come down to the stones with an empty jar. Yew looks worried, and does not look at her.
     choice
       "Bury it. Give her a stone, and say her name."
-        * Yew digs a hole between two very old stones. He sets the jar in it with the stopper upward and presses the grass down with his hand.
+        scene walk thw_yew 9,20
+        scene face thw_yew 9,22
+        tile thw_glade 9,22 g
+        * Yew buries the jar between two very old stones, with the stopper upward, and sets a new stone over it.
         if thw_larder_rub_done
           thw_yew: Hannah Lace, midwife. She delivered sixty-one children. There, it is said. I shall say it again tomorrow.
         else
@@ -57,14 +61,17 @@ script:
         xp 700
         quest thw_hers 100
       "Open it. The child should know where she came from."
-        * Yew nods slowly and hands the jar back to you. He goes and stands behind the girl, ready to catch her.
+        scene walk thw_yew thw_dilly
+        scene face thw_yew thw_dilly
+        * Yew nods slowly and hands the jar back to you. He goes and stands by the girl, ready to catch her.
+        scene fly light hero thw_dilly
         * You pull out the stopper. The light runs low across the grass, straight to the child in the apron. It goes into her.
         * Dilly puts down the jar she was holding, very carefully.
         thw_dilly: It was white. Everything went white, one house after another. Mother Hannah was running, and she had me in her apron. She said all our names, in order. She got to sixty and had no breath left. So I said the last one. I said "Dilly". I was two.
         thw_dilly: She used to cry at night. Then a gentleman came, and she stopped. And whenever I cried she said "come to Mother". Then I wasn't crying, and I didn't know why I'd started.
         thw_dilly: I'm going to cry now. I think it's going to be a lot. Is that all right?
         thw_yew: Yes, child. That is what this place is for. Come and sit by the stones with me.
-        * Elder Yew looks back at you over the girl's head and nods. He will look after her.
+        * Elder Yew looks back at you over the girl's head and nods.
         take thw_jar_hers
         add thw_jars_returned 1
         set thw_hers_opened
@@ -213,31 +220,86 @@ script:
   else
     thw_patient_lune: Good day! Don't mind me, I'm only sitting. The healer says I haven't sat still in twenty years, and I need the practice.
 
+[npc thw_patient_sol]
+name = Sol
+sprite = char.elder_m
+face = face.folk.elder_m.1
+script:
+  if jars_smashed
+    thw_patient_sol: I had a farm. It went white from the gate to the barn, and I stood in the lane and watched. That's what I gave her.
+    thw_patient_sol: I'd like to go and look at it again. There'll be nothing there. But I'd like to go.
+  else
+    thw_patient_sol: There's a fish in there. Or a leaf. I've been watching it since breakfast.
+
+[npc thw_patient_wim]
+name = Wim
+sprite = char.villager_m
+face = face.folk.villager_m.3
+script:
+  if jars_smashed
+    thw_patient_wim: Four of us used to sing in the Hen at Brindleford. I'm the only one left. I can say all their names now. I couldn't yesterday.
+  else
+    thw_patient_wim: Sit down, there's room. We don't talk much. I had a song in my head this morning, but it's gone. Ah well.
+
 # ----------------------------------------------------------------------
 # The thorn-nook
 # ----------------------------------------------------------------------
 
 [npc thw_briar_nest]
-name = The Thorn-Nook
-sprite = char.sylvar_warden
-face = face.folk.sylvar_warden.2
+name = The Briar Mother
+sprite = mon.briar_mother
+face = face.beast.briar
 script:
-  * The briars here have grown into a small room with walls and a roof. Three Thornwardens hang in the thorns, asleep. Roots have grown round their wrists and ankles.
-  * Something moves behind them. It wears a crown of thorns. It has been keeping them here.
+  * The briars here have grown into a small room. Three Thornwardens hang in the thorns, asleep. Roots have grown round their wrists and ankles.
+  * Something with a crown of thorns stands in front of them. It has been keeping them here.
   if party elowen
     elowen: That is the autumn patrol: Bren, Oriel and Hask. They are breathing. She has not eaten them. She has PLANTED them.
     elowen: Briar Mother! They do not belong to you. Let them go.
+    scene face thw_briar_nest hero
     * The Briar Mother turns her head toward you. All the briars move with her.
   choice
     "Cut them free."
       battle briar_mother thornling thornling noflee
+      set thw_briar_done
+      scene fall thw_bren
+      scene fall thw_oriel
+      scene fall thw_hask
       * The Briar Mother falls apart into dry sticks. The thorns let go, and the three wardens slide down onto the leaves. They are still asleep, but they are safe.
       if party elowen
         elowen: It is briar-sleep. They will wake in a day, or perhaps a season. They will hear that Tamsel ran away, and also that it was Tamsel who sent for them. Oriel will be furious.
       * You take their three brooches to show the captain, and wrap the wardens in their cloaks.
       give thw_patrol_tokens
-      set thw_briar_done
       quest thw_patrol 30
       xp 700
     "Not yet. We're not ready for that."
       * You back out. The briars slowly close behind you.
+
+[npc thw_bren]
+name = Bren
+sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.1
+script:
+  if thw_briar_done
+    * Bren is asleep under a warden's cloak, and breathing.
+  else
+    * Roots have grown round this warden's wrists. The Briar Mother stands in the way.
+
+[npc thw_oriel]
+name = Oriel
+sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.0
+script:
+  if thw_briar_done
+    * Oriel is asleep under a warden's cloak, and breathing.
+  else
+    * Roots have grown round this warden's wrists. The Briar Mother stands in the way.
+
+[npc thw_hask]
+name = Hask
+sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.4
+script:
+  if thw_briar_done
+    * Hask is asleep under a warden's cloak, and breathing.
+  else
+    * Roots have grown round this warden's wrists. The Briar Mother stands in the way.

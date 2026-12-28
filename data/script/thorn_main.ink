@@ -41,6 +41,64 @@ face = face.elowen
 script:
   thw_elowen: I am here. Walk on.
 
+# Who is seen in a scene and stands on no map.
+
+[npc thw_faded_ilse]
+name = Faded Warden
+sprite = char.faded
+face = face.folk.faded.0
+script:
+  * She does not seem to see you.
+
+[npc thw_faded_warden]
+name = Faded Warden
+sprite = char.faded
+face = face.folk.faded.1
+script:
+  * He does not seem to see you.
+
+[npc thw_faded_third]
+name = Faded Warden
+sprite = char.faded
+face = face.folk.faded.2
+script:
+  * He does not seem to see you.
+
+[npc thw_stag]
+name = The Keeper of the Paths
+sprite = mon.briar_stag
+face = face.beast.stag
+script:
+  * The stag looks at you.
+
+[npc thw_dryad_a]
+name = Dryad
+sprite = mon.dryad
+face = face.beast.dryad
+script:
+  * She has bark for skin.
+
+[npc thw_dryad_b]
+name = Dryad
+sprite = mon.dryad
+face = face.beast.dryad
+script:
+  * She has bark for skin.
+
+[npc thw_gardener_a]
+name = The King's Gardener
+sprite = mon.thorn_knight
+face = face.beast.gardener
+script:
+  * It goes on cutting.
+
+[npc thw_gardener_b]
+name = The King's Gardener
+sprite = mon.thorn_knight
+face = face.beast.gardener
+script:
+  * It goes on cutting.
+
 # ----------------------------------------------------------------------
 # Mosswater: the Quire opens
 # ----------------------------------------------------------------------
@@ -51,8 +109,9 @@ script:
     title "Chapter Two" "What the Leaves Remember"
     if chapter < 2
       set chapter 2
-    * Mosswater is a hamlet of forty houses by a stream. Behind it stands the Thornwald, dark and very quiet.
-    * The market stalls on the green are empty. A loaded cart stands there with no horse. The people keep looking at the forest.
+    * Mosswater is a hamlet by a stream.
+    scene look 14,5
+    * Behind it stands the Thornwald, dark and very quiet. The market stalls are empty. A cart stands there loaded, with no horse. The people keep looking at the forest.
     if party corwin
       corwin: I've seen towns wait like this. Usually there's an army coming.
     if party saffi
@@ -67,12 +126,15 @@ script:
 
 [script msw_arrow_scene]
 script:
+  scene face hero 14,0
   if !has_writ
+    scene fly arrow 10,0 ahead stays
     * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
     "A voice in the leaves": The Thornwald is closed. Go home, humans.
     * You look for the archer, but you see only trees.
     "A voice in the leaves": We open to a royal writ, and to nothing else. Have you one? No. Then go home.
     end
+  scene fly arrow 10,0 ahead stays
   * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
   "A voice in the leaves": That is the border. Stay on your side of it.
   if party corwin
@@ -84,6 +146,8 @@ script:
       "A voice in the leaves": I did not. I hit exactly what I aimed at. Now show me what you have in your bag. Slowly.
     "Come down and say that."
       "A voice in the leaves": I am coming. Keep your hands where I can see them.
+  scene come thw_elowen near
+  scene face thw_elowen hero
   * A Sylvar woman steps out from between the trees. She is tall, in a grey cloak, with a bow in her hand. Her left sleeve is laced tight down to the wrist.
   * She takes the Royal Writ, reads it, and turns it over to check the back.
   thw_elowen: "Open every border." Your princess is very sure of herself. I am Elowen Ashbough, of the Thornwardens. I guard this border.
@@ -108,10 +172,17 @@ script:
   if party corwin
     corwin: The Archmagister called it Unwritten. Her explanation took a lot longer.
   thw_elowen: {wren}, you had better see the Reeve, while she is still well enough. Walk exactly where I walk. After the first mile, the paths here move.
+  scene clear arrow
   * She pulls the arrow out of the path, wipes it, and puts it back. She does not have many left.
-  * You follow her in under the trees. Behind you, the sounds of Mosswater stop. Ahead, glowing lantern-moths fly up and light the way.
+  scene leave thw_elowen
+  warp thw_greenway A
+  scene lights 4,3 9x3
+  * Behind you, the sounds of Mosswater stop. Lantern-moths fly up ahead of you and light the way.
   if party brakka
     brakka: Trees. More trees. Another tree behind the trees. Somebody tell me when there's a WALL!
+  scene walk thw_elowen 8,3
+  scene hero 8,6
+  fx dark
   * You walk for half a day, and some of the paths change behind you. At last the trees are as wide as houses. Elowen puts her hand on a root, and it turns into a stair.
   set thw_path_open
   quest mq02 20
@@ -126,11 +197,14 @@ script:
 script:
   if !ilv_seen
     set ilv_seen
+    if q.mq02 == 20
+      scene stand thw_elowen near
     * Ilvanwy, the Bough-City. It is built high up in nine giant heart-oaks, with bridges of woven roots between them. The houses grow out of the branches. Lantern-moths fly everywhere.
     * It is beautiful, and much too quiet. Everywhere the Sylvar stand together with their sleeves rolled up, reading their arms to each other in low voices.
     if q.mq02 == 20
       thw_elowen: The Bough-Hall is north, over two bridges, where the roof is highest. The Reeve is there most of the day. I will meet you beside her chair.
       thw_elowen: If she says something wrong, do not correct her. Please.
+      scene leave thw_elowen
     if party saffi
       saffi: They didn't build it, they grew it! The whole city! I could write three books about this place. Give me a moment, please.
     if party corwin
@@ -138,10 +212,10 @@ script:
 
 [script ilv_audience]
 script:
-  * The Bough-Hall is inside the oldest oak. At the far end sits a very old Sylvar woman. The writing on her skin goes past her shoulders and up her neck to her chin.
-  * Elowen stands on the left of the chair. On the right is a broad warden with a captain's badge. He is looking at the floor.
+  * At the far end of the hall sits a very old Sylvar woman. The writing on her skin goes up her neck to her chin. The broad warden beside her wears a captain's badge. He is looking at the floor.
   ilv_aelin: Welcome to Ilvanwy, young human. I am Aelin Thistledown, Reeve of Leaves. It is a long time since a lamplighter came to us. Come closer, so that I can read you.
-  * You step forward. She looks at your wrist and up your arm. Like Elowen, she finds nothing. She sits back in her chair.
+  scene hero 8,4
+  * She looks at your wrist and up your arm. Like Elowen, she finds nothing. She sits back in her chair.
   ilv_aelin: Nothing at all. How restful. Everyone who comes to me now has lines missing, and I have to pretend I do not see it.
   choice
     "I'm told it's a good face for lighting lamps by."
@@ -173,7 +247,8 @@ script:
     "You've said that. Reeve, you're forgetting as you speak. Who knows the way to the Root?"
       * The clerk closes his eyes. The Reeve leans forward and looks at you. For now, her eyes are quite clear.
       ilv_aelin: Ah. Am I? Thank you. Nobody else will tell me, because they are too fond of me. Ask Faelar. He knows the way. I made him swear to keep it.
-  * The captain on her right has not moved until now. He steps forward slowly.
+  scene walk ilv_faelar 9,4
+  * The captain has not moved until now.
   ilv_faelar: I am Faelar, Warden-Captain. I used to know the way. My oath is still on my arm, here: "to keep the way to the Root, and to keep it shut." But the way itself is gone.
   ilv_faelar: And my arm is not fading there. Look. The writing above it and below it is whole. Only that one line has been taken out.
   if party saffi
@@ -200,13 +275,16 @@ script:
       thw_elowen: Stay close to me. You will get used to it.
     "Can you fight?"
       thw_elowen: I have been a Thornwarden for a hundred and seventy years. Yes.
+  scene walk thw_elowen near
   join elowen
   set elowen_joined
   * Elowen Ashbough joins the party.
   thw_elowen: One thing, {wren}. When I walked behind you on the Greenway, I looked at my arm. I look at it every hour.
   thw_elowen: The writing had not faded any further. It has faded a little every day for a year, and today it stopped. I do not know what you are, but I want to stay near you.
   ilv_faelar: Before you go, come to the Warden Post, west across the bridge. I cannot tell you the way, but I can give you supplies. And I have something to ask you.
-  * You bow to the Reeve, and she nods. As you walk away, you hear her voice behind you.
+  scene hide thw_elowen
+  scene hero 8,11
+  * Behind you, you hear the Reeve's voice.
   ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us.
   quest mq02 40
   xp 300
@@ -237,6 +315,8 @@ script:
 
 [script thw_paths_faded]
 script:
+  scene stand thw_faded_ilse near
+  scene stand thw_faded_warden near
   * Two grey figures stand on the path with their bows half drawn. They were Thornwardens once. Now they are Faded: their memories are all gone, and there is no writing left on their arms.
   if party elowen
     elowen: It is the second patrol. That is Ilse, and the other is... I knew his name this morning. Ilse! It is Elowen. Lower your bow.
@@ -245,8 +325,11 @@ script:
   else
     * Their mouths move, but no sound comes out. They raise their bows.
   battle faded_warden faded_warden noflee
-  * The grey figures fade away. A warden's leaf-brooch is left lying on the path.
+  scene put brooch thw_faded_ilse
+  scene hide thw_faded_ilse thw_faded_warden
+  * They are gone. A warden's leaf-brooch is left lying on the path.
   if party elowen
+    scene clear brooch
     elowen: I will take this to the Glade and say her name there. That is how we say goodbye to our dead.
   if party corwin
     corwin: We met soldiers like that at Greywatch. You don't get used to it.
@@ -254,7 +337,10 @@ script:
 
 [script thw_paths_stag]
 script:
-  * The path splits again and again, and leads you back to your own footprints. In the middle stands a huge stag. Its antlers are two briar bushes full of white flowers. Two women made of bark stand beside it.
+  scene stand thw_stag near
+  scene stand thw_dryad_a near
+  scene stand thw_dryad_b near
+  * The path has led you back to your own footprints. A huge stag stands on it. Its antlers are two briar bushes full of white flowers. Two women made of bark stand beside it.
   if party elowen
     elowen: This is the keeper of the Paths. I had hoped it was asleep. Old one, we are wardens and friends. Let us by.
     * The stag lowers its head to charge.
@@ -264,8 +350,10 @@ script:
   if party saffi
     saffi: That's a briar stag! They attack anyone who comes too close! I've only seen a drawing, and the drawing was much smaller!
   battle briar_stag dryad dryad noflee
-  * The great stag kneels, shakes its head, and walks away into the trees. Behind it there is only one path now.
-  * Ahead the trees are thinner. You see sunlight on standing stones, and you hear someone humming.
+  scene hide thw_dryad_a thw_dryad_b
+  scene leave thw_stag
+  * The great stag shakes its head and walks away between the trees. It leaves the path to you.
+  * Somewhere ahead, someone is humming.
   xp 350
 
 # ----------------------------------------------------------------------
@@ -274,17 +362,34 @@ script:
 
 [script thw_glade_enter]
 script:
+  if thw_briar_done and q.thw_patrol < 100
+    scene fall thw_bren
+    scene fall thw_oriel
+    scene fall thw_hask
   if !thw_glade_found
     set thw_glade_found
-    * The Weeping Glade. There is a ring of old grey stones and a dark pool. The Sylvar come here to say the names of their dead aloud, so that they are not forgotten.
-    * Today nobody is saying names. A dozen people, Sylvar and human, sit on benches by the pool. They are all smiling at the water.
-    * At the north end is a cottage with a blue door and smoke in the chimney. Jars stand in the sun along its wall. In each jar there is a small light.
+    * The Weeping Glade. The Sylvar come to these stones to say the names of their dead aloud, so that they are not forgotten.
+    scene look 22,22
+    * Today nobody is saying names. Sylvar and humans sit on benches by the pool. They are all smiling at the water.
     if party elowen
       elowen: When my grandmother died, we wept here for eleven days. I had no voice left. Now look at them.
     if party brakka
       brakka: I don't like it. Everybody's happy and nobody's LOUD. That's not right!
+    scene look 12,6
+    * At the north end is a cottage. Jars stand in the sun along its wall. In each jar there is a small light.
   if q.mq02 == 40
     quest mq02 50
+  if q.mq02 == 70 and !plume_leaf and !thw_glade_after
+    set thw_glade_after
+    if jars_smashed
+      scene look 20,8
+      scene walk thw_patient_ivo thw_patient_dara
+      * In the garden, the soldier and the woman by the flowers are holding on to each other and crying.
+      scene look 22,22
+      * By the pool they call each other by name.
+    else
+      scene look 22,22
+      * By the pool, they are still smiling at the water. One of them waves.
 
 [npc thw_lacuna_home]
 name = Mother Lacuna
@@ -324,17 +429,26 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.0
 script:
   if jars_smashed
-    * The bed is neatly made. On the pillow lie a warden's leaf-brooch and a note: "Gone back to my post. I remember why I left it. I am going anyway."
+    * He sits with his face in his hands. He does not look up.
   else
-    * A Thornwarden is asleep with his boots on, smiling. His bow is under the bed, with a jar of jam on top of it.
+    * A Thornwarden is dozing on his feet, with his boots on, smiling. His bow is under the bed, with a jar of jam on top of it.
+
+[script thw_bed_note]
+script:
+  * The bed is neatly made. On the pillow lie a warden's leaf-brooch and a note: "Gone back to my post. I remember why I left it. I am going anyway."
 
 [script thw_cottage_scene]
 script:
-  * The cottage smells of bread and beeswax. There are shelves of jars on every wall. Each jar has a soft light in it and a neat label. A kettle is on the fire.
+  scene stand thw_elowen near
+  * The cottage smells of bread and beeswax. Each jar on the shelves has a soft light in it and a neat label.
+  scene face thw_lacuna_home hero
   * A stout woman turns round and wipes her hands. She wears a shawl hung with more jars, and she has a kind face. But she has no shadow. On the floor behind her, where it should be, there is a black hole.
   thw_lacuna_home: Visitors! And me all over flour. Come in, come in, wipe your feet, mind the rug. I'm Mother Lacuna. You came by the Paths, so something must be hurting you, poor lambs. Sit down. I'll pour the tea.
-  * A Sylvar woman sits in the chair by the window. She looks very like Elowen. Her sleeves are rolled up, and her whole arm is covered in writing, down to the wrist. She is watching the light on the floor.
+  scene walk thw_elowen 5,3
+  scene face thw_elowen thw_maelis
+  * A Sylvar woman is here, who looks very like Elowen. Her sleeves are rolled up, and her whole arm is covered in writing, down to the wrist. She is watching the light on the floor.
   thw_elowen: Mother.
+  scene face thw_maelis thw_elowen
   * The woman looks up and smiles politely, as if she had never seen Elowen before.
   thw_maelis: Good day! Have you come for the healer? She is very good. Something dreadful was upsetting me, I believe, and now I can't think what it was.
   thw_elowen: Mother, it is Elowen.
@@ -364,6 +478,8 @@ script:
     "You took a line off Captain Faelar, and he never asked you to. Who told you to?"
       thw_lacuna_home: Now who's been reading my labels? That one was for the gentleman. The Archivist. He has such lovely manners, and my shadow never scared him.
   thw_lacuna_home: But here I am chatting, and you're hurting too, I'm sure. Everyone is. Let me have a look at *you*. Hold still for Mother.
+  scene walk thw_lacuna_home hero
+  scene face thw_lacuna_home hero
   * She reaches out to your chest, as if to take something out of it. Her fingers close on nothing. She tries again.
   fx dark
   * Behind her, the hole on the floor moves toward you.
@@ -371,12 +487,18 @@ script:
   thw_lacuna_home: Oh.
   thw_lacuna_home: Oh, there's nothing here to take hold of. You're not empty, duck. I know what empty feels like. It's as if nobody ever wrote you at all.
   thw_lacuna_home: The Archivist will want to hear about you. He's been looking for someone like you for nine years.
+  scene face thw_elowen thw_lacuna_home
   * Elowen has her bow in her hand.
   thw_elowen: You will give me my mother's memory. Then you will give back every jar in this house. Then you will leave my wood.
   thw_lacuna_home: Not in front of my patients, you won't. I've only just got them settled. If you want a fight, come downstairs.
-  * She picks up the kettle, steps back into her own shadow, and is gone. Something clicks under the floor. In the corner, a door you took for a cupboard stands open. Behind it a stair goes down to the cellar.
+  * She steps back into her own shadow.
+  scene hide thw_lacuna_home
+  set thw_cellar_open
+  * She is gone. Something clicks under the floor, and in the corner a stair stands open. It goes down to the cellar.
   thw_maelis: Has she gone for more tea? She is so good.
   thw_elowen: {wren}. I am going down there. Please come with me.
+  scene walk thw_elowen hero
+  scene hide thw_elowen
   quest mq02 60
 
 [script thw_larder_rub]
@@ -395,7 +517,8 @@ name = Mother Lacuna
 sprite = char.lacuna
 face = face.lacuna
 script:
-  * This is the deepest room of the cellar. There are hundreds of jars here, and in each one is somebody's memory: a wedding, a drowning, a slammed door. Mother Lacuna is dusting them and humming.
+  scene stand thw_elowen near
+  * This is the deepest room of the cellar. In each of these jars is somebody's memory: a wedding, a drowning, a slammed door. Mother Lacuna is dusting them and humming.
   thw_lacuna: I knew you'd come down. The cross ones always do. Mind your elbows.
   thw_lacuna: This is the good shelf. That one's about a boy's dog. That one's a burned loaf, would you believe. She was upset about that loaf for thirty years. And that blue one is a whole war. I had to use the big jar.
   thw_lacuna: And every one of them *asked*, except the Captain, and I'm sorry about him. You should have seen their faces when it came out. They were so happy.
@@ -417,21 +540,27 @@ script:
 
 [script thw_lacuna_after]
 script:
-  * The jars on her shawl crack, one by one, and the lights fly away. Mother Lacuna sits down on a box and breathes hard. One of her shoes has come off.
+  scene kneel thw_lacuna
+  scene lights 25,26 3x1
+  * The jars on her shawl crack, one by one, and the lights fly away. Mother Lacuna is down on one knee, breathing hard. One of her shoes has come off.
   thw_lacuna: There. Now you've made me spill. The gentleman said you might come. He told me not to be brave. I never listen.
   thw_lacuna: I'll be off. It's a long walk and my feet hurt. But look at these shelves first, before you do anything. Every one of these people came to my door *crying*, and went away *happy*.
   thw_lacuna: If you break the jars, they'll get it all back at once, and you'll hear them cry. Then you'll wonder if you did the right thing. You'll wonder for years, duck.
+  scene put jar thw_lacuna
+  scene hide thw_lacuna
   * She lets herself fall backward into her shadow, and the hole closes over her. One small jar has rolled out of her shawl and lies on the floor.
+  scene clear jar
   give thw_jar_hers
   quest thw_hers 10
   * On the nearest shelf stands another jar, apart from the rest, with a different label.
   give thw_jar_way
   thw_elowen: "Faelar, Captain. The way to the Root. Not asked for." She stole this one. We can open it at once.
-  * She pulls out the stopper, and the light comes out and passes through you both. For a moment you see the way: a turning by a grey rock, a hollow under a dead oak, and a long stair down.
+  scene fly light thw_elowen hero
+  * The light comes out of it and passes through you both. For a moment you see the way: a turning by a grey rock, a hollow under a dead oak, and a long stair down.
   thw_elowen: It has gone home to Faelar. But we saw it too, so now we know the way. The Root is north-west of the city, where the old king-oak stands dead.
   take thw_jar_way
   set thw_root_known
-  * That leaves the other jars. There are hundreds, and every one is a memory that someone asked her to take. Upstairs, a dozen people are still smiling at a pool.
+  * That leaves the other jars. Every one is a memory that someone asked her to take. Upstairs, a dozen people are still smiling at a pool.
   thw_elowen: My mother's memory of me is on one of these shelves.
   thw_elowen: {wren}. I cannot decide this. I want her back too much to be fair. You have nothing in any of these jars. Tell me what to do, and I will do it. But I will never forget what you chose.
   if party corwin
@@ -455,11 +584,25 @@ script:
 [script thw_smash]
 script:
   set jars_smashed
+  set thw_bed_here
   thw_elowen: Yes. Stand back from the shelves.
-  * She walks along the rows with her arm out and sweeps the jars onto the stone floor, one shelf after another.
-  fx shake
-  * Hundreds of lights fly up through the ceiling.
-  fx flash
+  scene walk thw_elowen 24,26
+  * She walks along the rows with her arm out and sweeps the jars onto the stone floor.
+  scene shake
+  tile thw_larder_3 23,25 z
+  tile thw_larder_3 24,25 z
+  tile thw_larder_3 27,25 z
+  tile thw_larder_3 28,25 z
+  tile thw_larder_3 22,26 z
+  tile thw_larder_3 29,26 z
+  tile thw_larder_3 22,27 z
+  tile thw_larder_3 23,27 z
+  tile thw_larder_3 24,27 z
+  tile thw_larder_3 27,27 z
+  tile thw_larder_3 28,27 z
+  tile thw_larder_3 29,27 z
+  scene lights 22,25 8x3
+  * The lights fly up through the ceiling.
   * Someone in the Glade above you starts to cry. Another joins in, and then all of them.
   thw_elowen: That is my mother. The third voice. I would know it anywhere.
   thw_elowen: I have not heard her cry since I was ninety. I had forgotten how angry she sounds.
@@ -471,33 +614,47 @@ script:
   * Elowen pushes a jar back from the edge of its shelf.
   thw_elowen: You mean that my mother asked for this, and it was her choice. Even though it was me she wanted to forget.
   thw_elowen: Perhaps you are right. Do not talk to me for a while.
+  scene walk thw_elowen 24,26
   * She goes along the shelves alone and reads the labels until she finds one. She wraps the jar in her cloak and puts it in her pack. She does not show it to you.
   thw_elowen: This one comes with me. I will not open it. But I will not leave it in a cellar.
-  * She walks out and does not look back. Behind you the lights still glow in their jars.
+  scene leave thw_elowen
+  * She walks out and does not look back. The lights still glow in their jars.
   rep wardens -3
 
 [script thw_cottage_after]
 script:
   if jars_smashed
-    * The cottage is full of noise. The warden on the bed is sitting up with his face in his hands. Maelis Ashbough has got up from her chair. She is staring at her daughter.
+    scene kneel thw_patient_bed
+    scene stand thw_elowen near
+    scene walk thw_maelis 8,5
+    scene face thw_maelis thw_elowen
+    * The warden by the bed has his face in his hands. Maelis Ashbough is staring at her daughter.
     thw_maelis: Elowen. Elowen. Your arm. Show me your arm.
     thw_elowen: It is no worse, Mother. It has not got worse for nine days.
     thw_maelis: Show me!
+    scene walk thw_elowen thw_maelis
+    scene face thw_elowen thw_maelis
     * Elowen unlaces her sleeve. Her mother takes the bare arm in both hands and looks at it. She starts to cry.
     thw_maelis: I left you. I sat in that chair and I asked her to make me forget you. What kind of...
     thw_elowen: You watched for a whole year first. I know what you asked for, and I know why. Sit down. You are shaking.
     thw_maelis: I am *angry*. I am so angry. I had forgotten what it feels like.
     thw_elowen: Good. You can shout at me on the way home.
-    * Outside, by the pool, people are holding on to each other and crying. They are calling each other by name.
+    scene rise thw_patient_bed
+    scene leave thw_patient_bed
+    set thw_bed_here 0
+    * The warden has pinned something to the pillow and gone out. Outside, people are crying.
   else
-    * Upstairs, nothing has changed. The kettle has boiled dry. Maelis Ashbough looks round from the window when you come up.
+    scene stand thw_elowen near
+    * Upstairs, nothing has changed. The kettle has boiled dry. Maelis Ashbough looks round when you come up.
     thw_maelis: Oh! You startled me. Has the healer gone out? She will be back. Would you like to sit? The light is lovely just now.
     thw_elowen: No. Thank you. We cannot stay.
     thw_maelis: What a pity. You look so much like someone I... no. It's gone. Have a safe journey, dear.
-    * Elowen stops in the doorway with her back to the room.
+    scene walk thw_elowen 7,8
+    scene face thw_elowen 7,9
+    * Elowen stops at the door with her back to the room.
     thw_elowen: Goodbye.
-    * By the pool, the patients are still smiling at the water. One of them waves.
   thw_elowen: We go to the Root now, {wren}. North-west, past the city. Please, let us go quickly.
+  scene hide thw_elowen
 
 # ----------------------------------------------------------------------
 # The Hollow King's Root
@@ -527,36 +684,67 @@ script:
 
 [script thw_root_wardens]
 script:
-  * Three grey wardens stand in the passage with their backs to you, guarding an empty wall. They have no arrows left. They have been here a long time.
+  scene stand thw_faded_ilse near
+  scene stand thw_faded_warden near
+  scene stand thw_faded_third near
+  scene face thw_faded_ilse 99,0
+  scene face thw_faded_warden 99,0
+  scene face thw_faded_third 99,0
+  * Three grey wardens stand here with their backs to you, guarding an empty wall. They have no arrows left. They have been here a long time.
   if party elowen
     elowen: It is the third patrol. So they did not get lost. They forgot everything else, but they remembered their oath to guard the Root, and they came here.
     elowen: Wardens! Your watch is over. Stand down.
+    scene face thw_faded_warden hero
     * One of them turns his head. For a moment he looks like a tired soldier who has understood her. Then his face is empty again.
     elowen: They have forgotten how to stop. Then we must end it for them.
   else
+    scene face thw_faded_warden hero
     * One of them turns his head. His face is empty.
   battle faded_warden faded_warden faded_warden noflee
-  * They make no sound as they fade away. Three leaf-brooches fall to the floor.
+  scene put brooch thw_faded_ilse
+  scene put brooch thw_faded_warden
+  scene put brooch thw_faded_third
+  scene hide thw_faded_ilse thw_faded_warden thw_faded_third
+  * They make no sound as they go. Three leaf-brooches lie on the floor.
   if party corwin
     corwin: They stood guard here to the very end, and nobody came to relieve them.
   xp 400
 
 [script thw_root_knight]
 script:
-  * You come to a hall of roots where white flowers grow in the dark. The King's gardeners work here. They wear armour of living thorns and have shears for hands. A dryad with a crown looks up. She does not want you near her flowers.
+  scene stand thw_gardener_a near
+  scene stand thw_gardener_b near
+  scene stand thw_dryad_a near
+  * White flowers grow here in the dark. The King's gardeners work here. They wear armour of living thorns and have shears for hands. A dryad with a crown looks up. She does not want you near her flowers.
   if party elowen
     elowen: These are not Faded. They are only doing their work. I am sorry, but we have to get past them.
   if party saffi
     saffi: I walked AROUND the flowers! I didn't step on a single one!
   battle thorn_knight thorn_knight briar_mother noflee
-  * The thorn armour takes root where it fell and begins to grow buds. Behind the hall the stair goes further down. Warm air comes up, and it smells of rain.
+  scene put obj.bush thw_gardener_a
+  scene put obj.bush thw_gardener_b
+  scene hide thw_gardener_a thw_gardener_b
+  scene leave thw_dryad_a
+  * The thorn armour takes root where it fell. Warm air comes up from below, and it smells of rain.
   xp 600
 
 [npc thw_hollow_king]
 name = The Hollow King
-sprite = char.ghost
-face = face.folk.ghost.3
+sprite = mon.hollow_king
+face = face.beast.king
 script:
+  run thw_king_speaks
+
+[npc thw_king_asleep]
+name = The Hollow King
+sprite = mon.hollow_king.asleep
+face = face.beast.king
+script:
+  run thw_king_speaks
+
+[script thw_king_speaks]
+script:
+  scene hero 46,26
   if thw_king_done
     * The dead oak is dreaming again. High up, one green bud has opened on a branch that was bare for two thousand years.
     "The Hollow King": YOU AGAIN, LITTLE UNWRITTEN. I HAVE NOTHING MORE TO GIVE YOU. GO WHERE YOU ARE NEEDED.
@@ -568,13 +756,15 @@ script:
       "Dream well, old king."
         "The Hollow King": I DREAM OF LEAVES. THEY ARE GOOD DREAMS.
     end
-  * This is the bottom of the Root, a huge room inside the heart of the dead oak. There is a giant face in the far wall, made of wood, with a crown of broken branches. Its eyes are closed.
+  scene stand thw_elowen near
+  * This is the heart of the dead oak. A giant face looks out of the wood, with a crown of broken branches. Its eyes are closed.
   * In the middle of the crown, something small and green is shining.
+  set thw_king_awake
   * Slowly, the eyes open. Dust falls down.
   "The Hollow King": WARDEN. I KNOW YOUR STEP. BUT SOMETHING IS WRONG WITH YOU. SOMEONE HAS TAKEN WRITING FROM YOUR ARM.
   thw_elowen: It is happening to all of us, King Aur. I am Elowen Ashbough. I have brought someone for you to read.
   "The Hollow King": THEN LET ME SEE.
-  * You step forward. The great eyes turn to you. This is a king who has read every living thing in the forest for thousands of years.
+  * The great eyes turn to you. This is a king who has read every living thing in the forest for thousands of years.
   * He looks you over once. He stops. He looks you over again, slowly.
   "The Hollow King": HM.
   "The Hollow King": I HAVE READ FORTY REEVES. I READ THE FIRST MAN WHO BROUGHT AN AXE INTO MY WOOD, AND ALL HIS CHILDREN. I READ THE GODDESS YLFE HERSELF WHEN SHE HID HER FEATHER IN MY CROWN, AND SHE BLUSHED.
@@ -606,8 +796,12 @@ script:
       "The Hollow King": YOUR WORD. HM. I DO NOT KNOW YOU, AND I CANNOT READ YOU. YOU ASK ME TO TRUST YOU.
       "The Hollow King": ... VERY WELL. I WILL.
       xp 500
-  * High above you something creaks. The broken crown bends down. The small green light floats out of it like a falling leaf and lands in your open hand.
-  * It is a green feather, and it is warm. Its tip touches the dead root at your feet, and one white shoot starts to grow there.
+  scene shake
+  * High above you something creaks. The broken crown bends down.
+  scene fly plume.leaf thw_hollow_king hero
+  * It is a green feather, and it is warm.
+  scene put seed ahead
+  * Its tip touches the dead root at your feet, and one white shoot starts to grow there.
   give plume_leaf_item
   set plume_leaf
   set thw_king_done
@@ -649,3 +843,4 @@ script:
       warp ilv_city A
     "We'll walk. We'd like to see the forest."
       "The Hollow King": GOOD. I GREW IT MYSELF.
+      scene hide thw_elowen
