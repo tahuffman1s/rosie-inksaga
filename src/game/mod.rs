@@ -13,14 +13,16 @@ pub mod turn;
 mod tests;
 #[cfg(test)]
 mod tests_intro;
+#[cfg(test)]
+mod tests_lock;
 mod crime;
 mod craft;
 mod fight;
 pub mod folk;
 mod intro;
 mod jobs;
-mod lock;
-mod pocket;
+pub mod lock;
+pub mod pocket;
 pub mod sky;
 mod map;
 mod menu;
@@ -159,6 +161,9 @@ pub struct Game {
     /// the map by its number. Where from, since when, and how long it takes.
     slides: std::collections::HashMap<Option<usize>, ((i32, i32), u64, u64)>,
     strolled: u64,
+    /// When this place was entered, and when the gold was last another sum.
+    arrived: u64,
+    purse: (i32, u64),
     /// The face that speaks does so until then.
     talks: u64,
     /// The bars that were shown: whose, how full (columns) they were and are, since when.
@@ -478,6 +483,8 @@ impl Game {
             asleep: false,
             slides: std::collections::HashMap::new(),
             strolled: 0,
+            arrived: 0,
+            purse: (-1, 0),
             talks: 0,
             bars: std::collections::HashMap::new(),
             news: false,
@@ -711,9 +718,10 @@ impl Game {
         self.facing.clear();
         self.hush();
         self.save.map = id.to_string();
+        self.arrived = self.now_ms.max(1);
         // What is not drawn on the maps: a strongbox, a notice board.
-        for (what, at) in [("coffer", self.coffer()), ("board", self.board_spot())] {
-            if let Some((x, y)) = at {
+        for what in ["board", "coffer"] {
+            if let Some((x, y)) = if what == "board" { self.board_spot() } else { self.coffer() } {
                 self.map.ents.push(Ent { sym: '\u{E800}', x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
             }
         }
@@ -3002,7 +3010,8 @@ impl Game {
                     still(self, if open { "tile.chest.open" } else { "tile.chest" }, 0.95);
                 }
                 EntKind::Thing(what) => {
-                    still(self, &format!("tile.{what}"), if what == "board" { 1.3 } else { 0.95 });
+                    let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
+                    still(self, &format!("tile.{what}{open}"), if what == "board" { 1.3 } else { 0.95 });
                 }
                 EntKind::Secret(_) => {
                     still(self, "tile.secret", 0.9);
@@ -3071,7 +3080,7 @@ impl Game {
                     (_, 1..) => ("icon.arrow.d", mid(VIEW.x, VIEW.w), self.view().bottom() - 52, 3),
                     _ => ("icon.arrow.u", mid(VIEW.x, VIEW.w), VIEW.y + 200, 3),
                 };
-                self.act(icon, px, py, scale, Blit::default(), Act::Bob { phase: 0, every: 420 }, self.view());
+                self.act(icon, px, py, scale, Blit::default(), Act::Hint { every: 420 }, self.view());
             }
         }
     }
@@ -3147,14 +3156,20 @@ impl Game {
             }
         };
         let tw = (self.text.width(&name, &gfx::HEAD) as i32 + 6).min(470);
-        let s = self.sign(&format!("place {name}"), tw + 70, 66, |c, t, sprites| {
-            if let Some(f) = sprites.get("icon.flag") {
-                gfx::blit(c, f, 6, 6, 3, Blit::default());
-            }
+        let s = self.sign(&format!("place {name}"), tw + 70, 66, |c, t, _| {
             gfx::text_in(c, t, &name, &gfx::HEAD, rect(58, 6, tw + 6, 40), Align::Left, Some(1));
             flourish(c, 62, 50, tw.max(60) - 8);
         });
         self.stage.cast.push(Actor::new(s, 10, 8, 1, Act::Still, within));
+        // The flag, over a white shape of itself.
+        let rim = self.sign("flag", 60, 60, |c, _, sprites| {
+            if let Some(f) = sprites.get("icon.flag") {
+                gfx::blit(c, f, 6, 6, 3, Blit::default());
+                c.pixels.iter_mut().filter(|p| **p != 136).for_each(|p| *p = 255);
+            }
+        });
+        self.stage.cast.push(Actor::new(rim, 10, 8, 1, Act::Still, within));
+        self.icon("icon.flag", 16, 14, 3, Act::Flag { since: self.arrived });
         let time = clock(hour, minute, self.save.settings.clock24);
         let tw = self.text.width(&time, &gfx::HEAD) as i32 + 6;
         let w = tw + 74;
@@ -3172,10 +3187,13 @@ impl Game {
             gfx::text_in(c, t, &gold, &gfx::HEAD, rect(6, 4, tw + 6, 40), Align::Left, Some(1));
         });
         self.stage.cast.push(Actor::new(s, W - tw - 24, 72, 1, Act::Still, within));
-        // The coin keeps turning, on a white rim.
+        // The coin turns over when there is more in the purse, or less.
+        if self.purse.0 != self.save.gold {
+            self.purse = (self.save.gold, if self.purse.0 < 0 { 0 } else { self.now_ms.max(1) });
+        }
         let rim = self.sign("rim", 48, 48, |c, _, _| c.fill_circle(24.0, 24.0, 20.0, 255));
         self.stage.cast.push(Actor::new(rim, W - tw - 74, 72, 1, Act::Still, within));
-        self.icon("icon.coin", W - tw - 66, 80, 2, Act::Coin);
+        self.icon("icon.coin", W - tw - 66, 80, 2, Act::Coin { since: self.purse.1 });
     }
 
     /// The tab that folds the panel away, or brings it back; and folded, how the party is.
@@ -3251,7 +3269,7 @@ impl Game {
             if let Some((name, text)) = next {
                 let y = r.y + r.h as i32 / 2;
                 gfx::rule(&mut self.canvas, r.x, y + 8, r.w as i32 - 8);
-                self.icon("icon.quest", r.x + 6, y + 28, 2, Act::Bob { phase: 200, every: 900 });
+                self.icon("icon.quest", r.x + 6, y + 28, 2, Act::Hint { every: 700 });
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(r.x + 48, y + 30, r.w as i32 - 60, 28), Align::Left, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &text, &gfx::SMALL, rect(r.x + 10, y + 64, r.w as i32 - 24, 120), Align::Left, Some(5));
             }
@@ -3291,7 +3309,7 @@ impl Game {
             self.icon_button(r, Some(icon), label, id, id == 17 && self.save.sneak, false);
             if id == 11 && self.news {
                 // There is something new to read.
-                self.icon("icon.star", r.x + 6, r.y + 6, 2, Act::Bob { phase: 0, every: 400 });
+                self.icon("icon.star", r.x + 6, r.y + 6, 2, Act::Hint { every: 400 });
             }
         }
     }

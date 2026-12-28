@@ -98,9 +98,14 @@ impl Game {
     }
 
     /// `pick <level>` in a script: a lock on something that is no door. `won` is then
-    /// whether it opened. (Where the locks are built, this opens one of them.)
-    pub(crate) fn pick(&mut self, _level: i32) {
-        self.save.set("won", 1);
+    /// whether it opened.
+    pub(crate) fn pick(&mut self, level: i32) {
+        if self.auto_win {
+            self.save.set("won", 1);
+            return;
+        }
+        self.save.set("won", 0);
+        super::lock::start_door(self, level, "");
     }
 
     /// Nobody goes without a button for having missed a scene. `loaded`: a save was opened,

@@ -73,7 +73,7 @@ fn row_rect(k: usize) -> Rect {
 }
 
 /// The picture of an item.
-fn icon_of(it: &crate::db::Item) -> String {
+pub(super) fn icon_of(it: &crate::db::Item) -> String {
     if !it.icon.is_empty() {
         return if it.icon.starts_with("icon.") { it.icon.clone() } else { format!("icon.{}", it.icon) };
     }
@@ -727,7 +727,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             if items.is_empty() {
                 gfx::text_in(&mut g.canvas, &mut g.text, if m.kind == 0 { "No items yet." } else { "None of these." }, &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
             }
-            g.icon("icon.coin", 380, H - 108, 2, Act::Coin);
+            g.icon("icon.coin", 380, H - 108, 2, Act::Still);
             gfx::text_in(&mut g.canvas, &mut g.text, &g.save.gold.to_string(), &gfx::UI_B, rect(422, H - 104, 150, 30), Align::Left, Some(1));
             pager(g, page, pages);
         }
@@ -761,7 +761,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 let on = g.save.settings.guide && follow.as_ref() == Some(&q.id);
                 row_in(g, r, 470 + k as u32, &Row { icon, title: &q.name, right: kind, sub: &text, on }, 4);
                 if on {
-                    g.icon("icon.star", r.x + 14, r.y + r.h as i32 - 48, 2, Act::Bob { phase: 0, every: 700 });
+                    g.icon("icon.star", r.x + 14, r.y + r.h as i32 - 48, 2, Act::Hint { every: 700 });
                 }
             }
             if qs.is_empty() {
@@ -897,7 +897,7 @@ pub(crate) fn paint_shop(g: &mut Game, s: &ShopUi) {
         gfx::text_in(&mut g.canvas, &mut g.text, "Nothing to sell.", &gfx::STORY_I, rect(50, 180, W - 100, 40), Align::Left, Some(1));
     }
     let gold = g.save.gold.to_string();
-    g.icon("icon.coin", 326, H - 126, 2, Act::Coin);
+    g.icon("icon.coin", 326, H - 126, 2, Act::Still);
     gfx::text_in(&mut g.canvas, &mut g.text, &gold, &gfx::UI_B, rect(366, H - 122, 150, 30), Align::Left, Some(1));
     gfx::text_in(&mut g.canvas, &mut g.text, &s.note, &gfx::SMALL, rect(326, H - 88, 246, 44), Align::Left, Some(2));
     pager(g, page, pages);

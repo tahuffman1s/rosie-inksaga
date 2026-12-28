@@ -112,7 +112,7 @@ impl Game {
     /// The sheet of a thing of this map, with its id, if it is a person.
     pub(crate) fn sheet_of(&self, ent: usize) -> Option<(String, Sheet)> {
         let EntKind::Npc(id) = &self.map.ents.get(ent)?.kind else { return None };
-        Some((id.clone(), sheet(&self.db, id, self.map.level.max(1))))
+        Some((id.clone(), sheet(&self.db, id, super::lock::level_of(&self.map.id, self.map.level))))
     }
 
     /// Someone in the uniform of the place?

@@ -1,0 +1,178 @@
+# Locks and pockets (src/game/lock.rs, src/game/pocket.rs).
+#
+# [habit x]: what people do while somebody has a hand in their pocket. `who` is a sprite or a
+# group (docs/CONTENT.md, barks); the first block that fits counts, the last fits everyone.
+#   busy    they look elsewhere     idle   they might       quiet   they felt something
+#   look    they turn their head    caught what they shout  gone    later, when it is gone
+# {n} is their name.
+#
+# [coffer x]: what else lies in the strongbox of such a person, besides gold.
+
+[habit child]
+who = child
+busy = {n} is telling you about a beetle.
+busy = {n} is showing you a loose tooth.
+busy = {n} is learning to whistle. It's mostly spit.
+busy = {n} is standing on one leg and counting.
+busy = {n} asks if you've ever seen a bear, and doesn't wait for an answer.
+idle = {n} pulls at a thread.
+idle = {n} looks at your boots.
+quiet = {n} wants to know what you're doing.
+quiet = {n} has stopped counting.
+look = {n} looks up at you.
+caught = That's mine.
+caught = Give it back!
+gone = {n} feels in one pocket, then in the other.
+gone = {n} is looking all over the floor.
+
+[habit guard]
+who = guard
+busy = {n} is telling the one about the goat in the chapel.
+busy = {n} tugs at a strap that won't sit right.
+busy = {n} rubs one knee and swears at it.
+busy = {n} yawns without covering it.
+busy = {n} is working out how many hours are left till supper.
+idle = {n} rocks from heel to toe.
+idle = {n} taps the spear on the floor.
+quiet = {n} stops in the middle of the story.
+quiet = The strap creaks. {n} is standing very still.
+look = {n} looks down at you.
+caught = Hand out of there. Now!
+caught = You picked the wrong pocket, friend.
+
+[habit noble]
+who = noble
+busy = {n} is explaining the family tree. It goes back a long way.
+busy = {n} finds a hair on one sleeve and is upset about it.
+busy = {n} is telling you what the curtains cost.
+busy = {n} laughs. It was {n}'s own joke.
+idle = {n} looks past you for somebody better.
+idle = {n} sighs.
+quiet = {n} stops talking.
+quiet = {n} frowns at nothing.
+look = {n} turns to see how close you are.
+caught = Thief! Somebody fetch the guard!
+caught = Take your hand off me at once!
+
+[habit trade]
+who = merchant innkeeper smith
+busy = {n} is adding up a bill and moving both lips.
+busy = {n} is telling you what flour used to cost.
+busy = {n} wipes the same spot three times.
+busy = {n} shouts something into the back room.
+busy = {n} loses count and starts again from one.
+idle = {n} glances at the door.
+idle = {n} rolls up a sleeve.
+quiet = {n} has stopped counting.
+quiet = {n} puts the cloth down.
+look = {n} looks round at you.
+caught = That's my purse you've got there!
+caught = Oi! Out of there!
+
+[habit learned]
+who = learned
+busy = {n} reads a line aloud, then reads it again.
+busy = {n} is hunting for a pair of glasses and wearing them.
+busy = {n} is telling you about a very long footnote.
+busy = {n} licks a thumb and turns a page.
+idle = {n} blinks at the ceiling.
+idle = {n} mumbles a date.
+quiet = {n} keeps one finger on the line and listens.
+quiet = {n} closes the book.
+look = {n} looks at you over the page.
+caught = Is that my pocket? That is my pocket!
+caught = What on earth are you doing?
+
+[habit holy]
+who = holy
+busy = {n} is praying with both eyes shut.
+busy = {n} hums a hymn and skips the hard part.
+busy = {n} is telling you about the leak in the roof.
+busy = {n} picks wax off one sleeve.
+idle = {n} smiles at you.
+idle = {n} straightens a candle.
+quiet = The humming stops.
+quiet = {n} opens one eye.
+look = {n} looks at your hand.
+caught = You only had to ask.
+caught = That's for the poor box!
+
+[habit rogue]
+who = rogue
+busy = {n} is telling you how to cheat at dice.
+busy = {n} bites a coin and studies it.
+busy = {n} picks one tooth with a knife.
+busy = {n} is watching somebody else's purse.
+idle = {n} grins at you.
+idle = {n} scratches a tattoo.
+quiet = {n} stops chewing.
+quiet = {n} is still grinning, but has stopped moving.
+look = {n} looks straight at you.
+caught = I did that for a living, you know.
+caught = Too slow. Give it here!
+
+[habit elder]
+who = elder
+busy = {n} is telling you about a very cold winter.
+busy = {n} hums something and gets the tune wrong.
+busy = {n} nods off for a moment.
+busy = {n} calls you by somebody else's name and talks on.
+busy = {n} is trying to remember who had the farm before.
+idle = {n} sucks a tooth.
+idle = {n} pulls the shawl closer.
+quiet = {n} has lost the thread and is thinking.
+quiet = The humming stops.
+look = {n} squints at you.
+caught = I'm old. I'm not dead!
+caught = What are you after in there?
+
+[habit folk]
+who = all
+busy = {n} is telling you about a cousin's bad leg.
+busy = {n} hums something and gets the tune wrong.
+busy = {n} scratches one ear for a long time.
+busy = {n} yawns with both eyes shut.
+busy = {n} is shaking a stone out of one shoe.
+idle = {n} shifts from one foot to the other.
+idle = {n} looks at the window.
+quiet = {n} stops halfway through a word.
+quiet = {n} has gone quiet.
+look = {n} looks round at you.
+caught = That's my pocket!
+caught = Hey! What are you doing?
+
+[coffer smith]
+who = smith dvarrin
+items = silver_ingot rune_chip ember_coal slag_chunk ember_ward ring_might gemstone
+
+[coffer trade]
+who = merchant innkeeper
+items = old_coin wax_seal gemstone tincture smoke_bomb lucky_coin silver_ingot
+
+[coffer noble]
+who = noble
+items = gemstone wax_seal gold_ingot silver_ingot ring_wit ring_guard phoenix_quill
+
+[coffer learned]
+who = learned
+items = ink_vial ink_flask vellum_scrap wax_seal clear_lens ring_will mirror_shard
+
+[coffer holy]
+who = holy
+items = wisp_wick ashen_bead well_water dawn_ward phoenix_quill silver_ingot
+
+[coffer rogue]
+who = rogue
+items = lockpick stolen_purse smoke_bomb gemstone old_coin boots_swift
+
+[coffer guard]
+who = guard
+items = tincture wax_seal faded_badge ring_guard old_coin salve
+
+[coffer ghost]
+who = ghost
+items = grave_gilt faded_badge mirror_shard gemstone old_coin
+
+[coffer folk]
+who = all
+items = old_coin straw_button strong_tea travel_bread sea_glass gemstone lucky_coin

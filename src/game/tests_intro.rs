@@ -31,6 +31,13 @@ fn read(g: &mut Game, mut picks: usize, percent: i32) -> (Vec<usize>, String) {
                     assert!(tap(g, 100));
                 }
             }
+            "lock" => {
+                // A pin is pushed, and set while it is at the top.
+                assert!(tap(g, 741));
+                let Mode::Lock(l) = &g.mode else { panic!() };
+                g.now_ms += l.state().3.expect("it moves").rise + 20;
+                assert!(tap(g, 742));
+            }
             "field" => return (asked, all),
             // The other small games are the business of others.
             _ => {

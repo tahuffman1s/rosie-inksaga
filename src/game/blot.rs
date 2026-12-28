@@ -311,7 +311,7 @@ pub(crate) fn paint(g: &mut Game, b: &Blot) {
     g.page_edge_of(3);
     gfx::text_in(&mut g.canvas, &mut g.text, "Blot", &gfx::HEAD, rect(54, 40, 300, 44), Align::Left, Some(1));
     let gold = g.save.gold.to_string();
-    g.icon("icon.coin", W - 230, 44, 2, Act::Coin);
+    g.icon("icon.coin", W - 230, 44, 2, Act::Still);
     gfx::text_in(&mut g.canvas, &mut g.text, &gold, &gfx::UI_B, rect(W - 190, 48, 130, 30), Align::Left, Some(1));
     gfx::rule(&mut g.canvas, 36, 92, W - 72);
     // The one across the table.

@@ -506,3 +506,33 @@ fn the_panel_folds_away() {
     g.paint();
     assert_eq!(g.view(), VIEW);
 }
+
+/// The panel's dots turn only so many times: what stands in one place rests.
+#[test]
+fn the_coin_and_the_flag_rest() {
+    let mut g = game(None);
+    g.now_ms = 50_000;
+    g.load_map("hlm_village");
+    g.paint();
+    // How often something moves in a corner of the screen, in so many ms.
+    let turns = |g: &mut Game, r: Rect, ms: u64| {
+        let part = |g: &Game| (r.y..r.bottom()).flat_map(|y| (r.x..r.right()).map(move |x| (x, y))).map(|(x, y)| g.canvas.pixels[(y * W + x) as usize]).collect::<Vec<u8>>();
+        let (mut n, mut was) = (0, part(g));
+        for _ in 0..ms / 50 {
+            g.now_ms += 50;
+            g.stage.act(&mut g.canvas, g.now_ms, true);
+            let now = part(g);
+            n += (now != was) as i32;
+            was = now;
+        }
+        n
+    };
+    let (flag, coin) = (rect(10, 8, 56, 56), rect(W - 190, 70, 180, 50));
+    assert!(turns(&mut g, flag, 3500) > 3, "it waves when one arrives");
+    assert_eq!(turns(&mut g, flag, 60_000), 0, "and then it hangs");
+    assert_eq!(turns(&mut g, coin, 60_000), 0);
+    g.save.gold += 5;
+    g.paint();
+    assert!(turns(&mut g, coin, 1000) > 3, "the coin turns over once");
+    assert_eq!(turns(&mut g, coin, 60_000), 0);
+}

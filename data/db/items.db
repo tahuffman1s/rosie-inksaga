@@ -17,7 +17,7 @@ desc = Restores 25 health.
 name = Lockpick
 kind = loot
 price = 12
-icon = icon.key
+icon = icon.pick
 desc = A thin bent wire. It snaps if you hurry.
 
 [item tincture]

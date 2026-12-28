@@ -240,7 +240,7 @@ pub(crate) fn paint_story(g: &mut Game, mut y: i32, bottom: i32) {
         y += 16;
     }
     if let Some((name, text)) = next {
-        g.icon("icon.crown", x, y, 2, Act::Bob { phase: 0, every: 700 });
+        g.icon("icon.crown", x, y, 2, Act::Hint { every: 700 });
         gfx::text_in(&mut g.canvas, &mut g.text, &format!("Next: {name}"), &gfx::UI_B, rect(x + 44, y + 4, w - 44, 30), Align::Left, Some(1));
         gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::STORY, rect(x, y + 42, w, bottom - y - 42), Align::Left, None);
     } else if mains.is_empty() {

@@ -4,6 +4,15 @@ use super::{Game, Input, Mode};
 #[allow(unused_imports)]
 use crate::gfx;
 
+#[allow(dead_code)]
+pub(crate) enum Crime {
+    Theft(i32),
+    Lock,
+    Pocket,
+    Assault,
+    Murder,
+}
+
 pub(crate) struct Deed {}
 
 impl Deed {
@@ -20,6 +29,10 @@ pub(crate) fn input(g: &mut Game, _input: Input, _hit: Option<u32>) {
 pub(crate) fn paint(_g: &mut Game, _m: &Deed) {}
 
 impl Game {
+    pub(crate) fn crime(&mut self, _what: Crime, _victim: Option<usize>) -> bool {
+        false
+    }
+
     /// `law <what>` in a script.
     pub(crate) fn law(&mut self, _what: &str) {}
 

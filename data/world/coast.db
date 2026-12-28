@@ -105,7 +105,7 @@ items = travel_bread tincture salve antidote eyewash strong_tea camp_kit smoke_b
 
 [shop isl_fence]
 name = Fenced & Found
-items = salve draught ink_flask smelling_salts phoenix_quill panacea fire_flask frost_flask smoke_bomb lucky_coin boots_swift wakeful_pin iron_tongue
+items = lockpick salve draught ink_flask smelling_salts phoenix_quill panacea fire_flask frost_flask smoke_bomb lucky_coin boots_swift wakeful_pin iron_tongue
 
 [shop isl_armourer]
 name = Fenced & Found: the Back Room

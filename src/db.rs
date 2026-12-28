@@ -360,6 +360,9 @@ pub struct Db {
     pub secrets: BTreeMap<String, Secret>,
     pub fish: BTreeMap<String, Fish>,
     pub gamblers: BTreeMap<String, Gambler>,
+    /// What people do while a hand is in their pocket, and what their strongboxes hold.
+    pub habits: Vec<crate::game::pocket::Habit>,
+    pub coffers: Vec<crate::game::lock::Stock>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -688,6 +691,7 @@ impl Db {
             }
         }
         db.draw_symbols();
+        crate::game::lock::cut_keys(&mut db);
         // A world that is like another has its land.
         let likes: Vec<(String, String)> = db.worlds.values().filter_map(|w| w.like.clone().map(|l| (w.id.clone(), l))).collect();
         for (id, like) in likes {
@@ -943,6 +947,8 @@ impl Db {
             "gambler" => {
                 self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });
             }
+            "habit" => self.habits.push(crate::game::pocket::Habit::read(b)),
+            "coffer" => self.coffers.push(crate::game::lock::Stock::read(b)),
             "shop" => {
                 self.shops.insert(id.clone(), Shop { id, name: b.str("name", "Shop"), items: list(b.get("items").unwrap_or("")) });
             }

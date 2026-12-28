@@ -344,15 +344,15 @@ items = ink_vial ink_flask lozenge eyewash strong_tea staff_2 staff_3 robe_2 rob
 
 [shop gld_shop_fence_hcl]
 name = Ibid's Shelf
-items = smoke_bomb antidote knife_2 knife_3 light_3 lucky_coin spark_stone
+items = lockpick smoke_bomb antidote knife_2 knife_3 light_3 lucky_coin spark_stone
 
 [shop gld_shop_fence_zah]
 name = Op Cit's Rug
-items = smoke_bomb fire_flask eyewash knife_4 light_4 boots_swift wakeful_pin
+items = lockpick smoke_bomb fire_flask eyewash knife_4 light_4 boots_swift wakeful_pin
 
 [shop gld_shop_fence_psb]
 name = Sal's Net-loft
-items = smoke_bomb frost_flask smelling_salts knife_6 light_6 lucky_coin iron_tongue
+items = lockpick smoke_bomb frost_flask smelling_salts knife_6 light_6 lucky_coin iron_tongue
 
 # ---------------------------------------------------------------- encounters
 

@@ -69,6 +69,9 @@ fn main() {
             }
             Some("cards") => g.debug_cards(w[1]),
             Some("look") => g.debug_look_of(inksaga::game::look::Look { skin: n(1) as u8, face: n(2) as u8, eyes: n(3) as u8, extra: n(4) as u8, hair: n(5) as u8, tone: n(6) as u8, wear: n(7) as u8, cloth: n(8) as u8 }),
+            Some("lock") => g.debug_lock(n(1)),
+            Some("coffer") => g.debug_coffer(),
+            Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
             Some("trace") => g.debug_trace(n(1)),
             Some("fold") => g.save.settings.folded = !g.save.settings.folded,

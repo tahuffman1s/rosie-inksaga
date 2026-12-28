@@ -62,9 +62,13 @@ pub enum Act {
     /// An icon that calls for a look: up and down, or to and fro.
     Bob { phase: u64, every: u64 },
     Nudge { phase: u64 },
-    /// A coin: turns round once, then lies still for a while.
-    Coin,
-    Flag,
+    /// A coin that turned over at that moment (when the gold changed), and lies still else.
+    /// What stays in one place must rest: a dot of the panel turns only so many times.
+    Coin { since: u64 },
+    /// A flag that waves for a while from that moment on.
+    Flag { since: u64 },
+    /// An icon that calls for a look now and then: three times up and down, and a rest.
+    Hint { every: u64 },
     /// The crown over the book, which is above this row.
     Float { row: i32 },
     /// A bar on its way from so many columns to so many since then. The actor's `blink` is
@@ -86,6 +90,9 @@ pub enum Act {
 
 pub const BAR_MS: u64 = 550;
 pub const POP_MS: u64 = 260;
+/// How long a flag waves, and how often an icon calls for a look.
+pub const WAVE_MS: u64 = 3400;
+pub const HINT_MS: u64 = 12_000;
 
 pub const HURT_MS: u64 = 420;
 pub const LUNGE_MS: u64 = 360;
@@ -189,13 +196,19 @@ impl Actor {
                     x += s;
                 }
             }
-            Act::Coin if awake => {
-                let t = now % 4200 / 110;
+            Act::Coin { since } if awake && since > 0 => {
+                let t = now.saturating_sub(since) / 110;
                 pose = [Pose::Narrow(6), Pose::Narrow(2), Pose::Narrow(6), Pose::Still, Pose::Narrow(6), Pose::Narrow(2), Pose::Narrow(6)].get(t as usize).copied().unwrap_or(Pose::Still);
             }
-            Act::Flag if awake => pose = Pose::Ripple((now / 420 % 4) as i32),
-            Act::Float { row } if awake && now / 900 % 2 == 1 => pose = Pose::Lift(row),
-            Act::Coin | Act::Flag | Act::Float { .. } => {}
+            Act::Flag { since } if awake && since > 0 && now < since + WAVE_MS => pose = Pose::Ripple((now / 420 % 4) as i32),
+            Act::Float { row } if awake && now / 900 % 8 == 1 => pose = Pose::Lift(row),
+            Act::Coin { .. } | Act::Flag { .. } | Act::Float { .. } => {}
+            Act::Hint { every } => {
+                let k = now % HINT_MS / every;
+                if awake && k < 6 && k % 2 == 1 {
+                    y -= s;
+                }
+            }
             Act::Bar { from, to, since } => {
                 let t = now.saturating_sub(since).min(BAR_MS) as i64;
                 pose = Pose::Fill(from + ((to - from) as i64 * t / BAR_MS as i64) as i32);
