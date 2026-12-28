@@ -196,7 +196,17 @@ pub fn build(db: &Db, id: &str) -> Option<Map> {
     let (name, n) = id.rsplit_once('_')?;
     let n: i32 = n.parse().ok()?;
     let d = db.dungeons.get(name)?;
-    (n >= 1 && n <= d.floors).then(|| dungeon(d, n))
+    (n >= 1 && n <= d.floors).then(|| {
+        let mut m = dungeon(d, n);
+        d.tiles.iter().filter(|t| t.0 == n).for_each(|t| m.set(t.1, t.2, t.3));
+        for (_, x, y, e) in d.more.iter().filter(|e| e.0 == n) {
+            if let Some(c) = e.under {
+                m.set(*x, *y, c);
+            }
+            m.ents.push(Ent { sym: e.sym, x: *x, y: *y, kind: e.kind.clone(), cond: e.cond.clone(), nth: 0 });
+        }
+        m
+    })
 }
 
 /// Does a map of this name exist?

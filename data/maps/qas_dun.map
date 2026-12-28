@@ -12,6 +12,7 @@ E = warp qas_tent_elder D on +
 R = warp qas_tent_reader D on +
 V = warp qas_tent_guest D on +
 X = warp qas_trial_1 < on + if q.mq04 >= 60
+X = show tile.show.gate 1.9 if q.mq04 < 60
 S = npc qas_sentinel
 G = npc qas_ssevrik if q.mq04 < 80
 H = npc qas_hatchling
@@ -116,6 +117,7 @@ encounters = -
 level = 17
 A = mark on :
 D = warp qas_tomb_1 < on d if q.mq04 >= 90
+D = show tile.show.slab 2 if q.mq04 < 90 and !qas_slab
 G = trigger qas_tomb_open on : if q.mq04 == 80
 S = sign "HERE THE FIRST CALLIGARCH LIES. Only his own family can open this door."
 K = npc qas_ssevrik_tomb
@@ -230,7 +232,7 @@ f4 = trigger qas_tomb_guard if !qas_r4
 f4 = chest heavy_5
 f4 = chest phoenix_quill
 f4 = chest gold 400
-f5 = npc qas_djinn
+f5 = npc qas_djinn if !plume_dawn
 f5 = chest dawn_ward
 f5 = chest seed_life
 
@@ -275,3 +277,56 @@ group = 2 dust_devil dust_devil
 group = 2 glass_serpent tomb_scarab tomb_scarab
 group = 1 ink_elemental
 group = 1 dune_scorpion dune_scorpion
+
+# ---------------------------------------------------------------- what stands on their floors
+
+[more qas_dunes_camp]
+at 7,0 = show fx.smoke 3.5 on ^ if q.mq04 >= 70 and q.mq04 < 80 and qas_smoke_seen
+at 9,0 = show fx.smoke 3 on ^ if q.mq04 >= 70 and q.mq04 < 80 and qas_smoke_seen
+
+[more qas_stacks_4]
+at 18,12 = show tile.show.censer 1.2 on . if q.mq04 < 40
+at 18,11 = show fx.smoke 1 on . if q.mq04 < 40
+at 20,12 = show tile.show.censer 1.2 on . if q.mq04 < 40
+tiles 19,10 = %
+tiles 21,10 = %
+
+[more qas_trial_3]
+at 31,28 = npc qas_exile_guard if q.mq04 < 65
+at 30,26 = npc qas_exile_guard if q.mq04 < 65
+
+[more qas_tomb_1]
+at 5,25 = show tile.show.bronze 2 on . if !qas_r1
+at 6,24 = show tile.home.mirror 1.6 on #
+
+[more qas_tomb_2]
+at 24,6 = show tile.show.plates 2 on . if !qas_r2
+at 24,8 = show tile.show.plates 2 on . if !qas_r2
+
+[more qas_tomb_3]
+at 23,7 = show tile.in.library.shelf 2 on . if !qas_r3
+at 26,7 = show tile.in.library.shelf 2 on . if !qas_r3
+
+[more qas_tomb_4]
+at 7,6 = show tile.in.tomb.statue 1.6 on . if !qas_r4
+at 11,6 = show tile.in.tomb.statue 1.6 on . if !qas_r4
+at 7,4 = show tile.in.tomb.statue 1.6 on . if !qas_r4
+at 11,4 = show tile.in.tomb.statue 1.6 on . if !qas_r4
+
+[more qas_tomb_5]
+tiles 9,22 = ******
+tiles 9,23 = ***
+tiles 13,23 = **
+tiles 9,24 = *******
+at 12,22 = show tile.home.desk 1.2 on *
+at 13,22 = show icon.plume.dawn 0.9 on * if !plume_dawn
+at 12,23 = npc qas_letters on * if plume_dawn
+
+[more slt_mine_3]
+tiles 31,24 = %
+tiles 31,25 = %
+tiles 31,26 = %
+tiles 29,27 = %%
+at 30,23 = show tile.home.lamp_brass 0.7
+at 29,24 = show tile.home.lamp_brass 0.7
+at 28,25 = show tile.home.lamp_brass 0.7

@@ -332,6 +332,9 @@ pub struct DungeonDef {
     pub down: Option<(String, String)>,
     /// Things put on a floor: floor (1-based) and the entity.
     pub ents: Vec<(i32, EntDef)>,
+    /// What `[more <floor>]` adds to a floor once it has grown.
+    pub more: Vec<(i32, i32, i32, EntDef)>,
+    pub tiles: Vec<(i32, i32, i32, char)>,
     pub at: String,
 }
 
@@ -657,7 +660,9 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
+        // A picture that stands there (`game/prop.rs`).
+        Some("show") => crate::game::prop::show(&a(1)?, w.get(2).map(|s| s.as_str())).ok_or("`show SPRITE [SIZE]`")?,
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark show)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -741,6 +746,21 @@ impl Db {
     /// `tiles 27,24 = rrrr` (tiles, from there to the right).
     fn add_more(&mut self, errs: &mut Vec<String>) {
         for (at, map, props) in std::mem::take(&mut self.more) {
+            // A floor of a dungeon (`inkcheck map` shows what is where).
+            if let Some((d, n)) = map.rsplit_once('_').filter(|_| !self.maps.contains_key(&map)).and_then(|(d, n)| Some((self.dungeons.get_mut(d)?, n.parse::<i32>().ok()?))) {
+                for (k, v) in &props {
+                    let spot = k.split_once(' ').and_then(|(w, xy)| Some((w, xy.split_once(',')?))).and_then(|(w, (x, y))| Some((w, x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?)));
+                    match spot {
+                        Some(("tiles", x, y)) => d.tiles.extend(v.chars().zip(x..).map(|(c, x)| (n, x, y, c))),
+                        Some(("at", x, y)) => match parse_ent(char::from_u32(MORE + d.more.len() as u32).unwrap_or('?'), v) {
+                            Ok(e) => d.more.push((n, x, y, e)),
+                            Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+                        },
+                        _ => errs.push(format!("{at}: {k}: `at x,y` or `tiles x,y`")),
+                    }
+                }
+                continue;
+            }
             let Some(m) = self.maps.get_mut(&map) else {
                 errs.push(format!("{at}: no map {map:?}"));
                 continue;
@@ -832,7 +852,8 @@ impl Db {
     fn add(&mut self, b: &Block, errs: &mut Vec<String>) {
         let at = b.at();
         let key = format!("{} {}", b.kind, b.id);
-        if let Some(prev) = self.origin.insert(key, at.clone()) {
+        // (Several files may add to one map.)
+        if let Some(prev) = self.origin.insert(key, at.clone()).filter(|_| b.kind != "more") {
             errs.push(format!("{at}: defined before at {prev}"));
             return;
         }
@@ -1140,6 +1161,8 @@ impl Db {
                     up: link("up"),
                     down: link("down"),
                     ents: Vec::new(),
+                    more: Vec::new(),
+                    tiles: Vec::new(),
                     at: at.clone(),
                 };
                 let mut sym = b'a';

@@ -81,7 +81,7 @@ pub fn needed(db: &Db) -> BTreeSet<String> {
             }
         });
     }
-    let on_maps = db.maps.values().flat_map(|m| m.ents.iter()).chain(db.dungeons.values().flat_map(|d| d.ents.iter().map(|e| &e.1)));
+    let on_maps = db.maps.values().flat_map(|m| m.ents.iter()).chain(db.dungeons.values().flat_map(|d| d.ents.iter().map(|e| &e.1).chain(d.more.iter().map(|e| &e.3))));
     on_maps.filter_map(|e| e.cond.as_ref()).chain(db.places.values().filter_map(|p| p.cond.as_ref())).for_each(|c| read(c, "map"));
     for n in db.npcs.values() {
         let Some(b) = &n.script else { continue };

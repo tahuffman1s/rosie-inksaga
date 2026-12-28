@@ -16,6 +16,8 @@
 //! dots FILE.pgm           write it as the panel shows it, in dots
 //! shop ID | deed | emote WHAT | law WHAT | sneak | wanted HOLD GOLD | steal ITEM N     the law: the panel for who is nearest
 //! heart ID KNOW LOVE       how well one knows somebody; heart ID WHAT: talk, feast, gift, dance ...
+//! talk NPC                 what they say when spoken to
+//! film DIR [ANSWER ..]     play the script that runs to its end, a picture of every box
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -111,6 +113,28 @@ fn main() {
                     }
                     g.now_ms += 200;
                     g.paint();
+                }
+            }
+            Some("talk") => g.debug_talk(w[1]),
+            Some("film") => {
+                // Play the tale to its end: a picture of every box. `film DIR 0 2 1`: the answers.
+                let dir = std::path::Path::new(w[1]);
+                std::fs::create_dir_all(dir).unwrap();
+                let (mut picks, mut k, mut was) = (w[2..].iter().map(|p| p.parse().unwrap_or(0)), 0, String::new());
+                for _ in 0..3000 {
+                    let now = g.showing();
+                    if now != was && !now.is_empty() {
+                        let mut out = format!("P5\n{} {}\n255\n", inksaga::game::W, inksaga::game::H).into_bytes();
+                        out.extend(g.frame());
+                        std::fs::write(dir.join(format!("{k:03}.pgm")), out).unwrap();
+                        println!("{k:03} [{} {:?}] {now}", g.map_id(), g.pos());
+                        k += 1;
+                    }
+                    let pick = if g.mode_name() == "choice" { picks.next().unwrap_or(0) } else { 0 };
+                    was = now;
+                    if !g.debug_on(pick) {
+                        break;
+                    }
                 }
             }
             Some("beats") => {

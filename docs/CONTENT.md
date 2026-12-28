@@ -163,6 +163,9 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
+| `scene beside NPC` (or `NPC 3,4`), `scene behind NPC` | one of the party, who are all where the leader is, steps out to a free place next to them; and back (by itself when the script ends) |
+| `scene near NPC`, `scene cross NPC 3,4 5,6` | like `come`, but to a free place by the leader (in a dungeon); on at the first place and to the second |
+| `scene prop SPRITE 3,4 1.2`, `scene strike SPRITE`, `scene tile 3,4 z` | a picture stands there, so large; gone again; another tile. All three until the map is entered anew. For good: `A = show SPRITE 1.2 on . if ..` on the map |
 | `scene look 20,4` | the page of that place is shown until the script ends |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
@@ -288,7 +291,8 @@ they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =
 `data/maps/homes.map` has the rooms (`[map home_<house>]`: bare floor, one door), and puts doors
 and sellers on the maps of the towns with `[more <map>]` blocks, which any file may have:
 `tiles 27,24 = rrrr` (tiles from there to the right) and `at 29,26 = warp home_brf A on + if ..`
-(a thing, written as on a map, without needing a symbol). `data/db/home.db` has the furniture
+(a thing, written as on a map, without needing a symbol). Such a block may be for a floor of a dungeon too
+(`[more qas_tomb_5]`; what is where: `inkcheck map qas_tomb_5`). `data/db/home.db` has the furniture
 (`[item]` of the kind `home` and a `[piece]` of the same id), the `[house]`s; `home_post.db` the
 shops, `[letter]`s and the books. `home_is_<tag>` and `home_win_<tag>` can be asked in a `when`.
 ### People to know well
@@ -336,6 +340,7 @@ G = trigger brf_bridge_scene once         # runs when stepped on (once: only the
                                           # touch: it belongs to a thing beside it, and passing by does nothing)
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
+K = show tile.fire 1.5 on . if city_burns # a picture that stands there (`fx.smoke`: a column of it); nobody walks through
 grid:
 tttttttttttttttttt
 t....rrrr..:.....t

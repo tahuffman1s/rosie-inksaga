@@ -5,6 +5,7 @@ name = Gullsworth
 theme = coastfield
 kind = town
 world = gullsworth
+enter = gul_enter
 encounters = -
 level = 18
 A = mark
@@ -62,6 +63,9 @@ t....f"""""f::::::::::_~==~~~~~~~~
 tX...fffffff........Q._~~~~~~~~~~~
 t....................._~~~~~~~~~~~
 ttttttttttttttttttttttt~~~~~~~~~~~
+
+[more gul_town]
+at 10,20 = npc gul_dog_tansy_npc if gul_dog_home == 2
 
 [map gul_inn]
 name = The Net & Needle

@@ -266,6 +266,10 @@ impl Ctx<'_> {
         let open = |x: i32, y: i32| m.inside(x, y) && seen[(y * m.w + x) as usize];
         let near = |x: i32, y: i32| open(x, y) || [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| open(x + dx, y + dy) || (matches!(m.tile(x + dx, y + dy), 'c' | 'm') && open(x + 2 * dx, y + 2 * dy)));
         for e in &m.ents {
+            // (Smoke over a roof, a fire on the water.)
+            if matches!(&e.kind, EntKind::Thing(t) if crate::game::prop::shown(t).is_some()) {
+                continue;
+            }
             let what = match &e.kind {
                 EntKind::Npc(n) => format!("npc {n}"),
                 EntKind::Warp { map, .. } => format!("the way to {map}"),
@@ -661,7 +665,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
                 cx.err(&at, format!("f{f}: there is no such floor"));
             }
         }
-        let ents: Vec<_> = d.ents.iter().map(|(_, e)| (e.sym, e.kind.clone(), e.cond.clone())).collect();
+        let ents: Vec<_> = d.ents.iter().map(|e| &e.1).chain(d.more.iter().map(|e| &e.3)).map(|e| (e.sym, e.kind.clone(), e.cond.clone())).collect();
         cx.ents(&at, &ents);
         if let Some((map, to)) = &d.up {
             cx.spot(&at, map, to);

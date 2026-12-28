@@ -11,6 +11,7 @@
 //! (or `hero`): to look there. `scene shake`. `scene water MAP 3,4 6x2`: it runs in from the left.
 //! `scene lamps off` (or `on`): every lamp and window of the map. `scene look 20,4`: that page is
 //! shown until the script ends. `scene wait 6`: so many beats.
+//! More of them (`prop strike tile beside behind near cross`): `prop.rs`.
 
 use super::stage::{Act, Actor};
 use super::{diorama, facing, hash, Dirty, Game, Input, Mode, FOOT, PAGE_H, PAGE_W, PANEL, PERSON, VIEW};
@@ -24,7 +25,7 @@ use std::rc::Rc;
 /// The symbols of what is put on the map here.
 const SYM: u32 = 0xEB00;
 /// And of those who come in.
-const GUEST: u32 = SYM + 0x80;
+pub(crate) const GUEST: u32 = SYM + 0x80;
 /// So many beats until all of it is white, and then a few to look at it.
 const WIPE: i32 = 12;
 const HOLD: i32 = 3;
@@ -46,10 +47,14 @@ enum What {
 #[derive(Default)]
 pub(crate) struct Staged {
     /// Who is not here any more, and who lies on the ground.
-    away: BTreeSet<String>,
-    fallen: BTreeSet<String>,
+    pub away: BTreeSet<String>,
+    pub fallen: BTreeSet<String>,
+    /// Who stepped out from behind the leader (`prop.rs`).
+    pub along: BTreeSet<String>,
+    /// Which tiles are others for as long: a number that changes with them.
+    pub tiles: usize,
     /// Who came in and is not one of the map's own (or stands in for the one who is).
-    guests: BTreeSet<String>,
+    pub guests: BTreeSet<String>,
     /// The lamps are out.
     dark: bool,
     /// The view is this much out of its place.
@@ -106,7 +111,7 @@ pub fn fits(w: &[&str]) -> bool {
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
-        _ => false,
+        _ => super::prop::fits(w),
     }
 }
 
@@ -114,6 +119,9 @@ impl Game {
     pub(crate) fn scene(&mut self, what: &str) {
         let w: Vec<&str> = what.split_whitespace().collect();
         let quill = w.last() == Some(&"quill");
+        if self.prop_scene(&w) {
+            return;
+        }
         match w.as_slice() {
             ["erase", "who", id, ..] => {
                 let Some(i) = self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e)) else {
@@ -240,11 +248,11 @@ impl Game {
     }
 
     /// The one of this name who is to be seen here.
-    fn on_stage(&self, id: &str) -> Option<usize> {
+    pub(crate) fn on_stage(&self, id: &str) -> Option<usize> {
         self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e))
     }
 
-    fn hide(&mut self, id: &str) {
+    pub(crate) fn hide(&mut self, id: &str) {
         self.staged.away.insert(id.to_string());
         self.staged.guests.remove(id);
         self.touch(Dirty::Some);
@@ -274,13 +282,13 @@ impl Game {
     }
 
     /// The way for somebody from here to there, past all who stand about.
-    fn way_of(&self, from: (i32, i32), to: (i32, i32), who: Option<usize>) -> Option<VecDeque<(i32, i32)>> {
+    pub(crate) fn way_of(&self, from: (i32, i32), to: (i32, i32), who: Option<usize>) -> Option<VecDeque<(i32, i32)>> {
         let taken: BTreeSet<(i32, i32)> = self.map.ents.iter().enumerate().filter(|(i, e)| Some(*i) != who && !matches!(e.kind, EntKind::Warp { .. } | EntKind::Mark | EntKind::Trigger { .. } | EntKind::Rub { .. } | EntKind::Secret(_)) && self.ent_live(e)).map(|(_, e)| (e.x, e.y)).chain(who.map(|_| (self.save.x, self.save.y))).collect();
         world::path(&self.map, from, to, &|x, y| (x, y) != to && taken.contains(&(x, y)) || !crate::db::walkable(self.map.tile(x, y)), 4000).map(VecDeque::from)
     }
 
     /// The doors and the edges of the page that is shown, the nearest to `from` first.
-    fn ways_out(&self, from: (i32, i32)) -> Vec<((i32, i32), usize)> {
+    pub(crate) fn ways_out(&self, from: (i32, i32)) -> Vec<((i32, i32), usize)> {
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
         let door = |x: i32, y: i32| self.map.ents.iter().any(|e| (e.x, e.y) == (x, y) && matches!(e.kind, EntKind::Warp { .. }));
         let mut out: Vec<((i32, i32), usize)> = (0..PAGE_W * PAGE_H)
@@ -294,7 +302,7 @@ impl Game {
     }
 
     /// This one of the map goes there on foot, if there is a way; else they just are there.
-    fn send_to(&mut self, i: usize, to: (i32, i32), off: bool) {
+    pub(crate) fn send_to(&mut self, i: usize, to: (i32, i32), off: bool) {
         let at = (self.map.ents[i].x, self.map.ents[i].y);
         let seen = self.seen(at.0, at.1) || self.seen(to.0, to.1);
         match self.way_of(at, to, Some(i)).filter(|w| seen && !self.auto_win && !w.is_empty()) {
@@ -367,13 +375,14 @@ impl Game {
                 _ => None,
             })
             .collect();
+        out.extend(self.shown_lights());
         out.extend(self.save.tiles.iter().filter(|t| t.0 == self.map.id && t.3 == '%').map(|t| ((t.1, t.2), 1.5)));
         out
     }
 
     /// What the light of the place depends on besides the hour.
     pub(crate) fn odd_key(&self) -> usize {
-        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize + self.shown_lights().len() * 1000
     }
 }
 

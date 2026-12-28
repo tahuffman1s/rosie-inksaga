@@ -78,7 +78,7 @@ face = face.folk.villager_f.1
 move = wander
 script:
   if q.gul_q_tallow == 100 and gul_tallow_burned
-    gul_goodwife: Sister Ebb burned something in the chapel lamp on Sunday and wouldn't say what. Half of us could guess. We all went home a lot happier.
+    gul_goodwife: Sister Ebb burned something on the altar on Sunday and wouldn't say what. Half of us could guess. We all went home a lot happier.
   elif q.gul_q_tallow >= 10
     gul_goodwife: That Mister Crisp at the edge of town says he's a "travelling gentleman". He's been counting the smoke from my chimney. He's no gentleman.
   else
@@ -312,6 +312,10 @@ script:
       "The dog on the quay. I think it belongs to your family."
         gul_shop_pask: That brindled one? He comes in for scraps. He sits by the rope as if he lives here. I never had the heart to chase him out.
     gul_shop_pask: I don't remember him. I'm sorry, I just don't. But I'd have liked a brother called Davy. And that dog shouldn't be sitting out in the wet. I'll go and fetch him in.
+    scene leave gul_shop_pask
+    scene come gul_shop_pask 6,8
+    scene come gul_dog_home_npc 5,8
+    * The dog walks round the shop once, smells both oilskins, and lies down.
     gul_shop_pask: Take these boots. No, go on. You brought me news of my family.
     set gul_dog_home 1
     give boots_swift
@@ -342,10 +346,12 @@ script:
     gul_sister_ebb: That's Jory's ledger. I know what's in it, because I'm in it. Fourteen pounds of candles for this chapel. We can't afford the oil, and I need light to read the list of the drowned.
     choice
       "Then it's yours. Do what you think is right."
-        gul_sister_ebb: Then I'll burn it in the chapel lamp. Hold it steady.
+        gul_sister_ebb: Then I'll burn it on the altar. Hold it steady.
+        scene fire 8,5 1
         * The ledger is damp and burns slowly. It smells of mutton fat. Sister Ebb reads out the whole list of the lost by its light. She stops for a moment at the empty line.
         take gul_tallow_ledger
         set gul_tallow_burned
+        scene out
         gul_sister_ebb: There. That's done. Take this. A drowned man's mother left it on the altar for "whoever needs the luck". I think that's you.
         give seed_luck 1
         give well_water 3
@@ -480,7 +486,7 @@ script:
     elif gul_tallow_sold
       gul_tallow_man: Crisp has the ledger, so I'm leaving tonight. First the cove, then the isles. You did what you were paid to do. Goodbye.
     else
-      gul_tallow_man: Burned in the chapel lamp! Ha! Nobody will ever read it now. The Sister would have made a good smuggler.
+      gul_tallow_man: Burned on the altar! Ha! Nobody will ever read it now. The Sister would have made a good smuggler.
     end
   if q.gul_q_tallow == 20 and has gul_tallow_ledger
     gul_tallow_man: That's Jory's ledger. So you're the one who took it from him. Before you give it to that exciseman, look inside. Go on.
@@ -524,8 +530,10 @@ script:
       gul_smuggler_chief: Forty families in that book trusted me with their names. I won't give them up because you tell me to. Lads!
       battle smuggler press_ganger smuggler press_ganger
       if won
-        * Jory sits down on a cask of tallow and holds his head.
+        scene fall gul_smuggler_chief
+        * Jory is on his back among the casks. He holds his head.
         gul_smuggler_chief: Take it. It's in the dry-box. But read it before you sell it. That's all I ask.
+        scene rise gul_smuggler_chief
         give gul_tallow_ledger
         set gul_jory_done
         quest gul_q_tallow 20
@@ -559,3 +567,21 @@ script:
   else
     gul_yard_caulker: I'm a caulker. I pack the gaps between the planks with oakum and pitch, to keep the sea out. It gets back in, so I always have work.
     gul_yard_caulker: Mother Okoro can mend anything that floats, but she can't rig a ship without rope. Last week she said she'd take it off the devil's own washing line.
+
+[script gul_enter]
+script:
+  if psb_ship == 3 and !gul_slip_clear
+    set gul_slip_clear
+    tile gul_town 25,23 ~
+    tile gul_town 26,23 ~
+    tile gul_town 27,23 ~
+    tile gul_town 28,23 ~
+    tile gul_town 25,24 ~
+    tile gul_town 28,24 ~
+
+[npc gul_dog_tansy_npc]
+name = Brindle
+sprite = char.dog
+face = face.folk.dog.0
+script:
+  * The brindled dog belongs to Tansy now. It wags its tail, and it keeps wagging.

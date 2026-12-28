@@ -47,7 +47,10 @@ pub mod lock;
 mod made;
 pub mod pocket;
 mod paper;
+pub mod prop;
 pub mod scene;
+#[cfg(test)]
+mod tests_coast;
 #[cfg(test)]
 mod tests_jobs;
 #[cfg(test)]
@@ -1301,6 +1304,7 @@ impl Game {
                     self.mode = Mode::Field;
                 }
                 self.look_back();
+                self.fall_in();
                 self.touch(Dirty::Some);
                 if self.in_field() {
                     self.write_save();
@@ -3184,7 +3188,7 @@ impl Game {
             return None;
         }
         // What stands there is looked up once, and not again when only the light changes.
-        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening(), self.night_key() * 2 + self.lamps_out() as usize);
+        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len() + self.staged.tiles * 10_000, self.save.settings.folded, self.evening(), self.night_key() * 2 + self.lamps_out() as usize);
         if place != self.land.0 || self.dio_key.is_empty() {
             let land = Land::new(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, |x, y| self.cell(x, y), &mut |s, n| self.made.borrow_mut().soft(s, n));
             self.land = (place, land);
@@ -3351,6 +3355,7 @@ impl Game {
                 EntKind::Thing(what) if what == "lantern" => {
                     still(self, "tile.home.lamp_brass", 0.7);
                 }
+                EntKind::Thing(what) if what.starts_with('=') => self.cast_shown(what, e.x, e.y, how),
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
                     still(self, &format!("tile.{}{open}", jobs::sprite_of(what)), if what == "board" { 1.3 } else { 0.95 });

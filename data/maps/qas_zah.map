@@ -17,7 +17,9 @@ I = warp zah_inn D on +
 L = warp gld_lodge_zah A on +
 S = warp zah_store D on +
 W = warp zah_arms D on +
-Y = warp zah_library D on +
+Y = warp zah_library D on + if q.mq04 < 70 or q.mq04 >= 80
+Y = warp zah_lib_fire A on + if q.mq04 == 75
+Y = trigger zah_fire_arrive on + if q.mq04 == 70
 V = warp zah_scriv D on +
 K = warp zah_mirza D on +
 T = warp zah_temple D on +
@@ -106,7 +108,7 @@ T = trigger zah_throne_scene on : if q.mq04 == 20
 grid:
 ########v########
 #|_____:N:_____|#
-#l___S_:::_____l#
+#l___S_:m:_____l#
 #|_____:::_____|#
 #......:::......#
 #|.H...:::...G.|#
@@ -331,7 +333,7 @@ name = The Arena of the Ledger
 theme = keep
 kind = interior
 D = warp zah_city R on +
-K = npc zah_khalid on _
+K = npc zah_khalid on _ if q.zah_arena < 100 or zah_arena_thrown
 M = npc zah_arena_master
 S = npc zah_spectator
 B = npc zah_arena_healer
@@ -471,3 +473,36 @@ grid:
 ####.p.....u.####
 ########D########
 
+
+[more zah_city]
+at 20,20 = show tile.fire 1.4 on . if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 30,20 = show tile.fire 1.7 on . if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 31,20 = show tile.fire 1.5 on : if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 28,20 = show tile.fire 1.4 on _ if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 27,17 = show fx.smoke 3 on r if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 30,17 = show fx.smoke 4 on r if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 23,22 = npc zah_watch_fire_a on _ if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 22,24 = npc zah_watch_fire_b on _ if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 28,22 = npc zah_watch_fire_c on : if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+at 21,21 = npc zah_watch_fire_d on _ if q.mq04 >= 70 and q.mq04 < 80 and !library_saved and !library_burned
+
+[more zah_lib_fire]
+at 3,1 = show tile.fire 1.6 on z
+at 13,1 = show tile.fire 1.5 on z
+at 2,3 = show tile.fire 1.4 on z
+at 14,3 = show tile.fire 1.7 on z
+at 14,5 = show tile.fire 1.5 on z
+at 8,7 = show tile.fire 1.3 on z
+at 2,9 = show tile.fire 1.6 on z
+at 9,8 = show tile.fire 1.2 on z
+at 4,11 = show tile.fire 1.5 on z
+at 14,13 = show tile.obj.shelf 1.5 on . if q.mq04 == 70 and !qas_copyists_saved and !qas_shelf_up
+at 15,13 = npc zah_watch_copyist_a if q.mq04 == 70 and !qas_copyists_saved
+at 15,12 = npc zah_watch_copyist_b if q.mq04 == 70 and !qas_copyists_saved
+
+[more zah_library]
+at 9,9 = npc zah_cat_above on : if library_burned
+at 3,6 = npc zah_watch_reader if zah_watch and q.mq04 < 70
+
+[more zah_arena]
+at 13,8 = npc zah_khalid if q.zah_arena == 100 and !zah_arena_thrown
