@@ -293,8 +293,8 @@ script:
         fal_hesper: Because this is my fault. I taught Vael, and I gave him the Plumes. Aldric died while I was doing it. For six weeks I looked at that page of his, and I never asked who else would be hurt.
       "Then hold the gate."
         fal_hesper: Yes. Thank you. I will.
-    * She turns to face the gate and writes one glyph in the air, as tall as the arch. The first Redactors run into it and stop. They push, but it holds.
-    fal_hesper: This glyph is a Stet. It means "let it stand". I learned it from Osric. It will hold as long as I do.
+    * She turns to face the gate and draws one symbol in the air, as tall as the arch. The first Redactors run into it and stop. They push, but it holds.
+    fal_hesper: This symbol is a Stet. It means "let it stand". I learned it from Osric. It will hold as long as I do.
     fal_hesper: {wren}. Catch.
     give fal_well_key
     fal_hesper: That's the key to the oldest well in the city. It's over the bridge, on the green. The well doesn't go down to water. It goes through to the other side of the world. Vael can't follow you there. He doesn't know about that door.
@@ -303,7 +303,7 @@ script:
     "Mister Dele": Archmagister! You're in my way again! Stet, stet, stet ...
     fal_hesper: Dele.
     "Mister Dele": ... Oh, you've said it for me! Thank you.
-    * He draws a line in the air. It goes through her glyph, and through her. Hesper is gone. For a moment the Stet still stands there without her.
+    * He draws a line in the air. It goes through her symbol, and through her. Hesper is gone. For a moment the Stet still stands there without her.
     fx flash
     * Then the gate is gone too. A white wall stands in its place, and the city is shut behind it. Hesper's key is still warm in your hand. Nobody else here remembers her.
     tile fal_bridge 1,7 %
@@ -442,7 +442,7 @@ script:
   set chapter 8
   xp 1000
   * The well-cover has an iron lock shaped like an open eye. The key turns easily. There is no water below. There is only a pale light, and it is upside down.
-  * This is a thin place, where you can cross to the other side. Stand at the well, and turn the page over.
+  * You drop a pebble in. It falls down, slows, and then falls UP, away from you, out into the light on the other side.
 
 [npc fal_maud_green]
 name = Maud

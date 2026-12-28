@@ -755,7 +755,7 @@ script:
     "You could just leave him. Leave Vael."
       dph_isolde_forge: And go where? I erased my own name. There isn't a door I could knock on.
     "A truce with one of the Redactors. Osric would have something to say."
-      dph_isolde_forge: The lamplighter of Hollowmere. He held off Dele in the lane, with a glyph I had not seen in twenty years. I didn't hear what he said. I only saw his lamp fall.
+      dph_isolde_forge: The lamplighter of Hollowmere. He held off Dele in the lane, with a symbol I had not seen in twenty years. I didn't hear what he said. I only saw his lamp fall.
     "Truce. Try anything and it ends."
       dph_isolde_forge: Good. I would say the same.
   if party corwin

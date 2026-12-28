@@ -8,7 +8,7 @@ region = Tamsin Vale
 level = 1
 stage 10 = Find Osric. He is trimming the lamps on the green, east along the lane.
 stage 20 = Osric is short of oil. Fetch a can from Marta's store, next door to home.
-stage 30 = Light the three lamps on the green. Stand in front of each one.
+stage 30 = Light the three lamps on the green. Osric tests them by day, so that people can get home at night.
 stage 40 = All three lamps burn. Tell Osric.
 stage 50 = A quillboar is in the miller's garden, beside the mill on the south lane. Chase it away.
 stage 60 = Edda wants a bucket of water from the well on the green, for the trampled beans.
@@ -45,14 +45,15 @@ script:
   * In the south, in a village called Hollowmere, a lamplighter's apprentice has overslept.
   name wren
   set chapter 0
+  set intro_on
   warp hlm_home A
   title "Prologue" "The Blank Morning"
   * It is late. The sun is already up.
   * Osric's bed is empty and the kettle is still warm. There is bread, cheese and a note on the table.
   "The note": {wren}, I've gone to see to the lamps on the green. I knocked twice. Eat something, then come and help. Osric.
   "The note": P.S. Don't eat ALL of it.
+  * There is a chalk arrow on the door. Osric has drawn you one every day since you were six, when you went to look for him in Netherby.
   * You are {wren}, nineteen years old. Osric Vane, the lamplighter of Hollowmere, found you as a baby and raised you. You are his apprentice.
-  * (Tap where you want to walk. Tap a person to talk. The page keys work too: forward to continue, back for the menu.)
   quest mq00 10
   save
 
@@ -99,7 +100,7 @@ script:
     else
       hlm_osric: I need that oil, {wren}. Marta's store is next door to home.
   elif q.mq00 == 30
-    hlm_osric: Stand right in front of each lamp to light it. You know the glyph for Kindle, the fire spell: one stroke up, one stroke down.
+    hlm_osric: One lamp at a time. Go right up to the post, fill it, pinch the wick. Up, and down.
     if hlm_lamps >= 1
       hlm_osric: That one's burning nicely. Well done.
   elif q.mq00 == 40
@@ -123,18 +124,16 @@ script:
       hlm_osric: Ah. This midsummer? I was afraid of that.
     "She was kind about it."
       hlm_osric: She always is. I really must pay her.
-  hlm_osric: Right. You know what to do. Fill the lamp, pinch the wick, and light it with Kindle.
-  hlm_osric: We always test them by day. People need them to get home at night.
-  * (Your first spell is Kindle. Its symbol is one stroke up and one stroke down, like a roof. For the lamps, just stand in front of them.)
+  run intro_kindle
+  hlm_osric: Now the three on the green. Fill it, pinch the wick, and then the same again. We always test them by day. People need them to get home at night.
   take hlm_lamp_oil
   quest mq00 30
 
 [script hlm_lamp1]
 script:
   if q.mq00 == 30 and !hlm_lamp1
-    * The north-west lamp. You fill it with oil and pinch the wick. Then you draw the glyph in the air: up, and down.
-    fx flash
-    * The lamp lights at once. Kindle is the only spell you know, but you know it well.
+    * The north-west lamp. You fill it with oil and pinch the wick.
+    run intro_lamp
     set hlm_lamp1
     add hlm_lamps 1
     run hlm_lamp_count
@@ -150,9 +149,8 @@ script:
 [script hlm_lamp2]
 script:
   if q.mq00 == 30 and !hlm_lamp2
-    * The north-east lamp, the one that leans toward the well. You fill it, pinch the wick, and draw the glyph: up, and down.
-    fx flash
-    * The lamp lights at once.
+    * The north-east lamp, the one that leans toward the well. You fill it and pinch the wick.
+    run intro_lamp
     set hlm_lamp2
     add hlm_lamps 1
     run hlm_lamp_count
@@ -168,9 +166,8 @@ script:
 [script hlm_lamp3]
 script:
   if q.mq00 == 30 and !hlm_lamp3
-    * The south lamp, by the lane. Somebody has scratched a heart on the post, and somebody else has crossed it out. You fill the lamp, pinch the wick, and draw the glyph: up, and down.
-    fx flash
-    * The lamp lights at once. You are good at this.
+    * The south lamp, by the lane. Somebody has scratched a heart on the post, and somebody else has crossed it out. You fill the lamp and pinch the wick.
+    run intro_lamp
     set hlm_lamp3
     add hlm_lamps 1
     run hlm_lamp_count
@@ -195,7 +192,7 @@ script:
 
 [script hlm_osric_boar]
 script:
-  hlm_osric: All three, and you didn't burn yourself once! I've known magisters who couldn't do that.
+  hlm_osric: All three, and the village is still standing! I've known magisters who couldn't do that.
   choice
     "You know magisters? Real mages?"
       hlm_osric: I used to. It was a long time ago. Don't change the subject. I was praising you.
@@ -205,23 +202,23 @@ script:
       hlm_osric: When you're older. Magic gets people into trouble.
   * You hear a crash and a squeal from the south, beyond the lane. Then a woman starts to swear.
   hlm_osric: Ah. That's Edda. The quillboar must be in her garden again. It likes her beans.
-  hlm_osric: Go and chase it off, before she tries to do it herself. You've got your knife. And you can use Kindle if you need it.
-  hlm_osric: Every spell has its own symbol. I'll hold my lamp so you can see the lines. You follow them with your finger. But a lamp flickers, mind. You'll never see all of it at once.
-  hlm_osric: Keep close to the line and the spell is strong. Rush it, or let the fire die down first, and it can turn round and bite you. I lost an eyebrow that way. Twice.
+  hlm_osric: Go and chase it off, before she tries to do it herself. You've got your knife.
+  hlm_osric: And Kindle, if you must. It's harder with a pig looking at you. I lost the second eyebrow to a goose.
   quest mq00 50
 
 [script hlm_garden]
 script:
   if q.mq00 == 50
     * The bean-rows are flat. A quillboar is digging in the middle of them. It is a big pig covered in goose-quills with sharp black tips.
-    hlm_miller: Don't just look at it! It's eaten all the early peas!
-    * (Your first fight. Draw a line across an enemy to cut it with your knife. For a spell, open Skills and trace its symbol before the time runs out. If you know the symbol by heart, draw it over the enemy.)
+    hlm_miller: Don't just look at it! It's eaten all the early peas! Get it across the NOSE!
+    * She swings a baker's peel, a big wooden shovel, from left to right, right across the pig. She misses.
+    hlm_miller: Like that! Or set fire to it! But NOT near my beans!
     battle quillboar nolose
     if won
       * The quillboar has had enough. It crashes through the fence and runs away.
       xp 12
     else
-      * The quillboar knocks you down and stands on you. Then Edda hits it hard with a baker's peel, a big wooden shovel. It runs away through the fence.
+      * The quillboar knocks you down and stands on you. Then Edda swings the peel again, and this time she does not miss. It runs away through the fence.
       hlm_miller: There! We did it. Well, mostly me.
       heal
     hlm_miller: I've grown beans here for six years, and those pigs always eat them. That was a young one. Its mother lives in the copse, south of the road. She's as big as my oven.
@@ -385,7 +382,7 @@ script:
   * It stood there for four hundred years, with the bench round it and the Reeves' marks in its bark. Now there is only a white patch on the green.
   hlm_dele: There! Much tidier. Take the young one and take the knife. The old man can watch.
   * One of the masks walks towards you. It has a stone knife in its hand.
-  * (This enemy is too strong for you. Do what you can.)
+  * It is a head taller than you, and it does not hurry.
   battle redactor_acolyte noflee nolose
   if won
     * The mask falls. You do not know how you did it. The knife in your hand is warm. When you cut, a line of light hung in the air. Osric never taught you that.
@@ -400,7 +397,7 @@ script:
   * Osric steps between you. He puts his lantern down carefully in the lane.
   hlm_osric_night: Jester. You know what I used to be.
   hlm_dele: A magister, once. Not a very good one, I heard.
-  hlm_osric_night: No. I only ever learned one glyph properly.
+  hlm_osric_night: No. I only ever learned one symbol properly.
   * He starts to draw. It is Kindle, but he does not stop after one. He writes it again and again, joined together, right across the lane. Every stroke catches fire.
   * A wall of flame fills the lane. The masks cannot get through it.
   hlm_osric_night: {wren}, the letter is in your coat. Take the mill road. Go!
@@ -431,7 +428,8 @@ script:
   * Morning. The house looks the same, but there is only one bed that anyone has slept in, and one cup on the shelf.
   * You go outside. Jessamy Fenner says good morning. She asks who will hold the ladder for you, now that you do the lamps alone, as you always have.
   * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve stands on the green and stares at the white patch where the oak was.
-  * You have your quill-knife, a dented lantern, and Osric's letter. Highcalder is east, by the mill road.
+  * His box is still under the window, locked.
+  * You have your quill-knife, a dented lantern, and Osric's letter. There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
   quest mq00 90
   save
 
@@ -482,7 +480,7 @@ script:
     set chapter 1
     title "Chapter One" "The King's Peace"
     * The Tamsin Vale opens out into the wide green hills of Caldermark. The market town of Brindleford is a day's walk east, where the High Road crosses the river Brindle.
-    * (Monsters live in the grass. You are safe on the road. Your map shows the places you know.)
+    * A carter comes the other way. One of his sleeves is torn off. "Stay on the road," he says. "I only went into the grass for a minute."
     quest mq01 10
     save
 
@@ -504,6 +502,12 @@ script:
     give travel_bread
   elif hlm_button_ask == 1 and !hlm_button_home
     run hlm_button_marta
+  elif osric_taken and has intro_envelope
+    run intro_marta_envelope
+  elif osric_taken and intro_box_open
+    hlm_marta: I've still got that slate up. PAID, it says, three times. I'd like to have seen his face.
+    hlm_marta: What can I get you?
+    shop hlm_store
   elif osric_taken
     hlm_marta: Morning, {wren}. Lamp oil? It's odd. Somebody owes me for nineteen years of oil, and I can't read the name on the slate. It's gone white.
     hlm_marta: You're the lamplighter, so it must be you. Oh, don't look so sad. There's no hurry. What can I get you?
@@ -682,6 +686,8 @@ script:
   if osric_taken
     hlm_wynn: I drew the green for Mam. She says there's no tree there. But I remember drawing it. It's right there in the picture.
   else
+    * Wynn has a sheet of paper on the floor. It is black all over with charcoal, and there are white letters in the black.
+    hlm_wynn: I put it on the big gravestone and scribbled. As hard as I could! And words came out! It says HERE LIES, and then it tore.
     hlm_wynn: I have to be quiet because of the baby. So I'm whispering.
 
 [npc hlm_pell]
@@ -827,7 +833,7 @@ script:
     choice
       "Go in."
         * The Old Sow is waiting in the clearing. She is huge and covered in scars, and her quills are as long as spears.
-        * (She is far stronger than the young boar. You can run away and come back later with a friend.)
+        * There is an old spear-head stuck in her shoulder, and a hunting horn lies flat in the mud. She has not got up yet. The path behind you is still clear.
         battle quillboar_sow
         if won
           * The Old Sow falls. It is very quiet in the copse.

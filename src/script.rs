@@ -50,6 +50,10 @@ pub enum Stmt {
     Law(String),
     Craft(String),
     Board(String),
+    /// Trace the symbol of a spell with somebody looking on; then `traced` and `won`.
+    Trace(String),
+    /// A lock on something that is no door; then `won`.
+    Pick(i32),
     /// Play Blot for gold against this gambler.
     Cards(String),
     Inn(i32),
@@ -399,6 +403,8 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "cards" => Stmt::Cards(id(0, "a gambler")?),
         "law" => Stmt::Law(id(0, "what")?),
         "craft" => Stmt::Craft(id(0, "what")?),
+        "trace" => Stmt::Trace(id(0, "a spell")?),
+        "pick" => Stmt::Pick(int(0, Some(1))?),
         "board" => Stmt::Board(id(0, "what")?),
         "inn" => Stmt::Inn(int(0, None)?),
         "warp" => {

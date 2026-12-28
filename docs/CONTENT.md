@@ -127,7 +127,8 @@ A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
 | `rain`, `snowing`, `foggy`, `outdoors` | the weather, and being under the open sky |
 | `fullmoon`, `newmoon`, `moon == 4` | the real moon's phase, 0 new .. 4 full .. 7 |
 | `verso` | the party is on the back of the page |
-| `won` | the last `battle` was won |
+| `won` | the last `battle` was won (or the last `trace` or `pick` went well) |
+| `traced >= 75` | how good the last `trace` was |
 | `rand < 50` | a new number 0..99 each time it is read |
 
 Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
@@ -150,6 +151,9 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `battle isolde_1 noflee nolose alone corwin` | a duel: that hero fights by themselves (if they have joined; else the company does), and the foe is cut down to one fighter's measure |
 | `shop brf_general` | open a shop |
 | `cards tarry` | play Blot for gold against a `[gambler]` (`data/db/gamblers.db`) |
+| `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
+| `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
+| `craft cooking` | open a craft: `cooking` `smithing` `enchanting` |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
 | `heal` | heal everyone, free |
 | `save` | write the save file |
@@ -385,6 +389,9 @@ Kinds: `use` (consumable: `use = heal 60`, `mp 30`, `revive 25`, `cure poison`,
 else, use `tools/retext.py`.
 
 - Every named person has a want and a worry.
+- Nobody explains the game. What can be done is met in a scene: somebody is at it, wants a hand,
+  or gets caught (`data/script/intro.ink`). Such a scene sets a `taught_*` flag and has a second
+  one later, with somebody else. No text in brackets, no "tap", no "you can now".
 - People react to the story: use `if` on the main quest's stage and on flags
   (`osric_taken`, `pryce_exposed`, `aldric_dead`, ...) so towns change as the world does.
 - The Fading shows in small things: an empty chair nobody can explain, a song with a

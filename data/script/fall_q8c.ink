@@ -459,7 +459,7 @@ script:
   * The second page shows Asterane, with its towers and its people who never grew old. Five lines have been drawn through it, in five different hands. They look hurried and rough.
   * In the margin is the same small, neat writing: "No fault found. Let it stand."
   if party saffi
-    saffi: "Let it stand." That's a Stet! That's the glyph we all learn in second year. It's his mark. We've been copying the sixth god's writing all this time!
+    saffi: "Let it stand." That's a Stet! That's the symbol we all learn in second year. It's his mark. We've been copying the sixth god's writing all this time!
   vrs_mari: We had learned to read our own True Names, and to change them. Then nobody grew old, and nobody was sad. The other five gods saw that we would never need them, and they were afraid.
   vrs_mari: They asked him to judge us, as he always did. He wrote: no fault found. They erased us anyway. He refused to help. So they chained him under the world, here with the people they had erased, where he could never tell anyone.
   * She rubs at an old ink stain on her sleeve while she says it.

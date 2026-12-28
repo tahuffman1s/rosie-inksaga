@@ -157,14 +157,15 @@ script:
 
 [chat b06_fishing]
 where = road
-when = outdoors
+when = outdoors and saffi_joined and !taught_fishing
 script:
   * There are rings on the water. Something is eating flies out there.
   choice
     "We could catch that."
-      * You cut a long branch and tie a line to it. It makes a good rod. Stand next to deep water to use it.
+      * You cut a long branch, tie a line to it and hold it over the water. Something takes the bread and leaves the hook.
     "Leave it be."
-      * You cut a long branch anyway and tie a line to it. You never know. Stand next to deep water to use it.
+      * You leave it be for about a minute. Then you cut a long branch and tie a line to it.
+  set taught_fishing
 
 [chat b07_brakka_fishing]
 where = road

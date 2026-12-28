@@ -40,6 +40,7 @@ that come from who someone is all stay; the showing-off goes.
 | lumen | magic ink |
 | the Recto | our side, this side |
 | the Verso | keep **the Verso**, and say "the other side" the first time in a scene |
+| a glyph, a caret (what a mage draws) | a symbol. Every spell has its own. (Glyph stones and the Register of Glyphs keep their names.) |
 | the company | the party; or "we", "you all" in speech |
 | to be scraped, struck, unwritten (of people, places) | erased |
 | the Fading, the Blank, the Pale, Plume, glyph, True Name, Unwritten, ghost-text, Redactor, Marginals | keep: names of things. Where a scene first uses one, make its meaning clear in a few plain words |

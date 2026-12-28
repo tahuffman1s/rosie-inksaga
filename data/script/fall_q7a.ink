@@ -200,7 +200,7 @@ name = Lamplit Student
 sprite = char.scholar
 face = face.folk.scholar.2
 script:
-  fal_student: The Archmagister hasn't slept since the letter went out. She's sealing the vault herself, every glyph by hand. She sent the senior magisters home.
+  fal_student: The Archmagister hasn't slept since the letter went out. She's sealing the vault herself, every symbol by hand. She sent the senior magisters home.
   fal_student: I offered to hold the lamp. She said, "No, dear, I'd rather not be watched." Isn't that odd? She's the best mage in the Order.
   if party saffi
     saffi: She sent the magisters HOME? For a seal with five parts? That's ... no. That's against all the rules. Nobody does that alone.

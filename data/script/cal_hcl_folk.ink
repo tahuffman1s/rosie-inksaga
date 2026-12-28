@@ -209,7 +209,9 @@ name = Goodwife Tansy
 sprite = char.villager_f
 face = face.folk.villager_f.2
 script:
-  if pryce_exposed
+  if !taught_board
+    run intro_board_eggs
+  elif pryce_exposed
     hcl_goodwife: My husband was one of Pryce's clerks. The night the news came out, he burned his good coat in the yard. He said Pryce had once patted him on the shoulder in it.
   else
     hcl_goodwife: Three farthings for one egg! It's because of the bridge. I asked the Chancellor's man why it's shut. He said it was "for our protection". Then he wrote down my name!
@@ -220,7 +222,9 @@ sprite = char.child_f
 face = face.folk.child_f.4
 move = wander
 script:
-  if q.hcl_darkrow == 100
+  if intro_purse_seen and !taught_sneak
+    run intro_sneak
+  elif q.hcl_darkrow == 100
     hcl_urchin: Dark Row's lit! We play there now. It was better when it was haunted, though.
   else
     hcl_urchin: Give me a penny and I'll tell you a secret. ...No? I'll tell you anyway. The flower lady never sleeps. I stayed up to watch her. Then I fell asleep.
@@ -290,15 +294,19 @@ script:
     hcl_student_a: Saffi's gone with you? Then I'm top of the Ember class at last. It's not as much fun as I thought.
   else
     hcl_student_a: In the first year we write Kindle five hundred times before they let us try anything else. It's just a little roof. Up, then down. I even dream about it.
-    hcl_student_a: There's a story about a lamplighter who only knew that one glyph. He could write it so fast that he made a wall of fire. The masters say it's only a story.
+    hcl_student_a: There's a story about a lamplighter who only knew that one symbol. He could write it so fast that he made a wall of fire. The masters say it's only a story.
 
 [npc hcl_student_b]
 name = Clemence
 sprite = char.mage
 face = face.folk.mage.7
 script:
-  hcl_student_b: Draw the symbol NEATLY, and the spell does more. Draw it badly, and it hits YOU. And if the monster is much stronger than you, your hand shakes, and you have less time.
-  hcl_student_b: Dusk and Leaf spells are stronger under a full moon. Dawn spells are best at the new moon. I failed a test because I didn't believe that.
+  if !taught_enchanting
+    run intro_enchant
+    end
+  * One of Clemence's sleeves is burnt off at the elbow.
+  hcl_student_b: I drew it perfectly in class. Then a barrow wight twice my size looked at me, and I had about half the time I thought I had. It went off in my SLEEVE.
+  hcl_student_b: And I failed the moon test. I did a Dawn spell under a full moon, and it hardly lit the room. I should have waited for the new moon. Leaf and Dusk are the other way round.
 
 [npc hcl_gardener]
 name = Old Bartlemy
@@ -390,6 +398,9 @@ name = Runewright Halla
 sprite = char.dvarrin_f
 face = face.folk.dvarrin_f.3
 script:
+  if !taught_enchanting and q.mq01 >= 70
+    run intro_enchant_halla
+    end
   hcl_ath_dvarrin: I'm from Gravenhold. I've studied your ink here for twenty years, and I'll tell you what's wrong with it. It RUNS. And you people write your laws in it!
   if plume_stone
     hcl_ath_dvarrin: They say the Wall of Law at home has blank patches now. I didn't believe it. Then one of the tags in my own beard went blank. It had my oath on it. I haven't slept well since.
@@ -443,6 +454,9 @@ name = Wilkin
 sprite = char.child_m
 face = face.folk.child_m.1
 script:
+  if !taught_cooking
+    run intro_cook_potboy
+    end
   hcl_potboy: What'll it be? The stew? I'm not allowed to say what's in it.
 
 [npc hcl_inn_dvarrin]
@@ -517,7 +531,9 @@ name = Joan Hale
 sprite = char.villager_f
 face = face.folk.villager_f.0
 script:
-  if party corwin
+  if !taught_smithing
+    run intro_smith_joan
+  elif party corwin
     hcl_armour_girl: Mother, is that HIM? You said he was seven feet tall!
   else
     hcl_armour_girl: Be careful near that rack. Everything on it is sharp.
@@ -1129,7 +1145,7 @@ script:
 [script hcl_dark1]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark1
-    * The east lamp of Dark Row. It is dry and covered in soot. You clean it, fill it, and draw the Kindle glyph: up, and down.
+    * The east lamp of Dark Row. It is dry and covered in soot. You clean it, fill it, and draw Kindle: up, and down.
     fx flash
     * The lamp is lit for the first time since winter. The shadows move back a little.
     set hcl_dark1
@@ -1143,7 +1159,7 @@ script:
 [script hcl_dark2]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark2
-    * The lamp in the middle of the wall. Somebody has hung a dead rat on it. You take the rat away, fill the lamp, and draw the glyph.
+    * The lamp in the middle of the wall. Somebody has hung a dead rat on it. You take the rat away, fill the lamp, and draw the symbol.
     fx flash
     * That makes two. Now you can see all the way down the lane.
     set hcl_dark2
@@ -1160,7 +1176,7 @@ script:
     * The sharp bend. The lamp here is wet and slimy. Something moves in the dark under it. You raise your lantern and see two white eyes. Then four. Then a shape like a dog, made of ink.
     battle blot blot inkhound
     if won
-      * They melt and run away between the cobbles. You wipe the lamp with your sleeve, fill it, and draw the glyph. Your hand shakes a little.
+      * They melt and run away between the cobbles. You wipe the lamp with your sleeve, fill it, and draw the symbol. Your hand shakes a little.
       fx flash
       * That makes three.
       set hcl_dark3
@@ -1176,7 +1192,7 @@ script:
 [script hcl_dark4]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark4
-    * The far corner. This is the last lamp of Dark Row. You fill it and draw the glyph: up, and down.
+    * The far corner. This is the last lamp of Dark Row. You fill it and draw the symbol: up, and down.
     fx flash
     * That makes four. Somewhere behind the wall a shutter opens, and a woman says, "Well, I never!"
     set hcl_dark4

@@ -118,7 +118,7 @@ anywhere. Main quest ids: `mq00` … `mq10`. A quest's stage is the variable
 ### Quire 0 — The Blank Morning (`mq00`)
 Spring, Hollowmere. Wren wakes late; Osric has already gone to trim the green's
 lamps. Tutorial errands: fetch oil from Marta's store, light the three lamps
-(first glyph: **Kindle**, a caret `^`), chase a quillboar out of the miller's
+(first symbol: **Kindle**, two strokes like a roof), chase a quillboar out of the miller's
 garden (first battle).
 
 At the well, the water has turned **white**. Old **Tobin Reed**, who has drawn

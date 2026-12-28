@@ -198,6 +198,8 @@ script:
   else
     "Nib": The Blotted Flag is down the Long Stair. There are three ways to get a ship, big folk. Play cards with Captain Fenn, who cheats. Fight Hester Brannigan, who is very good. Or do it the honest way and clear the dark lighthouse.
     quest mq05 30
+  if !taught_sneak
+    run intro_sneak_nib
 
 # ------------------------------------------------------------------ the Blotted Flag: three ways to a ship
 
