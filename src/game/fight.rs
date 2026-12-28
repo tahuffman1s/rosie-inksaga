@@ -862,7 +862,8 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     if let (Phase::Orders, Sub::Draw(t, _)) = (&f.phase, &f.sub) {
         gfx::text_in(&mut g.canvas, &mut g.text, "Time", &gfx::UI_B, rect(PANEL.x + 40, PANEL.y + 36, 90, 30), Align::Left, Some(1));
         t.paint_time(g, rect(PANEL.x + 130, PANEL.y + 38, 640, 26));
-        gfx::text_in(&mut g.canvas, &mut g.text, "The closer you keep to the symbol, the stronger the spell. If it goes badly wrong, it turns on you.", &gfx::STORY, rect(PANEL.x + 40, PANEL.y + 92, 730, 90), Align::Left, Some(2));
+        let desc = g.db.spells.get(&t.spell).map_or(String::new(), |s| s.desc.clone());
+        gfx::text_in(&mut g.canvas, &mut g.text, &desc, &gfx::STORY, rect(PANEL.x + 40, PANEL.y + 92, 730, 90), Align::Left, Some(2));
         g.icon_button(rect(PANEL.x + 40, PANEL.y + 220, 350, 100), Some("icon.check"), "Cast", 363, false, false);
         g.icon_button(rect(PANEL.x + 420, PANEL.y + 220, 350, 100), Some("icon.x"), "Back", 362, false, false);
         return;
