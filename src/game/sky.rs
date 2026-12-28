@@ -179,6 +179,9 @@ impl Game {
                     lights.push(Light { u: x as f32 + 0.5, v: y as f32 + if front { 0.3 } else { 0.8 }, r, front });
                 }
             }
+            for ((x, y), r) in self.odd_lights() {
+                lights.push(Light { u: (x - ox) as f32 + 0.5, v: (y - oy) as f32 + 0.7, r, front: false });
+            }
             if self.map.kind == "world" {
                 // Towns are seen from afar.
                 lights.extend(self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Warp { .. }) && self.ent_live(e)).map(|e| Light { u: (e.x - ox) as f32 + 0.5, v: (e.y - oy) as f32 + 0.6, r: 2.4, front: false }));

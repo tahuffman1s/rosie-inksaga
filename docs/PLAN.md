@@ -52,6 +52,7 @@ src/game/life.rs   idle people: what they do and say in passing, and what one ov
 src/game/night.rs  who sleeps where after ten, how they get there, what they say when woken
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
+src/game/scene.rs  what a tale shows: something erased while one looks on, a fire
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
 src/game/home.rs   houses of one's own: furniture, who is at home, post; src/game/home_store.rs the chests
 src/game/heart.rs  friendship, love, marriage (data/db/hearts.db, data/script/heart_*.ink)
@@ -170,7 +171,12 @@ where the spouse lives. Whoever is close can neither be attacked nor killed (`he
 
 What is put on a map by code has a symbol no map can have, and each part of the game its own
 range: secrets E000, board and strongbox E800, guards E810, jobs E900, `[more]` EA00, houses
-EC00 and ED00, hearts EE00, those who sleep somewhere EF00. (Who clears a range that is another's takes their doors away.)
+EC00 and ED00, scenes EB00, hearts EE00, those who sleep somewhere EF00. (Who clears a range that is another's takes their doors away.)
+
+**A flash is left to finish** (`Show::go`): a full clean-up of the panel takes over a second,
+and in the display's mode for games whatever is sent meanwhile stops it half way, with the last
+picture left on the panel, black for white. Nothing is sent before it is through, none begins
+while dots are on their way, and two never follow each other within four seconds.
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

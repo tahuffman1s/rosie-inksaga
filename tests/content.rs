@@ -379,3 +379,92 @@ fn every_page_can_be_drawn_3() {
 fn every_page_can_be_drawn_4() {
     draw_all_pages(3);
 }
+
+/// The battle on the green, tapped through as fast as one can: it ends with a flash of the
+/// panel, and the tale asks for another at once, while words and people go on moving.
+/// Nothing may reach the panel while it flashes, no flash while dots are on their way, and in
+/// the end it shows the picture. (Else the battle stays on it, black for white.)
+#[test]
+fn a_flash_is_left_to_finish() {
+    use inksaga::game::{Dirty, H, W};
+    use inksaga::panel::{Show, Times};
+    use tusche::{sim::SimPanel, Frame, Mode, Panel, Profile, Refused, Update};
+    struct Strict {
+        sim: SimPanel,
+        now: u64,
+        flash: u64,
+        quick: u64,
+        flashes: u32,
+        broken: Vec<String>,
+    }
+    impl Panel for Strict {
+        fn present(&mut self, frame: &Frame, updates: &[Update]) -> Result<(), Refused> {
+            if self.now < self.flash {
+                self.broken.push(format!("{} ms before the end of a flash: {:?}", self.flash - self.now, updates[0].mode));
+            }
+            if updates.iter().any(|u| u.mode == Mode::Flash) {
+                if self.now < self.quick {
+                    self.broken.push(format!("a flash {} ms too early", self.quick - self.now));
+                }
+                self.flash = self.now + 1450;
+                self.flashes += 1;
+            } else {
+                self.quick = self.now + 211;
+            }
+            self.sim.at(self.now).present(frame, updates)
+        }
+        fn supports(&self, mode: Mode) -> bool {
+            self.sim.supports(mode)
+        }
+    }
+    let (db, sprites, _) = load();
+    let mut g = Game::new(db.clone(), sprites, None);
+    g.new_game();
+    g.debug_go("hlm_village", "O");
+    g.save.set("q.mq00", 80);
+    g.debug_run("hlm_evening");
+    let mut panel = Strict { sim: SimPanel::new(W as usize, H as usize, Profile::default()).with_direct(), now: 0, flash: 0, quick: 0, flashes: 0, broken: Vec::new() };
+    let (mut show, mut flash, mut beat, mut fought) = (Show::default(), true, 0, false);
+    let look = |g: &mut Game, show: &mut Show, flash: &mut bool, panel: &mut Strict, now: u64| {
+        g.now_ms = now;
+        match std::mem::replace(&mut g.dirty, Dirty::None) {
+            Dirty::None => {}
+            Dirty::Quick => g.paint_step(),
+            d => {
+                g.paint();
+                *flash |= d == Dirty::Full;
+            }
+        }
+        g.animate();
+        show.look(g);
+        panel.now = now;
+        show.go(now, panel, None, flash, Times::default());
+    };
+    let mut now = 5000;
+    for k in 0..4000u64 {
+        now += 16;
+        if k % 12 == 0 {
+            fought |= g.mode_name() == "fight";
+            match g.mode_name() {
+                "choice" => g.input(Input::Tap(400, 830)),
+                "field" if fought => break,
+                _ => g.input(Input::Forward),
+            }
+        }
+        if g.wants_tick() && now >= beat {
+            g.input(Input::Tick);
+            beat = now + g.beat_ms();
+        }
+        look(&mut g, &mut show, &mut flash, &mut panel, now);
+    }
+    assert!(fought && panel.flashes >= 2, "{fought} {}", panel.flashes);
+    g.asleep = true;
+    for _ in 0..400 {
+        now += 16;
+        look(&mut g, &mut show, &mut flash, &mut panel, now);
+    }
+    assert!(panel.broken.is_empty(), "{} of {:#?}", panel.broken.len(), &panel.broken[..panel.broken.len().min(6)]);
+    let view = panel.sim.view(now + 5000);
+    let wrong = view.iter().zip(&show.dots).filter(|(a, b)| (**a as i32 - **b as i32).abs() > 64).count();
+    assert_eq!(wrong, 0, "dots other than the picture");
+}

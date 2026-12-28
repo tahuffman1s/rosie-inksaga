@@ -97,6 +97,29 @@ fn main() {
             Some("coffer") => g.debug_coffer(),
             Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
+            Some("until") => {
+                // Read on until something is said that has this in it (or the mode is that).
+                let (t, want) = (w[1..].join(" "), 400);
+                for _ in 0..want {
+                    if g.showing().contains(&t) || g.mode_name() == t {
+                        break;
+                    }
+                    match g.mode_name() {
+                        "choice" => g.input(Input::Tap(400, 830)),
+                        "scene" => g.input(Input::Tick),
+                        _ => g.input(Input::Forward),
+                    }
+                    g.now_ms += 200;
+                    g.paint();
+                }
+            }
+            Some("beats") => {
+                for _ in 0..n(1) {
+                    g.now_ms += 140;
+                    g.input(Input::Tick);
+                    g.paint();
+                }
+            }
             Some("trace") => g.debug_trace(n(1)),
             Some("craft") => g.debug_craft(w[1], w.get(2).copied().unwrap_or("")),
             Some("skill") => {

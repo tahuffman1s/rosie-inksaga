@@ -1,6 +1,6 @@
 id          = "eros.inksaga"
 name        = "Inksaga"
-version     = "0.9.0"
+version     = "0.9.1"
 exec        = "bin/inksaga"
 icon        = "icon.svg"
 min_rosie   = "0.2.6"

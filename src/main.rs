@@ -10,7 +10,7 @@
 //! battle) the whole panel is cleaned with a flash.
 
 use inksaga::game::{Dirty, Game, Input, H, W};
-use inksaga::{data, db::Db, gfx::Sprites, panel::Show};
+use inksaga::{data, db::Db, gfx::Sprites, panel::{Show, Times}};
 use rosie_app::rosie_platform::{Waveform, Key, TouchPhase};
 use rosie_app::rosie_ui::widget::{parts, El, ElExt};
 use rosie_app::{run, Ctx, Flow, RosieApp, Touch};
@@ -160,6 +160,17 @@ impl App {
         self.started.elapsed().as_millis() as u64 + self.sim_ms
     }
 
+    /// How long the panel takes over things, by what the display knows of it.
+    fn times(&self, cx: &mut Ctx) -> Times {
+        let own = Times::default();
+        cx.platform_mut().display.caps().times.map_or(own, |t| Times {
+            quick_ms: (t.quick_ms as u64).max(100),
+            direct_ms: (t.direct_ms as u64).max(100),
+            // (A flash is a grey update of every dot, and some waveforms take longer over it.)
+            flash_ms: (t.grey_ms as u64 * 9 / 8).clamp(own.flash_ms, 4000),
+        })
+    }
+
     /// Give the panel the picture as it is now.
     fn send(&mut self, cx: &mut Ctx) {
         let now = self.now_ms();
@@ -172,16 +183,15 @@ impl App {
         let quick = tusche_rosie::quickest(cx);
         // Where the display has a top-up, what stands is driven the rest of the way.
         let top_up = tusche_rosie::top_up(cx);
+        let times = self.times(cx);
         let mut display = tusche_rosie::Display::new(cx, quick);
-        if self.flash {
-            // The panel may have no room this moment: then at the next look.
-            if self.show.flash(&mut display).is_ok() {
-                self.flash = false;
+        {
+            let direct = display.direct;
+            let wanted = self.flash;
+            let sent = self.show.go(now, &mut display, top_up, &mut self.flash, times);
+            if wanted && !self.flash {
                 self.screens = 0;
             }
-        } else {
-            let direct = display.direct;
-            let sent = self.show.send(now, &mut display, top_up);
             let s = &mut self.game.screen;
             s.way = match (direct, quick) {
                 (true, _) => "Direct",
@@ -260,7 +270,7 @@ impl App {
             return true;
         }
         self.send(cx);
-        if self.game.asleep && self.show.at_rest() && !self.flash {
+        if self.game.asleep && self.show.at_rest() && !self.flash && self.show.clean(now) {
             // Nothing moves: the panel need not be kept warm.
             self.leave(cx);
         }
@@ -283,6 +293,7 @@ impl RosieApp for App {
         self.game.now_ms = self.now_ms();
         self.game.paint();
         self.show.whole(&self.game);
+        self.show.cleaning(self.now_ms(), Times::default());
         self.flash = false;
         // A finger that was down when the reader went to sleep is never told to be up.
         self.finger = None;
@@ -391,7 +402,7 @@ impl RosieApp for App {
     }
 
     fn tick_every(&self) -> Option<Duration> {
-        let busy = self.flash || self.finger.is_some() || self.game.lively() || !self.show.at_rest();
+        let busy = self.flash || self.finger.is_some() || self.game.lively() || !self.show.at_rest() || !self.show.clean(self.now_ms());
         Some(Duration::from_millis(if busy {
             LOOK_MS
         } else if self.game.awake() {

@@ -179,7 +179,7 @@ dark = 1
 level = 44
 A = mark
 B = warp asm_hall S on <
-T = trigger asm_origin
+T = trigger asm_origin touch
 6 = rub asm_rub_ledger
 grid:
 #################

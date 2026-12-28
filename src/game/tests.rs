@@ -676,3 +676,156 @@ fn a_step_draws_only_what_changed() {
     }
     assert!(slow.is_empty(), "{} {slow:#?}", slow.len());
 }
+
+/// A well or a lamp is for who goes to it: whoever only passes is left alone. And a scene
+/// that bars the way still does.
+#[test]
+fn passing_by_is_not_touching() {
+    let walk = |g: &mut Game, to: (i32, i32)| {
+        g.mode = Mode::Field;
+        g.walk_to(to.0, to.1);
+        for _ in 0..200 {
+            if !g.in_field() || g.path.is_empty() {
+                break;
+            }
+            g.input(Input::Tick);
+        }
+    };
+    let mut g = game(None);
+    g.forced = Some((12, Weather::Clear));
+    g.load_map("hlm_village");
+    g.map.ents.retain(|e| !matches!(e.kind, EntKind::Npc(_)));
+    let at: Vec<(i32, i32)> = g.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Trigger { script, .. } if script == "hlm_well")).map(|e| (e.x, e.y)).collect();
+    let (x, y) = at.iter().copied().find(|p| g.can_walk(p.0, p.1 + 1) && g.can_walk(p.0, p.1 - 1) && g.can_walk(p.0, p.1 - 2)).expect("one can walk past it");
+    g.debug_put(x, y - 2);
+    // Straight over it: the way is set by hand, so that it surely goes there.
+    g.path = [(x, y - 1), (x, y), (x, y + 1)].into();
+    while !g.path.is_empty() {
+        g.input(Input::Tick);
+        assert_eq!(g.mode_name(), "field", "at {:?}", g.pos());
+    }
+    assert_eq!(g.pos(), (x, y + 1));
+    // Tapped, it is another matter.
+    let well = home_around(&g, (x, y), 'w');
+    walk(&mut g, well);
+    assert_eq!(g.mode_name(), "say");
+    // All that belongs to a thing has the thing, or its own tile, to be tapped; gates do not.
+    let db = g.db.clone();
+    let touch: std::collections::BTreeSet<&str> = db.maps.values().flat_map(|m| &m.ents).filter_map(|e| if let EntKind::Trigger { script, touch: true, .. } = &e.kind { Some(script.as_str()) } else { None }).collect();
+    assert!(touch.contains("hlm_lamp2") && touch.contains("gld_board"));
+    for gate in ["hlm_leave", "msw_arrow_scene", "fal_isolde_scene", "vrs_warden_scene"] {
+        assert!(!touch.contains(gate), "{gate}");
+    }
+}
+
+fn home_around(g: &Game, p: (i32, i32), what: char) -> (i32, i32) {
+    [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().map(|d| (p.0 + d.0, p.1 + d.1)).find(|q| g.map.tile(q.0, q.1) == what).unwrap()
+}
+
+/// Every lamp that is lit with Kindle is lit by the player's own hand.
+#[test]
+fn every_lamp_is_traced() {
+    for (script, vars) in [("hlm_lamp1", vec![("q.mq00", 30)]), ("hlm_lamp2", vec![("q.mq00", 30), ("hlm_lamps", 1)]), ("hlm_lamp3", vec![("q.mq00", 30), ("hlm_lamps", 2)]), ("hcl_dark1", vec![("q.hcl_darkrow", 10)]), ("hcl_dark2", vec![("q.hcl_darkrow", 10)]), ("hcl_dark4", vec![("q.hcl_darkrow", 10)])] {
+        let mut g = game(None);
+        vars.iter().for_each(|(k, v)| g.save.set(k, *v));
+        g.debug_run(script);
+        for _ in 0..5 {
+            if g.mode_name() == "say" {
+                g.input(Input::Forward);
+            }
+        }
+        assert_eq!(g.mode_name(), "trace", "{script}");
+    }
+}
+
+/// With the panel folded away one sees on past the end of the page: what stands on the
+/// first row there stands in the picture as well (it was left out, fences and all).
+#[test]
+fn nothing_is_left_out_before_the_page() {
+    let mut g = game(None);
+    g.forced = Some((12, Weather::Clear));
+    g.save.settings.folded = true;
+    g.debug_go("hlm_village", "O");
+    g.vm = None;
+    g.pending.clear();
+    g.mode = Mode::Field;
+    g.map.ents.retain(|e| !matches!(e.kind, EntKind::Npc(_)));
+    g.paint();
+    let y = PAGE_H;
+    let x = (g.page.0 * PAGE_W..(g.page.0 + 1) * PAGE_W).find(|x| (0..3).all(|d| g.map.tile(x + d, y) == 'f')).expect("the back fence of the garden") + 1;
+    // Halfway up the fence the dots belong to it, and not to the grass behind.
+    let (u, v) = ((x - g.page.0 * PAGE_W) as f32 + 0.5, (y - g.page.1 * PAGE_H) as f32 + 0.86);
+    let dio = &g.stage.dio;
+    let (px, py, _) = dio.cam.project(u, v, 0.35);
+    let owner = dio.owner[(py as i32 * diorama::VW + px as i32) as usize];
+    assert_eq!(owner, diorama::id(x, y));
+}
+
+/// The night on the green is seen, and not only told: the lamps are out, the oak goes while
+/// one looks on, the fire stands across the lane, and of Osric his lantern is left.
+#[test]
+fn the_night_on_the_green() {
+    let mut g = game(None);
+    g.save.set("q.mq00", 80);
+    g.keep_hours();
+    g.debug_go("hlm_home", "A");
+    g.debug_run("hlm_evening");
+    let fires = |g: &Game| g.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire")).count();
+    let osric = |g: &Game| g.map.ents.iter().any(|e| matches!(&e.kind, EntKind::Npc(n) if n == "hlm_osric_night") && g.ent_live(e));
+    let (mut scenes, mut told) = (0, Vec::new());
+    for _ in 0..3000 {
+        let was = g.mode_name();
+        g.now_ms += 140;
+        match g.mode_name() {
+            "choice" => assert!(tap(&mut g, 100)),
+            "scene" => g.input(Input::Tick),
+            "field" if g.vm.is_none() => break,
+            _ => g.input(Input::Forward),
+        }
+        g.paint();
+        scenes += (g.mode_name() == "scene" && was != "scene") as i32;
+        let now = g.showing();
+        for (what, right) in [
+            ("The green, at night", g.lamps_out() && g.sky().lights.len() == 1 && g.map.tile(24, 5) == 't'),
+            ("The Moot Oak is gone", g.map.tile(24, 5) == '%' && g.map.tile(25, 6) == '%'),
+            ("A wall of flame", fires(&g) == 10 && osric(&g)),
+            ("Osric is gone", fires(&g) == 0 && !osric(&g)),
+            ("You go outside", g.map.id == "hlm_village"),
+            ("You have your quill-knife", g.map.id == "hlm_home"),
+        ] {
+            if now.contains(what) && !told.contains(&what) {
+                assert!(right, "{what}");
+                told.push(what);
+            }
+        }
+    }
+    assert_eq!((scenes, told.len()), (3, 6), "{told:?}");
+    assert!(!g.lamps_out() && g.save.var("q.mq00") == 90);
+    // Whoever wants the lamps lit for him lights them; then the vale is seen, not only named.
+    g.debug_go("hlm_village", "K");
+    g.debug_run("hlm_leave");
+    let until = |g: &mut Game, choice: u32, what: &str| {
+        for _ in 0..200 {
+            if g.showing().contains(what) || (g.in_field() && g.vm.is_none()) {
+                break;
+            }
+            g.now_ms += 5000;
+            match g.mode_name() {
+                "choice" => assert!(tap(g, 100 + choice)),
+                "trace" => g.debug_trace(100),
+                _ => g.input(Input::Forward),
+            }
+            g.paint();
+        }
+    };
+    until(&mut g, 0, "@@");
+    assert_eq!((g.save.var("hlm_relight"), g.save.var("hlm_lit_for_osric"), g.save.var("q.mq00")), (1, 0, 90));
+    for lamp in ["hlm_lamp2", "hlm_lamp3", "hlm_lamp1"] {
+        g.debug_run(lamp);
+        until(&mut g, 0, "@@");
+    }
+    assert_eq!(g.save.var("hlm_lit_for_osric"), 1);
+    g.debug_run("hlm_leave");
+    until(&mut g, 0, "opens out into");
+    assert!(g.showing().contains("opens out into") && g.map.kind == "world", "{} on {}", g.showing(), g.map.id);
+}

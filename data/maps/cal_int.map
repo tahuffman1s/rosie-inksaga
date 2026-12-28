@@ -8,10 +8,10 @@ encounters = -
 B = warp hlm_village H on +
 A = mark
 O = npc hlm_osric if q.mq00 == 80
-X = trigger hlm_chair on q
+X = trigger hlm_chair touch on q
 C = chest tincture 2 if osric_taken
-K = trigger hlm_cupboard_look
-D = trigger intro_box
+K = trigger hlm_cupboard_look touch
+D = trigger intro_box touch
 grid:
 #################
 #################
@@ -408,7 +408,7 @@ C = warp hcl_ath_study B on +
 6 = npc hcl_ath_cat
 R = rub hcl_rub_stacks
 Z = chest ink_flask
-V = trigger hcl_vault_door
+V = trigger hcl_vault_door touch
 grid:
 #################
 #######C#########
@@ -592,7 +592,7 @@ B = warp hcl_city O on +
 1 = npc hcl_holt
 2 = npc hcl_lamper_a
 3 = npc hcl_lamper_b
-R = trigger hcl_ledger
+R = trigger hcl_ledger touch
 grid:
 #################
 #################
@@ -757,7 +757,7 @@ B = warp hcl_hill H on +
 1 = npc hcl_pryce_maid
 Z = chest gemstone 2
 R = rub hcl_rub_pryce
-T = trigger hcl_pryce_desk
+T = trigger hcl_pryce_desk touch
 grid:
 #################
 #################
@@ -807,7 +807,7 @@ kind = interior
 encounters = -
 B = warp hcl_wards D on +
 1 = npc hcl_goody_kerr
-T = trigger hcl_kerr_sampler
+T = trigger hcl_kerr_sampler touch
 grid:
 #################
 #################

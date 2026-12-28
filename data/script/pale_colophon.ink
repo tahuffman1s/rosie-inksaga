@@ -15,7 +15,8 @@ script:
     mari: Vael is erasing your whole journey, from the first place to the last. He began with Hollowmere, because you began there.
   choice
     "(Light the three lamps.)"
-      * You cast Kindle three times. They are not real lamps, but they light up yellow. It is the only colour on the mountain. The white figure looks at them and stops talking.
+      trace kindle
+      * You go from one to the next. They are not real lamps, but they light up yellow. It is the only colour on the mountain. The white figure looks at them and stops talking.
       set col_lit_lamps
     "(Walk past. It isn't him.)"
       * You walk past it. Your boots are loud on the white grass.

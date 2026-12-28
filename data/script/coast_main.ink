@@ -486,7 +486,8 @@ script:
   * The hag falls apart like a wave. Then there is only water running down the stairs, and a great heap of net.
   * The lamp is on the floor, unbroken, but its wick is wet. {wren} has lit plenty of wet wicks at home.
   fx light
-  * {wren} casts Kindle, very small. The flame catches. The great lens turns, and for the first time in a month the light shines out over the sea.
+  run kindle_lamp
+  * The great lens turns, and for the first time in a month the light shines out over the sea.
   * Jem Harrow comes up the stairs. He looks at the light for a while. Then he starts to polish the brass with his sleeve.
   "Jem Harrow": I'll take it from here. It's my watch. It's been my watch all month, and I spent it under a mattress.
   "Jem Harrow": Take her net with you. It's the best rope I ever saw, but I don't want it in my tower.

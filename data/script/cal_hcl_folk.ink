@@ -1158,8 +1158,8 @@ script:
 [script hcl_dark1]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark1
-    * The west lamp of Dark Row. It is dry and covered in soot. You clean it, fill it, and draw Kindle: up, and down.
-    fx flash
+    * The west lamp of Dark Row. It is dry and covered in soot. You clean it and fill it.
+    run kindle_lamp
     * The lamp is lit for the first time since winter. The shadows move back a little.
     set hcl_dark1
     add hcl_darklamps 1
@@ -1172,8 +1172,8 @@ script:
 [script hcl_dark2]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark2
-    * The lamp in the middle of the wall. Somebody has hung a dead rat on it. You take the rat away, fill the lamp, and draw the symbol.
-    fx flash
+    * The lamp in the middle of the wall. Somebody has hung a dead rat on it. You take the rat away and fill the lamp.
+    run kindle_lamp
     * That makes two. Now you can see all the way down the lane.
     set hcl_dark2
     add hcl_darklamps 1
@@ -1189,8 +1189,8 @@ script:
     * The sharp bend. The lamp here is wet and slimy. Something moves in the dark under it. You raise your lantern and see two white eyes. Then four. Then a shape like a dog, made of ink.
     battle blot blot inkhound
     if won
-      * They melt and run away between the cobbles. You wipe the lamp with your sleeve, fill it, and draw the symbol. Your hand shakes a little.
-      fx flash
+      * They melt and run away between the cobbles. You wipe the lamp with your sleeve and fill it. Your hand shakes a little.
+      run kindle_lamp
       * That makes three.
       set hcl_dark3
       add hcl_darklamps 1
@@ -1205,8 +1205,8 @@ script:
 [script hcl_dark4]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark4
-    * The far corner. This is the last lamp of Dark Row. You fill it and draw the symbol: up, and down.
-    fx flash
+    * The far corner. This is the last lamp of Dark Row. You fill it.
+    run kindle_lamp
     * That makes four. Somewhere behind the wall a shutter opens, and a woman says, "Well, I never!"
     set hcl_dark4
     add hcl_darklamps 1

@@ -262,7 +262,9 @@ pub enum EntKind {
     Warp { map: String, to: String },
     Chest { item: String, n: i32 },
     Sign(String),
-    Trigger { script: String, once: bool },
+    /// Stepped on, it runs a script. `touch`: it belongs to a thing (a well, a lamp, a desk),
+    /// and only counts for who walks up to that, not for who walks past it.
+    Trigger { script: String, once: bool, touch: bool },
     /// A thin place: the way to the other side of the page.
     Thin { map: String, to: String },
     /// Something hidden that a rubbing shows.
@@ -651,7 +653,7 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("warp" | "door") => EntKind::Warp { map: a(1)?, to: a(2)? },
         Some("chest") => EntKind::Chest { item: a(1)?, n: w.get(2).map_or(Ok(1), |n| n.parse().map_err(|_| format!("bad count {n:?}")))? },
         Some("sign") => EntKind::Sign(a(1)?),
-        Some("trigger") => EntKind::Trigger { script: a(1)?, once: w.get(2).is_some_and(|x| x == "once") },
+        Some("trigger") => EntKind::Trigger { script: a(1)?, once: w.iter().skip(2).any(|x| x == "once"), touch: w.iter().skip(2).any(|x| x == "touch") },
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,

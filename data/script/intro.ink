@@ -50,20 +50,41 @@ script:
 
 [script intro_lamp]
 script:
+  trace kindle
+  fx flash
   if hlm_lamps == 0
-    trace kindle
     if traced >= 75
-      fx flash
       * The lamp lights at once. A hen runs away from it.
     elif won
-      fx flash
       * The flame is thin and yellow. You turn up the wick, and it gets better.
     else
-      fx flash
       * The spark goes up your sleeve. You slap it out and do it again, slower. This time it goes where it should.
+  elif hlm_lamps == 1
+    if traced >= 75
+      * It catches before your finger is off the last line.
+    elif won
+      * It spits twice, and then it burns.
+    else
+      * It goes off like a chestnut in the fire. You look round. Only the hen saw. You try again, and it lights.
   else
-    fx flash
-    * Up, and down. The lamp lights.
+    if traced >= 75
+      * It lights. You don't even blink.
+    elif won
+      * It lights at the second lick.
+    else
+      * You singe your thumb. You suck it, and draw with the other hand, and the lamp lights.
+
+# Any other lamp, later on.
+[script kindle_lamp]
+script:
+  trace kindle
+  fx flash
+  if traced >= 75
+    * The wick takes it at once.
+  elif won
+    * It smokes, and then it burns.
+  else
+    * It bangs, and there is soot on your nose. The second one lights.
 
 # ================================================================ Hollowmere: the box
 

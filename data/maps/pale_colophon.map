@@ -49,7 +49,7 @@ C = warp col_b_4 > on d
 2 = npc col_tam2
 3 = npc col_jory if pal_ally_flag
 4 = npc col_layla if pal_ally_qasreth
-T = trigger col_cairn
+T = trigger col_cairn touch
 5 = npc col_runner2
 grid:
                  

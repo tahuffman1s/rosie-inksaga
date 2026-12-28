@@ -156,6 +156,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `cards tarry` | play Blot for gold against a `[gambler]` (`data/db/gamblers.db`) |
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
+| `scene erase MAP 24,5 2x2 quill` | these tiles are wiped off the page while one looks on, by a quill or (without that word) by nothing. `scene erase who NPC quill`: a person (`gone.NPC` is then 1). `scene fire 18,8 10`: a row of so many flames; `scene out`: they go out |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |
@@ -324,7 +325,8 @@ C = npc brf_toll_sergeant
 D = npc brf_corwin_drunk if !corwin_joined
 E = chest tincture 2
 F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
-G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time)
+G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time;
+                                          # touch: it belongs to a thing beside it, and passing by does nothing)
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 grid:

@@ -304,9 +304,8 @@ script:
     fal_hesper: Dele.
     "Mister Dele": ... Oh, you've said it for me! Thank you.
     * He draws a line in the air. It goes through her symbol, and through her. Hesper is gone. For a moment the Stet still stands there without her.
-    fx flash
+    scene erase fal_bridge 1,7 1x1 quill
     * Then the gate is gone too. A white wall stands in its place, and the city is shut behind it. Hesper's key is still warm in your hand. Nobody else here remembers her.
-    tile fal_bridge 1,7 %
     set hesper_erased
     fal_rosalind: Why have we stopped? {wren}, who were you talking to? ... Why am I crying? I'm not hurt.
     if party saffi

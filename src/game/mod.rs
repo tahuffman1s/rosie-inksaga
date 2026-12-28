@@ -47,6 +47,7 @@ pub mod lock;
 mod made;
 pub mod pocket;
 mod paper;
+pub mod scene;
 #[cfg(test)]
 mod tests_jobs;
 #[cfg(test)]
@@ -127,6 +128,7 @@ pub(crate) enum Mode {
     Board(Box<jobs::Board>),
     Home(Box<home::Ui>),
     Gift(Box<heart::Gift>),
+    Scene(Box<scene::Scene>),
     /// A symbol is traced with somebody looking on.
     Trace(Box<intro::Practice>),
     /// What happened before, when a save is opened.
@@ -624,7 +626,7 @@ impl Game {
     }
     /// Is a walk in progress, or a battle playing itself: does the game want time?
     pub fn wants_tick(&self) -> bool {
-        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save) || f.drawing()) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || matches!(&self.mode, Mode::Deed(m) if m.waits()) || matches!(&self.mode, Mode::Lock(m) if m.waits()) || matches!(&self.mode, Mode::Pocket(m) if m.waits()) || matches!(&self.mode, Mode::Craft(m) if m.waits()) || matches!(&self.mode, Mode::Board(m) if m.waits()) || matches!(self.mode, Mode::Trace(_)) || self.toast.is_some()
+        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save) || f.drawing()) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || matches!(&self.mode, Mode::Deed(m) if m.waits()) || matches!(&self.mode, Mode::Lock(m) if m.waits()) || matches!(&self.mode, Mode::Pocket(m) if m.waits()) || matches!(&self.mode, Mode::Craft(m) if m.waits()) || matches!(&self.mode, Mode::Board(m) if m.waits()) || matches!(self.mode, Mode::Trace(_) | Mode::Scene(_)) || self.toast.is_some()
     }
     /// How long a step, or a beat of a battle, takes (ms).
     pub fn beat_ms(&self) -> u64 {
@@ -682,6 +684,7 @@ impl Game {
             Mode::Board(_) => "board",
             Mode::Home(_) => "home",
             Mode::Gift(_) => "gift",
+            Mode::Scene(_) => "scene",
             Mode::Trace(_) => "trace",
             Mode::Recap => "recap",
             Mode::Card { .. } => "card",
@@ -1119,7 +1122,7 @@ impl Game {
                     self.save.y = y;
                     let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (x, y) && self.ent_live(e)).cloned().collect();
                     for e in here {
-                        if let EntKind::Trigger { script, once } = &e.kind {
+                        if let EntKind::Trigger { script, once, .. } = &e.kind {
                             let flag = self.flag_of(&e, 't').trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
                             if *once && self.save.var(&flag) != 0 {
                                 continue;
@@ -1276,7 +1279,7 @@ impl Game {
                 }
             };
             // What was gathered on the way is told before the next thing is shown.
-            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Heart(_) | Stmt::Home(_)));
+            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Heart(_) | Stmt::Home(_) | Stmt::Scene(_)));
             if shows && !self.notes.is_empty() {
                 if let Some(s) = stmt {
                     self.pending.push_front(s);
@@ -1415,6 +1418,12 @@ impl Game {
                 }
                 Stmt::Home(what) => {
                     self.home_do(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Scene(what) => {
+                    self.scene(&what);
                     if !self.in_field() {
                         return;
                     }
@@ -1737,7 +1746,7 @@ impl Game {
     fn fire_at(&mut self, x: i32, y: i32) -> bool {
         let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (x, y) && self.ent_live(e)).cloned().collect();
         for e in here {
-            if let EntKind::Trigger { script, once } = &e.kind {
+            if let EntKind::Trigger { script, once, .. } = &e.kind {
                 let flag = self.flag_of(&e, 't').trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
                 if *once && self.save.var(&flag) != 0 {
                     continue;
@@ -1837,7 +1846,9 @@ impl Game {
                     }
                     return false;
                 }
-                EntKind::Trigger { script, once } => {
+                // (On the way to somewhere else, or to somebody who stands beside it.)
+                EntKind::Trigger { touch: true, .. } if !self.path.is_empty() || self.goal.is_some() => {}
+                EntKind::Trigger { script, once, .. } => {
                     let flag = self.flag_of(&e, 't');
                     // Every copy of a trigger (a wide doorway) is one trigger.
                     let flag = flag.trim_end_matches(|c: char| c.is_ascii_digit()).to_string();
@@ -2335,6 +2346,7 @@ impl Game {
             Mode::Board(_) => jobs::input(self, input, hit),
             Mode::Home(_) => home::input(self, input, hit),
             Mode::Gift(_) => heart::input(self, input, hit),
+            Mode::Scene(_) => scene::input(self, input),
             Mode::Trace(_) => intro::input(self, input, hit),
             Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
@@ -3021,7 +3033,7 @@ impl Game {
             // A door in a wall at our left or right is seen from its edge; one in the wall
             // before us is where that wall has a gap.
             '+' if wall(north) && wall(south) && !matches!(north, 'r') => {
-                let run = Run { spr: face('+'), from: 0, to: 16, thick: 0.2 };
+                let run = Run { fence: false, spr: face('+'), from: 0, to: 16, thick: 0.2 };
                 Cell { run: Some(run), ..flat(ground.clone(), 0.0) }
             }
             '+' if inside && crate::db::walkable(north) => flat(ground.clone(), 0.0),
@@ -3079,7 +3091,7 @@ impl Game {
                 let mut c = flat(ground.clone(), 0.0);
                 if n || s {
                     // It stands where the rest of the fence does, 14/16 from the back.
-                    c.run = Some(Run { spr: spr.clone(), from: if n { 0 } else { 13 }, to: if s { 16 } else { 14 }, thick: 0.15 });
+                    c.run = Some(Run { fence: true, spr: spr.clone(), from: if n { 0 } else { 13 }, to: if s { 16 } else { 14 }, thick: 0.15 });
                 }
                 if w || e || !(n || s) {
                     // Only the half that goes on.
@@ -3158,12 +3170,12 @@ impl Game {
     /// dark) the place of the lamp is another. What of the view is another then?
     fn look(&mut self) -> Option<Rect> {
         let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
-        let key = format!("{} {:?} {:?} {} {} {} {:?}", self.map.id, self.page, lamp, self.night_key(), self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather());
+        let key = format!("{} {:?} {:?} {} {} {} {:?}", self.map.id, self.page, lamp, self.night_key(), self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather()) + &format!(" {}", self.odd_key());
         if key == self.dio_key {
             return None;
         }
         // What stands there is looked up once, and not again when only the light changes.
-        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening(), self.night_key());
+        let place = format!("{} {:?} {} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening(), self.night_key() * 2 + self.lamps_out() as usize);
         if place != self.land.0 || self.dio_key.is_empty() {
             let land = Land::new(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, |x, y| self.cell(x, y), &mut |s, n| self.made.borrow_mut().soft(s, n));
             self.land = (place, land);
@@ -3319,6 +3331,15 @@ impl Game {
                 EntKind::Chest { .. } => {
                     let open = self.save.var(&self.flag_of(&e, 'c')) != 0;
                     still(self, if open { "tile.chest.open" } else { "tile.chest" }, 0.95);
+                }
+                EntKind::Thing(what) if what == "fire" => {
+                    if let Some(spr) = self.sprite_of("tile.fire") {
+                        let phase = hash(e.x, e.y) as u64 % 560;
+                        self.stand(spr, at(e.x, e.y), 1.5, how, Act::Flame { phase }, false);
+                    }
+                }
+                EntKind::Thing(what) if what == "lantern" => {
+                    still(self, "tile.home.lamp_brass", 0.7);
                 }
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
@@ -3699,6 +3720,7 @@ impl Game {
             Mode::Board(m) => jobs::paint(self, m),
             Mode::Home(m) => home::paint(self, m),
             Mode::Gift(m) => heart::paint(self, m),
+            Mode::Scene(m) => scene::paint(self, m),
             Mode::Trace(p) => {
                 self.paint_view();
                 intro::paint(self, p);

@@ -367,7 +367,7 @@ impl Game {
         let env = self.env();
         let mut scripts: Vec<&String> = m.enter.iter().collect();
         for e in &m.ents {
-            if let EntKind::Trigger { script, once } = &e.kind {
+            if let EntKind::Trigger { script, once, .. } = &e.kind {
                 let done = *once && self.save.var(format!("t.{map}.{}0", e.sym).trim_end_matches(|c: char| c.is_ascii_digit())) != 0;
                 if !done && e.cond.as_ref().is_none_or(|c| c.eval(&env)) {
                     scripts.push(script);
@@ -837,7 +837,7 @@ impl Game {
 
     /// Is there light behind this window?
     pub(crate) fn window_lit(&self, x: i32, y: i32) -> bool {
-        !self.night.dark.contains(&(x, y))
+        !self.lamps_out() && !self.night.dark.contains(&(x, y))
     }
 
     /// What of the night the picture of the place depends on.

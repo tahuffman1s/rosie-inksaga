@@ -140,6 +140,8 @@ pub struct Stands {
 /// Something flat that stands along the way we look (a fence, an open door): its picture
 /// as seen from its side, and which part of the tile (sixteenths from the back) it takes.
 pub struct Run {
+    /// A rail with posts, and not a leaf of a door.
+    pub fence: bool,
     pub spr: Rc<Sprite>,
     pub from: i32,
     pub to: i32,
@@ -447,6 +449,7 @@ impl Diorama {
         if sky.open {
             d.far_hills(sky, ox, oy, project(0.0, -BEYOND as f32, 0.0).1 as i32 + 14);
         }
+        let tall = high > VIEW.h as i32;
         for v in -BEYOND..=last {
             let row = &rows[(v + BEYOND) as usize];
             let k = reach(v);
@@ -581,7 +584,7 @@ impl Diorama {
                     }
                 }
                 for (i, c) in row.iter().enumerate().take(to).skip(from) {
-                    let Some(run) = c.run.as_ref().filter(|r| (r.from..r.to).contains(&j)) else { continue };
+                    let Some(run) = c.run.as_ref().filter(|r| (r.from..r.to).contains(&j) && (v != PAGE_H || tall)) else { continue };
                     let u = (i as i32 - k) as f32 + 0.5;
                     let l = (lum[i] + lum[i + 1]) / 2.0;
                     if l > 0.0 {
@@ -591,8 +594,8 @@ impl Diorama {
                 }
             }
             // What stands on the row, before the next one is laid over it. Nothing stands
-            // between us and the page.
-            if v != PAGE_H {
+            // between us and the page (unless there is more to be seen before it).
+            if v != PAGE_H || tall {
                 // From the sides to the middle, where we look from.
                 let mut order: Vec<usize> = (from..to).filter(|i| row[*i].stands.is_some() || row[*i].prop.is_some()).collect();
                 order.sort_by_key(|i| -(2 * (*i as i32 - k) + 1 - PAGE_W).abs());
@@ -845,18 +848,39 @@ impl Diorama {
     /// A sixteenth of something that stands along the way we look: one column of it.
     #[allow(clippy::too_many_arguments)]
     fn run(&mut self, r: &Run, u: f32, v0: f32, v1: f32, j: i32, owner: u32, ink: &Ink) {
-        let (h, col) = (r.spr.h, (j * r.spr.w / 16).min(r.spr.w - 1));
         let cam = self.cam;
-        let (a, b) = (cam.project(u - r.thick / 2.0, v1, 0.0).0, cam.project(u + r.thick / 2.0, v1, 0.0).0);
-        for ty in (0..h).rev() {
-            let p = r.spr.px[(ty * r.spr.w + col) as usize];
-            if p == CLEAR {
-                continue;
+        if !r.fence {
+            let (h, col) = (r.spr.h, (j * r.spr.w / 16).min(r.spr.w - 1));
+            let (a, b) = (cam.project(u - r.thick / 2.0, v1, 0.0).0, cam.project(u + r.thick / 2.0, v1, 0.0).0);
+            for ty in (0..h).rev() {
+                let p = r.spr.px[(ty * r.spr.w + col) as usize];
+                if p == CLEAR {
+                    continue;
+                }
+                let high = |t: i32| (h - t) as f32 / h as f32;
+                // Its top as deep as the sixteenth is, and then its front.
+                let (y0, y1) = (cam.project(u, v0, high(ty)).1, cam.project(u, v1, high(ty + 1)).1);
+                self.line(a, b.max(a + 2.0), y0, y1, p, ink, owner, depth_at(v1));
             }
-            let high = |t: i32| (h - t) as f32 / h as f32;
-            // Its top as deep as the sixteenth is, and then its front.
-            let (y0, y1) = (cam.project(u, v0, high(ty)).1, cam.project(u, v1, high(ty + 1)).1);
-            self.line(a, b.max(a + 2.0), y0, y1, p, ink, owner, depth_at(v1));
+            return;
+        }
+        // Seen from above a fence is its rail, with a post every half tile. (Its face, looked
+        // at edge on, would be a black bar.)
+        let k = j % 8;
+        let post = (2..=4).contains(&k);
+        let (wide, high) = if post { (r.thick * 1.7, 0.72) } else { (r.thick, 0.6) };
+        let (a, b) = (cam.project(u - wide / 2.0, v1, high).0, cam.project(u + wide / 2.0, v1, high).0);
+        let b = b.max(a + 3.0);
+        let edge = ((b - a) * 0.2).max(1.0);
+        let (top, front, foot) = (cam.project(u, v0, high).1, cam.project(u, v1, high).1, cam.project(u, v1, 0.0).1);
+        let depth = depth_at(v1);
+        self.line(a, b, front, foot, 0, ink, owner, depth);
+        if post {
+            self.line(a + edge, b - edge, front, foot, 13, ink, owner, depth);
+        }
+        self.line(a, b, top, front, 0, ink, owner, depth);
+        if k != 2 && k != 5 {
+            self.line(a + edge, b - edge, top, front, 15, ink, owner, depth);
         }
     }
 

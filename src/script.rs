@@ -52,6 +52,8 @@ pub enum Stmt {
     Board(String),
     /// Something between the hero and somebody (`Game::heart`): `heart aldith 3`.
     Heart(String),
+    /// Something is seen to happen (`game::scene`).
+    Scene(String),
     /// Trace the symbol of a spell with somebody looking on; then `traced` and `won`.
     Trace(String),
     /// A lock on something that is no door; then `won`.
@@ -419,10 +421,19 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
             need(1, "what")?;
             Stmt::Heart(w.join(" "))
         }
+        "scene" => {
+            let words: Vec<&str> = w.iter().map(|s| s.as_str()).collect();
+            if !crate::game::scene::fits(&words) {
+                return Err(format!("`scene`: {:?} is none", words.join(" ")));
+            }
+            Stmt::Scene(words.join(" "))
+        }
         "inn" => Stmt::Inn(int(0, None)?),
         "warp" => {
             max(2)?;
-            Stmt::Warp { map: id(0, "a map")?, to: need(1, "a symbol or x,y")?.to_string() }
+            // (`@world` and a place: out on its world.)
+            let map = if a(0) == Some("@world") { "@world".to_string() } else { id(0, "a map")? };
+            Stmt::Warp { map, to: need(1, "a symbol or x,y")?.to_string() }
         }
         "flip" => {
             max(2)?;

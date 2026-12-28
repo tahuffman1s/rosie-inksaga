@@ -31,7 +31,7 @@ J = npc tmr_girl
 2 = sign "THE THIRD CUP. Inn. The first cup is for thirst, the second for pleasure, the third goes on your bill."
 3 = rub tmr_rub_well
 4 = chest antidote 3
-5 = trigger tmr_well_scene if q.tmr_wells == 10
+5 = trigger tmr_well_scene touch if q.tmr_wells == 10
 grid:
 t...t....t..t...:....t..t......t..
 ..............,.A........,.,......

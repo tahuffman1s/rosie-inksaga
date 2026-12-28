@@ -44,6 +44,11 @@ impl Player {
                     assert!(tap(g, 100 + k as u32));
                 }
                 "namer" => g.input(Input::Tap(412, 888)),
+                // It goes on by itself.
+                "scene" => {
+                    g.now_ms += 140;
+                    g.input(Input::Tick);
+                }
                 "trace" => {
                     if self.skill > 0 {
                         g.debug_trace(self.skill);
@@ -138,8 +143,9 @@ impl Player {
             if me != edge {
                 self.walk(edge.0, edge.1);
             }
-            let d = [(1, 0), (-1, 0), (0, 1), (0, -1)].into_iter().find(|d| !self.g.map.inside(edge.0 + d.0, edge.1 + d.1)).unwrap();
+            // (The tale may have led them out already.)
             if !self.g.db.worlds.contains_key(self.g.map_id()) {
+                let d = [(1, 0), (-1, 0), (0, 1), (0, -1)].into_iter().find(|d| !self.g.map.inside(edge.0 + d.0, edge.1 + d.1)).unwrap();
                 self.g.step(edge.0 + d.0, edge.1 + d.1);
             }
             self.read();
@@ -217,6 +223,15 @@ fn play(skill: i32, answer: usize, all: bool) -> Player {
         for who in ["hlm_reeve", "hlm_ames", "hlm_button", "hlm_fenner_field"] {
             p.to(who);
         }
+    }
+    if p.answer == 0 {
+        // Back, and the lamps first: by hand, all three.
+        p.to("hlm_leave");
+        p.is("mq00", 90);
+        for l in ["hlm_lamp3", "hlm_lamp1", "hlm_lamp2"] {
+            p.to(l);
+        }
+        assert_eq!(p.g.save.var("hlm_lit_for_osric"), 1);
     }
     p.travel("brindleford");
     p.is("mq00", 100);

@@ -29,6 +29,23 @@ fn pace(direct: bool) -> Pace {
     }
 }
 
+/// After a flash another is not worth it for so long.
+const AGAIN_MS: u64 = 4000;
+
+/// How long the panel takes over things now (longer when it is cold).
+#[derive(Clone, Copy, Debug)]
+pub struct Times {
+    pub quick_ms: u64,
+    pub direct_ms: u64,
+    pub flash_ms: u64,
+}
+
+impl Default for Times {
+    fn default() -> Times {
+        Times { quick_ms: 430, direct_ms: 220, flash_ms: 1500 }
+    }
+}
+
 fn screen() -> Rect {
     Rect::new(0, 0, W as u32, H as u32)
 }
@@ -43,13 +60,16 @@ pub struct Show {
     /// The game's picture (greys) as last looked at, and whether that was upside down.
     seen: Vec<u8>,
     over: bool,
+    /// When something was sent last, and until when the panel is busy with a flash.
+    sent: u64,
+    flashing: u64,
 }
 
 impl Default for Show {
     fn default() -> Show {
         let all = (W * H) as usize;
         let presenter = Presenter::new(tusche::Rect::new(0, 0, W as u32, H as u32), TILE, pace(false), Options { whole_after_full: true, ..Options::default() });
-        Show { dots: vec![255; all], presenter, seen: vec![255; all], over: false }
+        Show { dots: vec![255; all], presenter, seen: vec![255; all], over: false, sent: 0, flashing: 0 }
     }
 }
 
@@ -144,6 +164,45 @@ impl Show {
         panel.present(&tusche::Frame { pixels: &self.dots, width: W as usize, height: H as usize }, &[all])?;
         self.shown();
         Ok(())
+    }
+
+    /// Give the panel what is due now: a flash if one is wanted (`flash`, which is then done
+    /// with), else what moved. A flash takes the panel more than a second, and with its mode
+    /// for games on it lets go of a dot half way if it is asked for something else meanwhile:
+    /// then the last picture stays there, black for white. So nothing is sent until it is
+    /// through, and none begins while dots are still on their way.
+    pub fn go<P: Panel>(&mut self, now_ms: u64, panel: &mut P, top_up: Option<TopUp>, flash: &mut bool, times: Times) -> Flush {
+        if now_ms < self.flashing {
+            return Flush::Idle;
+        }
+        if *flash && self.flashing > 0 && now_ms < self.flashing + AGAIN_MS {
+            // It has just been cleaned.
+            *flash = false;
+        }
+        if !*flash {
+            let done = self.send(now_ms, panel, top_up);
+            if matches!(done, Flush::Sent { .. } | Flush::Rested { .. }) {
+                self.sent = now_ms;
+            }
+            return done;
+        }
+        let moving = if panel.supports(Mode::Direct) { times.direct_ms } else { times.quick_ms };
+        // (The panel may have no room this moment: then at the next look.)
+        if now_ms >= self.sent + moving + 40 && self.flash(panel).is_ok() {
+            *flash = false;
+            self.cleaning(now_ms, times);
+        }
+        Flush::Idle
+    }
+
+    /// The whole panel is being shown with a flash, from now on.
+    pub fn cleaning(&mut self, now_ms: u64, times: Times) {
+        self.flashing = now_ms + times.flash_ms + 100;
+    }
+
+    /// Is the panel through with its last flash?
+    pub fn clean(&self, now_ms: u64) -> bool {
+        now_ms >= self.flashing
     }
 
     /// Nothing waits to go out.

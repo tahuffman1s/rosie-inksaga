@@ -139,6 +139,12 @@ script:
     run hlm_lamp_count
   elif hlm_night
     * The lamp is burning. There is nobody else about.
+  elif osric_taken and hlm_relight and !hlm_again1
+    * The north-west lamp. You fill it from Osric's can.
+    run kindle_lamp
+    set hlm_again1
+    add hlm_agains 1
+    run hlm_again_count
   elif osric_taken
     * The north-west lamp. It is filled and trimmed. Osric taught you how to do that.
   elif hlm_lamp1
@@ -156,6 +162,12 @@ script:
     run hlm_lamp_count
   elif hlm_night
     * The leaning lamp is burning. Its light does not reach the place where the oak was.
+  elif osric_taken and hlm_relight and !hlm_again2
+    * The leaning lamp. You have to stand on the well-side of it, the way he did.
+    run kindle_lamp
+    set hlm_again2
+    add hlm_agains 1
+    run hlm_again_count
   elif osric_taken
     * The leaning lamp. It leans toward the well. Tobin Reed used to stand there.
   elif hlm_lamp2
@@ -173,12 +185,32 @@ script:
     run hlm_lamp_count
   elif hlm_night
     * The lamp by the lane is burning.
+  elif osric_taken and hlm_relight and !hlm_again3
+    * The south lamp, with the heart on the post.
+    run kindle_lamp
+    set hlm_again3
+    add hlm_agains 1
+    run hlm_again_count
   elif osric_taken
     * The south lamp. The heart on the post is crossed out. You wonder how many other people have been erased, and whether anyone noticed.
   elif hlm_lamp3
     * The lamp is burning well.
   else
     * The south lamp of the green, by the lane.
+
+[script hlm_again_count]
+script:
+  if hlm_agains >= 3
+    * All three are burning, and the sun is up. Pip asks you what they're for.
+    choice
+      "For somebody I know."
+        hlm_pip: Can't he see?
+      "It's a test."
+        hlm_pip: They work.
+      "Goodbye, Osric."
+        hlm_pip: Who's Osric?
+    set hlm_lit_for_osric
+    xp 30
 
 [script hlm_lamp_count]
 script:
@@ -247,13 +279,7 @@ script:
     * The water is white.
     * It is as white as paper, and you cannot see your face in it. You tip it out. The grass turns white too.
     * Tobin Reed is always at the well. Now he is not here. You look across to his cottage to call him.
-    fx blank
-    tile hlm_village 28,11 %
-    tile hlm_village 29,11 %
-    tile hlm_village 30,11 %
-    tile hlm_village 28,12 %
-    tile hlm_village 29,12 %
-    tile hlm_village 30,12 %
+    scene erase hlm_village 28,11 3x2
     * The cottage is gone. There is only a square of white ground. A dog sits at the edge of it.
     * You walked past that house this morning.
     hlm_ames: Mind where you tip that, dear. Is there chalk in the water again?
@@ -373,11 +399,7 @@ script:
   hlm_dele: Stet, stet, stet... no.
   hlm_dele: Dele. That means "take it out".
   * He draws one line in the air with the huge quill.
-  fx blank
-  tile hlm_village 24,5 %
-  tile hlm_village 25,5 %
-  tile hlm_village 24,6 %
-  tile hlm_village 25,6 %
+  scene erase hlm_village 24,5 2x2 quill
   * The Moot Oak is gone.
   * It stood there for four hundred years, with the bench round it and the Reeves' marks in its bark. Now there is only a white patch on the green.
   hlm_dele: There! Much tidier. Take the young one and take the knife. The old man can watch.
@@ -399,6 +421,7 @@ script:
   hlm_dele: A magister, once. Not a very good one, I heard.
   hlm_osric_night: No. I only ever learned one symbol properly.
   * He starts to draw. It is Kindle, but he does not stop after one. He writes it again and again, joined together, right across the lane. Every stroke catches fire.
+  scene fire 18,8 10
   * A wall of flame fills the lane. The masks cannot get through it.
   hlm_osric_night: {wren}, the letter is in your coat. Take the mill road. Go!
   choice
@@ -412,8 +435,9 @@ script:
   hlm_dele: So you can remember people. But nobody will remember YOU.
   hlm_osric_night: I know. I've known for twenty years. {wren}, the lamps on the green need lighting at dusk, whoever is here to...
   hlm_dele: Dele.
-  fx blank
+  scene out
   * The wall of fire goes out.
+  scene erase who hlm_osric_night quill
   * Osric is gone. His lantern stands in the lane where he put it down. Then it falls over.
   fx dark
   * You run. Behind you Mister Dele calls out cheerfully: "Find it! We can't erase it, but we can certainly catch it!"
@@ -426,10 +450,12 @@ script:
   warp hlm_home A
   fx light
   * Morning. The house looks the same, but there is only one bed that anyone has slept in, and one cup on the shelf.
+  warp hlm_village 21,6
   * You go outside. Jessamy Fenner says good morning. She asks who will hold the ladder for you, now that you do the lamps alone, as you always have.
   * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve stands on the green and stares at the white patch where the oak was.
-  * His box is still under the window, locked.
-  * You have your quill-knife, a dented lantern, and Osric's letter. There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
+  * You walk home. There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
+  warp hlm_home A
+  * You have your quill-knife, a dented lantern, and Osric's letter. His box is still under the window, locked.
   quest mq00 90
   save
 
@@ -466,19 +492,24 @@ script:
     warp hlm_village K
   elif q.mq00 < 100
     * The mill road. You have never gone further than the third milestone.
-    * You look back once. You see smoke from the Fenners' chimney, the mill-wheel, and the three lamps on the green. They are not lit.
-    choice
-      "Go back and light them first. For him."
-        * You go back and light all three: up, and down. It is broad daylight, and nobody else knows why you do it. Goodbye, Osric.
-        set hlm_lit_for_osric
-        xp 30
-      "Go. He said not to stop."
-        * You keep walking. It was the last thing he asked you to do.
+    * You look back once. You see smoke from the Fenners' chimney, the mill-wheel, and the three lamps on the green.
+    if hlm_lit_for_osric
+      * They are lit, all three, in broad daylight.
+    else
+      * They are not lit.
+      choice
+        "Go back and light them first. For him."
+          set hlm_relight
+          warp hlm_village K
+          end
+        "Go. He said not to stop."
+          * You keep walking. It was the last thing he asked you to do.
     * You pass the third milestone. You have never been this far from home.
     quest mq00 100
     xp 40
     set chapter 1
     title "Chapter One" "The King's Peace"
+    warp @world hollowmere
     * The Tamsin Vale opens out into the wide green hills of Caldermark. The market town of Brindleford is a day's walk east, where the High Road crosses the river Brindle.
     * A carter comes the other way. One of his sleeves is torn off. "Stay on the road," he says. "I only went into the grass for a minute."
     quest mq01 10

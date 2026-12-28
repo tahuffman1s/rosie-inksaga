@@ -201,7 +201,7 @@ script:
     * The lamp at the Well-foot is out. It has a good wick and plenty of oil.
     choice
       "Light it."
-        * You draw Kindle, two strokes like a roof. It is the first symbol Osric ever taught you. The lamp lights.
+        run kindle_lamp
         * You remember being nine years old, on a ladder on Hollowmere green, with Osric beside you. "Not so hard," he said. "You're not stabbing it."
         set vrs_lamp_1
         add vrs_lamps_lit 1
@@ -313,7 +313,7 @@ script:
     * The lamp by the pond is out, and cold.
     choice
       "Light it."
-        * Up, and down. The lamp lights.
+        run kindle_lamp
         * You remember being twelve. You had let the green lamp go out in a storm, and you thought Osric would shout at you. He only said, "Well. Now you know what happens. Light it again."
         set vrs_lamp_2
         add vrs_lamps_lit 1
@@ -325,7 +325,8 @@ script:
     * The lamp at the south gate is out. Beyond it the road runs down to a tall, pale city. Past that, everything is dark.
     choice
       "Light it."
-        * The lamp lights at once. It burns higher than the others, and the flame leans south.
+        run kindle_lamp
+        * It burns higher than the others, and the flame leans south.
         * You remember the last spring morning at home. You had overslept, and Osric had already gone to trim the lamps on the green.
         set vrs_lamp_3
         add vrs_lamps_lit 1

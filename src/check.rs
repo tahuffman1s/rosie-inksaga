@@ -177,10 +177,20 @@ impl Ctx<'_> {
                     }
                 }
                 Stmt::Pick(_) => {}
+                Stmt::Scene(w) => {
+                    if let Some(who) = w.strip_prefix("erase who ") {
+                        self.written.insert(format!("gone.{}", who.split(' ').next().unwrap_or(who)));
+                    }
+                }
                 Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_) => {}
                 Stmt::Cards(s) => {
                     if !self.db.gamblers.contains_key(&s) {
                         self.err(at, format!("no gambler {s:?}"));
+                    }
+                }
+                Stmt::Warp { map, to } if map == "@world" => {
+                    if !self.db.places.contains_key(&to) {
+                        self.err(at, format!("no place {to:?}"));
                     }
                 }
                 Stmt::Warp { map, to } | Stmt::Flip { map, to } => self.spot(at, &map, &to),
