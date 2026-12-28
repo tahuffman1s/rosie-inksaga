@@ -232,7 +232,7 @@ script:
       set ast_tolliver_abroad
     "Put them down as lost. A count should be honest."
       ast_registrar: "Lost." ... We have never written that word in a census before. We thought nobody could be lost here.
-      ast_registrar: But it is true. Thank you. We should have been more honest long ago.
+      ast_registrar: But it is true. ... How is it spelled?
       set ast_tolliver_lost
   quest ast_census_q 100
   gold 600
@@ -400,7 +400,7 @@ script:
   elif q.ast_apology_q == 10
     ast_varro: My letter is in the Archive of Unsent Letters, far to the west. The writing is very neat. Be careful. It will probably bite.
   else
-    ast_varro: I still hold my post. But I feel better than I did.
+    ast_varro: I still hold my post. I have sat down twice.
 
 [quest ast_apology_q]
 name = The Strategos's Apology
@@ -455,20 +455,20 @@ script:
   * The first page shows a world of giants and walking mountains. One heavy line has been drawn through it. In the margin there is a small, neat note in different handwriting.
   vrs_mari: That is the first world. The note is by Oblivar, the sixth god, whom we call the Editor. Read it. His writing never fades on this side.
   * "Cruel without knowing it. The strong eat the weak and none of them can say why. I advise: begin again." It is signed with a small empty circle.
-  vrs_mari: The gods made each world, and he told them what was wrong with it. He said the first world should be erased. He was right, but it hurt him.
+  vrs_mari: The gods made each world, and he told them what was wrong with it. He said the first world should be erased. He was right.
   * The second page shows Asterane, with its towers and its people who never grew old. Five lines have been drawn through it, in five different hands. They look hurried and rough.
   * In the margin is the same small, neat writing: "No fault found. Let it stand."
   if party saffi
     saffi: "Let it stand." That's a Stet! That's the glyph we all learn in second year. It's his mark. We've been copying the sixth god's writing all this time!
   vrs_mari: We had learned to read our own True Names, and to change them. Then nobody grew old, and nobody was sad. The other five gods saw that we would never need them, and they were afraid.
   vrs_mari: They asked him to judge us, as he always did. He wrote: no fault found. They erased us anyway. He refused to help. So they chained him under the world, here with the people they had erased, where he could never tell anyone.
-  * She says it quietly. She has known it for a very long time.
+  * She rubs at an old ink stain on her sleeve while she says it.
   vrs_mari: The vision you saw showed only half the story. The gods erased Asterane. But one god said no.
   if party elowen
     elowen: And he has been here for two thousand years, listening to the people who were erased.
     vrs_mari: He hears every one of them, and he cannot stop. I do not think he was ever wicked. But he has heard so much grief, and he can do nothing about it. Now he believes an empty world would be kinder.
   if party corwin
-    corwin: He was given a bad order, and he refused it, and they punished him. And now he's the one whispering to Vael. Hm. I know a little of how that feels.
+    corwin: He was given a bad order, and he said no, and they chained him up for it. And now he's the one whispering to Vael. Hm.
   if party brakka
     brakka: He signed it, "No fault found," and they did it anyway? Without a hearing? That's not a judgement, that's a CRIME!
   if party nib

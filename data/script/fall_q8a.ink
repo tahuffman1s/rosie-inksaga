@@ -135,10 +135,10 @@ script:
   elif q.vrs_tobin_q == 30 and has vrs_oak_leaf
     * Tobin takes the leaf and holds it up. The light shines through its veins, and you can read the names.
     vrs_tobin: "T.R. and M.A." ... That's me. That's me and Mabby Ames, the summer before she married the cooper. I'd forgotten I ever carved that.
-    vrs_tobin: And there's Osric's. He only carved a lamp. And Edda. And the miller's family, four generations of them. It's the whole village, {wren}. The tree remembered us all.
+    vrs_tobin: And there's Osric's. He only carved a lamp. And Edda. And the miller's family, four generations of them. It's the whole village, {wren}.
     choice
       "Keep it, Tobin. It's yours."
-        vrs_tobin: I'll press it in the family book. Then there'll always be something here to tell people about Hollowmere.
+        vrs_tobin: I'll press it in the family book, at the page for '71.
         take vrs_oak_leaf
         set vrs_leaf_tobin
       "It should go in the Roll, where everyone can read it."
@@ -183,7 +183,7 @@ script:
         vrs_grey_soldier: ... Wat. I think I had a brother called Wat. Or I was Wat. Tell her Wat.
     set vrs_roll_1
   else
-    vrs_grey_soldier: I'm guarding the way in. Nobody ordered me to. I just thought somebody should.
+    vrs_grey_soldier: I'm guarding the way in. Nobody ordered me to.
 
 [script vrs_rub_wellfoot]
 script:
@@ -223,7 +223,7 @@ script:
       "You were erased. I saw your lamp fall."
         vrs_osric: You did. I'm sorry you had to see that. I'd meant to hand the lamp to you.
       "You've been here the whole time, up a ladder?"
-        vrs_osric: Well, when I got here there were two hundred people sitting in the dark. They didn't know their own names, and there wasn't one lamp lit. I had to do something.
+        vrs_osric: Well, when I got here there were two hundred people sitting in the dark. They didn't know their own names, and there wasn't one lamp lit. Somebody had a ladder.
       "You've got a lot of explaining to do."
         vrs_osric: I know. Come inside, and I'll start with the easy part.
     if party corwin
@@ -247,12 +247,12 @@ script:
     vrs_osric: The wells that went white, the neighbours nobody remembers, they're all here. The Moot Oak is on my green. Tobin Reed is telling everyone about the drought of '71. There are six hundred and twelve of us, at the last count.
     choice
       "Why didn't you tell me what I was?"
-        vrs_osric: Because it's a heavy thing to know. I wanted you to have an ordinary childhood first. I should have told you sooner. I'm sorry.
+        vrs_osric: I kept meaning to. I'd think, after supper. Then you'd be asleep, or there'd be a lamp out. I should have told you. I'm sorry.
       "Hesper gave Vael the Plumes." if !hesper_erased
         vrs_osric: ... Hesper did that? He must have shown her the boy. Oh, Hesper. She never got over losing him.
       "Hesper's gone. She was erased, holding the gate for us." if hesper_erased
         vrs_osric: I know. She came through three nights ago. She's sitting on the bench at the east end of the street, and she won't come in. I've walked past her eleven times with a cup of tea. I didn't know what to say.
-        vrs_osric: We'll talk about that later. Fighting Redactors doesn't scare me. That does.
+        vrs_osric: We'll talk about that later.
       "What do we do?"
         vrs_osric: "We." Good. I'm glad you're not leaving it all to me.
     vrs_osric: Now the hard part. Vael has the five Plumes. With those he can erase things, but he can't WRITE. To write the world again, he needs the Palimpsest Crown. The old empire made it and never used it. "Five to write and one to mend."
@@ -326,7 +326,7 @@ script:
     choice
       "Draw the caret and light it."
         * The lamp lights at once. It burns higher than the others, and the flame leans south.
-        * You remember the last spring morning at home. You had overslept, and Osric had already gone to trim the lamps on the green. It was the last ordinary day.
+        * You remember the last spring morning at home. You had overslept, and Osric had already gone to trim the lamps on the green.
         set vrs_lamp_3
         add vrs_lamps_lit 1
       "Later."
@@ -339,7 +339,7 @@ script:
   vrs_lis: I trim the wicks. Osric does the high ones. I've been here longer than him. I've been here longer than anybody except the pale people. So really it's my town, and I let him run it.
   choice
     "How long have you been here?"
-      vrs_lis: Twelve years. I was nine when I came and I'm still nine. I measure myself on the doorpost every name-day, and it's always the same. Osric says nobody grows on this side. He looks sad when he says it.
+      vrs_lis: Twelve years. I was nine when I came and I'm still nine. I measure myself on the doorpost every name-day, and it's always the same. Osric says nobody grows on this side. Then he goes and checks the oil.
     "Do you remember where you're from?"
       vrs_lis: A house with lots of books. My window looked out on a river. Father always had ink on his hands. He left thumb-marks on the bread.
       vrs_lis: When I got ill he wrote my name on his arm, here, so he wouldn't lose it. I expect it's still there. I expect he's very busy.
@@ -347,7 +347,7 @@ script:
       vrs_lis: It's all right. There's no weather, though. I'd like some rain.
   if !vrs_met_lis
     set vrs_met_lis
-    * Osric is watching from across the room. He catches your eye and shakes his head. He does not want to talk about it in front of her.
+    * Osric is watching from across the room. He catches your eye and shakes his head.
 
 [npc vrs_mari]
 name = Mari
@@ -400,7 +400,7 @@ script:
     vrs_hesper: {wren}. Yes, it's me. I remember everything I did. I had rather hoped I wouldn't.
     if party saffi
       saffi: Hesper Lune. Hesper Lune. I said that name every day. I couldn't remember whose it was, but I knew it mattered. And it's you!
-      vrs_hesper: Safiya. You said it every day? ... Oh, my dear girl. Come here. No, don't. I don't deserve it. Just let me look at you.
+      vrs_hesper: Safiya. You said it every day? ... Oh, my dear girl. Come here. No, don't, I'm all over chalk. Just let me look at you.
     vrs_hesper: Osric's in the house with the lamps. I can hear him. He wrote to me for years, and I stopped answering. Then I did the very thing he warned me about. How can I knock on his door now?
     choice
       "He's walked past this bench eleven times."
@@ -416,16 +416,16 @@ script:
   elif q.vrs_hesper_q == 20
     vrs_hesper: Well?
     * You give her Osric's answer. Supper is on Tuesday. It has been on Tuesday for thirty years, and she is late.
-    vrs_hesper: ... "Late." After thirty years, and everything I did, he says I'm late for supper.
-    vrs_hesper: I don't know what to do now, {wren}. I was the best mage in the Order. Now I'm an old woman who gave away the world.
+    vrs_hesper: ... "Late." The cheek of the man.
+    vrs_hesper: I don't know what to do now, {wren}. I've sat here three days. I've counted the lamps.
     choice
       "Teach. Six hundred people here don't know one glyph, and Vael will come for them again."
         vrs_hesper: Teach. ... I could teach everyone in Lamptown to write a Stet. "Let it stand." It protects whoever writes it. If they all knew it, Vael would have to break them one at a time.
-        vrs_hesper: Yes. Yes, I can do that. I was always good at that.
+        vrs_hesper: Yes. Yes, I can do that. Has anybody got chalk?
         set vrs_hesper_teaches
       "Go to supper. Let him forgive you. Start there."
-        vrs_hesper: But I haven't done anything to earn it.
-        vrs_hesper: ... No. He wouldn't mind that, would he? All right. I'll go and knock.
+        vrs_hesper: What would I say?
+        vrs_hesper: ... No. He'll do the talking. He'll tell me about lamps. All right. I'll go and knock.
         set vrs_hesper_supper
     quest vrs_hesper_q 100
     give seed_wit
@@ -445,7 +445,7 @@ script:
     "Then say something short."
       vrs_osric: Short. Aye. I was never good at that.
     "Do you forgive her?"
-      vrs_osric: Yes. Of course I do. I forgave her as soon as I heard.
+      vrs_osric: Aye. Of course I do. She must be frozen, out on that bench.
   vrs_osric: Tell her supper's on Tuesday. It's been on Tuesday for thirty years. And tell her she's late.
   quest vrs_hesper_q 20
 

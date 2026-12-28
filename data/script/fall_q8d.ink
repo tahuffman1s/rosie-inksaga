@@ -31,7 +31,7 @@ script:
     if q.mq08 == 60
       quest mq08 70
     elif q.mq08 < 60
-      * (This is Mari's own letter. She has not told you yet what it opens.)
+      * This is Mari's own letter. She has not told you yet what it opens.
 
 [npc vrs_seal]
 name = The Sealed Scribe
@@ -83,7 +83,7 @@ script:
     add vrs_rubbings 1
     xp 400
     if mari_joined
-      vrs_mari: He counted every day. I sat at his gate for two thousand years, and I never once went down to say good morning. I told myself I was guarding him. I think I was afraid of him.
+      vrs_mari: He counted every day. I sat at his gate for two thousand years, and I never once went down to say good morning. I told myself I was guarding him.
 
 [npc vrs_oblivar]
 name = Oblivar
@@ -124,7 +124,7 @@ script:
       "Somebody wrote you a letter. It was never sent. May I read it?"
         vrs_oblivar: ... To me? Nobody writes to me.
         * You read it aloud. It is four lines long. "To the one who said No. Thank you. I hope it is not too dark where they put you. I am leaving this on the step in case there is a post. From Perpetua, aged seven, of Lantern Row."
-        * For a long time he says nothing.
+        * One of the great fingers uncurls a little.
         vrs_oblivar: Aged seven. Her capitals are uneven. The R is backward.
         vrs_oblivar: Let it stand.
         take vrs_letter_child
@@ -138,14 +138,14 @@ script:
     "Then help me stop him."
       vrs_oblivar: How? I am chained. I can only say what is wrong with things. I told Vael what was wrong with the world, and he took it as an order. That is my fault.
     "An empty world wouldn't cry because nobody would be in it. That isn't kind."
-      vrs_oblivar: ... Yes. I knew that once. I had forgotten it. Thank you for telling me, though I did not like to hear it. Tell me again some time.
+      vrs_oblivar: ... Yes. I knew that once. Tell me again some time.
     "I'm sorry they did this to you."
       vrs_oblivar: Do not pity me. When they erased the first world, I told them to do it. I only said no to the second time. I am not innocent.
   if party elowen
     elowen: I am being forgotten, Editor. It has reached my elbow. When it is finished, shall I come to you?
     vrs_oblivar: You will go to the lamplighter's town, Leafwrit, and they will give you soup. I shall only hear you from here. But I shall listen for you.
   if party corwin
-    corwin: You refused an order. I obeyed one. I've spent nine years wishing I'd done what you did. And this is what you got for it.
+    corwin: You refused an order. I obeyed one. And this is what you got for it.
     vrs_oblivar: Yes. And I would refuse again. I have had a long time to think about it, and I was right.
   if party saffi
     saffi: We still use your mark. Every mage does, every day. "Let it stand." It's in every protective spell in the world, and nobody knows it's yours.
@@ -189,11 +189,11 @@ script:
   vrs_mari: I give this to the one I cannot read. Do not put it on. Not here, and not yet. Just keep it away from Vael. Put it in your pack, with the bread.
   choice
     "You don't have to guard this alone any more."
-      vrs_mari: No. I do not. I feel very light. It is strange, after so long.
+      vrs_mari: No. I do not. What does one do with one's hands?
     "You guarded it for two thousand years, and I get it for free?"
       vrs_mari: You will have to guard it now. I do not envy you.
     "What happens to you now?"
-      vrs_mari: I do not know. Is that not wonderful? Ask me again in an hour.
+      vrs_mari: I do not know. Ask me again in an hour.
   vrs_mari: Sit down, all of you. I know a spell that is good for tired people. My nurse used to say it over me at bedtime.
   heal
   * Then, from the dark at the far end of the hall, somebody claps slowly.
@@ -220,7 +220,6 @@ script:
   if party nib
     * Nib walks over to the mask. He takes a small bone button out of his vest and looks at it for a while. Then he puts it down beside the mask.
     nib: There. Nib has given it back. Nib is not a thief.
-    nib: ... That was for the forty houses. And for Mother.
     xp 1000
   xp 2500
   fx shake
@@ -228,13 +227,13 @@ script:
   * It is a long, ragged tear in the world. Cold white daylight shines through it, from the snow of the far north. A man stands on the other side, looking down. The five Plumes are glowing in his left hand.
   fal_vael: Thank you, Mister Dele. That will be all. You were always better at making a noise than at anything else.
   fal_vael: And thank you, Serenity. I could never have found the Crown by myself. I can read every hiding-place in the world, but you made yourself forget this one. I needed someone to carry it out to where I could see it.
-  * He writes one line in the air with a Plume. The Palimpsest Crown is gone from your pack, and it is in his hands. He looks at you and frowns, as he did in the vault. He seems to know your face.
+  * He writes one line in the air with a Plume. The Palimpsest Crown is gone from your pack, and it is in his hands. He looks at you and frowns, as he did in the vault.
   take vrs_crown
   set crown_taken
   fal_vael: I cannot wear it. I know that. It can read my name. But at the Last Page, with the five Plumes to help, I will not need to wear it. I only need to have it with me.
   choice
     "Vael. There's a town down here. Everyone you erased is in it. You should look."
-      fal_vael: ... I know about the Verso. I have never looked. If she were not there, I could not go on. And if she were, I could not go on either. So I do not look. I am a coward about that.
+      fal_vael: ... I know about the Verso. I have never looked. If she were not there, I could not go on. And if she were, I could not go on either. So I do not look.
       * Under the floor, Oblivar moves, as if he wants to speak. He says nothing.
     "You're not writing a kind world. You're writing an empty one."
       fal_vael: I have heard that said before, by someone wiser than you. I have made up my mind.
@@ -249,7 +248,7 @@ script:
     "Come and see rain."
       vrs_mari: ... Rain. Water that falls out of the sky. We wrote eleven books about it, and I have never seen it. Yes. I will come.
     "It's your choice. I won't make it for you."
-      vrs_mari: Thank you. Nobody has let me choose anything since I was fourteen. I am coming.
+      vrs_mari: Thank you. I am coming.
   * You hear many people running on the stairs behind you. One of them is ahead of the rest, and misses the last step.
   vrs_osric: {wren}! The keys stopped. All of Lamptown heard it. I brought the lamp-watch, and a ladder. I don't know why I brought a ladder ...
   * Osric Vane stops at the edge of the light. He looks up at the tear. Then he reaches out his hand, but it will not go through.
@@ -267,12 +266,12 @@ script:
   vrs_osric: There are six hundred people here, {wren}, and more come every time Vael erases something. They don't even know their own names. Somebody has to be there with soup. That's my job now.
   if party corwin
     vrs_osric: Hale. Walk on the lamplighter's left, will you? You know how it's done.
-    corwin: I do. ... You raised a good one, Vane.
-    vrs_osric: I know. I'm very proud.
+    corwin: I do. ... Does this one ever eat breakfast?
+    vrs_osric: You have to stand over them.
   vrs_osric: Mari, child. Take my scarf. It's cold where you're going. Wind it round twice.
   vrs_mari: It is ... scratchy. And it smells of lamp-oil. Is that usual?
   vrs_osric: Aye. You'll get used to it.
-  vrs_osric: Go on, {wren}. Don't look back. I'll be watching, all the way up.
+  vrs_osric: Go on, {wren}. Mind the edges. I've got the ladder.
   if q.mq08 < 100
     quest mq08 100
     xp 3000
@@ -280,6 +279,6 @@ script:
   * You climb up through the tear. The edges are cold and rough, like torn paper. Mari goes through beside you with her eyes shut and Osric's scarf round her neck.
   * Far below you can see a ring of dark lamps. Osric stands among them, holding one up to light your way.
   fx page
-  * (You are back on our side of the world. Turn the reader the right way up.)
+  * You are back on our side of the world. Turn the reader the right way up.
   * Snow is falling. You are in the far north, at the edge of the Pale, the white land where everything has been erased. A little way off you can see the lights of a town. Mari has opened her eyes, and she is looking at the snow.
   flip recto 93,24

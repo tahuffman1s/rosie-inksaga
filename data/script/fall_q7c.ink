@@ -25,7 +25,7 @@ script:
     rep marginals 5
     give lucky_coin
     xp 500
-    fal_hob: Thank you. I've sold a lot of bad ale in this place. That's the best thing that ever happened here.
+    fal_hob: Thank you. ...I ought to wash a few cups.
     end
   fal_hob: Hob Gutteridge. This is the Gutter Lamp. We've the worst ale in the Low Wards, but we've still got a cellar.
   choice
@@ -64,7 +64,7 @@ script:
       choice
         "Two are coming back. Kit's ... guarding the far end."
           fal_maud_cellar: ... Guarding the far end. Our Kit? He'd never manage that.
-          fal_maud_cellar: You're a bad liar, love, but a kind one. Thank you. I'll go down for him myself when the cellar's empty. If he's only Faded, he can still be found.
+          fal_maud_cellar: You're a bad liar, love. Never mind. I'll go down for him myself when the cellar's empty. If he's only Faded, he can still be found.
         "Two are coming back. Kit's Faded. He didn't know me, or you."
           fal_maud_cellar: ... Ah.
           fal_maud_cellar: No, you did right to tell me. I have to get all these people out of the city. I need to know the truth.
@@ -237,7 +237,7 @@ sprite = char.guard
 face = face.folk.guard.0
 script:
   fal_wounded_guard: I looked in at an open door. I thought there might be somebody inside. It was all white. There was nothing there at all.
-  fal_wounded_guard: It didn't look horrible. It looked peaceful. I nearly went in. That's what frightens me.
+  fal_wounded_guard: It didn't look horrible. It looked peaceful. I had one foot over the step.
 
 [npc fal_scholar_cellar]
 name = Magister Oonagh
@@ -248,7 +248,7 @@ script:
   fal_scholar_cellar: She didn't do it for money. Vael was her favourite pupil, and he showed her a world where her child was alive. I don't know if I could have said no.
   if party saffi
     saffi: She told me to do as I was told. She's never said that before, not once. I should have KNOWN.
-    fal_scholar_cellar: Child, she was trying to get you to the stairs. She wanted you to be safe.
+    fal_scholar_cellar: Child, she was trying to get you to the stairs.
 
 # ---------------------------------------------------------------- the Under-Calder
 
@@ -400,7 +400,7 @@ script:
   * The mask breaks in two and falls off. Chancellor Pryce looks old and small, and very surprised.
   fal_pryce: But I was right. ... I was always right. Why did nobody ...
   * He sits down on the bank against a lamp-post. The white spreads over him, and he is gone.
-  fal_rosalind: I wanted to hang him. I had it all planned. It doesn't seem to matter now. Leave the mask.
+  fal_rosalind: I wanted to hang him. I had it all planned. ...Leave the mask.
   rep crown 5
   give ring_wit
   xp 900
@@ -416,8 +416,8 @@ script:
     * You still have the box with the Second Candle. You have carried it all this way.
     choice
       "Your father told me to give you this when it was time."
-        * Rosalind opens the box and looks at the Second Candle for a long while. Then she sets it in the empty candlestick she has carried all night. It fits.
-        fal_rosalind: Odile Wickham made this, didn't she? ... I won't light it here. I'll light it at Brindleford, in front of everyone who got out. Thank you, {wren}. It means a great deal to me.
+        * Rosalind opens the box and runs her thumb down the side of the Second Candle. Then she sets it in the empty candlestick she has carried all night. It fits.
+        fal_rosalind: Odile Wickham made this, didn't she? ... I won't light it here. I'll light it at Brindleford, in front of everyone who got out. Thank you, {wren}.
         take fal_second_candle
         quest fal_candle 100
         set fal_candle_queen
@@ -429,20 +429,20 @@ script:
         quest fal_candle 30
   choice
     "You'll hold them together. You already are."
-      fal_rosalind: All I have is a list and a candlestick. But it's a start.
+      fal_rosalind: All I have is a list and a candlestick.
     "A court over a tavern. Corwin will feel at home." if party corwin
       corwin: I owe the landlord some money there. Please don't look into it, Majesty.
       fal_rosalind: I already know about it, and I've paid it. In return, I'd like my knight to stay sober.
     "Hold Brindleford. We'll be back."
-      fal_rosalind: Make sure you are. I need you.
+      fal_rosalind: Make sure you are.
   fal_rosalind: I don't know what you'll find down there. But Vael has erased a great many people. If you meet them, bring me their names. I want every one of them on my list.
-  * The Queen of Caldermark gathers her sixty people and sets off on the east road in the dark. She does not look back.
+  * The Queen of Caldermark gathers her sixty people and sets off on the east road in the dark. Somewhere in the middle a baby is crying.
   quest mq07 100
   quest mq08 10
   set chapter 8
   xp 1000
   * The well-cover has an iron lock shaped like an open eye. The key turns easily. There is no water below. There is only a pale light, and it is upside down.
-  * (This is a thin place, where you can cross to the other side. Stand at the well, and turn the page over.)
+  * This is a thin place, where you can cross to the other side. Stand at the well, and turn the page over.
 
 [npc fal_maud_green]
 name = Maud
@@ -450,7 +450,7 @@ sprite = char.villager_f
 face = face.folk.villager_f.1
 script:
   fal_maud_green: Sixty-three got out, by the Queen's count. I make it sixty-four, because I count the baby. There were eleven thousand people in that city this morning.
-  fal_maud_green: I can't stop thinking about the rest.
+  fal_maud_green: Has anyone fed that baby?
 
 [npc fal_captain]
 name = Captain Ferrers

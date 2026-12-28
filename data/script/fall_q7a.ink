@@ -48,7 +48,7 @@ script:
     fal_courier: I have a letter from Her Highness the Princess Rosalind. "My father the King is dying. The physicians say he has days. He is asking for the lamplighter."
     fal_courier: "The Archmagister has prepared the vault of the Athenaeum. The Five Plumes are not safe on the road. Bring them home and we will lock them away. Come quickly. R."
     if party corwin
-      corwin: Poor Aldric. He was never strong, but he was a decent man. It wore him out.
+      corwin: Poor Aldric. Is he in pain? Does it say?
     if party saffi
       saffi: The vault under the Athenaeum! I've only ever dusted the door. Students aren't allowed in. It has three locks, two magic seals and a cat.
     if party elowen
@@ -105,7 +105,7 @@ script:
     title "Chapter Seven" "The Candle Gutters"
     set chapter 7
     * Highcalder. Every lamp-post has a ribbon. Paper feathers hang over the Keep road in fives: green, grey, gold, blue and violet.
-    * It is Candle Week. People have heard that the Five Plumes are coming home, and they think their troubles are over.
+    * It is Candle Week, and people have heard that the Five Plumes are coming home. Strangers are buying each other drinks.
     if party corwin
       corwin: Flags. The last time they hung flags on this road, I was riding at the front of the parade.
     if party saffi
@@ -140,7 +140,7 @@ script:
     "Five, please. One of each." if gold >= 5
       gold -5
       fal_maud: There you are. Wear the thistle on the left. It looks better there.
-      fal_maud: And be careful, lamplighter. Everyone here is too happy to watch out for trouble. Somebody ought to.
+      fal_maud: And be careful, lamplighter.
     "You must hear a lot, standing here."
       fal_maud: The Chancellor's old clerks have all found new work, and none of them will say where. The Athenaeum has its lamps lit all night. And somebody's buying up pumice. What for?
       fal_maud: But I only sell flowers.
@@ -212,7 +212,7 @@ face = face.folk.monk.3
 script:
   fal_candle_monk: The Moon Abbey sent me to watch the King's candle. When a king of Caldermark is dying, one of us sits with it.
   fal_candle_monk: There is only a thumbnail of it left. This morning he asked me if it hurts a candle to go out. I said no candle has ever complained.
-  fal_candle_monk: He laughed at that. I was glad.
+  fal_candle_monk: He laughed. Then he wanted soup.
 
 [npc fal_noble]
 name = Lady Farrow
@@ -380,7 +380,7 @@ script:
     fal_aldric: I wanted to meet you. They tell me nobody can read your name, not even by magic. My whole life has been read. They lit a candle, and everyone knew when I would die.
     choice
       "You don't have to face this alone."
-        fal_aldric: I don't. I never have. I had good people round me all my life, and I thanked them as often as I could.
+        fal_aldric: I don't. Rosalind reads me the grain reports. I have not told her how dull they are.
       "I light lamps, sir. I'm not sure I like these candles."
         fal_aldric: Nor do I. After forty-one years I still think it's a grim custom. But the people like it.
       "Is there anything you want done?"
@@ -393,7 +393,7 @@ script:
   elif has fal_second_candle and q.fal_candle == 10
     * The King waits a moment, then opens the box. The second candle is as tall as a child.
     fal_aldric: Oh, Odile Wickham. I remember her. She was a small girl holding a mould, and she scowled at the archbishop.
-    fal_aldric: Bless her. But no. I've had my candle. I'm not afraid.
+    fal_aldric: Bless her. But no. I've had my candle.
     fal_aldric: Give it to my daughter, when it's time. Not before. You'll know when. And tell Odile thank you, from me.
     quest fal_candle 20
     xp 300
@@ -432,7 +432,7 @@ script:
         fal_rosalind: I know. I let them hang the flags. If they're hanging flags, they aren't panicking and buying up all the flour.
       "What happens after?"
         fal_rosalind: Then I'll be Queen of a country that is being erased from the north, a mile every month. I want the five Plumes behind a locked door before that starts. So please, go and lock them up for me.
-    fal_rosalind: Hesper is waiting below the Athenaeum. And {wren}, thank you. I mean it.
+    fal_rosalind: Hesper is waiting below the Athenaeum. Thank you, {wren}.
   elif q.mq07 == 40
     run fal_rosalind_scene
   elif q.mq07 < 70

@@ -124,7 +124,7 @@ script:
     nib: Nib has stolen from the motley one, and lived. Nib would not steal from this one. Nib is afraid of him.
   fal_vael: You will think I bribed Hesper. I did not. I showed her a page of the world I am going to write. In it, her boy is thirty. He has a beard, and he comes to supper on Tuesdays. I only left out the fever that killed him.
   fal_vael: That is all I want to do. I will write the world again, and leave out the fevers and the Fading. Nobody will lose a child.
-  fal_vael: I am not going to hurt you. I am going to make a world where no one is ever hurt.
+  fal_vael: I am not going to hurt you.
   * He looks at {wren} a moment longer and frowns, as if he knows that face but cannot place it. Then he steps back into the shadow and is gone. The five Plumes are gone with him.
   set plumes_lost
   fx shake
@@ -155,7 +155,7 @@ script:
     fx blank
     * The door of the Athenaeum is gone. There is only a white patch where it was, and the white is spreading.
     * The flags are still up, but the city is being erased, one house at a time. People stop in the street, try to say a name, and can't. Then they turn grey and walk on.
-    * Nobody is screaming. They have already forgotten what they lost.
+    * Nobody is screaming.
     if party elowen
       elowen: This is how it was in the Glade. But there it was slower.
     if party brakka
@@ -361,7 +361,7 @@ script:
   * A small black cat with one white foot sits on a doorstep. The house behind it is gone. There is only white.
   * The cat stares into the white, as if somebody will come out.
   if party elowen
-    elowen: The cat still remembers the house. It is waiting for whoever lived there.
+    elowen: Someone in that house used to let it in.
   choice
     "Come on, Comma. Tess is asking for you."
       * The cat turns an ear at the name "Tess". It thinks for a moment, then lets you pick it up. It purrs loudly.

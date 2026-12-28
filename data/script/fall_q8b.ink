@@ -23,7 +23,7 @@ script:
     elowen: I do not know you. Forgive me. But when you spoke, I lowered my arm at once.
     vrs_ysolwe: I was your teacher. Ysolwe Rowanshade, Thornwarden. I was erased the winter the skin-script began to fade. That is why you forgot me.
     elowen: There is a year I cannot remember. I have my first bow, and then I have my warden's oath, and nothing between. I thought it was my own fault.
-    vrs_ysolwe: It was not your fault. It was stolen from you. Now, stand so. Elbow DOWN. There. That is better.
+    vrs_ysolwe: It was stolen from you. Now, stand so. Elbow DOWN. There.
     * Elowen holds her arm exactly as she is told. She stands like that for a long time.
     xp 400
   else
@@ -124,7 +124,7 @@ script:
     "That must be hard to watch."
       vrs_bride: It was, the first year. I don't look so often now. I teach a class. There were forty children down here, and not one of them could read.
     "You could be angry. Nobody would blame you."
-      vrs_bride: Not at him. He never left me. He doesn't even know. I'm angry with the people who did this to us.
+      vrs_bride: Not at him. He doesn't even know. (She smooths the dress.) I'd like ten minutes with whoever held the brush.
 
 [npc vrs_piper]
 name = Verse-monger Hale
@@ -150,7 +150,7 @@ script:
     "She's alive, and she's Queen. She got sixty people out."
       vrs_steward: Sixty! And she's safe? Oh, thank you. I have been so worried.
     "She couldn't remember your name. But she knew she'd lost someone."
-      vrs_steward: She knew? ... I have looked after her since she could walk. Thank you for telling me.
+      vrs_steward: She knew? ... Did she have her warm cloak on?
 
 [script vrs_rub_lamptown]
 script:
@@ -188,7 +188,7 @@ script:
   vrs_idris: All the lost pages are here. I found them blowing about the streets. I have put four thousand books back on their shelves in the Roll-house.
   if party saffi
     saffi: The words from the Blank Stacks are HERE? All of them? What about my mother's notes on the Second Almanac?
-    vrs_idris: The Almanacs are in the west, in an archive full of letters that were never sent. I do not go there. The letters bite. But yes, Lady al-Zahir. Nothing written is ever truly lost. It all comes here.
+    vrs_idris: The Almanacs are in the west, in an archive full of letters that were never sent. I do not go there. The letters bite. But yes, Lady al-Zahir. The notes as well.
     saffi: ... He called me Lady al-Zahir, and I didn't even mind.
 
 [npc vrs_card_player]
@@ -266,7 +266,7 @@ script:
     choice
       "He's called Ilk, and he was a Redactor. He asked me not to say. But he should be on the Roll."
         vrs_sabel: A Redactor? And his own people erased him? ... Well. The Roll doesn't ask what anybody did.
-        vrs_sabel: "Ilk, late of the Clean Page. Came through." There. He's one of us now.
+        vrs_sabel: "Ilk, late of the Clean Page. Came through." There.
         set vrs_ilk_listed
       "He asked to be left off. Leave a line blank for him."
         vrs_sabel: A blank line, on MY Roll? ... No, you're right. It's his name. I'll number the line and leave it for him. That makes six hundred and fifteen.
@@ -296,7 +296,6 @@ sprite = char.elder_f
 face = face.folk.elder_f.4
 script:
   vrs_roll_reader: I come in every day to read my line. "Thrup, Agnes, of Brindleford, came through 3rd of Reaping." I like to see that it's still there.
-  vrs_roll_reader: It always is.
 
 # ---- the Long House
 
@@ -320,7 +319,7 @@ script:
         * She points at the small person, then at herself. Then she points at the tall person, and holds out the stick to you.
         * You draw a third person beside them, holding a lamp. She looks at it carefully, and adds a hat.
         "Small girl": ... Dot.
-        * She puts a big black dot at the end of the picture. Perhaps Dot is her name. She seems happy with it.
+        * She puts a big black dot at the end of the picture. Perhaps Dot is her name.
       "The clerk would like to know what to call you. You don't have to say."
         * She thinks about this for a long time. Then she takes your hand, turns it over, and makes a small black mark on your palm with the burnt stick.
         * It is a dot. She points to it, and then to herself.
@@ -351,7 +350,7 @@ script:
   elif vrs_ilk_blank
     vrs_ilk: She left a line for me, with a number and no name. I go and look at it. I'll write my name there soon. Not today.
   else
-    vrs_ilk: I carry water for the Long House. Nobody asked me to. It's the least I can do.
+    vrs_ilk: I carry water for the Long House. I've asked for a bigger bucket.
 
 [npc vrs_flicker]
 name = Flicker
