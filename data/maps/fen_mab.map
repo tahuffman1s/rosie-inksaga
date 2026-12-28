@@ -67,7 +67,8 @@ theme = abbey
 kind = interior
 A = warp mab_abbey B on +
 B = npc mab_ferrun
-C = sign "A grey feather pen stands in the inkwell on the Abbot's desk. The ink on its tip is wet. Somebody uses it every day. Nobody has tried to hide it."
+C = sign "A grey feather pen stands in the inkwell on the Abbot's desk. The ink on its tip is wet. Somebody uses it every day. Nobody has tried to hide it." if !plume_dusk
+I = sign "The Abbot's inkwell. There is no pen in it." if plume_dusk
 D = npc mab_reader
 E = npc mab_listener
 F = sign "The lectern holds the book of someone's life, open at the last page. A monk reads it aloud once to the empty benches. Then it is shelved, and the next is fetched."
@@ -78,7 +79,7 @@ grid:
 #k.k.k.aaa.k.k.k#
 #......._.......#
 #.l....._B...l..#
-#....m.C_.......#
+#....mIC_.......#
 #......._.......#
 #|.....F_D....|.#
 #......._.......#
@@ -96,14 +97,15 @@ theme = abbey
 kind = interior
 A = warp mab_abbey C on +
 B = npc mab_hosteller
-C = npc mab_agnes
+C = npc mab_agnes if !mab_agnes_gone
+F = npc mab_inkle if mab_kind_told
 D = npc mab_pilgrim
 E = npc mab_almoner
 grid:
 #################
 #b.b.b.b#..h....#
 #.......#.......#
-#.......+..m.q..#
+#.......+F.m.q..#
 #b.b.b.b#..q..C.#
 #########.......#
 #...............#
@@ -122,8 +124,9 @@ theme = library
 kind = interior
 A = warp mab_abbey D on +
 B = npc mab_vesper
-C = npc mab_inkle
-D = npc mab_orrin
+C = npc mab_inkle if !mab_kind_told
+D = npc mab_orrin if !mab_kind_told
+H = npc mab_orrin if mab_kind_told
 E = sign "THE LISTS OF THE DEAD, Gloamfen and the southern roads. Every name is one line. Here and there a line is blank. Nothing has been rubbed out. There is just clean paper."
 F = sign "Shelf mark: LIVES READ, years 1100 to 1199. There are far fewer books after 1190."
 G = rub mab_rub_lists
@@ -136,7 +139,7 @@ grid:
 #.kkFk.kkk.kkkk.#
 #...............#
 #..m.q....m.q.G.#
-#..B......C.....#
+#..B......CH....#
 #...............#
 #.kkkk.....kkkk.#
 #.......D.......#

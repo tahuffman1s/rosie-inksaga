@@ -4,23 +4,31 @@
 script:
   if q.mq06 >= 50 and q.mq06 < 60
     quest mq06 60
-  fx dark
-  * The lamp goes dim, and a golden light fills the room. The water is gone and the shelves are whole again. The room is full of tall, pale people in long robes. They can't see the party. This is a vision of the past.
+  * The lamp goes dim, and a golden light fills the room.
+  scene visit fen_vis_reading A
+  * The shelves are whole again. None of these people can see you. This is a vision of the past.
   "Ghost-text": THE READING ROOM OF THE SOUTHERN GARDENS, IN THE THREE HUNDREDTH YEAR OF ASTERANE.
-  * A child of about nine stands at a lectern, looking through a magic glass. An old man is beside her. Both of them are laughing.
+  * The child at the lectern is about nine. She is looking through a magic glass, and the old man beside her is laughing.
   "The child": I can see it! Master, I can see it, it's so long! Is that all me?
   "The old scholar": That is your True Name. Everything you are is written in it. Every Asteranean reads their own on their ninth birthday. Read me the third line.
   "The child": "...and she shall be afraid of the dark." But I don't want to be.
   "The old scholar": Then take the pen and cross it out. Gently. There. How is the dark now?
   "The child": ...It's only a room with the lamp out.
-  * All down the hall other people are reading their own names, with pens in their hands. They are calmly making small changes.
-  fx light
+  scene face fen_v_child 4,9
+  * The others at the desks are reading their own names too. They have pens in their hands, and they are calmly making small changes.
+  scene back
   if party saffi
     saffi: They could READ their True Names. And change them! When we do magic, we write signs in the air and hope they work. These people could rewrite themselves.
   if party corwin
-    * Corwin still sees something. He is standing in a village street at dusk with a written order in his hand. A woman in a doorway asks him when the soldiers are coming back.
+    * Corwin still sees something. He takes hold of your arm, and then you see it too.
+    scene visit fen_vis_street A
+    * It is Corwin, nine years younger, with a written order in his hand.
     "The woman in the doorway": You'll hold the ford, though. Ser? You said the Crown holds the ford.
-    * In the vision he does what he did then. He folds the order and rides away. But this time the Library makes him watch his own face as he does it. He looks quite calm.
+    * He folds the order. He does what he did then.
+    scene leave fen_v_corwin
+    scene wait 3
+    * The Library let him see his own face as he walked past. He looked quite calm.
+    scene back
     corwin: ...
     corwin: So that's what I'm afraid of. I thought it would be the fighting.
     choice
@@ -30,30 +38,36 @@ script:
         corwin: I'd like to say no, lamplighter. I'd have liked to say no then.
       "Keep walking. It wants you to stand still."
         corwin: Aye. You're right. Come on, then. I've had worse.
-  * The water is back, black and knee-deep, and the shelves are covered in slime. But the way down is open.
+  * The shelves are covered in slime again. The way down is open.
 
 [script fen_lib_s2]
 script:
-  fx dark
   * The golden light comes back, and the sound of a crowd.
+  scene visit fen_vis_square A
   "Ghost-text": THE FOUR HUNDREDTH YEAR OF HEALTH. A NOTICE TO THE CITIZENS: TODAY THE LAST CEMETERY OF ASTERANE BECOMES A PUBLIC GARDEN.
-  * A crowd stands in a square. A man in an apron hands his spade to a magistrate, and gets a trowel and a packet of seeds in return. Everyone claps. He was the last gravedigger in the world, and now he will be a gardener.
+  * The man among the graves hands his spade to a magistrate, and gets a trowel and a packet of seeds in return. Everyone claps. He was the last gravedigger in the world, and now he will be a gardener.
   "The gravedigger": There's been nobody to bury for four hundred years, your honour. I kept the graves tidy.
   "The magistrate": And now you shall grow roses. Nobody in Asterane dies any more. We have crossed out old age. We have crossed out sickness. We have even crossed out grief, and there is no longer a word for it. We have put up a plaque.
-  * At the back of the crowd stands a very old woman with a ring of keys. She is a librarian. She is not clapping.
+  scene walk fen_v_librarian 11,7
+  * A very old woman with a ring of keys comes forward from the back. She is a librarian. She was not clapping.
   "The old librarian": A book needs a last page, your honour. I don't think it is right to leave it out.
   "The magistrate": Madam, you are four hundred and sixty. You might live for ever.
   "The old librarian": I might. But nobody asked me if I want to.
-  * The crowd laughs, kindly. The gravedigger is still holding the trowel. He turns it over and looks at the back.
-  fx light
+  scene leave fen_v_librarian
+  * The crowd laughs, kindly. The gravedigger turns the trowel over and looks at the back.
+  scene back
   if party elowen
     elowen: They crossed out their own grief. Mother Lacuna took grief away from my people too, and called it medicine. She did not put up a plaque.
   if party saffi
-    * Saffi still sees something. She is in a room she knows, with blue tiles and a fountain. Forty tutors stand in a row with their heads bowed. She asks a question, and they all agree with it.
+    saffi: Wait. I know that fountain.
+    scene visit fen_vis_tutors A
+    * She is in a room with blue tiles, and her tutors stand in a row with their heads bowed. She asks a question. They all agree with it.
     * Then she says something wrong on purpose. They agree with that too. They tell her how well she put it.
     "A tutor, bowing": The Lady Safiya is correct. The Lady Safiya is always correct.
     saffi: No. No, I got that WRONG, I got it wrong on purpose, somebody tell me...
-    * Nobody does. In the vision she is seventy years old, and the tutors are still bowing.
+    scene walk fen_v_saffi 8,3
+    * Nobody does. She goes right up to them, and they bow lower.
+    scene back
     saffi: ...It isn't real. I know it isn't real, because I ran away from there.
     saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was twenty. How would I know?
     choice
@@ -64,14 +78,20 @@ script:
         saffi: ...It was a doodle. All right. Let's go on.
       "You told a Calligarch she was wrong, to her face."
         saffi: I was angry, that's all. ...But I was right. I even had the book to prove it. Fine. Let's go on.
-  * The vision ends and the water comes back. Somewhere below, something large is moving.
+  * Somewhere below, something large is moving.
 
 [script fen_lib_s3]
 script:
-  fx dark
-  * This time the light is white and cold, like the sky before snow. The Asteraneans in the reading room have all stopped, and they are looking up.
+  * This time the light is white and cold, like the sky before snow.
+  scene visit fen_vis_reading A
+  scene face fen_v_reader_c 4,0
+  scene face fen_v_reader_d 12,0
+  scene face fen_v_scholar 8,0
+  * It is the reading room again, six hundred years later. They have all stopped, and they are looking up.
   "Ghost-text": THE NINE HUNDREDTH YEAR. NOTES OF THE COLLEGE OF WEATHER: SOMETHING IS WRONG WITH THE SKY.
-  * In the vision the ceiling is gone. High above, six huge figures lean over the world and look down. They are the Six Gods. They are too large for their faces to be seen.
+  scene visit fen_vis_dark A
+  scene shake
+  * There is no ceiling. Six huge figures lean over the world and look down, and they take the light away. They are the Six Gods. You cannot see their faces. They are too large.
   "A voice like noon": They have read their own names, and they are changing them. They have rewritten everything We wrote in them.
   "A voice like stone": They do not die any more. We cannot control people who do not die. We made them, and now they do as they like.
   "A voice like leaves": They are beautiful. I made them beautiful. I am afraid of what I made.
@@ -81,8 +101,9 @@ script:
   * Nobody answers.
   "A sixth voice": When We erased the first world, I told you what was wrong with it, and you agreed. Now tell me what is wrong with this one.
   "A voice like noon": Nothing. That is why We are afraid.
-  * Down in the reading room a clerk of the College of Weather looks at the dark sky and writes: "Rain expected."
-  fx light
+  scene walk fen_v_reader_c 5,11
+  * One of the readers is a clerk of the College of Weather. He looks at the dark sky and writes: "Rain expected."
+  scene back
   if party brakka
     brakka: That was Thale. "A voice like stone." That was the BINDER, and he was frightened. Of people!
   if party nib
@@ -90,10 +111,15 @@ script:
   if party corwin
     corwin: Five for it, and one asking why. I've sat at that table. I was one of the five.
   if party elowen
-    * Elowen still sees something. She is in the Weeping Glade with her people. They are speaking the names of those who have been forgotten, as they always do. She waits for hers.
+    * Elowen has not moved. She still sees something.
+    scene visit fen_vis_glade A
+    * Her people are round the water in the Weeping Glade. They are speaking the names of those who have been forgotten, as they always do. She waits for hers.
     * It does not come. They finish the list. They look straight through her. A warden she trained herself says, to nobody: "That is all of them, I think."
+    scene walk fen_v_elowen 8,8
     elowen: I am here. Faelar. I am standing here.
-    * In the vision there is no writing on her left arm at all.
+    scene leave fen_v_warden_e
+    * There is no writing on her left arm at all.
+    scene back
     elowen: ...
     elowen: They did not even stop at the place where my name should be.
     choice
@@ -104,31 +130,42 @@ script:
       "It hasn't happened. And it doesn't have to."
         elowen: No. It does not. Thank you.
   if q.fen_overdue_q == 0
-    * Across the flooded hall there is one door that is still dry. Something tall and half transparent stands at a desk beside it, stamping papers that are not there.
-  * The white light goes out. Below this floor the walls are older. The stair goes down into the oldest part of the Library, the Undertext.
+    * From somewhere on this floor comes a steady thump, like a stamp on paper.
+  * Below this floor the walls are older. The stair goes down into the oldest part of the Library, the Undertext.
 
 [script fen_und_s1]
 script:
   if q.mq06 >= 50 and q.mq06 < 70
     quest mq06 70
-  fx dark
-  * Another vision. A single lamp stands on a desk, and a young woman of about twenty is writing as fast as she can.
+  * Another vision.
+  scene visit fen_vis_desk A
+  * A young woman of about twenty is writing as fast as she can, by a single lamp.
   "Ghost-text": THE LAST YEAR. THERE WAS NO TIME TO NUMBER IT.
-  * There is ink all over her arms. Around her, people are emptying the shelves, but they don't know where to take the books. Through a high window something huge can be seen, coming down out of the sky.
+  scene walk fen_v_reader_c 5,8
+  scene shake
+  * There is ink all over her arms. The others are emptying the shelves, but they don't know where to take the books. Something huge is coming down out of the sky. You can see it through the high window.
+  scene walk fen_v_chamberlain 9,7
   "A chamberlain": Highness, the Council is waiting. They wish to know if the Crown is finished.
   "The woman at the desk": It is finished, but it's no use. It only works with the First Pen, and the gods have that. Tell the Council to go home and be with their families.
   "A chamberlain": And you, Highness?
   "The woman at the desk": I am going to hide it. They will erase the city, but they cannot erase what they cannot read. One day someone will come whom they cannot read either. I am writing that person a letter. Please go, I have very little time.
+  scene leave fen_v_chamberlain
+  scene face fen_v_mari 8,12
   * She looks up, straight at {wren}.
-  fx light
+  scene back
   * "Five to write and one to mend, crown the hand that holds the pen." Every child in Caldermark knows that skipping rhyme. It is about this Crown.
   if party saffi
     saffi: The Palimpsest Crown. It's real! They finished it, and somebody younger than me hid it from the gods. And I thought I was a good student.
   if party brakka
-    * The vision changes for Brakka. She is standing in front of the Wall of Law in Gravenhold, where every law and oath of her people is carved. It is smooth. There is nothing on it.
+    brakka: Hold on. That's not HER wall. That's OURS.
+    scene visit fen_vis_wall A
+    * This is the Wall of Law in Gravenhold, where every law and oath of her people is carved. It is smooth. There is nothing on it.
     * She puts her hand to her beard. All her tags are there, and every one is blank.
     brakka: No. No, I KNOW what they said. That one's my grandmother's debt, paid off. That one's my journeyman's oath. I can FEEL the letters...
-    * She can't. In the vision a young Dvarrin walks past, whistling, and smooths over the last line on the Wall. He does not know that it was ever writing.
+    scene walk fen_v_dvarrin 10,3
+    * A young Dvarrin comes past, whistling, and smooths over the last line on the Wall. He does not know that it was ever writing.
+    scene leave fen_v_dvarrin
+    scene back
     brakka: Ink runs. Stone stays. I've said it ten thousand times. I've shouted it at YOU.
     brakka: It isn't true, is it? It stays as long as there's somebody left to read it. I've known that since I served Uncle the writ. Why d'you think I shout?
     choice
@@ -142,16 +179,18 @@ script:
 
 [script fen_und_s2]
 script:
-  fx dark
-  * The last vision. The whole city can be seen from above, with its towers and gardens and the great white library. A million people are looking up.
+  * The last vision. You are high up.
+  scene visit fen_vis_city A
+  * This is the whole city, with its towers and gardens and the great white library. A million people live here. They are all looking up.
   "Ghost-text": THIS IS THE LAST THING WRITTEN IN ASTERANE. IT WAS WRITTEN FROM UNDERNEATH.
-  * Something comes down out of the sky. It is a knife as wide as the horizon. It moves slowly across the city and scrapes it away, the way a scribe scrapes old ink off a page.
-  * Behind it there are no ruins, only clean white ground. The people are not killed. They are pushed down through the ground, to the other side of the world.
+  * Something comes down out of the sky. It is a knife as wide as the horizon.
+  scene erase fen_vis_city 0,0 17x7
+  scene erase fen_vis_city 0,7 17x7
+  * It scrapes the city away, the way a scribe scrapes old ink off a page. The people are not killed. They are pushed down through the ground, to the other side of the world.
   * Five great hands are holding the knife.
   * The sixth hand is not. It is held open over the city, trying to protect it. Nothing here says what happened to that hand. The record ends here.
-  fx blank
   "Ghost-text": WE WERE NOT WICKED. PLEASE REMEMBER THAT. WE WERE FOOLISH AND VERY HAPPY, AND THE GODS ERASED US FOR IT. THEN THEY MADE YOU, AND THEY MADE SURE THAT YOU WOULD DIE, SO THAT YOU WOULD NEVER FRIGHTEN THEM.
-  fx light
+  scene back
   set knows_asterane
   * So that is the first half of the truth. {wren}'s world is the third one. The second was Asterane. The gods erased it because they were afraid of it, and what they erased is still there underneath.
   if party corwin
@@ -161,12 +200,22 @@ script:
   if party brakka
     brakka: They made us so that we die. On purpose! So we'd never be a danger to them. If a smith did that to a blade, I'd have her tags.
   if party nib
-    * Nib still sees something. He is on a lily-raft on the south water at evening, singing the silly song about his village. Forty houses. He gets to the twelfth.
+    * Nib still sees something. He hums, and then you are both out on the water.
+    scene visit fen_vis_lake A
+    * He is an old grey frog on a lily-raft, singing the silly song about his village. Forty houses. He gets to the twelfth.
     nib: "One had a door that... one had a..."
-    * He stops, and starts the verse again. In the vision he is a grey old frog, and he has forgotten parts of the song. Each time he forgets a house, a light on the far bank goes out. He makes things up to fill the gaps, but it doesn't help.
+    tile fen_vis_lake 2,3 ~
+    scene wait 5
+    * A light on the far bank has gone out. He starts the verse again.
+    tile fen_vis_lake 14,3 ~
+    scene wait 5
+    tile fen_vis_lake 11,5 ~
+    scene wait 3
+    * Each time he forgets a house, its light goes out. He makes things up to fill the gaps, but it doesn't help.
     nib: No. Nib knows them. Nib knows all of them. There's the one with the goose, and the one with the bell, and the... and the...
     * There is one small light left on the bank.
     nib: Nobody else remembers those houses. Only Nib. And Nib forgot where he put his spoon this morning.
+    scene back
     choice
       "Then teach it to me. All forty. I can't forget."
         nib: ...You can't, can you? Oh. Oh, that is good. Sit down with Nib tonight. Bring bread. It has a great many verses, and some of them are rude.
@@ -194,13 +243,15 @@ script:
 script:
   if q.mq06 >= 80
     end
+  scene visit fen_room_last A
+  scene hero 8,9
   if fen_boss_met
     * The knight is standing where it stood before. It lifts its head.
     "The Unfinished": Again. Good. You came back. Nobody comes back.
   else
     set fen_boss_met
-    * The last room of the Library has no shelves. There is one desk with one sheet of paper on it. A knight stands over it, holding a pen that will not write.
-    * The knight is only a drawing, an outline in old brown ink. Parts of it are missing, and the wall shows through the gaps.
+    * This is the last room of the Library. There is one sheet of paper on the desk. The knight that stands over it is holding a pen that will not write.
+    * It is only a drawing, an outline in old brown ink. Parts of it are missing, and the wall shows through the gaps.
     "The Unfinished": Borrowers. At last. I have been trying to finish this line for two thousand years, and I cannot.
     if party corwin
       * It turns. For a moment it stands just the way Corwin does.
@@ -227,7 +278,8 @@ script:
     "The Unfinished": The people of Asterane crossed out everything they did not like about themselves. All of it had to go somewhere. It came down here, and it became me.
     "The Unfinished": I do not want to hurt you. I want to be finished. This is the only way I know.
   battle the_unfinished noflee
-  * The knight goes down on one knee beside the desk. Its outline is fading. The pen rolls out of its hand. It is smiling.
+  scene hero 8,7
+  * The outline of the knight is fading. The pen rolls out of its hand. It is smiling.
   "The Unfinished": There. Yes. That is nearly it. Now the line. Your knife was a pen once. Write the last line for me, borrower. None of us ever wrote one. We did not want anything to end.
   * The sheet on the desk has the same sentence on it, started again and again, and never finished. {wren} takes the Stylus and puts the point to the page.
   choice
@@ -241,8 +293,8 @@ script:
       * The Stylus writes. The Unfinished reads it over {wren}'s shoulder and stands up straight. For a moment there are no gaps in it at all.
       "The Unfinished": Yes. That is true. None of us dared to write it. Thank you.
   fx blank
-  * Then the knight is gone. On the desk there is only a sheet of paper with one finished sentence on it.
-  fx light
+  scene hide fen_unfinished
+  * There is only the sheet of paper, with one finished sentence on it.
   set knows_asterane
   set fen_reading_passed
   xp 3000
@@ -253,19 +305,23 @@ script:
   if party saffi
     saffi: A two-thousand-year-old library tried to read you, and it couldn't. I want to write a paper about that. You can be first author.
   quest mq06 80
-  * The Reading is over. A dry white stair has appeared, going up out of the room into moonlight. It smells of candle wax, like the Abbey.
+  scene back
+  scene come fen_lampdesk @2
+  fen_lampdesk: I heard the pen stop. There is a stair of mine that goes up to the Abbey, borrower. It smells of candle wax. Shall I show you?
   choice
-    "Take the white stair. (To the Moon Abbey.)"
+    "Yes. Take us up."
+      scene hero @1
       warp mab_hall A
-    "Stay. There may be more down here."
-      * The stair will still be there later. Speak to the Night Librarian at the desk with the lamp, on this floor, and she will show you the way up.
+    "Not yet. There may be more down here."
+      fen_lampdesk: Then I shall be at my desk, with the lamp. Come to me when you want the stair.
+      scene leave fen_lampdesk
 
 [npc fen_lampdesk]
 name = The Night Librarian
 sprite = char.ghost
 face = face.folk.ghost.5
 script:
-  * A lamp is burning on a reading desk. Behind it sits a tall pale woman with a ring of keys, sorting slips of paper. She is the old librarian from the vision, or her ghost.
+  * A tall pale woman with a ring of keys is sorting slips of paper by a lamp. She is the old librarian from the vision, or her ghost.
   if q.mq06 >= 80
     fen_lampdesk: You finished it. I heard the pen stop. That is the first book anyone has finished in this building since I came to work here. Thank you.
     choice
@@ -301,10 +357,11 @@ script:
     fen_seventeen: THE RESERVE IS OPEN TO YOU, BORROWER. PLEASE DO NOT LICK YOUR FINGER TO TURN THE PAGES.
     end
   if fen_seventeen_beaten
-    * The door-keeper lies in two halves beside its desk. Its stamp is still going up and down, slower each time.
+    set down.fen_seventeen
+    * The door-keeper's stamp is still going up and down, slower each time.
     end
   if q.fen_overdue_q == 0
-    * A tall machine of pale metal stands at a desk in front of a dry door. It is stamping slips of paper, but there are no slips. It has worn a hollow in the desk.
+    * It is a tall machine of pale metal. It is stamping slips of paper, but there are no slips.
     fen_seventeen: GOOD EVENING, BORROWER. THIS UNIT IS DOOR-KEEPER SEVENTEEN. THE RESERVE COLLECTION IS BEYOND THIS DOOR. PLEASE SHOW A BORROWER'S TICKET.
     fen_seventeen: THIS UNIT IS SORRY THAT THE READING ROOM IS UNDER WATER. THIS UNIT ASKED FOR REPAIRS ONE THOUSAND NINE HUNDRED AND NINETY-EIGHT YEARS AGO. SOMEBODY WILL COME SOON.
     quest fen_overdue_q 10
@@ -332,9 +389,10 @@ script:
         "Then defend it."
           battle asteranean_sentinel asteranean_sentinel nolose
           if won
-            * The door-keeper slowly folds in the middle and falls.
+            scene fall fen_seventeen
+            set down.fen_seventeen
             fen_seventeen: THE... COLLECTION... IS... CLOSED.
-            * The Reserve door has locked itself for good. Something rolls off the desk. It is the door-keeper's own lens, still warm.
+            * Behind it the lock of the Reserve snaps shut. Something rolls across the floor. It is the door-keeper's own lens, still warm.
             set fen_seventeen_beaten
             give clear_lens
             xp 600

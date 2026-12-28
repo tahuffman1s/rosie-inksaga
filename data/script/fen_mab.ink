@@ -75,7 +75,7 @@ script:
 
 [script mab_ferrun_first]
 script:
-  * The Reading Hall is long and bare. A monk is reading aloud to empty benches. At the desk under the three altars sits an old man with blind grey eyes. He lifts his head and turns it straight to {wren}.
+  * The old man at the desk has blind grey eyes. He lifts his head and turns it straight to {wren}.
   mab_ferrun: There you are. Sit down. You came over the lilies, I can hear it. Your boots are wet.
   mab_ferrun: I am Ferrun. I keep the lists of the dead. I have been blind for forty years, but I don't need eyes for this. I hold a dead person's page in my hands, and I hear their voice.
   choice
@@ -151,7 +151,7 @@ script:
 
 [script mab_finale]
 script:
-  * Ferrun is at his desk. The grey feather stands in the inkwell beside him. He turns his head before the door is fully open.
+  * He turns his head before you have said a word.
   mab_ferrun: You did it, all of you. I can hear it in your steps. Sit down, sit down. Somebody give the Runesmith a bigger chair.
   mab_ferrun: I won't ask what it read in you. That is private. Tell me what the walls showed you.
   choice
@@ -361,9 +361,13 @@ script:
       "I need another moment."
         mab_agnes: Take your time. I've waited three weeks. I can wait a bit longer.
   elif mab_harrow_truth
-    mab_agnes: I'm off at first light. The hosteller's given me a loaf and a map. He thinks I'm mad. I haven't felt this well in a year.
+    mab_agnes: I'm off now. The hosteller's given me a loaf and a map. He thinks I'm mad. I haven't felt this well in a year.
+    scene leave mab_agnes
+    set mab_agnes_gone
   else
-    mab_agnes: I'm packing. It's a long road home, and there'll be nobody there. But it's my home.
+    mab_agnes: I've packed. It's a long road home, and there'll be nobody there. But it's my home.
+    scene leave mab_agnes
+    set mab_agnes_gone
 
 [npc mab_pilgrim]
 name = Yusuf al-Katib
@@ -447,7 +451,7 @@ script:
   elif mab_kind_kept
     mab_orrin: Old Tolk's widow came out of the Hall smiling. She said "fancy them knowing about the dog". There wasn't ever a dog. I don't mind any more. Is that bad?
   else
-    mab_orrin: Sister Inkle is in the kitchens. She waved at me with a ladle. The Abbot's given me her desk, to learn to make copies. He said: "Copy what is there. If you ever want to improve it, come and tell me first."
+    mab_orrin: Sister Inkle is in the guesthouse kitchen. She waved at me with a ladle. The Abbot's given me her desk, to learn to make copies. He said: "Copy what is there. If you ever want to improve it, come and tell me first."
 
 [npc mab_inkle]
 name = Sister Inkle
@@ -477,7 +481,7 @@ script:
   elif q.mab_kind == 20
     mab_inkle: You can tell him, or tell the boy he was mistaken. I don't know which is right. I'm sorry I put you in this position.
   elif mab_kind_told
-    mab_inkle: I'm in the kitchens for a year. He sent word that he liked the dog. I cried into the soup.
+    mab_inkle: A year in the kitchen. He sent word that he liked the dog. I cried into the soup.
   elif mab_kind_kept
     mab_inkle: The boy came to my desk and said he'd been mistaken. He looked so unhappy. I've stopped now. I copied the end of the miller's wife exactly as it was. It was hard to do.
   else
@@ -569,7 +573,7 @@ name = Brother Tace
 sprite = char.monk
 face = face.folk.monk.1
 script:
-  if newmoon
+  if newmoon and night
     * The silent brother looks up at the black sky, where there is no moon. Then he speaks, carefully.
     mab_tace: Good evening. Forgive me, I'm out of practice.
     mab_tace: The moon is Morrow's lamp, and she hears us by it. Nineteen years ago I could not stop telling lies, small ones. So I vowed never to speak where she could hear me. I talk only when there is no moon, one night in twenty-nine.
@@ -581,8 +585,11 @@ script:
       mab_tace: And take this. I have kept it in my sleeve for you for a month.
       give seed_will
   else
-    * The brother bows his head and puts a finger to his lips. He points up at the moon and shrugs. He is not allowed to talk.
-    if fullmoon
+    if night
+      * The brother bows his head and puts a finger to his lips. He points up at the moon and shrugs. He is not allowed to talk.
+    else
+      * The brother bows his head and puts a finger to his lips. He is not allowed to talk.
+    if fullmoon and night
       * Tonight he only looks at the water in the pool. He takes care not to look up.
 
 [npc mab_plop]
@@ -626,12 +633,12 @@ script:
 
 [script mab_pool_scene]
 script:
-  if fullmoon and !mab_pool_full
+  if fullmoon and night and !mab_pool_full
     set mab_pool_full
     * The full moon shines in the pool. Under it, on the black stone of the bottom, there is writing: many fine lines, moving slowly upward. It is too small to read.
     if party elowen
       elowen: That is Morrow, reading the fen line by line. I can feel it when she reaches me. It is like being stared at from across a room.
-  elif newmoon and !mab_pool_new
+  elif newmoon and night and !mab_pool_new
     set mab_pool_new
     * There is no moon in the pool tonight. The water is black and still. Somewhere a monk who has not spoken all month clears his throat.
   elif !mab_pool_seen

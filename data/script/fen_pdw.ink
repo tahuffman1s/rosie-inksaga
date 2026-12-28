@@ -84,7 +84,22 @@ script:
 [script pdw_contest]
 script:
   set pdw_margin 0
-  * The news goes round Puddlewick fast. Soon the whole town is on the bank: two hundred Murkin, one deaf toad, and a monk who came to buy eels and has been here a week.
+  if pdw_jumper == 2
+    scene hero 25,7
+    scene put pdw_nib_jumps 22,7
+  else
+    scene hero 22,7
+  * The news goes round Puddlewick fast. Doors bang. Two hundred pairs of webbed feet come running over the planks.
+  scene put pdw_crowd_1 20,6
+  scene put pdw_crowd_2 22,6
+  scene put pdw_crowd_3 25,6
+  scene put pdw_crowd_4 28,6
+  scene put pdw_crowd_5 21,5
+  scene put pdw_crowd_6 23,5
+  scene put pdw_crowd_7 26,5
+  scene put pdw_crowd_8 28,5
+  scene put pdw_brolly 21,13
+  scene come pdw_dredge 26,13
   pdw_mogg: JUMP DAY! Jump Day at LAST! Mogg has the book, Mogg has the bell, and Mogg has a sore throat from eleven days of saying "any moment now"!
   pdw_mogg: The roll of jumpers! Answer to your lily! Lily one: GLUB, the Ninth of that name!
   pdw_glub: Here.
@@ -123,87 +138,133 @@ script:
     "The near lily. That's the safe one."
       if pdw_jumper == 2 or rand < 95
         add pdw_margin 1
-        * A clean hop and a dry landing. The crowd claps politely.
+        run pdw_to_near
+        * A dry landing. The crowd claps politely.
       else
-        * The near lily tips over. There is a loud splash.
+        run pdw_to_near
+        run pdw_splash
+        * The near lily has tipped over.
         pdw_mogg: IN! In off the near lily! Mogg has not seen that since Mogg's own wedding!
     "The far lily."
       if pdw_jumper == 2 and rand < 85 or pdw_jumper != 2 and rand < 65
         add pdw_margin 2
-        * A long jump. The far lily dips, but it holds. The crowd cheers.
+        run pdw_to_far
+        * The far lily dips, but it holds. The crowd cheers.
         pdw_plinth: Hm! Good knees. Like a heron.
       else
-        * A long jump, but not long enough. The water of Puddlewick is very cold.
+        run pdw_to_short
+        run pdw_splash
+        * The water of Puddlewick is very cold.
         pdw_mogg: SHORT! Just short! Fish the jumper out! There are two rounds to go!
     "The small lily with the eyes."
       if pdw_jumper == 2 and rand < 65 or pdw_jumper != 2 and rand < 40
         add pdw_margin 3
+        run pdw_to_small
         * The small lily does not even rock. The crowd goes silent, and then it goes mad.
         pdw_mogg: THE WIDOW'S LILY! On the FIRST HOP! Mogg is ruined! Mogg is DELIGHTED and RUINED!
       else
-        * The small lily was not a lily. It was a turtle, and it swims away.
+        run pdw_to_small
+        run pdw_splash
+        * That was not a lily. It was a turtle, and it swims away.
         pdw_mogg: IN! Oh, in to the ears! Never trust a lily with a face, stranger! We teach the tadpoles that first!
   add pdw_margin -1
-  * Glub hops to the near lily, neat and tired. So does Dame Plinth, slowly. Tadwick jumps over all three lilies and the bank, and has to be fetched down from the roof of the Pie-House.
+  run pdw_to_bank
+  scene leap pdw_glub 23,9
+  scene leap pdw_plinth 20,9
+  * Glub is neat and tired. Dame Plinth takes her time.
+  scene leap pdw_tadwick 32,2
+  scene hide pdw_tadwick
+  * Tadwick has jumped over all three lilies and the bank. He has to be fetched down from the roof of the Pie-House.
   if pdw_jumper == 2
     nib: Eleven years old and can't stop. Nib was just like that.
+  scene leap pdw_plinth 20,7
+  scene leap pdw_glub 23,7
+  scene put pdw_tadwick 28,7
   * The bell rings. ROUND TWO: the Long Leap, from bank to bank across the Green. The run-up matters most.
   choice
     "Crouch, count to three, go."
       if pdw_jumper == 2 or rand < 95
         add pdw_margin 1
-        * Done by the book. A fair leap and a good landing.
+        run pdw_to_over
+        * Done by the book.
       else
-        * On "three" a dragonfly lands on the jumper's nose. The leap goes mostly sideways.
+        run pdw_to_side
+        run pdw_splash
+        * On "three" a dragonfly landed on the jumper's nose.
     "Run at it and jump hard."
       if pdw_jumper == 2 and rand < 85 or pdw_jumper != 2 and rand < 65
         add pdw_margin 2
-        * A fast run along the planks, a great leap over the water, and a hard landing on the far bank.
+        run pdw_to_over
+        * A hard landing, but it is the far bank.
         pdw_mogg: A LEAP! A proper leap! Mogg is changing the odds!
       else
-        * A fast run along the planks, and then the legs get tangled. The splash wets the first three rows, who love it.
+        run pdw_to_near
+        run pdw_splash
+        * The legs got tangled. The splash wets the first three rows, who love it.
     "Shut your eyes and think of home."
       if pdw_jumper == 2 and rand < 65 or pdw_jumper != 2 and rand < 40
         add pdw_margin 3
         if pdw_jumper == 2
-          * Nib shuts his eyes and thinks of home. He lands a full lily past the far bank, in somebody's washing. He keeps his eyes shut for a moment longer.
+          * Nib shuts his eyes and thinks of home.
+          run pdw_to_over
+          * He lands in somebody's washing. He keeps his eyes shut for a moment longer.
         else
-          * Eyes shut. {wren} thinks of a lamp on a village green, and a cupboard that smelled of oil. The far bank comes softly underfoot. Nobody on the Green has ever seen anyone without webbed feet leap that far.
+          * Eyes shut. {wren} thinks of a lamp on a village green, and a cupboard that smelled of oil.
+          run pdw_to_over
+          * Nobody on the Green has ever seen anyone without webbed feet leap that far.
       else
-        * Eyes shut. It goes in quite the wrong direction. The jumper lands in the eel-trough.
-        pdw_mogg: Wrong way! A good try, but the wrong way! Somebody take the eel off the jumper!
+        run pdw_to_crowd
+        pdw_mogg: Wrong way! A good try, but the wrong way! Somebody help my cousin up!
+  run pdw_to_bank
   if rand < 55
     add pdw_margin -2
-    * Glub's leap is long and exact. He lands where he has landed for nine years. There is a worn place on the bank.
+    scene leap pdw_glub 23,13
+    * Glub lands where he has landed for nine years. There is a worn place on the bank.
   else
     add pdw_margin -1
+    scene leap pdw_glub 23,12
     * Glub's leap is a full hand short of the worn place on the bank where he has landed for nine years. He looks at the gap. Nobody else seems to have noticed.
+  scene leap pdw_glub 23,7
   * The bell rings. ROUND THREE: the High Croak. Half the points are for height. The other half are for what the jumper shouts at the top.
   choice
     "Shout: FOR PUDDLEWICK!"
       if pdw_jumper == 2 or rand < 95
         add pdw_margin 1
+        run pdw_to_up
         * Every tadpole on the bank would have shouted the same. They shout it back, very loudly.
       else
-        * The shout is good, but it uses up all the breath. The leap is about as high as a bucket.
+        run pdw_to_near
+        * The shout is good, but it uses up all the breath. The leap was about as high as a bucket.
     "Shout something that rhymes."
       if pdw_jumper == 2 and rand < 85 or pdw_jumper != 2 and rand < 65
         add pdw_margin 2
         if pdw_jumper == 2
+          run pdw_to_up
           nib: "NIB GOES UP AS THE LARK GOES UP / AND NIB COMES DOWN IN... A BUTTERCUP!"
-          * There is no buttercup. There is a lily, and Nib is on it, bowing. Everyone agrees it is the worst rhyme that has ever won points on the Green.
+          run pdw_to_near
+          * There is no buttercup. Nib bows on his lily all the same. Everyone agrees it is the worst rhyme that has ever won points on the Green.
         else
+          run pdw_to_up
           * It is something about a lamp and a swamp. It is a terrible rhyme. On the bank an old poet bursts into tears of joy.
       else
-        * The first line goes well. The jumper is still looking for a second line when the water comes.
+        run pdw_to_up
+        * The first line goes well.
+        run pdw_to_short
+        run pdw_splash
         pdw_mogg: NO RHYME! Went looking for a rhyme and found the pond! It happens to our poets every day!
     "Say nothing. Just go higher than anyone."
       if pdw_jumper == 2 and rand < 65 or pdw_jumper != 2 and rand < 40
         add pdw_margin 3
+        run pdw_to_up
         * Up and up, past the reeds and the bunting. From the top the whole fen can be seen, with the Abbey small and grey on the lake. Nobody in the crowd makes a sound.
         pdw_plinth: Well! Look at that.
       else
-        * Up and up, and then a look down. That was a mistake. The landing is wet.
+        run pdw_to_up
+        * Up and up, and then a look down. That was a mistake.
+        run pdw_to_near
+        run pdw_splash
+  run pdw_to_bank
+  scene leap pdw_glub 23,7
   if rand < 55
     add pdw_margin -2
     pdw_glub: "GLUB IS OLD AND GLUB IS GREY, / GLUB WOULD LIKE TO GO AWAY!"
@@ -219,11 +280,90 @@ script:
     pdw_mogg: LEVEL! A draw! Mogg's book says one more hop each, and the best hop wins!
     if pdw_jumper == 2 and rand < 75 or pdw_jumper != 2 and rand < 50
       set pdw_won 1
+      scene leap pdw_glub 23,8
+      run pdw_to_far
       * One hop each. Glub's is good. The stranger's is better, by the width of one webbed foot.
     else
+      run pdw_to_near
+      scene leap pdw_glub 23,9
       * One hop each. The stranger's is good. Glub's is better, by the width of one webbed foot. He looks down at his feet and sighs.
   set pdw_jump_done
   run pdw_result
+
+# Where the jumper lands: {wren}, or Nib.
+[script pdw_to_near]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 22,8
+  else
+    scene leap hero 22,8
+
+[script pdw_to_far]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 21,10
+  else
+    scene leap hero 21,10
+
+[script pdw_to_short]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 22,9
+  else
+    scene leap hero 22,9
+
+[script pdw_to_small]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 20,9
+  else
+    scene leap hero 20,9
+
+[script pdw_to_side]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 19,9
+  else
+    scene leap hero 19,9
+
+[script pdw_to_over]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 22,13
+  else
+    scene leap hero 22,13
+
+[script pdw_to_crowd]
+script:
+  scene fall pdw_crowd_2
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 22,5
+  else
+    scene leap hero 22,5
+  scene rise pdw_crowd_2
+
+[script pdw_to_up]
+script:
+  if pdw_jumper == 2
+    scene leap pdw_nib_jumps 22,7
+  else
+    scene leap hero 22,7
+
+[script pdw_splash]
+script:
+  scene shake
+  if pdw_jumper == 2
+    scene fall pdw_nib_jumps
+  else
+    scene fall hero
+
+[script pdw_to_bank]
+script:
+  if pdw_jumper == 2
+    scene rise pdw_nib_jumps
+  else
+    scene rise hero
+  run pdw_to_up
 
 [script pdw_result]
 script:
@@ -264,11 +404,26 @@ script:
     give pdw_smoked_eel 3
     set pdw_mayor 0
     xp 600
-  * Later, when the bunting is coming down, Glub leads {wren} along the bank, away from the others.
+  time 60
+  scene hide pdw_brolly
+  scene hide pdw_dredge
+  scene hide pdw_nib_jumps
+  scene hide pdw_crowd_1
+  scene hide pdw_crowd_2
+  scene hide pdw_crowd_3
+  scene hide pdw_crowd_4
+  scene hide pdw_crowd_5
+  scene hide pdw_crowd_6
+  scene hide pdw_crowd_7
+  scene hide pdw_crowd_8
+  * An hour later the bunting is coming down, and the crowd has gone home. Glub waves {wren} over to the far bank.
+  scene walk pdw_glub 25,13
+  scene hero 24,13
+  scene face pdw_glub 24,13
   pdw_glub: The token. It is bog-oak, carved by... Glub can't remember who. Show it to Sedge on the lily-road. He will let you pass.
   give pdw_lily_token
   pdw_glub: And one thing more, since you are going to the Abbey. When Glub jumped, you saw that he wanted to lose, and you did not laugh. So Glub will show you something.
-  * He takes off the hat. Nobody on the bank has ever seen him do it. Inside is a folded strip of eel-skin, soft from handling.
+  * He takes off the hat. He has never done that where anyone could see. Inside is a folded strip of eel-skin, soft from handling.
   pdw_glub: Twenty-nine names. It is Glub's own writing. But Glub does not know one of them. Not one face. Glub must have written them in a hurry. The ink is splashed.
   pdw_glub: Nine years ago the Lantern Cousins came to the lake. That is what we call the wisps, the little lights. Glub counted them once, on a clear night. There are twenty-nine.
   pdw_glub: Glub does not say out loud what he thinks that means. Glub puts supper out for them.
@@ -350,6 +505,7 @@ script:
 script:
   pdw_glub: Not dead.
   pdw_glub: Not dead, and not here. A blank line. ...Yes. That is how it feels. For nine years Glub has felt that something was missing, and could not say what.
+  scene face pdw_glub 23,20
   * He looks out over the lake for a while. When he speaks again, he no longer tries to rhyme.
   pdw_glub: Then they are the Lantern Cousins. They are our own neighbours. Glub has been leaving food out for them like stray cats, and never dared to say why.
   pdw_glub: Well. They shall have better suppers. Thirty bowls from tonight, the good bowls. Glub will sit out with them and read them their names, every night, until one of them answers. Glub is patient.
@@ -694,7 +850,7 @@ sprite = char.frog
 face = face.folk.frog.0
 script:
   if q.pdw_toad == 0
-    * A toad the size of a wheelbarrow stands across the pier. He wears a helmet made from a kettle and holds a bulrush like a lance. Moss has grown on one side of him.
+    * It is a very large toad. His helmet is made from a kettle, and his lance is a bulrush. Moss has grown on one side of him.
     pdw_bulwarp: HALT. Nobody passes the East Pier unless they defeat Ser Bulwarp of the Reed Lance in honourable combat. That is my vow. And yes, I say "I". I am a toad, not a frog.
     pdw_bulwarp: I have held this pier for six years. In all that time nobody has challenged me. They row around me. One of them waves.
     quest pdw_toad 10
@@ -733,11 +889,12 @@ script:
 
 [script pdw_toad_freed]
 script:
+  pdw_bulwarp: I shall find a new post. Somewhere without a pier, so that I am not in anyone's way. Farewell, and thank you. Truly.
+  scene leap pdw_bulwarp 28,21
+  scene walk pdw_bulwarp 30,28
   set pdw_toad_done
   xp 500
   quest pdw_toad 100
-  pdw_bulwarp: I shall find a new post. Somewhere without a pier, so that I am not in anyone's way. Farewell, and thank you. Truly.
-  warp pdw_town J
 
 [npc pdw_bulwarp_free]
 name = Ser Bulwarp, Retired
@@ -755,7 +912,7 @@ name = A Lantern Cousin
 sprite = char.ghost
 face = face.folk.ghost.6
 script:
-  * A small light stands at the end of the planks, just over the water. Inside it is a shape, small and grey, crouching like a Murkin. Its mouth is moving, but there is no sound.
+  * There is a shape inside the light, small and grey, crouching like a Murkin. Its mouth is moving, but there is no sound.
   if has pdw_hat_names
     choice
       "Read it the names from Glub's hat."
@@ -778,7 +935,6 @@ script:
         * {wren} stands at the end of the pier for a while, and the light stays close by. Nothing happens. It is quite peaceful.
       "Leave it be."
   else
-    * When {wren} walks along the planks, the light follows, one step behind.
     if party elowen
       elowen: This is not the ghost of someone who died. This is someone who has been erased, and part of them is still here.
     if party corwin
@@ -825,15 +981,18 @@ script:
   if q.pdw_heron >= 20
     * The great nest is empty. Only hats, oars and other lost things are left.
     end
-  * The nest is the size of a haystack, and made of everything Puddlewick has lost in ten years: oars, hats, a weathercock, somebody's left boot. Stiltshanks stands on top of it, tall as a house. He is looking at you.
-  * Round his neck hangs a chain of green bronze. Under his feathers a small grey chick is calling for food.
+  * The nest is made of everything Puddlewick has lost in ten years: oars, hats, a weathercock, somebody's left boot. Stiltshanks is looking at you.
+  * Round his neck hangs a chain of green bronze. The small grey chick beside him is calling for food.
   if q.pdw_heron == 0
     * A heron this size must be causing trouble for somebody nearby.
   choice
     "Fight him for the chain."
       battle giant_heron giant_heron
       if won
-        * The great bird falls across his own nest. The chain slides off into the reeds. The chick has gone quiet. Then it starts to call again, more softly.
+        scene put pdw_stiltshanks 30,3
+        scene put pdw_chick 31,4
+        scene fall pdw_stiltshanks
+        * The chain slides off into the reeds. The chick has gone quiet. Then it starts to call again, more softly.
         set pdw_heron_killed
         give pdw_chain
         if party elowen
@@ -845,7 +1004,11 @@ script:
         * Stiltshanks shakes out his feathers and settles back over the chick.
     "Blow the reed whistle." if has pdw_reed_whistle
       * The whistle makes a terrible noise. Stiltshanks' neck goes stiff. He claps his beak twice, angrily.
-      * Then he gently picks up the grey chick in his beak and flies away to the east. The chain has caught on a broken oar, and stays behind.
+      scene hide pdw_chick
+      * He gently picks up the grey chick in his beak.
+      scene leap pdw_stiltshanks 33,1
+      scene hide pdw_stiltshanks
+      * They are away over the trees, to the east. The chain has caught on a broken oar, and stays behind.
       give pdw_chain
       if party saffi
         saffi: Fascinating. Herons must hear much higher sounds than we do. That note must be agony! And a cheap whistle did it, without any swords.

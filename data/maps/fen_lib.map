@@ -10,6 +10,7 @@ level = 21
 encounters = enc_fen_lib
 seed = 606
 dark = 1
+wet = 55
 world = sunken_library
 down = fen_under_1 <
 f1 = trigger fen_lib_s1 once

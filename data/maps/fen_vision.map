@@ -1,0 +1,307 @@
+# What the Sunken Library shows of Asterane, and what it shows each of the party of
+# themselves. One comes here only in a scene (`scene visit`, and `scene back`).
+
+[map fen_vis_reading]
+name = The Reading Room, long ago
+theme = asterane
+kind = field
+encounters = -
+A = mark
+C = npc fen_v_child
+O = npc fen_v_scholar
+1 = npc fen_v_reader_a
+2 = npc fen_v_reader_b
+3 = npc fen_v_reader_c
+4 = npc fen_v_reader_d
+grid:
+#v##v###v###v##v#
+#kkk.kkk.kkk.kkk#
+#...............#
+#...1.......2...#
+#...m.......m...#
+#l.....CaO.....l#
+#...............#
+#kkk.kkk.kkk.kkk#
+#...............#
+#...3.......4...#
+#...m.......m...#
+#l.............l#
+#.......A.......#
+#...............#
+#######...#######
+
+[map fen_vis_dark]
+name = The Reading Room, long ago
+theme = asterane
+kind = field
+encounters = -
+dark = 1
+A = mark
+C = npc fen_v_child
+O = npc fen_v_scholar
+1 = npc fen_v_reader_a
+2 = npc fen_v_reader_b
+3 = npc fen_v_reader_c
+4 = npc fen_v_reader_d
+grid:
+#v##v###v###v##v#
+#kkk.kkk.kkk.kkk#
+#...............#
+#...1.......2...#
+#...m.......m...#
+#......CaO......#
+#...............#
+#kkk.kkk.kkk.kkk#
+#...............#
+#...3.......4...#
+#...m.......m...#
+#...............#
+#.......A.......#
+#...............#
+#######...#######
+
+[map fen_vis_street]
+name = A village street at dusk
+theme = village
+kind = field
+encounters = -
+dark = 1
+A = mark
+W = npc fen_v_woman on +
+C = npc fen_v_corwin
+grid:
+tt..rrrr..rrrr..t
+t...rrrr..rrrr...
+....rrrr..rrrr...
+....#v+#..#vW#...
+.....l:....l:....
+......:.....C....
+.::::::::::::::::
+.................
+...l.........A...
+..rrrr...........
+..rrrr.....,.....
+..#+v#...........
+...:.............
+::::::::::::::::.
+t...............t
+
+[map fen_vis_square]
+name = The last cemetery of Asterane
+theme = asterane
+kind = field
+encounters = -
+A = mark
+G = npc fen_v_digger
+M = npc fen_v_magistrate
+L = npc fen_v_librarian
+1 = npc fen_v_reader_a
+2 = npc fen_v_reader_b
+3 = npc fen_v_reader_c
+4 = npc fen_v_reader_d
+5 = npc fen_v_child
+6 = npc fen_v_scholar
+grid:
+#######v#v#######
+#g.g.g.....g.g.g#
+#...............#
+#g.g.........g.g#
+#......G.M......#
+#...............#
+#*.............*#
+#**..1.2.3.4...*#
+#*.....5.6.....*#
+#...............#
+#...........L...#
+#|.............|#
+#.......A.......#
+#...............#
+#######...#######
+
+[map fen_vis_tutors]
+name = A room with blue tiles
+theme = asterane
+kind = field
+encounters = -
+A = mark
+S = npc fen_v_saffi
+1 = npc fen_v_tutor_a
+2 = npc fen_v_tutor_b
+3 = npc fen_v_tutor_c
+4 = npc fen_v_tutor_d
+5 = npc fen_v_tutor_e
+6 = npc fen_v_tutor_f
+7 = npc fen_v_tutor_g
+grid:
+#|#v#|#####|#v#|#
+#...............#
+#..1.2.3.4.5.6..#
+#...............#
+#_______________#
+#_______S_______#
+#_______________#
+#...............#
+#|.....www.....|#
+#......www......#
+#...............#
+#*.............*#
+#.......A.......#
+#......7........#
+#################
+
+[map fen_vis_glade]
+name = The Weeping Glade
+theme = sylvar
+kind = field
+encounters = -
+A = mark
+E = npc fen_v_elowen
+1 = npc fen_v_warden_a
+2 = npc fen_v_warden_b
+3 = npc fen_v_warden_c
+4 = npc fen_v_warden_d
+5 = npc fen_v_warden_e
+grid:
+ttttttttttttttttt
+tttt..*..t..*tttt
+ttt...........ttt
+tt.....~~~.....tt
+tt....~~~~~....tt
+t....1~~~~~2....t
+t.....~~~~~.....t
+tt...3.~~~.4...tt
+tt......5......tt
+t..*............t
+tt......E.....*tt
+ttt...........ttt
+tttt....A....tttt
+ttttt.......ttttt
+ttttttttttttttttt
+
+[map fen_vis_desk]
+name = The last night in Asterane
+theme = asterane
+kind = field
+encounters = -
+dark = 1
+A = mark
+P = npc fen_v_mari
+H = npc fen_v_chamberlain
+1 = npc fen_v_reader_a
+2 = npc fen_v_reader_b
+3 = npc fen_v_reader_c
+grid:
+#######v#v#######
+#kk.k.......k.kk#
+#...............#
+#..1........2...#
+#......lmm......#
+#.......P.......#
+#...............#
+#k.k.........k.k#
+#...............#
+#..x.........x..#
+#..xx...3...xx..#
+#...............#
+#.......A..H....#
+#...............#
+#######...#######
+
+[map fen_vis_wall]
+name = The Wall of Law, Gravenhold
+theme = dvarrin
+kind = field
+encounters = -
+dark = 1
+A = mark
+B = npc fen_v_brakka
+D = npc fen_v_dvarrin
+grid:
+#################
+#################
+#...............#
+#l......B......l#
+#...............#
+#............D..#
+#...............#
+#.|...........|.#
+#...............#
+#...............#
+#.|...........|.#
+#l.............l#
+#.......A.......#
+#...............#
+#######...#######
+
+[map fen_vis_city]
+name = Asterane, from above
+theme = asterane
+kind = field
+encounters = -
+A = mark
+grid:
+#v##.#v#.#v#.##v#
+####.###.###.####
+.........l.......
+#v#..*~~~*..#v##.
+###..~~~~~..####.
+###..*~~~*..####.
+.................
+#v##.|...|.#v#.#v
+####.......###.##
+####.i.w.i.###.##
+.................
+.*t*.##+##..*t*..
+.*t*.#v#v#..*t*..
+.........l.......
+........A........
+
+[map fen_vis_lake]
+name = The south water, at evening
+theme = marsh
+kind = field
+encounters = -
+dark = 1
+A = mark on *
+N = npc fen_v_nib on *
+grid:
+~rrr~~~~~~~~~rrr~
+~rrr~~rrr~~~~rrr~
+~#v#~~rrr~rrr#v#~
+~~l~~~#v#~rrr~l~~
+~~~~~~~l~~#v#~~~~
+~~~~~~~~~~~l~~~~~
+~~"~~~~~~~~~~~"~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~***~~~~~~~
+~~~~~~~N**~~~~~~~
+~~~~~~~*A*~~~~~~~
+~~"~~~~~~~~~~~~~~
+~~~~~~~~~~~~~"~~~
+~~~~~~~~~~~~~~~~~
+
+[map fen_room_last]
+name = The last room of the Library
+theme = asterane
+kind = field
+encounters = -
+dark = 1
+A = mark
+U = npc fen_unfinished
+grid:
+#################
+#...............#
+#...............#
+#...............#
+#...............#
+#...l..U...l....#
+#.......m.......#
+#...............#
+#...............#
+#...............#
+#...............#
+#...............#
+#.......A.......#
+#...............#
+#######...#######
