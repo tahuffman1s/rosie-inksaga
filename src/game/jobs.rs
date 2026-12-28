@@ -845,6 +845,7 @@ impl Game {
         self.save.board.insert(format!("did.{}.{}", j.map, j.work), self.today());
         let done = self.save.var("jobs_done") + 1;
         self.save.set("jobs_done", done);
+        self.heart_deed(&j.who);
         self.drop_job(i);
         out
     }

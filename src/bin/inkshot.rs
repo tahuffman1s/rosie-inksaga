@@ -14,6 +14,7 @@
 //! shot FILE.pgm           write the picture
 //! dots FILE.pgm           write it as the panel shows it, in dots
 //! shop ID | deed | emote WHAT | law WHAT | sneak | wanted HOLD GOLD | steal ITEM N     the law: the panel for who is nearest
+//! heart ID KNOW LOVE       how well one knows somebody; heart ID WHAT: talk, feast, gift, dance ...
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -64,6 +65,8 @@ fn main() {
             }
             Some("deed") => g.debug_deed(),
             Some("law") => g.debug_law(w[1]),
+            Some("heart") if w.len() == 4 => g.debug_heart(w[1], n(2), n(3)),
+            Some("heart") => g.debug_heart_do(&w[1..].join(" ")),
             Some("emote") => g.debug_emote(w[1]),
             Some("shop") => g.debug_shop(w[1]),
             Some("beat_them") => g.debug_beat(),

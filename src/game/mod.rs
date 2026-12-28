@@ -26,6 +26,9 @@ mod craft_enchant;
 mod craft_smith;
 mod fight;
 pub mod folk;
+pub mod heart;
+#[cfg(test)]
+mod tests_heart;
 mod intro;
 mod jobs;
 pub mod lock;
@@ -103,6 +106,7 @@ pub(crate) enum Mode {
     Pocket(Box<pocket::Pocket>),
     Craft(Box<craft::Craft>),
     Board(Box<jobs::Board>),
+    Gift(Box<heart::Gift>),
     /// A symbol is traced with somebody looking on.
     Trace(Box<intro::Practice>),
     /// What happened before, when a save is opened.
@@ -227,6 +231,7 @@ pub struct Lead {
 
 pub(crate) struct Env<'a> {
     pub save: &'a Save,
+    pub db: &'a Db,
     pub unix: i64,
     pub offset: i32,
     pub verso: bool,
@@ -293,6 +298,8 @@ impl Vars for Env<'_> {
                     self.save.count(item)
                 } else if let Some(id) = name.strip_prefix("party.") {
                     self.save.party.iter().any(|p| p == id) as i32
+                } else if let Some(v) = name.strip_prefix("heart.") {
+                    heart::var(self.save, self.db, v)
                 } else {
                     self.save.var(name)
                 }
@@ -525,7 +532,7 @@ impl Game {
     }
 
     pub(crate) fn env(&self) -> Env<'_> {
-        Env { save: &self.save, weather: self.weather(), outdoors: self.outdoors(), forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand }
+        Env { save: &self.save, db: &self.db, weather: self.weather(), outdoors: self.outdoors(), forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand }
     }
 
     pub(crate) fn touch(&mut self, d: Dirty) {
@@ -598,6 +605,7 @@ impl Game {
             Mode::Pocket(_) => "pocket",
             Mode::Craft(_) => "craft",
             Mode::Board(_) => "board",
+            Mode::Gift(_) => "gift",
             Mode::Trace(_) => "trace",
             Mode::Recap => "recap",
             Mode::Card { .. } => "card",
@@ -741,6 +749,7 @@ impl Game {
         self.law_map();
         self.tidy_jobs();
         self.job_things();
+        self.heart_map();
         true
     }
 
@@ -801,7 +810,7 @@ impl Game {
             return false;
         }
         match &e.kind {
-            EntKind::Npc(id) => !self.gone(id),
+            EntKind::Npc(id) => !self.gone(id) && self.heart_here(e),
             EntKind::Secret(id) => self.save.var(&format!("secret.{id}")) == 0,
             _ => true,
         }
@@ -1106,12 +1115,12 @@ impl Game {
                 Some(s) => Some(s),
                 None => {
                     let (weather, outdoors) = (self.weather(), self.outdoors());
-                    let env = Env { save: &self.save, weather, outdoors, forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand };
+                    let env = Env { save: &self.save, db: &self.db, weather, outdoors, forced: self.forced.map(|f| f.0), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand };
                     self.vm.as_mut().and_then(|vm| vm.next(&env))
                 }
             };
             // What was gathered on the way is told before the next thing is shown.
-            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_)));
+            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Heart(_)));
             if shows && !self.notes.is_empty() {
                 if let Some(s) = stmt {
                     self.pending.push_front(s);
@@ -1242,6 +1251,12 @@ impl Game {
                 }
                 Stmt::Board(what) => {
                     self.board(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Heart(what) => {
+                    self.heart(&what);
                     if !self.in_field() {
                         return;
                     }
@@ -1811,6 +1826,9 @@ impl Game {
                     }
                     if let Some(i) = me {
                         self.welcome(i);
+                        if self.heart_talk(i) {
+                            return;
+                        }
                     }
                     let work = self.jobs_talk(id);
                     let busy = !work.is_empty();
@@ -2121,6 +2139,7 @@ impl Game {
             Mode::Pocket(_) => pocket::input(self, input, hit),
             Mode::Craft(_) => craft::input(self, input, hit),
             Mode::Board(_) => jobs::input(self, input, hit),
+            Mode::Gift(_) => heart::input(self, input, hit),
             Mode::Trace(_) => intro::input(self, input, hit),
             Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
@@ -3416,6 +3435,7 @@ impl Game {
             Mode::Pocket(m) => pocket::paint(self, m),
             Mode::Craft(m) => craft::paint(self, m),
             Mode::Board(m) => jobs::paint(self, m),
+            Mode::Gift(m) => heart::paint(self, m),
             Mode::Trace(p) => {
                 self.paint_view();
                 intro::paint(self, p);

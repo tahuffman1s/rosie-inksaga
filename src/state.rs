@@ -108,6 +108,44 @@ pub struct Job {
     pub at: Option<(i32, i32)>,
 }
 
+/// How well the hero knows somebody, and what there was between them. Days are days of the game.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Heart {
+    pub know: i32,
+    /// 0, or one of `game::heart::{FRIENDS, SWEET, PROMISED, WED, PARTED}`.
+    pub love: i32,
+    pub talked: i64,
+    /// How much closer one came on that day.
+    pub warm: i32,
+    pub warm_day: i64,
+    /// Small talk had, and when last; and what came up in the marriage.
+    pub topics: i32,
+    pub topic_day: i64,
+    pub matters: i32,
+    pub scene_day: i64,
+    pub gift_day: i64,
+    /// What gifts have done so far.
+    pub gifts: i32,
+    pub kind_day: i64,
+    pub play_day: i64,
+    pub wanted_day: i64,
+    /// Robbed on that day, and knows it.
+    pub wary: i64,
+    /// Not to be asked again before this day.
+    pub cool: i64,
+    /// Going out: for what day it was agreed, how long had been played then, how often, when last.
+    pub date: i64,
+    pub date_play: u64,
+    pub dates: i32,
+    pub date_day: i64,
+    pub hurt: bool,
+    pub lied: bool,
+    pub given: Vec<String>,
+    /// The scripts that were played.
+    pub done: BTreeSet<String>,
+}
+
 fn normal() -> i32 {
     1
 }
@@ -196,6 +234,14 @@ pub struct Save {
     /// What the notice boards remember: work done, tales read, and on what day.
     #[serde(default)]
     pub board: BTreeMap<String, i64>,
+    /// The people one has come to know (`game::heart`), who one is married to (an npc), and
+    /// who was close in the games before this.
+    #[serde(default)]
+    pub spouse: Option<String>,
+    #[serde(default)]
+    pub old_loves: BTreeSet<String>,
+    #[serde(default)]
+    pub hearts: BTreeMap<String, Heart>,
     /// Moving quietly.
     #[serde(default)]
     pub sneak: bool,
@@ -420,6 +466,7 @@ impl Save {
             blot: self.blot,
             skills: self.skills.clone(),
             clock_shift: self.clock_shift,
+            old_loves: self.old_loves.iter().cloned().chain(self.hearts.iter().filter(|h| h.1.know >= 40).map(|h| h.0.clone())).collect(),
             ..Save::default()
         }
     }

@@ -50,6 +50,7 @@ src/game/life.rs   idle people: what they do and say in passing, and what one ov
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
+src/game/heart.rs  friendship, love, marriage (data/db/hearts.db, data/script/heart_*.ink)
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -133,6 +134,13 @@ town follows from the day and is not saved; `Save::jobs` is what was taken on (f
 `Save::board` what was done and which part of a quarrel was read. Work in `data/db/work_*.db`.
 `Save::follow` may be `job:2`. A wanted beast is `famed:margin_wolf:7:Old Split-Ear` as a monster's
 id.
+
+**Friends and marriage** (`src/game/heart.rs`): `Save::hearts` holds how well the hero knows each of eight
+people, `Save::spouse` whom they married (an npc). It grows by at most `DAILY` a day, so that nobody is
+won in an afternoon, and gifts stop counting after `GIFTS`. In the evening those the hero knows stand
+somewhere else (`Game::heart_at`, an extra entity of the map that is only live then). `spouse_place` says
+where the spouse lives. Whoever is close can neither be attacked nor killed (`heart_safe` in
+`Game::sheet_of`). A wedding is a visit to a map with guests on it (`heart <id> feast`).
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

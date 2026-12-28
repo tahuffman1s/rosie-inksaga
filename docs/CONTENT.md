@@ -127,6 +127,8 @@ A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
 | `rain`, `snowing`, `foggy`, `outdoors` | the weather, and being under the open sky |
 | `fullmoon`, `newmoon`, `moon == 4` | the real moon's phase, 0 new .. 4 full .. 7 |
 | `verso` | the party is on the back of the page |
+| `heart.aldith >= 40` | how well the hero knows somebody (0 to 100). `heart.aldith.love`: 1 friends by choice, 2 going out, 3 promised, 4 married, 5 parted. `heart.aldith.before`: close in a game before this |
+| `heart.wed`, `heart.sweet` | married, going out, with anybody. Also `heart.wanted` (all fines), `heart.sword` `heart.coat` `heart.light` (what the hero wears), `heart.dish` `heart.burnt` (in the bag) |
 | `won` | the last `battle` was won (or the last `trace` or `pick` went well) |
 | `traced >= 75` | how good the last `trace` was |
 | `rand < 50` | a new number 0..99 each time it is read |
@@ -155,6 +157,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting` |
+| `heart aldith 3` | the hero knows them so much better (or less). Also `heart aldith sweet`, `friends`, `promise`, `wed`, `part`, `cool 5` (days), `emote note`, `meet` (off to the place they like), `fish`, `feast` and `home` (a wedding begins and ends), `dance`, `sleep` |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
 | `heal` | heal everyone, free |
 | `save` | write the save file |
@@ -269,6 +272,17 @@ found), or nothing (anyone here), and `read =` what they say (`* ` before it: na
 they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =` more monsters.
 `tale = ladder 2` is part 2 of a thing that goes on from note to note, a part a day of reading.
 `look =` sheet torn ledger card child seal, `sign =` how they sign.
+
+### People to know well
+
+`data/db/hearts.db` holds a `[heart <id>]` for each person who can be courted (the keys are explained
+there), and `data/script/heart_<id>.ink` what is said. Everybody has the same scripts, called
+`hrt_<id>_<what>`: `t1`..`t5` small talk, one a day; `1`..`4` scenes; `5` and `5f` the last one, as a couple
+or as friends; `ask`, `just` (just friends), `d1` `d2` (going out), `propose` (the hero asks), `asks` (they
+ask), `wed`, `m1`..`m3` (married), `want` (they ask for something), `eve` (an evening at home), `part`.
+What they say when spoken to are barks with `how = talk`, `who =` the person and a `when =` on
+`heart.<id>`. Nobody under 21, nobody married, nobody who raised or taught the hero, and none of the young
+ones of the party: `heart::faults` and a closed list in `tests_heart.rs` see to it.
 
 ### Scripts on their own
 

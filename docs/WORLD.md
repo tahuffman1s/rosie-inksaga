@@ -222,6 +222,9 @@ stands above. **The Deep Margin**, where Oblivar is bound.
   his name. (He is real. He is on the Verso. He is a side quest.)
 - **The Wyrm under Brannoch**, last creature of the First Writing, asleep on the
   Plume of Stone.
+- **Two names on a lamp.** People marry with a paper lampshade. Each writes their own name on it, they
+  light the lamp together, and from then on both names are on the wall every evening, for whoever
+  goes by to read. Dvarrin have it done in copper, in holes. Who parts cuts the shade in two.
 - **The Moon reads you.** Country belief: do not tell lies under a full moon.
 
 ---

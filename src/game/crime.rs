@@ -498,6 +498,7 @@ impl Game {
             return;
         }
         let seen = self.crime(Crime::Assault, Some(ent));
+        self.heart_hurt(ent);
         let e = &self.map.ents[ent];
         let mut who = vec![ent];
         who.extend(self.guards_by((e.x, e.y), 7).into_iter().filter(|i| *i != ent).take(2));

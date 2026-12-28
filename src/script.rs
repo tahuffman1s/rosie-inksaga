@@ -50,6 +50,8 @@ pub enum Stmt {
     Law(String),
     Craft(String),
     Board(String),
+    /// Something between the hero and somebody (`Game::heart`): `heart aldith 3`.
+    Heart(String),
     /// Trace the symbol of a spell with somebody looking on; then `traced` and `won`.
     Trace(String),
     /// A lock on something that is no door; then `won`.
@@ -406,6 +408,12 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "trace" => Stmt::Trace(id(0, "a spell")?),
         "pick" => Stmt::Pick(int(0, Some(1))?),
         "board" => Stmt::Board(id(0, "what")?),
+        "heart" => {
+            max(3)?;
+            id(0, "somebody")?;
+            need(1, "what")?;
+            Stmt::Heart(w.join(" "))
+        }
         "inn" => Stmt::Inn(int(0, None)?),
         "warp" => {
             max(2)?;

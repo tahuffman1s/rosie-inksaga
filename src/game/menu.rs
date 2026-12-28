@@ -407,7 +407,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.monster = None;
             m.note.clear();
         }
-        (_, Some(id)) if (484..490).contains(&id) => {
+        (_, Some(id)) if (484..491).contains(&id) && m.tab == Tab::Journal => {
             m.sub = (id - 484) as usize;
             m.page = 0;
             m.monster = None;
@@ -760,7 +760,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             }
             for (i, (label, icon)) in book::PAGES.into_iter().enumerate() {
                 let (x, y) = book::PLACES[i];
-                g.icon_button(rect(41 + x * 251, 142 + y * 64, 242, 58), Some(icon), label, 484 + i as u32, i == m.sub, false);
+                g.icon_button(rect(37 + x * 189, 142 + y * 64, 182, 58), Some(icon), label, 484 + i as u32, i == m.sub, false);
             }
             match m.sub {
                 1 => return book::paint_monsters(g, m),
@@ -768,6 +768,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 3 => return book::paint_story(g, 290, H - 150),
                 4 => return book::paint_jobs(g, m),
                 5 => return book::paint_skills(g),
+                6 => return super::heart::paint_people(g, m.page),
                 _ => {}
             }
             let qs = journal(g);
