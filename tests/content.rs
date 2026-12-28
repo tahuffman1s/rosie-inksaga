@@ -238,7 +238,8 @@ fn the_panel_shows_the_picture_and_nothing_else() {
 #[test]
 fn everyone_has_a_face_that_moves() {
     let (db, sprites, _) = load();
-    for n in db.npcs.values() {
+    // (A bear or a troll that stands about in a scene has a monster's picture, and says nothing.)
+    for n in db.npcs.values().filter(|n| n.sprite.starts_with("char.") || !n.face.is_empty()) {
         assert!(sprites.has(&n.face), "{} has no portrait ({:?}): run tools/art/assign_faces.py", n.id, n.face);
         assert!(sprites.has(&format!("{}.blink", n.face)) || sprites.has(&format!("{}.talk", n.face)) || n.face == "face.oblivar", "{} does not move", n.face);
     }

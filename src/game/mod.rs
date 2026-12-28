@@ -56,6 +56,8 @@ pub mod sky;
 mod night;
 #[cfg(test)]
 mod tests_night;
+#[cfg(test)]
+mod tests_show;
 mod map;
 mod menu;
 pub mod stage;
