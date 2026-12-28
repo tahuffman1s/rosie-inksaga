@@ -178,6 +178,12 @@ impl Ctx<'_> {
                 }
                 Stmt::Pick(_) => {}
                 Stmt::Scene(w) => {
+                    for id in crate::game::scene::who(&w) {
+                        if !self.db.npcs.contains_key(&id) {
+                            self.err(at, format!("`scene {w}`: nobody is called {id:?}"));
+                        }
+                        self.used_npcs.insert(id);
+                    }
                     if let Some(who) = w.strip_prefix("erase who ") {
                         self.written.insert(format!("gone.{}", who.split(' ').next().unwrap_or(who)));
                     }
@@ -488,7 +494,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         if let Some(s) = &n.script {
             cx.script(&at, s);
         }
-        cx.sprite(sprites, &format!("{}.d", n.sprite));
+        cx.sprite(sprites, &if n.sprite.starts_with("mon.") { n.sprite.clone() } else { format!("{}.d", n.sprite) });
         if !n.face.is_empty() {
             cx.sprite(sprites, &n.face);
         }

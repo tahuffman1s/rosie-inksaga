@@ -100,13 +100,18 @@ fn main() {
             Some("until") => {
                 // Read on until something is said that has this in it (or the mode is that).
                 let (t, want) = (w[1..].join(" "), 400);
-                for _ in 0..want {
+                for k in 0..want {
+                    if k + 1 == want {
+                        eprintln!("never: {t}");
+                    }
                     if g.showing().contains(&t) || g.mode_name() == t {
                         break;
                     }
                     match g.mode_name() {
                         "choice" => g.input(Input::Tap(400, 830)),
                         "scene" => g.input(Input::Tick),
+                        "fight" => g.debug_win(),
+                        "trace" => g.debug_trace(100),
                         _ => g.input(Input::Forward),
                     }
                     g.now_ms += 200;

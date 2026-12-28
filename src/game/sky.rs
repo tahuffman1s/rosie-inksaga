@@ -114,6 +114,10 @@ impl Game {
         if self.map.dark > 0 {
             return 0.0;
         }
+        // (A room whose candle has gone out.)
+        if self.lamps_out() && !self.outdoors() {
+            return 0.25;
+        }
         if !self.outdoors() || !self.save.settings.nights {
             return 1.0;
         }
@@ -170,6 +174,7 @@ impl Game {
                         'l' if night => 4.2,
                         'l' | 'h' => 2.6,
                         'v' if night => 2.3,
+                        '%' if night && self.map.kind == "town" && (x + y) % 2 == 0 => 2.0,
                         _ => continue,
                     };
                     if !self.window_lit(ox + x, oy + y) {

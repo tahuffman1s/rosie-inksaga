@@ -303,6 +303,8 @@ pub struct MapDef {
     pub enter: Option<String>,
     pub ents: Vec<EntDef>,
     pub grid: Vec<Vec<char>>,
+    /// Lamps that are out as long as a condition holds: `out 21,24 = !vrs_lamp_2`.
+    pub out: Vec<(i32, i32, Cond)>,
     /// Things that `[more <map>]` puts there: their symbols (from [`MORE`] on), and where.
     pub more: Vec<(char, i32, i32)>,
     pub at: String,
@@ -657,6 +659,8 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
+        // Something that is only looked at (`game::scene::THINGS`).
+        Some("thing") if w.get(1).is_some_and(|t| crate::game::scene::thing_size(t).is_some()) => EntKind::Thing(a(1)?),
         other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
     };
     Ok(EntDef { sym, kind, cond, under })
@@ -692,6 +696,11 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
             match parse_ent(sym, v) {
                 Ok(e) => m.ents.push(e),
                 Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+            }
+        } else if let Some(xy) = k.strip_prefix("out ") {
+            match (xy.split_once(',').and_then(|(x, y)| Some((x.trim().parse().ok()?, y.trim().parse().ok()?))), parse_cond(v)) {
+                (Some((x, y)), Ok(c)) => m.out.push((x, y, c)),
+                _ => errs.push(format!("{at}: {k} = {v}: `out x,y = condition`")),
             }
         }
     }

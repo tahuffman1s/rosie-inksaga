@@ -1123,8 +1123,91 @@ def hearts():
     add("icon.shade", s)
 
 
+def the_fall():
+    """what the scenes of the fall and of the Verso put down (`scene put`)"""
+    def thing(name, w, h, *layers):
+        square(name, stack((w, h), [(l, 0) for l in layers]))
+
+    def square(name, s):
+        """on a square, at its foot, as all that stands is drawn"""
+        n = max(s.w, s.h)
+        b = L(n, n)
+        b.im.paste(s.im, ((n - s.w) // 2, n - s.h))
+        ALL.append((name, b))
+    # the Stet: a ring on a stroke, and the dots under it that say "let it stand"
+    s = L(32, 32)
+    s.d.ellipse((7, 1, 24, 18), outline=0xf, width=2)
+    s.line([(15, 5), (15, 24)], 0xf, 2).line([(5, 10), (26, 10)], 0xf, 2)
+    for x in (3, 9, 15, 21, 27):
+        s.rect(x, 28, x + 1, 29, 0xf)
+    thing("tile.stet", 32, 32, s)
+    # a tear in the air, with a snowy hill of the north in it
+    edge = [(11, 0), (14, 4), (13, 8), (18, 12), (16, 16), (20, 20), (16, 24), (15, 31), (11, 27), (8, 24), (9, 20), (4, 16), (8, 12), (6, 7), (10, 5)]
+    s = L(24, 32).poly(edge, 7)
+    hill = L(24, 32).poly([(3, 23), (11, 17), (21, 22), (21, 32), (3, 32)], 0xf)
+    for y in range(32):
+        for x in range(24):
+            if s.get(x, y) == 7 and (hill.get(x, y) == 0xf or (x * 5 + y * 3) % 11 == 0):
+                s.px(0xf, (x, y))
+    r = L(24, 32).poly(edge, 0)
+    square("tile.tear", stack((24, 32), [(r, 0), (s, None)]))
+    # two masks on the ground: a blank one, and one that grins
+    f = L(16).ell(3, 5, 12, 14, 0xf).line([(5, 9), (6, 9)], 2).line([(9, 9), (10, 9)], 2).line([(11, 7), (11, 11)], 0xb)
+    thing("tile.mask", 16, 16, f)
+    g = L(16).ell(3, 5, 12, 14, 0xf).px(0, (5, 8), (6, 8), (9, 8), (10, 8), (4, 10), (5, 11), (6, 12), (7, 12), (8, 12), (9, 12), (10, 11), (11, 10)).rect(8, 5, 9, 6, 0)
+    thing("tile.grin", 16, 16, g)
+    # the ring of keys, broken: quills on the ground
+    s = L(32, 16)
+    s.d.arc((9, 3, 22, 14), 200, 80, fill=0xa, width=2)
+    for x, y, dx, dy in ((1, 13, 6, -3), (3, 6, 6, 3), (12, 9, 7, -1), (22, 5, 7, 3), (20, 13, 8, -2), (10, 13, 6, 1), (25, 14, 5, -3)):
+        s.line([(x, y), (x + dx, y + dy)], 0xf, 2).px(6, (x, y))
+    thing("tile.keys", 32, 16, s)
+    # the ward bell in its frame, with the rope
+    s = L(24, 32).rect(2, 2, 3, 31, 7).rect(20, 2, 21, 31, 7).rect(1, 1, 22, 3, 9)
+    b = L(24, 32).poly([(9, 6), (14, 6), (16, 10), (17, 16), (19, 19), (4, 19), (6, 16), (7, 10)], 0xb).line([(9, 8), (8, 15)], 0xf).line([(14, 9), (15, 16)], 6).line([(5, 18), (18, 18)], 6).rect(11, 4, 12, 6, 5).rect(11, 20, 12, 22, 4)
+    r = L(24, 32).line([(17, 4), (17, 27)], 0xc)
+    thing("tile.bell", 24, 32, s, b, r)
+    s = L(16, 32).rect(3, 1, 4, 31, 9).rect(11, 1, 12, 31, 9)
+    for y in range(4, 31, 5):
+        s.rect(4, y, 11, y + 1, 0xc)
+    thing("tile.ladder", 16, 32, s)
+    s = L(16, 24).rect(5, 8, 10, 21, 0xf).line([(9, 9), (9, 20)], 0xb).rect(3, 21, 12, 23, 8)
+    f = L(16, 24).poly([(7, 0), (10, 4), (8, 7), (7, 7), (5, 4)], 0xf)
+    thing("tile.tall_candle", 16, 24, s, f)
+    # the three pages of the Hall of Drafts
+    def page():
+        return L(24, 32).rect(1, 0, 22, 31, 0xf).line([(22, 1), (22, 31)], 0xb).line([(1, 31), (22, 31)], 0xb)
+    p = page().poly([(3, 20), (8, 8), (11, 14), (15, 5), (20, 20)], 9).line([(8, 8), (10, 13)], 5).line([(15, 5), (18, 14)], 5)
+    p.ell(5, 14, 9, 18, 6).rect(5, 18, 9, 24, 6).rect(13, 15, 16, 24, 6).ell(13, 12, 16, 15, 6).line([(2, 4), (21, 27)], 0, 2)
+    p.line([(4, 28), (12, 28)], 7)
+    thing("tile.draft1", 24, 32, p)
+    p = page()
+    for x, y in ((3, 10), (7, 5), (12, 3), (16, 8)):
+        p.rect(x, y, x + 3, 24, 9).poly([(x, y), (x + 1, y - 3), (x + 2, y - 3), (x + 3, y)], 5).px(0xf, (x + 1, y + 3), (x + 1, y + 8), (x + 1, y + 13))
+    for a, b in (((2, 6), (21, 11)), ((2, 13), (21, 7)), ((2, 17), (21, 14)), ((2, 15), (21, 21)), ((2, 23), (21, 17))):
+        p.line([a, b], 0)
+    p.line([(4, 28), (12, 28)], 7)
+    thing("tile.draft2", 24, 32, p)
+    p = page()
+    for k, y in enumerate(range(3, 29, 3)):
+        p.line([(4, y), (4 + (15, 13, 16, 11, 15, 14, 16, 12, 9)[k], y)], 0xd if k < 2 else 0xa if k == 2 else 3)
+    thing("tile.draft3", 24, 32, p)
+    # a circle of chalk on the floor
+    s = L(24, 16)
+    s.d.ellipse((1, 6, 22, 14), outline=0, width=1)
+    s.d.ellipse((2, 7, 21, 13), outline=0xf, width=1)
+    square("tile.circle", s)
+    # Candle Week: a ribbon on every lamp-post, paper feathers in fives over the walls
+    s = L(16).poly([(7, 10), (4, 8), (4, 12)], 0xf).poly([(8, 10), (11, 8), (11, 12)], 0xf).line([(7, 11), (5, 14)], 0xf).line([(8, 11), (10, 14)], 0xf)
+    ALL.append(("tile.ribbon", stack(16, [(s, 0)])))
+    s = L(32, 16)
+    for x, c in ((2, 6), (8, 0xa), (14, 0xf), (20, 0xc), (26, 4)):
+        s.poly([(x, 3), (x + 3, 3), (x + 4, 7), (x + 1, 12), (x, 7)], c)
+    square("tile.pennants", stack((32, 30), [(L(32, 16).line([(0, 1), (8, 3), (23, 3), (31, 1)], 0), None), (s, 0)]))
+
+
 def build():
-    burning(); hearts(); home(); work(); tapping(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
+    the_fall(); burning(); hearts(); home(); work(); tapping(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
     with open(OUT, "w") as f:
         f.write("; Icons, battle effects and the title emblem. Generated by tools/art/icons.py: edit that, not this.\n\n")
         for name, l in ALL:

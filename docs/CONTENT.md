@@ -35,7 +35,7 @@ most one raw section (`script:` or `grid:`), and it comes last.
 ```text
 [npc brf_innkeeper]
 name = Hobb Tanner
-sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l
+sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l, or a mon.* one for a beast in a scene
 face = face.hesper             # their portrait; without the line, run tools/art/assign_faces.py
 move = wander                  # optional: strolls a step now and then over open ground near where they stand. Default: stands
 script:
@@ -160,6 +160,10 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene walk NPC 12,4`, `scene hero 12,4` | they walk there, and the script goes on when they are there |
 | `scene come NPC 12,4`, `scene leave NPC`, `scene hide NPC` | in from the nearest door or edge of the page (also somebody who is not on this map); off to it; away at once. Until the map is entered again: for good, use a variable and an `if` on the map |
 | `scene fall NPC`, `scene rise NPC`, `scene face NPC 12,4` | goes down and lies there; gets up; turns to look there (`hero` too) |
+| `scene here NPC 12,4`, `scene troop A 12,4 B 13,4` | they stand there at once; several (also `hero`) walk at the same time. `scene here` and `scene come` take `near` for a place: beside the leader. `scene hide` and `scene fall` take several names |
+| `scene put stet 12,4`, `scene lift stet` | one of the `THINGS` of `scene.rs` stands there; it is gone again. On a map: `A = thing crown on a if !crown_taken` (also `ribbon`, `pennants`, `circle`) |
+| `scene white MAP 3,4 2x2` | white at once, without looking on |
+| `scene hide hero` | the leader is not shown: for a scene at another place, after a `warp` there |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
@@ -326,6 +330,7 @@ level = 4
 dark = 0                    # 0 daylight, 1 dim (lamp radius 4), 2 black (lamp radius 2)
 floor = .                   # the tile under people and things (default .)
 enter = brf_first_visit     # optional script run each time the map is entered
+out 21,24 = !vrs_lamp_2     # optional: the lamp on this tile is out while this holds
 A = mark                                  # where the world map's place arrives (entry = A)
 B = warp brf_inn A                        # a doorway: stepping on it goes there
 C = npc brf_toll_sergeant

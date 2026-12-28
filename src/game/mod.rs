@@ -22,6 +22,8 @@ mod tests_opening;
 #[cfg(test)]
 mod tests_content;
 #[cfg(test)]
+mod tests_fall;
+#[cfg(test)]
 mod tests_lock;
 #[cfg(test)]
 mod tests_crime;
@@ -986,7 +988,8 @@ impl Game {
             (e.x, e.y) == (x, y)
                 && self.ent_live(e)
                 && match &e.kind {
-                    EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_) => true,
+                    EntKind::Thing(t) => !scene::flat(t),
+                    EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) => true,
                     EntKind::Rub { .. } => false,
                     _ => false,
                 }
@@ -994,7 +997,7 @@ impl Game {
     }
     /// All places where such a thing stands.
     fn solids(&self) -> std::collections::HashSet<(i32, i32)> {
-        self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_)) && self.ent_live(e)).map(|e| (e.x, e.y)).collect()
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_)) || matches!(&e.kind, EntKind::Thing(t) if !scene::flat(t))).filter(|e| self.ent_live(e)).map(|e| (e.x, e.y)).collect()
     }
     fn can_walk(&self, x: i32, y: i32) -> bool {
         let ch = self.map.tile(x, y);
@@ -1047,7 +1050,8 @@ impl Game {
         self.start_fight(mons, false, true, false);
     }
     pub fn debug_run(&mut self, script: &str) {
-        if let Some(s) = self.db.clone().scripts.get(script) {
+        let db = self.db.clone();
+        if let Some(s) = db.scripts.get(script).or_else(|| db.npcs.get(script)?.script.as_ref()) {
             self.run(s.clone());
         }
     }
@@ -3277,6 +3281,11 @@ impl Game {
                 }
                 let Some(act) = self.tile_act(ch, mx, my).filter(|_| bright(mx, my) > 0.05) else { continue };
                 let (Some(spr), Some(ground)) = (self.turned(ch, mx, my), self.turned('.', mx, my)) else { continue };
+                // (On the Verso all is the negative, and there it is the lit glass that must be made
+                // white. In Asterane lamps burn dark.)
+                let out = ch == 'l' && self.lamp_out(mx, my);
+                let act = if out { Act::Still } else { act };
+                let spr = if ch == 'l' && out != (invert && self.map.theme != "asterane") { self.made.borrow_mut().unlit(&spr) } else { spr };
                 if let Some(p) = self.prop(ch, mx, my) {
                     // The fire in a hearth, if one sees into it.
                     if p.way == Way::South {
@@ -3318,6 +3327,14 @@ impl Game {
             };
             match &e.kind {
                 EntKind::Npc(_) if self.lies(i) => {}
+                // One of the great beasts, as large as it is.
+                EntKind::Npc(id) if self.db.npcs.get(id).is_some_and(|n| n.sprite.starts_with("mon.")) => {
+                    if let Some(s) = self.sprite_of(&self.db.npcs[id].sprite.clone()) {
+                        let size = PERSON * s.h as f32 / 28.0;
+                        let s = self.staged_look(id, &s).unwrap_or(s);
+                        self.stand(s, at(e.x, e.y), size, how, Act::Still, true);
+                    }
+                }
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
@@ -3328,7 +3345,9 @@ impl Game {
                     let mirror = mirror && turned.is_some();
                     if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
                         let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
-                        self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
+                        // (The sixth god is no larger in his picture than others are.)
+                        let size = if spr == "char.oblivar" { 3.4 } else { PERSON };
+                        self.stand(s, at(e.x, e.y), size, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
                             let aside = self.sprite_of(&format!("{spr}.l"));
@@ -3350,6 +3369,13 @@ impl Game {
                 }
                 EntKind::Thing(what) if what == "lantern" => {
                     still(self, "tile.home.lamp_brass", 0.7);
+                }
+                EntKind::Thing(what) if scene::thing_size(what).is_some() => {
+                    let name = if self.sprites.has(&format!("tile.{what}")) { format!("tile.{what}") } else { format!("icon.{what}") };
+                    if let (Some(spr), Some(size)) = (self.sprite_of(&name), scene::thing_size(what)) {
+                        // (White on both sides of the page: paper, daylight, masks.)
+                        self.stand(spr, at(e.x, e.y), size, Blit { invert: false, ..how }, Act::Still, false);
+                    }
                 }
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };
@@ -3382,6 +3408,10 @@ impl Game {
             }
         }
         // The leader.
+        if self.unseen() {
+            self.stage.cast[begun..].sort_by_key(|a| if let On::Upright { depth, .. } = a.on { depth } else { 0 });
+            return self.cast_weather(self.view());
+        }
         let lead = self.save.party.first().cloned().unwrap_or_else(|| "wren".into());
         let on_water = self.map.tile(me.0, me.1) == '~';
         let base = if on_water { "char.ship".to_string() } else { self.db.heroes.get(&lead).map_or("char.wren".into(), |h| h.sprite.clone()) };

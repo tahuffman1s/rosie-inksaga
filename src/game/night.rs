@@ -837,7 +837,7 @@ impl Game {
 
     /// Is there light behind this window?
     pub(crate) fn window_lit(&self, x: i32, y: i32) -> bool {
-        !self.lamps_out() && !self.night.dark.contains(&(x, y))
+        !self.lamps_out() && !self.night.dark.contains(&(x, y)) && !self.lamp_out(x, y)
     }
 
     /// What of the night the picture of the place depends on.
