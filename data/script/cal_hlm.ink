@@ -69,7 +69,7 @@ script:
   if osric_taken
     * Osric's stool. The floor is worn where he always tipped it back. Jessamy Fenner thinks nobody ever used it.
   elif q.mq00 == 80
-    * Osric's stool. He is standing next to it. He looks worried.
+    * Osric's stool. He is not sitting on it.
   else
     * Osric's stool. He tips it back when he is thinking. He has fallen off it twice.
 
@@ -133,16 +133,16 @@ script:
 script:
   if q.mq00 == 30 and !hlm_lamp1
     * The north-west lamp. You fill it with oil and pinch the wick.
+    set lamp_at 1
     run intro_lamp
-    set hlm_lamp1
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
     * The lamp is burning. There is nobody else about.
-  elif osric_taken and hlm_relight and !hlm_again1
+  elif osric_taken and !hlm_again1 and !hlm_lit_for_osric
     * The north-west lamp. You fill it from Osric's can.
+    set lamp_at 4
     run kindle_lamp
-    set hlm_again1
     add hlm_agains 1
     run hlm_again_count
   elif osric_taken
@@ -156,16 +156,16 @@ script:
 script:
   if q.mq00 == 30 and !hlm_lamp2
     * The north-east lamp, the one that leans toward the well. You fill it and pinch the wick.
+    set lamp_at 2
     run intro_lamp
-    set hlm_lamp2
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
     * The leaning lamp is burning. Its light does not reach the place where the oak was.
-  elif osric_taken and hlm_relight and !hlm_again2
+  elif osric_taken and !hlm_again2 and !hlm_lit_for_osric
     * The leaning lamp. You have to stand on the well-side of it, the way he did.
+    set lamp_at 5
     run kindle_lamp
-    set hlm_again2
     add hlm_agains 1
     run hlm_again_count
   elif osric_taken
@@ -179,16 +179,16 @@ script:
 script:
   if q.mq00 == 30 and !hlm_lamp3
     * The south lamp, by the lane. Somebody has scratched a heart on the post, and somebody else has crossed it out. You fill the lamp and pinch the wick.
+    set lamp_at 3
     run intro_lamp
-    set hlm_lamp3
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
     * The lamp by the lane is burning.
-  elif osric_taken and hlm_relight and !hlm_again3
+  elif osric_taken and !hlm_again3 and !hlm_lit_for_osric
     * The south lamp, with the heart on the post.
+    set lamp_at 6
     run kindle_lamp
-    set hlm_again3
     add hlm_agains 1
     run hlm_again_count
   elif osric_taken
@@ -201,14 +201,17 @@ script:
 [script hlm_again_count]
 script:
   if hlm_agains >= 3
-    * All three are burning, and the sun is up. Pip asks you what they're for.
-    choice
-      "For somebody I know."
-        hlm_pip: Can't he see?
-      "It's a test."
-        hlm_pip: They work.
-      "Goodbye, Osric."
-        hlm_pip: Who's Osric?
+    if q.mq00 < 100
+      * All three are burning, and the sun is up. Pip asks you what they're for.
+      choice
+        "For somebody I know."
+          hlm_pip: Can't he see?
+        "It's a test."
+          hlm_pip: They work.
+        "Goodbye, Osric."
+          hlm_pip: Who's Osric?
+    else
+      * All three are burning.
     set hlm_lit_for_osric
     xp 30
 
@@ -243,14 +246,19 @@ script:
   if q.mq00 == 50
     * The bean-rows are flat. A quillboar is digging in the middle of them. It is a big pig covered in goose-quills with sharp black tips.
     hlm_miller: Don't just look at it! It's eaten all the early peas! Get it across the NOSE!
-    * She swings a baker's peel, a big wooden shovel, from left to right, right across the pig. She misses.
+    scene hero 19,18
+    scene walk hlm_miller 20,18
+    * She swings a baker's peel, a big wooden shovel, from left to right, right across the pig.
+    scene walk hlm_boar 22,17
     hlm_miller: Like that! Or set fire to it! But NOT near my beans!
     battle quillboar nolose
     if won
-      * The quillboar has had enough. It crashes through the fence and runs away.
+      * The quillboar has had enough.
+      run hlm_boar_runs
       xp 12
     else
-      * The quillboar knocks you down and stands on you. Then Edda swings the peel again, and this time she does not miss. It runs away through the fence.
+      * The quillboar knocks you down and stands on you. Then Edda swings the peel again, and this time she does not miss.
+      run hlm_boar_runs
       hlm_miller: There! We did it. Well, mostly me.
       heal
     hlm_miller: I've grown beans here for six years, and those pigs always eat them. That was a young one. Its mother lives in the copse, south of the road. She's as big as my oven.
@@ -262,6 +270,12 @@ script:
     * Edda Millward's garden. She grows peas and beans. There is a big hole in the fence.
   else
     * Edda's garden. The beans are growing back.
+
+# Out by its hole in the fence, over the road and home to its mother.
+[script hlm_boar_runs]
+script:
+  scene walk hlm_boar 24,24
+  scene hide hlm_boar
 
 # ------------------------------------------------------------------ the well
 
@@ -277,7 +291,9 @@ script:
   if q.mq00 == 60
     * The well on the green. You let the bucket down. When you pull it up, it is very heavy.
     * The water is white.
-    * It is as white as paper, and you cannot see your face in it. You tip it out. The grass turns white too.
+    * It is as white as paper, and you cannot see your face in it. You tip it out.
+    scene erase hlm_village 28,10 1x1
+    * The grass turns white too.
     * Tobin Reed is always at the well. Now he is not here. You look across to his cottage to call him.
     scene erase hlm_village 28,11 3x2
     * The cottage is gone. There is only a square of white ground. A dog sits at the edge of it.
@@ -336,10 +352,21 @@ script:
 
 # ------------------------------------------------------------------ the evening
 
+[script hlm_home_enter]
+script:
+  if q.mq00 == 80 and !hlm_waited
+    scene hide hlm_osric
+    scene hero 10,8
+    * You put the kettle on and wait. It boils dry. You put it on again.
+    scene come hlm_osric 8,8
+    set hlm_waited
+
 [script hlm_evening]
 script:
-  * It is dark by the time Osric is home. He bars the door and checks it twice.
-  * He does not sit down. He reaches behind the last can in the oil cupboard and takes out a small piece of folded cloth.
+  * Osric bars the door and checks it twice.
+  scene walk hlm_osric 6,5
+  * He reaches behind the last can in the oil cupboard and takes out a small piece of folded cloth.
+  scene walk hlm_osric 8,8
   hlm_osric: That knife on your belt. I gave it to you when you were twelve. I told you it was a quill-knife, for trimming wicks.
   hlm_osric: I didn't tell you where it came from.
   hlm_osric: It was in the cupboard with you when I found you, wrapped in this cloth. It has always been yours. I hid the cloth because there is a message on it.
@@ -365,7 +392,6 @@ script:
   * He takes a pen and paper and writes a letter. He seals it with lamp-wax and presses his thumb into it.
   hlm_osric: This is for Archmagister Hesper Lune, at the Athenaeum, in Highcalder. Give it to her and nobody else. If I...
   * A dog starts to bark outside, on the mill road. It is Button. Then he stops.
-  * You look out. This morning you lit the three lamps on the green. Now they go out, one after another: north-west, north-east, south.
   hlm_osric: ...They're here already.
   hlm_osric: Stay behind me. If I say run, take the mill road and don't stop. Not for me, not for anyone. Do you understand?
   choice
@@ -379,8 +405,16 @@ script:
   set hlm_night
   fx dark
   warp hlm_village N
+  * The three lamps you lit this morning are burning. Nobody is about.
+  set hlm_out1
+  scene wait 4
+  set hlm_out2
+  scene wait 4
+  set hlm_out3
+  scene wait 4
+  set hlm_night 2
   * The green, at night. Osric's lantern is the only light.
-  * A row of people in grey robes stands under the Moot Oak. They wear smooth white masks with no eyes and no mouth.
+  * People in grey robes stand under the Moot Oak. They wear smooth white masks with no eyes and no mouth.
   * A thin man walks in front of them, dressed like a jester in black and white. He carries a quill as long as a scythe. He taps each cottage door with it as he passes.
   hlm_dele: Stet... stet... stet. That means "let it stay", you know. What a dull little place!
   hlm_dele: And HERE they are! The lamplighter and the apprentice. Good evening! We called on the old man by the well, but he's gone now. Quite gone!
@@ -403,11 +437,12 @@ script:
   * The Moot Oak is gone.
   * It stood there for four hundred years, with the bench round it and the Reeves' marks in its bark. Now there is only a white patch on the green.
   hlm_dele: There! Much tidier. Take the young one and take the knife. The old man can watch.
-  * One of the masks walks towards you. It has a stone knife in its hand.
-  * It is a head taller than you, and it does not hurry.
+  scene walk hlm_acolyte 22,10
+  * It is a head taller than you. It has a stone knife in its hand, and it does not hurry.
   battle redactor_acolyte noflee nolose
   if won
-    * The mask falls. You do not know how you did it. The knife in your hand is warm. When you cut, a line of light hung in the air. Osric never taught you that.
+    scene fall hlm_acolyte
+    * You do not know how you did it. The knife in your hand is warm. When you cut, a line of light hung in the air. Osric never taught you that.
     hlm_dele: Oh! It BITES! Brothers, did you see? One of ours is down, and he's not getting up! I love it! All of you, now!
     xp 60
   else
@@ -415,8 +450,10 @@ script:
     fx blank
     * ...and nothing happens. The mask tries again. Still nothing.
     hlm_dele: Well, ERASE it! ...What do you mean, you can't? It works on everything! Let me see. Out of the way.
+    scene walk hlm_acolyte 23,7
     heal
-  * Osric steps between you. He puts his lantern down carefully in the lane.
+  scene walk hlm_osric_night 22,9
+  * Osric puts his lantern down carefully in the lane.
   hlm_osric_night: Jester. You know what I used to be.
   hlm_dele: A magister, once. Not a very good one, I heard.
   hlm_osric_night: No. I only ever learned one symbol properly.
@@ -443,6 +480,9 @@ script:
   * You run. Behind you Mister Dele calls out cheerfully: "Find it! We can't erase it, but we can certainly catch it!"
   * They do not find you. You hide in the oil cupboard, on the old coil of wick, with Osric's dented lantern in your arms. They walk past twice.
   set hlm_night 0
+  set hlm_out1 0
+  set hlm_out2 0
+  set hlm_out3 0
   set osric_taken
   give hlm_lantern
   give cal_osric_letter
@@ -451,6 +491,7 @@ script:
   fx light
   * Morning. The house looks the same, but there is only one bed that anyone has slept in, and one cup on the shelf.
   warp hlm_village 21,6
+  scene come hlm_jess 20,6
   * You go outside. Jessamy Fenner says good morning. She asks who will hold the ladder for you, now that you do the lamps alone, as you always have.
   * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve stands on the green and stares at the white patch where the oak was.
   * You walk home. There is no arrow on the door. You find the end of his chalk in your pocket and draw one yourself. It points east, to the mill road and Highcalder.
@@ -474,6 +515,13 @@ script:
   hlm_dele: Stet.
 
 [npc hlm_acolyte]
+name = Redactor
+sprite = char.redactor
+face = face.folk.redactor.0
+script:
+  * A smooth white mask with no face. It does not look at you.
+
+[npc hlm_acolyte_b]
 name = Redactor
 sprite = char.redactor
 face = face.folk.redactor.0
@@ -809,7 +857,9 @@ script:
   choice
     "He's the quietest dog in the Vale."
       hlm_marta: Then bring him in. The cat will just have to get used to him.
-      * You tempt him with some bread. It takes a while. Button looks back twice, but he comes. He lies down inside Marta's door with his nose on the step.
+      * You go and fetch him. It takes some bread, and a long time.
+      scene come hlm_button_store 7,9
+      * He lies down with his nose on the step.
       set hlm_button_home 1
       run hlm_button_done
     "Let me ask Pip first."
@@ -828,6 +878,9 @@ script:
     "Then he's yours. Be gentle. He's lost someone."
       hlm_pip: I'll be gentle. Who did he lose?
       * You tell Pip a little about Tobin, the old man at the well. Pip listens carefully. He will forget the name. But he will know that somebody loved this dog before him.
+      scene walk hlm_button 25,11
+      * Button looks back once.
+      scene walk hlm_button 20,9
       set hlm_button_home 2
       run hlm_button_done
     "Let me think about it."
@@ -863,24 +916,39 @@ script:
     * The copse south of the mill road. Something very big has pushed a path through the bushes. The tree trunks are scratched and stained with black ink.
     choice
       "Go in."
-        * The Old Sow is waiting in the clearing. She is huge and covered in scars, and her quills are as long as spears.
-        * There is an old spear-head stuck in her shoulder, and a hunting horn lies flat in the mud. She has not got up yet. The path behind you is still clear.
+        scene hero 24,25
+        * The Old Sow. There is an old spear-head stuck in her shoulder, and a hunting horn lies flat in the mud. She has not got up yet. The path behind you is still clear.
         battle quillboar_sow
         if won
-          * The Old Sow falls. It is very quiet in the copse.
+          scene fall hlm_old_sow
+          * It is very quiet in the copse.
           give hlm_sow_tusk
-          * Then four striped piglets come out from under the brambles. Their quills are still soft. One has a single white quill. They look up at you.
+          set hlm_piglets
+          scene wait 4
+          * They were under the brambles. Their quills are still soft. One has a single white quill.
           choice
             "Drive them off east, over the stream."
-              * You clap and shout. They run away squealing, east across the stream. Edda's beans are safe now.
+              scene hero 24,27
+              * You clap and shout.
+              scene walk hlm_piglet_d 24,23
+              scene hide hlm_piglet_d
+              scene walk hlm_piglet_a 24,23
+              set hlm_piglets 0
+              * The other two go after them. You can hear them all the way to the stream.
               quest hlm_sow 20
             "Leave them. They've done nothing wrong."
-              * You leave them under the brambles. The one with the white quill follows you a few steps. Someone must have fed it by hand. Then it turns back.
+              scene hero 24,22
+              scene walk hlm_piglet_a 24,24
+              * It looks at your hands. Someone must have fed it.
+              scene walk hlm_piglet_a 24,26
               quest hlm_sow 30
         else
-          * You run out of the copse. Behind you the Old Sow lies down again.
+          scene hero 24,22
+          * You run. Behind you the Old Sow lies down again.
       "Not today."
         * Not today.
+  elif q.hlm_sow >= 20 and hlm_piglets
+    * The piglets look up. Then they go on digging.
   elif q.hlm_sow >= 20
     * The copse is quiet. The scratches on the trees are starting to heal.
   else

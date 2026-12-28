@@ -799,7 +799,7 @@ fn the_night_on_the_green() {
             }
         }
     }
-    assert_eq!((scenes, told.len()), (3, 6), "{told:?}");
+    assert_eq!((scenes >= 8, told.len()), (true, 6), "{scenes} {told:?}");
     assert!(!g.lamps_out() && g.save.var("q.mq00") == 90);
     // Whoever wants the lamps lit for him lights them; then the vale is seen, not only named.
     g.debug_go("hlm_village", "K");

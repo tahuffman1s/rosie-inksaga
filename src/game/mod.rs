@@ -16,6 +16,8 @@ pub mod turn;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_cal;
+#[cfg(test)]
 mod tests_intro;
 #[cfg(test)]
 mod tests_opening;
@@ -963,7 +965,7 @@ impl Game {
     }
 
     pub(crate) fn ent_live(&self, e: &Ent) -> bool {
-        if !e.cond.as_ref().is_none_or(|c| c.eval(&self.env())) {
+        if !e.cond.as_ref().is_none_or(|c| c.eval(&self.env())) && !self.staged_lies(e) {
             return false;
         }
         match &e.kind {
@@ -1652,7 +1654,9 @@ impl Game {
         let mut ways = world::Ways::new(&self.map, me, &block);
         self.goal = None;
         self.onward = None;
-        let target_solid = self.solid_ent(tx, ty) || self.ent_at(tx, ty).is_some_and(|e| matches!(e.kind, EntKind::Rub { .. }) && self.save.var(&self.flag_of(e, 'r')) != 0);
+        // (What is only looked at is walked up to, like a lamp.)
+        let picture = self.ent_at(tx, ty).is_some_and(|e| matches!(&e.kind, EntKind::Thing(t) if t == "cold" || t.contains('.')));
+        let target_solid = self.solid_ent(tx, ty) && !picture || self.ent_at(tx, ty).is_some_and(|e| matches!(e.kind, EntKind::Rub { .. }) && self.save.var(&self.flag_of(e, 'r')) != 0);
         let dest = if target_solid {
             self.goal = Some((tx, ty));
             // Stand beside it.
@@ -3276,7 +3280,13 @@ impl Game {
                     }
                 }
                 let Some(act) = self.tile_act(ch, mx, my).filter(|_| bright(mx, my) > 0.05) else { continue };
-                let (Some(spr), Some(ground)) = (self.turned(ch, mx, my), self.turned('.', mx, my)) else { continue };
+                let (Some(mut spr), Some(ground)) = (self.turned(ch, mx, my), self.turned('.', mx, my)) else { continue };
+                let act = if ch == 'l' && self.cold(mx, my) {
+                    spr = self.made.borrow_mut().cold(&spr);
+                    Act::Still
+                } else {
+                    act
+                };
                 if let Some(p) = self.prop(ch, mx, my) {
                     // The fire in a hearth, if one sees into it.
                     if p.way == Way::South {
@@ -3326,9 +3336,12 @@ impl Game {
                     let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
-                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
+                    // (A monster is as large as it is.)
+                    let beast = if spr.starts_with("mon.") { self.sprite_of(&spr) } else { None };
+                    let size = beast.as_ref().map_or(PERSON, |s| s.w as f32 / 32.0 * 1.3);
+                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or(beast).or_else(|| self.sprite_of("char.villager_m.d")) {
                         let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
-                        self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
+                        self.stand(s, at(e.x, e.y), size, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
                             let aside = self.sprite_of(&format!("{spr}.l"));
@@ -3350,6 +3363,15 @@ impl Game {
                 }
                 EntKind::Thing(what) if what == "lantern" => {
                     still(self, "tile.home.lamp_brass", 0.7);
+                }
+                EntKind::Thing(what) if what == "cold" => {}
+                EntKind::Thing(what) if what.contains('.') => {
+                    let size = match what.split('.').next() {
+                        Some("icon") => 0.7,
+                        Some("mon") => 1.4,
+                        _ => 1.0,
+                    };
+                    still(self, what, size);
                 }
                 EntKind::Thing(what) => {
                     let open = if what == "coffer" && self.coffer_open() { ".open" } else { "" };

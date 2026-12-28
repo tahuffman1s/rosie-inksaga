@@ -7,6 +7,9 @@
 //! stroke X0 Y0 X1 Y1 ..   a finger drawn through the points
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
+//! until TEXT              read on until that is said (or the mode is that)
+//! beats N                 so many beats of a scene; won | lost: the end of the fight that is on
+//! ents | things          who and what is on the map; the things the game put there
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
 //! home own HOUSE | home put ITEM X Y [WAY] | home paper ITEM | home arrange | home touch X Y     a house of one's own
 //! days N                  so many days later; board: read the notice board; job WORK: take it on
@@ -72,6 +75,10 @@ fn main() {
             Some("shop") => g.debug_shop(w[1]),
             Some("beat_them") => g.debug_beat(),
             Some("sneak") => g.save.sneak = !g.save.sneak,
+            Some("ents") => g.debug_ents().iter().for_each(|e| println!("{},{} {} {}", e.0, e.1, e.2, e.3)),
+            Some("things") => g.debug_things(),
+            Some("won") => g.debug_won(true),
+            Some("lost") => g.debug_won(false),
             Some("wanted") => {
                 g.save.bounty.insert(w[1].into(), n(2));
             }

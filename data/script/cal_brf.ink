@@ -9,7 +9,8 @@ level = 3
 stage 10 = Follow the mill road east to Brindleford, the first town on the way to Highcalder.
 stage 20 = The Brindle bridge is shut by order. Speak to the toll-sergeant standing on it.
 stage 30 = The sergeant will open the bridge if a knight vouches for you. The only knight in Brindleford is Ser Corwin Hale. He is in the Speckled Hen.
-stage 40 = Ser Corwin has joined you. Cross the bridge and follow the High Road east to Highcalder. (There is said to be another way, under the hills: the Barrowdowns, north-west of Brindleford. There are monsters in the old graves.)
+stage 40 = Ser Corwin has joined you. Take him to Sergeant Oxley on the bridge. He will vouch for you, and she will let you cross. (There is said to be another way, under the hills: the Barrowdowns, north-west of Brindleford. There are monsters in the old graves.)
+stage 45 = The bridge is open to you. Follow the High Road east to Highcalder.
 stage 50 = Highcalder. Take Osric's letter to the Athenaeum, in the north-west of the city. Give it to the Archmagister herself.
 stage 60 = Archmagister Lune wants you to warn the court. Calder Keep stands on King's Hill, through the north arch of the city.
 stage 70 = The Chancellor has sent you to inspect Greywatch Keep, in the north above Highcalder. It has stopped answering letters.
@@ -39,7 +40,8 @@ stage 30 = The garnet ring is Marren's too. She pawned it to Silas Quill nine ye
 script:
   if q.mq01 == 10
     * You reach Brindleford. There is a market square, a cattle fair, and a stone bridge over the river Brindle.
-    * The bridge is blocked. A sergeant stands guard in the middle of it.
+    scene look 24,12
+    * The bridge is shut. A sergeant stands in the middle of it.
     quest mq01 20
   elif corwin_joined and !intro_law_seen and !aldric_dead and day
     run intro_law
@@ -52,13 +54,23 @@ script:
   if pryce_exposed
     brf_sergeant: I heard the news. The order to shut my bridge came from the Chancellor, and he was a traitor. I turned honest people back for six weeks because of him.
     brf_sergeant: The bridge is open to everyone now. I won't shut it again.
-  elif corwin_joined
+  elif corwin_joined and !brf_vouched and q.mq01 < 50
     if party corwin
+      scene come brf_corwin 23,11
       brf_sergeant: Ser Corwin! You're out of the inn. And on your feet.
       corwin: I'm vouching for the lamplighter, Mabel. A knight's word for a traveller. It's the old law.
-      brf_sergeant: I know the law, ser. You taught it to me. You can both cross.
+      brf_sergeant: I know the law, ser. You taught it to me.
     else
-      brf_sergeant: Ser Corwin gave his word for you, and that's good enough. Go on over.
+      brf_sergeant: Ser Corwin gave his word for you, and that's good enough.
+    if not has brf_bridge_token
+      brf_sergeant: Take this. They'll ask you for it at the gate of Highcalder.
+      give brf_bridge_token
+    scene walk brf_sergeant 27,12
+    set brf_vouched
+    quest mq01 45
+    brf_sergeant: Go on, then, before I think about it.
+  elif corwin_joined
+    brf_sergeant: The bridge is open to you. Not to the goose man. If he asks, you never saw me.
   elif q.mq01 <= 20
     brf_sergeant: The bridge is shut. Orders from Highcalder. Nobody goes east without a writ. That's a paper with a royal seal.
     choice
@@ -166,6 +178,7 @@ script:
 name = Ser Corwin
 sprite = char.corwin
 face = face.corwin
+move = asleep
 script:
   run brf_corwin_scene
 
@@ -178,9 +191,10 @@ script:
 
 [script brf_corwin_scene]
 script:
-  * A big grey man in a rusty mail shirt is asleep in the corner by the hearth. Two men stand over him. One has a hand on the sword that leans against the wall.
+  * A big grey man in a rusty mail shirt is asleep at the table by the hearth. Two men stand over him. One has his hand on the old sword that leans there.
   "First bully": You owe forty gold here, Ser Rusty. Master Quill sold us the debt, so now you owe it to us. We've waited long enough.
   "Second bully": We'll take the sword and call it thirty. Then you only owe us ten.
+  scene rise brf_corwin
   * The grey man opens one eye.
   brf_corwin: Leave the sword, lads. It's old and full of notches. You won't get thirty for it.
   "First bully": Shut up, old man.
@@ -193,27 +207,36 @@ script:
       join corwin
       battle toll_bully toll_bully nolose
       if won
-        * The second bully runs out of the door. The first one jumps out of the window.
+        scene leave brf_bully_b
+        scene leave brf_bully
+        * Neither of them minds the step.
         set brf_how 1
         xp 60
       else
-        * It goes badly. Then Hobb Tanner comes over the bar with a skillet in each hand.
+        scene walk brf_hobb 7,7
+        * It goes badly. Then Hobb Tanner is there, with a skillet in each hand.
         brf_hobb: Out! Both of you! I won't have your kind in my house. OUT!
-        * They run. The sword is still there.
+        scene leave brf_bully_b
+        scene leave brf_bully
+        * The sword is still there.
+        scene walk brf_hobb 6,5
         set brf_how 3
         heal
       brf_corwin: Hm. I'm slower than I was.
     "I'll pay it. Forty, was it?" if gold >= 40
       gold -40
       "First bully": ...Oh. Well, that settles it. Here's his paper.
-      * They count the money twice, look disappointed, and go.
+      * They count the money twice and look disappointed.
+      scene leave brf_bully_b
+      scene leave brf_bully
       set brf_how 2
       set brf_slate_paid
       brf_corwin: You shouldn't have done that.
       brf_corwin: It's a waste of good money. I let people down, lamplighter. I let down a whole village once. Harrow's Ford.
       join corwin
     "None of my business."
-      * You leave them to it. The grey man closes his eye again. The bully keeps his hand on the sword.
+      scene sleep brf_corwin
+      * The grey man closes his eye again. The bully keeps his hand on the sword.
       end
   * He takes a proper look at you: the coat, the knife, the dented lantern. Then he studies your face.
   brf_corwin: Something bad has happened to you. Let me guess. I was good at this once.
@@ -232,15 +255,15 @@ script:
     run brf_corwin_late
   else
     run brf_corwin_vouch
+  scene take 10,7
   * Ser Corwin Hale picks up his old sword and buckles it on.
+  brf_corwin: Two things. I don't start conversations. If I look as if I'm chewing on something, ask me.
+  brf_corwin: And if you ever have more friends than you can feed, leave me at an inn for a while. I'm good at inns.
+  scene leave brf_corwin
   set corwin_joined
-  give brf_bridge_token
   rep crown 2
   if q.mq01 < 40
     quest mq01 40
-  brf_corwin: Two things. I don't start conversations. If I look as if I'm chewing on something, ask me.
-  brf_corwin: And if you ever have more friends than you can feed, leave me at an inn for a while. I'm good at inns.
-  * He goes out of the door ahead of you, slowly, with his shield arm first.
 
 # Who came into Highcalder by the old kings' road and never needed him at the bridge.
 [script brf_corwin_late]
@@ -318,7 +341,7 @@ sprite = char.merchant
 face = face.folk.merchant.5
 script:
   brf_nell: Welcome to Tanner's Sundries. My brother Hobb keeps the inn, and I keep the shop.
-  if q.mq01 <= 40 and !brf_nell_tip
+  if q.mq01 < 50 and !brf_nell_tip
     brf_nell: Are you taking the High Road? Then buy salve as well as tinctures. And don't sleep outside near the Barrowdowns. Dead things come out of those mounds at night.
     set brf_nell_tip
   shop brf_general
@@ -594,16 +617,16 @@ script:
 [script brf_pen]
 script:
   if q.brf_sixth == 10
-    * Aggie Thorn's pen. Five red heifers stand in a row along the north rail. There is a gap at the end of the row, as wide as one heifer. They keep away from it.
-    * The ground in the gap is pure white.
-    * A clean cow-bell lies in the middle of it. Its leather strap is still buckled, as if it were around a neck.
+    * Aggie Thorn's pen. Five red heifers stand as close to the rails as they can get. In the middle of the pen the ground is pure white.
+    * A clean cow-bell lies on it. Its leather strap is still buckled, as if it were around a neck.
+    scene take 12,21
     give brf_cow_bell
     * A sixth heifer has been erased. Only you seem to notice.
     quest brf_sixth 20
   elif q.brf_sixth >= 20
-    * Five heifers, and a gap at the end of the row. They still keep away from it.
+    * Five heifers. They still won't go near the middle.
   else
-    * A pen of red heifers. They look at you and chew.
+    * Red heifers. They look at you and chew. A cow-bell lies in the middle of the pen. Nobody has picked it up.
 
 # ------------------------------------------------------------------ two rings
 
@@ -703,17 +726,21 @@ script:
 [script brf_crowfield]
 script:
   if q.brf_rings == 10
-    * Three big crows sit on the scarecrow's hat. Each one has something shiny in its beak. They watch you come closer.
+    * Three big crows. Each one has something shiny in its beak. They watch you come closer.
     battle crow_thief crow_thief crow_thief
     if won
-      * The crows fly off. In the scarecrow's hat you find a spoon, a thimble, eleven buttons, a spur, and two rings.
+      scene hide brf_crow
+      * That was the last of the crows. In the scarecrow's hat you find a spoon, a thimble, eleven buttons, a spur, and two rings.
       * One ring is plain gold and worn thin. The other is heavy, with a red garnet.
       give brf_ring_plain
       give brf_ring_fine
       give old_coin
       quest brf_rings 20
     else
-      * You run back down the field with your hands over your eyes. The crows do not follow.
+      scene hero 29,18
+      * You run with your hands over your eyes. The crows do not follow.
+  elif q.brf_rings >= 20
+    * The scarecrow. There is nothing in its hat now but straw.
   else
     * A scarecrow in a bean-field. The crows are not afraid of it.
 

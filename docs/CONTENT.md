@@ -35,7 +35,7 @@ most one raw section (`script:` or `grid:`), and it comes last.
 ```text
 [npc brf_innkeeper]
 name = Hobb Tanner
-sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l
+sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l, or a monster (mon.quillboar)
 face = face.hesper             # their portrait; without the line, run tools/art/assign_faces.py
 move = wander                  # optional: strolls a step now and then over open ground near where they stand. Default: stands
 script:
@@ -160,6 +160,10 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene walk NPC 12,4`, `scene hero 12,4` | they walk there, and the script goes on when they are there |
 | `scene come NPC 12,4`, `scene leave NPC`, `scene hide NPC` | in from the nearest door or edge of the page (also somebody who is not on this map); off to it; away at once. Until the map is entered again: for good, use a variable and an `if` on the map |
 | `scene fall NPC`, `scene rise NPC`, `scene face NPC 12,4` | goes down and lies there; gets up; turns to look there (`hero` too) |
+| `scene stand NPC 12,4`, `scene meet NPC` | there at once, also who is not on this map; at once a few steps before the leader (for dungeons, whose maps nobody has drawn) |
+| `scene back`, `scene back NPC` | everybody (or this one) is again where the map has them |
+| `scene sleep NPC` | with shut eyes, until `scene rise NPC`. A `[npc]` with `move = asleep` sleeps until a scene wakes them |
+| `scene put tile.home.candle 5,4`, `scene take 5,4` | this picture (any sprite, or `lantern`) stands there until the map is entered again; it is gone (also a `thing` of the map) |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
@@ -335,6 +339,8 @@ F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
 G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time;
                                           # touch: it belongs to a thing beside it, and passing by does nothing)
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
+J = thing tile.home.candle                # only to be looked at: any picture (`mon.scarecrow`, `icon.sword`)
+K = thing cold on l if !lit_it            # a lamp that is out while this is so
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 grid:
 tttttttttttttttttt

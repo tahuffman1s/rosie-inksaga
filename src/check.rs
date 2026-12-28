@@ -181,6 +181,13 @@ impl Ctx<'_> {
                     if let Some(who) = w.strip_prefix("erase who ") {
                         self.written.insert(format!("gone.{}", who.split(' ').next().unwrap_or(who)));
                     }
+                    // Who is only there in a scene is there all the same.
+                    if let [what @ ("stand" | "come" | "meet"), who, ..] = w.split(' ').collect::<Vec<_>>()[..] {
+                        if !self.db.npcs.contains_key(who) {
+                            self.err(at, format!("scene {what}: no person [npc {who}]"));
+                        }
+                        self.used_npcs.insert(who.to_string());
+                    }
                 }
                 Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_) => {}
                 Stmt::Cards(s) => {
@@ -488,7 +495,8 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         if let Some(s) = &n.script {
             cx.script(&at, s);
         }
-        cx.sprite(sprites, &format!("{}.d", n.sprite));
+        // (Or a monster, as one meets it.)
+        cx.sprite(sprites, &if n.sprite.starts_with("mon.") { n.sprite.clone() } else { format!("{}.d", n.sprite) });
         if !n.face.is_empty() {
             cx.sprite(sprites, &n.face);
         }

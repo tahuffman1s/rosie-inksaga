@@ -117,6 +117,8 @@ pub struct Npc {
     pub sprite: String,
     pub face: String,
     pub wander: bool,
+    /// By day too, until a scene wakes them.
+    pub asleep: bool,
     pub script: Option<script::Block>,
 }
 
@@ -271,7 +273,9 @@ pub enum EntKind {
     Rub { script: String },
     /// Something hidden (`[secret]`), there once one knows of it.
     Secret(String),
-    /// Something the game puts there by itself: `coffer`, `board`, `evidence` (`Game::load_map`).
+    /// Something the game puts there by itself: `coffer`, `board`, `evidence` (`Game::load_map`);
+    /// or a picture that stands there for the looks of it (`thing tile.home.candle`), or, on a
+    /// lamp, `thing cold`: it is out.
     Thing(String),
     /// A named spot and nothing else (where a warp arrives).
     Mark,
@@ -657,7 +661,8 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
+        Some("thing") => EntKind::Thing(a(1)?),
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -832,7 +837,8 @@ impl Db {
     fn add(&mut self, b: &Block, errs: &mut Vec<String>) {
         let at = b.at();
         let key = format!("{} {}", b.kind, b.id);
-        if let Some(prev) = self.origin.insert(key, at.clone()) {
+        // (More may be added to a map from several files.)
+        if let Some(prev) = self.origin.insert(key, at.clone()).filter(|_| b.kind != "more") {
             errs.push(format!("{at}: defined before at {prev}"));
             return;
         }
@@ -999,6 +1005,7 @@ impl Db {
                     sprite: b.str("sprite", "char.villager"),
                     face: b.str("face", ""),
                     wander: b.get("move") == Some("wander"),
+                    asleep: b.get("move") == Some("asleep"),
                     script: script(errs),
                 };
                 self.npcs.insert(id, n);

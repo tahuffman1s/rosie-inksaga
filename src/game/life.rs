@@ -66,7 +66,8 @@ pub fn groups(sprite: &str) -> &'static [&'static str] {
         "ghost" | "faded" => &["ghost"],
         "dog" | "cat" | "horse" => &["animal", "beast"],
         "chicken" | "crow" => &["animal", "bird"],
-        "frog" => &["animal"],
+        "frog" | "cow" | "piglet" => &["animal"],
+        s if s.starts_with("mon.") => &["animal"],
         _ => &[],
     }
 }
@@ -98,7 +99,7 @@ pub enum Idle {
 pub fn idle_of(sprite: &str) -> Idle {
     match sprite.strip_prefix("char.").unwrap_or(sprite) {
         "child_m" | "child_f" | "murkin_a" | "murkin_b" | "frog" => Idle::Hop,
-        "chicken" | "crow" => Idle::Peck,
+        "chicken" | "crow" | "piglet" | "mon.quillboar" => Idle::Peck,
         "dog" | "cat" | "horse" => Idle::Pet,
         "smith" | "farmer" | "innkeeper" | "bard" => Idle::Work,
         "guard" | "knight" | "qasrethi_guard" | "dvarrin_guard" | "sylvar_warden" => Idle::Guard,

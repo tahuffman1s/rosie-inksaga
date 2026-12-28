@@ -11,6 +11,10 @@
 //! (or `hero`): to look there. `scene shake`. `scene water MAP 3,4 6x2`: it runs in from the left.
 //! `scene lamps off` (or `on`): every lamp and window of the map. `scene look 20,4`: that page is
 //! shown until the script ends. `scene wait 6`: so many beats.
+//! `scene stand NPC 12,4`: there at once, also who is not on this map. `scene meet NPC`: at once a
+//! few steps before the leader (in dungeons, whose maps nobody has drawn). `scene back`: everybody
+//! (`scene back NPC`: this one) is again where the map has them. `scene sleep NPC`: with shut eyes, until `rise`.
+//! `scene put tile.home.candle 5,4`: this picture stands there; `scene take 5,4`: it is gone.
 
 use super::stage::{Act, Actor};
 use super::{diorama, facing, hash, Dirty, Game, Input, Mode, FOOT, PAGE_H, PAGE_W, PANEL, PERSON, VIEW};
@@ -48,6 +52,11 @@ pub(crate) struct Staged {
     /// Who is not here any more, and who lies on the ground.
     away: BTreeSet<String>,
     fallen: BTreeSet<String>,
+    /// Which things of the map they are: they lie there, whatever the tale says of them next.
+    lie: BTreeSet<(char, usize)>,
+    /// Who has shut their eyes, and who has opened them.
+    slept: BTreeSet<String>,
+    woken: BTreeSet<String>,
     /// Who came in and is not one of the map's own (or stands in for the one who is).
     guests: BTreeSet<String>,
     /// The lamps are out.
@@ -105,6 +114,8 @@ pub fn fits(w: &[&str]) -> bool {
         ["leave" | "hide" | "fall" | "rise", _] => true,
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
+        ["put" | "stand", _, at] | ["take", at] => pair(at, ',').is_some(),
+        ["meet" | "sleep", _] | ["back"] | ["back", _] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
         _ => false,
     }
@@ -177,6 +188,47 @@ impl Game {
                 self.map.ents.push(Ent { sym, x: from.0, y: from.1, kind: EntKind::Npc(id.to_string()), cond: None, nth: 0 });
                 self.send_to(self.map.ents.len() - 1, to, false);
             }
+            ["stand", id, at] => {
+                let Some(to) = pair(at, ',') else { return };
+                self.guest(id, to);
+            }
+            ["meet", id] => {
+                let Some(to) = self.before_the_leader() else { return };
+                let i = self.guest(id, to);
+                self.facing.insert(i, facing(self.save.x - to.0, self.save.y - to.1));
+            }
+            ["back", id] => {
+                let id = *id;
+                self.map.ents.iter_mut().filter(|e| (GUEST..GUEST + 64).contains(&(e.sym as u32)) && matches!(&e.kind, EntKind::Npc(n) if n == id)).for_each(|e| e.kind = EntKind::Mark);
+                let s = &mut self.staged;
+                for of in [&mut s.away, &mut s.fallen, &mut s.guests, &mut s.slept, &mut s.woken] {
+                    of.remove(id);
+                }
+                self.touch(Dirty::Some);
+            }
+            ["back"] => {
+                // (They are not taken off the list: others are known by their place on it.)
+                self.map.ents.iter_mut().filter(|e| (GUEST..GUEST + 64).contains(&(e.sym as u32))).for_each(|e| e.kind = EntKind::Mark);
+                let (dark, looks) = (self.staged.dark, self.staged.looks);
+                self.staged = Staged { dark, looks, ..Default::default() };
+                self.touch(Dirty::Some);
+            }
+            ["sleep", id] => {
+                self.staged.woken.remove(*id);
+                self.staged.slept.insert(id.to_string());
+                self.touch(Dirty::Some);
+            }
+            ["put", what, at] => {
+                let Some((x, y)) = pair(at, ',') else { return };
+                self.clear_away((x, y));
+                self.map.ents.push(Ent { sym: char::from_u32(SYM + 65).unwrap_or('?'), x, y, kind: EntKind::Thing(what.to_string()), cond: None, nth: 0 });
+                self.touch(Dirty::Some);
+            }
+            ["take", at] => {
+                let Some(at) = pair(at, ',') else { return };
+                self.clear_away(at);
+                self.touch(Dirty::Some);
+            }
             ["leave", id] => {
                 let Some(i) = self.on_stage(id) else { return };
                 let at = (self.map.ents[i].x, self.map.ents[i].y);
@@ -187,6 +239,9 @@ impl Game {
             }
             ["hide", id] => self.hide(id),
             ["fall", id] => {
+                if let Some(i) = self.on_stage(id) {
+                    self.staged.lie.insert((self.map.ents[i].sym, self.map.ents[i].nth));
+                }
                 if self.on_stage(id).is_some() && !self.auto_win {
                     self.play(Scene::of(What::Fall(id.to_string())));
                 } else {
@@ -195,6 +250,9 @@ impl Game {
             }
             ["rise", id] => {
                 self.staged.fallen.remove(*id);
+                self.staged.lie.clear();
+                self.staged.slept.remove(*id);
+                self.staged.woken.insert(id.to_string());
                 self.touch(Dirty::Some);
             }
             ["face", id, at] => {
@@ -242,6 +300,53 @@ impl Game {
     /// The one of this name who is to be seen here.
     fn on_stage(&self, id: &str) -> Option<usize> {
         self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e))
+    }
+
+    /// This one is here now, whoever they are and wherever the map has them.
+    fn guest(&mut self, id: &str, at: (i32, i32)) -> usize {
+        self.staged.away.remove(id);
+        self.staged.guests.insert(id.to_string());
+        self.touch(Dirty::Some);
+        let ours = |e: &Ent| (GUEST..GUEST + 64).contains(&(e.sym as u32));
+        if let Some(i) = self.map.ents.iter().position(|e| ours(e) && matches!(&e.kind, EntKind::Npc(n) if n == id)) {
+            (self.map.ents[i].x, self.map.ents[i].y) = at;
+            return i;
+        }
+        let sym = char::from_u32(GUEST + self.map.ents.iter().filter(|e| ours(e)).count() as u32 % 64).unwrap_or('?');
+        self.map.ents.push(Ent { sym, x: at.0, y: at.1, kind: EntKind::Npc(id.to_string()), cond: None, nth: 0 });
+        self.map.ents.len() - 1
+    }
+
+    /// An open place two or three steps from the leader, best in the way they look.
+    fn before_the_leader(&self) -> Option<(i32, i32)> {
+        let me = (self.save.x, self.save.y);
+        let ahead = [(0, 1), (0, -1), (-1, 0), (1, 0)][self.save.dir as usize % 4];
+        (-4..=4)
+            .flat_map(|dy| (-4..=4).map(move |dx| (dx, dy)))
+            .filter(|(dx, dy): &(i32, i32)| (2..=4).contains(&(dx.abs() + dy.abs())) && self.seen(me.0 + dx, me.1 + dy) && self.can_walk(me.0 + dx, me.1 + dy))
+            .filter_map(|(dx, dy)| Some((self.way_of(me, (me.0 + dx, me.1 + dy), None).map(|w| w.len() as i32).filter(|n| (2..=6).contains(n))?, dx, dy)))
+            .min_by_key(|&(n, dx, dy)| ((n - 2) * 2 - (dx * ahead.0 + dy * ahead.1) * 3, (dx * ahead.1 + dy * ahead.0).abs(), dx, dy))
+            .map(|(_, dx, dy)| (me.0 + dx, me.1 + dy))
+    }
+
+    /// What was put there, or stood there on the map, is gone.
+    fn clear_away(&mut self, at: (i32, i32)) {
+        self.map.ents.iter_mut().filter(|e| (e.x, e.y) == at && matches!(e.kind, EntKind::Thing(_))).for_each(|e| e.kind = EntKind::Mark);
+    }
+
+    /// Does this one lie where they fell, whatever the tale says of them since?
+    pub(crate) fn staged_lies(&self, e: &Ent) -> bool {
+        self.staged.lie.contains(&(e.sym, e.nth))
+    }
+
+    /// Asleep, though it is not the hour for it?
+    pub(crate) fn staged_sleeps(&self, id: &str) -> bool {
+        self.staged.slept.contains(id) || (self.db.npcs.get(id).is_some_and(|n| n.asleep) && !self.staged.woken.contains(id))
+    }
+
+    /// Is this lamp out? (`at 20,4 = thing cold on l if ...` on the map, or all of them are.)
+    pub(crate) fn cold(&self, x: i32, y: i32) -> bool {
+        self.lamps_out() || self.map.ents.iter().any(|e| (e.x, e.y) == (x, y) && matches!(&e.kind, EntKind::Thing(t) if t == "cold") && self.ent_live(e))
     }
 
     fn hide(&mut self, id: &str) {
@@ -348,9 +453,19 @@ impl Game {
         self.touch(Dirty::Some);
     }
 
+    /// Where the things are that stand on this map (for `inkshot`).
+    pub fn debug_things(&self) {
+        self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Thing(_)) && self.ent_live(e)).for_each(|e| println!("{},{} {:?}", e.x, e.y, e.kind));
+    }
+
+    /// The fight of a script is over (for `inkshot` and the tests).
+    pub fn debug_won(&mut self, won: bool) {
+        self.end_fight(won, !won, true, true);
+    }
+
     /// The night the Redactors come: every lamp of the green is out, and every window.
     pub(crate) fn lamps_out(&self) -> bool {
-        self.staged.dark || self.map.id == "hlm_village" && self.save.var("hlm_night") != 0
+        self.staged.dark || self.map.id == "hlm_village" && self.save.var("hlm_night") > 1
     }
 
     /// What gives light besides lamps and windows: a fire, a lantern that somebody holds or
@@ -373,7 +488,7 @@ impl Game {
 
     /// What the light of the place depends on besides the hour.
     pub(crate) fn odd_key(&self) -> usize {
-        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize + 1000 * self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "cold") && self.ent_live(e)).count()
     }
 }
 

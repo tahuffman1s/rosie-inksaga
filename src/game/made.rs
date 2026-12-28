@@ -5,7 +5,7 @@
 
 use super::turn::{self, Way};
 use super::{cut_out, lit_window};
-use crate::gfx::{Sprite, Sprites};
+use crate::gfx::{self, Sprite, Sprites};
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -19,6 +19,7 @@ enum How {
     Cut(usize),
     Soft(i32),
     Lit,
+    Cold,
     /// Only its right half, or its left.
     Half(bool),
 }
@@ -71,6 +72,13 @@ impl Made {
     }
     pub fn lit(&mut self, s: &Rc<Sprite>) -> Rc<Sprite> {
         self.get(s, How::Lit, None, || lit_window(s))
+    }
+    /// A lamp that is out: the flame and the light behind the glass are gone.
+    pub fn cold(&mut self, s: &Rc<Sprite>) -> Rc<Sprite> {
+        self.get(s, How::Cold, None, || {
+            let px = s.px.iter().map(|p| if *p != gfx::CLEAR && *p >= 11 { 4 } else { *p }).collect();
+            Rc::new(Sprite { w: s.w, h: s.h, px })
+        })
     }
     pub fn half(&mut self, s: &Rc<Sprite>, right: bool, make: impl FnOnce() -> Rc<Sprite>) -> Rc<Sprite> {
         self.get(s, How::Half(right), None, make)

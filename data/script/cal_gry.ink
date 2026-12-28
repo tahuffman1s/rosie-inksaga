@@ -84,6 +84,8 @@ script:
 [script gry_captain]
 script:
   if !gry_captain_done
+    scene stand gry_captain 28,10
+    scene face gry_captain 28,11
     * The armoury landing. An officer in a torn cloak blocks the stairs. His skin is grey. He holds a banner, but the sign on it is gone.
     "The Faded Captain": Halt. This post is held. By order of... by order. I am the Captain of... I am the Captain.
     if party corwin
@@ -95,15 +97,23 @@ script:
         * The banner drops. The grey fades from his face. He is a tired man of about forty, with a scar on his chin.
         "Captain Ashby": Annis. ...Oh, God. How long have I been standing here?
         "Captain Ashby": They had an order with the Chancellor's seal, so I opened the gate. I let them in! Tell the King. The order is in the commander's desk, at the top of the keep. It's in the day-book. I kept it as proof.
-        * Then the grey comes back over his face. But he has stepped aside from the stairs, and he lets you pass.
+        scene walk gry_captain 26,10
+        * Then the grey comes back over his face. But he has left the stairs free.
         xp 220
         set gry_captain_named
       "We have to pass, Captain."
         "The Faded Captain": No one may pass. Those are my orders. They are all I remember.
+        scene stand gry_soldier_a 27,10
+        scene stand gry_soldier_b 27,9
         battle faded_captain faded_soldier faded_soldier
         if !won
-          * You fall back down the stairs. The Captain does not follow you.
+          scene hero 28,14
+          * The Captain does not follow you.
           end
+        scene fall gry_soldier_a
+        scene fall gry_soldier_b
+        scene walk gry_captain 26,8
+        scene sleep gry_captain
         * The banner falls. The Captain sits down against the wall with his sword on his knees.
         "The Faded Captain": Report... to the Commander. We held. Say that we held.
         if party corwin
@@ -131,12 +141,27 @@ script:
   if q.gry_names == 10 and has gry_roll
     quest gry_names 20
   if !gry_dele_beaten
+    scene stand gry_isolde 11,5
+    scene face gry_isolde 11,4
+    scene put tile.home.desk 13,6
+    scene stand gry_dele 14,6
+    scene face gry_dele 13,6
+    if party corwin
+      scene stand brf_corwin 9,6
+      scene face brf_corwin 10,6
     * The commander's room, at the top of Greywatch. A tall window looks north. There is snow on the far hills. Beyond the snow, the land is blank white.
-    * Mister Dele sits on the commander's desk with his feet up. He is going down a list of names with his huge quill.
+    scene hero 11,7
+    if party corwin
+      scene walk brf_corwin 10,7
+    * Mister Dele has the commander's desk. He is going down a list of names with his huge quill.
     gry_dele: Dele... dele... stet, he made me laugh... dele... oh! Visitors! And it's you! The little gap from the village with the oak tree!
     gry_dele: You've GROWN! No, you haven't. You've made friends. How sweet!
     * A knight in black armour stands at the window with her back to you.
-    * She turns round. She is about fifty, with short grey hair. Someone has scratched a line through the coat of arms on her breastplate.
+    if party corwin
+      scene face gry_isolde 10,7
+    else
+      scene face gry_isolde 11,7
+    * She is about fifty, with short grey hair. Someone has scratched a line through the coat of arms on her breastplate.
     if party corwin
       * She does not look at you. She looks at Corwin.
       gry_isolde: Corwin. You got old.
@@ -152,17 +177,24 @@ script:
     gry_dele: Oh, don't STOP, Dame Isolde! I was enjoying that. More, more!
     gry_isolde: Dele. The garrison is done. We are finished here. Do not play with them.
     gry_dele: "Do not play." She always says that. Off you go, then! Give the Lord Redactor my love, and tell him I found his gap for him.
-    * The black knight walks past you to the stairs. She does not look back. As she passes, you see the marks of a name under the line on her breastplate. It has been almost polished away.
+    scene walk gry_isolde 6,7
+    scene hide gry_isolde
+    * She does not look back. As she passes, you see the marks of a name under the line on her breastplate. It has been almost polished away.
     if party saffi
       saffi: Three things. One: that's a jester. Two: that quill is a weapon. It's magic, and it's strong. Three: I've changed my mind. I want to go back to the library.
     gry_dele: Now then! Let's see. One lamplighter. Not needed. Strike it out! Oh, but it WON'T go, will it? That's why you're such fun. Everything else in the world just vanishes.
     gry_dele: So we'll have to do it the old way. With the sharp end! Stet, stet, stet...
     gry_dele: Dele!
     battle dele_1 noflee
+    scene put icon.quill 12,6
     * The huge quill flies out of his hand and slides across the floor. Mister Dele looks at his empty hand. Then he grins at you.
     gry_dele: Oh, well played! Do you know how long it's been since anyone hit me BACK? I'd forgotten that it hurts. It's lovely!
     gry_dele: I won't kill you today after all. That would spoil the fun. Run along and collect your feathers, little one. I'll see you again!
-    * He bows and flips the quill up with his foot. Then he steps backwards out of the north window. You do not hear him land. You only hear him laughing, further and further away.
+    scene take 12,6
+    scene walk gry_dele 14,5
+    * He bows. Then he steps backwards out of the north window.
+    scene hide gry_dele
+    * You do not hear him land. You only hear him laughing, further and further away.
     set gry_dele_beaten
     xp 500
     * The garrison's day-book lies open on the commander's desk. A sheet of paper is pinned to the last page. You know the seal on it. You saw it on Chancellor Pryce's folder.
