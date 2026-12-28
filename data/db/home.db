@@ -1,0 +1,1016 @@
+# Houses of one's own (src/game/home.rs): what can stand in them, who sells it, what comes by
+# post. The rooms and their doors are in data/maps/homes.map, the people in data/script/home.ink.
+#
+# [item home_x]   kind = home: a piece of furniture while it is carried.
+# [piece home_x]  what it is when it stands somewhere:
+#                 as = the tile it is (b bed, k shelf, x chest, m table, q seat, l lamp, h fire,
+#                 n anvil, p u i: things that stand)   on = floor rug wall window paper boards
+#                 sprite =    does = sleep store desk mirror read fish trophy bath
+#                 tags = what the talk is about: `home_is_<tag>` is set in the house, and
+#                 `home_win_<tag>` in its town when it stands in the window
+#                 script: what is to be seen when one looks at it, one line at a time
+#                 (a seat drawn from its sides has sprites x.u and x.l)
+# [house x]       region =  its rooms are the map home_x; `home buy_x` in a script sells it, and
+#                 sets home_own_x
+# [letter x]      from = who   when = if ..   gives = item n   script: a page of it a line
+# [page books]    script: what is in the books on the shelf
+
+[house brf]
+name = The Cottage, Brindleford
+region = brf
+
+[house hcl]
+name = Rooms over the Candle Shop
+region = hcl
+
+[house psb]
+name = The Net Loft, Port Sable
+region = psb
+
+[house zah]
+name = The House with the Blue Door
+region = zah
+
+[house lst]
+name = The Empty House, Lastlight
+region = lst
+
+# ---------------------------------------------------------------- furniture
+
+[item home_bed_plain]
+name = Plain Bed
+kind = home
+class = bed
+price = 60
+icon = tile.obj.bed
+desc = Four legs and a straw mattress. One leg is shorter.
+
+[piece home_bed_plain]
+as = b
+sprite = tile.obj.bed
+does = sleep
+tags = bed
+
+[item home_bed_quilt]
+name = Bed with a Quilt
+kind = home
+class = bed
+price = 140
+icon = tile.home.bed_quilt
+desc = The quilt is made of old shirts. One square still has a button.
+
+[piece home_bed_quilt]
+as = b
+sprite = tile.home.bed_quilt
+does = sleep
+tags = bed
+
+[item home_bed_four]
+name = Four-Poster
+kind = home
+class = bed
+price = 900
+icon = tile.home.bed_four
+desc = A duke died in it, but of old age.
+
+[piece home_bed_four]
+as = b
+sprite = tile.home.bed_four
+does = sleep
+tags = bed
+
+[item home_bed_berth]
+name = Ship's Bunk
+kind = home
+class = bed
+price = 260
+icon = tile.home.bed_berth
+desc = From a ship that was broken up. It has a board so you don't fall out.
+
+[piece home_bed_berth]
+as = b
+sprite = tile.home.bed_berth
+does = sleep
+tags = bed
+
+[item home_bed_low]
+name = Low Bed
+kind = home
+class = bed
+price = 480
+icon = tile.home.bed_low
+desc = Qasrethi. Wide, and so close to the floor that nothing fits under it.
+
+[piece home_bed_low]
+as = b
+sprite = tile.home.bed_low
+does = sleep
+tags = bed
+
+[item home_bed_fur]
+name = Bed of Furs
+kind = home
+class = bed
+price = 700
+icon = tile.home.bed_fur
+desc = Very warm. It smells a little of wet dog when it snows.
+
+[piece home_bed_fur]
+as = b
+sprite = tile.home.bed_fur
+does = sleep
+tags = bed
+
+[item home_table_plain]
+name = Kitchen Table
+kind = home
+class = table
+price = 30
+icon = tile.obj.table
+desc = Somebody has cut bread on it without a board for years.
+
+[piece home_table_plain]
+as = m
+sprite = tile.obj.table
+tags = table
+
+[item home_table_round]
+name = Round Table
+kind = home
+class = table
+price = 70
+icon = tile.home.table_round
+desc = Seats four, or five who like each other.
+
+[piece home_table_round]
+as = m
+sprite = tile.home.table_round
+tags = table
+
+[item home_table_tea]
+name = Brass Tea Table
+kind = home
+class = table
+price = 160
+icon = tile.home.table_tea
+desc = The pot comes with it. The pot leaks.
+
+[piece home_table_tea]
+as = m
+sprite = tile.home.table_tea
+tags = table
+script:
+  The pot has made a ring on the brass.
+  Cold tea, with a fly in it.
+
+[item home_desk]
+name = Enchanter's Desk
+kind = home
+class = table
+price = 800
+icon = tile.home.desk
+desc = Old runes are scratched all over the top. Good for enchanting.
+
+[piece home_desk]
+as = m
+sprite = tile.home.desk
+does = desk
+tags = desk book
+
+[item home_stool]
+name = Stool
+kind = home
+class = seat
+price = 12
+icon = tile.obj.stool
+desc = Three legs. It never wobbles.
+
+[piece home_stool]
+as = q
+sprite = tile.obj.stool
+tags = seat
+
+[item home_chair]
+name = Chair
+kind = home
+class = seat
+price = 25
+icon = tile.home.chair
+desc = Straight back, hard seat.
+
+[piece home_chair]
+as = q
+sprite = tile.home.chair
+tags = seat
+
+[item home_armchair]
+name = Armchair
+kind = home
+class = seat
+price = 180
+icon = tile.home.armchair
+desc = The stuffing comes out on the left. Turn the cushion over.
+
+[piece home_armchair]
+as = q
+sprite = tile.home.armchair
+tags = seat armchair
+
+[item home_cushion]
+name = Floor Cushion
+kind = home
+class = seat
+price = 40
+icon = tile.home.cushion
+desc = Goat hair outside, and more goat hair inside.
+
+[piece home_cushion]
+as = q
+sprite = tile.home.cushion
+tags = seat
+
+[item home_basket]
+name = Cat Basket
+kind = home
+class = seat
+price = 15
+icon = tile.home.basket
+desc = The cat may prefer the table.
+
+[piece home_basket]
+as = q
+sprite = tile.home.basket
+tags = basket
+
+[item home_dresser]
+name = Dresser
+kind = home
+class = shelf
+price = 90
+icon = tile.home.dresser
+desc = Plates above, spoons in the middle, string at the bottom.
+
+[piece home_dresser]
+as = k
+sprite = tile.home.dresser
+tags = plates
+script:
+  Four plates, and one saucer that belongs to nothing.
+  String, a cork, half a candle, more string.
+  One of the plates has a goose on it.
+  The spoon drawer sticks. You have to lift it.
+
+[item home_bookcase]
+name = Bookcase
+kind = home
+class = shelf
+price = 220
+icon = tile.home.bookcase
+desc = Three shelves, sold with the books, because nobody wanted to carry them out.
+
+[piece home_bookcase]
+as = k
+sprite = tile.home.bookcase
+does = read
+tags = book
+
+[item home_wardrobe]
+name = Wardrobe
+kind = home
+class = shelf
+price = 160
+icon = tile.home.wardrobe
+desc = It has a key, and the key fits.
+
+[piece home_wardrobe]
+as = k
+sprite = tile.home.wardrobe
+tags = wardrobe
+script:
+  Two cloaks and a smell of lavender.
+  A moth flies out.
+  There is a sock at the back. It isn't yours.
+
+[item home_drawers]
+name = Herb Drawers
+kind = home
+class = shelf
+price = 240
+icon = tile.home.drawers
+desc = Nine drawers from an apothecary's shop. The labels are in Sylvar.
+
+[piece home_drawers]
+as = k
+sprite = tile.home.drawers
+tags = herbs
+script:
+  The third drawer still smells of pepper.
+  Dried something. It was green once.
+  There is a bean in the last drawer.
+
+[item home_rack]
+name = Weapon Rack
+kind = home
+class = shelf
+price = 200
+icon = tile.home.rack
+desc = Room for three swords, or for wet coats.
+
+[piece home_rack]
+as = k
+sprite = tile.home.rack
+tags = weapons
+script:
+  The middle one needs oil.
+  Somebody hung a wet coat on it. The swords have spots now.
+
+[item home_candle]
+name = Candlestick
+kind = home
+class = light
+price = 20
+icon = tile.home.candle
+desc = Tin. The candle is a good one from Highcalder.
+
+[piece home_candle]
+as = l
+sprite = tile.home.candle
+tags = lamp
+
+[item home_lamp_stand]
+name = Standing Lamp
+kind = home
+class = light
+price = 75
+icon = tile.obj.lamp
+desc = The sort they have in the street, but shorter.
+
+[piece home_lamp_stand]
+as = l
+sprite = tile.obj.lamp
+tags = lamp
+
+[item home_lamp_brass]
+name = Brass Lamp
+kind = home
+class = light
+price = 190
+icon = tile.home.lamp_brass
+desc = From Zahirat. It throws small stars on the wall.
+
+[piece home_lamp_brass]
+as = l
+sprite = tile.home.lamp_brass
+tags = lamp
+
+[item home_lamp_ship]
+name = Ship's Lantern
+kind = home
+class = light
+price = 130
+icon = tile.home.lamp_ship
+desc = It burns in any wind, so a draught won't hurt it.
+
+[piece home_lamp_ship]
+as = l
+sprite = tile.home.lamp_ship
+tags = lamp
+
+[item home_lamp_fly]
+name = Glass of Fireflies
+kind = home
+class = light
+price = 210
+icon = tile.home.lamp_fly
+desc = Leave the lid off by day. They come back in the evening.
+
+[piece home_lamp_fly]
+as = l
+sprite = tile.home.lamp_fly
+tags = lamp fireflies
+
+[item home_stove]
+name = Iron Stove
+kind = home
+class = fire
+price = 350
+icon = tile.home.stove
+desc = Dvarrin work. It eats very little wood. Good for cooking.
+
+[piece home_stove]
+as = h
+sprite = tile.home.stove
+tags = stove fire
+
+[item home_hearth]
+name = Brick Hearth
+kind = home
+class = fire
+price = 240
+icon = tile.obj.hearth
+desc = A mason has to come for it. He is in the price. Good for cooking.
+
+[piece home_hearth]
+as = h
+sprite = tile.obj.hearth
+tags = fire
+
+[item home_anvil]
+name = House Anvil
+kind = home
+class = tool
+price = 420
+icon = tile.obj.anvil
+desc = A small one. The neighbours will hear it anyway.
+
+[piece home_anvil]
+as = n
+sprite = tile.obj.anvil
+tags = anvil
+
+[item home_bath]
+name = Copper Bath
+kind = home
+class = tool
+price = 380
+icon = tile.home.bath
+desc = You can't quite lie down in it. Twelve buckets, if you want it full.
+
+[piece home_bath]
+as = u
+sprite = tile.home.bath
+does = bath
+tags = bath
+script:
+  It is too hot. You get out, wait, and get in again.
+  The soap has gone under. You find it with your foot.
+  The water is grey by the time you're done. That was mostly the road.
+  You stay in until your fingers are wrinkled.
+  Half an hour, and nobody knocked.
+
+[item home_fern]
+name = Fern
+kind = home
+class = plant
+price = 30
+icon = tile.home.fern
+desc = It wants shade, water, and to be left alone.
+
+[piece home_fern]
+as = p
+sprite = tile.home.fern
+tags = plant
+script:
+  One new leaf, still rolled up.
+  The soil is dry. You give it what was left in your cup.
+  A brown leaf. You pull it off.
+
+[item home_geranium]
+name = Geranium
+kind = home
+class = plant
+price = 18
+icon = tile.home.geranium
+desc = Everyone in Brindleford has one. They all come from the same plant.
+
+[piece home_geranium]
+as = p
+sprite = tile.home.geranium
+tags = plant flowers
+script:
+  It has dropped petals all over the floor.
+  Two new flowers.
+  It smells when you touch the leaves.
+
+[item home_orange]
+name = Little Orange Tree
+kind = home
+class = plant
+price = 150
+icon = tile.home.orange
+desc = From a garden in Zahirat. The oranges are very sour.
+
+[piece home_orange]
+as = p
+sprite = tile.home.orange
+tags = plant orange
+script:
+  Five oranges. There were six.
+  You try one. It is sour enough to make your ears move.
+
+[item home_lily]
+name = Bog Lily in a Pail
+kind = home
+class = plant
+price = 60
+icon = tile.home.lily
+desc = Puddlewick people say it brings luck. It mostly brings gnats.
+
+[piece home_lily]
+as = p
+sprite = tile.home.lily
+tags = plant flowers
+script:
+  Something small jumps off the leaf and into the pail.
+  It is open. By noon it will be shut again.
+
+[item home_globe]
+name = Globe
+kind = home
+class = tool
+price = 340
+icon = tile.home.globe
+desc = The far side is painted plain blue. The painter ran out of facts.
+
+[piece home_globe]
+as = p
+sprite = tile.home.globe
+tags = globe
+script:
+  You give it a push. It stops with Qasreth on top.
+  Somebody has stuck a pin in Lastlight.
+
+[item home_wheel]
+name = Spinning Wheel
+kind = home
+class = tool
+price = 110
+icon = tile.home.wheel
+desc = The treadle squeaks. That is how you know it's working.
+
+[piece home_wheel]
+as = i
+sprite = tile.home.wheel
+tags = wheel
+script:
+  You spin for a while. It comes out as thick as rope.
+  The wool has a knot in it. You make it worse.
+
+[item home_clock]
+name = Tall Clock
+kind = home
+class = tool
+price = 620
+icon = tile.home.clock
+desc = It is right in the morning and nine minutes slow by night.
+
+[piece home_clock]
+as = i
+sprite = tile.home.clock
+tags = clock
+script:
+  It ticks. Then it doesn't, for a moment. Then it does.
+  You wind it up. Eight turns, and it complains at seven.
+
+[item home_harp]
+name = Sylvar Harp
+kind = home
+class = tool
+price = 500
+icon = tile.home.harp
+desc = The lowest string is missing. It always was, they say.
+
+[piece home_harp]
+as = i
+sprite = tile.home.harp
+tags = music
+script:
+  You play the one tune you know. It has eleven notes.
+  Out of tune since the rain. You tune it, and break a string.
+
+[item home_armour]
+name = Suit of Armour
+kind = home
+class = tool
+price = 260
+icon = tile.home.armour
+desc = Hollow. Check it for mice before you try it on.
+
+[piece home_armour]
+as = i
+sprite = tile.home.armour
+tags = armour
+script:
+  The visor falls shut by itself.
+  There is a mouse nest in the left boot.
+  You say good evening to it. It was dark.
+
+[item home_horse]
+name = Rocking Horse
+kind = home
+class = tool
+price = 70
+icon = tile.home.horse
+desc = One ear has been chewed off by a child, or by a real horse.
+
+[piece home_horse]
+as = p
+sprite = tile.home.horse
+tags = horse
+script:
+  It is too small for you. You find that out.
+  It rocks for a long time after you push it.
+
+[item home_barrel]
+name = Rain Barrel
+kind = home
+class = tool
+price = 14
+icon = tile.obj.barrel
+desc = Good for apples, water, or standing something on.
+
+[piece home_barrel]
+as = u
+sprite = tile.obj.barrel
+tags = barrel
+script:
+  Half full. A leaf is floating in it.
+  You see your own face, and the ceiling.
+
+[item home_chest]
+name = Plain Chest
+kind = home
+class = chest
+price = 45
+icon = tile.home.chest
+desc = Pine, with a lock that a child could open.
+
+[piece home_chest]
+as = x
+sprite = tile.home.chest
+does = store
+tags = chest
+
+[item home_chest_oak]
+name = Iron-Bound Chest
+kind = home
+class = chest
+price = 150
+icon = tile.home.chest_oak
+desc = Oak and iron. Two men carried it here and didn't say thank you.
+
+[piece home_chest_oak]
+as = x
+sprite = tile.home.chest_oak
+does = store
+tags = chest
+
+[item home_chest_sea]
+name = Sea Chest
+kind = home
+class = chest
+price = 130
+icon = tile.home.chest_sea
+desc = It floated for a week once with a sailor on it.
+
+[piece home_chest_sea]
+as = x
+sprite = tile.home.chest_sea
+does = store
+tags = chest
+
+[item home_rug_rag]
+name = Rag Rug
+kind = home
+class = rug
+price = 25
+icon = tile.home.rug_rag
+desc = Three winters of old clothes, plaited together.
+
+[piece home_rug_rag]
+on = rug
+sprite = tile.home.rug_rag
+tags = rug
+
+[item home_rug_stripe]
+name = Striped Rug
+kind = home
+class = rug
+price = 60
+icon = tile.home.rug_stripe
+desc = It looks longer than it is.
+
+[piece home_rug_stripe]
+on = rug
+sprite = tile.home.rug_stripe
+tags = rug
+
+[item home_rug_tamar]
+name = Tamar Carpet
+kind = home
+class = rug
+price = 320
+icon = tile.home.rug_tamar
+desc = A family of five knotted this in one summer. There is one mistake in it, on purpose.
+
+[piece home_rug_tamar]
+on = rug
+sprite = tile.home.rug_tamar
+tags = rug
+
+[item home_rug_fur]
+name = Wolf Skin
+kind = home
+class = rug
+price = 140
+icon = tile.home.rug_fur
+desc = The wolf was old. So was the man who shot it.
+
+[piece home_rug_fur]
+on = rug
+sprite = tile.home.rug_fur
+tags = rug
+
+[item home_curtain]
+name = Curtains
+kind = home
+class = wall
+price = 22
+icon = tile.home.curtain
+desc = Linen, with flowers. They keep out the neighbours.
+
+[piece home_curtain]
+on = window
+sprite = tile.home.curtain
+tags = curtain
+
+[item home_picture_hill]
+name = Painting of a Hill
+kind = home
+class = wall
+price = 60
+icon = tile.home.picture_hill
+desc = The painter lived opposite this hill and never climbed it.
+
+[piece home_picture_hill]
+on = wall
+sprite = tile.home.picture_hill
+tags = picture
+script:
+  A hill, a tree and a sun. There is a thumbprint in the sky.
+
+[item home_picture_ship]
+name = Painting of a Ship
+kind = home
+class = wall
+price = 110
+icon = tile.home.picture_ship
+desc = A sailor would tell you the ropes are wrong.
+
+[piece home_picture_ship]
+on = wall
+sprite = tile.home.picture_ship
+tags = picture
+script:
+  The Constance, off Lantern Rock. She got home.
+
+[item home_picture_king]
+name = Print of the King
+kind = home
+class = wall
+price = 35
+icon = tile.home.picture_king
+desc = Aldric the Ninth, as a younger man. They sold thousands of these.
+
+[piece home_picture_king]
+on = wall
+sprite = tile.home.picture_king
+tags = picture king
+script:
+  King Aldric. The printer gave him more hair.
+
+[item home_mirror]
+name = Mirror
+kind = home
+class = wall
+price = 240
+icon = tile.home.mirror
+desc = Good glass. It doesn't flatter anybody.
+
+[piece home_mirror]
+on = wall
+sprite = tile.home.mirror
+does = mirror
+tags = mirror
+
+[item home_map]
+name = Map of Aumeren
+kind = home
+class = wall
+price = 90
+icon = tile.home.map
+desc = For the wall, not for the road. Half the villages are in the wrong place.
+
+[piece home_map]
+on = wall
+sprite = tile.home.map
+tags = map
+script:
+  Somebody has marked Hollowmere with a cross. It was you.
+  There is a big empty part in the north, with a picture of a fish in it.
+
+[item home_fish_board]
+name = Fish Board
+kind = home
+class = wall
+price = 35
+icon = tile.home.fish_board
+desc = A varnished board for the best one you've caught.
+
+[piece home_fish_board]
+on = wall
+sprite = tile.home.fish_board
+does = fish
+tags = fish
+
+[item home_trophy_board]
+name = Trophy Board
+kind = home
+class = wall
+price = 90
+icon = tile.home.trophy_board
+desc = A shield of wood, for the head of something that lost.
+
+[piece home_trophy_board]
+on = wall
+sprite = tile.home.trophy_board
+does = trophy
+tags = trophy
+
+[item home_swords]
+name = Crossed Swords
+kind = home
+class = wall
+price = 130
+icon = tile.home.swords
+desc = Blunt. The left one is only half a sword, behind the other.
+
+[piece home_swords]
+on = wall
+sprite = tile.home.swords
+tags = weapons
+script:
+  The left one has slipped again. You push it straight.
+
+[item home_cups]
+name = Shelf with Cups
+kind = home
+class = wall
+price = 28
+icon = tile.home.cups
+desc = Three cups. You will use the same one every day.
+
+[piece home_cups]
+on = wall
+sprite = tile.home.cups
+tags = plates
+script:
+  One of them has a chip. You take the other one.
+
+[item home_drawing]
+name = Child's Drawing
+kind = home
+class = wall
+price = 0
+icon = tile.home.drawing
+desc = A person with very long arms.
+
+[piece home_drawing]
+on = wall
+sprite = tile.home.drawing
+tags = drawing
+script:
+  It is you. The arms are too long, and you have a sword as big as a door.
+
+[item home_paper_lime]
+name = Whitewash
+kind = home
+class = paper
+price = 20
+icon = tile.home.paper_lime
+desc = A bucket and a brush. It covers most things.
+
+[piece home_paper_lime]
+on = paper
+sprite = tile.home.paper_lime
+
+[item home_paper_stripe]
+name = Striped Wallpaper
+kind = home
+class = paper
+price = 60
+icon = tile.home.paper_stripe
+desc = All of Highcalder had it, five years ago.
+
+[piece home_paper_stripe]
+on = paper
+sprite = tile.home.paper_stripe
+
+[item home_paper_rose]
+name = Rose Wallpaper
+kind = home
+class = paper
+price = 90
+icon = tile.home.paper_rose
+desc = Small roses, a great many of them.
+
+[piece home_paper_rose]
+on = paper
+sprite = tile.home.paper_rose
+
+[item home_paper_leaf]
+name = Sylvar Hangings
+kind = home
+class = paper
+price = 190
+icon = tile.home.paper_leaf
+desc = Woven cloth for the walls. The leaves go all one way.
+
+[piece home_paper_leaf]
+on = paper
+sprite = tile.home.paper_leaf
+
+[item home_paper_oak]
+name = Oak Panels
+kind = home
+class = paper
+price = 260
+icon = tile.home.paper_oak
+desc = They come from a judge's house. The judge has moved.
+
+[piece home_paper_oak]
+on = paper
+sprite = tile.home.paper_oak
+
+[item home_paper_tile]
+name = Wall Tiles
+kind = home
+class = paper
+price = 220
+icon = tile.home.paper_tile
+desc = Blue and white, from Zahirat. A few are upside down.
+
+[piece home_paper_tile]
+on = paper
+sprite = tile.home.paper_tile
+
+[item home_floor_rush]
+name = Rushes
+kind = home
+class = boards
+price = 15
+icon = tile.home.floor_rush
+desc = A cartload, for the floor. Change them before they walk.
+
+[piece home_floor_rush]
+on = boards
+sprite = tile.home.floor_rush
+
+[item home_floor_oak]
+name = Oak Boards
+kind = home
+class = boards
+price = 80
+icon = tile.home.floor_oak
+desc = Wide ones. Only two of them creak.
+
+[piece home_floor_oak]
+on = boards
+sprite = tile.home.floor_oak
+
+[item home_floor_slate]
+name = Slate Floor
+kind = home
+class = boards
+price = 120
+icon = tile.home.floor_slate
+desc = Easy to sweep, and cold in the morning.
+
+[piece home_floor_slate]
+on = boards
+sprite = tile.home.floor_slate
+
+[item home_floor_check]
+name = Black and White Tiles
+kind = home
+class = boards
+price = 240
+icon = tile.home.floor_check
+desc = People will stand on the white ones only. Everyone does it.
+
+[piece home_floor_check]
+on = boards
+sprite = tile.home.floor_check
+
+[item home_floor_mosaic]
+name = Star Tiles
+kind = home
+class = boards
+price = 300
+icon = tile.home.floor_mosaic
+desc = Each has a star on it. They were laid out for you with numbers on the back.
+
+[piece home_floor_mosaic]
+on = boards
+sprite = tile.home.floor_mosaic
+

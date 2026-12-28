@@ -452,7 +452,7 @@ impl Game {
             Some(("smithing", "icon.anvil", "Forge"))
         } else if beside('h') && self.map.theme != "forge" {
             Some(("cooking", "icon.bowl", "Cook"))
-        } else if DESKS.contains(&id) && (beside('a') || beside('m')) {
+        } else if DESKS.contains(&id) && (beside('a') || beside('m')) || self.home_desk() {
             Some(("enchanting", "icon.rune", "Enchant"))
         } else {
             None

@@ -1,0 +1,193 @@
+# The houses one can buy (src/game/home.rs), their doors on the maps of the towns, and the
+# people who sell them and what goes in them. A `[more <map>]` block adds to a map that is
+# written elsewhere: `tiles x,y = ...` from there to the right, `at x,y = ` a thing.
+
+
+
+[more brf_town]
+# ---------------------------------------------------------------- Brindleford: a cottage
+tiles 27,24 = rrrr
+tiles 27,25 = rrrr
+tiles 27,26 = #v+#
+at 29,26 = warp home_brf A on + if home_own_brf
+at 28,27 = npc home_len if !home_own_brf
+tiles 2,10 = m
+at 3,9 = npc home_tib
+
+[map home_brf]
+name = The Cottage
+theme = house
+kind = interior
+level = 4
+encounters = -
+A = warp brf_town 29,26 on +
+grid:
+#################
+#################
+#################
+#################
+######v###v######
+####...h....#####
+####........#####
+####........#####
+####........#####
+####........#####
+#########A#######
+#################
+#################
+#################
+#################
+
+[more hcl_chandler]
+# ---------------------------------------------------------------- Highcalder: over the candles
+at 12,6 = warp home_hcl A on < if home_own_hcl
+at 12,8 = npc home_wax if !home_own_hcl
+
+[map home_hcl]
+name = Over the Candle Shop
+theme = house
+kind = interior
+level = 6
+encounters = -
+A = warp hcl_chandler 12,6 on >
+grid:
+#################
+#################
+#################
+#################
+####v##v###v##v##
+###......#.....##
+###......#.....##
+###............##
+###......#.....##
+###......#....A##
+#################
+#################
+#################
+#################
+#################
+
+[more psb_city]
+# ---------------------------------------------------------------- Port Sable: the loft
+at 17,27 = warp home_psb A on + if home_own_psb
+at 18,28 = npc home_ebba on : if !home_own_psb
+tiles 27,32 = x
+at 28,32 = npc home_teague
+
+[map home_psb]
+name = The Net Loft
+theme = ship
+kind = interior
+level = 18
+encounters = -
+A = warp psb_city 17,27 on +
+grid:
+#################
+#################
+#################
+#################
+###v###v###v#####
+##............###
+##...|....|...###
+##............###
+##............###
+##............###
+############A####
+#################
+#################
+#################
+#################
+
+[more zah_city]
+# ---------------------------------------------------------------- Zahirat: the blue door
+tiles 19,41 = rrrr
+tiles 19,42 = #+v#
+at 20,42 = warp home_zah A on + if home_own_zah
+at 19,43 = npc home_firuzeh if !home_own_zah
+at 12,35 = npc home_cyrus on _
+tiles 13,35 = x
+
+[map home_zah]
+name = The Blue Door
+theme = house
+kind = interior
+level = 14
+encounters = -
+A = warp zah_city 20,42 on +
+grid:
+#################
+#################
+#################
+#################
+####v###v###v####
+####.........####
+####.........####
+####...~~....####
+####.........####
+####.........####
+####.........####
+#####A###########
+#################
+#################
+#################
+
+[more lst_town]
+# ---------------------------------------------------------------- Lastlight: nobody's house
+at 45,17 = warp home_lst A on + if home_own_lst
+at 46,18 = npc home_ottmar if !home_own_lst
+
+[map home_lst]
+name = Nobody's House
+theme = house
+kind = interior
+level = 38
+encounters = -
+A = warp lst_town 45,17 on +
+grid:
+#################
+#################
+#################
+#################
+######v###v#%%###
+#####......%%%###
+#####........%###
+#####........####
+#####........####
+#####........####
+########A########
+#################
+#################
+#################
+#################
+
+[more hcl_wards]
+# ---------------------------------------------------------------- Highcalder: a joiner
+tiles 11,15 = rrrr
+tiles 11,16 = #+v#
+at 12,16 = warp hcl_joinery A on +
+
+[map hcl_joinery]
+name = Garrod and Daughter
+theme = house
+kind = interior
+level = 6
+encounters = -
+A = warp hcl_wards 12,16 on +
+1 = npc home_garrod
+2 = npc home_minna
+grid:
+#################
+#################
+#################
+#################
+#######v##v######
+####kk....xx.####
+####....2..x.####
+####cc1cc....####
+####.......m.####
+####q......m.####
+#########A#######
+#################
+#################
+#################
+#################

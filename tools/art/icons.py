@@ -819,8 +819,290 @@ def work():
     ALL.append(("tile.lair", stack(16, [l])))
 
 
+def home():
+    """furniture, wallpaper and floors for a house of one's own (src/game/home.rs)"""
+    def T1(name, *layers):                                        # something that stands: ringed in black
+        ALL.append(("tile.home." + name, stack(16, [l if isinstance(l, tuple) else (l, 1) for l in layers])))
+
+    def box(name, l):                                             # the front of a box: all of the tile it fills
+        ALL.append(("tile.home." + name, stack(16, [(l, None)])))
+
+    def bed(name, cloth, pillow=0xf, frame=1):
+        b = L(16).rect(1, 0, 14, 15, frame).rect(2, 2, 13, 14, cloth).rect(2, 1, 13, 5, 0xe).rect(4, 2, 11, 4, pillow)
+        b.d.rectangle((4, 2, 11, 4), outline=3)
+        b.line([(2, 6), (13, 6)], 1)
+        box(name, b)
+        return b
+    b = bed("bed_quilt", 0xe)
+    for y in range(7, 14):
+        for x in range(2, 14):
+            if ((x - 2) // 3 + (y - 7) // 3) % 2 == 0:
+                b.px(6 if ((x - 2) // 3) % 2 else 9, (x, y))
+    ALL[-1] = ("tile.home.bed_quilt", b)
+    b = bed("bed_four", 5)
+    b.rect(0, 0, 2, 3, 3).rect(13, 0, 15, 3, 3).rect(0, 12, 2, 15, 3).rect(13, 12, 15, 15, 3).px(0xc, (1, 1), (14, 1), (1, 13), (14, 13))
+    b.line([(3, 8), (12, 8)], 0xb).line([(3, 12), (12, 12)], 0xb).px(0xe, (5, 10), (8, 10), (11, 10))
+    ALL[-1] = ("tile.home.bed_four", b)
+    b = bed("bed_berth", 0xb)
+    b.line([(3, 8), (12, 8)], 0xf).line([(3, 10), (12, 10)], 6).line([(3, 12), (12, 12)], 0xf).rect(0, 0, 1, 15, 4).rect(14, 0, 15, 15, 4)
+    ALL[-1] = ("tile.home.bed_berth", b)
+    b = bed("bed_low", 7)
+    b.rows(2, 7, [".f....f....f", "f.f..f.f..f.", ".f....f....f", "............", "cccccccccccc", "4c4c4c4c4c4c", "cccccccccccc"]).rect(4, 2, 7, 4, 0xb).rect(8, 2, 11, 4, 0xf)
+    ALL[-1] = ("tile.home.bed_low", b)
+    b = bed("bed_fur", 6)
+    for x, y in ((3, 8), (6, 7), (9, 9), (12, 8), (4, 11), (8, 12), (11, 11), (5, 13), (13, 13)):
+        b.px(0xc, (x, y)).px(3, (x, y + 1))
+    ALL[-1] = ("tile.home.bed_fur", b)
+
+    # tables
+    s = L(16).ell(1, 3, 14, 9, 0xe).line([(3, 8), (12, 8)], 0xa).rect(7, 10, 8, 13, 6).rect(5, 14, 10, 14, 6).px(0xf, (4, 5), (5, 4), (6, 4))
+    T1("table_round", s)
+    s = L(16).ell(1, 5, 14, 10, 0xb).ell(3, 6, 12, 8, 0xf).line([(4, 11), (3, 14)], 6).line([(11, 11), (12, 14)], 6).line([(5, 7), (10, 7)], 9)
+    pot = L(16).ell(6, 1, 9, 5, 0xe).px(7, (9, 4)).line([(10, 3), (11, 2)], 9)
+    T1("table_tea", s, pot)
+    s = L(16).rect(1, 5, 14, 8, 0xc).line([(1, 5), (14, 5)], 0xf).rect(1, 9, 4, 14, 8).rect(11, 9, 14, 14, 8).px(0xf, (2, 11), (13, 11)).line([(5, 9), (10, 9)], 6)
+    bk = L(16).rect(5, 2, 10, 5, 0xf).line([(7, 2), (7, 5)], 6).px(6, (6, 3), (9, 3), (9, 4)).line([(12, 5), (13, 1)], 0xd)
+    T1("desk", s, bk)
+
+    # seats, and from their sides
+    s = L(16).rect(4, 1, 11, 7, 9).rect(6, 3, 9, 5, 0xe).rect(4, 8, 11, 10, 0xd).rect(4, 11, 5, 14, 6).rect(10, 11, 11, 14, 6)
+    T1("chair", s)
+    s = L(16).rect(4, 6, 11, 8, 0xd).rect(4, 9, 11, 11, 9).rect(4, 1, 11, 9, 9).line([(4, 1), (11, 1)], 0xc).rect(4, 10, 5, 14, 6).rect(10, 10, 11, 14, 6).line([(6, 3), (6, 8)], 7).line([(9, 3), (9, 8)], 7)
+    T1("chair.u", s)
+    s = L(16).rect(10, 1, 11, 14, 8).rect(4, 8, 11, 9, 0xd).rect(4, 10, 5, 14, 6)
+    T1("chair.l", s)
+    s = L(16).rect(3, 1, 12, 8, 7).rect(1, 6, 3, 13, 9).rect(12, 6, 14, 13, 9).rect(4, 8, 11, 11, 0xd).rect(4, 12, 11, 13, 7).px(0xf, (5, 3), (8, 4), (10, 3), (6, 6), (9, 6)).px(0xc, (1, 6), (2, 6), (12, 6), (13, 6)).rect(2, 14, 3, 14, 4).rect(12, 14, 13, 14, 4)
+    T1("armchair", s)
+    s = L(16).rect(2, 1, 13, 13, 7).line([(2, 1), (13, 1)], 0xc).line([(5, 3), (5, 11)], 5).line([(10, 3), (10, 11)], 5).rect(3, 14, 4, 14, 4).rect(11, 14, 12, 14, 4)
+    T1("armchair.u", s)
+    s = L(16).poly([(10, 1), (13, 1), (13, 13), (10, 13)], 7).rect(3, 9, 12, 13, 7).rect(2, 6, 11, 8, 0xb).rect(4, 14, 5, 14, 4).rect(11, 14, 12, 14, 4).px(0xf, (3, 6), (4, 6), (5, 6))
+    T1("armchair.l", s)
+    s = L(16).ell(2, 8, 13, 14, 0xa).ell(3, 8, 12, 12, 0xd).px(5, (7, 10), (8, 10)).line([(4, 10), (6, 10)], 9).line([(9, 10), (11, 10)], 9).px(5, (1, 11), (14, 11), (0, 12), (15, 12))
+    T1("cushion", s)
+    s = L(16).ell(1, 8, 14, 14, 8).ell(3, 8, 12, 11, 4).ell(4, 9, 11, 12, 0xe)
+    for x in range(2, 14, 2):
+        s.px(0xc, (x, 12), (x + 1, 13))
+    T1("basket", s)
+
+    # what stands against a wall: 16 wide and high, the front of a box
+    def case(c=9):
+        return L(16).rect(0, 0, 15, 15, 1).rect(1, 1, 14, 14, c)
+    s = case(8).rect(2, 2, 13, 5, 3).rect(2, 7, 13, 9, 3)
+    for x in (3, 6, 9, 12):
+        s.ell(x - 1, 2, x + 1, 5, 0xf).px(9, (x, 4))
+    s.px(0xd, (3, 8), (4, 8), (7, 8), (10, 8), (11, 8)).rect(2, 11, 7, 13, 0xb).rect(8, 11, 13, 13, 0xb).line([(7, 11), (7, 13)], 3).px(1, (5, 12), (10, 12))
+    box("dresser", s)
+    s = case(6)
+    for y0, row in ((2, "f3c9f5cf93fc"), (7, "9cf3fc5f9c3f"), (12, "f5cf3cf9fc95")):
+        for y in range(y0, y0 + (4 if y0 < 12 else 3)):
+            s.rows(2, y, [row])
+        s.line([(1, y0 + 4), (14, y0 + 4)], 1)
+    s.px(1, (4, 2), (9, 2), (12, 7), (6, 7)).line([(1, 15), (14, 15)], 1)
+    box("bookcase", s)
+    s = case(0xb).line([(7, 1), (7, 13)], 1).line([(8, 1), (8, 13)], 1).px(1, (5, 8), (10, 8)).rect(2, 3, 5, 6, 9).rect(10, 3, 13, 6, 9).rect(2, 9, 5, 12, 9).rect(10, 9, 13, 12, 9).line([(1, 1), (14, 1)], 0xf)
+    box("wardrobe", s)
+    s = case(7)
+    for y in (1, 6, 11):
+        for x in (1, 6, 11):
+            s.rect(x, y, x + 3, y + 3, 0xd).px(1, (x + 1, y + 2), (x + 2, y + 2)).line([(x, y), (x + 3, y)], 0xf)
+    box("drawers", s)
+    s = case(5).rect(2, 2, 13, 13, 9)
+    for x in (4, 8, 11):
+        s.line([(x, 2), (x, 10)], 0xf).line([(x + 1, 3), (x + 1, 10)], 6)
+    s.line([(3, 10), (13, 10)], 1).line([(4, 11), (4, 13)], 3).line([(8, 11), (8, 13)], 3).line([(11, 11), (11, 13)], 3).line([(2, 5), (13, 5)], 2)
+    box("rack", s)
+    s = L(16).rect(0, 0, 15, 15, 1).rect(1, 1, 14, 14, 4).rect(1, 1, 14, 2, 8).rect(3, 5, 12, 11, 1).rect(4, 6, 11, 10, 6)
+    s.poly([(5, 10), (6, 7), (7, 9), (8, 6), (9, 9), (10, 7), (11, 10)], 0xf).line([(3, 13), (12, 13)], 9).px(0xf, (2, 1), (3, 1), (2, 4), (13, 4)).px(9, (13, 8))
+    box("stove", s)
+
+    # lamps
+    s = L(16).rect(7, 5, 8, 12, 0xf).px(0xf, (7, 2), (8, 3)).px(6, (7, 4)).ell(4, 12, 11, 14, 0xb).px(0xb, (12, 12), (13, 11))
+    T1("candle", s)
+    s = L(16).line([(7, 0), (7, 3)], 6).poly([(5, 4), (10, 4), (12, 8), (10, 12), (5, 12), (3, 8)], 0xb).ell(6, 6, 9, 10, 0xf).px(5, (5, 6), (10, 6), (5, 10), (10, 10)).rect(5, 13, 10, 14, 6)
+    T1("lamp_brass", s)
+    s = L(16).rect(5, 5, 10, 12, 0xf).line([(7, 5), (7, 12)], 7).rect(4, 13, 11, 14, 6).rect(4, 3, 11, 4, 6).line([(6, 2), (6, 1)], 9).line([(9, 2), (9, 1)], 9).line([(6, 0), (9, 0)], 9).px(0xb, (5, 11), (10, 11))
+    T1("lamp_ship", s)
+    s = L(16).ell(4, 3, 11, 12, 0xd).rect(5, 1, 10, 2, 8).px(0xf, (6, 5), (9, 7), (6, 9), (8, 11), (5, 7)).px(1, (7, 5), (10, 8), (7, 9), (8, 10)).rect(5, 13, 10, 14, 6)
+    T1("lamp_fly", s)
+
+    # plants, and other round things
+    def pot(c=9):
+        return L(16).poly([(4, 9), (11, 9), (10, 14), (5, 14)], c).line([(4, 9), (11, 9)], 0xd)
+    f = L(16)
+    for pts in ([(7, 9), (4, 5), (1, 6)], [(8, 9), (11, 5), (14, 6)], [(7, 9), (5, 3), (3, 1)], [(8, 9), (10, 3), (12, 1)], [(7, 8), (7, 1)]):
+        f.line(pts, 7, 2)
+    f.px(0xc, (4, 5), (11, 5), (5, 3), (10, 3), (7, 3), (2, 6), (13, 6))
+    T1("fern", f, pot())
+    f = L(16).ell(3, 5, 12, 9, 6).ell(3, 1, 7, 4, 0xf).ell(8, 1, 12, 5, 0xf).ell(6, 3, 9, 6, 0xe).px(8, (5, 3), (10, 3), (8, 5)).px(0xb, (4, 7), (8, 8), (11, 7))
+    T1("geranium", f, pot(0xb))
+    f = L(16).ell(2, 0, 13, 9, 6).line([(7, 9), (7, 11)], 5, 2).px(0xf, (4, 3), (5, 3), (4, 4), (5, 4), (9, 2), (10, 2), (9, 3), (10, 3), (7, 6), (8, 6), (7, 7), (8, 7), (11, 6), (11, 7)).px(9, (6, 1), (3, 6), (7, 4), (12, 4))
+    T1("orange", f, L(16).rect(4, 11, 11, 14, 0xc).line([(4, 12), (11, 12)], 6))
+    f = L(16).line([(7, 9), (7, 4)], 7, 2).poly([(3, 2), (6, 3), (7, 6), (9, 3), (12, 2), (10, 6), (7, 8), (5, 6)], 0xf).poly([(3, 9), (1, 6), (5, 8)], 6).poly([(12, 9), (14, 6), (10, 8)], 6).px(8, (7, 5), (8, 4))
+    T1("lily", f, L(16).rect(4, 9, 11, 14, 7).line([(4, 11), (11, 11)], 4).line([(4, 9), (11, 9)], 0xc))
+    s = L(16).ell(1, 6, 14, 14, 0xc).ell(2, 5, 13, 10, 0xe).ell(3, 6, 12, 9, 9).px(0xf, (5, 7), (6, 7), (9, 8), (10, 8)).px(5, (3, 14), (12, 14)).px(0xf, (3, 11), (4, 12))
+    st = L(16).line([(5, 4), (6, 2)], 0xf).line([(9, 3), (10, 1)], 0xf)
+    T1("bath", s, (st, 5))
+    s = L(16).ell(3, 1, 12, 10, 0xd).line([(7, 11), (7, 12)], 6, 2).rect(4, 13, 11, 14, 6).rows(4, 3, ["..77..", ".777..6", "..77.66", "...7..", "66...77"], only=True)
+    s.d.arc((1, 0, 14, 12), 20, 170, fill=6)
+    T1("globe", s)
+    s = L(16).ell(1, 4, 9, 12, 0xe).ell(3, 6, 7, 10, T).line([(5, 4), (5, 12)], 8).line([(1, 8), (9, 8)], 8).line([(9, 9), (14, 9)], 9, 2).line([(12, 9), (12, 3)], 7).ell(11, 1, 14, 4, 0xf).line([(3, 12), (2, 14)], 6).line([(8, 11), (13, 14)], 6)
+    T1("wheel", s)
+    s = L(16).rect(5, 0, 10, 14, 8).rect(4, 0, 11, 5, 8).ell(5, 1, 10, 5, 0xf).px(1, (7, 2), (7, 3), (8, 3)).rect(6, 7, 9, 12, 3).line([(7, 7), (7, 10)], 0xc).ell(6, 9, 8, 11, 0xf).rect(4, 13, 11, 14, 6)
+    T1("clock", s)
+    s = L(16).poly([(3, 13), (4, 3), (7, 1), (10, 3), (13, 2), (13, 5), (6, 14)], 8).poly([(5, 11), (6, 4), (8, 3), (11, 5)], 0xf).line([(6, 5), (6, 10)], 5).line([(8, 4), (8, 8)], 5).line([(10, 5), (10, 6)], 5).line([(4, 4), (4, 12)], 0xc).rect(3, 14, 8, 14, 5)
+    T1("harp", s)
+    s = L(16).ell(6, 0, 9, 4, 0xd).rect(6, 2, 9, 2, 2).poly([(3, 5), (12, 5), (13, 8), (11, 8), (11, 12), (4, 12), (4, 8), (2, 8)], 0xc).line([(7, 5), (7, 11)], 7).line([(4, 9), (11, 9)], 6).px(0xf, (4, 6), (5, 6), (5, 7)).rect(7, 13, 8, 13, 6).rect(5, 14, 10, 14, 6)
+    T1("armour", s)
+    s = L(16).poly([(3, 6), (11, 6), (12, 3), (13, 1), (15, 3), (14, 6), (12, 9), (4, 9), (2, 8)], 0xd).line([(4, 9), (3, 12)], 8).line([(11, 9), (12, 12)], 8).px(1, (13, 3)).line([(5, 5), (8, 5)], 5, 2).line([(1, 6), (2, 9)], 6)
+    s.d.arc((0, 5, 15, 14), 25, 155, fill=6)
+    T1("horse", s)
+
+    # chests
+    s = L(16).rect(0, 2, 15, 15, 1).rect(1, 3, 14, 6, 0xd).rect(1, 8, 14, 14, 0xb).line([(1, 7), (14, 7)], 1).rect(6, 6, 9, 10, 0xf).px(1, (7, 8), (8, 8), (7, 9)).line([(1, 11), (5, 11)], 9).line([(10, 11), (14, 11)], 9)
+    s.d.rectangle((6, 6, 9, 10), outline=2)
+    box("chest", s)
+    s = L(16).rect(0, 2, 15, 15, 1).rect(1, 3, 14, 6, 8).rect(1, 8, 14, 14, 7).line([(1, 7), (14, 7)], 1)
+    for x in (2, 12):
+        s.rect(x, 3, x + 1, 14, 0xd).px(1, (x, 5), (x, 10), (x + 1, 13))
+    s.rect(6, 6, 9, 10, 0xf).px(1, (7, 8), (8, 8), (7, 9))
+    s.d.rectangle((6, 6, 9, 10), outline=2)
+    box("chest_oak", s)
+    s = L(16).rect(0, 2, 15, 15, 1).rect(1, 3, 14, 6, 4).rect(1, 8, 14, 14, 4).line([(1, 7), (14, 7)], 1).line([(2, 4), (13, 4)], 0xa).ell(5, 8, 10, 13, 0xe).ell(6, 9, 9, 12, 4).line([(7, 7), (7, 13)], 0xe).line([(5, 10), (10, 10)], 0xe).px(0xc, (2, 9), (13, 9), (2, 13), (13, 13))
+    box("chest_sea", s)
+
+    # rugs: they lie on the floor
+    def rug(name, l):
+        ALL.append(("tile.home." + name, l))
+    s = L(16).rect(0, 2, 15, 13, 5)
+    for y, c in enumerate((0xd, 8, 0xf, 6, 0xb, 0xe, 7, 0xd, 9, 0xf)):
+        s.line([(1, 3 + y), (14, 3 + y)], c)
+        s.px(5 if y % 2 else 0xb, ((y * 5) % 13 + 1, 3 + y), ((y * 5 + 6) % 13 + 1, 3 + y))
+    rug("rug_rag", s)
+    s = L(16).rect(0, 1, 15, 14, 3)
+    for x in range(1, 15):
+        s.line([(x, 2), (x, 13)], (0xf, 0xf, 7, 0xd, 0xd, 4)[x % 6])
+    rug("rug_stripe", s)
+    s = L(16).rect(0, 0, 15, 15, 2).rect(1, 1, 14, 14, 0xd).rect(2, 2, 13, 13, 5).rect(4, 4, 11, 11, 0xd).poly([(7, 4), (8, 4), (11, 7), (11, 8), (8, 11), (7, 11), (4, 8), (4, 7)], 3).poly([(7, 6), (8, 6), (9, 7), (9, 8), (8, 9), (7, 9), (6, 8), (6, 7)], 0xf)
+    s.px(0xf, (3, 3), (12, 3), (3, 12), (12, 12), (7, 3), (8, 3), (7, 12), (8, 12), (3, 7), (3, 8), (12, 7), (12, 8))
+    for k in range(1, 15, 2):
+        s.px(5, (k, 1), (k + 1, 14), (1, k + 1), (14, k))
+    rug("rug_tamar", s)
+    s = L(16).poly([(5, 2), (10, 2), (12, 4), (15, 2), (15, 5), (13, 7), (13, 10), (15, 13), (13, 14), (10, 12), (9, 15), (6, 15), (5, 12), (2, 14), (0, 13), (2, 10), (2, 7), (0, 5), (0, 2), (3, 4)], 7)
+    s = comp(L(16), s, 2).px(4, (6, 6), (9, 8), (5, 10), (8, 11), (10, 5)).px(0xc, (7, 4), (4, 7), (11, 9), (7, 13), (8, 7)).px(1, (6, 3), (9, 3))
+    rug("rug_fur", s)
+
+    # what hangs on a wall
+    def hung(name, l, x0, y0, x1, y1):
+        f = L(16).rect(x0, y0, x1, y1, 1)
+        ALL.append(("tile.home." + name, stack(16, [(f, None), (l, None)])))
+    s = L(16).rect(3, 4, 12, 10, 0xe).poly([(3, 10), (3, 8), (6, 6), (9, 8), (12, 7), (12, 10)], 7).ell(9, 4, 11, 6, 0xf).px(3, (6, 6), (6, 5))
+    hung("picture_hill", s, 2, 3, 13, 11)
+    s = L(16).rect(3, 3, 12, 11, 0xe).rect(3, 9, 12, 11, 7).poly([(4, 8), (11, 8), (10, 10), (5, 10)], 3).poly([(7, 4), (7, 7), (4, 7)], 0xf).poly([(8, 3), (8, 7), (11, 7)], 0xb).line([(7, 3), (7, 8)], 2).px(0xf, (4, 11), (8, 11), (11, 10))
+    hung("picture_ship", s, 2, 2, 13, 12)
+    s = L(16).rect(5, 3, 10, 11, 0xd).ell(6, 4, 9, 7, 0xf).poly([(5, 11), (6, 8), (9, 8), (10, 11)], 5).px(3, (6, 3), (7, 4), (8, 3), (9, 3), (7, 6)).px(0xb, (6, 3), (8, 4))
+    hung("picture_king", s, 4, 2, 11, 12)
+    s = L(16).ell(4, 2, 11, 12, 1).ell(5, 3, 10, 11, 0xf).line([(6, 9), (9, 4)], 0xb).line([(7, 10), (10, 6)], 0xd).px(9, (7, 1), (8, 1), (7, 13), (8, 13))
+    ALL.append(("tile.home.mirror", s))
+    s = L(16).rect(2, 3, 13, 11, 0xf).rows(3, 4, ["..9999....", ".999999..9", ".99999..99", "..999....9", "......99..", "..9...999."]).line([(4, 9), (7, 6)], 2).px(2, (9, 6), (10, 8)).rect(2, 2, 13, 2, 4).rect(2, 12, 13, 12, 4)
+    hung("map", s, 1, 1, 14, 13)
+    s = L(16).ell(1, 3, 14, 11, 1).ell(2, 4, 13, 10, 8).poly([(3, 7), (6, 5), (9, 5), (11, 7), (13, 5), (13, 9), (11, 8), (9, 9), (6, 9)], 0xf).px(1, (5, 7)).line([(8, 6), (8, 8)], 9)
+    ALL.append(("tile.home.fish_board", s))
+    s = L(16).poly([(2, 1), (13, 1), (13, 8), (8, 14), (7, 14), (2, 8)], 1).poly([(3, 2), (12, 2), (12, 8), (8, 12), (7, 12), (3, 8)], 9).px(1, (5, 5), (10, 5)).line([(4, 3), (11, 3)], 0xc)
+    ALL.append(("tile.home.trophy_board", s))
+    s = L(16).line([(2, 2), (12, 12)], 1, 3).line([(13, 2), (3, 12)], 1, 3).line([(2, 2), (12, 12)], 0xf).line([(13, 2), (3, 12)], 0xd).line([(9, 11), (12, 8)], 5, 2).line([(3, 8), (6, 11)], 5, 2)
+    ALL.append(("tile.home.swords", s))
+    s = L(16).rect(0, 9, 15, 11, 1).rect(1, 10, 14, 10, 0xc).rect(2, 12, 3, 13, 3).rect(12, 12, 13, 13, 3)
+    for x, c in ((1, 0xf), (6, 0xa), (11, 0xf)):
+        s.rect(x, 4, x + 3, 8, 1).rect(x + 1, 5, x + 2, 8, c).px(1, (x + 4, 5), (x + 4, 7)) if x < 11 else s.rect(x, 4, x + 3, 8, 1).rect(x + 1, 5, x + 2, 8, c)
+    ALL.append(("tile.home.cups", s))
+    s = L(16).rect(3, 2, 12, 11, 0xf).rows(4, 3, ["...22...", "..2..2..", "..2..2..", "...22...", ".222222.", "...22...", "..2..2.."]).px(6, (3, 11), (5, 11), (8, 11), (11, 11), (7, 10)).px(1, (7, 1))
+    s.d.rectangle((2, 1, 13, 12), outline=3)
+    ALL.append(("tile.home.drawing", s))
+    s = L(16)
+    for x0, x1 in ((0, 4), (11, 15)):
+        s.rect(x0, 1, x1, 13, 1).rect(x0 + (x0 > 0), 2, x1 - (x0 == 0), 12, 0xd)
+    s.line([(0, 0), (15, 0)], 1).line([(0, 1), (15, 1)], 9).line([(1, 2), (1, 12)], 9).line([(13, 2), (13, 12)], 9).px(0xb, (2, 6), (2, 10), (3, 4), (12, 5), (12, 9), (14, 7)).line([(0, 9), (4, 8)], 5).line([(11, 8), (15, 9)], 5)
+    ALL.append(("tile.home.curtain", s))
+
+    # paper for the walls: the front of a wall, a beam above and a board below
+    def paper(name, l):
+        l.rect(0, 0, 15, 1, 2).rect(0, 13, 15, 15, 5).line([(0, 13), (15, 13)], 0xa).line([(0, 15), (15, 15)], 1)
+        ALL.append(("tile.home." + name, l))
+    paper("paper_lime", L(16).rect(0, 0, 15, 15, 0xf).px(0xd, (3, 5), (11, 9), (6, 11), (13, 4)))
+    s = L(16).rect(0, 0, 15, 15, 0xe)
+    for x in range(0, 16, 4):
+        s.line([(x, 0), (x, 15)], 8).line([(x + 1, 0), (x + 1, 15)], 0xb)
+    paper("paper_stripe", s)
+    s = L(16).rect(0, 0, 15, 15, 0xd)
+    for x, y in ((3, 4), (11, 4), (7, 9), (15, 9), (-1, 9)):
+        s.ell(x - 1, y - 1, x + 1, y + 1, 7).px(0xf, (x, y)).px(9, (x + 2, y + 2), (x - 2, y + 2), (x, y + 3))
+    paper("paper_rose", s)
+    s = L(16).rect(0, 0, 15, 15, 5)
+    for x, y in ((2, 3), (10, 3), (6, 8), (14, 8), (-2, 8)):
+        s.poly([(x, y), (x + 3, y - 1), (x + 4, y + 2), (x + 1, y + 3)], 0xa).line([(x, y + 3), (x + 3, y)], 0xd)
+    paper("paper_leaf", s)
+    s = L(16).rect(0, 0, 15, 15, 8).rect(1, 3, 6, 11, 0xa).rect(9, 3, 14, 11, 0xa)
+    for x in (1, 9):
+        s.d.rectangle((x, 3, x + 5, 11), outline=5)
+        s.line([(x + 1, 11), (x + 5, 11)], 0xd).line([(x + 5, 4), (x + 5, 11)], 0xd)
+    paper("paper_oak", s)
+    s = L(16).rect(0, 0, 15, 15, 0xf)
+    for y in range(2, 13, 4):
+        s.line([(0, y + 3), (15, y + 3)], 9)
+        for x in range(0, 16, 4):
+            s.line([(x + 3, y), (x + 3, y + 3)], 9)
+            s.px(5, (x + 1, y + 1), (x, y), (x + 2, y + 2)) if (x + y) // 4 % 2 else s.px(5, (x + 1, y), (x, y + 1), (x + 2, y + 1), (x + 1, y + 2))
+    paper("paper_tile", s)
+
+    # floors
+    s = L(16).rect(0, 0, 15, 15, 0xc)
+    for y in (0, 8):
+        s.line([(0, y), (15, y)], 7).line([(1, y + 3), (6, y + 3)], 0xb).line([(9, y + 5), (14, y + 5)], 0xe)
+    s.line([(5, 0), (5, 7)], 8).line([(12, 8), (12, 15)], 8)
+    ALL.append(("tile.home.floor_oak", s))
+    s = L(16).rect(0, 0, 15, 15, 0xf).rect(0, 0, 7, 7, 8).rect(8, 8, 15, 15, 8).line([(0, 0), (7, 0)], 0xa).line([(8, 8), (15, 8)], 0xa)
+    ALL.append(("tile.home.floor_check", s))
+    s = L(16).rect(0, 0, 15, 15, 0xd)
+    for x, y, dx, dy in ((1, 2, 6, 1), (9, 1, 5, 3), (3, 7, 7, -2), (11, 8, 4, 2), (1, 12, 5, -1), (8, 13, 6, 1), (6, 10, 4, 1), (12, 5, 3, -1)):
+        s.line([(x, y), (x + dx, y + dy)], 9).px(0xf, (x + 1, y - 1), (x + dx, y + dy + 1))
+    ALL.append(("tile.home.floor_rush", s))
+    s = L(16).rect(0, 0, 15, 15, 0xa)
+    for pts in ([(0, 0), (15, 0)], [(0, 7), (15, 7)], [(5, 0), (5, 7)], [(11, 7), (11, 15)], [(2, 7), (2, 15)]):
+        s.line(pts, 5)
+    s.px(0xd, (2, 2), (8, 3), (13, 4), (5, 10), (7, 12), (13, 10)).px(8, (3, 5), (10, 2), (8, 13), (14, 13))
+    ALL.append(("tile.home.floor_slate", s))
+    s = L(16).rect(0, 0, 15, 15, 0xe).poly([(7, 1), (8, 1), (14, 7), (14, 8), (8, 14), (7, 14), (1, 8), (1, 7)], 0xb).poly([(7, 4), (8, 4), (11, 7), (11, 8), (8, 11), (7, 11), (4, 8), (4, 7)], 0xf).rect(7, 7, 8, 8, 6)
+    s.px(6, (0, 0), (15, 0), (0, 15), (15, 15), (1, 0), (0, 1), (14, 0), (15, 1), (0, 14), (1, 15), (14, 15), (15, 14))
+    ALL.append(("tile.home.floor_mosaic", s))
+
+    # post on the mat, a chest for lodgers
+    s = L(16).ell(1, 9, 14, 15, 9).rect(4, 9, 12, 14, 0xf).line([(4, 9), (8, 12)], 5).line([(12, 9), (8, 12)], 5).px(3, (8, 12))
+    s.d.rectangle((4, 9, 12, 14), outline=1)
+    ALL.append(("tile.home_post", s))
+    s = L(16).rect(1, 4, 14, 14, 9).rect(1, 4, 14, 7, 0xc).line([(1, 8), (14, 8)], 3).line([(3, 4), (3, 14)], 5).line([(12, 4), (12, 14)], 5).rect(6, 7, 9, 11, 0xe).px(1, (7, 9), (8, 9), (7, 10))
+    ALL.append(("tile.home_box", stack(16, [b2 for b2 in [s]])))
+
+    # icons
+    s = N().poly([(1, 7), (7, 2), (8, 2), (14, 7)], 6).rect(3, 7, 12, 13, 0xe).rect(6, 9, 9, 13, 5).px(0xf, (4, 8), (11, 8)).px(0xc, (6, 3), (5, 4), (4, 5))
+    add("icon.home.key", s)
+    s = N().rect(4, 2, 5, 13, 9).rect(4, 8, 11, 9, 0xd).rect(10, 9, 11, 13, 7).rect(4, 2, 5, 3, 0xd)
+    add("icon.home.chair", s)
+    s = N().line([(2, 13), (8, 7)], 7, 2).poly([(7, 5), (10, 8), (14, 4), (14, 2), (11, 1)], 0xc).px(0xf, (12, 2), (11, 3)).px(5, (13, 4), (12, 5))
+    add("icon.home.brush", s)
+    s = N().rect(1, 2, 14, 13, 0xd).line([(1, 6), (14, 6)], 6).line([(1, 10), (14, 10)], 6).line([(5, 2), (5, 6)], 6).line([(10, 6), (10, 10)], 6).line([(4, 10), (4, 13)], 6)
+    add("icon.home.boards", s)
+    s = N()
+    s.d.arc((2, 2, 13, 13), 300, 210, fill=0xf, width=2)
+    s.poly([(9, 0), (14, 3), (9, 6)], 0xf)
+    add("icon.home.turn", s)
+    s = N().rect(6, 2, 9, 13, 0xf).rect(2, 6, 13, 9, 0xf).line([(10, 9), (13, 9)], 0xb).line([(6, 13), (9, 13)], 0xb)
+    add("icon.home.plus", s)
+    s = N().line([(2, 3), (13, 3)], 0xf, 2).line([(2, 7), (10, 7)], 0xd, 2).line([(2, 11), (6, 11)], 0xb, 2)
+    add("icon.home.sort", s)
+
+
 def build():
-    work(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
+    home(); work(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
     with open(OUT, "w") as f:
         f.write("; Icons, battle effects and the title emblem. Generated by tools/art/icons.py: edit that, not this.\n\n")
         for name, l in ALL:

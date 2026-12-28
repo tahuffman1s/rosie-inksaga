@@ -155,6 +155,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting` |
+| `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
 | `heal` | heal everyone, free |
 | `save` | write the save file |
@@ -269,6 +270,15 @@ found), or nothing (anyone here), and `read =` what they say (`* ` before it: na
 they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =` more monsters.
 `tale = ladder 2` is part 2 of a thing that goes on from note to note, a part a day of reading.
 `look =` sheet torn ledger card child seal, `sign =` how they sign.
+
+### Houses
+
+`data/maps/homes.map` has the rooms (`[map home_<house>]`: bare floor, one door), and puts doors
+and sellers on the maps of the towns with `[more <map>]` blocks, which any file may have:
+`tiles 27,24 = rrrr` (tiles from there to the right) and `at 29,26 = warp home_brf A on + if ..`
+(a thing, written as on a map, without needing a symbol). `data/db/home.db` has the furniture
+(`[item]` of the kind `home` and a `[piece]` of the same id), the `[house]`s; `home_post.db` the
+shops, `[letter]`s and the books. `home_is_<tag>` and `home_win_<tag>` can be asked in a `when`.
 
 ### Scripts on their own
 
@@ -411,7 +421,7 @@ add their own quest items and local specialities):
 ```text
 [item old_crown]
 name = Crown of the Barrow King
-kind = key                  # use weapon armor charm key tome loot
+kind = key                  # use weapon armor charm key tome loot home
 price = 0                   # what a shop asks; selling gives half; 0 cannot be sold
 desc = Green with age. It hums when the moon is full.
 ```
