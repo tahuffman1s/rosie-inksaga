@@ -68,7 +68,8 @@ fn quests(g: &mut Game, y: i32) {
             format!("Next: {}.", l.name)
         };
         g.sprite("icon.star", 48, y + 44 + h, 2, Blit::default());
-        gfx::text_in(&mut g.canvas, &mut g.text, &go, &gfx::UI_B, rect(92, y + 48 + h, W - 140, 28), Align::Left, Some(1));
+        let (style, _) = g.style_for(&go, W - 144, &[gfx::UI_B, gfx::SMALL]);
+        gfx::text_in(&mut g.canvas, &mut g.text, &go, &style, rect(92, y + 48 + h, W - 140, 28), Align::Left, Some(1));
     }
 }
 

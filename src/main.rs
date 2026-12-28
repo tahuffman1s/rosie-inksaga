@@ -273,6 +273,9 @@ impl RosieApp for App {
         self.game.paint();
         self.show.whole(&self.game);
         self.flash = false;
+        // A finger that was down when the reader went to sleep is never told to be up.
+        self.finger = None;
+        self.stroke.clear();
         self.touched = self.now_ms();
         parts::raw(Rc::new(self.show.dots.clone()), W as u32, H as u32).el()
     }

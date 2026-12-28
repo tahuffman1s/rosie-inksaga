@@ -109,6 +109,12 @@ impl Fight {
         std::iter::once(self.msg.clone()).chain(self.steps.iter().map(|s| s.text.clone())).collect()
     }
 
+    /// Is it the player's turn to say what is done?
+    #[cfg(test)]
+    pub fn orders(&self) -> bool {
+        matches!(self.phase, Phase::Orders)
+    }
+
     pub fn drawing(&self) -> bool {
         matches!((&self.phase, &self.sub), (Phase::Orders, Sub::Draw(..)))
     }
@@ -124,6 +130,11 @@ impl Fight {
     /// The first hero from `i` on who can be given an order and has none.
     fn next_hero(&self, i: usize) -> Option<usize> {
         (i..self.b.heroes.len()).find(|&k| self.can_act(k) && self.orders[k].is_none())
+    }
+
+    /// How many of an item the orders of this round will use.
+    fn spoken_for(&self, item: &str) -> i32 {
+        self.orders.iter().flatten().filter(|o| matches!(o, Action::Item { item: i, .. } if i == item)).count() as i32
     }
 
     fn start_round(&mut self, db: &Db) {
@@ -427,7 +438,7 @@ fn battle_items(g: &Game) -> Vec<(String, i32)> {
     g.save.items.iter().filter(|(id, _)| g.db.items.get(*id).is_some_and(|it| it.kind == "use" && it.use_.as_ref().is_some_and(|(v, _)| matches!(v.as_str(), "heal" | "feast" | "mp" | "revive" | "cure" | "elixir" | "cast")))).map(|(id, n)| (id.clone(), *n)).collect()
 }
 
-fn finish(g: &mut Game, f: &mut Fight) {
+pub(super) fn finish(g: &mut Game, f: &mut Fight) {
     // What the fight did to the company stays done.
     for h in &f.b.heroes {
         let won = f.b.outcome == Outcome::Won;
@@ -436,12 +447,18 @@ fn finish(g: &mut Game, f: &mut Fight) {
             s.mp = h.mp;
         }
     }
+    if f.b.outcome == Outcome::Fled {
+        // What was stolen is in the bag. (Of a fight that is won: `Battle::spoils`.)
+        for item in std::mem::take(&mut f.b.loot) {
+            g.save.give(&item, 1);
+        }
+    }
     if f.b.outcome == Outcome::Won {
-        let mons: Vec<String> = f.b.foes.iter().map(|f| f.id.clone()).collect();
+        let mons: Vec<String> = f.b.foes.iter().filter(|f| !f.fled).map(|f| f.id.clone()).collect();
         g.jobs_beaten(&mons);
     }
     for foe in &f.b.foes {
-        if f.b.outcome == Outcome::Won && !foe.id.starts_with("folk:") {
+        if f.b.outcome == Outcome::Won && !foe.fled && !foe.id.starts_with("folk:") {
             *g.save.beaten.entry(foe.id.clone()).or_insert(0) += 1;
             if g.db.monsters.get(&foe.id).is_some_and(|m| m.boss) {
                 g.save.tell(format!("You beat {}.", foe.name));
@@ -463,6 +480,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     g.touch(Dirty::Some);
     let mut done: Option<(bool, bool)> = None;
     f.flare = false;
+    let ordering = matches!(f.phase, Phase::Orders);
     match &mut f.phase {
         Phase::Playing => {
             let go = match input {
@@ -539,6 +557,14 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         Phase::Orders => {
             orders_input(g, &mut f, input, hit);
             f.since = g.now_ms;
+        }
+    }
+    if ordering && matches!(f.phase, Phase::Playing) {
+        // What was ordered to be used is spent when the round starts.
+        for a in &f.last {
+            if let Action::Item { item, .. } = a {
+                g.save.give(item, -1);
+            }
         }
     }
     if f.flare {
@@ -628,7 +654,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                     if f.can_act(i) && f.orders[i].is_none() {
                         let ok = match &last[i] {
                             Action::Cast { spell, .. } => db.spells.get(spell).is_some_and(|s| s.cost <= f.b.heroes[i].mp),
-                            Action::Item { item, .. } => g.save.count(item) > 0,
+                            Action::Item { item, .. } => g.save.count(item) > f.spoken_for(item),
                             Action::Flee => false,
                             _ => true,
                         };
@@ -684,8 +710,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                 Sub::Items(page) => {
                     if let Some((item, have)) = battle_items(g).get(page * 5 + row) {
                         // What others have been told to use this round is spoken for.
-                        let taken = f.orders.iter().flatten().filter(|o| matches!(o, Action::Item { item: i, .. } if i == item)).count() as i32;
-                        if taken >= *have {
+                        if f.spoken_for(item) >= *have {
                             f.msg = "The last one is already in use this round.".into();
                             f.sub = Sub::None;
                             return;
@@ -705,14 +730,6 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
             }
         }
         _ => {}
-    }
-    // Items given as orders are spent when the round starts.
-    if matches!(f.phase, Phase::Playing) {
-        for a in f.last.clone() {
-            if let Action::Item { item, .. } = a {
-                g.save.give(&item, -1);
-            }
-        }
     }
 }
 

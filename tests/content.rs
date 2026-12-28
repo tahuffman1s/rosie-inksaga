@@ -274,7 +274,21 @@ fn three_saves_and_a_spare() {
     for (slot, gold) in [(0, 10), (2, 30)] {
         g.slot = slot;
         g.new_game();
-        g.debug_go("hlm_village", "K");
+        // (In the middle of a scene, what is written is the game before it: read on.)
+        for k in 0..600 {
+            g.paint();
+            match g.mode_name() {
+                "say" | "card" => g.input(Input::Forward),
+                "choice" => {
+                    let (x, y) = g.choice_spot(0);
+                    g.input(Input::Tap(x, y));
+                }
+                "namer" => g.input(Input::Tap(412, 888)),
+                _ if k < 300 && g.map_id() != "hlm_village" => g.debug_go("hlm_village", "K"),
+                _ => break,
+            }
+        }
+        assert_eq!((g.mode_name(), g.map_id()), ("field", "hlm_village"));
         g.save.gold = gold;
         g.write_save();
         g.save.gold += 1;

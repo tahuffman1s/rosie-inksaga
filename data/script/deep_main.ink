@@ -273,9 +273,9 @@ script:
   grv_dorrin: ...The embassy may ask its question. Farwalker will put it to the Moot for you.
   "Kettil Farwalker": I propose that the embassy of Caldermark may go down the Underway to the Forge, and that nobody seals the gate or the stair while they are below.
   grv_dorrin: You need four Hammers, and you have one. Barrowlock, Deepdelve and I are three against. That leaves Tallies, Lore and Hearths, who have not voted on anything for a month.
-  "A Hammer with an abacus of stone beads (Hroda Geldspar, of Tallies)": Tallies does not vote while there is a debt unpaid. There is a debt unpaid.
+  "A Hammer with a stone abacus (Hroda Geldspar, of Tallies)": Tallies does not vote while there is a debt unpaid. There is a debt unpaid.
   "A very old Hammer, eyes shut (Thrain Echohall, of Lore)": Lore is bored. When somebody entertains me, I will vote.
-  "A Hammer who has not looked up once (Bryndis Coalbraid, of Hearths)": Hearths is not listening. I have troubles of my own.
+  "A Hammer with their head down (Bryndis Coalbraid, of Hearths)": Hearths is not listening. I have troubles of my own.
   grv_dorrin: Then you may go and talk to each of them in their own hall. That is the custom. The Moot will rest until you ask for the vote, or until you leave. I would leave. Usher, the hammers.
   * Seven hammers ring once on seven anvils, and the meeting is over. Three of the Hammers walk out by the west door.
   if party corwin

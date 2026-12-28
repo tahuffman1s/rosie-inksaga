@@ -79,7 +79,9 @@ fn main() {
                 g.save.stolen.insert(w[1].into(), n(2).max(1));
             }
             Some("hour") => g.save.clock_shift += n(1) * 60,
-            Some("save") => g.write_save(),
+            Some("save") => {
+                g.write_save();
+            }
             Some("put") => g.debug_put(n(1), n(2)),
             Some("gold") => g.save.gold = n(1),
             Some("beat") => {

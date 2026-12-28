@@ -367,7 +367,29 @@ pub fn text(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, x: i32, y:
     letters(c, t, s, style, rect(x, y, w, 2000), Align::Left, None)
 }
 pub fn text_in(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, r: Rect, align: Align, lines: Option<usize>) -> i32 {
+    #[cfg(test)]
+    cut::look(t, s, style, r, lines);
     letters(c, t, s, style, r, align, lines)
+}
+
+/// For tests: what was written where there was no room for all of it.
+#[cfg(test)]
+pub mod cut {
+    use super::*;
+    thread_local! {
+        /// `None`: nobody asks.
+        pub static SEEN: std::cell::RefCell<Option<std::collections::BTreeSet<String>>> = const { std::cell::RefCell::new(None) };
+    }
+    pub fn look(t: &mut Text, s: &str, style: &TextStyle, r: Rect, lines: Option<usize>) {
+        SEEN.with(|seen| {
+            if let Some(seen) = &mut *seen.borrow_mut() {
+                let (_, h, n) = t.measure_lines(s, style, Some(r.w), None);
+                if lines.map_or(h as i32 > r.h as i32 + 8, |l| n > l) {
+                    seen.insert(format!("{s} ({}x{}, {n} lines of {lines:?})", r.w, r.h));
+                }
+            }
+        });
+    }
 }
 
 /// What the story is told in.
