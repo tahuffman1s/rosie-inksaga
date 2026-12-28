@@ -103,7 +103,8 @@ script:
     choice
       "Burn it." if has gld_rubbing_blank
         take gld_rubbing_blank
-        * The paper burns. For a moment the figure of eight shines white in the flame. Then it is gone, and Ottoline breaks up the ash with the poker.
+        scene walk gld_ottoline 8,2
+        * The paper goes into the hearth. For a moment the figure of eight shines white in the flame. Then it is gone, and Ottoline breaks up the ash with the poker.
         gld_ottoline: Thank you. I know you wanted to learn more about it. Take this seal. It shows that the Order trusts you, and so do I.
         give gld_register_seal
         set gld_blank_burned
@@ -175,7 +176,7 @@ script:
     gld_ottoline: Vael took it twelve years ago, so he did not oil that chain. Somebody opened the Index this month. Only Ash has the other key. He went down to the cellar an hour ago and has not come up. Please go and see. Be gentle with him if you can.
     quest gld_o08 10
   elif q.gld_o08 == 10
-    gld_ottoline: The cellar stairs are behind his desk. He is still down there. I shall wait here. I am too angry to talk to him.
+    gld_ottoline: The cellar stairs are there, behind his desk. He is still down there. I shall wait here. I am too angry to talk to him.
   elif q.gld_o08 == 20
     gld_ottoline: So he erased something that hurt him, and now he cannot even say what it was. ... I have worked beside Benedick Ash for twenty years. He brings me tea. Now I have to decide what to do with him.
     choice
@@ -318,7 +319,7 @@ name = What Was Borrowed
 kind = guild
 region = Caldermark
 level = 24
-stage 10 = Someone has opened the Index, the shelf of forbidden books. Proctor Ash went down to the cellar and has not come back. Look for him at his desk in the guild hall.
+stage 10 = Someone has opened the Index, the shelf of forbidden books. Proctor Ash went down to the cellar and has not come back. The cellar stairs are behind his desk in the guild hall.
 stage 20 = Proctor Ash erased one of his own memories, and it came back to attack him. Tell Magister Ottoline what happened in the cellar.
 
 [quest gld_o09]
@@ -377,16 +378,17 @@ script:
 
 [script gld_ash_cellar]
 script:
-  * Nobody is at the desk. Behind it, narrow stairs go down to the cellar. You can smell damp paper.
-  * Ash is sitting on the cellar floor with blank pages all round him. He is holding a wedding ring up to the lamp, looking for writing inside it. There is none.
+  * There are blank pages all round him. He is holding a wedding ring up to the lamp, looking for writing inside it. There is none.
   gld_benedick: {wren}. Good. You remember things. Tell me, was I married?
   gld_benedick: I used the eight on myself. I must have had a good reason. I think something hurt very badly. I drew one small eight over it, and it stopped hurting. And now I don't know what it was.
   if gld_ash_has_blank
     gld_benedick: I only meant to look at the rubbing, to see the shape.
   else
     gld_benedick: She burned the rubbing. But the cover of the old book is still in the Index, and the glyph had pressed through into the leather. You only need to see it once. It is the easiest glyph there is.
-  * The blank pages begin to lift, though there is no wind. Whatever Ash erased is trying to come back, and it is angry.
+  scene foes @2 ghost_scribe drowned_page drowned_page regret
+  * The blank pages have lifted off the floor, though there is no wind. Whatever Ash erased is trying to come back, and it is angry.
   battle ghost_scribe drowned_page drowned_page regret nolose
+  scene foes
   if won
     * The pages settle. For a moment there is a woman's handwriting on the top one. It is a shopping list. "Candles. Thread. B's lozenges, he will forget." Then it fades to white.
     gld_benedick: Lozenges. ... I do forget them. Somebody used to... No. It's gone.
@@ -521,13 +523,15 @@ script:
 script:
   if gld_censor_done
     end
-  * You hear scraping. Three people in blank masks are standing at the far wall. One is scraping the stone smooth with a pumice block. The other two are catching the dust in a silk bag.
+  scene foes @3 redactor_censor redactor_acolyte redactor_acolyte
+  * One of the three is scraping the wall smooth with a pumice block. The other two are catching the dust in a silk bag.
   "Censor": Careful. Catch every grain. The Lord Redactor does not want the stone. He wants the glyph.
   * The masks turn towards you. They have no eye-holes.
   "Censor": Someone who reads the stones. Hold still. This will not hurt. In a moment you will never have existed.
   battle redactor_censor redactor_acolyte redactor_acolyte
   if won
     set gld_censor_done
+    scene foes
     * The silk bag has split open. The dust inside is pure white. Where it has spilled, even the cracks in the floor have gone. You do not touch it.
     * The stone they were scraping is just beyond, a pale patch on the wall. There may still be something under it to rub.
 
@@ -581,18 +585,25 @@ script:
 script:
   if gld_glasswell_done
     end
-  * The well is a round pool in the rock. You can see right to the bottom, where there are pebbles, an old bucket and the bones of a lizard. This is not water. It is lumen, magic ink, and it should be black.
-  * There is a hut beside the well, with a desk inside. Nobody is here. The page on the desk says "You can see the bottom", forty times. Each line is fainter than the one before.
-  * Something rises out of the pool. It is all the black ink that is left in the well, and it is angry.
+  scene visit gld_room_well A
+  scene hero 9,9
+  * This is the well. You can see right to the bottom, where there are pebbles and the bones of a lizard. This is not water. It is lumen, magic ink, and it should be black.
+  scene hero 11,7
+  * There is a table for whoever keeps the well. The page on it says "You can see the bottom", forty times. Each line is fainter than the one before.
+  scene foes 9,9 ink_elemental ink_elemental glass_serpent
+  scene shake
+  * That came out of the pool. It is all the black ink that is left in the well, and it is angry.
   battle ink_elemental ink_elemental glass_serpent
   if won
     set gld_glasswell_done
-    * It falls back into the well and turns clear. You fill a flask. It is as heavy as magic ink should be, but there is no colour in it.
+    scene foes
+    * It has run back into the well and turned clear. You fill a flask. It is as heavy as magic ink should be, but there is no colour in it.
     give gld_clear_lumen
     if q.gld_o05 == 10
       quest gld_o05 20
     if party saffi
       saffi: I came here when I was small. My mother brought me, to show me where magic comes from. It was so black that you couldn't see your hand in it. ... Can we go now, please?
+  scene back
 
 [script gld_stone_hasten]
 script:
@@ -626,16 +637,25 @@ script:
 script:
   if gld_inkmill_done
     end
-  * You have reached the under-race, the channel below the mill. The great wheel has stopped. The water is grey, and it is running the wrong way, inland. The pages of a book are floating on it.
-  * The miller is here, sitting against the gate. She has drowned. When her paper ran out, she wrote on the wall: "On the new moon the race runs inland. Something is drinking. Tell the Registrar: the old conduit. Tell her the invoice is in the"
-  * The water rises up in front of you. So do the pages.
+  set down.gld_corbel
+  scene visit gld_room_race A
+  scene hero 11,9
+  * This is the under-race, the channel below the mill. The great wheel has stopped. The water is grey, and it is running the wrong way, inland.
+  scene hero 13,4
+  * This was the miller. She has drowned. When her paper ran out, she wrote on the wall: "On the new moon the race runs inland. Something is drinking. Tell the Registrar: the old conduit. Tell her the invoice is in the"
+  scene foes 11,3 tide_elemental drowned_page drowned_page
+  scene shake
+  * The water has got up. So have the pages of her book.
   battle tide_elemental drowned_page drowned_page
   if won
     set gld_inkmill_done
+    scene foes
+    scene shake
     * The wheel groans and slowly starts to turn the right way. But the grey water still creeps inland. Something is still drinking it.
     * You copy the miller's last words and the rough map beside them. It shows a pipe that runs from the coast, under half of Caldermark, to a place just east of Highcalder's wall.
     if q.gld_o07 == 10
       quest gld_o07 20
+  scene back
 
 [script gld_stone_last]
 script:
@@ -664,7 +684,9 @@ script:
 script:
   if gld_spill_done
     end
-  * The cistern is as big as a cathedral, and it is full of thick black ink. Round white eyes are opening all over the surface. There are hundreds of them.
+  scene visit gld_room_spill A
+  scene hero 8,9
+  * The cistern is as big as a cathedral, and it is full of thick black ink. Round white eyes are opening all over it. There are hundreds of them.
   * It speaks in many voices at once.
   "The Spill": ...my dear, I have long wished to... the east tower is perfectly... I promise I will not again... I only meant...
   "The Spill": YOU POURED US AWAY! We are every word the Lamplit Order was ashamed of. Nine hundred years of words! You threw us down here, and you FORGOT US!
@@ -679,9 +701,12 @@ script:
   battle the_spill sewer_blot sewer_blot noflee
   if won
     set gld_spill_done
+    scene visit gld_room_spill_dry A
     fx flash
-    * The eyes close, hundreds of them. Ordinary black ink drains away through the old pipes. The wells will soon be full again.
-    * There is one cupful left at the bottom of the empty cistern. It has a single small eye. It looks up at you, and it is not angry any more. You put it in a bottle.
+    * The ink has drained away through the old pipes. The wells will soon be full again.
+    scene hero 8,8
+    * There is one cupful left. It has a single small eye. It looks up at you, and it is not angry any more. You put it in a bottle.
+    scene hide gld_spill_small
     give gld_spill_phial
     if q.gld_o10 == 10
       quest gld_o10 20
@@ -689,3 +714,4 @@ script:
       saffi: Three things. One: I'm never crossing anything out again. Two: yes, I am, I do it all the time. Three... three, I'm going to keep what I cross out. In a box, with a label. Then it won't get angry.
     if party mari
       mari: In Asterane we kept only the things we were proud of. I wonder where we put the rest.
+  scene back

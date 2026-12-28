@@ -39,32 +39,46 @@ script:
     gld_ibid: I want that book. How you get it is up to you. He drinks at the Tun and Gavel, by the wall. Look for the ugly hat.
     quest gld_t01 10
   elif q.gld_t01 == 10
-    * You go to the Tun and Gavel. Gant is at the corner table, a thick man in an ugly hat. He has the book open and is ticking off names. A very big friend sits next to him.
+    run gld_till_dark
+    scene visit gld_job_tun A
+    scene hero 10,7
+    * This is the Tun and Gavel. That is an ugly hat, all right. Gant has the book open at the corner table and is ticking off names. A very big friend sits next to him.
     choice
       "Buy him drinks until he falls asleep. (30 gold)" if gold >= 30
         gold -30
-        * It takes four rounds of drinks and a song about a goose. Gant falls asleep, and you put the book in your coat. His big friend is crying about his mother and does not notice.
+        time 120
+        scene fall gld_gant
+        * It took four rounds of drinks and a song about a goose. You put the book in your coat. His big friend is crying about his mother and does not notice.
         set gld_gant_quiet
         quest gld_t01 20
       "Brush past him and pick up the book."
         if rand < 55 or party nib
-          * You walk past the table and take the book. Nobody notices.
+          scene hero 11,3
+          scene hero 10,7
+          * You have the book. Nobody has noticed.
           if party nib
             nib: Nib did that! The big one's hand was only there to hide Nib. It was a GOOD hand for hiding behind.
           set gld_gant_quiet
           quest gld_t01 20
         else
+          scene hero 11,3
           * You take hold of the book, and Gant grabs your wrist. He is faster than he looks.
           battle toll_bully toll_bully
           if won
+            scene fall gld_gant
+            scene fall gld_gant_friend
             * You have the book. Everyone in the Tun and Gavel is looking at you. Somebody at the back claps.
             quest gld_t01 20
       "Punch him. There is no lamp-tax."
+        scene hero 11,3
         battle toll_bully toll_bully
         if won
-          * Gant sits down hard among the stools. You take the book out of his coat.
+          scene fall gld_gant
+          scene fall gld_gant_friend
+          * You take the book out of his coat.
           quest gld_t01 20
       "Not tonight."
+    scene back
   elif q.gld_t01 == 20
     gld_ibid: Let me see. ... Forty-three names. Cobblers, a pie-woman, two laundresses, a man who sells nails. And here is what each of them paid.
     if gld_gant_quiet
@@ -85,21 +99,37 @@ script:
     gld_ibid: A young man named Alaric Fenwick sold his only poem to Hobday and Daughter, Printers, for a pint of beer. Now he is sober and wants it back. Hobday will not sell. It is in her desk on Binders' Row, and she has two inkhounds to guard it.
     quest gld_t02 10
   elif q.gld_t02 == 10
-    * You go to Binders' Row after dark. The lights are out at Hobday and Daughter. Through the keyhole you see a desk with a drawer. Two black inkhounds are asleep on the mat, dripping ink.
+    run gld_till_dark
+    scene visit gld_job_row A
+    scene hero 9,5
+    * Hobday and Daughter. Through the keyhole you see a desk with a drawer. Two black inkhounds are asleep on the floor, dripping ink.
     choice
       "Climb in through the window. Fight the dogs."
+        scene visit gld_job_print A
+        scene hero 8,10
         battle inkhound inkhound
         if won
+          scene hide gld_dog_a
+          scene hide gld_dog_b
+          scene hero 8,4
           * The drawer is not locked. Inside is the poem, tied with ribbon. It is four hundred lines long.
           give gld_poem
           quest gld_t02 20
       "Knock, and ask Mistress Hobday for it."
-        * A window opens. Mistress Hobday looks out in her nightcap. "The ode? You WANT the ode? Wait there."
-        * She lets the poem down on a string. "Read it before you do anything with it," she says. "That's all I ask." She shuts the window.
+        scene hero 9,6
+        scene put gld_hobday 9,5
+        "Mistress Hobday": The ode? You WANT the ode? Wait there.
+        scene hide gld_hobday
+        scene wait 6
+        scene put gld_hobday 9,5
+        * She is in her nightcap. She puts a roll of paper in your hand.
+        "Mistress Hobday": Read it before you do anything with it. That's all I ask.
+        scene hide gld_hobday
         give gld_poem
         set gld_hobday_asked
         quest gld_t02 20
       "Come back later."
+    scene back
   elif q.gld_t02 == 20
     * You have read the whole poem. It compares the moon to a cheese, a coin, a mother and a turnip. In line three hundred the poet asks the moon why it will not answer him. It is a very bad poem.
     gld_ibid: You have read it. I can tell from your face. Hobday did not buy it to print it. She bought it so that nobody would laugh at him. She knew his mother. It was a kind thing to do.
@@ -125,19 +155,29 @@ script:
     gld_ibid: Keel has made a set that looks like the false ones but weighs true. Go in tonight and swap them. Tomorrow Crale will give everyone a fair pound, and his own count will come out wrong. He has two night guards. They are only hired, so do not be too hard on them.
     quest gld_t03 10
   elif q.gld_t03 == 10
-    * You go to Crale's warehouse. Sacks are piled up to the roof. Two guards are playing cards on a barrel, with a lantern and a bow beside them.
+    run gld_till_dark
+    scene visit gld_job_crale A
+    * Crale's warehouse. Two guards are playing cards on a barrel. They have not looked up.
+    scene hero 9,9
     battle road_bandit bandit_archer
     if won
+      scene hide gld_guard_a
+      scene hide gld_guard_b
+      scene hero 5,5
       * Under the counter is a box with seven brass weights, each a little too light. You take them out and put Keel's weights in their places. They look just the same.
       * Next to the box is Crale's strongbox. The lock is a simple kind. Osric used to open one like it with a lamp-hook when he had lost the key.
       choice
         "The job is the weights. Leave the box."
-          * You leave it alone, and go out past the sacks.
+          * You leave it alone.
         "Open it. He stole every coin in there." 
-          gold 200
-          set gld_took_crale
-          * You take two hundred gold in a bag.
+          pick 1
+          if won
+            gold 200
+            set gld_took_crale
+          else
+            * Somebody is coming down the street with a lantern. You leave the box.
       quest gld_t03 20
+    scene back
   elif q.gld_t03 == 20
     gld_ibid: It worked. By noon Crale's count was eleven sacks short, and he was shouting at his clerk. By four the Market Reeve had found both sets of weights. A good day.
     if gld_took_crale
@@ -162,11 +202,24 @@ script:
     gld_ibid: It comes down Tanners' Hill at dusk. Stop it, find the parcel, and bring me what is in it. Leave the shirts.
     quest gld_t04 10
   elif q.gld_t04 == 10
-    * You wait on Tanners' Hill at dusk. The cart comes down slowly. Three people walk beside it, one in an ugly hat and two in hoods. There is something pale under the hoods.
+    run gld_till_dark
+    scene visit gld_job_hill A
+    * You wait behind the crates on Tanners' Hill.
+    scene put gld_cart_horse 8,1
+    scene put gld_carter 7,1
+    scene walk gld_cart_horse 8,6
+    scene walk gld_carter 7,6
+    scene foes 8,8 redactor_acolyte redactor_acolyte toll_bully
+    * That is the laundry cart. One of its guards has an ugly hat. The other two have hoods, and there is something pale under them.
+    scene hero 8,11
     battle redactor_acolyte redactor_acolyte toll_bully
     if won
-      * The carter runs away. Under the laundry is a sealed parcel from a tailor. Inside are forty white felt masks with no eyes. The tailor's bill says: "As before. To the account of the Royal Archive, V.E.V., opened 1188."
+      scene foes
+      scene leave gld_carter
+      scene hero 8,7
+      * Under the laundry is a sealed parcel from a tailor. Inside are forty white felt masks with no eyes. The tailor's bill says: "As before. To the account of the Royal Archive, V.E.V., opened 1188."
       quest gld_t04 20
+    scene back
   elif q.gld_t04 == 20
     gld_ibid: Forty masks for the Redactors. "As before", so there were more. And the account was opened eleven years ago, in the name of an archivist who vanished from court. Many people would pay well to read this.
     * A new slip is already on the table. "*Not for sale. Leave it where the Princess's maid buys her flowers. She will know what it is."
@@ -218,14 +271,20 @@ script:
     else
       gld_ibid: Wat is by the pillar, counting. Try the bed for Passim. Speak to both of them, and then to me.
   elif q.gld_t09 == 20
-    * You wait in the dark front shop. The door opens, but the bell does not ring. Three people in white masks without eyes are standing among the books.
+    run gld_till_dark
+    scene visit gld_job_shop A
+    * You wait behind the counter of the front shop. The door opens, but the bell does not ring.
+    scene foes 7,12 redactor_scraper redactor_expurgator redactor_scraper
+    scene face hero 7,12
     "Scraper": We have come for a name. We were told it would be here. We will pay the seller with a clean page. All your sorrows will be gone. You will not even remember being poor.
     battle redactor_scraper redactor_scraper redactor_expurgator noflee
     if won
-      * The three Redactors fall. The largest one is holding the same note Ibid showed you. Then a slip of paper floats down from the roof beams and lands on the table.
+      scene foes
+      * The largest one had the same note on it that Ibid showed you. Then a slip of paper floats down from the roof beams and lands on the table.
       * "*I wrote the note. I wanted to see who would come to buy me. I also wanted to see whom you would blame. See below."
       * Below is a pressed violet. Under it is a second line, very small: "*Ibid will now have a headache. Tell him it was necessary."
       quest gld_t09 30
+    scene back
   elif q.gld_t09 == 30
     gld_ibid: So it was a trap, and I was the bait! In my own shop! And I do have a headache. ... Necessary! It is always necessary. Sixteen years of this!
     if gld_accused == 1
@@ -408,7 +467,7 @@ script:
 
 [script gld_footnote_reveal]
 script:
-  * Ibid is at the desk, turning a slip of paper round and round. Wat is counting. An old woman sits on a low stool by the door, where nobody looks. She is tying violets into bunches.
+  * Ibid is turning a slip of paper round and round. Wat is counting. Nobody looks at the old woman by the door. She is tying violets into bunches.
   * There are violets on this table. There were violets under the Night Bazaar and in the Net-loft, and forty-one bunches on the wall of names. The asterisk on the slips has five rounded points, like petals.
   gld_maud_den: Violets, dear?
   choice
@@ -490,11 +549,18 @@ script:
     gld_opcit: Our forger has made a second blank scroll. Go to the sale tonight and swap the two.
     quest gld_t05 10
   elif q.gld_t05 == 10
-    * You go to the Night Bazaar. There are a thousand lamps, and it smells of cumin. A clerk in gloves is counting out gold at the scroll-dealer's carpet. The blank scroll lies on a cushion between them.
+    run gld_till_dark
+    scene visit zah_city 9,35
+    scene put gld_scroll_buyer 13,34
+    scene hero 14,34
+    * The Night Bazaar smells of cumin. A clerk in gloves is counting out gold at the scroll-dealer's stall. The blank scroll lies on a cushion between them.
     choice
       "Pay the snake-charmer to lose a snake. (40 gold)" if gold >= 40
         gold -40
-        * The snake goes under the dealer's carpet, and everyone screams. You swap the two scrolls. Yours is a little whiter, but nobody notices.
+        scene put gld_snake 12,35
+        scene shake
+        scene leave gld_scroll_buyer
+        * Everyone screams. You swap the two scrolls. Yours is a little whiter, but nobody notices.
         quest gld_t05 20
       "Lean in to look at it, and swap it."
         if rand < 50 or party nib
@@ -504,16 +570,22 @@ script:
           quest gld_t05 20
         else
           * The clerk's hand comes down on yours. It is very cold. "The physician," he says softly, "does not like people touching his things."
+          scene foes 13,36 jackal_raider jackal_raider censer_priest
           battle jackal_raider jackal_raider censer_priest
           if won
+            scene foes
+            scene hide gld_scroll_buyer
             * Two blank scrolls are lying in the wrecked stall. One of them is cold to the touch. You take that one.
             quest gld_t05 20
       "Snatch it and run."
+        scene foes 13,36 jackal_raider jackal_raider censer_priest
         battle jackal_raider jackal_raider censer_priest
         if won
+          scene foes
           * You have the scroll. The clerk has the forgery and a bruise. He does not know the difference.
           quest gld_t05 20
       "Not tonight."
+    scene back
   elif q.gld_t05 == 20
     * Op Cit unrolls the scroll on the rug. He lays a sheet of paper over it and rubs it with charcoal.
     * Writing shows up: names, trades, houses, and the name of a district. It is a page of the city census. But Zahirat has no district with that name.
@@ -531,11 +603,20 @@ script:
     gld_opcit: When I was a clerk, I found out that money was missing, but I could not find where it went. I never thought of a tomb. Be careful. There are guardians, and they are good ones.
     quest gld_t06 10
   elif q.gld_t06 == 10
-    * You go to the necropolis by moonlight. The ibn-Wahab tomb has fresh mortar round an old name-stone. When you put your knife to it, the statue by the door turns its shining shield toward you. The floor begins to click.
+    run gld_till_dark
+    scene visit gld_job_tomb A
+    scene hero 7,5
+    * There is fresh mortar round the old name-stone of the ibn-Wahabs. You put your knife to it.
+    scene walk gld_mirror 6,5
+    scene foes 8,8 tomb_scarab tomb_scarab tomb_scarab
+    * The statue has turned its shining shield toward you. The ground is clicking.
     battle mirror_guardian tomb_scarab tomb_scarab tomb_scarab
     if won
+      scene foes
+      scene hide gld_mirror
       * Behind the name-stone are nine bags with a hundred gold in each. Every bag has a tag with the name of the ward it was taken from.
       quest gld_t06 20
+    scene back
   elif q.gld_t06 == 20
     gld_opcit: Nine hundred, and every bag marked with its ward! He kept ACCOUNTS of it! I could kiss him.
     gld_opcit: Remember rule two. One third for you, one for the den, and one for the poor. This time that means back to those wards, at night, under the doors. But it is your take. You decide.
@@ -636,8 +717,20 @@ script:
   elif q.gld_t07 == 10
     gld_sal: The trapdoor's in the corner, by the sign. Go down three levels. There are guards. The Pound's a brass lump the size of a loaf, with a crown on it.
   elif q.gld_t07 == 20
-    * It is noon on the fish quay. Sal stands on a barrel in front of the crowd. She puts the True Pound in one pan of Marrable the fishmonger's scale. In the other she puts Marrable's own pound, with the Assay stamp on it.
+    gld_sal: Give it here. It's the fish quay at noon, and I want a crowd.
+    time until 12
+    scene visit psb_city 13,20
+    scene put gld_sal 13,17
+    scene put psb_fishwife 14,18
+    scene put psb_porter 11,18
+    scene put psb_old_salt 15,20
+    scene put psb_child_pip 11,20
+    scene put psb_quarter_watch 12,21
+    scene hero 13,19
+    * It is noon on the fish quay. Sal puts the True Pound in one pan of Marrable the fishmonger's scale. In the other she puts Marrable's own pound, with the Assay stamp on it.
     * The True Pound goes straight down. The crowd goes quiet. Then every fishwife on the quay turns toward the Assay House.
+    scene leave psb_fishwife
+    scene back
     take gld_true_pound
     gld_sal: They've been paying for a pound and getting nine-tenths of one, for six years! The Assay Master had better run. I think that was his back door I just heard.
     gld_sal: Good work. That thing's heavy. Here's your third, and something of my own: an iron tongue. It's for people who can keep a secret.
@@ -672,10 +765,16 @@ script:
         gld_sal: Now you're threatening me? ... Well, it works. I can face a white mask. I can't face the Footnote.
         rep marginals 1
     gld_sal: Right. When they come, the answer's no, and they won't like it. Stay here. Keel's already under the table. He says he's guarding the ledger.
-    * They come at midnight. They are hired fighters from the harbour. A Redactor stands behind them on the stair, but does not come up.
+    time until 0
+    scene hero 6,6
+    scene foes 6,8 press_ganger corsair corsair smuggler
+    scene put gld_redactor 7,9
+    * Midnight. They are hired fighters from the harbour. The Redactor stays behind them.
     battle press_ganger corsair corsair smuggler
     if won
-      * The Redactor has gone. The step where they stood looks clean and new, as if no one had ever walked on it.
+      scene foes
+      scene hide gld_redactor
+      * The Redactor has gone. The floor where they stood looks clean and new, as if no one had ever walked on it.
       quest gld_t08 20
   elif q.gld_t08 == 20
     gld_sal: They'll come back for the book. Keel wants to hide it in the Assay cellars. I'm not sure we should keep it at all.
@@ -718,14 +817,22 @@ stage 20 = The den said no. Decide with Sal what to do with the ledger.
 script:
   if gld_vault_done or q.gld_t07 < 10
     end
-  * This is the lowest cellar. In an iron cage is a brass weight the size of a loaf, with a crown stamped on top. Three men are sitting round it, playing dice.
+  scene visit gld_room_vault A
+  scene hero 8,8
+  * There is a brass weight in the iron cage, the size of a loaf, with a crown stamped on top. The three men in front of it are playing dice.
   "Assay guard": Oi! Nobody touches that. You need a note from the Master, and he isn't giving any.
   battle press_ganger corsair_gunner corsair_gunner
   if won
     set gld_vault_done
-    * The cage key is on the big one's belt. You take the True Pound out of the cage. It is very heavy, and there are three flights of stairs.
+    scene hide gld_dicer_a
+    scene hide gld_dicer_b
+    scene hide gld_dicer_c
+    scene hero 8,4
+    scene hide gld_pound
+    * The cage key was on the big one's belt. The True Pound is very heavy, and there are three flights of stairs.
     give gld_true_pound
     quest gld_t07 20
+  scene back
 
 [script gld_vault_poster]
 script:

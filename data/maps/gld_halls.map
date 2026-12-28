@@ -14,8 +14,8 @@ T = trigger gld_board touch
 P = npc gld_pell
 R = npc gld_jory
 X = rub tom_clue_bed
-Y = npc gld_button
-Z = npc tom_home if tom_named
+Y = npc gld_button if !tom_named or q.cmp_dog == 10
+Z = npc tom_home if tom_named and q.cmp_dog != 10
 1 = npc cmp_corwin if corwin_joined
 2 = npc cmp_saffi if saffi_joined
 3 = npc cmp_elowen if elowen_joined
@@ -26,7 +26,7 @@ grid:
 #################
 #b.b.#h#sss#kkjk#
 #.X......T......#
-#b.b.....S....Y.#
+#bZb.....S....Y.#
 #.......ccc.....#
 #..1........6...#
 #.q.q........P..#
@@ -36,7 +36,7 @@ grid:
 #.|.3.:::.mm.q..#
 #.....:::.q.....#
 #.u.5.:::...R...#
-#.xu..:::..Z..p.#
+#.xu..:::.....p.#
 #######A#########
 
 [script gld_enter_brf]
@@ -278,7 +278,7 @@ grid:
 #...........ccc.#
 #.q..P..........#
 #.mm.q....2..1..#
-#.q.............#
+#.q.......~~~...#
 #.....:::..|..|.#
 #..3..:::.......#
 #.|...:::...q.4.#

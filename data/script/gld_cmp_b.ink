@@ -88,11 +88,15 @@ script:
   * The tunnel ends in a pile of fallen rock, sixty years old and covered in pale moss. Brakka puts the new slab on the stack and reads it to the mountain at the top of her voice. The echoes come back a little late.
   brakka: "...and the mountain MUST answer, in front of this witness, who is not a Dvarrin and cannot be made to forget. Read out today by me. Brakka Ironvow."
   * Nothing happens. Brakka does not look surprised.
-  * Then the stack of slabs shifts. The fallen rocks behind it begin to move, and they stand up on two stone legs. A rune glows on the thing's forehead.
+  scene shake
+  scene put gld_cairn_giant 8,6
+  scene foes 8,7 gravel_imp gravel_imp
+  * The fallen rocks have stood up on two stone legs. A rune glows on the thing's forehead.
   brakka: ... It's answering. It's ANSWERING! After sixty years! HA! Lamplighter, are you SEEING this? And it wants a FIGHT!
   battle living_cairn gravel_imp gravel_imp
   if won
     set cmp_gallery_won
+    scene foes
     brakka: HA! Now THAT is what I call an argument!
     * The stone creature sits down heavily. The rune on its forehead glows on and off, slowly. Then a deep voice comes up through the floor. You can feel it in your boots.
     "The Mountain": SMALL ONE. LOUD ONE. SIXTY TIMES YOU CAME AND SHOUTED. I HEARD YOU IN MY SLEEP. THE GODS TURNED ME INTO A MOUNTAIN, AND NOW I ALWAYS SLEEP.
@@ -116,7 +120,11 @@ script:
     "The Mountain": AND WHO WILL READ IT?
     brakka: ... I will. I'll come every year and read it all out to you, names and everything. And when I'm dead, somebody else will. I'll put that in the agreement too.
     "The Mountain": THEN LET ME TURN OVER, SMALL ONE. I WILL BE GENTLE. I WOULD LIKE TO LIE ON MY OTHER SIDE.
-    * Far below, something huge moves very slowly. A little dust falls from the roof. Not one stone comes down.
+    scene shake
+    scene wait 3
+    scene shake
+    scene hide gld_cairn_giant
+    * Far below, something huge has moved, very slowly. A little dust falls from the roof. Not one stone comes down.
     "The Mountain": MY BROTHER DOES NOT SLEEP. HE IS UNDER THE HIGH CAIRN, IN THE NORTH. HE IS STILL ANGRY. DO NOT BRING HIM ANY PAPERS.
     take cmp_writ
     quest cmp_suit 30
@@ -169,8 +177,8 @@ sprite = char.nib
 face = face.nib
 script:
   if q.cmp_houses == 0
-    * Nib is standing on a table, singing his silly song about forty little houses that are all damp. The wayfarers are joining in and banging their cups. At the thirty-first house, Nib stops.
-    * He starts the verse again and stops in the same place. Somebody laughs. They think it is part of the show. Nib climbs down slowly.
+    * Nib is singing his silly song about forty little houses that are all damp. The wayfarers are joining in and banging their cups. At the thirty-first house, Nib stops.
+    * He starts the verse again and stops in the same place. Somebody laughs. They think it is part of the show.
     cmp_nib: Nib knew it this morning. Nib knew it YESTERDAY. It is the house between the eel-smoker and the two sisters who did not speak. Nib can see the door. Nib cannot see who lives there.
     cmp_nib: You do not understand, lamp-carrier. Nobody else remembers the Lower Lilies. Nib's whole village was erased, and only the song is left. If Nib forgets a verse, that house is gone for good. And it will be Nib's fault.
     choice
@@ -270,14 +278,24 @@ script:
 
 [script cmp_houses_end]
 script:
-  * Nib has hung the bell from the roof, over the part of the hall where there is no floor, only water. Mudge has put out every lamp but one. Even Auntie Sedge has stopped cooking to listen.
+  scene walk cmp_nib 9,6
+  scene lamps off
+  * Nib has hung the bell from the roof, over the hole where there is no floor. Mudge has put out the lamps. Even Auntie Sedge has stopped cooking to listen.
   cmp_nib: This is a song about a place. Nobody here has heard of it. That is all right. Just sing along.
   * He sings about forty little houses, and they're all of them damp. He sings about the eel-smoker, and the sisters who did not speak. At old Grebble's house Nib hits the bell. It goes TUNK, and the whole hall cheers.
   * Thirty-nine. This time he does not start again. He stands for a moment with his hand on the bell.
   cmp_nib: "And the fortieth house was the last on the road, and the smallest by half, and the door always stuck, and a mother stood in it and called every night for her small frog to come in out of the muck..."
   cmp_nib: "...and the name wasn't Nib. It was shorter and wetter, and she said it with a sigh. And the one who she called for was late, and was late, and was jumping for coppers, and never said why."
-  * He rings the bell once more. TUNK. Outside, will-o'-the-wisps have gathered over the black water. There are more than twenty of them, just beyond the lamplight.
-  * For a moment, the nearest one is not a light. It is a small grey frog-person with a hammer in his belt. He is looking at the bell, and he is smiling.
+  * He rings the bell once more. TUNK.
+  scene put gld_wisp_a 12,5
+  scene put gld_wisp_b 10,4
+  scene put gld_wisp_c 13,6
+  * Lights have come up over the black water, one after another. Outside the window there are more than twenty.
+  scene hide gld_wisp_a
+  scene put gld_grebble 12,5
+  * For a moment, the nearest one is not a light. He has a hammer in his belt. He is looking at the bell, and he is smiling.
+  scene hide gld_grebble
+  scene put gld_wisp_a 12,5
   gld_mudge: (very low) Sedge has forty-one bowls on her shelf. She washes the extra one every night and does not know why. Mudge thinks it was for visitors from the Lilies.
   choice
     "What was the name she called?"
@@ -287,6 +305,10 @@ script:
     "That's forty. They're all there."
       cmp_nib: They are all there. Thank you for counting with Nib.
   cmp_nib: The tune of the last verse is not Nib's. His mother sang it to make a small frog go to sleep. It works on most things. Nib will teach you. Do not tell anyone it is a lullaby.
+  scene lamps on
+  scene hide gld_wisp_a
+  scene hide gld_wisp_b
+  scene hide gld_wisp_c
   learn nib lullaby
   give seed_luck 2
   give seed_haste
@@ -356,8 +378,6 @@ face = face.folk.dog.3
 script:
   if q.cmp_dog == 10
     run cmp_dog_meet
-  elif tom_named
-    * Spoke is not by the door any more. He is asleep at the foot of the second bed, lying across a pair of boots you cannot see. His paws twitch. He is running in his dream.
   elif q.cmp_dog >= 20
     * Spoke thumps his tail once. He looks past you to see if Mari has come too. Then he puts his chin on his paws and watches the door.
   elif tom_c2
@@ -369,7 +389,8 @@ script:
 [script cmp_dog_meet]
 script:
   * You crouch and hold out your hand. Spoke smells it and seems satisfied. Then he looks past you.
-  * Mari comes forward. She takes hold of her skirts and gives Spoke a very deep curtsy.
+  scene walk cmp_mari @1,1
+  * Mari takes hold of her skirts and gives Spoke a very deep curtsy.
   cmp_mari: Sir. I am Marginalia, last Princess-Scribe of Asterane. My people wrote about dogs, but we did not do it well. I have a longer speech, but I am told you like it short.
   * Spoke gets up slowly, walks over and puts his nose in her hand. It goes through her hand a little. He does not seem to mind.
   cmp_mari: Oh.
@@ -381,11 +402,14 @@ script:
   else
     cmp_mari: The man has been erased. I can see the mark where he was. Everyone else has forgotten him, but nobody can make a dog forget. So he is still waiting.
   * Spoke lifts his head and growls. He is looking at the door.
-  * White hounds come straight through the wall. They have no faces, only outlines. They take no notice of you. They have smelled Mari, who is half erased already, and they have come to finish it.
-  * Spoke is nineteen years old and has four teeth. He walks out and stands in front of her.
+  scene foes 11,7 blank_hound blank_hound faded_hound
+  * They came straight through the wall. They have no faces, only outlines. They take no notice of you. They have smelled Mari, who is half erased already, and they have come to finish it.
+  scene walk gld_button 11,5
+  * Spoke is nineteen years old and has four teeth.
   battle blank_hound blank_hound faded_hound
   if won
-    * The hounds fade away. Spoke sits down and scratches his ear.
+    scene foes
+    * Spoke sits down and scratches his ear.
     cmp_mari: He stood in front of me. He is old, and he has only four teeth, and he defended me. He did not ask who I was. He had only smelled my hand.
     * She holds up her hand. The fight has made her weaker, and the lamplight shines right through it. Spoke licks it anyway. Mari giggles. You have never heard her do that before.
     cmp_mari: That is... there was a word for it. We thought it was too silly to keep. It TICKLES! Nobody has tickled me for two thousand years.
