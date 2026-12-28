@@ -23,7 +23,7 @@ pub struct Sprite {
     pub px: Vec<u8>,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Sprites {
     map: HashMap<String, Rc<Sprite>>,
 }
@@ -94,6 +94,9 @@ impl Sprites {
     pub fn get(&self, name: &str) -> Option<&Rc<Sprite>> {
         self.map.get(name)
     }
+    pub fn set(&mut self, name: &str, s: Rc<Sprite>) {
+        self.map.insert(name.to_string(), s);
+    }
     pub fn has(&self, name: &str) -> bool {
         self.map.contains_key(name)
     }
@@ -115,9 +118,17 @@ pub struct Blit {
     pub shade: bool,
     /// In the dark: 0 as it is, 255 black.
     pub dim: u8,
+    /// Seen through: 0 not at all, 255 there is nothing of it.
+    pub glass: u8,
 }
 
 impl Blit {
+    /// Its grey over what is there already.
+    pub fn over(&self, p: u8, under: u8) -> u8 {
+        let (v, g) = (self.grey(p) as u32, self.glass as u32);
+        ((v * (255 - g) + under as u32 * g) / 255) as u8
+    }
+
     /// A sprite's grey (0..=15) as it is drawn (0..=255).
     pub fn grey(&self, p: u8) -> u8 {
         let mut v = p * 17;
@@ -148,7 +159,6 @@ pub fn blit(c: &mut Canvas, s: &Sprite, x: i32, y: i32, scale: i32, f: Blit) {
             if p == CLEAR {
                 continue;
             }
-            let v = f.grey(p);
             let x0 = x + sx * scale;
             if x0 >= cw || x0 + scale <= 0 {
                 continue;
@@ -156,7 +166,8 @@ pub fn blit(c: &mut Canvas, s: &Sprite, x: i32, y: i32, scale: i32, f: Blit) {
             for yy in y0.max(0)..(y0 + scale).min(ch) {
                 let row = (yy * cw) as usize;
                 for xx in x0.max(0)..(x0 + scale).min(cw) {
-                    c.pixels[row + xx as usize] = v;
+                    let at = &mut c.pixels[row + xx as usize];
+                    *at = f.over(p, *at);
                 }
             }
         }

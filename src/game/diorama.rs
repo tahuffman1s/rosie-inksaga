@@ -19,7 +19,7 @@ pub const VW: i32 = VIEW.w as i32;
 pub const VH: i32 = VIEW.h as i32;
 
 /// A tile at the front of the page, across (dots); and how much of that it is deep.
-const ACROSS: f32 = 48.0;
+pub const ACROSS: f32 = 48.0;
 const DEEP: f32 = 37.0;
 /// How far the eye is from the front of the page (tiles): less is more perspective.
 const EYE: f32 = 31.0;
@@ -34,11 +34,13 @@ pub struct Cam {
     /// What is moved to the middle of the view (dots, before the zoom).
     x: f32,
     y: f32,
+    /// How deep a tile looks: less is seen from lower.
+    deep: f32,
 }
 
 impl Default for Cam {
     fn default() -> Cam {
-        Cam { zoom: 1.0, x: VW as f32 / 2.0, y: VH as f32 / 2.0 }
+        Cam { zoom: 1.0, x: VW as f32 / 2.0, y: VH as f32 / 2.0, deep: DEEP }
     }
 }
 
@@ -51,7 +53,17 @@ impl Cam {
         let (r, _, _) = all.project(x1 as f32 + 1.0, y1 as f32 + 1.0, 0.0);
         let (_, back, _) = all.project(0.0, y0 as f32, 1.5);
         let zoom = (VW as f32 / (r - l + 70.0)).min(VH as f32 / (front - back + 60.0)).clamp(1.0, 1.9);
-        Cam { zoom, x: (l + r) / 2.0, y: (front + back) / 2.0 }
+        Cam { zoom, x: (l + r) / 2.0, y: (front + back) / 2.0, deep: DEEP }
+    }
+
+    /// A battle: from lower and nearer, so that the ground runs away to the horizon.
+    pub fn battle() -> Cam {
+        Cam { zoom: 1.25, x: VW as f32 / 2.0, y: 503.0, deep: 24.0 }
+    }
+
+    /// The row of the page whose ground is so many dots down the view.
+    pub fn row_at(&self, y: f32) -> f32 {
+        (0..=160).map(|i| i as f32 / 10.0).min_by_key(|v| ((self.project(0.0, *v, 0.0).1 - y).abs() * 10.0) as i32).unwrap_or(0.0)
     }
 
     /// Where a point of the page is in the view: `u` tiles from its left, `v` from its
@@ -59,7 +71,7 @@ impl Cam {
     pub fn project(&self, u: f32, v: f32, h: f32) -> (f32, f32, f32) {
         let s = EYE / (EYE + PAGE_H as f32 - v);
         let x = VW as f32 / 2.0 + (u - PAGE_W as f32 / 2.0) * ACROSS * s;
-        let y = VH as f32 - FRONT - DEEP * EYE * (1.0 - s) - h * ACROSS * s;
+        let y = VH as f32 - FRONT - self.deep * EYE * (1.0 - s) - h * ACROSS * s;
         ((x - self.x) * self.zoom + VW as f32 / 2.0, (y - self.y) * self.zoom + VH as f32 / 2.0, s * self.zoom)
     }
 
@@ -89,6 +101,8 @@ pub struct Trim {
     pub right: bool,
     pub back: bool,
     pub front: bool,
+    /// Its face gives light: a window in the evening.
+    pub glow: bool,
 }
 
 /// What stands on a tile and does not move: its picture, how large it is, how far from the
@@ -154,11 +168,30 @@ impl Cell {
     }
 }
 
+#[derive(Clone)]
 /// Something that gives light: where (tiles from the page's corner), and how far.
 pub struct Light {
     pub u: f32,
     pub v: f32,
     pub r: f32,
+    /// It shines to the front only: a window.
+    pub front: bool,
+}
+
+/// The light a page is seen in.
+#[derive(Clone, Default)]
+pub struct Sky {
+    /// How light it is where no lamp is (0..1).
+    pub ambient: f32,
+    pub lights: Vec<Light>,
+    /// What far things fade into, by day.
+    pub fog: u8,
+    /// How much of a mist lies over the page itself (0..1).
+    pub haze: f32,
+    /// The moon is up: its phase.
+    pub moon: Option<i32>,
+    /// There is a sky, and hills under it.
+    pub open: bool,
 }
 
 #[derive(Default)]
@@ -190,22 +223,24 @@ pub fn depth_at(v: f32) -> u16 {
     ((v + BEYOND as f32 + 1.0) * 16.0).max(0.0) as u16
 }
 
-/// How bright it is at a place (0..1), by the lights; no lights: day.
-pub fn lit(lights: &[Light], u: f32, v: f32) -> f32 {
-    if lights.is_empty() {
+/// How bright it is at a place (0..1).
+pub fn lit(sky: &Sky, u: f32, v: f32) -> f32 {
+    if sky.ambient >= 1.0 {
         return 1.0;
     }
-    lights
+    sky.lights
         .iter()
+        .filter(|l| (u - l.u).abs() < l.r && (v - l.v).abs() < l.r && (!l.front || v > l.v - 0.2))
         .map(|l| {
             let d = ((u - l.u).powi(2) + (v - l.v).powi(2)).sqrt() / l.r;
             (1.0 - ((d - 0.5) / 0.5).max(0.0)).clamp(0.0, 1.0)
         })
-        .fold(0.0, f32::max)
+        .fold(sky.ambient, f32::max)
 }
 
 /// What the sixteen greys become where it is so bright, shaded and misty: worked out once
 /// for a whole strip, since the reader is slow at it.
+#[derive(Clone, Copy)]
 struct Ink {
     grey: [u8; 16],
     light: u8,
@@ -233,20 +268,21 @@ struct Span<'a> {
 impl Diorama {
     /// Draw the page whose first tile is `ox`, `oy`. `cell` says what is on a tile of the
     /// map; `fog` is what lies beyond the page fades into (white outside, black inside).
-    pub fn render(cam: Cam, ox: i32, oy: i32, lights: &[Light], fog: u8, mut cell: impl FnMut(i32, i32) -> Cell) -> Diorama {
+    pub fn render(cam: Cam, ox: i32, oy: i32, sky: &Sky, mut cell: impl FnMut(i32, i32) -> Cell) -> Diorama {
         let n = (VW * VH) as usize;
+        let fog = sky.fog;
         let project = |u: f32, v: f32, h: f32| cam.project(u, v, h);
         let mut d = Diorama { cam, px: vec![fog; n], owner: vec![0; n], tex: vec![0; n], depth: vec![0; n], light: vec![255; n], area: HashMap::new() };
-        if !lights.is_empty() {
-            d.px.fill(0);
-        }
+        d.px.fill((fog as f32 * sky.ambient) as u8);
+        // The mist over the page is thickest at its back.
+        let fade = |u: f32, v: f32| (fade(u, v) + sky.haze * (1.0 - v.max(0.0) / PAGE_H as f32 * 0.8)).min(0.96);
         // What is seen of a row of tiles: more of it the farther it is.
         let reach = |v: i32| {
             let s = project(0.0, v as f32, 0.0).2.min(1.0);
             ((PAGE_W as f32 / s - PAGE_W as f32) / 2.0).ceil() as i32 + 1
         };
-        if fog == 255 {
-            d.far_hills(ox, oy, project(0.0, -BEYOND as f32, 0.0).1 as i32 + 14);
+        if sky.open {
+            d.far_hills(sky, ox, oy, project(0.0, -BEYOND as f32, 0.0).1 as i32 + 14);
         }
         let mut rows: Vec<Vec<Cell>> = Vec::new();
         for v in -BEYOND..=PAGE_H {
@@ -261,23 +297,30 @@ impl Diorama {
         for v in -BEYOND..=PAGE_H {
             let row = &rows[(v + BEYOND) as usize];
             let k = reach(v);
+            // How light it is at the corners of the tiles.
+            let mut lum = vec![1.0; row.len() + 1];
             for j in 0..16 {
                 let (v0, v1) = (v as f32 + j as f32 / 16.0, v as f32 + (j + 1) as f32 / 16.0);
                 let depth = depth_at(v0);
+                if j % 2 == 0 && sky.ambient < 1.0 {
+                    for (i, l) in lum.iter_mut().enumerate() {
+                        *l = lit(sky, (i as i32 - k) as f32, v0);
+                    }
+                }
                 for (i, c) in row.iter().enumerate() {
                     let u = i as i32 - k;
                     let (a, b) = (project(u as f32, v0, 0.0).0, project(u as f32 + 1.0, v0, 0.0).0);
                     if b < 0.0 || a >= VW as f32 {
                         continue;
                     }
-                    let l = lit(lights, u as f32 + 0.5, v0);
+                    let l = (lum[i] + lum[i + 1]) / 2.0;
                     if l <= 0.0 {
                         continue;
                     }
                     let mist = fade(u as f32 + 0.5, v0);
                     let own = id(ox + u, oy + v);
                     let mut span = |spr: &Sprite, under: Option<&Sprite>, tr: i32, y0: f32, y1: f32, shade: i32| {
-                        d.span(a, b, y0, y1, &Span { spr, under, row: tr, owner: own, depth, shade }, l, mist, fog);
+                        d.span(a, b, y0, y1, &Span { spr, under, row: tr, owner: own, depth, shade }, (lum[i], lum[i + 1]), mist, fog);
                     };
                     match &c.shape {
                         Shape::Void => {}
@@ -324,8 +367,8 @@ impl Diorama {
                 // The sides of blocks that look towards the middle, and the faces.
                 for (i, c) in row.iter().enumerate() {
                     let u = i as i32 - k;
-                    let Shape::Block { back, ridge, front, face, face_at, .. } = &c.shape else { continue };
-                    let l = lit(lights, u as f32 + 0.5, v0);
+                    let Shape::Block { back, ridge, front, face, face_at, trim, .. } = &c.shape else { continue };
+                    let l = (lum[i] + lum[i + 1]) / 2.0;
                     if l <= 0.0 {
                         continue;
                     }
@@ -359,14 +402,14 @@ impl Diorama {
                         if low < front - 0.02 {
                             let (a, b) = (project(u as f32, v1, 0.0).0, project(u as f32 + 1.0, v1, 0.0).0);
                             let (y0, y1) = (project(0.0, v1, *front).1, project(0.0, v1, low).1);
-                            d.wall(a, b, y0, y1, (face, None), own, depth, 256, l, mist, fog);
+                            d.wall(a, b, y0, y1, (face, None), own, depth, 256, if trim.glow { 1.0 } else { l }, mist, fog);
                         }
                     }
                 }
                 for (i, c) in row.iter().enumerate() {
                     let Some(run) = c.run.as_ref().filter(|r| (r.from..r.to).contains(&j)) else { continue };
                     let u = (i as i32 - k) as f32 + 0.5;
-                    let l = lit(lights, u, v0);
+                    let l = (lum[i] + lum[i + 1]) / 2.0;
                     if l > 0.0 {
                         d.run(run, u, v0, v1, j, id(ox + i as i32 - k, oy + v), &ink(225, l, fade(u, v0), fog));
                     }
@@ -382,13 +425,13 @@ impl Diorama {
                     let c = &row[i];
                     let u = (i as i32 - k) as f32 + 0.5;
                     if let Some(p) = &c.prop {
-                        let l = lit(lights, u, v as f32 + 0.5);
+                        let l = lit(sky, u, v as f32 + 0.5);
                         if l > 0.0 {
                             d.prop(p, u - 0.5, v as f32, id(ox + i as i32 - k, oy + v), l, fade(u, v as f32), fog);
                         }
                     }
                     let Some(st) = &c.stands else { continue };
-                    let l = lit(lights, u, v as f32 + 0.5);
+                    let l = lit(sky, u, v as f32 + 0.5);
                     if l > 0.0 {
                         d.stand(st, u, v as f32 + 0.86, id(ox + i as i32 - k, oy + v), l, fade(u, v as f32), fog);
                     }
@@ -399,15 +442,40 @@ impl Diorama {
     }
 
     /// Hills on the horizon, down to the row where the land begins.
-    fn far_hills(&mut self, ox: i32, oy: i32, land: i32) {
+    fn far_hills(&mut self, sky: &Sky, ox: i32, oy: i32, land: i32) {
         let k = (ox * 7 + oy * 13) as f32;
+        let tone = |g: i32| (g as f32 * sky.fog as f32 / 255.0 * sky.ambient) as u8;
+        if let Some(phase) = sky.moon {
+            // Stars, and the moon as it is.
+            let mut n = 77u32;
+            for _ in 0..46 {
+                n = n.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+                let (x, y) = ((n >> 8) as i32 % (VW - 3), (n >> 19) as i32 % (land - 30).max(1));
+                for i in 0..if n % 5 == 0 { 9 } else { 4 } {
+                    let side = if n % 5 == 0 { 3 } else { 2 };
+                    self.px[((y + i / side) * VW + x + i % side) as usize] = 255;
+                }
+            }
+            let (cx, cy, r) = (VW - 150, 34, 21);
+            // The shadow comes over it from one side and leaves by the other.
+            let off = (phase - 4) as f32 / 4.0 * 2.0 * r as f32;
+            for y in -r..=r {
+                for x in -r..=r {
+                    if x * x + y * y <= r * r {
+                        let (dx, dy) = (x as f32 + if phase == 4 { 999.0 } else { (2.0 * r as f32 - off.abs()) * -off.signum() }, y as f32);
+                        let dark = dx * dx + dy * dy < (r * r) as f32;
+                        self.px[((cy + y) * VW + cx + x) as usize] = if dark { tone(120) } else if (x * 3 + y * 5) % 11 == 0 { 210 } else { 255 };
+                    }
+                }
+            }
+        }
         for x in 0..VW {
             let f = x as f32;
             let far = 46.0 + 20.0 * ((f + k * 9.0) * 0.011).sin() + 11.0 * ((f + k * 5.0) * 0.029).sin();
             let near = 22.0 + 13.0 * ((f + k * 4.0) * 0.017 + 2.0).sin() + 5.0 * (f * 0.047).sin();
             for y in (land - far as i32).max(0)..land.min(VH) {
                 let up = land - y;
-                self.px[(y * VW + x) as usize] = if up == far as i32 { 150 } else if up as f32 > near { 222 } else { 205 };
+                self.px[(y * VW + x) as usize] = tone(if up == far as i32 { 150 } else if up as f32 > near { 222 } else { 205 });
             }
         }
     }
@@ -423,13 +491,14 @@ impl Diorama {
 
     /// A strip of a surface: one row of a sprite, from `a` to `b`, `y0` to `y1`.
     #[allow(clippy::too_many_arguments)]
-    fn span(&mut self, a: f32, b: f32, y0: f32, y1: f32, s: &Span, l: f32, mist: f32, fog: u8) {
+    fn span(&mut self, a: f32, b: f32, y0: f32, y1: f32, s: &Span, l: (f32, f32), mist: f32, fog: u8) {
         let (ya, yb) = ((y0.round() as i32).max(0), (y1.round() as i32).min(VH));
         let (xa, xb) = ((a.round() as i32).max(0), (b.round() as i32).min(VW));
         if ya >= yb || xa >= xb {
             return;
         }
-        let ink = ink(s.shade, l, mist, fog);
+        // The light changes over the tile, in eight steps.
+        let inks: [Ink; 8] = if (l.0 - l.1).abs() < 0.02 { [ink(s.shade, l.0, mist, fog); 8] } else { std::array::from_fn(|i| ink(s.shade, l.0 + (l.1 - l.0) * (i as f32 + 0.5) / 8.0, mist, fog)) };
         let row = s.row * s.spr.h / 16;
         let step = s.spr.w as f32 / (b - a);
         for x in xa..xb {
@@ -443,8 +512,9 @@ impl Diorama {
             if p == CLEAR {
                 continue;
             }
+            let ink = &inks[(((x as f32 + 0.5 - a) / (b - a) * 8.0) as usize).min(7)];
             for y in ya..yb {
-                self.put(x, y, p, &ink, s.owner, (ty * 16 + tx) as u8, s.depth);
+                self.put(x, y, p, ink, s.owner, (ty * 16 + tx) as u8, s.depth);
             }
         }
         let r = Rect::new(VIEW.x + xa, VIEW.y + ya, (xb - xa) as u32, (yb - ya) as u32);
@@ -524,7 +594,7 @@ impl Diorama {
             let (of, shade) = if p.way == seen { (&*p.front, 230) } else { (&*p.side, 185) };
             self.wall(e0.min(e1), e0.max(e1) + 1.0, cam.project(0.0, z(i), p.high).1, cam.project(0.0, z(i + 1), 0.0).1, (of, Some(col(of.w))), owner, depth_at(z(i)), shade, l, mist, fog);
             let (y0, y1) = (cam.project(0.0, z(i), p.high).1, cam.project(0.0, z(i + 1), p.high).1);
-            self.span(a, b, y0, y1, &Span { spr: &p.top, under: None, row: i * 16 / n, owner, depth: depth_at(z(i)), shade: 256 }, l, mist, fog);
+            self.span(a, b, y0, y1, &Span { spr: &p.top, under: None, row: i * 16 / n, owner, depth: depth_at(z(i)), shade: 256 }, (l, l), mist, fog);
         }
         let of = if p.way == Way::South { &p.front } else { &p.side };
         self.wall(a, b, cam.project(0.0, z1, p.high).1, cam.project(0.0, z1, 0.0).1, (of, None), owner, depth_at(z1), 256, l, mist, fog);
@@ -616,7 +686,7 @@ mod tests {
     fn a_block_hides_what_is_behind_it() {
         let spr = |v: u8| Rc::new(Sprite { w: 16, h: 16, px: vec![v; 256] });
         let (g, w) = (spr(15), spr(3));
-        let d = Diorama::render(Cam::default(), 0, 0, &[], 255, |x, y| Cell::of(if (x, y) == (8, 8) { Shape::Block { back: 1.0, ridge: (0.0, 0.0), front: 1.0, top: w.clone(), face: w.clone(), face_at: 16, ground: g.clone(), trim: Trim::default() } } else { Shape::Flat { top: g.clone(), under: None, h: 0.0 } }));
+        let d = Diorama::render(Cam::default(), 0, 0, &Sky { ambient: 1.0, fog: 255, open: true, ..Default::default() }, |x, y| Cell::of(if (x, y) == (8, 8) { Shape::Block { back: 1.0, ridge: (0.0, 0.0), front: 1.0, top: w.clone(), face: w.clone(), face_at: 16, ground: g.clone(), trim: Trim::default() } } else { Shape::Flat { top: g.clone(), under: None, h: 0.0 } }));
         let at = |u: f32, v: f32| {
             let (x, y, _) = Cam::default().project(u, v, 0.0);
             tile_of(d.owner[(y as i32 * VW + x as i32) as usize])

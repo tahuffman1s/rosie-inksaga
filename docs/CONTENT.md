@@ -124,6 +124,7 @@ A condition is terms joined by `and` / `or` (`and` binds tighter; no brackets):
 | `rep.<faction> >= 10` | standing with a faction |
 | `gold >= 100`, `level >= 12` | money; the hero's level |
 | `night`, `day`, `hour >= 18` | the clock (the device's real time, shifted by rests) |
+| `rain`, `snowing`, `foggy`, `outdoors` | the weather, and being under the open sky |
 | `fullmoon`, `newmoon`, `moon == 4` | the real moon's phase, 0 new .. 4 full .. 7 |
 | `verso` | the party is on the back of the page |
 | `won` | the last `battle` was won |
@@ -148,6 +149,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `battle isolde_1 noflee nolose` | losing does not end the game; the script goes on with `won` 0 |
 | `battle isolde_1 noflee nolose alone corwin` | a duel: that hero fights by themselves (if they have joined; else the company does), and the foe is cut down to one fighter's measure |
 | `shop brf_general` | open a shop |
+| `cards tarry` | play Blot for gold against a `[gambler]` (`data/db/gamblers.db`) |
 | `inn 10` | offer a night's rest for that price (heals, saves, passes the night) |
 | `heal` | heal everyone, free |
 | `save` | write the save file |
@@ -191,6 +193,22 @@ the quest is at that stage; `quest brf_slate 100` completes it. Give rewards
 (`gold`, `give`, `xp`, `rep`) in the script next to the `quest id 100`.
 Every stage used in a script must be listed in the quest. **Every quest must be
 completable**: think through how the player reaches each stage.
+
+A main quest also has `past = ...`: what happened in it, in two or three short sentences, for
+the story so far.
+
+### Talks on the way
+
+```text
+[chat c05_brakka_law]
+where = road                # road (the Talk button), or inn (after a night's rest, or a camp)
+when = brakka_joined        # a condition; whoever speaks must be in the party as well
+script:
+  brakka: I'm writing a complaint about that last monster.
+```
+
+Heard once each, tried in the order of their ids (`data/script/chatter.ink`). At most three
+companions, two or three answers, short. Fish are `[fish id]` in `data/db/fish.db`.
 
 ### Scripts on their own
 

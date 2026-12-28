@@ -136,6 +136,7 @@ items = well_water draught sovereign_remedy antidote eyewash knife_4 bow_4 light
 
 [quest mq04]
 name = The City of Ten Thousand Scrolls
+past = In Zahirat Brother Sallow set fire to the Great Library. Saffi, the Calligarch's niece, opened the old tomb, and you won the Plume of Dawn.
 kind = main
 region = Qasreth
 level = 10

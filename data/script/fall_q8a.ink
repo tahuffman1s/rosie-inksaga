@@ -2,6 +2,7 @@
 
 [quest mq08]
 name = The Back of the Page
+past = You crossed to the Verso, the other side of the world. Osric was alive there. Mari led you to the Palimpsest Crown, but Vael took it.
 kind = main
 region = The Verso
 level = 30

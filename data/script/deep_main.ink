@@ -3,6 +3,7 @@
 
 [quest mq03]
 name = Ink Runs, Stone Stays
+past = Brakka led you into Gravenhold through the old mines. You faced the Wyrm in its forge and brought back the Plume of Stone.
 kind = main
 region = The Deepholds
 level = 10

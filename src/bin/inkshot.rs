@@ -8,6 +8,7 @@
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
+//! sky HOUR [WEATHER]      the time of day, and rain, snow or fog
 //! wait MS                 let the time go on, a look at a time
 //! shot FILE.pgm           write the picture
 //! dots FILE.pgm           write it as the panel shows it, in dots
@@ -51,10 +52,25 @@ fn main() {
             Some("go") => g.debug_go(w[1], w.get(2).copied().unwrap_or("A")),
             Some("fight") => g.debug_fight(&w[1..].iter().map(|s| s.to_string()).collect::<Vec<_>>()),
             Some("run") => g.debug_run(w[1]),
+            Some("sky") => {
+                use inksaga::game::sky::Weather;
+                g.forced = Some((n(1), match w.get(2).copied() { Some("rain") => Weather::Rain, Some("snow") => Weather::Snow, Some("fog") => Weather::Fog, _ => Weather::Clear }));
+            }
             Some("menu") => g.debug_menu(n(1) as usize),
             Some("join") => {
                 g.save.join(&db, w[1]);
             }
+            Some("hour") => g.now_unix += n(1) as i64 * 3600,
+            Some("save") => g.write_save(),
+            Some("put") => g.debug_put(n(1), n(2)),
+            Some("gold") => g.save.gold = n(1),
+            Some("beat") => {
+                g.save.beaten.insert(w[1].into(), n(2));
+            }
+            Some("cards") => g.debug_cards(w[1]),
+            Some("look") => g.debug_look_of(inksaga::game::look::Look { skin: n(1) as u8, face: n(2) as u8, eyes: n(3) as u8, extra: n(4) as u8, hair: n(5) as u8, tone: n(6) as u8, wear: n(7) as u8, cloth: n(8) as u8 }),
+            Some("maker") => g.debug_maker(),
+            Some("recap") => g.debug_recap(),
             Some("set") => g.save.set(w[1], n(2)),
             Some("give") => g.save.give(w[1], n(2).max(1)),
             Some("level") => {

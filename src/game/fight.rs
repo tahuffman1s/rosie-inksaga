@@ -1,16 +1,19 @@
 //! The battle screen: orders by tap, by list, or by a glyph drawn over the foe; then the
 //! round plays itself, one thing at a time.
 
-use super::stage::Act;
+use super::diorama::{self, Cam, Diorama, Light};
+use super::stage::{Act, Actor, On};
 use super::{Dirty, Game, Input, Mode, PANEL, VIEW};
 use crate::battle::{Action, Battle, Outcome, Step};
 use crate::db::{Db, Target};
 use crate::gfx::{self, rect, Blit};
 use crate::glyph;
 use crate::state::Save;
+use crate::world::Map;
 use rosie_app::rosie_platform::Rect;
 use rosie_app::rosie_ui::text::Align;
 use std::collections::VecDeque;
+use std::rc::Rc;
 
 #[derive(Clone, PartialEq)]
 enum Sub {
@@ -176,7 +179,7 @@ impl Fight {
 const FOOT: i32 = 448;
 const RANK: i32 = 522;
 
-/// Where a battle on this map is fought (`tools/art/scenes.py`).
+/// The country a battle is fought in, which decides what stands around it.
 fn scene_of(theme: &str, kind: &str, tile: char) -> &'static str {
     if kind == "world" {
         return match tile {
@@ -195,19 +198,173 @@ fn scene_of(theme: &str, kind: &str, tile: char) -> &'static str {
         "marsh" => "marsh",
         "snow" => "snow",
         "pale" => "pale",
-        "desert_city" | "dunes" => "desert",
+        "desert_city" => "town",
+        "dunes" => "desert",
         "ship" => "sea",
-        "cave" | "seacave" | "sewer" => "cave",
+        "cave" | "seacave" | "sewer" | "ice" => "cave",
         "mine" => "mine",
         "ruin" | "tomb" => "crypt",
-        "hall" | "keep" | "abbey" | "dvarrin" => "hall",
         "library" => "library",
         "house" | "tent" => "room",
         "forge" => "forge",
-        "ice" => "ice",
-        "asterane" | "colophon" => "asterane",
+        "hall" | "keep" | "abbey" | "dvarrin" | "asterane" | "colophon" => "hall",
         _ => "plains",
     }
+}
+
+/// Where the open ground of a battle begins on its map (tiles), and how large that map is.
+const AX: i32 = 13;
+const AY: i32 = 25;
+const AW: i32 = 43;
+const AH: i32 = 42;
+
+/// A stage for a battle, made of the tiles of the place it happens in: open ground before,
+/// and behind and beside it what one sees there.
+fn arena(from: &Map, tile: char, seed: u32) -> Map {
+    let scene = scene_of(&from.theme, &from.kind, tile);
+    let theme = match (scene, from.kind.as_str()) {
+        ("sea", _) => "port",
+        ("plains", _) => "village",
+        ("desert", "world") => "dunes",
+        ("marsh", "world") => "marsh",
+        ("snow", "world") => "snow",
+        ("pale", "world") => "pale",
+        _ => from.theme.as_str(),
+    };
+    let mut m = Map { id: "arena".into(), theme: theme.into(), kind: "arena".into(), verso: from.verso, w: AW, h: AH, tiles: vec!['.'; (AW * AH) as usize], ..Default::default() };
+    let roll = |x: i32, y: i32, n: u32| super::hash(x * 7 + seed as i32, y * 13 + (seed >> 9) as i32) % n;
+    for y in 0..AH {
+        for x in 0..AW {
+            // As seen from the open ground: `u` and `v` on the page.
+            let (u, v) = (x - AX, y - AY);
+            // How far outside the open ground it is, behind and beside.
+            let (back, side) = (4 - v, (1 - u).max(u - 15));
+            let wild = back.max(if v < 11 { side } else { 0 });
+            let r = roll(x, y, 100);
+            let ch = match scene {
+                "sea" => {
+                    if back > 0 || side > 1 {
+                        '~'
+                    } else if back == 0 || side == 1 {
+                        'f'
+                    } else {
+                        '='
+                    }
+                }
+                "town" | "harbour" => {
+                    // Two houses and a lane between them.
+                    let house = (0..=6).contains(&u) || (10..=16).contains(&u);
+                    let k = if u < 8 { u } else { u - 10 };
+                    match v {
+                        1 | 2 | 0 if house => 'r',
+                        3 if house => ['#', 'v', '#', '+', '#', 'v', '#'][k.clamp(0, 6) as usize],
+                        5 if u == 8 || u == -1 || u == 17 => 'l',
+                        _ if v < 0 && scene == "harbour" => '~',
+                        _ if (v < 0 || side > 1) && r < 70 => 't',
+                        _ if u == 8 && v < 6 => ':',
+                        _ if r < 6 => ',',
+                        _ => '.',
+                    }
+                }
+                "forest" => match wild {
+                    3.. => 't',
+                    1..=2 if r < 72 => 't',
+                    1..=2 => 'y',
+                    _ if r < 12 => '"',
+                    _ if r < 18 => ',',
+                    _ => '.',
+                },
+                "plains" => match wild {
+                    4.. if r < 42 => 't',
+                    2.. if r < 20 => 't',
+                    1.. if r < 30 => ['y', 'o', '"'][r as usize % 3],
+                    _ if r < 10 => '"',
+                    _ if r < 15 => ',',
+                    _ => '.',
+                },
+                "marsh" => match wild {
+                    2.. if r < 45 => '-',
+                    2.. if r < 70 => 't',
+                    1.. if r < 50 => '"',
+                    _ if r < 9 => '-',
+                    _ if r < 20 => '"',
+                    _ => '.',
+                },
+                "snow" | "pale" => match wild {
+                    2.. if r < if scene == "snow" { 58 } else { 24 } => 't',
+                    1.. if r < 14 => 'o',
+                    _ if r < 9 => ',',
+                    _ => '.',
+                },
+                "desert" => match wild {
+                    8.. if r < 40 => '^',
+                    2.. if r < 12 => 't',
+                    1.. if r < 24 => ['o', 'y'][r as usize % 2],
+                    _ if r < 8 => ',',
+                    _ => '.',
+                },
+                // Under a roof: a wall behind, open to us.
+                _ => {
+                    let front = v == 4;
+                    if v < 4 || side > 3 {
+                        if v == 3 && side <= 3 && scene != "cave" && scene != "mine" && scene != "crypt" && u.rem_euclid(5) == 3 { 'v' } else { '#' }
+                    } else {
+                        match scene {
+                            "library" if front => 'k',
+                            "library" if side >= 2 && v % 3 != 0 => 'k',
+                            "forge" if front && u % 6 == 2 => 'h',
+                            "forge" if side == 2 && v % 4 == 1 => 'n',
+                            "room" if front && u == 8 => 'h',
+                            "room" if front && (u < 4 || u > 13) => 'k',
+                            "room" if side == 2 && v % 3 == 0 => 'u',
+                            "hall" if (front && u % 4 == 1) || (side == 2 && v % 4 == 0) => '|',
+                            "hall" if front && u % 4 == 3 => 'l',
+                            "crypt" if front && u % 3 == 1 => 'g',
+                            "crypt" if side == 2 && v % 4 == 0 => '|',
+                            "mine" if side == 2 && v % 3 == 0 => '|',
+                            "mine" if front && u % 5 == 1 => 'u',
+                            "cave" | "mine" | "crypt" if (front || side >= 2) && r < 42 => ['o', 'z'][r as usize % 2],
+                            _ if r < 7 => ',',
+                            _ => '.',
+                        }
+                    }
+                }
+            };
+            m.set(x, y, ch);
+        }
+    }
+    m
+}
+
+/// The view of a battle: made once, when it begins (or the light changes).
+fn look(g: &mut Game) {
+    let tile = g.map.tile(g.save.x, g.save.y);
+    let key = format!("fight {} {} {} {:?}", g.map.id, g.save.steps, g.ambient(), g.weather());
+    if g.dio_key == key {
+        return;
+    }
+    let place = super::hash(g.save.x + g.map.id.len() as i32 * 31, g.save.y);
+    let mut sky = g.sky();
+    if g.map.dark > 0 {
+        sky.ambient = 0.3;
+        sky.lights = vec![Light { u: 8.5, v: 10.5, r: 13.0, front: false }];
+    } else if sky.ambient < 1.0 {
+        // The lamp the party carries, and what lamps stand there.
+        sky.ambient = sky.ambient.max(0.45);
+        sky.lights = vec![Light { u: 8.5, v: 12.0, r: 9.0, front: false }];
+        sky.lights.extend([-1.0, 8.0, 17.0].map(|u| Light { u: u + 0.5, v: 5.8, r: 3.0, front: false }));
+    }
+    let arena = arena(&g.map, tile, place);
+    let (map, page) = (std::mem::replace(&mut g.map, arena), std::mem::replace(&mut g.page, (-99, -99)));
+    sky.open = !g.indoors() && g.map.dark == 0;
+    if g.indoors() {
+        sky.fog = 0;
+    }
+    let d = Diorama::render(Cam::battle(), AX, AY, &sky, |x, y| g.cell(x, y));
+    g.map = map;
+    g.page = page;
+    g.stage.dio = Rc::new(d);
+    g.dio_key = key;
 }
 
 /// Where the heroes stand: x of each, 64 dots wide.
@@ -230,6 +387,12 @@ fn finish(g: &mut Game, f: &mut Fight) {
         }
     }
     for foe in &f.b.foes {
+        if f.b.outcome == Outcome::Won {
+            *g.save.beaten.entry(foe.id.clone()).or_insert(0) += 1;
+            if g.db.monsters.get(&foe.id).is_some_and(|m| m.boss) {
+                g.save.tell(format!("You beat {}.", foe.name));
+            }
+        }
         if foe.scanned {
             g.save.seen.insert(format!("scan.{}", foe.id));
         }
@@ -521,18 +684,28 @@ fn draw_glyph(g: &mut Game, name: &str, x: i32, y: i32, size: i32) {
     }
 }
 
+/// Someone on the ground of the battle, with their shadow.
+fn stand(g: &mut Game, name: &str, r: Rect, scale: i32, how: Blit, act: Act) {
+    let Some(spr) = g.sprites.get(name).cloned() else { return };
+    let on = On::Upright { size: (r.w as i32, r.h as i32), depth: u16::MAX, ghost: false, shadow: true };
+    g.stage.cast.push(Actor { how, on, ..Actor::new(spr, r.x, r.y, scale, act, VIEW) });
+}
+
 pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let db = g.db.clone();
     g.paint_status();
-    // The field: far things above, the ground below.
-    g.canvas.fill_rect(VIEW, 255);
-    let scene = scene_of(&g.map.theme, &g.map.kind, g.map.tile(g.save.x, g.save.y));
-    if let Some(s) = g.sprites.get(&format!("scene.{scene}")).cloned() {
-        gfx::blit(&mut g.canvas, &s, VIEW.x, VIEW.y, 6, Blit::default());
+    // The ground of the place, running away from us.
+    look(g);
+    let dio = g.stage.dio.clone();
+    for y in 0..diorama::VH {
+        let (from, to) = ((y * diorama::VW) as usize, ((VIEW.y + y) * super::W + VIEW.x) as usize);
+        g.canvas.pixels[to..to + diorama::VW as usize].copy_from_slice(&dio.px[from..from + diorama::VW as usize]);
     }
     if g.map.verso {
-        g.canvas.invert_rect(rect(VIEW.x, VIEW.y, VIEW.w as i32, 312));
+        g.canvas.invert_rect(VIEW);
     }
+    // Who fights is seen a little better than the ground.
+    let dim = if g.map.dark > 0 { 20 } else { ((1.0 - g.ambient()) * 70.0) as u8 };
     let rects = f.foe_rects(g);
     for (i, r) in rects.iter().enumerate() {
         let foe = &f.b.foes[i];
@@ -540,13 +713,11 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
             continue;
         }
         let scale = (r.w as i32 / g.sprites.get(&foe.sprite).map_or(32, |s| s.w.max(s.h))).max(1);
-        // A shadow to stand on.
-        g.canvas.fill_rect(rect(r.x + 8, r.y + r.h as i32 - 6, r.w as i32 - 16, 8), 170);
         let pale = foe.sprite.contains("ghost") || foe.id.starts_with("faded");
         let struck = matches!(f.mark, Some((false, m, Some(a))) if m == i && a > 0);
         let strikes = if matches!(f.phase, Phase::Playing) && f.by == Some((false, i)) { f.since } else { 0 };
         let act = Act::Fighter { phase: i as u64 * 370, hurt: if struck { f.since } else { 0 }, strikes, up: false };
-        g.act(&foe.sprite, r.x, r.y, scale, Blit { pale, ..Default::default() }, act, VIEW);
+        stand(g, &foe.sprite, *r, scale, Blit { pale, dim, ..Default::default() }, act);
         let label = rect(r.x - 30, r.y + r.h as i32 + 6, r.w as i32 + 60, 24);
         let lw = g.text.width(&foe.name, &gfx::SMALL) as i32 + 16;
         gfx::plate(&mut g.canvas, rect(r.x + (r.w as i32 - lw) / 2, label.y - 1, lw, 24), 255, 0);
@@ -571,11 +742,10 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         let (x, y) = (rank_x(f.b.heroes.len(), i), VIEW.y + RANK);
         let sprite = db.heroes.get(&h.id).map_or("char.wren".to_string(), |d| d.sprite.clone());
         let fallen = f.shown_h[i] <= 0;
-        g.canvas.fill_rect(rect(x + 6, y + 60, 52, 6), 102);
         let hit = matches!(f.mark, Some((true, m, Some(a))) if m == i && a > 0);
         let playing = matches!(f.phase, Phase::Playing);
         let act = if fallen { Act::Still } else { Act::Fighter { phase: 200 + i as u64 * 310, hurt: if hit && playing { f.since } else { 0 }, strikes: if playing && f.by == Some((true, i)) { f.since } else { 0 }, up: true } };
-        g.act(&format!("{sprite}.u"), x, y, 4, Blit { pale: fallen, ..Default::default() }, act, VIEW);
+        stand(g, &format!("{sprite}.u"), rect(x, y, 64, 64), 4, Blit { pale: fallen, dim, ..Default::default() }, act);
         if matches!(f.phase, Phase::Orders) && i == f.cur {
             g.icon("icon.arrow.d", x + 16, y - 36, 2, Act::Bob { phase: 0, every: 420 });
         }
@@ -585,6 +755,8 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
             }
         }
     }
+    // (Not over what is written below.)
+    g.cast_weather(rect(VIEW.x, VIEW.y, VIEW.w as i32, VIEW.h as i32 - 118));
     // The blow, the flame, the frost, over whoever it fell on.
     if let (Phase::Playing, Some((hero, i, _))) = (&f.phase, f.mark) {
         let name = match f.fx.as_str() {
@@ -601,7 +773,7 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         }
     }
     // What is happening.
-    let mr = rect(VIEW.x + 8, VIEW.y + VIEW.h as i32 - 118, VIEW.w as i32 - 16, 110);
+    let mr = rect(VIEW.x, VIEW.y + VIEW.h as i32 - 116, VIEW.w as i32, 116);
     gfx::window(&mut g.canvas, mr);
     let hero = &f.b.heroes[f.cur.min(f.b.heroes.len().saturating_sub(1))];
     let msg = match (&f.phase, &f.sub) {

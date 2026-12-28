@@ -200,6 +200,9 @@ script:
   choice
     "A bed."
       inn 10
+    "Does anyone play cards?"
+      tmr_innkeeper: Yusuf plays Blot while his camels rest. He likes high bets.
+      cards yusuf
     "What are people talking about?"
       if q.mq04 < 30
         tmr_innkeeper: Zahirat. The Library's books have some kind of sickness, and the Calligarch has a new physician. He's as pale as a candle. The caravan men say even their mules were afraid of him.

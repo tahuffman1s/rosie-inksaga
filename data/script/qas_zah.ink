@@ -561,6 +561,9 @@ script:
   choice
     "A room."
       inn 15
+    "Does anyone play cards?"
+      zah_innkeeper: Yusuf the caravan master is here. He always wants a game of Blot.
+      cards yusuf
     "What do people say?"
       if q.mq04 < 30
         zah_innkeeper: They say the Library is sick, and the physician wants to burn part of it. They say the Calligarch hasn't laughed since her niece went north. And they say Khalid will never be beaten.

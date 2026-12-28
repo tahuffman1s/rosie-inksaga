@@ -259,6 +259,9 @@ script:
   choice
     "A room."
       inn 25
+    "Does anyone play cards?"
+      psb_innkeeper: Tarry Bess plays Blot at the back table. Watch her left hand.
+      cards tarry
     "What's the news on the quay?"
       if plume_tides
         psb_innkeeper: You are! I've had three captains in here saying they were on the deck of the Debt when it burned. I don't believe any of them.

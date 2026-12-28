@@ -2,7 +2,7 @@
 //! the map, and the settings. And the shops.
 
 use super::stage::Act;
-use super::{glyph_word, map, Dirty, Game, Input, Mode, H, W};
+use super::{book, glyph_word, map, Dirty, Game, Input, Mode, H, W};
 use crate::db::{Shop, STATS};
 use crate::gfx::{self, rect, Blit};
 use crate::world::Map;
@@ -30,7 +30,7 @@ enum View {
 pub(crate) struct Menu {
     tab: Tab,
     hero: usize,
-    page: usize,
+    pub(super) page: usize,
     view: View,
     note: String,
     /// The map of the world, once it was looked at; and whether it is looked at now, and
@@ -39,11 +39,14 @@ pub(crate) struct Menu {
     pub(super) wide: Option<bool>,
     /// Which of [`KINDS`] of items is shown.
     kind: usize,
+    /// Which of [`book::PAGES`] is open, and which monster in it.
+    pub(super) sub: usize,
+    pub(super) monster: Option<String>,
 }
 
 impl Menu {
     pub fn at(tab: Tab) -> Menu {
-        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None, kind: 0 }
+        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None, kind: 0, sub: 0, monster: None }
     }
 }
 
@@ -51,8 +54,8 @@ const ROWS: usize = 9;
 const LIST_Y: i32 = 146;
 const ROW_H: i32 = 100;
 /// Quests need the room: fewer to a page, all of their text.
-const QUESTS: usize = 6;
-const QUEST_H: i32 = 150;
+const QUESTS: usize = 5;
+const QUEST_H: i32 = 164;
 
 fn row_rect(k: usize) -> Rect {
     rect(36, LIST_Y + k as i32 * ROW_H, W - 72, ROW_H - 8)
@@ -167,6 +170,7 @@ fn use_item(g: &mut Game, item: &str, hero: usize) -> Result<String, String> {
         g.save.heal_all(&db);
         g.save.give(item, -1);
         g.write_save();
+        g.camped = true;
         return Ok("Everyone is healed. Game saved.".into());
     }
     let h = g.save.heroes.get_mut(hero).ok_or("Nobody.")?;
@@ -223,6 +227,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             if m.view != View::Main {
                 m.view = View::Main;
                 m.page = 0;
+            } else if input == Input::Back && m.monster.take().is_some() {
             } else {
                 close = true;
             }
@@ -231,6 +236,8 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.tab = [Tab::Party, Tab::Items, Tab::Journal, Tab::Map, Tab::System][(id - 400) as usize];
             m.view = View::Main;
             m.page = 0;
+            m.sub = 0;
+            m.monster = None;
             m.note.clear();
             g.touch(Dirty::Screen);
         }
@@ -261,6 +268,11 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.view = View::Spells;
             m.page = 0;
         }
+        (_, Some(426)) => {
+            g.mode = Mode::Maker(Box::new(super::look::Maker::new(g, false)));
+            g.touch(Dirty::Screen);
+            return;
+        }
         (_, Some(425)) => {
             // Walks with the company, or waits.
             if let Some(h) = g.save.heroes.get(m.hero) {
@@ -289,6 +301,33 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                     g.save.give(&o, 1);
                 }
                 m.view = View::Main;
+            }
+        }
+        (_, Some(483)) => m.monster = None,
+        (_, Some(id)) if (484..488).contains(&id) => {
+            m.sub = (id - 484) as usize;
+            m.page = 0;
+            m.monster = None;
+            m.note.clear();
+        }
+        (_, Some(id)) if (470..480).contains(&id) && m.tab == Tab::Journal => {
+            let k = (id - 470) as usize;
+            if m.sub == 1 {
+                m.monster = book::met(g).get(m.page * book::rows() + k).cloned();
+            } else if let Some((q, stage)) = journal(g).get(m.page * QUESTS + k) {
+                // The arrow follows this one; tapped again, the main quest.
+                let main = db.quests.get(q).is_none_or(|q| q.kind == "main");
+                g.save.follow = if main || g.save.follow == *q || *stage >= 100 { String::new() } else { q.clone() };
+                g.save.settings.guide |= *stage < 100;
+                m.note = if *stage >= 100 {
+                    String::new()
+                } else if g.save.follow.is_empty() {
+                    "The arrow follows the main quest.".into()
+                } else if g.lead().is_none() {
+                    "Following. Nobody knows the way from here: look for clues.".into()
+                } else {
+                    "The arrow now follows this quest.".into()
+                };
             }
         }
         (_, Some(id)) if id == 480 || id == 481 => m.wide = Some(id == 481),
@@ -379,6 +418,8 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         (_, Some(507)) => g.save.settings.foes = (g.save.settings.foes + 1) % 3,
         (_, Some(508)) => g.save.settings.clock24 = !g.save.settings.clock24,
         (_, Some(509)) => g.save.settings.guide = !g.save.settings.guide,
+        (_, Some(510)) => g.save.settings.nights = !g.save.settings.nights,
+        (_, Some(511)) => g.save.settings.weather = !g.save.settings.weather,
         (_, Some(506)) => g.save.settings.motion = !g.save.settings.motion,
         (_, Some(503)) => g.save.settings.living_lamp = !g.save.settings.living_lamp,
         (_, Some(504)) => g.save.settings.auto_text = !g.save.settings.auto_text,
@@ -405,6 +446,13 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     }
 }
 
+/// The quests begun, as the journal lists them: the open ones first, the main one at the top.
+fn journal(g: &Game) -> Vec<(String, i32)> {
+    let mut qs: Vec<(&crate::db::Quest, i32)> = g.db.quests.values().map(|q| (q, g.save.var(&format!("q.{}", q.id)))).filter(|(_, s)| *s > 0).collect();
+    qs.sort_by_key(|(q, s)| (*s >= 100, q.kind != "main", q.name.clone()));
+    qs.into_iter().map(|(q, s)| (q.id.clone(), s)).collect()
+}
+
 fn frame(g: &mut Game, tab: Tab) {
     g.page_edge_of(3);
     for (i, (label, icon, t)) in [("Party", "icon.shield", Tab::Party), ("Items", "icon.bag", Tab::Items), ("Quests", "icon.quest", Tab::Journal), ("Map", "icon.map", Tab::Map), ("Options", "icon.gear", Tab::System)].into_iter().enumerate() {
@@ -414,7 +462,7 @@ fn frame(g: &mut Game, tab: Tab) {
     g.icon_button(rect(W - 246, H - 128, 196, 76), Some("icon.x"), "Close", 405, false, false);
 }
 
-fn pager(g: &mut Game, page: usize, pages: usize) {
+pub(super) fn pager(g: &mut Game, page: usize, pages: usize) {
     if pages <= 1 {
         return;
     }
@@ -443,11 +491,12 @@ fn row_in(g: &mut Game, r: Rect, id: u32, row: &Row, lines: usize) {
         g.sprite(row.icon, r.x + 7, r.y + (r.h as i32 - 51) / 2, 3, Blit::default());
     }
     // Nothing under it: in the middle.
-    let ty = if row.sub.is_empty() { r.y + (r.h as i32 - 30) / 2 } else { r.y + 7 };
+    let low = r.h < 70;
+    let ty = if row.sub.is_empty() { r.y + (r.h as i32 - 30) / 2 } else if low { r.y + 4 } else { r.y + 7 };
     let rw = g.text.width(row.right, &gfx::UI) as i32 + 8;
     gfx::text_in(&mut g.canvas, &mut g.text, row.title, &gfx::UI_B, rect(x, ty, r.w as i32 - 90 - rw, 30), Align::Left, Some(1));
     gfx::text_in(&mut g.canvas, &mut g.text, row.right, &gfx::UI, rect(r.x + r.w as i32 - rw - 14, ty, rw, 30), Align::Right, Some(1));
-    gfx::text_in(&mut g.canvas, &mut g.text, row.sub, &gfx::SMALL, rect(x, r.y + 37, r.w as i32 - 86, lines as i32 * 24), Align::Left, Some(lines));
+    gfx::text_in(&mut g.canvas, &mut g.text, row.sub, &gfx::SMALL, rect(x, r.y + if low { 32 } else { 37 }, r.w as i32 - 86, lines as i32 * 24), Align::Left, Some(lines));
     g.hit(r, id);
 }
 
@@ -527,11 +576,13 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 let sub = if stats.is_empty() { label.to_string() } else { format!("{label}  {stats}") };
                 row_in(g, r, 420 + i as u32, &Row { icon, title: what, right: "", sub: &sub, on: false }, 1);
             }
-            // The leader always walks with the party: nothing to choose.
+            // The leader always walks with the party.
             let leads = h.id == "wren";
-            g.icon_button(rect(36, y + 330, if leads { 753 } else { 373 }, 72), Some("icon.quill"), "Spells and skills", 424, false, false);
+            g.icon_button(rect(36, y + 330, 373, 72), Some("icon.quill"), "Spells and skills", 424, false, false);
             let walks = g.save.party.contains(&h.id);
-            if !leads {
+            if leads {
+                g.icon_button(rect(416, y + 330, 373, 72), Some("icon.eye"), "Change look", 426, false, false);
+            } else {
                 g.icon_button(rect(416, y + 330, 373, 72), Some("icon.boot"), if walks { "Move to reserve" } else { "Add to party" }, 425, false, false);
             }
             if heroes.len() <= 5 {
@@ -601,11 +652,21 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             pager(g, page, pages);
         }
         (Tab::Journal, _) => {
-            let mut qs: Vec<(&crate::db::Quest, i32)> = db.quests.values().map(|q| (q, g.save.var(&format!("q.{}", q.id)))).filter(|(_, s)| *s > 0).collect();
-            qs.sort_by_key(|(q, s)| (*s >= 100, q.kind != "main", q.name.clone()));
+            for (i, (label, icon)) in book::PAGES.into_iter().enumerate() {
+                g.icon_button(rect(41 + i as i32 * 188, 142, 180, 58), Some(icon), label, 484 + i as u32, i == m.sub, false);
+            }
+            match m.sub {
+                1 => return book::paint_monsters(g, m),
+                2 => return book::paint_fish(g, m),
+                3 => return book::paint_story(g, 224, H - 150),
+                _ => {}
+            }
+            let qs = journal(g);
             let pages = qs.len().div_ceil(QUESTS).max(1);
             let page = m.page.min(pages - 1);
+            let follow = g.followed().map(|(q, _)| q);
             for (k, (q, stage)) in qs.iter().skip(page * QUESTS).take(QUESTS).enumerate() {
+                let Some(q) = db.quests.get(q) else { continue };
                 let done = *stage >= 100;
                 let text = if done { "Complete.".to_string() } else { q.stages.iter().rev().find(|(n, _)| n <= stage).map_or(String::new(), |(_, t)| t.clone()) };
                 let kind = match q.kind.as_str() {
@@ -616,11 +677,18 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                     _ => q.region.as_str(),
                 };
                 let icon = if done { "icon.quest.done" } else if q.kind == "main" { "icon.crown" } else { "icon.quest" };
-                row_in(g, rect(36, LIST_Y + k as i32 * QUEST_H, W - 72, QUEST_H - 8), 470 + k as u32, &Row { icon, title: &q.name, right: kind, sub: &text, on: q.kind == "main" && !done }, 4);
+                let r = rect(36, 212 + k as i32 * QUEST_H, W - 72, QUEST_H - 8);
+                let on = g.save.settings.guide && follow.as_ref() == Some(&q.id);
+                row_in(g, r, 470 + k as u32, &Row { icon, title: &q.name, right: kind, sub: &text, on }, 4);
+                if on {
+                    g.icon("icon.star", r.x + 14, r.y + r.h as i32 - 48, 2, Act::Bob { phase: 0, every: 700 });
+                }
             }
             if qs.is_empty() {
-                gfx::text_in(&mut g.canvas, &mut g.text, "No quests yet.", &gfx::STORY_I, rect(50, 180, W - 100, 40), Align::Left, Some(1));
+                gfx::text_in(&mut g.canvas, &mut g.text, "No quests yet.", &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
             }
+            let hint = if m.note.is_empty() && !qs.is_empty() { "Tap a quest to follow it with the arrow." } else { m.note.as_str() };
+            gfx::text_in(&mut g.canvas, &mut g.text, hint, &gfx::SMALL, rect(322, H - 126, 250, 74), Align::Left, Some(3));
             pager(g, page, pages);
         }
         (Tab::Map, _) => map::paint(g, m),
@@ -633,20 +701,22 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 (506, "icon.eye", "Animation", yes(s.motion), "People, water, grass and faces move. Off saves battery."),
                 (504, "icon.sword", "Auto battle text", yes(s.auto_text), "Off: tap for each line."),
                 (507, "icon.skull", "Difficulty", ["Easy", "Normal", "Hard"][s.foes.clamp(0, 2) as usize], "How strong monsters are. Change it at any time."),
-                (509, "icon.star", "Quest arrow", yes(s.guide), "Shows where the main quest goes next."),
+                (509, "icon.star", "Quest arrow", yes(s.guide), "Shows where to go next. Choose a quest under Quests."),
+                (510, "icon.moon.2", "Day and night", yes(s.nights), "It gets dark outside in the evening."),
+                (511, "icon.eye", "Weather", yes(s.weather), "Rain, snow and fog."),
                 (508, "icon.sun", "Clock", if s.clock24 { "24 hours" } else { "AM / PM" }, ""),
                 (503, "icon.lamp", "Dim light in caves", yes(s.living_lamp), "The front light follows the game."),
                 (502, "icon.page", "Flip reader on the Verso", yes(s.turn_reader), "Play upside down on the other side of the world."),
                 (505, "icon.x", "Save and quit to title", "", ""),
             ];
             for (k, (id, icon, label, value, sub)) in rows.iter().enumerate() {
-                let r = rect(60, 148 + k as i32 * 76, W - 120, 72);
+                let r = rect(60, 142 + k as i32 * 66, W - 120, 64);
                 row_in(g, r, *id, &Row { icon, title: label, right: value, sub, on: false }, 1);
             }
             let t = g.save.play_s;
-            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 916, W - 120, 30), Align::Center, Some(1));
-            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. Draw a glyph over it to cast; bigger glyphs cast stronger spells. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 950, W - 140, 70), Align::Center, None);
-            note(g, 1020);
+            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 938, W - 120, 30), Align::Center, Some(1));
+            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. Draw a glyph over it to cast; bigger glyphs cast stronger spells. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 968, W - 140, 60), Align::Center, None);
+            note(g, 1032);
         }
     }
 }

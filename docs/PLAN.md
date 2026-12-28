@@ -42,6 +42,11 @@ src/game/stage.rs  what moves in the picture, and how
 src/game/diorama.rs the map in perspective: ground, walls, roofs, furniture, light, haze
 src/game/turn.rs   every tile seen from its four sides
 src/game/map.rs    the maps in the menu
+src/game/sky.rs    the time of day, lamp light and the weather
+src/game/book.rs   the books under Quests: monsters, fish, the story so far
+src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
+src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
+src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
 src/panel.rs    the picture on its way to the panel, as Tusche's dots
 src/main.rs     the RosieApp that feeds the game from the device
@@ -75,14 +80,27 @@ icons that want a look bob; words stand still. After 90 seconds without a touch
 everything stands still, so that the panel may rest.
 
 People have three sides (`char.<id>.d` `.u` `.l`): the side and the back are made in
-`tools/art/chars.py` from the recipe of the front. Battles are fought before a scene
-(`tools/art/scenes.py`, chosen by `scene_of` in `src/game/fight.rs`), the party in front with
-their backs to us; whoever strikes lunges.
+`tools/art/chars.py` from the recipe of the front. Battles are fought in the place itself: `arena`
+in `src/game/fight.rs` lays out a small map of the theme's tiles, seen from lower down
+(`Cam::battle`), the party in front with their backs to us; whoever strikes lunges.
 
 The quest arrow (`src/guide.rs`) needs nothing from the content: whichever person, trigger
 or rubbing has a script that sets the main quest's next stage is where to go, and the shortest
 way there leads through doors, stairs, places and scripted warps. A test checks that every
 stage of every main quest has such a next step.
+
+**Day, night, weather** (`src/game/sky.rs`) are worked out from the clock and never saved:
+the light of a page steps down from 6 in the evening, lamps and windows glow, and the page is
+drawn again only when the hour or the weather changes. The weather is the same for three
+hours; each country has its own odds. What falls is a handful of actors that move a few
+times a second, because many moving dots leave shadows; fog is only haze and does not move.
+Nothing in the first day of the tale (`mq00`) follows the clock.
+
+**Following a quest**: `Save::follow` names the quest the arrow and the map's star lead to;
+empty is the main one. **New Game Plus** (`Save::begin_again`) keeps levels, spells, gear,
+gold and the books, and leaves key items and the story behind; companions wait in
+`old_friends` until they join again. **Last time...** is shown when a save is opened that
+has lain for three hours: the `past =` of each finished chapter, `Save::log`, and what is next.
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

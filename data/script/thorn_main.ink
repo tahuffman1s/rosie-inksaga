@@ -2,6 +2,7 @@
 
 [quest mq02]
 name = What the Leaves Remember
+past = In the Thornwald you met Elowen. You stopped Mother Lacuna, who was taking people's memories, and won the Plume of Leaf.
 kind = main
 region = The Thornwald
 level = 10

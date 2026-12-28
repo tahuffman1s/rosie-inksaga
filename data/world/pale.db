@@ -248,6 +248,7 @@ group = 2 white_knight white_knight proof_reader last_line
 
 [quest mq09]
 name = Lastlight
+past = At Lastlight your friends came together to stand against the white. In the Ashen Monastery you learned who made you.
 kind = main
 region = The Pale
 level = 38
@@ -261,6 +262,7 @@ stage 70 = Go to the Frozen Sentence, a glacier north-east of the monastery. The
 stage 90 = The White Thing is dead and the way to Colophon is open. Go back to Lastlight. Your friends are at the camp-fire west of the south gate, for one last night before the mountain.
 [quest mq10]
 name = Colophon
+past = You climbed Mount Colophon and faced Vael on the Last Page.
 kind = main
 region = Mount Colophon
 level = 45

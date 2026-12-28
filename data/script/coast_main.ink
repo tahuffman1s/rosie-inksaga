@@ -2,6 +2,7 @@
 
 [quest mq05]
 name = The Blotted Flag
+past = On the coast Nib joined you, and you got a ship. You won the Plume of Tides from the Admiral while her fleet burned.
 kind = main
 region = Tidewrit Coast
 level = 18

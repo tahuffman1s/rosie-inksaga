@@ -2,6 +2,7 @@
 
 [quest mq00]
 name = The Blank Morning
+past = In Hollowmere the well turned white, and Tobin Reed vanished. Only you remembered him. That night the Redactors took Osric, who raised you.
 kind = main
 region = Tamsin Vale
 level = 1

@@ -1,9 +1,16 @@
 //! The game: it takes what the player does and paints a picture. It knows nothing of the
 //! device, so the panel, the simulator and the tests all drive the same thing.
 
+pub mod blot;
+mod book;
 pub mod diorama;
+mod fish;
+pub mod look;
 pub mod turn;
+#[cfg(test)]
+mod tests;
 mod fight;
+pub mod sky;
 mod map;
 mod menu;
 pub mod stage;
@@ -14,7 +21,7 @@ use crate::script::{Block, Stmt, Vars, Vm};
 use crate::state::{moon_phase, Save};
 use crate::world::{self, Ent, Map, PAGE_H, PAGE_W};
 use rosie_app::rosie_platform::Rect;
-use diorama::{Cam, Cell, Diorama, Light, Prop, Run, Shape, Stands, Trim};
+use diorama::{Cam, Cell, Diorama, Prop, Run, Shape, Stands, Trim};
 use turn::Way;
 use stage::{Act, Actor, On, Stage};
 use rosie_app::rosie_ui::canvas::Canvas;
@@ -64,19 +71,27 @@ pub(crate) enum Mode {
     Menu(Box<menu::Menu>),
     Shop(Box<menu::ShopUi>),
     Inn { price: i32 },
+    Blot(Box<blot::Blot>),
+    Fish(Box<fish::Fishing>),
+    /// What happened before, when a save is opened.
+    Recap,
     Card { a: String, b: String },
     Thin { map: String, to: String },
-    Namer { hero: String, name: String },
+    Namer { hero: String, name: String, maker: Option<Box<look::Maker>> },
+    Maker(Box<look::Maker>),
     GameOver,
     Ending { n: i32, page: usize },
     /// The three saves: to go on with one, or (`new`) to begin where one is. `ask`: the
     /// one that would be lost, tapped once.
-    Slots { new: bool, ask: Option<usize> },
+    /// `plus`: to begin again with what was won in a finished one.
+    Slots { new: bool, plus: bool, ask: Option<usize> },
 }
 
 pub struct Game {
     pub db: Rc<Db>,
     pub sprites: Rc<Sprites>,
+    /// The sprites as they are drawn, without the leader's own look.
+    plain: Rc<Sprites>,
     pub save: Save,
     pub canvas: Canvas,
     pub text: Text,
@@ -142,6 +157,12 @@ pub struct Game {
     pub blind: bool,
     /// What the diorama that is kept shows.
     dio_key: String,
+    /// For pictures and tests: this hour and this weather.
+    pub forced: Option<(i32, sky::Weather)>,
+    /// The party has pitched a tent: time to talk.
+    pub(crate) camped: bool,
+    /// The buttons at the corner of the view, as they were painted.
+    corner: (bool, bool),
 }
 
 /// Where the main quest goes on.
@@ -164,6 +185,8 @@ pub(crate) struct Env<'a> {
     pub unix: i64,
     pub offset: i32,
     pub verso: bool,
+    pub weather: sky::Weather,
+    pub outdoors: bool,
     pub battery: Option<u8>,
     pub rand: &'a std::cell::Cell<u64>,
 }
@@ -195,6 +218,10 @@ impl Vars for Env<'_> {
             "night" => !(6..20).contains(&hour) as i32,
             "day" => (6..20).contains(&hour) as i32,
             "verso" => self.verso as i32,
+            "rain" => (self.weather == sky::Weather::Rain) as i32,
+            "snowing" => (self.weather == sky::Weather::Snow) as i32,
+            "foggy" => (self.weather == sky::Weather::Fog) as i32,
+            "outdoors" => self.outdoors as i32,
             "battery" => self.battery.map_or(100, |b| b as i32),
             "party_size" => self.save.party.len() as i32,
             "steps" => self.save.steps as i32,
@@ -246,6 +273,21 @@ fn tall(ch: char) -> Option<f32> {
         'y' | 'o' | 's' | 'b' | 'c' | 'm' | 'u' | 'x' | 'p' | 'j' | 'g' | 'f' | 'n' | 'z' | 'q' => 1.0,
         _ => return None,
     })
+}
+
+/// A window with light behind it: its panes are white.
+fn lit_window(s: &Sprite) -> Rc<Sprite> {
+    let mut out = s.clone();
+    let bars = |i: usize| matches!(s.px[i], 7..=9 | 12);
+    let barred = (4 * s.w as usize..11 * s.w as usize).any(|i| (5..11).contains(&(i as i32 % s.w)) && bars(i));
+    for (i, p) in out.px.iter_mut().enumerate() {
+        let (x, y) = (i as i32 % s.w, i as i32 / s.w);
+        // What is within the frame and is not a bar of it.
+        if (4..=11).contains(&x) && (4..=10).contains(&y) && *p != gfx::CLEAR {
+            *p = if bars(i) || (!barred && (x == 8 || y == 7)) { 6 } else { 15 };
+        }
+    }
+    Rc::new(out)
 }
 
 /// A sprite that was drawn with its ground: without it.
@@ -349,6 +391,7 @@ impl Game {
     pub fn new(db: Rc<Db>, sprites: Rc<Sprites>, save_dir: Option<PathBuf>) -> Game {
         let mut g = Game {
             db,
+            plain: sprites.clone(),
             sprites,
             save: Save::default(),
             canvas: Canvas::new(W as u32, H as u32),
@@ -393,15 +436,21 @@ impl Game {
             lead: None,
             blind: false,
             dio_key: String::new(),
+            forced: None,
+            camped: false,
+            corner: (false, false),
         };
         g.guide = Rc::new(crate::guide::Guide::new(&g.db));
         g.slot = g.last_slot().unwrap_or(0);
+        // The title shows them as they were last.
+        g.save.look = g.read_slot(g.slot).and_then(|s| s.look);
+        g.dress();
         g.paint();
         g
     }
 
     pub(crate) fn env(&self) -> Env<'_> {
-        Env { save: &self.save, unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand }
+        Env { save: &self.save, weather: self.weather(), outdoors: self.outdoors(), unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand }
     }
 
     pub(crate) fn touch(&mut self, d: Dirty) {
@@ -418,7 +467,7 @@ impl Game {
     }
     /// Is a walk in progress, or a battle playing itself: does the game want time?
     pub fn wants_tick(&self) -> bool {
-        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save)) || self.toast.is_some()
+        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save)) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || self.toast.is_some()
     }
     /// How long a step, or a beat of a battle, takes (ms).
     pub fn beat_ms(&self) -> u64 {
@@ -467,9 +516,12 @@ impl Game {
             Mode::Menu(_) => "menu",
             Mode::Shop(_) => "shop",
             Mode::Inn { .. } => "inn",
+            Mode::Blot(_) => "blot",
+            Mode::Fish(_) => "fish",
+            Mode::Recap => "recap",
             Mode::Card { .. } => "card",
             Mode::Thin { .. } => "thin",
-            Mode::Namer { .. } => "namer",
+            Mode::Namer { .. } | Mode::Maker(_) => "namer",
             Mode::GameOver => "gameover",
             Mode::Ending { .. } => "ending",
             Mode::Slots { .. } => "slots",
@@ -515,6 +567,7 @@ impl Game {
         if matches!(self.mode, Mode::Title | Mode::GameOver) || self.save.map.is_empty() {
             return;
         }
+        self.save.saved_at = self.now_unix;
         if let Some(p) = self.save_path() {
             let tmp = p.with_extension("tmp");
             if let Some(dir) = p.parent() {
@@ -530,6 +583,7 @@ impl Game {
     pub fn load_save(&mut self) -> bool {
         let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
+        self.dress();
         self.vm = None;
         self.pending.clear();
         self.notes.clear();
@@ -539,13 +593,31 @@ impl Game {
         self.save.x = x;
         self.save.y = y;
         self.page = (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H));
-        self.mode = Mode::Field;
+        // After three hours one may have forgotten.
+        let begun = self.save.var("q.mq00") > 0;
+        self.mode = if begun && self.now_unix - self.save.saved_at > 3 * 3600 { Mode::Recap } else { Mode::Field };
         self.touch(Dirty::Full);
         true
     }
 
+    /// New Game Plus: from the beginning, with what was won in the game of this slot.
+    pub fn new_game_plus(&mut self) {
+        if let Some(old) = self.read_slot(self.slot) {
+            let s = old.begin_again(&self.db);
+            self.begin(s);
+        }
+    }
+
     pub fn new_game(&mut self) {
-        self.save = Save { kind: crate::state::SAVE_KIND, ..Save::default() };
+        self.begin(Save { kind: crate::state::SAVE_KIND, ..Save::default() });
+    }
+
+    fn begin(&mut self, save: Save) {
+        self.save = save;
+        self.dress();
+        self.vm = None;
+        self.pending.clear();
+        self.notes.clear();
         self.save.rng = (self.now_unix as u64) | 1;
         self.rand.set(self.save.rng.wrapping_mul(31) | 1);
         let db = self.db.clone();
@@ -604,7 +676,9 @@ impl Game {
         self.mark_page();
         // A place that is entered is found.
         if let Some(p) = db.places.values().find(|p| p.map == self.map.id) {
-            self.save.found.insert(p.id.clone());
+            if self.save.found.insert(p.id.clone()) {
+                self.save.tell(format!("You came to {} for the first time.", p.name));
+            }
         }
         self.touch(Dirty::Screen);
         if let Some(s) = self.map.enter.clone().and_then(|s| db.scripts.get(&s).cloned()) {
@@ -704,6 +778,25 @@ impl Game {
         if let Some(s) = self.db.clone().scripts.get(script) {
             self.run(s.clone());
         }
+    }
+    pub fn debug_put(&mut self, x: i32, y: i32) {
+        (self.save.x, self.save.y) = (x, y);
+        self.page = (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H));
+    }
+    pub fn debug_cards(&mut self, who: &str) {
+        if let Some(w) = self.db.clone().gamblers.get(who) {
+            self.mode = Mode::Blot(Box::new(blot::Blot::new(w.clone())));
+        }
+    }
+    pub fn debug_look_of(&mut self, look: look::Look) {
+        self.save.look = Some(look);
+        self.dress();
+    }
+    pub fn debug_maker(&mut self) {
+        self.mode = Mode::Maker(Box::new(look::Maker::new(self, true)));
+    }
+    pub fn debug_recap(&mut self) {
+        self.mode = Mode::Recap;
     }
     pub fn debug_menu(&mut self, tab: usize) {
         self.mode = Mode::Menu(Box::new(menu::Menu::at([menu::Tab::Party, menu::Tab::Items, menu::Tab::Journal, menu::Tab::Map, menu::Tab::System][tab % 5])));
@@ -894,12 +987,13 @@ impl Game {
             let stmt = match self.pending.pop_front() {
                 Some(s) => Some(s),
                 None => {
-                    let env = Env { save: &self.save, unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand };
+                    let (weather, outdoors) = (self.weather(), self.outdoors());
+                    let env = Env { save: &self.save, weather, outdoors, unix: self.now_unix, offset: self.utc_offset, verso: self.map.verso, battery: self.battery, rand: &self.rand };
                     self.vm.as_mut().and_then(|vm| vm.next(&env))
                 }
             };
             // What was gathered on the way is told before the next thing is shown.
-            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. }));
+            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. }));
             if shows && !self.notes.is_empty() {
                 if let Some(s) = stmt {
                     self.pending.push_front(s);
@@ -965,6 +1059,7 @@ impl Game {
                     if self.save.join(&db, &id) {
                         let name = db.heroes.get(&id).map_or(id.clone(), |h| h.name.clone());
                         let waits = !self.save.party.contains(&id);
+                        self.save.tell(format!("{name} joined you."));
                         self.note(if waits { format!("{name} joined, and is in reserve.") } else { format!("{name} joined the party.") });
                     }
                 }
@@ -978,6 +1073,10 @@ impl Game {
                         self.news = true;
                         if let Some(q) = db.quests.get(&id) {
                             if stage >= 100 {
+                                self.save.tell(format!("You finished \"{}\".", q.name));
+                                if self.save.follow == id {
+                                    self.save.follow.clear();
+                                }
                                 self.note(format!("Quest complete: {}.", q.name));
                             } else if let Some((_, t)) = q.stages.iter().find(|(n, _)| *n == stage) {
                                 self.note(format!("{}: {}\n{t}", if was == 0 { "New quest" } else { "Quest updated" }, q.name));
@@ -993,6 +1092,13 @@ impl Game {
                 Stmt::Shop(id) => {
                     if let Some(s) = db.shops.get(&id) {
                         self.mode = Mode::Shop(Box::new(menu::ShopUi::new(s.clone())));
+                        self.touch(Dirty::Screen);
+                        return;
+                    }
+                }
+                Stmt::Cards(id) => {
+                    if let Some(w) = db.gamblers.get(&id) {
+                        self.mode = Mode::Blot(Box::new(blot::Blot::new(w.clone())));
                         self.touch(Dirty::Screen);
                         return;
                     }
@@ -1040,6 +1146,7 @@ impl Game {
                 }
                 Stmt::Ending(n) => {
                     self.save.ended = n;
+                    self.save.endings.insert(n);
                     self.write_save();
                     self.mode = Mode::Ending { n, page: 0 };
                     self.touch(Dirty::Full);
@@ -1079,7 +1186,7 @@ impl Game {
                 Stmt::Save => self.write_save(),
                 Stmt::Name(hero) => {
                     let name = self.save.hero(&hero).map_or(String::new(), |h| h.name.clone());
-                    self.mode = Mode::Namer { hero, name };
+                    self.mode = if hero == "wren" { Mode::Maker(Box::new(look::Maker::new(self, self.save.plus == 0))) } else { Mode::Namer { hero, name, maker: None } };
                     self.touch(Dirty::Screen);
                     return;
                 }
@@ -1352,6 +1459,9 @@ impl Game {
         } else {
             self.touch(Dirty::Quick);
         }
+        if self.corner != self.corner_now() {
+            self.touch(Dirty::Some);
+        }
         self.stroll();
         // What is stepped on.
         let here: Vec<Ent> = self.map.ents.iter().filter(|e| (e.x, e.y) == (nx, ny) && self.ent_live(e)).cloned().collect();
@@ -1420,6 +1530,57 @@ impl Game {
             }
         }
         true
+    }
+
+    // ------------------------------------------------------------ talk on the way
+
+    /// A talk the party could have now: one not heard yet, all of whose speakers walk along.
+    fn next_chat(&self, place: &str) -> Option<String> {
+        let env = self.env();
+        self.db
+            .chats
+            .values()
+            .filter(|c| c.place == place && !self.save.seen.contains(&format!("chat.{}", c.id)))
+            .filter(|c| c.cond.as_ref().is_none_or(|w| w.eval(&env)))
+            .find(|c| {
+                let mut all = true;
+                crate::script::visit(&c.script, &mut |s| {
+                    if let Stmt::Say { who, .. } = s {
+                        all &= !self.db.heroes.contains_key(who) || self.save.party.iter().any(|p| p == who);
+                    }
+                });
+                all
+            })
+            .map(|c| c.id.clone())
+    }
+
+    /// Have the talk begin at the next step of the script.
+    fn chat(&mut self, id: &str) {
+        let Some(c) = self.db.clone().chats.get(id).cloned() else { return };
+        self.save.seen.insert(format!("chat.{id}"));
+        self.save.chat_at = self.save.steps;
+        match &mut self.vm {
+            Some(vm) => vm.enter(c.script),
+            None => self.vm = Some(Vm::new(c.script)),
+        }
+    }
+
+    /// Is there something to talk about, and somewhere to fish? For the corner of the view.
+    fn corner_now(&self) -> (bool, bool) {
+        let rested = self.save.steps >= self.save.chat_at + 90 && self.map.kind != "interior";
+        (rested && self.next_chat("road").is_some(), self.fishing_spot().is_some())
+    }
+
+    fn paint_corner(&mut self) {
+        self.corner = self.corner_now();
+        let mut x = VIEW.x + 10;
+        for (on, icon, label, id) in [(self.corner.0, "icon.talk", "Talk", 14u32), (self.corner.1, "icon.rod", "Fish", 15)] {
+            if on {
+                let r = rect(x, VIEW.y + VIEW.h as i32 - 74, 150, 64);
+                self.act_drawn(r, Act::Still, |g| g.icon_button(r, Some(icon), label, id, false, false));
+                x += 160;
+            }
+        }
     }
 
     /// At the end of a walk: speak to, open or read what was tapped.
@@ -1544,15 +1705,20 @@ impl Game {
             _ => None,
         };
         match &mut self.mode {
-            Mode::Slots { new, ask } => {
-                let (new, ask) = (*new, *ask);
+            Mode::Slots { new, plus, ask } => {
+                let (new, plus, ask) = (*new, *plus, *ask);
                 match hit {
                     Some(id @ 1..=3) => {
                         let i = id as usize - 1;
-                        let used = self.read_slot(i).is_some();
-                        if new && used && ask != Some(i) {
-                            self.mode = Mode::Slots { new, ask: Some(i) };
+                        let used = self.read_slot(i).is_some_and(|s| !plus || s.ended > 0);
+                        if (new || plus) && used && ask != Some(i) {
+                            self.mode = Mode::Slots { new, plus, ask: Some(i) };
                             self.touch(Dirty::Some);
+                        } else if plus {
+                            if used {
+                                self.slot = i;
+                                self.new_game_plus();
+                            }
                         } else if new {
                             self.slot = i;
                             self.new_game();
@@ -1577,12 +1743,16 @@ impl Game {
                     self.load_save();
                 }
                 (_, Some(2)) if self.last_slot().is_some() => {
-                    self.mode = Mode::Slots { new: true, ask: None };
+                    self.mode = Mode::Slots { new: true, plus: false, ask: None };
                     self.touch(Dirty::Screen);
                 }
                 (_, Some(2)) => self.new_game(),
                 (_, Some(4)) => {
-                    self.mode = Mode::Slots { new: false, ask: None };
+                    self.mode = Mode::Slots { new: false, plus: false, ask: None };
+                    self.touch(Dirty::Screen);
+                }
+                (_, Some(5)) => {
+                    self.mode = Mode::Slots { new: false, plus: true, ask: None };
                     self.touch(Dirty::Screen);
                 }
                 (Input::Forward, _) => self.new_game(),
@@ -1637,6 +1807,10 @@ impl Game {
                         self.save.clock_shift += (7 * 60 - now).rem_euclid(1440);
                         self.mode = Mode::Field;
                         self.write_save();
+                        // Before sleep there is time to talk.
+                        if let Some(id) = self.next_chat("inn") {
+                            self.chat(&id);
+                        }
                         self.say("", "Everyone is healed. Game saved.");
                     }
                     Some(100) => self.toast = Some(("Not enough gold.".into(), 5)),
@@ -1671,7 +1845,7 @@ impl Game {
                     _ => {}
                 }
             }
-            Mode::Namer { hero, name } => {
+            Mode::Namer { hero, name, maker } => {
                 match hit {
                     Some(id) if (200..226).contains(&id) && name.chars().count() < 10 => {
                         let c = (b'A' + (id - 200) as u8) as char;
@@ -1679,6 +1853,15 @@ impl Game {
                     }
                     Some(226) => {
                         name.pop();
+                    }
+                    Some(227) if !name.is_empty() && maker.is_some() => {
+                        let name = name.clone();
+                        if let Some(mut m) = maker.take() {
+                            m.name = name;
+                            self.mode = Mode::Maker(m);
+                        }
+                        self.touch(Dirty::Screen);
+                        return;
                     }
                     Some(227) if !name.is_empty() => {
                         let (hero, name) = (hero.clone(), name.clone());
@@ -1716,8 +1899,27 @@ impl Game {
                     self.touch(Dirty::Full);
                 }
             }
+            Mode::Maker(_) => look::input(self, input, hit),
+            Mode::Recap => {
+                if matches!(input, Input::Tap(..) | Input::Forward | Input::Back) {
+                    self.mode = Mode::Field;
+                    self.touch(Dirty::Screen);
+                }
+            }
+            Mode::Blot(_) => blot::input(self, input, hit),
+            Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
-            Mode::Menu(_) => menu::input(self, input, hit),
+            Mode::Menu(_) => {
+                menu::input(self, input, hit);
+                // By the fire, once the book is shut.
+                if self.camped && self.in_field() && self.vm.is_none() {
+                    self.camped = false;
+                    if let Some(id) = self.next_chat("inn") {
+                        self.chat(&id);
+                        self.step_script();
+                    }
+                }
+            }
             Mode::Shop(_) => menu::shop_input(self, input, hit),
         }
     }
@@ -1742,6 +1944,16 @@ impl Game {
             }
             Input::Tap(x, y) => {
                 match hit {
+                    Some(14) => {
+                        if let Some(id) = self.next_chat("road") {
+                            self.path.clear();
+                            self.onward = None;
+                            self.goal = None;
+                            self.chat(&id);
+                            self.step_script();
+                        }
+                    }
+                    Some(15) => self.go_fishing(),
                     Some(10) => {
                         self.mode = Mode::Menu(Box::new(menu::Menu::at(menu::Tab::Party)));
                         self.touch(Dirty::Screen);
@@ -1926,18 +2138,27 @@ impl Game {
         self.save.settings.guide && self.vm.is_none()
     }
 
-    /// Where the main quest goes on from here, as far as the scripts tell.
+    /// The quest the arrow follows, and its stage: the one chosen, else the main one.
+    pub(crate) fn followed(&self) -> Option<(String, i32)> {
+        let open = |id: &str| Some(self.save.var(&format!("q.{id}"))).filter(|s| *s > 0 && *s < 100);
+        if let Some(s) = open(&self.save.follow) {
+            return Some((self.save.follow.clone(), s));
+        }
+        self.db.quests.values().filter(|q| q.kind == "main").find_map(|q| Some((q.id.clone(), open(&q.id)?)))
+    }
+
+    /// Where the followed quest goes on from here, as far as the scripts tell.
     pub(crate) fn lead(&mut self) -> Option<Lead> {
         let db = self.db.clone();
-        let (q, stage) = db.quests.values().filter(|q| q.kind == "main").map(|q| (q, self.save.var(&format!("q.{}", q.id)))).find(|(_, s)| *s > 0 && *s < 100)?;
+        let (q, stage) = self.followed()?;
         // Asked at every step; worked out when something has changed.
-        let key = format!("{}:{}:{stage}:{}:{}", self.map.id, q.id, self.save.vars.len(), self.save.items.len());
+        let key = format!("{}:{}:{stage}:{}:{}", self.map.id, q, self.save.vars.len(), self.save.items.len());
         if let Some((k, l)) = &self.lead {
             if *k == key {
                 return l.clone();
             }
         }
-        let l = self.find_lead(&db, &q.id, stage);
+        let l = self.find_lead(&db, &q, stage);
         self.lead = Some((key, l.clone()));
         l
     }
@@ -2043,7 +2264,7 @@ impl Game {
 
     /// Inside: rooms and caves, whose near walls are cut low so that one sees in.
     fn indoors(&self) -> bool {
-        self.map.kind != "world" && (self.map.theme != "keep" || matches!(self.map.kind.as_str(), "interior" | "dungeon")) && !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "sylvar" | "marsh" | "snow" | "pale" | "desert_city" | "forest" | "dunes" | "coastfield")
+        self.map.kind != "world" && (self.map.theme != "keep" || matches!(self.map.kind.as_str(), "interior" | "dungeon" | "arena")) && !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "sylvar" | "marsh" | "snow" | "pale" | "desert_city" | "forest" | "dunes" | "coastfield")
     }
 
     /// The tile at a place; outside, the land goes on past the edge of the map.
@@ -2205,6 +2426,28 @@ impl Game {
         Some(Prop { x0, x1, v0, v1, high, way, front, side, top })
     }
 
+    /// The chimney of a house, if it is on this tile of the roof: how far from its middle,
+    /// and how high up it stands.
+    fn chimney(&self, x: i32, y: i32) -> Option<(f32, f32)> {
+        if self.map.kind == "world" || !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "marsh" | "snow" | "coastfield") {
+            return None;
+        }
+        let roof_at = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy) == 'r';
+        let run = |dx: i32, dy: i32| (1..12).take_while(|k| roof_at(dx * k, dy * k)).count() as i32;
+        if !roof_at(0, 0) {
+            return None;
+        }
+        let (l, r, up, down) = (run(-1, 0), run(1, 0), run(0, -1), run(0, 1));
+        let w = l + r + 1;
+        let walled = matches!(self.tile_beyond(x, y + down + 1), '#' | 'v' | '+' | 'd');
+        let long = (up + down + 1) as f32 + if walled { 5.0 / 16.0 } else { 0.0 };
+        // Near the ridge, towards one end.
+        let house = hash(x - l, y - up);
+        let row = ((RIDGE * long) as i32).min(up + down);
+        let at = if w < 4 { w - 1 } else if house % 2 == 0 { 1 } else { w - 2 };
+        (w >= 3 && up == row && l == at).then(|| (0.0, roof((up as f32 + 0.86) / long, long) - 0.12))
+    }
+
     /// How a tile of the map stands in the diorama; what moves is not in it.
     fn cell(&self, x: i32, y: i32) -> Cell {
         let ch = self.tile_beyond(x, y);
@@ -2226,13 +2469,16 @@ impl Game {
             let n = names('r').and_then(|n| n.first());
             n.and_then(|n| self.sprite_of(&format!("{n}.slope")).or_else(|| self.sprite_of(&format!("{n}.top"))).or_else(|| self.sprite_of(n))).unwrap_or_else(blank)
         };
-        let block = |h: f32, top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32| Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim: Trim::default() });
+        // In the evening there is light behind the windows.
+        let glow = ch == 'v' && self.evening();
+        let face = |c: char| if c == 'v' && glow { lit_window(&face(c)) } else { face(c) };
+        let block = |h: f32, top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32| Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim: Trim { glow, ..Default::default() } });
         let flat_roofs = self.map.theme == "desert_city";
         // One row of a roof, `up` rows from its back.
         let roofed = |top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32, up: i32, long: f32| {
             let deep = face_at as f32 / 16.0;
             let covers = |dx: i32| matches!((ch, at(dx, 0)), ('r', 'r')) || (ch != 'r' && at(dx, -1) == 'r');
-            let mut trim = Trim { left: !covers(-1), right: !covers(1), back: flat_roofs && up == 0, front: up as f32 + deep >= long - 0.01 };
+            let mut trim = Trim { left: !covers(-1), right: !covers(1), back: flat_roofs && up == 0, front: up as f32 + deep >= long - 0.01, glow };
             if flat_roofs {
                 trim.front = trim.front || (ch == 'r' && !matches!(south, 'r' | '#' | 'v' | '+' | 'd'));
                 let h = WALL + 0.12;
@@ -2247,12 +2493,12 @@ impl Game {
         match ch {
             ' ' => Cell::of(Shape::Void),
             // Deep in the wall there is nothing to see.
-            '#' | 'v' | '^' if inside && (-1..=1).all(|dy| (-1..=1).all(|dx| wall(at(dx, dy)) || at(dx, dy) == '+')) => Cell::of(Shape::Void),
+            '#' | 'v' | '^' if inside && (-1..=1).all(|dy| (-1..=1).all(|dx| wall(at(dx, dy)) || at(dx, dy) == '+')) && self.map.kind != "arena" => Cell::of(Shape::Void),
             // Inside, a wall that has the room behind it is cut down to its foot.
             '#' | 'v' | '^' if inside || (self.map.kind == "dungeon" && ch != '^') => {
                 // The next ones behind it (nearer to us) step up to their full height.
                 let deep = (1..4).take_while(|k| wall(at(0, -k))).count();
-                let h = [if inside { 0.2 } else { 0.35 }, 0.62, 1.15, 1.15][deep];
+                let h = if self.map.kind == "arena" { 2.6 } else { [if inside { 0.2 } else { 0.35 }, 0.62, 1.15, 1.15][deep] };
                 block(h, cap(), face(if ch == '^' { '#' } else { ch }), 16)
             }
             // The walls of a city, and trees that stand like a wall.
@@ -2261,7 +2507,7 @@ impl Game {
                 let mut c = block(h, if self.map.theme == "city" { cap() } else { slope() }, face(if flat_roofs { '#' } else { '^' }), 16);
                 if let (Shape::Block { trim, .. }, true) = (&mut c.shape, flat_roofs) {
                     let ends = |dx: i32, dy: i32| !matches!(at(dx, dy), '^' | '#' | 'r' | 'v');
-                    *trim = Trim { left: ends(-1, 0), right: ends(1, 0), back: ends(0, -1), front: ends(0, 1) };
+                    *trim = Trim { left: ends(-1, 0), right: ends(1, 0), back: ends(0, -1), front: ends(0, 1), glow };
                 }
                 c
             }
@@ -2278,6 +2524,10 @@ impl Game {
                 let walled = matches!(at(0, down + 1), '#' | 'v' | '+' | 'd');
                 let long = (up + down + 1) as f32 + if walled { 5.0 / 16.0 } else { 0.0 };
                 let mut c = roofed(slope(), face('#'), 16, up, long);
+                if let Some((dx, high)) = self.chimney(x, y) {
+                    let name = if self.map.theme == "snow" { "tile.snow.chimney" } else { "tile.obj.chimney" };
+                    c.stands = self.sprite_of(name).map(|spr| Stands { spr, size: 1.1, at: (dx, 0.0), up: high });
+                }
                 if flat_roofs {
                     // Domes: a large one in the middle, or a row of them, with smaller ones
                     // beside it; and what people keep on their roofs.
@@ -2352,23 +2602,6 @@ impl Game {
         (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H)) == self.page
     }
 
-    /// What gives light where it is dark: the lamp of the party, and lamps and hearths.
-    fn lights(&self) -> Vec<Light> {
-        if self.map.dark == 0 {
-            return Vec::new();
-        }
-        let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
-        let mut v = vec![Light { u: (self.save.x - ox) as f32 + 0.5, v: (self.save.y - oy) as f32 + 0.6, r: if self.map.dark == 1 { 7.0 } else { 4.5 } }];
-        for y in -3..PAGE_H {
-            for x in -2..PAGE_W + 2 {
-                if matches!(self.map.tile(ox + x, oy + y), 'l' | 'h') {
-                    v.push(Light { u: x as f32 + 0.5, v: y as f32 + 0.8, r: 2.6 });
-                }
-            }
-        }
-        v
-    }
-
     /// The ground and all that stands on it for good; and those who move, on the stage.
     fn paint_view(&mut self) {
         if self.map.w == 0 {
@@ -2398,12 +2631,11 @@ impl Game {
     /// dark) the place of the lamp is another.
     fn look(&mut self) {
         let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
-        let key = format!("{} {:?} {:?} {}", self.map.id, self.page, lamp, self.save.tiles.len());
+        let key = format!("{} {:?} {:?} {} {} {:?}", self.map.id, self.page, lamp, self.save.tiles.len(), self.ambient(), self.weather());
         if key == self.dio_key {
             return;
         }
-        let fog = if self.indoors() || self.map.dark > 0 { 0 } else { 255 };
-        let d = Diorama::render(self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.lights(), fog, |x, y| self.cell(x, y));
+        let d = Diorama::render(self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.sky(), |x, y| self.cell(x, y));
         self.stage.dio = Rc::new(d);
         self.dio_key = key;
     }
@@ -2457,13 +2689,27 @@ impl Game {
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
         let me = (self.save.x, self.save.y);
         let invert = self.map.verso;
-        let lights = self.lights();
-        let bright = |x: i32, y: i32| diorama::lit(&lights, (x - ox) as f32 + 0.5, (y - oy) as f32 + 0.7);
-        let dim = |x: i32, y: i32| ((1.0 - bright(x, y)) * 255.0) as u8;
+        let sky = self.sky();
+        let bright = |x: i32, y: i32| diorama::lit(&sky, (x - ox) as f32 + 0.5, (y - oy) as f32 + 0.7);
+        // People are seen a little better than the ground they stand on.
+        let least = if self.map.dark > 0 { 0.0 } else { 0.66 };
+        let dim = |x: i32, y: i32| ((1.0 - bright(x, y).max(least)) * 255.0) as u8;
         let plain = |x: i32, y: i32| Blit { invert, dim: dim(x, y), ..Default::default() };
         for my in oy..oy + PAGE_H {
             for mx in ox..ox + PAGE_W {
                 let ch = self.map.tile(mx, my);
+                if ch == 'r' && !invert {
+                    if let (Some((dx, high)), Some(smoke)) = (self.chimney(mx, my), self.sprite_of("fx.smoke")) {
+                        let cam = self.stage.dio.cam;
+                        let (x, y, s) = cam.project((mx - ox) as f32 + 0.5 + dx, (my - oy) as f32 + 0.86, high + 1.0);
+                        let scale = if s > 0.8 { 2 } else { 1 };
+                        let how = Blit { dim: dim(mx, my) / 2, ..Default::default() };
+                        for puff in 0..2 {
+                            let act = Act::Smoke { phase: hash(mx, my) as u64 % 1300 + puff * 2600 };
+                            self.stage.cast.push(Actor { how, ..Actor::new(smoke.clone(), x as i32 - 6 * scale + VIEW.x, y as i32 - 13 * scale + VIEW.y, scale, act, VIEW) });
+                        }
+                    }
+                }
                 let Some(act) = self.tile_act(ch, mx, my).filter(|_| bright(mx, my) > 0.05) else { continue };
                 let (Some(spr), Some(ground)) = (self.turned(ch, mx, my), self.turned('.', mx, my)) else { continue };
                 if let Some(p) = self.prop(ch, mx, my) {
@@ -2559,7 +2805,8 @@ impl Game {
             On::Upright { depth, .. } => depth,
             _ => 0,
         });
-        // Where the main quest goes on.
+        self.cast_weather(VIEW);
+        // Where the quest goes on.
         if self.in_view_lead() {
             let lead = self.lead().filter(|l| l.at != Some(me));
             if let Some((x, y)) = lead.and_then(|l| l.at) {
@@ -2657,9 +2904,9 @@ impl Game {
         let scale = if large { 4 } else { 2 };
         if rows.len() == 1 {
             // Alone, there is room for what to do next.
-            let next = db.quests.values().filter(|q| q.kind == "main").find_map(|q| {
-                let st = self.save.var(&format!("q.{}", q.id));
-                (st > 0 && st < 100).then(|| (q.name.clone(), q.stages.iter().rev().find(|(n, _)| *n <= st).map_or(String::new(), |(_, t)| t.clone())))
+            let next = self.followed().and_then(|(id, st)| {
+                let q = db.quests.get(&id)?;
+                Some((q.name.clone(), q.stages.iter().rev().find(|(n, _)| *n <= st).map_or(String::new(), |(_, t)| t.clone())))
             });
             if let Some((name, text)) = next {
                 let y = r.y + r.h as i32 / 2;
@@ -2756,12 +3003,22 @@ impl Game {
         let mode = std::mem::replace(&mut self.mode, Mode::Field);
         match &mode {
             Mode::Title => self.paint_title(),
-            Mode::Slots { new, ask } => self.paint_slots(*new, *ask),
+            Mode::Slots { new, plus, ask } => self.paint_slots(*new, *plus, *ask),
+            Mode::Recap => book::paint_recap(self),
+            Mode::Blot(b) => blot::paint(self, b),
+            Mode::Fish(f) => {
+                self.paint_status();
+                self.paint_view();
+                fish::paint(self, f);
+            }
             Mode::Field => {
                 self.paint_view();
                 self.stage.in_view = self.stage.cast.len();
                 self.paint_status();
                 self.paint_field_panel();
+                if self.vm.is_none() && !self.blackout && !self.blind {
+                    self.paint_corner();
+                }
             }
             Mode::Say { name, face, pages, page } => {
                 self.paint_status();
@@ -2799,6 +3056,7 @@ impl Game {
                 self.icon("ui.emblem", W / 2 - 64, 200, 2, Act::Float { row: 28 });
             }
             Mode::Namer { name, .. } => self.paint_namer(name),
+            Mode::Maker(m) => look::paint(self, m),
             Mode::GameOver => {
                 self.page_edge();
                 self.icon("icon.skull", W / 2 - 64, 220, 8, Act::Foe { phase: 0, hurt: 0 });
@@ -2854,23 +3112,30 @@ impl Game {
             self.act(&format!("char.{id}.d"), x, y, 5, Blit::default(), act, rect(0, 0, W, H));
         }
         let has = self.has_save();
-        for (i, (icon, label, id, dim)) in [("icon.book", "Continue", 1, !has), ("icon.page", "Load game", 4, !has), ("icon.quill", "New game", 2, false), ("icon.x", "Quit", 3, false)].into_iter().enumerate() {
-            self.icon_button(rect(212, 700 + i as i32 * 92, 400, 80), Some(icon), label, id, false, dim);
+        let mut rows = vec![("icon.book", "Continue", 1, !has), ("icon.page", "Load game", 4, !has), ("icon.quill", "New game", 2, false), ("icon.x", "Quit", 3, false)];
+        if (0..SLOTS).any(|i| self.read_slot(i).is_some_and(|s| s.ended > 0)) {
+            rows.insert(3, ("icon.crown", "New Game Plus", 5, false));
+        }
+        let step = if rows.len() > 4 { 76 } else { 92 };
+        for (i, (icon, label, id, dim)) in rows.into_iter().enumerate() {
+            self.icon_button(rect(212, 700 + i as i32 * step, 400, step - 10), Some(icon), label, id, false, dim);
         }
         gfx::text_in(&mut self.canvas, &mut self.text, "Tap to walk and talk. Draw a glyph to cast a spell.", &gfx::SMALL, rect(40, 1090, W - 80, 30), Align::Center, Some(1));
     }
 
-    fn paint_slots(&mut self, new: bool, ask: Option<usize>) {
+    fn paint_slots(&mut self, new: bool, plus: bool, ask: Option<usize>) {
         self.page_edge();
-        gfx::text_in(&mut self.canvas, &mut self.text, if new { "Choose a slot for the new game" } else { "Load game" }, &gfx::HEAD, rect(60, 110, W - 120, 44), Align::Center, Some(1));
+        gfx::text_in(&mut self.canvas, &mut self.text, if plus { "Begin again from which game?" } else if new { "Choose a slot for the new game" } else { "Load game" }, &gfx::HEAD, rect(60, 110, W - 120, 44), Align::Center, Some(1));
         gfx::rule(&mut self.canvas, 120, 176, W - 240);
         let db = self.db.clone();
         for i in 0..SLOTS {
             let r = rect(70, 220 + i as i32 * 230, W - 140, 210);
             let save = self.read_slot(i);
             gfx::plate(&mut self.canvas, r, 255, 4);
-            gfx::text_in(&mut self.canvas, &mut self.text, &format!("Slot {}", i + 1), &gfx::SMALL, rect(r.x + 24, r.y + 14, 200, 22), Align::Left, Some(1));
-            if new || save.is_some() {
+            gfx::text_in(&mut self.canvas, &mut self.text, &format!("Slot {}{}", i + 1, save.as_ref().map_or(String::new(), |s| if s.plus > 0 { format!(".  New Game Plus {}", s.plus) } else { String::new() })), &gfx::SMALL, rect(r.x + 24, r.y + 14, 270, 22), Align::Left, Some(1));
+            if plus && save.as_ref().is_some_and(|s| s.ended == 0) {
+                gfx::text_in(&mut self.canvas, &mut self.text, "Not finished yet", &gfx::STORY_I, rect(r.x + 300, r.y + 14, r.w as i32 - 324, 30), Align::Right, Some(1));
+            } else if new || save.is_some() {
                 self.hit(r, i as u32 + 1);
             }
             let Some(s) = save else {
@@ -2883,10 +3148,20 @@ impl Game {
             gfx::text_in(&mut self.canvas, &mut self.text, &format!("{place}.  {} h {} min.", s.play_s / 3600, s.play_s / 60 % 60), &gfx::UI, rect(r.x + 24, r.y + 86, r.w as i32 - 48, 28), Align::Left, Some(1));
             for (k, id) in s.party.iter().enumerate() {
                 let face = db.heroes.get(id).map(|h| h.face.clone()).unwrap_or_default();
+                // Each save has a leader of its own.
+                let was = self.sprites.clone();
+                if id == "wren" {
+                    let mut own = (*self.plain).clone();
+                    if let Some(l) = &s.look {
+                        l.put_on(&mut own, "wren");
+                    }
+                    self.sprites = Rc::new(own);
+                }
                 self.portrait(&face, r.x + 26 + k as i32 * 78, r.y + 126, 2, false, 0, 0);
+                self.sprites = was;
             }
             if ask == Some(i) {
-                gfx::text_in(&mut self.canvas, &mut self.text, "Tap again to erase this save and start a new game here.", &gfx::UI_B, rect(r.x + 350, r.y + 118, r.w as i32 - 370, 84), Align::Left, Some(3));
+                gfx::text_in(&mut self.canvas, &mut self.text, if plus { "Tap again to start over here. You keep levels, spells, gear and gold." } else { "Tap again to erase this save and start a new game here." }, &gfx::UI_B, rect(r.x + 350, r.y + 118, r.w as i32 - 370, 84), Align::Left, Some(3));
             }
         }
         self.icon_button(rect(262, 960, 300, 84), Some("icon.arrow.l"), "Back", 9, false, false);
@@ -2922,12 +3197,12 @@ impl Game {
             1 => {
                 let s = &self.save;
                 let hours = s.play_s / 3600;
-                let text = format!("{} of Hollowmere\n\nTime played: {} h {} min\n{} steps walked\nLevel {}\n{} monsters met\n\nParty:\n{}", s.heroes.first().map_or("Wren", |h| h.name.as_str()), hours, s.play_s / 60 % 60, s.steps, s.lead_level(), s.seen.iter().filter(|x| !x.starts_with("scan.")).count(), s.heroes.iter().map(|h| h.name.clone()).collect::<Vec<_>>().join(", "));
+                let text = format!("{} of Hollowmere\n\nEndings seen: {} of 3\nTime played: {} h {} min\n{} steps walked\nLevel {}\n{} monsters met\n\nParty:\n{}", s.heroes.first().map_or("Wren", |h| h.name.as_str()), s.endings.len(), hours, s.play_s / 60 % 60, s.steps, s.lead_level(), s.seen.iter().filter(|x| !x.starts_with("scan.")).count(), s.heroes.iter().map(|h| h.name.clone()).collect::<Vec<_>>().join(", "));
                 gfx::text_in(&mut self.canvas, &mut self.text, &text, &gfx::STORY, rect(80, 300, W - 160, 600), Align::Center, None);
             }
             _ => {
-                gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG, rect(0, 420, W, 80), Align::Center, Some(1));
-                gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown\n\nmade for eros\n\nThank you for playing.", &gfx::STORY, rect(80, 520, W - 160, 400), Align::Center, None);
+                gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG, rect(0, 380, W, 80), Align::Center, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown\n\nmade for eros\n\nThank you for playing.\n\nNew Game Plus is now in the main menu. You start again with your levels, spells, gear and gold. The story has other endings.", &gfx::STORY, rect(80, 480, W - 160, 400), Align::Center, None);
             }
         }
     }

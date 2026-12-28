@@ -60,7 +60,7 @@ white, greys as a dot pattern (`inkshot`'s `dots` writes that picture). Therefor
 | Portrait | `face.<id>` | 32x32 | head and shoulders, opaque light background (`e`), black frame not needed. Its moving frames are `.blink` and `.talk`, made by `tools/art/crowd.py` |
 | Monster | `mon.<id>` | 32x32, 48x48 or 64x64 | front view, see below. See-through background |
 | Icon | `icon.<name>` | 16x16 | see-through background, black outline |
-| Battle scene | `scene.<name>` | 136x100 | opaque; the horizon at row 52, light and calm in the middle; `tools/art/scenes.py` |
+| Hero parts | `mk.<part>` | 32x32, 16x16 | `tools/art/maker.py`; stand-in greys for skin, hair and cloth |
 | Effect | `fx.<name>` | 32x32 | see-through background |
 
 **Tiles have four sides.** Draw a tile once, as seen from the front; `src/game/turn.rs`

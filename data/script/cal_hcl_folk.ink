@@ -422,6 +422,9 @@ script:
   choice
     "A room."
       inn 25
+    "Does anyone play cards?"
+      hcl_orla: There's a student by the window who plays Blot when he should be reading.
+      cards student
     "What's the talk?"
       if aldric_dead
         hcl_orla: There isn't any. The whole room is full, and nobody is talking. I've kept this inn for thirty years, and I've never seen that before.

@@ -68,6 +68,10 @@ pub enum Act {
     /// A bar on its way from so many columns to so many since then. The actor's `blink` is
     /// the empty bar.
     Bar { from: i32, to: i32, since: u64 },
+    /// A drop of rain or a flake: down, somewhere else each time.
+    Fall { seed: u64, snow: bool },
+    /// Smoke from a chimney: puffs that rise, spread and thin out.
+    Smoke { phase: u64 },
     /// A number that springs up and settles.
     Pop { since: u64 },
 }
@@ -266,6 +270,46 @@ impl Actor {
                     how.shade = now.saturating_sub(hurt) < 110;
                 } else if breath(phase, 1300 + self.spr.h as u64 * 12) {
                     pose = Pose::Breath(self.spr.h * 2 / 3);
+                }
+            }
+            Act::Smoke { phase } => {
+                if !awake {
+                    how.glass = 120;
+                } else {
+                    let k = ((now + phase) % 5200 / 1300) as i32;
+                    how.glass = [90, 130, 170, 210][k as usize];
+                    y -= k * 9 * s;
+                    x += [0, 2, 3, 6][k as usize] * s;
+                    if k % 2 == 1 {
+                        pose = Pose::Mirror;
+                    }
+                }
+            }
+            Act::Fall { seed, snow } => {
+                if !awake {
+                    return None;
+                }
+                let life = if snow { 5600 } else { 960 };
+                let t = now + seed * life * 7 / 11;
+                let n = (t / life).wrapping_mul(2654435761) ^ (seed + 1).wrapping_mul(40503);
+                let n = (n ^ (n >> 13)).wrapping_mul(1274126177) >> 7;
+                let (w, h) = (self.within.w as u64 - 24, self.within.h as u64 - 130);
+                x += (n % w) as i32;
+                y += 100 + (n / w % h) as i32;
+                if snow {
+                    let k = (t % life / 700) as i32;
+                    y += (k - 7) * 13;
+                    x += [0, 5, 7, 5, 0, -5, -7, -5][k as usize % 8];
+                } else {
+                    match t % life / 160 {
+                        0 => (x, y) = (x + 14, y - 60),
+                        1 => (x, y) = (x + 7, y - 30),
+                        2 | 3 if self.talk.is_some() => {
+                            spr = self.talk.as_ref().unwrap_or(spr);
+                            (x, y) = (x - 6, y + 16);
+                        }
+                        _ => return None,
+                    }
                 }
             }
             Act::Burst { since } => {
@@ -514,11 +558,10 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
             if p == CLEAR {
                 continue;
             }
-            let v = d.how.grey(p);
             let dot = rect(d.x + x * s, d.y + y * s, s, s).intersect(&part);
             for yy in dot.y..dot.bottom() {
                 let o = yy as usize * cw;
-                c.pixels[o + dot.x as usize..o + dot.right() as usize].fill(v);
+                c.pixels[o + dot.x as usize..o + dot.right() as usize].iter_mut().for_each(|at| *at = d.how.over(p, *at));
             }
         }
     }

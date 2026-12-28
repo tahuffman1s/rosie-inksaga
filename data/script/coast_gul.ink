@@ -252,6 +252,9 @@ script:
   choice
     "A bed."
       inn 15
+    "Does anyone play cards?"
+      gul_innkeeper: Tarry Bess is in from the boats. She plays Blot, and she bluffs.
+      cards tarry
     "Tell me about the lighthouse."
       if isl_hag_dead
         gul_innkeeper: It's lit, and Jem Harrow comes home on Sundays. He sits in that corner with his back to the wall and jumps when the door opens. Nell says he needs a year to get over it. I give him fish pie.

@@ -3,6 +3,7 @@
 
 [quest mq07]
 name = The Candle Gutters
+past = It was a trap. Vael took all five Plumes, and the King died. Hesper Lune held the gate so that you could escape, and was erased.
 kind = main
 region = Highcalder
 level = 26

@@ -601,6 +601,9 @@ script:
   choice
     "A room, please."
       inn 60
+    "Does anyone play cards?"
+      lst_berta: Old Captain Orrel plays Blot every night. Bring a full purse.
+      cards orrel
     "What's the news?"
       if q.mq09 < 20
         lst_berta: Everyone's talking about you. Before that it was whether the well tasted funny.

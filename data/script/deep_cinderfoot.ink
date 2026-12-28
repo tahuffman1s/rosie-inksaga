@@ -406,6 +406,9 @@ script:
   choice
     "A bed for the night."
       inn 30
+    "Does anyone play cards?"
+      cdf_innkeeper: Big Olga plays Blot after her shift. Don't make her angry.
+      cards olga
     "What's the talk?"
       if !brakka_joined
         cdf_innkeeper: The Dvarrin voted to shut the Gate. They want to keep out the Greyplague. That's what we call the Fading. As if it would knock first! Half my regulars are Dvarrin who got shut out. They sit in that corner and argue about whose fault it is.

@@ -1,0 +1,200 @@
+# Fish: where they live (waters: river marsh sea snow desert forest), how long they get (cm),
+# how hard they fight (1 to 5), how often they bite against the others. Each is an item too
+# (fish_<id>), to eat (heal) or to sell.
+
+[fish minnow]
+name = Minnow
+waters = river forest marsh
+size = 3 9
+fight = 1
+often = 30
+price = 2
+desc = Very small. It was brave to bite.
+
+[fish perch]
+name = Striped Perch
+waters = river
+size = 15 38
+fight = 1
+often = 26
+price = 9
+heal = 30
+desc = Good to eat, with many bones.
+
+[fish trout]
+name = Mill Trout
+waters = river forest
+size = 20 55
+fight = 2
+often = 18
+price = 18
+heal = 50
+desc = It likes the fast water under mill wheels.
+
+[fish pike]
+name = Pike
+waters = river marsh
+size = 45 120
+fight = 4
+often = 7
+price = 55
+heal = 120
+desc = Long and bad-tempered. Mind the teeth.
+
+[fish eel]
+name = Lamp Eel
+waters = river marsh sea
+size = 40 95
+fight = 3
+often = 14
+price = 40
+heal = 80
+when = night
+desc = It glows a little. It only comes out at night.
+
+[fish carp]
+name = Old Carp
+waters = river desert
+size = 30 90
+fight = 3
+often = 8
+price = 45
+heal = 110
+desc = Some carp are older than the people who catch them.
+
+[fish leaf_darter]
+name = Leaf Darter
+waters = forest
+size = 8 20
+fight = 2
+often = 24
+price = 16
+desc = It looks just like a floating leaf.
+
+[fish moss_char]
+name = Moss Char
+waters = forest
+size = 25 60
+fight = 3
+often = 12
+price = 38
+heal = 90
+desc = Green all over. The Sylvar smoke it over oak.
+
+[fish mudfish]
+name = Mudfish
+waters = marsh
+size = 12 40
+fight = 1
+often = 28
+price = 6
+heal = 25
+desc = It tastes of mud. The Murkin love it.
+
+[fish moon_loach]
+name = Moon Loach
+waters = marsh
+size = 15 45
+fight = 3
+often = 8
+price = 70
+when = night
+desc = Its belly is round and white like the moon.
+
+[fish herring]
+name = Herring
+waters = sea
+size = 15 35
+fight = 1
+often = 30
+price = 6
+heal = 30
+desc = Where there is one, there are a thousand.
+
+[fish mackerel]
+name = Mackerel
+waters = sea
+size = 25 55
+fight = 2
+often = 22
+price = 14
+heal = 45
+desc = Fast and shiny. Best on the day it is caught.
+
+[fish cod]
+name = Grey Cod
+waters = sea
+size = 40 130
+fight = 3
+often = 12
+price = 48
+heal = 140
+desc = Half the coast lives on it.
+
+[fish swordfish]
+name = Swordfish
+waters = sea
+size = 120 300
+fight = 5
+often = 3
+price = 240
+desc = It fights like a duellist.
+
+[fish squid]
+name = Ink Squid
+waters = sea
+size = 20 70
+fight = 3
+often = 12
+price = 60
+desc = It gives good ink. Mages pay well for it.
+
+[fish ice_grayling]
+name = Ice Grayling
+waters = snow
+size = 20 50
+fight = 2
+often = 28
+price = 24
+heal = 60
+desc = It swims slowly to save its strength.
+
+[fish white_salmon]
+name = White Salmon
+waters = snow river
+size = 50 110
+fight = 4
+often = 7
+price = 95
+heal = 180
+desc = It has no colour left at all.
+
+[fish sand_catfish]
+name = Sand Catfish
+waters = desert
+size = 30 85
+fight = 3
+often = 20
+price = 42
+heal = 90
+desc = It sleeps in dry mud until the rain comes.
+
+[fish sunfish]
+name = Little Sunfish
+waters = desert
+size = 8 22
+fight = 1
+often = 30
+price = 12
+heal = 20
+when = day
+desc = Bright gold. Children keep them in bowls.
+
+[fish letterfish]
+name = Letterfish
+waters = river sea marsh desert
+size = 10 30
+fight = 4
+often = 3
+price = 160
+desc = The marks on its side look like writing. Nobody can read them.

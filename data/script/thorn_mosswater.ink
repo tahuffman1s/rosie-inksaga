@@ -441,6 +441,9 @@ script:
   choice
     "A room for the night."
       inn 15
+    "Does anyone play cards?"
+      msw_innkeeper: Granny Pell plays Blot by the fire. She says she's a beginner. She isn't.
+      cards pell
     "What's the talk?"
       if jars_smashed
         msw_innkeeper: The healer's gone from the Glade. Half the room's glad of it. The other half had been meaning to go up and see her.

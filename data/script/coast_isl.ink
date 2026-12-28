@@ -274,6 +274,9 @@ script:
   choice
     "A room."
       inn 40
+    "Does anyone play cards?"
+      isl_innkeeper: Tarry Bess never misses a game of Blot. She's over there.
+      cards tarry
     "What do they say about the Admiral?"
       if plume_tides
         isl_innkeeper: They say she laughed. Her flagship was burning, and she stood in the longboat and laughed. Then she bought everyone on the beach a drink, with money she doesn't have. They'd die for her.

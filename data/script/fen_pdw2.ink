@@ -15,6 +15,9 @@ script:
   choice
     "A bed for the night." if pdw_mayor != 1
       inn 40
+    "Does anyone play cards?"
+      pdw_innkeeper: Mother Lily plays Blot on the big lily-pad. She eats while she plays.
+      cards lily
     "The Mayor's bed, then." if pdw_mayor == 1
       pdw_innkeeper: Five gold for the washing.
       inn 5

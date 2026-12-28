@@ -113,6 +113,7 @@ items = salve draught ink_flask mab_grey_candle panacea smelling_salts burn_balm
 
 [quest mq06]
 name = The Moon Reads You
+past = In Gloamfen you passed the monks' Reading and won the Plume of Dusk. You learned that the gods erased a whole world called Asterane.
 kind = main
 region = Gloamfen
 level = 18

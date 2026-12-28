@@ -48,6 +48,12 @@ pub struct Settings {
     /// An arrow shows where the main quest goes on.
     #[serde(default = "yes")]
     pub guide: bool,
+    /// It gets dark outside in the evening.
+    #[serde(default = "yes")]
+    pub nights: bool,
+    /// Rain, snow and fog.
+    #[serde(default = "yes")]
+    pub weather: bool,
 }
 
 fn normal() -> i32 {
@@ -60,7 +66,7 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true, clock24: false, foes: 1, guide: true }
+        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true, clock24: false, foes: 1, guide: true, nights: true, weather: true }
     }
 }
 
@@ -105,6 +111,39 @@ pub struct Save {
     pub settings: Settings,
     #[serde(default)]
     pub ended: i32,
+    /// What the leader looks like, if not as Wren is drawn.
+    #[serde(default)]
+    pub look: Option<crate::game::look::Look>,
+    /// The endings seen, in this game and those before it.
+    #[serde(default)]
+    pub endings: BTreeSet<i32>,
+    /// How many times the tale was begun again with what was won in it.
+    #[serde(default)]
+    pub plus: i32,
+    /// Monsters beaten, by kind.
+    #[serde(default)]
+    pub beaten: BTreeMap<String, i32>,
+    /// Fish caught: how many, and the largest (centimetres).
+    #[serde(default)]
+    pub fish: BTreeMap<String, (i32, i32)>,
+    /// The quest the arrow follows; empty: the main one.
+    #[serde(default)]
+    pub follow: String,
+    /// The last things that happened, the newest last.
+    #[serde(default)]
+    pub log: Vec<String>,
+    /// When it was written (unix seconds).
+    #[serde(default)]
+    pub saved_at: i64,
+    /// The steps at which the party last talked on the road.
+    #[serde(default)]
+    pub chat_at: u32,
+    /// Gold won at cards in all, and today; and what day that is.
+    #[serde(default)]
+    pub blot: (i32, i32, i64),
+    /// The companions of the game before, who come back as they were (New Game Plus).
+    #[serde(default)]
+    pub old_friends: Vec<Hero>,
 }
 
 /// Experience needed to go from `level` to the next.
@@ -245,12 +284,55 @@ impl Save {
             return false;
         }
         let Some(def) = db.heroes.get(id) else { return false };
+        if let Some(i) = self.old_friends.iter().position(|h| h.id == id) {
+            // They have done all this before.
+            let mut h = self.old_friends.remove(i);
+            let s = h.stats(db);
+            (h.hp, h.mp) = (s[0], s[1]);
+            self.heroes.push(h);
+            if self.party.len() < 4 {
+                self.party.push(id.to_string());
+            }
+            return true;
+        }
         let level = if self.heroes.is_empty() { def.level } else { def.level.max(self.lead_level() - 1) };
         self.heroes.push(Hero::new(db, def, level));
         if self.party.len() < 4 {
             self.party.push(id.to_string());
         }
         true
+    }
+
+    /// The tale from its beginning, with what was won in this one: levels, spells, gear,
+    /// gold and the books. What belongs to the story stays behind.
+    pub fn begin_again(&self, db: &Db) -> Save {
+        let keeps = |id: &String| db.items.get(id).is_some_and(|i| !matches!(i.kind.as_str(), "key"));
+        Save {
+            kind: SAVE_KIND,
+            old_friends: self.heroes.iter().cloned().chain(self.old_friends.iter().cloned()).collect(),
+            items: self.items.iter().filter(|(id, _)| keeps(id)).map(|(k, v)| (k.clone(), *v)).collect(),
+            gold: self.gold,
+            seen: self.seen.iter().filter(|s| !s.starts_with("chat.")).cloned().collect(),
+            beaten: self.beaten.clone(),
+            fish: self.fish.clone(),
+            endings: self.endings.iter().copied().chain((self.ended > 0).then_some(self.ended)).collect(),
+            plus: self.plus + 1,
+            play_s: self.play_s,
+            settings: self.settings.clone(),
+            look: self.look,
+            blot: self.blot,
+            clock_shift: self.clock_shift,
+            ..Save::default()
+        }
+    }
+
+    /// Something worth telling the next time.
+    pub fn tell(&mut self, what: String) {
+        if self.log.last() != Some(&what) {
+            self.log.push(what);
+        }
+        let over = self.log.len().saturating_sub(6);
+        self.log.drain(..over);
     }
 
     pub fn leave(&mut self, id: &str) {

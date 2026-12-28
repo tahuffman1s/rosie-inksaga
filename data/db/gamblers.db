@@ -1,0 +1,99 @@
+# Who plays Blot for gold (`cards <id>` in a script). max: the highest bet. bluff: how often
+# (of 100) they raise when their hand is poor. tell: how often their face tells the truth.
+# good and bad are what one sees when they like their hand, or do not.
+
+[gambler drover]
+name = Wat the Drover
+face = face.folk.farmer.1
+max = 25
+bluff = 8
+tell = 86
+hello = Sit down! I've sold my cows and I have money to lose.
+good = He grins at his cards.
+bad = He scratches his neck and says nothing.
+win = Ha! My wife won't believe it.
+lose = There goes the price of a cow. Well, half a cow.
+
+[gambler pell]
+name = Granny Pell
+face = face.folk.elder_f.2
+max = 25
+bluff = 22
+tell = 66
+hello = I only know the simple rules, dear. Go easy on me.
+good = She hums a little tune.
+bad = She drops a stitch in her knitting.
+win = Oh, did I win? How nice.
+lose = You're very good at this, dear.
+
+[gambler student]
+name = A Tired Student
+face = face.folk.scholar.3
+max = 50
+bluff = 14
+tell = 74
+hello = I should be studying. Deal the cards.
+good = He sits up straight.
+bad = He sighs and looks at the door.
+win = Numbers never lie!
+lose = That was my book money.
+
+[gambler olga]
+name = Big Olga
+face = face.folk.dvarrin_f.2
+max = 50
+bluff = 18
+tell = 70
+hello = I play like I dig. Hard, and all day.
+good = She cracks her knuckles.
+bad = She stares at the table for a long time.
+win = HA! Found gold!
+lose = Bah. Bad rock.
+
+[gambler yusuf]
+name = Yusuf of the Caravan
+face = face.folk.qasrethi_m.3
+max = 100
+bluff = 24
+tell = 64
+hello = A long road makes a man patient. Shall we play?
+good = He pours himself more tea.
+bad = He forgets to drink his tea.
+win = The road is kind today.
+lose = It is only gold. There is always another caravan.
+
+[gambler tarry]
+name = Tarry Bess
+face = face.folk.pirate.2
+max = 200
+bluff = 34
+tell = 58
+hello = Fifty gold, a hundred, two hundred. I'm not proud.
+good = Her left hand stops shaking.
+bad = Her left hand shakes a little.
+win = Don't look like that. It's only cards.
+lose = Well played. I didn't see that coming.
+
+[gambler lily]
+name = Mother Lily
+face = face.folk.murkin_a.4
+max = 100
+bluff = 28
+tell = 60
+hello = Mother Lily eats three flies, then she plays. Now she plays.
+good = Her throat puffs up.
+bad = She blinks one eye, then the other.
+win = Croak! That is the sound of winning.
+lose = Mother Lily is hungry again.
+
+[gambler orrel]
+name = Old Captain Orrel
+face = face.folk.guard.2
+max = 400
+bluff = 20
+tell = 56
+hello = There's nothing to do up here but cards. I've had thirty years to practise.
+good = He leans back in his chair.
+bad = He looks at his cards a second time.
+win = Thirty years, I told you.
+lose = Good. I was getting bored of winning.

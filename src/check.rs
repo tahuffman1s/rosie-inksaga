@@ -17,7 +17,7 @@ pub struct Report {
 }
 
 /// Variables the game itself answers; scripts may read them without setting them.
-pub const BUILTIN_VARS: [&str; 16] = ["gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
+pub const BUILTIN_VARS: [&str; 20] = ["rain", "snowing", "foggy", "outdoors", "gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
 
 struct Ctx<'a> {
     db: &'a Db,
@@ -149,6 +149,11 @@ impl Ctx<'_> {
                 Stmt::Shop(s) => {
                     if !self.db.shops.contains_key(&s) {
                         self.err(at, format!("no shop {s:?}"));
+                    }
+                }
+                Stmt::Cards(s) => {
+                    if !self.db.gamblers.contains_key(&s) {
+                        self.err(at, format!("no gambler {s:?}"));
                     }
                 }
                 Stmt::Warp { map, to } | Stmt::Flip { map, to } => self.spot(at, &map, &to),
@@ -434,6 +439,28 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     }
     for (id, s) in &db.scripts {
         cx.script(&at_of("script", id), s);
+    }
+    for c in db.chats.values() {
+        let at = at_of("chat", &c.id);
+        if !["road", "inn"].contains(&c.place.as_str()) {
+            cx.err(&at, format!("where = {}: road or inn", c.place));
+        }
+        if let Some(w) = &c.cond {
+            cx.cond(&at, w);
+        }
+        cx.script(&at, &c.script);
+    }
+    for f in db.fish.values() {
+        let at = at_of("fish", &f.id);
+        if let Some(w) = &f.when {
+            cx.cond(&at, w);
+        }
+        if let Some(w) = f.waters.iter().find(|w| !["river", "marsh", "sea", "snow", "desert", "forest"].contains(&w.as_str())) {
+            cx.err(&at, format!("waters: no such water {w:?}"));
+        }
+    }
+    for w in db.gamblers.values() {
+        cx.sprite(sprites, &w.face);
     }
     if !db.scripts.contains_key("start") {
         cx.err("data", "there is no [script start]: the game cannot begin".into());

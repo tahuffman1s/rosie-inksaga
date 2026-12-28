@@ -2,6 +2,7 @@
 
 [quest mq01]
 name = The King's Peace
+past = You carried Osric's letter to Highcalder. Ser Corwin and Saffi joined you. At Greywatch Keep you found that Chancellor Pryce had betrayed the kingdom.
 kind = main
 region = Caldermark
 level = 3
@@ -110,6 +111,9 @@ script:
         inn 0
       else
         inn 10
+    "Does anyone play cards?"
+      brf_hobb: Wat's in the corner with a pack of cards. He'll play Blot with anyone.
+      cards drover
     "What's the news?"
       if aldric_dead
         brf_hobb: The King is dead. We heard the bells of Highcalder from here. I closed the bar for an hour. I haven't done that since my father died.

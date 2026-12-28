@@ -127,6 +127,52 @@ pub struct Quest {
     pub region: String,
     pub level: i32,
     pub stages: Vec<(i32, String)>,
+    /// What happened in it, for the story so far.
+    pub past: String,
+}
+
+/// A talk between those who walk together.
+#[derive(Clone, Debug, Default)]
+pub struct Chat {
+    pub id: String,
+    /// inn, or road.
+    pub place: String,
+    pub cond: Option<Cond>,
+    pub script: script::Block,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Fish {
+    pub id: String,
+    pub name: String,
+    /// river marsh sea snow desert forest
+    pub waters: Vec<String>,
+    /// From so many centimetres to so many.
+    pub size: (i32, i32),
+    /// How hard it fights: 1 to 5.
+    pub fight: i32,
+    /// How often it bites, against the others.
+    pub often: i32,
+    pub when: Option<Cond>,
+    pub desc: String,
+}
+
+/// Someone who plays Blot for gold.
+#[derive(Clone, Debug, Default)]
+pub struct Gambler {
+    pub id: String,
+    pub name: String,
+    pub face: String,
+    /// The most they stake on a hand.
+    pub max: i32,
+    /// How often (of 100) they raise on nothing, and how often their face gives them away.
+    pub bluff: i32,
+    pub tell: i32,
+    pub hello: String,
+    pub good: String,
+    pub bad: String,
+    pub win: String,
+    pub lose: String,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -268,6 +314,9 @@ pub struct Db {
     pub worlds: BTreeMap<String, WorldDef>,
     pub themes: BTreeMap<String, Theme>,
     pub templates: BTreeMap<String, MapDef>,
+    pub chats: BTreeMap<String, Chat>,
+    pub fish: BTreeMap<String, Fish>,
+    pub gamblers: BTreeMap<String, Gambler>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -629,7 +678,7 @@ impl Db {
                 }
             }
             "quest" => {
-                let mut q = Quest { id: id.clone(), name: b.str("name", &b.id), kind: b.str("kind", "side"), region: b.str("region", ""), level: b.int("level", 1), stages: Vec::new() };
+                let mut q = Quest { id: id.clone(), name: b.str("name", &b.id), kind: b.str("kind", "side"), region: b.str("region", ""), level: b.int("level", 1), stages: Vec::new(), past: b.str("past", "") };
                 for (k, v) in &b.props {
                     if let Some(n) = k.strip_prefix("stage ") {
                         match n.trim().parse() {
@@ -640,6 +689,31 @@ impl Db {
                 }
                 q.stages.sort();
                 self.quests.insert(id, q);
+            }
+            "chat" => {
+                let cond = b.get("when").and_then(|c| parse_cond(c).map_err(|e| errs.push(format!("{at}: when = {c}: {e}"))).ok());
+                match script(errs) {
+                    Some(s) => {
+                        self.chats.insert(id.clone(), Chat { id, place: b.str("where", "road"), cond, script: s });
+                    }
+                    None => errs.push(format!("{at}: no `script:` section")),
+                }
+            }
+            "fish" => {
+                let size: Vec<i32> = list(b.get("size").unwrap_or("")).iter().filter_map(|x| x.parse().ok()).collect();
+                if size.len() != 2 || size[0] >= size[1] {
+                    errs.push(format!("{at}: size = smallest largest"));
+                    return;
+                }
+                let when = b.get("when").and_then(|c| parse_cond(c).map_err(|e| errs.push(format!("{at}: when = {c}: {e}"))).ok());
+                let f = Fish { id: id.clone(), name: b.str("name", &b.id), waters: list(b.get("waters").unwrap_or("river")), size: (size[0], size[1]), fight: b.int("fight", 1), often: b.int("often", 10), when, desc: b.str("desc", "") };
+                // What is caught can be eaten or sold.
+                let use_ = b.get("heal").map(|n| ("heal".to_string(), n.to_string()));
+                self.items.insert(format!("fish_{id}"), Item { id: format!("fish_{id}"), name: f.name.clone(), kind: if use_.is_some() { "use" } else { "loot" }.into(), price: b.int("price", 10), use_, icon: "icon.fish".into(), desc: b.str("desc", ""), ..Default::default() });
+                self.fish.insert(id, f);
+            }
+            "gambler" => {
+                self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });
             }
             "shop" => {
                 self.shops.insert(id.clone(), Shop { id, name: b.str("name", "Shop"), items: list(b.get("items").unwrap_or("")) });
