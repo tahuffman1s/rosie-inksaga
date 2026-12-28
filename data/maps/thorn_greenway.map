@@ -1,0 +1,41 @@
+# What a scene of the Thornwald needs besides the maps of its places. Where things are on the
+# floor of a dungeon is seen with `inkcheck map thw_larder_3`.
+
+# Mother Lacuna's good shelves.
+[more thw_larder_3]
+tiles 23,25 = jj
+tiles 27,25 = jj
+tiles 22,26 = j
+tiles 29,26 = j
+tiles 22,27 = jjj
+tiles 27,27 = jjj
+
+[more thw_root_5]
+at 43,26 = npc thw_king_asleep if !thw_king_awake and !thw_king_done
+
+# The way from Mosswater to Ilvanwy, seen once, with Elowen ahead.
+[map thw_greenway]
+name = The Greenway
+theme = forest
+kind = field
+encounters = -
+level = 10
+A = mark on :
+B = mark on :
+E = npc thw_elowen on :
+grid:
+ttttttttB:ttttttt
+tttttt..::..ttttt
+ttttt*...:...tttt
+tttt.....::...ttt
+ttt..y..::..*..tt
+ttt.....:...y..tt
+tttt.*..E:....ttt
+ttt..y...:..,..tt
+tttt.....::...ttt
+ttt..,....:.y..tt
+tttt.....::..tttt
+ttty*...::...*ttt
+tttt....:...ttttt
+tttttt.:A.ttttttt
+tttttttt:tttttttt

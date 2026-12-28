@@ -334,6 +334,9 @@ pub struct DungeonDef {
     pub down: Option<(String, String)>,
     /// Things put on a floor: floor (1-based) and the entity.
     pub ents: Vec<(i32, EntDef)>,
+    /// What `[more <floor>]` puts there, once the floor is grown: floor, place, tile.
+    pub tiles: Vec<(i32, i32, i32, char)>,
+    pub more: Vec<(i32, i32, i32, EntDef)>,
     pub at: String,
 }
 
@@ -659,9 +662,11 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
-        // Something that is only looked at (`game::scene::THINGS`).
-        Some("thing") if w.get(1).is_some_and(|t| crate::game::scene::thing_size(t).is_some()) => EntKind::Thing(a(1)?),
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
+        // Something that is only looked at (`game::scene::THINGS`), or large and without a tile
+        // of its own (a cart).
+        Some("thing") if a(1)? == "fire" || crate::game::scene::thing_size(&a(1)?).is_some() => EntKind::Thing(a(1)?),
+        Some("thing") => EntKind::Thing(format!("set:{}", a(1)?)),
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -751,7 +756,23 @@ impl Db {
     fn add_more(&mut self, errs: &mut Vec<String>) {
         for (at, map, props) in std::mem::take(&mut self.more) {
             let Some(m) = self.maps.get_mut(&map) else {
-                errs.push(format!("{at}: no map {map:?}"));
+                // A floor of a dungeon: where things are there is seen with `inkcheck map`.
+                let floor = map.rsplit_once('_').and_then(|(d, n)| Some((self.dungeons.get_mut(d)?, n.parse::<i32>().ok()?)));
+                let Some((d, n)) = floor else {
+                    errs.push(format!("{at}: no map {map:?}"));
+                    continue;
+                };
+                for (k, v) in &props {
+                    let spot = k.split_once(' ').and_then(|(w, xy)| Some((w, xy.split_once(',')?))).and_then(|(w, (x, y))| Some((w, x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?)));
+                    match spot {
+                        Some(("tiles", x, y)) => d.tiles.extend(v.chars().enumerate().map(|(i, c)| (n, x + i as i32, y, c))),
+                        Some(("at", x, y)) => match parse_ent(char::from_u32(MORE + d.more.len() as u32).unwrap_or('?'), v) {
+                            Ok(e) => d.more.push((n, x, y, e)),
+                            Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+                        },
+                        _ => errs.push(format!("{at}: {k}: `at x,y` or `tiles x,y`")),
+                    }
+                }
                 continue;
             };
             for (k, v) in &props {
@@ -1148,6 +1169,8 @@ impl Db {
                     world: b.get("world").map(|s| s.to_string()),
                     up: link("up"),
                     down: link("down"),
+                    tiles: Vec::new(),
+                    more: Vec::new(),
                     ents: Vec::new(),
                     at: at.clone(),
                 };

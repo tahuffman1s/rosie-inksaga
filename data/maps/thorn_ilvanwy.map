@@ -154,7 +154,7 @@ kind = interior
 encounters = -
 Q = warp ilv_city Q on +
 C = npc ilv_caer
-M = npc ilv_maelis_home if jars_smashed
+M = npc ilv_maelis_home if jars_smashed and plume_leaf
 X = chest strong_tea 2
 grid:
                  
@@ -204,7 +204,7 @@ theme = hall
 kind = interior
 encounters = -
 S = warp ilv_city S on +
-F = npc ilv_faelar
+F = npc ilv_faelar if q.mq02 != 20
 T = npc ilv_tamsel
 X = chest draught 2
 grid:
@@ -236,10 +236,12 @@ H = npc ilv_corriel
 C = npc ilv_petitioner
 E = npc ilv_elder_thorn
 T = trigger ilv_audience on : if q.mq02 == 20
+F = npc ilv_faelar if q.mq02 == 20
+W = npc thw_elowen if q.mq02 == 20
 grid:
 #################
 #i..k...a...k..i#
-#......_R_......#
+#.....W_R_F.....#
 #.|...._:_....|.#
 #......_:_......#
 #.|..G._:_.H..|.#

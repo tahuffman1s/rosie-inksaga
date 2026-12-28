@@ -80,10 +80,10 @@ fn people_and_things_are_put_on_the_stage() {
     assert!(here(&g, "fal_vael").is_none() && here(&g, "fal_redactor_a").is_none() && g.unseen());
     play(&mut g, "white hcl_city 1,2 2x2");
     assert_eq!(g.save.tiles.iter().filter(|t| t.0 == "hcl_city" && t.3 == '%').count(), 4);
-    for bad in ["put cow 1,1", "troop fal_vael", "here fal_vael", "white hcl_city 1,2"] {
+    for bad in ["put bell", "troop fal_vael", "here fal_vael", "white hcl_city 1,2"] {
         assert!(!scene::fits(&bad.split(' ').collect::<Vec<_>>()), "{bad}");
     }
-    assert_eq!(scene::who("troop fal_vael 9,8 hero 8,9"), ["fal_vael"]);
+    assert_eq!(scene::whom(&["troop", "fal_vael", "9,8", "hero", "8,9"]).0, ["fal_vael"]);
 }
 
 /// Hesper at the gate, and Isolde on the bridge.

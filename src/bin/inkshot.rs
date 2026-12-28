@@ -7,6 +7,7 @@
 //! stroke X0 Y0 X1 Y1 ..   a finger drawn through the points
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
+//! act X Y KIND            as if one had walked up to it (npc) or onto it (trigger)
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
 //! home own HOUSE | home put ITEM X Y [WAY] | home paper ITEM | home arrange | home touch X Y     a house of one's own
 //! days N                  so many days later; board: read the notice board; job WORK: take it on
@@ -56,6 +57,7 @@ fn main() {
             Some("go") => g.debug_go(w[1], w.get(2).copied().unwrap_or("A")),
             Some("fight") => g.debug_fight(&w[1..].iter().map(|s| s.to_string()).collect::<Vec<_>>()),
             Some("run") => g.debug_run(w[1]),
+            Some("act") => g.debug_act(n(1), n(2), w[3]),
             Some("sky") => {
                 use inksaga::game::sky::Weather;
                 g.forced = Some((n(1), match w.get(2).copied() { Some("rain") => Weather::Rain, Some("snow") => Weather::Snow, Some("fog") => Weather::Fog, _ => Weather::Clear }));

@@ -30,6 +30,8 @@ struct Ctx<'a> {
     stages: BTreeSet<(String, i32)>,
     used_scripts: BTreeSet<String>,
     used_monsters: BTreeSet<String>,
+    /// Things that scenes and maps show: a sprite of each there must be.
+    things: BTreeSet<String>,
     maps: BTreeMap<String, Map>,
 }
 
@@ -178,15 +180,17 @@ impl Ctx<'_> {
                 }
                 Stmt::Pick(_) => {}
                 Stmt::Scene(w) => {
-                    for id in crate::game::scene::who(&w) {
-                        if !self.db.npcs.contains_key(&id) {
-                            self.err(at, format!("`scene {w}`: nobody is called {id:?}"));
-                        }
-                        self.used_npcs.insert(id);
-                    }
                     if let Some(who) = w.strip_prefix("erase who ") {
                         self.written.insert(format!("gone.{}", who.split(' ').next().unwrap_or(who)));
                     }
+                    let (who, thing) = crate::game::scene::whom(&w.split(' ').collect::<Vec<_>>());
+                    for id in who {
+                        if !self.db.npcs.contains_key(&id) {
+                            self.err(at, format!("scene {w}: no person [npc {id}]"));
+                        }
+                        self.used_npcs.insert(id);
+                    }
+                    self.things.extend(thing);
                 }
                 Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_) => {}
                 Stmt::Cards(s) => {
@@ -330,14 +334,15 @@ impl Ctx<'_> {
                     }
                     self.used_scripts.insert(script.clone());
                 }
-                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) | EntKind::Thing(_) => {}
+                EntKind::Thing(t) => self.things.extend(t.strip_prefix("set:").map(str::to_string)),
+                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
             }
         }
     }
 }
 
 pub fn check(db: &Db, sprites: &Sprites) -> Report {
-    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), used_quests: BTreeSet::new(), stages: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), maps: BTreeMap::new() };
+    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), used_quests: BTreeSet::new(), stages: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), things: BTreeSet::new(), maps: BTreeMap::new() };
     let at_of = |kind: &str, id: &str| db.origin.get(&format!("{kind} {id}")).cloned().unwrap_or_else(|| format!("[{kind} {id}]"));
 
     for h in db.heroes.values() {
@@ -667,7 +672,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
                 cx.err(&at, format!("f{f}: there is no such floor"));
             }
         }
-        let ents: Vec<_> = d.ents.iter().map(|(_, e)| (e.sym, e.kind.clone(), e.cond.clone())).collect();
+        let ents: Vec<_> = d.ents.iter().map(|(_, e)| e).chain(d.more.iter().map(|m| &m.3)).map(|e| (e.sym, e.kind.clone(), e.cond.clone())).collect();
         cx.ents(&at, &ents);
         if let Some((map, to)) = &d.up {
             cx.spot(&at, map, to);
@@ -749,6 +754,11 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     for id in db.scripts.keys() {
         if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("night_") {
             cx.warn(&at_of("script", id), "nothing runs it".into());
+        }
+    }
+    for t in std::mem::take(&mut cx.things) {
+        if crate::game::scene::thing_sprite(&t, &|n| sprites.has(n)).is_none() {
+            cx.r.missing_sprites.insert(format!("prop.{t}"));
         }
     }
     let read = std::mem::take(&mut cx.read);

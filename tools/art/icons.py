@@ -1206,8 +1206,84 @@ def the_fall():
     square("tile.pennants", stack((32, 30), [(L(32, 16).line([(0, 1), (8, 3), (23, 3), (31, 1)], 0), None), (s, 0)]))
 
 
+def props():
+    """what is shot, thrown, dropped and stood about in a scene"""
+    # an arrow in the ground, and one in the air
+    s = N().line([(8, 14), (11, 5)], 0xf, 3).line([(8, 14), (11, 5)], 3).px(6, (9, 13), (8, 14))
+    s.poly([(10, 6), (9, 2), (12, 0), (14, 3), (12, 6)], 0xb).line([(11, 5), (12, 1)], 4)
+    add("prop.arrow", s)
+    s = N().line([(2, 8), (12, 8)], 0xd).poly([(11, 6), (14, 8), (11, 10)], 4).px(9, (1, 6), (2, 7), (3, 6), (4, 7), (1, 10), (2, 9), (3, 10), (4, 9))
+    add("prop.arrow.fly", s)
+    s = N().poly([(3, 12), (4, 7), (9, 4), (12, 4), (12, 7), (9, 12)], 0xd).line([(4, 12), (11, 5)], 4).line([(7, 9), (7, 6)], 7).line([(7, 9), (10, 9)], 7).px(0xf, (5, 8), (6, 7))
+    add("prop.brooch", s)
+    s = N().poly([(2, 6), (11, 3), (14, 8), (5, 12)], 0xc).poly([(2, 6), (5, 12), (5, 14), (2, 8)], 6).poly([(5, 12), (14, 8), (14, 10), (5, 14)], 8)
+    s.line([(5, 7), (10, 5)], 4).line([(6, 9), (11, 7)], 4)
+    add("prop.slab", s)
+    s = N().rect(6, 5, 9, 10, 0xf).rect(5, 6, 10, 9, 0xf).px(0xb, (7, 2), (8, 2), (7, 13), (8, 13), (2, 7), (2, 8), (13, 7), (13, 8), (4, 4), (11, 4), (4, 11), (11, 11))
+    add("prop.light", s)
+    s = N().rect(5, 6, 10, 13, 0xe).rect(6, 4, 9, 5, 9).rect(5, 3, 10, 3, 5).rect(7, 8, 8, 10, 0xf).px(0xa, (5, 6), (10, 6), (5, 13), (10, 13)).line([(5, 12), (10, 12)], 0xa)
+    add("prop.jar", s)
+    # a great stone with a lump of lead on it
+    s = N().poly([(1, 15), (1, 5), (4, 1), (11, 1), (14, 5), (14, 15)], 0xb).line([(1, 14), (14, 14)], 7).line([(13, 5), (13, 14)], 8).line([(3, 5), (5, 3)], 0xe)
+    s.d.ellipse((4, 5, 11, 12), fill=5)
+    s.line([(7, 6), (7, 11)], 0xd).line([(5, 8), (10, 8)], 0xd)
+    add("prop.seal", s)
+    # a cart, with crates on it and nothing before it
+    s = N().rect(2, 2, 7, 7, 0xb).line([(2, 4), (7, 4)], 6).rect(7, 4, 11, 7, 0xd).line([(9, 4), (9, 7)], 7).rect(1, 8, 12, 9, 7).line([(12, 9), (15, 12)], 5)
+    s.d.ellipse((3, 9, 9, 15), fill=0xc, outline=2)
+    s.line([(6, 10), (6, 14)], 4).line([(4, 12), (8, 12)], 4)
+    add("prop.cart", s)
+    # a catapult: the frame, the arm drawn back, the spoon of it
+    s = N().rect(1, 11, 14, 12, 8).line([(10, 11), (10, 4)], 7, 2).line([(10, 4), (14, 11)], 9)
+    s.line([(12, 3), (3, 8)], 0xd, 2).rect(1, 6, 4, 8, 0xb).px(4, (10, 4), (11, 4))
+    for x in (3, 12):
+        s.d.ellipse((x - 2, 11, x + 2, 15), fill=0xd, outline=3)
+        s.px(3, (x, 13))
+    add("prop.catapult", s)
+
+
+def beasts():
+    """portraits of those who are no people, cut from their pictures as foes, and two who sleep"""
+    here = os.path.dirname(OUT)
+    all_ = {}
+    for f in ("mon_a.spr", "mon_b.spr", "mon_c.spr"):
+        name = None
+        for line in open(os.path.join(here, f)):
+            line = line.rstrip("\n")
+            if line.startswith("@"):
+                name = line.split()[1]
+                all_[name] = []
+            elif name and line and not line.startswith(";"):
+                all_[name].append(line)
+
+    def cut(rows, x0, y0, w, h, bg=None):
+        l = N(w)
+        for y in range(h):
+            for x in range(w):
+                c = rows[y0 + y][x0 + x] if y0 + y < len(rows) else "."
+                if c != ".":
+                    l.px(int(c, 16), (x, y))
+                elif bg is not None:
+                    l.px(bg, (x, y))
+        return l
+
+    for face, mon, x, y in (("troll", "deep_troll", 7, 0), ("golem", "anvil_golem", 6, 0), ("bear", "bear", 8, 0), ("briar", "briar_mother", 7, 0), ("king", "hollow_king", 16, 8),
+                            ("wyrm", "forgewyrm", 16, 6), ("stag", "briar_stag", 8, 6), ("dryad", "dryad", 0, 0), ("gardener", "thorn_knight", 0, 0)):
+        rows = all_["mon." + mon]
+        add("face.beast." + face, cut(rows, x, y, 32, 32, 0xe), size=32)
+        # A nod.
+        add("face.beast." + face + ".blink", cut(["." * len(rows[0])] + rows, x, y, 32, 32, 0xe), size=32)
+    for mon, x0, x1, y0, y1 in (("forgewyrm", 18, 45, 13, 22), ("hollow_king", 20, 44, 19, 30)):
+        rows = [list(r) for r in all_["mon." + mon]]
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if rows[y][x] in "def" and (mon == "forgewyrm" or any(rows[y][k] in "01" for k in (x - 1, x + 1, x - 2, x + 2))):
+                    rows[y][x] = "3" if mon == "forgewyrm" else "1"
+        add("mon." + mon + ".asleep", cut(["".join(r) for r in rows], 0, 0, 64, 64), size=64)
+
+
 def build():
-    the_fall(); burning(); hearts(); home(); work(); tapping(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
+    the_fall(); beasts(); props(); burning(); hearts(); home(); work(); tapping(); feelings(); thieving(); crafts(); world(); items(); statuses(); schools(); moons(); ui(); fx(); emblem()
     with open(OUT, "w") as f:
         f.write("; Icons, battle effects and the title emblem. Generated by tools/art/icons.py: edit that, not this.\n\n")
         for name, l in ALL:

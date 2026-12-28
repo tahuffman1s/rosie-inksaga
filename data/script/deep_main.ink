@@ -31,14 +31,22 @@ desc = A smooth river pebble with one word carved on it: MORE. Every Dvarrin chi
 
 [script cdf_arrive]
 script:
+  if cdf_strike
+    run cdf_nine_stones
+  if q.cdf_plot >= 100 and !cdf_plot_told and !cdf_pinks
+    set cdf_pinks
+    tile cdf_town 4,14 *
+    tile cdf_town 6,14 *
   if has_writ and !cdf_q3_begun
     set cdf_q3_begun
     if chapter < 3
       set chapter 3
     title "Chapter Three" "Ink Runs, Stone Stays"
     * Cinderfoot lies where the High Road ends and the mountain begins. It has slate roofs and heaps of mine waste, and it smells of coal smoke.
-    * Above the town, the Gate Road winds up to a huge grey door in the mountain. The door is shut.
-    * Something large and flat flies over the rooftops, going north. A moment later there is a loud crash from the direction of the door.
+    scene look 25,4
+    * Above the town, the Gate Road goes up to the huge grey door of Gravenhold, in the mountain. The door is shut.
+    scene fly slab 29,4 26,0
+    * Something large and flat goes north through the air. A moment later there is a loud crash from the mountain.
     "A voice, uphill, delighted": SERVED!
     if party corwin
       corwin: Somebody's attacking the Dvarrin with one catapult. That's brave.
@@ -50,6 +58,9 @@ script:
 
 [script grv_arrive]
 script:
+  if q.grv_anvil >= 100 and !grv_anvil_stands
+    set grv_anvil_stands
+    tile grv_city 42,25 n
   if !grv_arrived
     set grv_arrived
     * The gallery opens into an enormous cavern. This is Gravenhold, the city of the Dvarrin, built inside the mountain.
@@ -62,6 +73,7 @@ script:
       corwin: I came here once with the old King's embassy. They gave us a hall, a cask of beer and a list of things we weren't to lean on. Good hosts.
     if party elowen
       elowen: No leaves, no wind, no moon. How do they know when to sleep?
+    scene come grv_gatewarden hero
     * A guard in a grey coat trots down the street. He sees who is leading you, sighs, and slows to a walk.
     "Wicket-Warden": Runesmith Ironvow. You are outside. Our record says you are outside.
     if party brakka
@@ -69,9 +81,12 @@ script:
       "Wicket-Warden": ...No. It does not mention the wicket.
       brakka: Then the wicket can be opened, and my friends may come and go by it. They're an embassy. You don't want to make an embassy leave through the mines.
     else
+      scene come cdf_brakka hero
       * Brakka has hurried up from the camp. She is out of breath.
       cdf_brakka: Then the record's wrong, Hafr. And the Moot only shut the GATE. The law doesn't mention the wicket, the small door next to it. My friends will come and go by the wicket.
     "Wicket-Warden": All right. I will have the wicket unbarred. And I will write down that you argued with me.
+    scene leave grv_gatewarden
+    scene hide cdf_brakka
     set grv_gate_open
     * The small door beside the Great Gate is now open. You can walk between Gravenhold and Cinderfoot by the Gate Road.
     quest mq03 30
@@ -87,6 +102,7 @@ script:
     set cdf_brakka_met
     * A broad, strong Dvarrin woman stands with one boot on a catapult, looking uphill. Beside her is a neat stack of stone slabs, all covered in small carved letters.
     * She has a big hammer on her back. Metal tags in her braid jingle when she turns.
+    scene fly slab 29,4 26,0
     cdf_brakka: Dead centre! Did you see it? Just left of the hinge, where the bailiff stands. That counts as delivered to the gate. I know the law, and I say it counts.
     choice
       "What are you doing?"
@@ -172,21 +188,30 @@ script:
 
 # ---------------------------------------------------------------- the Seventh Gallery
 
+[script dph_wall_falls]
+script:
+  scene shake
+  set dph_wall_down
+  tile dph_mines_4 5,4 z
+  tile dph_mines_4 7,4 z
+
 [script dph_seventh_gallery]
 script:
   if dph_wall_down
     end
-  set dph_wall_down
   * The Old Seventh Gallery ends at a wall of smooth, square stones. There is no door and no handle. A line of runes is cut across it, low down, at the height of a Dvarrin's eyes.
   if party brakka
     brakka: "Here ends the holding of the Cinderfoot Company. Beyond lies Gravenhold. Turn back." I carved that. Lovely letters, aren't they?
     brakka: Now. Third row from the floor, fourth block from the left. I left the mortar out. I told the foreman it was a special kind you couldn't see.
     * She sets the head of her hammer against the block and leans on it.
-    * The block slides out and drops. A moment later, most of the wall falls down after it.
+    run dph_wall_falls
+    * The block slides out and drops, and most of the wall falls down after it.
     brakka: HA! Eleven years, and it never moved till I wanted it to. THAT is good work.
   else
-    * You hear running feet behind you. Brakka has come from the camp, with her hammer in her hands.
+    scene stand cdf_brakka near
+    * Brakka has come running from the camp, with her hammer in her hands.
     cdf_brakka: You'd have stood there for ever. Third row, fourth block. Mind your toes.
+    run dph_wall_falls
     * She pushes one block with the head of her hammer. It slides out, and most of the wall falls down after it.
   if party saffi
     saffi: You spoiled a border wall on purpose, in case you got into a quarrel.
@@ -242,9 +267,10 @@ script:
 
 [script grv_moot_scene]
 script:
-  * This is the Moot Hall of the Seven Hammers. Seven stone seats stand in a half circle, each with an anvil in front of it. The Dvarrin vote by striking the anvils with a hammer.
-  * All seven seats are filled. In the highest sits an old Dvarrin with a long white beard full of metal tags. He is reading a slab on his knee and does not look up.
+  * The Seven Hammers sit in a half circle, each with an anvil. The Dvarrin vote by striking the anvils with a hammer.
+  * In the highest seat is an old Dvarrin with a long white beard full of metal tags. He is reading a slab on his knee and does not look up.
   grv_dorrin: Usher. There is a draught in here. I believe it is my niece.
+  scene stand cdf_brakka 8,5
   if party brakka
     * It is.
   else
@@ -253,7 +279,8 @@ script:
   grv_dorrin: Twelve slabs, Brakka.
   cdf_brakka: Thirteen. One fell short and killed a goat. I've paid the owner.
   grv_dorrin: Let the embassy show its letter.
-  * You hold up the Royal Writ. A clerk carries it to the high seat on a slate, so that nobody has to touch it. Dorrin reads it at arm's length.
+  scene walk grv_moot_clerk grv_dorrin
+  * The clerk carries the Royal Writ to the high seat on a slate, so that nobody has to touch it. Dorrin reads it at arm's length.
   grv_dorrin: Rosalind of Caldermark. The Candle King's girl. Nice handwriting, for ink. What does Caldermark want from Gravenhold?
   choice
     "The Plume of Stone. Before the Redactors reach it."
@@ -277,7 +304,9 @@ script:
   "A very old Hammer, eyes shut (Thrain Echohall, of Lore)": Lore is bored. When somebody entertains me, I will vote.
   "A Hammer with their head down (Bryndis Coalbraid, of Hearths)": Hearths is not listening. I have troubles of my own.
   grv_dorrin: Then you may go and talk to each of them in their own hall. That is the custom. The Moot will rest until you ask for the vote, or until you leave. I would leave. Usher, the hammers.
-  * Seven hammers ring once on seven anvils, and the meeting is over. Three of the Hammers walk out by the west door.
+  scene shake
+  * Seven hammers ring once on seven anvils, and the meeting is over.
+  scene leave grv_hroda_seat grv_thrain_seat grv_bryndis_seat
   if party corwin
     corwin: Three votes. I've known castles that were easier to win.
   if party saffi
@@ -286,6 +315,7 @@ script:
     elowen: My people shut their wood as well. It came in anyway.
   "Kettil Farwalker": Lamplighter. Come and talk to me when the hall clears. I am the only vote you have, and I would like some more.
   set grv_moot_met
+  scene hide cdf_brakka
   quest mq03 40
 
 [script grv_sway_count]
@@ -304,7 +334,11 @@ script:
 
 [script grv_vote_scene]
 script:
-  * The usher bangs on the floor. The seven Hammers sit at their seven anvils. The hall is packed. Half of Gravenhold has come to see the vote.
+  scene stand grv_openhand 3,10
+  scene stand grv_carver 5,10
+  scene stand grv_advocate 11,10
+  scene stand grv_deepener 13,10
+  * The usher bangs on the floor. The seven Hammers sit at their seven anvils. Every bench is taken, and people are standing out in the street to hear the vote.
   grv_dorrin: The embassy of Caldermark asks leave to go down the Underway, with the gate and the stair kept open while they are below. Strike once for no, twice for yes. Clerk, call the Hammers.
   "Clerk of the Moot": Barrowlock, of Gates.
   "Skaldi Barrowlock": Against. (He strikes once.)
@@ -322,16 +356,22 @@ script:
   "Clerk of the Moot": ...Does the Hammer of Hearths mean "for"?
   "Bryndis Coalbraid": I mean what I said. Carve it the way I said it.
   "Clerk of the Moot": Four for. High Graver, your vote.
-  * Dorrin Flintlaw looks at his niece. He turns his hammer round in his hand. Then he strikes once, very hard.
+  * Dorrin Flintlaw looks at his niece. He turns his hammer round in his hand.
+  scene shake
+  * He strikes once, very hard.
   grv_dorrin: Against. That is four to three. The embassy has won.
   grv_dorrin: My own plan must wait until the embassy comes back, or does not. The seal comes off the Underway within the hour. Carve it.
+  scene stand cdf_brakka 8,5
   if party brakka
     brakka: HA! THAT is how you win an argument!
     grv_dorrin: You won by one vote, niece. Don't count on it next time.
   else
     cdf_brakka: HA! THAT is how you win an argument!
     grv_dorrin: You won by one vote, niece. Don't count on it next time.
-  * The crowd goes out, arguing loudly. Dorrin comes down from the high seat. He is shorter than he looked up there.
+  scene leave grv_openhand grv_carver grv_advocate grv_deepener
+  scene walk grv_dorrin hero
+  scene face grv_dorrin hero
+  * Dorrin has come down from the high seat. He is shorter than he looked up there.
   grv_dorrin: Lamplighter. I voted against you, and I would do it again. There are nine thousand people under this roof. If I make a mistake, they pay for it.
   choice
     "You're not wrong to be afraid."
@@ -342,6 +382,7 @@ script:
       grv_dorrin: Hm. You sound like my niece. You have spent too long with her.
   grv_dorrin: The Wyrm sleeps on the Plume. Do not wake it. If you do wake it, do not lose.
   grv_dorrin: And bring my sister's daughter back up alive. I have not finished arguing with her.
+  scene hide cdf_brakka
   set moot_swayed
   rep graven 10
   xp 900
@@ -358,22 +399,34 @@ script:
       grv_dorrin: Then I did not hear it, and neither did the clerk. Did you, clerk?
       "Clerk of the Moot": I was sharpening my chisel, High Graver.
       end
+  scene stand cdf_brakka hero
   if party brakka
     * Brakka steps up beside you.
   else
-    * Brakka is standing in the doorway. She has heard every word.
+    * Brakka has come in from the street. She has heard every word.
   cdf_brakka: And I'm going with them. Carve that too.
   grv_dorrin: Niece. There is a seal of the Seven Hammers on that door. If you break it, you break the law of the whole Moot. I must cut the oath-tags from your beard. All of them.
   cdf_brakka: Those are my oaths, Uncle. Do you know what my grandmother would do to me?
   grv_dorrin: She was my mother. I know exactly what she would do.
   cdf_brakka: Then cut them off neatly. I'll want them back one day.
-  * She goes out. Nobody stops her. Dorrin Flintlaw keeps looking at the place where she stood.
+  scene leave cdf_brakka
+  * Nobody stops her. Dorrin Flintlaw keeps looking at the place where she stood.
   grv_dorrin: ...Lamplighter. The guard on the Underway door goes off watch at the next bell. The guard who takes over will be late. I will see to that. I am not helping you. Go away.
-  * A little later, at the Underway door, Brakka brings her hammer down on the seal of the Seven Hammers. It breaks. The noise rings through the whole hold.
+  fx dark
+  warp grv_city 42,6
+  scene hide grv_seal_guard
+  scene stand cdf_brakka 42,3
+  scene face cdf_brakka 42,2
+  * A little later, at the Underway door. The guard has gone. Brakka lifts her hammer over the seal of the Seven Hammers.
+  scene shake
+  set grv_seal_broken
+  * It breaks. The noise rings through the whole hold.
   if party corwin
     corwin: Somebody find her a drink.
   if party elowen
     elowen: Where will she sleep now?
+  scene walk cdf_brakka hero
+  scene hide cdf_brakka
   set grv_moot_defied
   rep graven -10
   quest mq03 60
@@ -551,7 +604,9 @@ name = Hroda Geldspar, Hammer of Tallies
 sprite = char.dvarrin_f
 face = face.folk.dvarrin_f.2
 script:
-  if q.mq03 == 50
+  if q.mq03 < 40
+    grv_hroda_seat: The Moot is sitting. Speak to the High Graver first. He is the one with the beard.
+  elif q.mq03 == 50
     grv_hroda_seat: I am in my seat with my hammer in my hand. We are only waiting for the High Graver to call the vote. He is sitting just there.
   elif plume_stone
     grv_hroda_seat: I have started a new ledger. On the left I write what the hold still has. On the right I should write what we have lost. I have asked on every street, and nobody can tell me.
@@ -643,7 +698,9 @@ name = Thrain Echohall, Hammer of Lore
 sprite = char.elder_m
 face = face.folk.elder_m.3
 script:
-  if q.mq03 == 50
+  if q.mq03 < 40
+    grv_thrain_seat: Hm? Not me. Him, up there.
+  elif q.mq03 == 50
     grv_thrain_seat: I am awake. Clerk, write that down. I am not always awake for a vote.
   elif plume_stone
     grv_thrain_seat: I moved the second stool next to the fire, and I talk to it. Don't look at me like that.
@@ -703,7 +760,7 @@ name = Bryndis Coalbraid, Hammer of Hearths
 sprite = char.elder_f
 face = face.folk.elder_f.1
 script:
-  if has grv_pebble and !grv_sway_heir
+  if has grv_pebble and !grv_sway_heir and q.mq03 >= 40
     * You hold out the pebble from the kobolds' hoard. The Hammer of Hearths stares at it.
     grv_bryndis_seat: "MORE." He was ten months old and he wanted more porridge. I've waited six years for this. And you bring it now, after breaking our law, when I can't even vote for you.
     grv_bryndis_seat: Thank you. Thank you. I can't say any more in here.
@@ -711,6 +768,9 @@ script:
     set grv_sway_heir
     rep graven 3
     xp 300
+    end
+  if q.mq03 < 40
+    grv_bryndis_seat: Not now. The High Graver speaks first. That's how it goes in here.
     end
   if q.mq03 == 50
     grv_bryndis_seat: I've got my hammer and I know what I'll say. Tell Dorrin to stop scowling and call the vote.
@@ -736,9 +796,10 @@ script:
 script:
   if dph_isolde_met
     end
-  set dph_isolde_met
-  * The last stair of the Underway ends at a huge door of black iron. It is warm. Someone is sitting on a milestone in front of it, with a long sword across her knees.
-  * She wears dark armour, and the crest on it has been scratched out. She is alone. She does not get up.
+  * The last stair of the Underway ends at a huge door of black iron. It is warm.
+  scene stand dph_isolde_forge near
+  * Someone is waiting in front of it, with a long sword in her hands.
+  * She wears dark armour, and the crest on it has been scratched out. She is alone.
   if party corwin
     dph_isolde_forge: Corwin. You're late. I've been listening to you come down for an hour. Your left knee still hurts.
     corwin: Isolde. You still sit with your back to the wall.
@@ -769,8 +830,10 @@ script:
     saffi: I think this is a terrible idea. I could tell you why. Nobody is asking me to.
   if party elowen
     elowen: I watched her eyes. She is not lying. That does not mean she is safe.
-  * Isolde stands up and pushes the iron door open with her shoulder. Hot air comes out. It is dark inside, with a red glow.
+  set dph_isolde_met
+  * Isolde pushes the iron door open with her shoulder. Hot air comes out.
   dph_isolde_forge: I will go first. If you want to stab me in the back, do it properly.
+  scene leave dph_isolde_forge
   quest mq03 70
 
 [npc dph_isolde_rest]
@@ -815,8 +878,8 @@ script:
   if plume_stone
     end
   * This is the Forge of the Wyrm. No Dvarrin built it. The anvils are as big as houses, and the hammers beside them were made for giants. Everything is cold except the floor.
-  * In the middle, curled around a block of black stone, the Wyrm of Brannoch is asleep. Its back is rock and its belly glows like coal. It breathes very slowly.
-  * One grey feather stands upright in the block, right under its jaw.
+  * The Wyrm of Brannoch is asleep. Its back is rock and its belly glows like coal. It breathes very slowly.
+  * One grey feather stands upright in the rock, right under its jaw.
   dph_isolde_forge: There it is. I can't reach it without touching the beast. And my sword is no use. I tried to find its name to cut, but it is older than names.
   if party brakka
     brakka: "DO NOT WAKE THE WYRM." It's been on our Wall for eight hundred years, in the top row, in big letters. And now you're going to do it. I should stop you, but I want to see.
@@ -827,83 +890,128 @@ script:
   dph_isolde_forge: Someone quick must take it. I would say you, lamplighter. I don't think it can see you at all.
   choice
     "I'll take it. Everyone be ready."
-      * You walk forward. The others stay where they are.
+      * The others stay where they are.
     "I've put my hand in dark wells before. This is the same, only hotter."
-      * You walk forward.
+      dph_isolde_forge: Then go.
     "Stand back."
-      * They stand back. You walk forward.
+      * They stand back.
     "Not yet. We need a moment."
       dph_isolde_forge: Take your time. It has slept for two thousand years. It will sleep a little longer.
       end
+  scene hero 24,23
   * Up close the Wyrm smells of struck flint. You could climb into one of its nostrils. You reach in under the jaw, past a tooth as long as your arm, and take hold of the Plume of Stone.
-  * It is very heavy for a feather. It comes out of the block with a loud scrape.
-  fx shake
+  set dph_plume_out
+  * It is very heavy for a feather. It comes out of the rock with a loud scrape.
+  scene shake
+  scene hide dph_wyrm
+  scene stand dph_wyrm_awake 23,21
+  scene face dph_wyrm_awake 23,30
   * An eye opens. It is the size of a shield, and it glows orange. It looks straight through you, as if you were not there. Then it sees the others.
   if party corwin
     corwin: Shields. SHIELDS! Lamplighter, get behind me. Now!
-  * Isolde is already running round toward the tail.
-  fx flash
+  scene walk dph_isolde_forge 27,21
+  * Isolde is already round by the tail.
   battle forgewyrm noflee
   * The Wyrm of Brannoch lays its great head down again on the bare stone. It sighs, and the ash blows off the floor. It is not dead. It has had enough of you, and it goes back to sleep.
+  scene hide dph_wyrm_awake
+  scene stand dph_wyrm 23,21
   * The eye closes. The slow breathing starts again.
   if party brakka
     brakka: We didn't kill it. We just tired it out. That still counts!
   xp 1500
   heal
-  * The Forge is quiet. Dame Isolde stands twenty paces from the party. Her sword is still in her hand.
+  scene face dph_isolde_forge hero
+  * The Forge is quiet. Dame Isolde's sword is still in her hand.
   dph_isolde_forge: The truce was until the Forge floor. This is the floor. Give it to me, lamplighter.
   if party corwin
     corwin: No.
-    * Ser Corwin Hale walks out between you and her. He is limping. He does not hurry.
+    scene stand dph_corwin hero
+    scene walk dph_corwin dph_isolde_forge
+    * Ser Corwin Hale has gone over to her. He is limping. He does not hurry.
   else
-    * You hear boots on the last stair. It is Ser Corwin Hale, with his shield on his arm. He has come down from the camp alone, through the whole Underway.
-    "Corwin": Somebody said she'd be here. I'd have come sooner, but for the knee.
-    "Corwin": No, Isolde.
-  "Corwin": You'll not take it from a lamplighter. You'll have to take it from me. That's how we were taught, and I still remember it.
+    scene come dph_corwin dph_isolde_forge
+    * It is Ser Corwin Hale, with his shield on his arm. He has come down from the camp alone, through the whole Underway.
+    dph_corwin: Somebody said she'd be here. I'd have come sooner, but for the knee.
+    dph_corwin: No, Isolde.
+  dph_corwin: You'll not take it from a lamplighter. You'll have to take it from me. That's how we were taught, and I still remember it.
   dph_isolde_forge: You will lose. You are fifty-six, and you are tired.
-  "Corwin": I've had worse. I've had worse this week.
+  dph_corwin: I've had worse. I've had worse this week.
   dph_isolde_forge: ...Alone, then. The rest of you, stay back. If he falls I will not cut his name. I give you my word.
   if party elowen
     elowen: Ser Corwin. I will not sing over you until it is done. But I will stand very near.
+  scene face dph_corwin dph_isolde_forge
+  scene face dph_isolde_forge dph_corwin
   * They salute each other. It is the same salute.
   battle isolde_1 noflee nolose alone corwin
   set isolde_duel_1
   if won
     set dph_corwin_won
+    scene kneel dph_isolde_forge
     * Her sword flies out of her hand and rings on the floor. Isolde is down on one knee, with the rim of Corwin's old, dented shield at her throat.
     dph_isolde_forge: ...You always did hit harder after you had said sorry.
-    "Corwin": I haven't said sorry.
+    dph_corwin: I haven't said sorry.
     dph_isolde_forge: You have been saying sorry for nine years. All of Brindleford could hear it.
-    * He takes the shield away and holds out a hand. She looks at it. Then she gets up by herself.
+    * He takes the shield away and holds out a hand. She looks at it.
+    scene rise dph_isolde_forge
+    * Then she gets up by herself.
     dph_isolde_forge: Keep the feather. Vael will get it from you in the end. He says he has read how this goes. But he won't get it from me, and not today.
   else
-    * Corwin's shield is knocked away and he falls on his back. The point of the name-cutting sword rests on the crest over his heart.
-    "Corwin": Go on, then. You'd be doing me a favour. Nobody would have to remember Greywatch.
+    scene fall dph_corwin
+    * Corwin's shield is knocked away and he is on his back. The point of the name-cutting sword rests on the crest over his heart.
+    dph_corwin: Go on, then. You'd be doing me a favour. Nobody would have to remember Greywatch.
     dph_isolde_forge: No. One of us should keep a name.
+    scene rise dph_corwin
+    scene face dph_isolde_forge hero
     * She lifts the sword away, turns to you, and holds out her hand for the Plume. Then she stops. The point of her sword moves from side to side, as if it cannot find you.
     dph_isolde_forge: ...I can't find you. I am looking straight at you, and there is no name there to cut.
     dph_isolde_forge: I was ordered to bring him the Plume. He never told me how to take it from someone like you. Keep it. He says he has read how this goes, and that he will get it in the end. Let him come himself.
-  * She puts the sword away. At the way out she stops, without turning round.
+  * She puts the sword away.
   dph_isolde_forge: Corwin. That speech. It was a mile and a half.
-  * Then she goes up into the dark, alone.
+  scene leave dph_isolde_forge
   if party corwin
     corwin: ...It was two miles. I should know. I was the one being carried.
   give plume_stone_item
   set plume_stone
   * You have the Plume of Stone. It feels like a mason's chisel in your hand. Where its tip touches the rock, old carvings show again.
+  scene hide dph_corwin
   if party brakka
     brakka: Hold still, all of you. I'm not leaving this floor unsigned.
-    * She takes a chisel from her belt and cuts a line of runes into the foot of the block, quick and deep. It is the names of the party, every one, and the date.
+    * She takes a chisel from her belt and cuts a line of runes into the floor, quick and deep. It is the names of the party, every one, and the date.
     brakka: Ink runs. Stone stays. If you want to be remembered, get carved.
     * Your name is there with the rest. Nobody has ever written it down before.
   if party saffi
     saffi: I said this was a terrible idea, and I was right. It also worked. I'd like somebody to remember both.
   quest mq03 100
   xp 1200
+  fx dark
   * The climb back is long, and nobody talks much. The echo of the Underway follows you up. On the fourth stair it says something, in a voice that is not any of yours.
   warp grv_city U
   * You are back in Gravenhold, with its lamps and hammers and loud arguments. High Graver Dorrin will want to see what was under his dragon.
   run plume_check
+
+[npc dph_corwin]
+name = Corwin
+sprite = char.corwin
+face = face.corwin
+script:
+  dph_corwin: Go on. I'm right behind you.
+
+[npc dph_wyrm_awake]
+name = The Wyrm of Brannoch
+sprite = mon.forgewyrm
+face = face.beast.wyrm
+script:
+  * It looks straight through you.
+
+[npc dph_wyrm]
+name = The Wyrm of Brannoch
+sprite = mon.forgewyrm.asleep
+face = face.beast.wyrm
+script:
+  if plume_stone
+    * The Wyrm of Brannoch is asleep again. It breathes very slowly. You go round it.
+  else
+    * The Wyrm of Brannoch is asleep. The heat of it is hard to stand in.
 
 # ---- things found below
 

@@ -39,20 +39,22 @@ Z = rub cdf_claim_stone on o
 2 = npc cdf_letter_girl
 3 = chest spark_stone 3
 4 = chest seed_guard
-5 = npc cdf_dog
+5 = npc cdf_dog if !cdf_plot_told
 6 = npc cdf_miner
+7 = thing catapult
+8 = thing cart if !plume_stone
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^
 ^^^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^
 t^^^^.......,.^^^^^......::.....^^
 ttrrrrrrr................::Pfff.^^
-t.rrrrrrr..rrrrr..rrrrr..::..nn.^^
+t.rrrrrrr..rrrrr..rrrrr..::..7..^^
 t.rrrrrrr..rrrrr..rrrrr..::B.C.3^^
 t.#v#I#v#..v#G#v..##S#vn.::..oox^^
 t....:.......:......:.u..::.f.ff^^
 t..,.:F......:......:...l::.....^^
 t....::::::::::::::::::::::....,^^
-t.rrrrrl::.D..l....J.....::.rrrr^^
+t.rrrrrl::.D..l....J8....::.rrrr^^
 t.rrrrr.::..w..E...,.....::.rrrr^^
 t.v#T#v.::.*.*...........::.#H#v^^
 t.g.::::::..*..,..,.....L:::::.^^^
@@ -221,7 +223,7 @@ grid:
 #################
 #################
 #################
-####kkk..kk.x####
+####kkk.hkk.x####
 ####.........####
 ####.cccc....####
 ####..D...m.q####
@@ -350,6 +352,7 @@ enter = grv_arrive
 A = mark
 B = warp dph_mines_4 > on d
 U = warp dph_underway_1 < on >
+U = thing seal on > if q.mq03 < 60 and !grv_seal_broken
 L = warp gld_lodge_grv A on +
 D = warp grv_moot A on +
 I = warp grv_inn A on +
@@ -364,7 +367,7 @@ P = sign "THE WALL OF LAW. First Law: What is carved is true. Second Law: What i
 Q = sign "Law of Gates: the Great Gate shall open or shut by vote of the Seven Hammers. Four votes are needed. (Someone has added in smaller letters: A WICKET IS NOT A GATE.)" on s
 R = rub grv_rub_debt on %
 X = rub grv_rub_oath on %
-V = rub grv_rub_anvil on %
+V = rub grv_rub_anvil on % if q.grv_anvil < 100
 Z = chest seed_might
 1 = npc grv_seal_guard if q.mq03 < 60
 2 = npc grv_gatewarden
@@ -438,23 +441,23 @@ encounters = -
 floor = .
 A = warp grv_city D on +
 D = npc grv_dorrin
-1 = npc grv_hroda_seat if q.mq03 >= 50
-2 = npc grv_thrain_seat if q.mq03 >= 50
+1 = npc grv_hroda_seat if q.mq03 == 30 or q.mq03 >= 50
+2 = npc grv_thrain_seat if q.mq03 == 30 or q.mq03 >= 50
 3 = npc grv_skaldi
 4 = npc grv_ulf
 5 = npc grv_kettil
-6 = npc grv_bryndis_seat if q.mq03 >= 50
+6 = npc grv_bryndis_seat if q.mq03 == 30 or q.mq03 >= 50
 7 = npc grv_moot_clerk
 8 = npc grv_moot_usher
 grid:
 #################
 #################
 ##l..i..a..i..l##
-##...1..D..2...##
-##.3.........4.##
-##....:::::....##
+##...1..Dn.2...##
+##.3.n.....n.4.##
+##.n..:::::..n.##
 ##.5..:___:..6.##
-##....:___:....##
+##.n..:___:..n.##
 ##.|..:::::..|.##
 ##......:......##
 ##.q.q..:..q.q.##
@@ -606,7 +609,7 @@ floor = .
 A = warp grv_city H on +
 D = npc grv_bryndis if q.mq03 < 50
 E = npc grv_grandson
-F = npc grv_hearth_cat
+F = npc grv_hearth_cat on q
 grid:
 #################
 #################

@@ -11,6 +11,11 @@ enter = thw_glade_enter
 C = warp thw_cottage D on +
 A = mark on :
 B = npc thw_briar_nest if thw_patrol_known and !thw_briar_done
+L = npc thw_bren if thw_patrol_known and q.thw_patrol < 100
+N = npc thw_oriel if thw_patrol_known and q.thw_patrol < 100
+O = npc thw_hask if thw_patrol_known and q.thw_patrol < 100
+P = npc thw_patient_sol
+Q = npc thw_patient_wim
 D = npc thw_patient_dara
 F = npc thw_patient_ivo
 G = npc thw_patient_hesk
@@ -26,9 +31,9 @@ grid:
 tttttttttttttttttttttttttttttttttt
 tttttttttttttttttttttttttttttttttt
 tttttttttttttttttttttttttttttttttt
-ttttt....................ytyyyyttt
-ttt......rrrrrrr............B.yttt
-ttt..w...rrrrrrr.fffffff.yy.yyyttt
+ttttt....................yL.Nyyttt
+ttt......rrrrrrr...........B..yttt
+ttt..w...rrrrrrr.fffffff.yO..yyttt
 ttt..K...#v#C#v#.f*q*q*f.......ttt
 ttt.....j.j.:.j.p...D.Ff.......ttt
 ttt.........:....fq*.*qf.......ttt
@@ -49,7 +54,7 @@ ttttY..g.*.g::....--~~~~~--...tttt
 tttt.....g..::.....~~~~~~~....tttt
 tttt."""....::.S......-.......tttt
 tttt.""..M..::..q..........q..tttt
-ttttt.....%.::..G..........H..tttt
+ttttt.....%.::..GP.........HQ.tttt
 tttttt......:A..............tttttt
 tttttttttttt::tttttttttttttttttttt
 tttttttttttt::tttttttttttttttttttt
@@ -60,11 +65,13 @@ theme = house
 kind = interior
 encounters = -
 D = warp thw_glade C on +
-M = npc thw_maelis
+M = npc thw_maelis if !jars_smashed or !plume_leaf
 L = npc thw_lacuna_home if q.mq02 < 60
-P = npc thw_patient_bed
+P = npc thw_patient_bed if !jars_smashed or thw_bed_here
 K = warp thw_larder_1 < on > if q.mq02 >= 60
+K = thing in.library.shelf on > if q.mq02 < 60 and !thw_cellar_open
 T = trigger thw_cottage_scene if q.mq02 == 50
+B = trigger thw_bed_note touch if jars_smashed and !thw_bed_here
 grid:
                  
                  
@@ -73,7 +80,7 @@ grid:
  #.............# 
  #b.M......m.q.# 
  #.......L.....# 
- #b.P..........# 
+ #bBP..........# 
  #.............# 
  #b....j...j.K.# 
  #....TTT......# 
@@ -157,7 +164,7 @@ f4 = chest sword_5
 f4 = chest sovereign_remedy
 f4 = chest gold 420
 f4 = trigger thw_root_knight once
-f5 = npc thw_hollow_king
+f5 = npc thw_hollow_king if thw_king_awake or thw_king_done
 f5 = chest seed_ink
 
 [encounters enc_thw_paths]

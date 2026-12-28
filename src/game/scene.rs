@@ -11,11 +11,18 @@
 //! (or `hero`, both as who looks and as whom at): to look there. `scene shake`. `scene water MAP 3,4 6x2`: it runs in from the left.
 //! `scene lamps off` (or `on`): every lamp and window of the map. `scene look 20,4`: that page is
 //! shown until the script ends. `scene wait 6`: so many beats.
-//! `scene here NPC 12,4`: they stand there at once. `scene troop A 12,4 B 13,4`: several walk at
+//! `scene here NPC 12,4` (or `stand`): there at once. `scene troop A 12,4 B 13,4`: several walk at
 //! the same time (`hero` too). Instead of a place, `near` is one beside the leader (`here`, `come`).
-//! `scene put bell 12,4`: a thing (`tile.bell` or `icon.bell`), `scene lift bell`: gone again.
+//! `scene put bell 12,4`: a thing (`tile.bell` or `icon.bell`), `scene lift bell` (or `clear`): gone again.
 //! `scene fall` and `scene hide` take several people.
 //! `scene white MAP 3,4 2x2`: white at once. `scene hide hero`: a scene elsewhere, without them.
+//!
+//! In a dungeon nobody knows where the leader stands: a place may also be `near` (free, a step or
+//! two before them), `ahead` (the tile before them), `hero`, or somebody's id (beside whom one goes).
+//! `scene leave A B`: together. `scene kneel NPC`.
+//! `scene fly THING 4,5 hero [stays]`: a thing goes through the air (`arrow slab light`, or an icon).
+//! `scene put THING 4,5`, `scene clear THING`: it lies there, or no more. `scene lights 3,4 6x2`:
+//! a light goes up from each of these tiles.
 
 use super::stage::{Act, Actor};
 use super::{diorama, facing, hash, Dirty, Game, Input, Mode, FOOT, PAGE_H, PAGE_W, PANEL, PERSON, VIEW};
@@ -38,16 +45,28 @@ enum What {
     Tiles(Vec<(i32, i32)>),
     Who(usize),
     Fire(Vec<(i32, i32)>),
-    /// Somebody (or, `None`, the leader) on foot; `off`: and then they are away.
-    Walk { who: Option<usize>, path: VecDeque<(i32, i32)>, off: bool },
+    Walk(Vec<Walker>),
+    /// A thing through the air: its picture, from where to where, and whether it stays there.
+    Fly { name: String, from: (i32, i32), to: (i32, i32), stays: bool },
+    /// So many lights go up, each from its tile.
+    Lights(Vec<(i32, i32)>),
     Fall(Vec<String>),
     Shake,
     /// Column by column.
     Water(Vec<Vec<(i32, i32)>>),
     Wait(i32),
-    /// Several on foot at the same time.
-    Troop(Vec<(Option<usize>, VecDeque<(i32, i32)>)>),
 }
+
+/// Somebody (or, `None`, the leader) on foot; `off`: and then they are away.
+struct Walker {
+    who: Option<usize>,
+    path: VecDeque<(i32, i32)>,
+    off: bool,
+}
+
+/// How far up a light goes, and in how many beats it is there.
+const UP: f32 = 5.0;
+const RISE: i32 = 8;
 
 /// What of a scene lasts until the map is entered anew.
 #[derive(Default)]
@@ -55,6 +74,7 @@ pub(crate) struct Staged {
     /// Who is not here any more, and who lies on the ground.
     away: BTreeSet<String>,
     fallen: BTreeSet<String>,
+    knelt: BTreeSet<String>,
     /// Who came in and is not one of the map's own (or stands in for the one who is).
     guests: BTreeSet<String>,
     /// The lamps are out.
@@ -123,23 +143,35 @@ const HUNG: [(&str, f32); 3] = [("ribbon", 1.5), ("pennants", 1.0), ("circle", 1
 
 /// Something one can walk over.
 pub(crate) fn flat(what: &str) -> bool {
-    what == "circle"
+    what == "circle" || what.starts_with("prop:")
 }
 
 pub fn thing_size(what: &str) -> Option<f32> {
     THINGS.iter().chain(&HUNG).find(|t| t.0 == what).map(|t| t.1)
 }
 
-/// The people a scene is about. (For the checker.)
-pub fn who(what: &str) -> Vec<String> {
-    let w: Vec<&str> = what.split_whitespace().collect();
-    let who: Vec<&str> = match w.as_slice() {
-        ["erase", "who", id, ..] | ["walk" | "come" | "face" | "here" | "leave" | "rise", id, ..] => vec![id],
-        ["hide" | "fall", who @ ..] => who.to_vec(),
-        ["troop", who @ ..] => who.iter().step_by(2).copied().collect(),
-        _ => Vec::new(),
-    };
-    who.into_iter().filter(|w| *w != "hero").map(String::from).collect()
+/// Is this a place: `4,5`, or a word that is one?
+fn a_place(s: &str) -> bool {
+    pair(s, ',').is_some() || s.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') && !s.is_empty()
+}
+
+/// The person a scene is about, and the thing (for the checker).
+pub fn whom(w: &[&str]) -> (Vec<String>, Option<String>) {
+    let ids = |v: &[&str]| v.iter().filter(|s| pair(s, ',').is_none() && !["near", "ahead", "hero", "who", "quill", "stays"].contains(s)).map(|s| s.to_string()).collect();
+    match w {
+        ["troop", rest @ ..] => (rest.iter().step_by(2).filter(|s| **s != "hero").map(|s| s.to_string()).collect(), None),
+        ["here" | "walk" | "come" | "stand" | "face" | "leave" | "hide" | "fall" | "rise" | "kneel" | "hero", rest @ ..] => (ids(rest), None),
+        ["erase", "who", id, ..] => (vec![id.to_string()], None),
+        ["fly", thing, rest @ ..] => (ids(rest), Some(thing.to_string())),
+        ["put", thing, rest @ ..] => (ids(rest), Some(thing.to_string())),
+        ["clear" | "lift", thing] => (Vec::new(), Some(thing.to_string())),
+        _ => (Vec::new(), None),
+    }
+}
+
+/// The picture of a thing in a scene, or on a map.
+pub fn thing_sprite(name: &str, there: &dyn Fn(&str) -> bool) -> Option<String> {
+    ["prop", "icon", "tile"].iter().map(|k| format!("{k}.{name}")).find(|n| there(n))
 }
 
 /// Is this a scene that can be played? (For the script reader.)
@@ -149,13 +181,14 @@ pub fn fits(w: &[&str]) -> bool {
         ["erase", _, at, size] | ["erase", _, at, size, "quill"] => pair(at, ',').is_some() && pair(size, 'x').is_some(),
         ["fire", at, n] => pair(at, ',').is_some() && n.parse::<i32>().is_ok(),
         ["out"] | ["shake"] => true,
-        ["here" | "come", _, "near"] | ["face", _, "hero"] => true,
-        ["walk" | "come" | "face" | "here", _, at] | ["hero" | "look", at] => pair(at, ',').is_some(),
+        ["here" | "walk" | "come" | "stand" | "face", _, at] | ["hero", at] => a_place(at),
+        ["put", what, at] => !what.is_empty() && a_place(at),
         ["troop", who @ ..] => !who.is_empty() && who.len() % 2 == 0 && who.chunks(2).all(|c| pair(c[1], ',').is_some()),
-        ["put", what, at] => THINGS.iter().any(|t| t.0 == *what) && (*at == "near" || pair(at, ',').is_some()),
-        ["lift", what] => THINGS.iter().any(|t| t.0 == *what),
         ["white", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some(),
-        ["leave" | "rise", _] | ["hide" | "fall", _, ..] => true,
+        ["look", at] => pair(at, ',').is_some(),
+        ["leave" | "hide" | "fall", _, ..] | ["rise" | "kneel" | "clear" | "lift", _] => true,
+        ["fly", _, from, to] | ["fly", _, from, to, "stays"] => a_place(from) && a_place(to),
+        ["lights", at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
@@ -208,23 +241,18 @@ impl Game {
                 }
             }
             ["hero", at] => {
-                let Some(to) = pair(at, ',') else { return };
+                let Some(to) = self.place(at, None) else { return };
                 let way = self.way_of((self.save.x, self.save.y), to, None);
                 match way.filter(|w| !self.auto_win && !w.is_empty()) {
-                    Some(path) => self.play(Scene::of(What::Walk { who: None, path, off: false })),
+                    Some(path) => self.play(Scene::of(What::Walk(vec![Walker { who: None, path, off: false }]))),
                     None => (self.save.x, self.save.y) = to,
                 }
                 self.touch(Dirty::Some);
             }
             ["walk", id, at] => {
-                let (Some(i), Some(to)) = (self.on_stage(id), pair(at, ',')) else { return };
+                let Some(i) = self.on_stage(id) else { return };
+                let Some(to) = self.place(at, Some(i)) else { return };
                 self.send_to(i, to, false);
-            }
-            ["here", id, at] => {
-                let Some((x, y)) = self.place(at) else { return };
-                self.staged.away.remove(*id);
-                self.guest(id, x, y);
-                self.touch(Dirty::Some);
             }
             ["troop", who @ ..] => {
                 let mut troop: Vec<(Option<usize>, (i32, i32))> = Vec::new();
@@ -235,11 +263,11 @@ impl Game {
                     }
                 }
                 let all: Vec<Option<usize>> = troop.iter().map(|t| t.0).collect();
-                let mut ways = Vec::new();
+                let mut ways: Vec<Walker> = Vec::new();
                 for (i, to) in troop {
                     let from = i.map_or((self.save.x, self.save.y), |i| (self.map.ents[i].x, self.map.ents[i].y));
                     match self.way_past(from, to, &all).filter(|w| !self.auto_win && !w.is_empty() && (self.seen(from.0, from.1) || self.seen(to.0, to.1))) {
-                        Some(w) => ways.push((i, w)),
+                        Some(path) => ways.push(Walker { who: i, path, off: false }),
                         None => match i {
                             Some(i) => (self.map.ents[i].x, self.map.ents[i].y) = to,
                             None => (self.save.x, self.save.y) = to,
@@ -247,18 +275,8 @@ impl Game {
                     }
                 }
                 if !ways.is_empty() {
-                    self.play(Scene::of(What::Troop(ways)));
+                    self.play(Scene::of(What::Walk(ways)));
                 }
-                self.touch(Dirty::Some);
-            }
-            ["put", what, at] => {
-                let Some((x, y)) = self.place(at) else { return };
-                let sym = char::from_u32(SYM + 0x48 + THINGS.iter().position(|t| t.0 == *what).unwrap_or(0) as u32).unwrap_or('?');
-                self.map.ents.push(Ent { sym, x, y, kind: EntKind::Thing(what.to_string()), cond: None, nth: 0 });
-                self.touch(Dirty::Some);
-            }
-            ["lift", what] => {
-                self.map.ents.retain(|e| !matches!(&e.kind, EntKind::Thing(t) if t == what));
                 self.touch(Dirty::Some);
             }
             ["white", map, at, size] => {
@@ -271,22 +289,69 @@ impl Game {
                 }
                 self.touch(Dirty::Some);
             }
-            ["come", id, at] => {
-                let Some(to) = self.place(at) else { return };
+            ["come" | "stand" | "here", id, at] => {
+                // (Who is simply there is right beside us, not a step off.)
+                let close = w[0] == "here" && *at == "near";
+                let Some(to) = (if close { self.beside((self.save.x, self.save.y), 1, None) } else { self.place(at, None) }) else { return };
                 self.staged.away.remove(*id);
-                let from = self.ways_out(to).into_iter().next().map_or(to, |w| w.0);
+                let from = if w[0] != "come" { to } else { self.ways_out(to).into_iter().next().map_or(to, |w| w.0) };
                 self.guest(id, from.0, from.1);
-                self.send_to(self.map.ents.len() - 1, to, false);
-            }
-            ["leave", id] => {
-                let Some(i) = self.on_stage(id) else { return };
-                let at = (self.map.ents[i].x, self.map.ents[i].y);
-                match self.ways_out(at).into_iter().next().map(|w| w.0) {
-                    Some(to) => self.send_to(i, to, true),
-                    None => self.hide(id),
+                let i = self.map.ents.len() - 1;
+                if w[0] != "come" {
+                    // Who stands there by our side looks at us.
+                    self.facing.insert(i, facing(self.save.x - to.0, self.save.y - to.1));
+                    self.touch(Dirty::Some);
+                } else {
+                    self.facing.remove(&i);
+                    self.send_to(i, to, false);
                 }
             }
-            ["hide", who @ ..] => who.iter().for_each(|id| self.hide(id)),
+            ["leave", ids @ ..] => {
+                let mut off = Vec::new();
+                for id in ids {
+                    let Some(i) = self.on_stage(id) else { continue };
+                    let at = (self.map.ents[i].x, self.map.ents[i].y);
+                    let way = self.ways_out(at).into_iter().next().filter(|_| !self.auto_win && self.seen(at.0, at.1)).and_then(|w| self.way_of(at, w.0, Some(i)));
+                    match way {
+                        Some(path) => off.push(Walker { who: Some(i), path, off: true }),
+                        None => self.hide(id),
+                    }
+                }
+                if !off.is_empty() {
+                    self.play(Scene::of(What::Walk(off)));
+                }
+            }
+            ["hide", ids @ ..] => ids.iter().for_each(|id| self.hide(id)),
+            ["kneel", id] => {
+                self.staged.knelt.insert(id.to_string());
+                self.touch(Dirty::Some);
+            }
+            ["put", name, at] => {
+                if let Some(at) = self.named(at) {
+                    self.put(name, at);
+                }
+            }
+            ["clear" | "lift", name] => {
+                let prop = format!("prop:{name}");
+                // (Who looks where is kept by their place in the list, so nothing is taken out of it.)
+                self.map.ents.iter_mut().filter(|e| matches!(&e.kind, EntKind::Thing(t) if *t == prop || t == name)).for_each(|e| e.kind = EntKind::Mark);
+                self.touch(Dirty::Some);
+            }
+            ["fly", name, from, to, ..] => {
+                let (Some(from), Some(to)) = (self.named(from), self.named(to)) else { return };
+                let stays = w.last() == Some(&"stays");
+                if !self.auto_win && (self.seen(from.0, from.1) || self.seen(to.0, to.1)) {
+                    self.play(Scene::of(What::Fly { name: name.to_string(), from, to, stays }));
+                } else if stays {
+                    self.put(name, to);
+                }
+            }
+            ["lights", at, size] => {
+                let (Some((x, y)), Some((w, h))) = (pair(at, ','), pair(size, 'x')) else { return };
+                if !self.auto_win {
+                    self.play(Scene::of(What::Lights((0..w * h).map(|i| (x + i % w, y + i / w)).collect())));
+                }
+            }
             ["fall", who @ ..] => {
                 let who: Vec<String> = who.iter().map(|id| id.to_string()).collect();
                 if who.iter().any(|id| self.on_stage(id).is_some()) && !self.auto_win {
@@ -297,10 +362,11 @@ impl Game {
             }
             ["rise", id] => {
                 self.staged.fallen.remove(*id);
+                self.staged.knelt.remove(*id);
                 self.touch(Dirty::Some);
             }
             ["face", id, at] => {
-                let Some(to) = (if *at == "hero" { Some((self.save.x, self.save.y)) } else { pair(at, ',') }) else { return };
+                let Some(to) = self.named(at) else { return };
                 if *id == "hero" {
                     self.save.dir = facing(to.0 - self.save.x, to.1 - self.save.y);
                 } else if let Some(i) = self.on_stage(id) {
@@ -341,28 +407,77 @@ impl Game {
         }
     }
 
+    /// A place by its name: `4,5`, the leader, the tile before them, somebody, or `near`.
+    fn named(&self, at: &str) -> Option<(i32, i32)> {
+        let me = (self.save.x, self.save.y);
+        let on = [(0, 1), (0, -1), (-1, 0), (1, 0)][self.save.dir as usize % 4];
+        match at {
+            "hero" => Some(me),
+            "ahead" => Some((me.0 + on.0, me.1 + on.1)).filter(|p| self.free(*p, None)).or_else(|| self.beside(me, 1, None)),
+            "near" => self.beside(me, 2, None),
+            _ => pair(at, ',').or_else(|| self.on_stage(at).map(|i| (self.map.ents[i].x, self.map.ents[i].y))),
+        }
+    }
+
+    /// The same for one who goes there: who it is stands there already, so beside them.
+    fn place(&self, at: &str, who: Option<usize>) -> Option<(i32, i32)> {
+        let to = self.named(at)?;
+        if pair(at, ',').is_some() || matches!(at, "near" | "ahead") {
+            return Some(to);
+        }
+        self.beside(to, 1, who)
+    }
+
+    /// Can somebody stand here, where nobody does?
+    fn free(&self, p: (i32, i32), who: Option<usize>) -> bool {
+        let taken = |e: &Ent| (e.x, e.y) == p && !matches!(e.kind, EntKind::Mark | EntKind::Trigger { .. } | EntKind::Rub { .. } | EntKind::Secret(_)) && self.ent_live(e);
+        self.seen(p.0, p.1) && crate::db::walkable(self.map.tile(p.0, p.1)) && p != (self.save.x, self.save.y) && !self.map.ents.iter().enumerate().any(|(i, e)| Some(i) != who && taken(e))
+    }
+
+    /// A free tile so many steps from there; before the leader rather than behind them, on
+    /// this side of a wall, and rather not where one would hide the leader from view.
+    fn beside(&self, from: (i32, i32), far: i32, who: Option<usize>) -> Option<(i32, i32)> {
+        let on = [(0, 1), (0, -1), (-1, 0), (1, 0)][self.save.dir as usize % 4];
+        let (mut at, mut todo, mut best) = (BTreeSet::from([from]), VecDeque::from([(from, 0)]), None);
+        while let Some((p, n)) = todo.pop_front() {
+            if n > 0 && self.free(p, who) {
+                let (dx, dy) = (p.0 - from.0, p.1 - from.1);
+                let score = (n - far).abs() * 4 - (dx * on.0 + dy * on.1) * 2 + (dx * on.1 + dy * on.0).abs() + dy.max(0) * 6;
+                if best.is_none_or(|(s, _)| score < s) {
+                    best = Some((score, p));
+                }
+            }
+            for (dx, dy) in [(0, 1), (0, -1), (-1, 0), (1, 0)] {
+                let q = (p.0 + dx, p.1 + dy);
+                if n < 5 && crate::db::walkable(self.map.tile(q.0, q.1)) && at.insert(q) {
+                    todo.push_back((q, n + 1));
+                }
+            }
+        }
+        best.map(|b| b.1)
+    }
+
+    /// A thing that lies there, and is in nobody's way.
+    fn put(&mut self, name: &str, (x, y): (i32, i32)) {
+        // (What has a size of its own stands there, the rest lies on the ground.)
+        let own = THINGS.iter().position(|t| t.0 == name);
+        let sym = own.map_or(SYM + 65, |i| SYM + 0x48 + i as u32);
+        let kind = EntKind::Thing(if own.is_some() { name.to_string() } else { format!("prop:{name}") });
+        self.map.ents.push(Ent { sym: char::from_u32(sym).unwrap_or('?'), x, y, kind, cond: None, nth: 0 });
+        self.touch(Dirty::Some);
+    }
+
     /// The one of this name who is to be seen here.
     fn on_stage(&self, id: &str) -> Option<usize> {
         self.map.ents.iter().position(|e| matches!(&e.kind, EntKind::Npc(n) if n == id) && self.ent_live(e))
-    }
-
-    /// `near`: the free tile beside the leader; else `x,y`.
-    fn place(&self, at: &str) -> Option<(i32, i32)> {
-        if at != "near" {
-            return pair(at, ',');
-        }
-        let (x, y) = (self.save.x, self.save.y);
-        // (Seen from the front one hides the other least at their side.)
-        let spots = [(1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1)];
-        spots.into_iter().map(|d| (x + d.0, y + d.1)).find(|p| self.seen(p.0, p.1) && self.can_walk(p.0, p.1)).or(Some((x, y)))
     }
 
     /// Somebody who is not one of the map's own stands there.
     fn guest(&mut self, id: &str, x: i32, y: i32) {
         self.staged.guests.insert(id.to_string());
         let own = |e: &Ent| (GUEST..GUEST + 64).contains(&(e.sym as u32));
-        self.map.ents.retain(|e| !own(e) || !matches!(&e.kind, EntKind::Npc(n) if n == id));
-        let used: BTreeSet<u32> = self.map.ents.iter().filter(|e| own(e)).map(|e| e.sym as u32).collect();
+        self.map.ents.iter_mut().filter(|e| own(e) && matches!(&e.kind, EntKind::Npc(n) if n == id)).for_each(|e| e.kind = EntKind::Mark);
+        let used: BTreeSet<u32> = self.map.ents.iter().filter(|e| own(e) && !matches!(e.kind, EntKind::Mark)).map(|e| e.sym as u32).collect();
         let sym = (GUEST..GUEST + 64).find(|s| !used.contains(s)).and_then(char::from_u32).unwrap_or('?');
         self.map.ents.push(Ent { sym, x, y, kind: EntKind::Npc(id.to_string()), cond: None, nth: 0 });
     }
@@ -390,7 +505,10 @@ impl Game {
 
     /// Someone who has fallen: how they lie there.
     pub(crate) fn staged_look(&self, id: &str, s: &Rc<Sprite>) -> Option<Rc<Sprite>> {
-        self.staged.fallen.contains(id).then(|| laid(s))
+        if self.staged.fallen.contains(id) {
+            return Some(laid(s));
+        }
+        self.staged.knelt.contains(id).then(|| super::crime::kneeling(s))
     }
 
     /// Another map, or this one anew.
@@ -435,7 +553,7 @@ impl Game {
         let at = (self.map.ents[i].x, self.map.ents[i].y);
         let seen = self.seen(at.0, at.1) || self.seen(to.0, to.1);
         match self.way_of(at, to, Some(i)).filter(|w| seen && !self.auto_win && !w.is_empty()) {
-            Some(path) => self.play(Scene::of(What::Walk { who: Some(i), path, off })),
+            Some(path) => self.play(Scene::of(What::Walk(vec![Walker { who: Some(i), path, off }]))),
             None => {
                 (self.map.ents[i].x, self.map.ents[i].y) = to;
                 if let (true, EntKind::Npc(id)) = (off, self.map.ents[i].kind.clone()) {
@@ -495,7 +613,12 @@ impl Game {
 
     /// This one lamp is out (`out x,y = ...` on the map), until somebody lights it.
     pub(crate) fn lamp_out(&self, x: i32, y: i32) -> bool {
-        self.lamps_out() || self.db.maps.get(&self.map.id).is_some_and(|m| m.out.iter().any(|o| (o.0, o.1) == (x, y) && o.2.eval(&self.env())))
+        self.lamps_out() || self.lamp_empty(x, y) || self.db.maps.get(&self.map.id).is_some_and(|m| m.out.iter().any(|o| (o.0, o.1) == (x, y) && o.2.eval(&self.env())))
+    }
+
+    /// Is this a lamp with nothing in it? In Mosswater they burn moths, and the moths have died.
+    pub(crate) fn lamp_empty(&self, x: i32, y: i32) -> bool {
+        self.map.id == "msw_hamlet" && self.save.var("q.msw_moths") < 100 && self.map.tile(x, y) == 'l'
     }
 
     /// What gives light besides lamps and windows: a fire, a lantern that somebody holds or
@@ -510,9 +633,15 @@ impl Game {
                 EntKind::Thing(t) if t == "lantern" => Some(((e.x, e.y), 3.6)),
                 EntKind::Thing(t) if matches!(t.as_str(), "stet" | "tear" | "tall_candle" | "draft1" | "draft2" | "draft3") && self.ent_live(e) => Some(((e.x, e.y), 5.0)),
                 EntKind::Npc(n) if n == "hlm_osric_night" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
+                // The Wyrm glows.
+                EntKind::Npc(n) if n.starts_with("dph_wyrm") => Some(((e.x, e.y), 6.0)),
                 _ => None,
             })
             .collect();
+        // (In the mines the white is seen in the dark too.)
+        if self.map.theme == "mine" && self.map.dark > 0 {
+            out.extend((0..self.map.w * self.map.h).filter(|i| self.map.tiles[*i as usize] == '%').map(|i| ((i % self.map.w, i / self.map.w), 1.5)));
+        }
         out.extend(self.save.tiles.iter().filter(|t| t.0 == self.map.id && t.3 == '%').map(|t| ((t.1, t.2), 1.5)));
         out
     }
@@ -558,37 +687,38 @@ pub(crate) fn input(g: &mut Game, input: Input) {
     }
     g.touch(Dirty::Some);
     let last = match &mut s.what {
-        What::Walk { who, path, off } => {
+        What::Walk(all) => {
             // A step is two beats long.
             if s.k % 2 == 0 {
-                match path.pop_front() {
-                    Some(p) => g.pace(*who, p),
-                    None => {
-                        if let (true, Some(EntKind::Npc(id))) = (*off, who.and_then(|i| g.map.ents.get(i)).map(|e| e.kind.clone())) {
-                            g.hide(&id);
+                let mut going = false;
+                for w in all.iter_mut() {
+                    match w.path.pop_front() {
+                        Some(p) => {
+                            going = true;
+                            g.pace(w.who, p);
                         }
-                        s.k = i32::MAX - 1;
+                        None => {
+                            if let (true, Some(EntKind::Npc(id))) = (w.off, w.who.and_then(|i| g.map.ents.get(i)).map(|e| e.kind.clone())) {
+                                w.off = false;
+                                g.hide(&id);
+                            }
+                        }
                     }
+                }
+                if !going {
+                    s.k = i32::MAX - 1;
                 }
             }
             i32::MAX
         }
-        What::Troop(ways) => {
-            let mut last = i32::MAX;
-            if s.k % 2 == 0 {
-                let mut any = false;
-                for (who, path) in ways.iter_mut() {
-                    if let Some(p) = path.pop_front() {
-                        g.pace(*who, p);
-                        any = true;
-                    }
-                }
-                if !any {
-                    last = 0;
-                }
+        What::Fly { name, from, to, stays } => {
+            let n = flight(*from, *to);
+            if s.k == n && *stays {
+                g.put(&name.clone(), *to);
             }
-            last
+            n + 2
         }
+        What::Lights(_) => RISE + 5,
         What::Fall(who) => {
             if s.k == 1 {
                 g.staged.fallen.extend(who.iter().cloned());
@@ -628,8 +758,45 @@ pub(crate) fn input(g: &mut Game, input: Input) {
     g.step_script_if_running();
 }
 
+/// So many beats is a thing in the air.
+fn flight(from: (i32, i32), to: (i32, i32)) -> i32 {
+    ((to.0 - from.0).abs().max((to.1 - from.1).abs()) + 2).clamp(4, 10)
+}
+
+/// What is in the air: the picture, where it is on the ground, how high above that, and
+/// whether it looks the other way.
+fn aloft(s: &Scene) -> Vec<(String, f32, f32, f32, bool)> {
+    match &s.what {
+        What::Fly { name, from, to, .. } if s.k <= flight(*from, *to) => {
+            let t = s.k as f32 / flight(*from, *to) as f32;
+            let (dx, dy) = ((to.0 - from.0) as f32, (to.1 - from.1) as f32);
+            // An arrow flies flat, and what is heavy or light in a bow.
+            let bow = if name == "arrow" { 0.0 } else { dx.hypot(dy).clamp(1.5, 8.0) * 0.3 };
+            let high = 0.7 * (1.0 - t * t) + bow * 4.0 * t * (1.0 - t);
+            vec![(name.clone(), from.0 as f32 + dx * t, from.1 as f32 + dy * t, high, dx < 0.0)]
+        }
+        What::Lights(all) => all
+            .iter()
+            .filter_map(|&(x, y)| {
+                let t = (s.k - (hash(x * 3, y) % 5) as i32) as f32 / RISE as f32;
+                (0.0..=1.0).contains(&t).then(|| ("light".to_string(), x as f32, y as f32, 0.6 + UP * t * t, false))
+            })
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
 pub(crate) fn paint(g: &mut Game, s: &Scene) {
     g.paint_view();
+    for (name, x, y, high, mirror) in aloft(s) {
+        let fly = format!("{name}.fly");
+        let has = |n: &str| g.sprites.has(n);
+        let Some(spr) = thing_sprite(&fly, &has).or_else(|| thing_sprite(&name, &has)) else { continue };
+        let (u, v) = (x - (g.page.0 * PAGE_W) as f32 + 0.5, y - (g.page.1 * PAGE_H) as f32 + FOOT);
+        let (px, py, k) = g.stage.dio.cam.project(u, v, high);
+        let scale = ((3.0 * k).round() as i32).max(2);
+        g.act(&spr, px as i32 - 8 * scale + VIEW.x, py as i32 - 12 * scale + VIEW.y, scale, Blit { mirror, ..Blit::default() }, Act::Still, g.view());
+    }
     g.paint_status();
     let said = g.said.clone();
     if said.2.is_empty() {

@@ -58,6 +58,8 @@ pub mod sky;
 mod night;
 #[cfg(test)]
 mod tests_night;
+#[cfg(test)]
+mod tests_wood;
 mod map;
 mod menu;
 pub mod stage;
@@ -3337,16 +3339,17 @@ impl Game {
                 }
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
-                    let pale = spr.ends_with("ghost") || spr.ends_with("faded");
+                    // (The Faded are drawn pale: once more, and they were white on white.)
+                    let pale = spr.ends_with("ghost");
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
                     let act = Act::Person { phase, from: (from.0 - ox, from.1 - oy), since, takes, idle: life::idle_of(&spr) };
                     let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
-                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
+                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of(&spr)).or_else(|| self.sprite_of("char.villager_m.d")) {
                         let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
-                        // (The sixth god is no larger in his picture than others are.)
-                        let size = if spr == "char.oblivar" { 3.4 } else { PERSON };
+                        // (The sixth god is no larger in his picture than others are; a beast that is looks it.)
+                        let size = if spr == "char.oblivar" { 3.4 } else if s.w > 16 { s.w as f32 / 20.0 } else { PERSON };
                         self.stand(s, at(e.x, e.y), size, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
@@ -3375,6 +3378,12 @@ impl Game {
                     if let (Some(spr), Some(size)) = (self.sprite_of(&name), scene::thing_size(what)) {
                         // (White on both sides of the page: paper, daylight, masks.)
                         self.stand(spr, at(e.x, e.y), size, Blit { invert: false, ..how }, Act::Still, false);
+                    }
+                }
+                EntKind::Thing(what) if what.contains(':') => {
+                    let (lies, name) = what.split_once(':').unwrap_or(("", what));
+                    if let Some(name) = scene::thing_sprite(name, &|n| self.sprites.has(n)) {
+                        still(self, &name, if lies == "prop" { 0.8 } else if name.ends_with("shelf") || name.starts_with("icon") { 1.2 } else { 1.7 });
                     }
                 }
                 EntKind::Thing(what) => {

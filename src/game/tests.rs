@@ -865,6 +865,24 @@ fn a_scene_is_played() {
     assert!(g.staged_look("hcl_saffi", &g.sprites.get("char.saffi.d").unwrap().clone()).is_some());
     play(&mut g, "rise hcl_saffi");
     assert!(play(&mut g, "leave hcl_saffi") > 4 && ent(&g, "hcl_saffi").is_none());
+    // By the name of a place: beside the leader, before them; kneeling; two who go together.
+    play(&mut g, "stand hcl_saffi near");
+    let i = ent(&g, "hcl_saffi").expect("she stands there");
+    let far = (g.map.ents[i].x - x).abs() + (g.map.ents[i].y - y).abs();
+    assert!((1..=3).contains(&far));
+    play(&mut g, "kneel hcl_saffi");
+    assert!(g.staged_look("hcl_saffi", &g.sprites.get("char.saffi.d").unwrap().clone()).is_some());
+    play(&mut g, "rise hcl_saffi");
+    play(&mut g, "stand hcl_hesper hero");
+    play(&mut g, "leave hcl_saffi hcl_hesper");
+    assert!(ent(&g, "hcl_saffi").is_none() && ent(&g, "hcl_hesper").is_none());
+    // Things: through the air, on the ground (nobody bumps into them), and gone; lights go up.
+    let lies = |g: &Game| g.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "prop:arrow")).map(|e| (e.x, e.y)).collect::<Vec<_>>();
+    assert!(play(&mut g, &format!("fly arrow {},{y} ahead stays", x - 4)) > 4);
+    assert!(lies(&g).len() == 1 && !g.solid_ent(lies(&g)[0].0, lies(&g)[0].1));
+    play(&mut g, "clear arrow");
+    assert!(lies(&g).is_empty());
+    assert!(play(&mut g, &format!("lights {x},{y} 3x1")) > 6);
     // The leader; one of the village's own; the lamps; another page and back.
     assert!(play(&mut g, &format!("hero {x},{}", y - 3)) > 3);
     assert_eq!(g.pos(), (x, y - 3));

@@ -113,3 +113,27 @@ f2 = chest seed_might
 f3 = npc dph_isolde_forge if !plume_stone
 f3 = chest sovereign_remedy
 f3 = chest ink_flask 2
+
+# What stands on these floors besides what they are grown with (`inkcheck map dph_mines_2`).
+
+[more dph_mines_2]
+tiles 21,6 = lllll%%%%
+tiles 21,7 = llll
+tiles 26,7 = %%%%
+
+[more dph_mines_4]
+at 5,4 = thing in.dvarrin.wall if !dph_wall_down
+at 6,4 = thing in.dvarrin.wall if !dph_wall_down
+at 7,4 = thing in.dvarrin.wall if !dph_wall_down
+
+[more dph_underway_4]
+at 41,22 = thing fire
+at 40,23 = npc dph_oathless_a
+at 42,22 = npc dph_oathless_b
+
+[more dph_underway_5]
+at 46,23 = thing in.forge.door if !dph_isolde_met
+
+[more dph_forge_3]
+at 23,21 = npc dph_wyrm
+at 24,22 = thing plume.stone if !plume_stone and !dph_plume_out
