@@ -237,6 +237,7 @@ impl Game {
         let before = self.life.bubbles.len();
         self.life.bubbles.retain(|b| now < b.since + b.life);
         let mut new = self.life.bubbles.len() != before;
+        new |= self.homeward();
         while self.life.queue.front().is_some_and(|t| t.at <= now) {
             let Some(t) = self.life.queue.pop_front() else { break };
             if t.who.is_some_and(|i| i >= self.map.ents.len()) {
@@ -316,6 +317,8 @@ impl Game {
                 return true;
             }
         }
+        // Nobody talks in their sleep.
+        let people: Vec<usize> = people.into_iter().filter(|i| !self.sleeps(*i)).collect();
         let me = (self.save.x, self.save.y);
         let now = self.now_ms;
         // Whoever the player comes near may turn to them.

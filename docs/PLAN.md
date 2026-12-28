@@ -47,6 +47,7 @@ src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
 src/game/lock.rs   locks and strongboxes          src/game/pocket.rs  picking pockets
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
+src/game/night.rs  who sleeps where after ten, how they get there, what they say when woken
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
@@ -100,6 +101,14 @@ drawn again only when the hour or the weather changes. The weather is the same f
 hours; each country has its own odds. What falls is a handful of actors that move a few
 times a second, because many moving dots leave shadows; fog is only haze and does not move.
 Nothing in the first day of the tale (`mq00`) follows the clock.
+
+**The night** (`src/game/night.rs`, words in `data/script/night.ink`): from 22:00 to 6:00 the people
+of a town's streets are in its rooms. The plan is made once a night for each town that is entered
+and never saved: whom an open quest or job waits for, who speaks in a scene of the map, guards,
+animals, ghosts and a few drinkers stay out; the rest get a bed or a place on a floor that blocks
+nothing. `Game::tonight` moves the guide's marks to where people sleep. People who only chat grumble
+and sleep on; shops sell. Whoever is on the page when the hour strikes walks to a door. By name:
+`KIN` says who belongs where, `NOT_HERE` which rooms are left alone; a room nobody lives in is, too.
 
 **Following a quest**: `Save::follow` names the quest the arrow and the map's star lead to;
 empty is the main one. **New Game Plus** (`Save::begin_again`) keeps levels, spells, gear,

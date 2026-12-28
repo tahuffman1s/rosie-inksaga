@@ -700,7 +700,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) && !id.starts_with("law_") {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("night_") {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }

@@ -53,7 +53,13 @@ fn settle(g: &mut Game, asked: &mut BTreeMap<String, usize>) {
 
 /// Walk the story. `prefer_ending`: 0 takes whatever the round-robin gives.
 pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
+    walk_at(db, sprites, max_sweeps, None)
+}
+
+/// The same, always at this hour.
+pub fn walk_at(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize, hour: Option<i32>) -> Walk {
     let mut g = Game::new(db.clone(), sprites, None);
+    g.forced = hour.map(|h| (h, crate::game::sky::Weather::Clear));
     g.auto_win = true;
     g.blind = true;
     let mut asked = BTreeMap::new();

@@ -236,6 +236,9 @@ impl Game {
         if warder {
             return !self.crimes.awake;
         }
+        if self.night_known() {
+            return self.abed(i);
+        }
         let hour = self.env().hour();
         !(6..22).contains(&hour) && self.is_any(i, &["elder".to_string()]) && self.save.var("q.mq00") >= 100
     }
@@ -338,7 +341,7 @@ impl Game {
     // ------------------------------------------------------------ what is said
 
     /// A line of this script that `fits`: one not heard lately, if there is one.
-    fn pick_line(&mut self, script: &str, fits: impl Fn(&Game, &str) -> bool) -> Option<(String, String)> {
+    pub(super) fn pick_line(&mut self, script: &str, fits: impl Fn(&Game, &str) -> bool) -> Option<(String, String)> {
         let b = self.db.scripts.get(script)?.clone();
         let all: Vec<(String, String)> = b.iter().filter_map(|s| if let Stmt::Say { who, text } = s { Some((who.trim_matches('"').to_string(), text.clone())) } else { None }).filter(|l| fits(self, &l.0)).collect();
         let fresh: Vec<_> = all.iter().filter(|l| !self.save.heard.contains(&super::life::line_id(&l.1))).cloned().collect();

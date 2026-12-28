@@ -101,6 +101,7 @@ impl Game {
             }
         }
         self.save.time += on;
+        self.mind_the_hour();
     }
 
     /// Under the open sky, on our side of the world.
@@ -171,6 +172,9 @@ impl Game {
                         'v' if night => 2.3,
                         _ => continue,
                     };
+                    if !self.window_lit(ox + x, oy + y) {
+                        continue;
+                    }
                     let front = self.map.tile(ox + x, oy + y) == 'v';
                     lights.push(Light { u: x as f32 + 0.5, v: y as f32 + if front { 0.3 } else { 0.8 }, r, front });
                 }
