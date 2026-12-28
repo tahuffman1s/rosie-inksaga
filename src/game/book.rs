@@ -185,7 +185,7 @@ pub(crate) fn paint_fish(g: &mut Game, m: &Menu) {
             }
             None => {
                 gfx::text_in(&mut g.canvas, &mut g.text, "Not caught yet", &gfx::STORY_I, rect(r.x + 92, r.y + 8, 380, 34), Align::Left, Some(1));
-                gfx::text_in(&mut g.canvas, &mut g.text, &format!("Lives in {waters}."), &gfx::SMALL, rect(r.x + 92, r.y + 48, 500, 26), Align::Left, Some(1));
+                gfx::text_in(&mut g.canvas, &mut g.text, &format!("Lives in {waters}."), &gfx::SMALL, rect(r.x + 92, r.y + 48, r.w as i32 - 112, 26), Align::Left, Some(1));
             }
         }
     }

@@ -334,7 +334,7 @@ script:
   elif q.mab_harrow == 20
     mab_agnes: You've asked. I can see it. Sit down, then, and tell me straight. I was a soldier's wife for forty years.
     choice
-      "He's not in the lists because he isn't dead. I saw the Greywatch garrison. They're Faded. They've gone grey and forgotten their names, but they still walk their rounds."
+      "He isn't dead. They're all Faded at Greywatch, and they still walk their rounds."
         mab_agnes: ...Walking his rounds.
         mab_agnes: He would. Oh, he would, the great fool. He'd forget his own name and still turn out for the second watch.
         mab_agnes: Not dead. Then I'm going to Greywatch. Don't tell me it's dangerous. I'm going to stand in front of that man and say "Tam Harrow, your supper's cold", and see if he remembers me.

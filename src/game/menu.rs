@@ -61,6 +61,22 @@ impl Menu {
     }
 }
 
+/// So many pages has the list that is shown. (What is opened from a list keeps its page.)
+fn pages(g: &Game, m: &Menu) -> usize {
+    let (n, rows) = match (m.tab, &m.view) {
+        (_, View::UseOn(_)) => return m.page + 1,
+        (Tab::Party, View::Equip(slot)) => (fits(g, m.hero, *slot).len(), ROWS - 1),
+        (Tab::Party, View::Spells) => (g.save.heroes.get(m.hero).map_or(0, |h| h.spells.len()), ROWS),
+        (Tab::Items, _) => (bag(g, m.kind).len(), BAG_ROWS),
+        (Tab::Journal, _) if m.monster.is_some() => return m.page + 1,
+        (Tab::Journal, _) if m.sub == 0 => (journal(g).len(), QUESTS),
+        (Tab::Journal, _) if m.sub == 1 => (book::met(g).len(), book::rows()),
+        (Tab::Journal, _) if m.sub == 2 => (g.db.fish.len(), book::rows()),
+        _ => return 1,
+    };
+    n.div_ceil(rows).max(1)
+}
+
 const ROWS: usize = 9;
 const LIST_Y: i32 = 146;
 const ROW_H: i32 = 100;
@@ -340,7 +356,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             m.note.clear();
             g.touch(Dirty::Screen);
         }
-        (Input::Forward, _) | (_, Some(407)) => m.page += 1,
+        (Input::Forward, _) | (_, Some(407)) => m.page = (m.page + 1).min(pages(g, &m) - 1),
         (_, Some(406)) => m.page = m.page.saturating_sub(1),
         (_, Some(id)) if (430..440).contains(&id) => {
             let i = (id - 430) as usize;
@@ -396,6 +412,9 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                     1 => h.armor.take(),
                     s => Some(std::mem::take(&mut h.charms[s - 2])).filter(|c| !c.is_empty()),
                 };
+                let s = h.stats(&db);
+                h.hp = h.hp.min(s[0]);
+                h.mp = h.mp.min(s[1]);
                 if let Some(o) = old {
                     g.save.give(&o, 1);
                 }
@@ -439,6 +458,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         (_, Some(id)) if id == 480 || id == 481 => m.wide = Some(id == 481),
         (_, Some(id)) if (490..495).contains(&id) => {
             m.kind = (id - 490) as usize;
+            m.note.clear();
             m.page = 0;
         }
         (_, Some(id)) if (450..460).contains(&id) => {
@@ -503,8 +523,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         }
         (_, Some(500)) => {
             g.mode = Mode::Field;
-            g.write_save();
-            m.note = if g.save_dir.is_some() { "Game saved.".into() } else { "Could not save.".into() };
+            m.note = if g.write_save() { "Game saved.".into() } else { "Could not save.".into() };
         }
         (_, Some(501)) => g.save.settings.stride = g.save.settings.stride % 3 + 1,
         (_, Some(502)) => {
@@ -540,6 +559,8 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         // A script that opened the book goes on when it is shut.
         g.step_script_if_running();
     } else {
+        // (The last thing on the last page may be gone.)
+        m.page = m.page.min(pages(g, &m) - 1);
         g.mode = Mode::Menu(m);
     }
 }
@@ -638,12 +659,16 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                     (h.id.clone(), h.name.clone(), h.level, [h.hp, s[0], h.mp, s[1]], g.save.party.contains(&h.id))
                 })
                 .collect();
+            // (All seven of them need the room, or the last buttons lie under "Close".)
+            let many = heroes.len() > 6;
+            let row_h = if many { 78 } else { 84 };
             for (i, (id, name, level, [hp, mhp, mp, mmp], walks)) in heroes.iter().enumerate() {
-                let r = rect(36, top + i as i32 * 84, W - 72, 80);
+                let r = rect(36, top + i as i32 * row_h, W - 72, row_h - 4);
                 let on = i == m.hero && !using;
                 gfx::plate(&mut g.canvas, r, 255, 3);
                 if on {
-                    gfx::frame(&mut g.canvas, rect(r.x + 4, r.y + 6, r.w as i32 - 8, r.h as i32 - 15), 3, 0);
+                    let up = if many { 3 } else { 6 };
+                    gfx::frame(&mut g.canvas, rect(r.x + 4, r.y + up, r.w as i32 - 8, r.h as i32 - 3 - 2 * up), 3, 0);
                 }
                 let face = db.heroes.get(id).map(|h| h.face.clone()).unwrap_or_default();
                 if on {
@@ -664,7 +689,8 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 return;
             }
             // The chosen one, at length.
-            let y = top + heroes.len() as i32 * 84 + 12;
+            let y = top + heroes.len() as i32 * row_h + 12;
+            let (slot, last) = if many { (70, 296) } else { (84, 330) };
             let Some(h) = g.save.heroes.get(m.hero).cloned() else { return };
             let def = db.heroes.get(&h.id);
             let s = h.stats(&db);
@@ -680,18 +706,20 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             let c = |s: &String| if s.is_empty() { None } else { Some(s.clone()) };
             let slots = [("Weapon", name(&h.weapon)), ("Armour", name(&h.armor)), ("Charm", name(&c(&h.charms[0]))), ("Charm", name(&c(&h.charms[1])))];
             for (i, (label, (what, stats, icon))) in slots.iter().enumerate() {
-                let r = rect(36 + (i as i32 % 2) * 380, y + 156 + (i as i32 / 2) * 84, 373, 78);
+                let r = rect(36 + (i as i32 % 2) * 380, y + 156 + (i as i32 / 2) * slot, 373, slot - 6);
                 let sub = if stats.is_empty() { label.to_string() } else { format!("{label}  {stats}") };
+                // (The numbers rather than the word, where there is no room for both.)
+                let sub = if g.text.width(&sub, &gfx::SMALL) > 284 { stats.clone() } else { sub };
                 row_in(g, r, 420 + i as u32, &Row { icon, title: what, right: "", sub: &sub, on: false }, 1);
             }
             // The leader always walks with the party.
             let leads = h.id == "wren";
-            g.icon_button(rect(36, y + 330, 373, 72), Some("icon.quill"), "Spells and skills", 424, false, false);
+            g.icon_button(rect(36, y + last, 373, if many { 64 } else { 72 }), Some("icon.quill"), "Spells and skills", 424, false, false);
             let walks = g.save.party.contains(&h.id);
             if leads {
-                g.icon_button(rect(416, y + 330, 373, 72), Some("icon.eye"), "Change look", 426, false, false);
+                g.icon_button(rect(416, y + last, 373, if many { 64 } else { 72 }), Some("icon.eye"), "Change look", 426, false, false);
             } else {
-                g.icon_button(rect(416, y + 330, 373, 72), Some("icon.boot"), if walks { "Move to reserve" } else { "Add to party" }, 425, false, false);
+                g.icon_button(rect(416, y + last, 373, if many { 64 } else { 72 }), Some("icon.boot"), if walks { "Move to reserve" } else { "Add to party" }, 425, false, false);
             }
             if heroes.len() <= 5 {
                 gfx::text_in(&mut g.canvas, &mut g.text, def.map_or("", |d| d.desc.as_str()), &gfx::STORY_I, rect(50, y + 420, W - 100, 90), Align::Left, Some(2));
@@ -730,7 +758,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                     }
                 }
             }
-            gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::STORY_I, rect(322, H - 126, 250, 72), Align::Left, Some(2));
+            gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::SMALL, rect(322, H - 126, 250, 72), Align::Left, Some(3));
             pager(g, page, pages);
         }
         (Tab::Items, _) => {
@@ -750,6 +778,8 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             if items.is_empty() {
                 gfx::text_in(&mut g.canvas, &mut g.text, if m.kind == 0 { "No items yet." } else { "None of these." }, &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
             }
+            // What came of it, or all that there is to say about it.
+            gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::SMALL, rect(50, 1008, W - 100, 56), Align::Left, Some(2));
             g.icon("icon.coin", 380, H - 108, 2, Act::Still);
             gfx::text_in(&mut g.canvas, &mut g.text, &g.save.gold.to_string(), &gfx::UI_B, rect(422, H - 104, 150, 30), Align::Left, Some(1));
             pager(g, page, pages);
@@ -878,7 +908,7 @@ pub(crate) fn shop_input(g: &mut Game, input: Input, hit: Option<u32>) {
             s.page = 0;
         }
         (_, Some(406)) => s.page = s.page.saturating_sub(1),
-        (Input::Forward, _) | (_, Some(407)) => s.page += 1,
+        (Input::Forward, _) | (_, Some(407)) => s.page = (s.page + 1).min(shop_pages(g, &s) - 1),
         (_, Some(id)) if (610..620).contains(&id) => {
             let k = s.page * ROWS + (id - 610) as usize;
             if s.sell {
@@ -909,13 +939,20 @@ pub(crate) fn shop_input(g: &mut Game, input: Input, hit: Option<u32>) {
         }
         _ => {}
     }
+    s.page = s.page.min(shop_pages(g, &s) - 1);
     g.mode = Mode::Shop(s);
+}
+
+fn shop_pages(g: &Game, s: &ShopUi) -> usize {
+    let n = if s.sell { sellable(g).len() } else { s.shop.items.len() };
+    n.div_ceil(ROWS).max(1)
 }
 
 pub(crate) fn paint_shop(g: &mut Game, s: &ShopUi) {
     let db = g.db.clone();
     g.page_edge_of(3);
-    gfx::text_in(&mut g.canvas, &mut g.text, &s.shop.name, &gfx::HEAD, rect(54, 54, 380, 44), Align::Left, Some(1));
+    let (style, k) = g.style_for(&s.shop.name, 376, &[gfx::HEAD, gfx::NAME]);
+    gfx::text_in(&mut g.canvas, &mut g.text, &s.shop.name, &style, rect(54, 54 + k * 6, 380, 44), Align::Left, Some(1));
     g.icon_button(rect(448, 40, 164, 70), Some("icon.coin"), "Buy", 600, !s.sell, false);
     g.icon_button(rect(618, 40, 164, 70), Some("icon.bag"), "Sell", 601, s.sell, false);
     gfx::rule(&mut g.canvas, 36, 126, W - 72);
