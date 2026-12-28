@@ -18,7 +18,7 @@ script:
       add allies 1
       set pal_ally_flag
     set chapter 9
-    title "Quire Nine" "Lastlight"
+    title "Chapter Nine" "Lastlight"
     * Snow, and then a town in it: forty roofs, a palisade, and one great lamp burning in daylight as if somebody had made a point of it.
     * North of the last roof there is no north. The sky and the ground are the same white, and the join does not show.
     if party mari

@@ -45,7 +45,7 @@ script:
   name wren
   set chapter 0
   warp hlm_home A
-  title "Quire Nought" "The Blank Morning"
+  title "Prologue" "The Blank Morning"
   * It is late. The sun is already up.
   * Osric's bed is empty and the kettle is still warm. There is bread, cheese and a note on the table.
   "The note": {wren}, I've gone to see to the lamps on the green. I knocked twice. Eat something, then come and help. Osric.
@@ -478,7 +478,7 @@ script:
     quest mq00 100
     xp 40
     set chapter 1
-    title "Quire One" "The King's Peace"
+    title "Chapter One" "The King's Peace"
     * The Tamsin Vale opens eastward into Caldermark: green downs, hedgerows, old roads. A day's walk on, where the Brindle crosses the High Road, is the market town of Brindleford.
     * (On the open road, creatures keep to the grass. The road itself is safe. Your map marks the places you know.)
     quest mq01 10

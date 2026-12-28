@@ -19,7 +19,7 @@ script:
 
 [script pdw_arrival]
 script:
-  title "Quire Six" "The Moon Reads You"
+  title "Chapter Six" "The Moon Reads You"
   set chapter 6
   * Hesper Lune's list had five names on it. This is the quiet one: the Plume of Dusk, given to the Ashen Monks, who keep the lists of the dead on an island in the Gloamfen and have never once been robbed.
   * Nobody robs the Ashen Monks. It would be like picking the pocket of the tide.

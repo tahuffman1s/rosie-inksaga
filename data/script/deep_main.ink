@@ -34,7 +34,7 @@ script:
     set cdf_q3_begun
     if chapter < 3
       set chapter 3
-    title "Quire Three" "Ink Runs, Stone Stays"
+    title "Chapter Three" "Ink Runs, Stone Stays"
     * Cinderfoot sits where the High Road gives up and the mountain begins: slate roofs, spoil heaps, a smell of coal smoke and wet iron.
     * Above the town the Gate Road climbs in switchbacks to a grey door the height of a cathedral. It is shut. It has the look of a door that has been shut on purpose.
     * Something large and flat sails over the rooftops, going north. A long moment later, from the direction of the door, comes a sound like a dropped mountain.

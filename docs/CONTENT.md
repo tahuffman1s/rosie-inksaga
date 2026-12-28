@@ -346,12 +346,12 @@ Kinds: `use` (consumable: `use = heal 60`, `mp 30`, `revive 25`, `cure poison`,
 
 ## Style rules for writing
 
-- Every named person has a want, a worry and a way of talking. No one says
-  "Welcome, traveller" unless they are being sarcastic.
+**Plain words: read `docs/VOICE.md` first.** To change the words of a file and nothing
+else, use `tools/retext.py`.
+
+- Every named person has a want and a worry.
 - People react to the story: use `if` on the main quest's stage and on flags
   (`osric_taken`, `pryce_exposed`, `aldric_dead`, ...) so towns change as the world does.
-- The Fading is felt in small things: an empty chair nobody can explain, a
-  song with a missing verse, a dog waiting at a white patch of ground.
-- Humour is dry and comes from character. No modern slang, no fourth wall,
-  except that the page, ink and margins are real things in this world.
+- The Fading shows in small things: an empty chair nobody can explain, a song with a
+  missing verse, a dog waiting at a white patch of ground.
 - Sidequests should have a turn in them and, where possible, two ways to end.

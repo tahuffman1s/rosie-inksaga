@@ -101,7 +101,7 @@ script:
 script:
   if !fal_arrived
     set fal_arrived
-    title "Quire Seven" "The Candle Gutters"
+    title "Chapter Seven" "The Candle Gutters"
     set chapter 7
     * Highcalder. Every lamp-post wears a ribbon. Paper feathers hang across the Keep road in fives: green, grey, gold, blue, and a violet nobody could quite get right.
     * It is Candle Week. The city has heard that the Five Plumes are coming home, and has decided, as cities do, that this means everything will be all right.

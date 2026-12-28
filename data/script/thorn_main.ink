@@ -47,7 +47,7 @@ script:
 [script msw_arrive]
 script:
   if has_writ and q.mq02 == 0
-    title "Quire Two" "What the Leaves Remember"
+    title "Chapter Two" "What the Leaves Remember"
     if chapter < 2
       set chapter 2
     * Mosswater: forty roofs, one stream, and behind them the Thornwald, standing like a held breath.

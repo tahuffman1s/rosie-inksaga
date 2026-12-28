@@ -43,7 +43,7 @@ script:
 script:
   run isl_sync
   if q.mq05 == 0 and plume_leaf or q.mq05 == 0 and plume_stone or q.mq05 == 0 and plume_dawn
-    title "Quire Five" "The Blotted Flag"
+    title "Chapter Five" "The Blotted Flag"
     set chapter 5
     * Port Sable comes at you nose first: tar, fish, hot pitch, and under them the cold iron smell of the sea, which {wren} has read about.
     * The road ends in masts. Beyond the masts there is no more land to stand on. Everything written from here on is written on water.

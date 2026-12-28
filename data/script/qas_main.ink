@@ -13,7 +13,7 @@
 
 [script qas_begin]
 script:
-  title "Quire Four" "The City of Ten Thousand Scrolls"
+  title "Chapter Four" "The City of Ten Thousand Scrolls"
   set chapter 4
   quest mq04 10
 

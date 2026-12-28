@@ -59,7 +59,7 @@ script:
   xp 6000
   set chapter 10
   set pal_way_open
-  title "Quire Ten" "Colophon"
+  title "Chapter Ten" "Colophon"
   * A colophon is the note at the end of a book that says who made it.
   quest mq10 10
   save

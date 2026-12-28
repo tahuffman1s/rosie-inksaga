@@ -81,7 +81,7 @@ script:
   if !vrs_arrived
     set vrs_arrived
     fx page
-    title "Quire Eight" "The Back of the Page"
+    title "Chapter Eight" "The Back of the Page"
     set chapter 8
     * You come up out of a well. That is the first wrong thing: you went down, and you have come up, and the bucket beside you is full of water that is quietly climbing its own rope.
     * The ground is pale as an unwritten sheet. The sky is black, and close, and faintly ruled with lines, like the back of a page held to a lamp. Far overhead, small and bright, are things that are not stars. They are wells, seen from underneath.
