@@ -19,6 +19,8 @@ mod tests_lock;
 mod tests_crime;
 #[cfg(test)]
 mod tests_craft;
+#[cfg(test)]
+mod tests_engine;
 mod crime;
 mod craft;
 mod craft_cook;
@@ -130,6 +132,9 @@ pub struct Game {
     pub(crate) map: Map,
     pub(crate) mode: Mode,
     vm: Option<Vm>,
+    /// The game as it was before the script that runs: what is written down if one leaves in
+    /// the middle of it, as a script cannot be gone on with from a save.
+    before: Option<Box<Save>>,
     pending: VecDeque<Stmt>,
     notes: Vec<String>,
     path: VecDeque<(i32, i32)>,
@@ -437,6 +442,21 @@ fn talk_ms(text: &str) -> u64 {
     (text.chars().count() as u64 * 38).clamp(500, 4500)
 }
 
+/// Put a save where the last one is, which is kept beside it should this one ever be spoilt.
+fn put_save(p: &std::path::Path, text: &str) -> bool {
+    let (tmp, bak) = (p.with_extension("tmp"), p.with_extension("bak"));
+    if let Some(dir) = p.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    if std::fs::write(&tmp, text).is_err() {
+        // (Half of a save is none.)
+        let _ = std::fs::remove_file(&tmp);
+        return false;
+    }
+    let _ = std::fs::rename(p, &bak);
+    std::fs::rename(&tmp, p).is_ok()
+}
+
 fn hash(x: i32, y: i32) -> u32 {
     let mut h = (x as u32).wrapping_mul(0x9E37_79B1) ^ (y as u32).wrapping_mul(0x85EB_CA77);
     h ^= h >> 13;
@@ -488,6 +508,7 @@ impl Game {
             map: Map::default(),
             mode: Mode::Title,
             vm: None,
+            before: None,
             pending: VecDeque::new(),
             notes: Vec::new(),
             path: VecDeque::new(),
@@ -658,7 +679,7 @@ impl Game {
     }
     /// The save written last.
     fn last_slot(&self) -> Option<usize> {
-        (0..SLOTS).filter_map(|i| Some((std::fs::metadata(self.slot_path(i)?).ok()?.modified().ok()?, i))).max().map(|(_, i)| i)
+        (0..SLOTS).filter_map(|i| Some((self.written(i)?, i))).max().map(|(_, i)| i)
     }
     /// What is in a save; if it cannot be read, in the one before it (`.bak`).
     fn read_slot(&self, slot: usize) -> Option<Save> {
@@ -666,28 +687,64 @@ impl Game {
         [p.clone(), p.with_extension("bak"), p.with_extension("tmp")].iter().find_map(|p| Save::from_text(&std::fs::read_to_string(p).ok()?))
     }
     pub fn has_save(&self) -> bool {
-        self.save_path().is_some_and(|p| p.exists())
+        self.written(self.slot).is_some()
     }
-    pub fn write_save(&mut self) {
-        if matches!(self.mode, Mode::Title | Mode::GameOver) || self.save.map.is_empty() {
-            return;
+    /// When a slot was written last: the save, or what is left of it (see `read_slot`).
+    fn written(&self, slot: usize) -> Option<std::time::SystemTime> {
+        let p = self.slot_path(slot)?;
+        [p.clone(), p.with_extension("bak"), p.with_extension("tmp")].iter().filter(|p| p.is_file()).filter_map(|p| std::fs::metadata(p).ok()?.modified().ok()).max()
+    }
+    /// Write the game down; in the middle of a script, as it was before it. Was it written?
+    pub fn write_save(&mut self) -> bool {
+        if matches!(self.mode, Mode::Title | Mode::GameOver | Mode::Slots { .. }) {
+            return false;
         }
+        let Some(p) = self.save_path() else { return false };
         self.save.saved_at = self.now_unix;
-        if let Some(p) = self.save_path() {
-            let Some(text) = self.save.try_text() else {
-                self.toast = Some(("The game could not be saved.".into(), 12));
-                return;
-            };
-            let tmp = p.with_extension("tmp");
-            if let Some(dir) = p.parent() {
-                let _ = std::fs::create_dir_all(dir);
+        let running = self.vm.is_some() || !self.pending.is_empty();
+        let save = match self.before.as_deref_mut().filter(|_| running) {
+            Some(b) => {
+                (b.saved_at, b.play_s) = (self.save.saved_at, self.save.play_s);
+                &*b
             }
-            if std::fs::write(&tmp, text).is_ok() {
-                // The one before is kept, should this one ever be spoilt.
-                let _ = std::fs::rename(&p, p.with_extension("bak"));
-                let _ = std::fs::rename(&tmp, &p);
-            }
+            None => &self.save,
+        };
+        if save.map.is_empty() {
+            return false;
         }
+        let done = save.try_text().is_some_and(|text| put_save(&p, &text));
+        if !done {
+            self.toast = Some(("The game could not be saved.".into(), 12));
+        }
+        done
+    }
+    /// A script says that this moment is to be kept.
+    fn save_here(&mut self) {
+        if self.before.is_some() {
+            self.before = Some(Box::new(self.save.clone()));
+        }
+        self.write_save();
+    }
+    /// Something begins that a script goes on with: remember how it was before.
+    fn keep(&mut self) {
+        if self.before.is_none() && self.vm.is_none() && self.pending.is_empty() {
+            self.before = Some(Box::new(self.save.clone()));
+        }
+    }
+    /// Nothing is left of the game that was played.
+    fn forget(&mut self) {
+        self.vm = None;
+        self.before = None;
+        self.pending.clear();
+        self.notes.clear();
+        self.path.clear();
+        self.goal = None;
+        self.onward = None;
+        self.duel = None;
+        self.blackout = false;
+        self.camped = false;
+        self.news = false;
+        self.crimes = Default::default();
     }
     pub fn load_save(&mut self) -> bool {
         let Some(s) = self.read_slot(self.slot) else { return false };
@@ -695,14 +752,18 @@ impl Game {
         self.keep_hours();
         self.catch_up(true);
         self.dress();
-        self.vm = None;
-        self.pending.clear();
-        self.notes.clear();
-        self.path.clear();
+        self.forget();
         let (map, x, y) = (self.save.map.clone(), self.save.x, self.save.y);
-        self.load_map(&map);
+        let (x, y) = if self.load_map(&map) {
+            self.firm_ground(x, y)
+        } else {
+            // A map that is no more: home.
+            self.load_map("hlm_village");
+            self.map.spot("A").map_or((0, 0), |p| self.firm_ground(p.0, p.1))
+        };
         self.save.x = x;
         self.save.y = y;
+        self.upside_down = self.map.verso && self.save.settings.turn_reader;
         self.page = (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H));
         // After three hours one may have forgotten.
         let begun = self.save.var("q.mq00") > 0;
@@ -726,9 +787,12 @@ impl Game {
     fn begin(&mut self, save: Save) {
         self.save = save;
         self.dress();
-        self.vm = None;
-        self.pending.clear();
-        self.notes.clear();
+        self.forget();
+        // The Blank, before the first page.
+        self.map = Map::default();
+        self.page = (0, 0);
+        self.upside_down = false;
+        self.hush();
         self.save.rng = (self.now_unix as u64) | 1;
         self.rand.set(self.save.rng.wrapping_mul(31) | 1);
         self.keep_hours();
@@ -743,6 +807,25 @@ impl Game {
     }
 
     // ------------------------------------------------------------ maps
+
+    /// This place, if one can stand there; else (the map is another than it was when the game
+    /// was saved) the nearest from which there is a way out.
+    fn firm_ground(&self, x: i32, y: i32) -> (i32, i32) {
+        let m = &self.map;
+        let sail = m.kind == "world" && self.save.var("has_ship") != 0;
+        if m.inside(x, y) && (crate::db::walkable(m.tile(x, y)) || (sail && m.tile(x, y) == '~')) {
+            return (x, y);
+        }
+        let gate = m.find('A').or_else(|| m.ents.iter().find(|e| matches!(e.kind, EntKind::Warp { .. })).map(|e| (e.x, e.y)));
+        let reach = gate.map(|g| world::reach(m, g, false));
+        let open = |all: bool| {
+            (0..m.w * m.h)
+                .filter(|i| crate::db::walkable(m.tiles[*i as usize]) && (all || reach.as_ref().is_some_and(|r| r[*i as usize])))
+                .map(|i| (i % m.w, i / m.w))
+                .min_by_key(|p| (p.0 - x).abs() + (p.1 - y).abs())
+        };
+        open(false).or_else(|| open(true)).unwrap_or((x, y))
+    }
 
     fn load_map(&mut self, id: &str) -> bool {
         let Some(mut m) = world::build(&self.db, id) else { return false };
@@ -773,6 +856,7 @@ impl Game {
     /// Go to a map, at a symbol or "x,y". `@world` with a place's id goes to that place
     /// on its world.
     pub(crate) fn go(&mut self, map: &str, to: &str) {
+        self.keep();
         let db = self.db.clone();
         let (map, at) = if map == "@world" {
             match db.places.get(to) {
@@ -859,6 +943,7 @@ impl Game {
     // ------------------------------------------------------------ scripts
 
     pub(crate) fn run(&mut self, block: Block) {
+        self.keep();
         match &mut self.vm {
             Some(vm) => vm.enter(block),
             None => self.vm = Some(Vm::new(block)),
@@ -1148,6 +1233,7 @@ impl Game {
             }
             let Some(stmt) = stmt else {
                 self.vm = None;
+                self.before = None;
                 self.blackout = false;
                 if !matches!(self.mode, Mode::Field | Mode::Title | Mode::GameOver | Mode::Ending { .. }) {
                     self.mode = Mode::Field;
@@ -1320,7 +1406,7 @@ impl Game {
                 Stmt::Ending(n) => {
                     self.save.ended = n;
                     self.save.endings.insert(n);
-                    self.write_save();
+                    self.save_here();
                     self.mode = Mode::Ending { n, page: 0 };
                     self.touch(Dirty::Full);
                     return;
@@ -1356,7 +1442,7 @@ impl Game {
                     self.touch(Dirty::Full);
                     return;
                 }
-                Stmt::Save => self.write_save(),
+                Stmt::Save => self.save_here(),
                 Stmt::Name(hero) => {
                     let name = self.save.hero(&hero).map_or(String::new(), |h| h.name.clone());
                     self.mode = if hero == "wren" { Mode::Maker(Box::new(look::Maker::new(self, self.save.plus == 0))) } else { Mode::Namer { hero, name, maker: None } };
@@ -1577,6 +1663,7 @@ impl Game {
                 if *once && self.save.var(&flag) != 0 {
                     continue;
                 }
+                self.keep();
                 if *once {
                     self.save.set(&flag, 1);
                 }
@@ -1677,6 +1764,7 @@ impl Game {
                     if *once && self.save.var(&flag) != 0 {
                         continue;
                     }
+                    self.keep();
                     if *once {
                         self.save.set(&flag, 1);
                     }
@@ -1689,6 +1777,7 @@ impl Game {
                 }
                 EntKind::Secret(id) => {
                     let Some(s) = db.secrets.get(id) else { continue };
+                    self.keep();
                     self.save.set(&format!("secret.{id}"), 1);
                     let mut b = vec![Stmt::Say { who: String::new(), text: s.text.clone() }];
                     match s.item.as_str() {
@@ -1775,6 +1864,7 @@ impl Game {
     /// Have the talk begin at the next step of the script.
     fn chat(&mut self, id: &str) {
         let Some(c) = self.db.clone().chats.get(id).cloned() else { return };
+        self.keep();
         self.save.seen.insert(format!("chat.{id}"));
         self.save.chat_at = self.save.steps;
         match &mut self.vm {
@@ -1826,6 +1916,7 @@ impl Game {
         self.touch(Dirty::Some);
         match &e.kind {
             EntKind::Npc(id) => {
+                self.keep();
                 // They turn to whoever speaks to them.
                 if let Some(i) = self.map.ents.iter().position(|o| (o.x, o.y, o.sym) == (e.x, e.y, e.sym)) {
                     self.facing.insert(i, facing(self.save.x - x, self.save.y - y));
@@ -1896,6 +1987,7 @@ impl Game {
         for e in found {
             let flag = self.flag_of(&e, 'r');
             if self.save.var(&flag) == 0 {
+                self.keep();
                 self.save.set(&flag, 1);
                 any = true;
                 if let EntKind::Rub { script } = &e.kind {
@@ -1927,12 +2019,16 @@ impl Game {
             self.ink.clear();
             self.touch(Dirty::Some);
         }
+        if self.vm.is_none() && self.pending.is_empty() {
+            self.before = None;
+        }
+        let mut faded = false;
         if input == Input::Tick {
             if let Some((_, n)) = &mut self.toast {
                 *n -= 1;
                 if *n <= 0 {
                     self.toast = None;
-                    self.touch(Dirty::Some);
+                    faded = true;
                 }
             }
         }
@@ -2042,7 +2138,7 @@ impl Game {
                         let now = env.hour() * 60 + env.minute();
                         self.save.clock_shift += (7 * 60 - now).rem_euclid(1440);
                         self.mode = Mode::Field;
-                        self.write_save();
+                        self.save_here();
                         // Before sleep there is time to talk.
                         if let Some(id) = self.next_chat("inn") {
                             self.chat(&id);
@@ -2163,6 +2259,10 @@ impl Game {
                 }
             }
             Mode::Shop(_) => menu::shop_input(self, input, hit),
+        }
+        if faded {
+            // (Whatever the beat itself has changed or not.)
+            self.touch(Dirty::Some);
         }
     }
 
@@ -2292,6 +2392,12 @@ impl Game {
 
     // ------------------------------------------------------------ painting
 
+    /// The first of these styles in which a line is no wider than that (else the last), and
+    /// which one it is.
+    pub(crate) fn style_for(&mut self, s: &str, w: i32, styles: &[rosie_app::rosie_ui::theme::TextStyle]) -> (rosie_app::rosie_ui::theme::TextStyle, i32) {
+        let k = styles.iter().position(|t| self.text.width(s, t) as i32 <= w).unwrap_or(styles.len() - 1);
+        (styles[k], k as i32)
+    }
     pub(crate) fn hit(&mut self, r: Rect, id: u32) {
         self.hits.push((r, id));
     }
@@ -2417,8 +2523,9 @@ impl Game {
     pub(crate) fn lead(&mut self) -> Option<Lead> {
         let db = self.db.clone();
         let (q, stage) = self.followed()?;
-        // Asked at every step; worked out when something has changed.
-        let key = format!("{}:{}:{stage}:{}:{}", self.map.id, q, self.save.vars.len(), self.save.items.len());
+        // Asked at every step; worked out when something has changed, or somebody has moved.
+        let stand = self.map.ents.iter().fold(self.env().hour() as u32, |a, e| a.wrapping_mul(31).wrapping_add((e.x * 256 + e.y) as u32));
+        let key = format!("{}:{}:{stage}:{}:{}:{stand}", self.map.id, q, self.save.vars.len(), self.save.items.len());
         if let Some((k, l)) = &self.lead {
             if *k == key {
                 return l.clone();
@@ -3239,9 +3346,10 @@ impl Game {
                 c.fill_circle(e as f32, y as f32 + 1.0, 4.5, 0);
             }
         };
-        let tw = (self.text.width(&name, &gfx::HEAD) as i32 + 6).min(470);
+        let (style, k) = self.style_for(&name, 464, &[gfx::HEAD, gfx::NAME, gfx::UI]);
+        let tw = (self.text.width(&name, &style) as i32 + 6).min(470);
         let s = self.sign(&format!("place {name}"), tw + 70, 66, |c, t, _| {
-            gfx::text_in(c, t, &name, &gfx::HEAD, rect(58, 6, tw + 6, 40), Align::Left, Some(1));
+            gfx::text_in(c, t, &name, &style, rect(58, 6 + k * 5, tw + 6, 40 - k * 5), Align::Left, Some(1));
             flourish(c, 62, 50, tw.max(60) - 8);
         });
         self.stage.cast.push(Actor::new(s, 10, 8, 1, Act::Still, within));
@@ -3366,7 +3474,10 @@ impl Game {
             if large {
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::HEAD, rect(x, y + 10, w - 90, 40), Align::Left, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::UI_B, rect(x + w - 90, y + 18, 90, 28), Align::Right, Some(1));
-                gfx::text_in(&mut self.canvas, &mut self.text, &format!("{title}   {need} XP to next level"), &gfx::SMALL, rect(x, y + 50, w, 22), Align::Left, Some(1));
+                let xp = format!("{need} XP to next level");
+                let both = format!("{title}   {xp}");
+                let line = if self.text.width(&both, &gfx::SMALL) as i32 <= w - 4 { both } else { xp };
+                gfx::text_in(&mut self.canvas, &mut self.text, &line, &gfx::SMALL, rect(x, y + 50, w, 22), Align::Left, Some(1));
                 self.paint_bars(&id, rect(x, y + 78, w, 72), hp, mhp, mp, mmp);
             } else {
                 gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::NAME, rect(x, y + 14, 150, 32), Align::Left, Some(1));
@@ -3417,7 +3528,9 @@ impl Game {
         let mut y = PANEL.y + 24;
         let w = PANEL.x + PANEL.w as i32 - 30 - x;
         if !name.is_empty() {
-            gfx::text_in(&mut self.canvas, &mut self.text, name, &gfx::HEAD, rect(x, y, w - 20, 38), Align::Left, Some(1));
+            // A long name is written smaller.
+            let (style, k) = self.style_for(name, w - 24, &[gfx::HEAD, gfx::NAME, gfx::UI, gfx::SMALL]);
+            gfx::text_in(&mut self.canvas, &mut self.text, name, &style, rect(x, y + k * 4, w - 20, 38 - k * 4), Align::Left, Some(1));
             self.canvas.fill_rect(rect(x, y + 38, w - 20, 2), 0);
             self.canvas.fill_rect(rect(x, y + 42, w - 20, 1), 0);
             y += 48;
