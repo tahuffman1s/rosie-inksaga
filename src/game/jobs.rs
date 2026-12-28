@@ -613,7 +613,7 @@ impl Game {
                 break;
             }
             let same = out.iter().filter(|n| db.works.get(&n.work).is_some_and(|o| o.kind == w.kind)).count();
-            if same >= if matches!(w.kind.as_str(), "bounty" | "word") { 1 } else { 2 } {
+            if w.often == 0 && same >= if matches!(w.kind.as_str(), "bounty" | "word") { 1 } else { 2 } {
                 continue;
             }
             let free: Vec<&String> = a.iter().filter(|x| !out.iter().any(|n| n.who == **x)).collect();
@@ -692,6 +692,10 @@ impl Game {
             return self.board("read");
         }
         let db = self.db.clone();
+        // What a map has put there itself has a script of its own.
+        if let Some(s) = db.scripts.get(&format!("thing_{what}")) {
+            return self.run(s.clone());
+        }
         let Some(i) = self.save.jobs.iter().position(|j| j.at == Some((x, y)) && j.done < j.need && (j.kind == "bounty") == (what == "lair")) else { return };
         let j = self.save.jobs[i].clone();
         let found = db.works.get(&j.work).map_or(String::new(), |w| self.fill(&w.found, &j, w));

@@ -75,7 +75,7 @@ face = face.folk.noble_m.3
 script:
   if !home_wax_met
     set home_wax_met
-    set taught_house
+    run intro2_wax
     * A thin man is coming down the stairs with a box of ledgers. He puts it down, and it is clear that he will not pick it up again soon.
     home_wax: Wax. I'm the other half of the sign. She makes them, and I count them. I live upstairs. Well, I did, until Friday.
     choice

@@ -97,6 +97,14 @@ skill = 24
 
 # ---------------------------------------------------------------- post
 
+[letter hen_stool]
+from = brf_hobb
+when = corwin_joined and !home_own_brf
+gives = home_stool_hen
+script:
+  Hobb Tanner, the Speckled Hen. I hear you've got a house now. I had a stool over. It's new. Nobody's ever sat on it.
+  Don't show it to Ser Corwin.
+
 [letter len_1]
 from = home_len
 when = home_own_brf

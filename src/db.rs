@@ -657,9 +657,9 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
-        // (Else the game finds a place for it: `Game::board_spot`.)
-        Some("board") => EntKind::Thing("board".into()),
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark board)")),
+        // (`board`: else the game finds a place for it, `Game::board_spot`.)
+        Some("thing") => EntKind::Thing(a(1)?),
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark thing)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }

@@ -339,7 +339,7 @@ F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
 G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time;
                                           # touch: it belongs to a thing beside it, and passing by does nothing)
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
-J = board                                 # where the notice board of a town stands (else the game finds a place)
+J = thing lampshade if x                  # a thing, drawn as `tile.lampshade`; touched, it runs `thing_lampshade`. `thing board`: the notice board (else the game finds a place)
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 grid:
 tttttttttttttttttt

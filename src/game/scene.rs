@@ -362,8 +362,8 @@ impl Game {
             .iter()
             .filter_map(|e| match &e.kind {
                 EntKind::Thing(t) if t == "fire" => Some(((e.x, e.y), 3.0)),
-                EntKind::Thing(t) if t == "lantern" => Some(((e.x, e.y), 3.6)),
-                EntKind::Npc(n) if (n == "hlm_osric_night" || n == "intro2_lamp") && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
+                EntKind::Thing(t) if t == "lantern" || t == "lampshade" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
+                EntKind::Npc(n) if n == "hlm_osric_night" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
                 _ => None,
             })
             .collect();

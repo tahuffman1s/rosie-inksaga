@@ -144,7 +144,7 @@ script:
 
 [script intro2_hen_full]
 script:
-  if !intro2_hen_full
+  if !intro2_hen_full and !pryce_exposed
     set intro2_hen_full
     scene come brf_fairgoer 7,4
     brf_fairgoer: Here's your key, Hobb. I've cleared out the chest.
@@ -256,6 +256,11 @@ script:
       run intro2_len_in
     "Another time."
       home_len: I'm in no hurry. It's Nan who's in a hurry.
+
+# He is moving out as well (home.ink).
+[script intro2_wax]
+script:
+  set taught_house
 
 # Through the empty room.
 [script intro2_len_in]
@@ -405,6 +410,7 @@ script:
 [npc intro2_cow]
 name = Duchess
 sprite = char.cow
+face = face.folk.cow.0
 script:
   if intro2_tilly == 1
     * Duchess has a corner of paper in her mouth.
@@ -524,9 +530,7 @@ script:
   set intro2_tilly 2
   xp 20
 
-[npc intro2_lamp]
-name = A Lamp
-sprite = char.shade
+[script thing_lampshade]
 script:
   * DICKON, and TILLY. One corner of the shade is gone.
 

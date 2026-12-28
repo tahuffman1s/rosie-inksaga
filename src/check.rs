@@ -324,7 +324,14 @@ impl Ctx<'_> {
                     }
                     self.used_scripts.insert(script.clone());
                 }
-                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) | EntKind::Thing(_) => {}
+                EntKind::Thing(t) => {
+                    let script = format!("thing_{t}");
+                    if t != "board" && !self.db.scripts.contains_key(&script) {
+                        self.err(at, format!("{sym}: no script {script:?}"));
+                    }
+                    self.used_scripts.insert(script);
+                }
+                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
             }
         }
     }
@@ -586,6 +593,9 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for m in db.maps.values() {
+        for t in m.ents.iter().filter_map(|e| if let EntKind::Thing(t) = &e.kind { Some(t) } else { None }) {
+            cx.sprite(sprites, &format!("tile.{t}"));
+        }
         let at = m.at.clone();
         if !db.themes.contains_key(&m.theme) {
             cx.err(&at, format!("no theme {:?}", m.theme));

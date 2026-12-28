@@ -64,6 +64,10 @@ fn here(g: &Game, who: &str) -> Option<(i32, i32)> {
     g.debug_ents().into_iter().find(|e| e.2 == "npc" && e.3 == who).map(|e| (e.0, e.1))
 }
 
+fn lamp(g: &Game) -> bool {
+    g.map.ents.iter().any(|e| (e.x, e.y) == (12, 3) && matches!(&e.kind, EntKind::Thing(t) if t == "lampshade") && g.ent_live(e))
+}
+
 fn talk(g: &mut Game, who: &str, k: usize) -> String {
     let (x, y) = here(g, who).unwrap_or_else(|| panic!("no {who} on {}", g.map_id()));
     g.debug_act(x, y, "npc");
@@ -163,10 +167,10 @@ fn a_cow_a_lampshade_and_tilly() {
         let said = read(&mut g, k);
         assert!(said.contains("Duchess, will you marry me") && said.contains("DICKON, and TILLY"), "{said}");
         assert!(if k == 0 { said.contains("squeezed in an L") } else { said.contains("Who's Tily") });
-        assert!(here(&g, "intro2_lamp").is_some());
+        assert!(lamp(&g));
         g.debug_go("brf_inn", "B");
         assert_eq!(read(&mut g, 0), "", "only the once");
-        assert!(here(&g, "intro2_lamp").is_some(), "it goes on burning");
+        assert!(lamp(&g), "it goes on burning");
         // And it is seen from outside, at night.
         g.forced = Some((22, sky::Weather::Clear));
         at(&mut g, "brf_town", 6, 8);

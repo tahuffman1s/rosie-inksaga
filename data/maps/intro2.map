@@ -5,7 +5,7 @@
 # is putting up the first note.
 at 26,6 = npc intro2_hen if !intro2_hat_got and !hlm_night
 at 19,8 = npc hlm_reeve if q.mq00 >= 60 and !hlm_night and !osric_taken
-at 20,7 = board
+at 20,7 = thing board
 at 21,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
 at 22,12 = trigger intro2_board_near on : if q.mq00 == 60 and !taught_board
 at 23,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
@@ -32,7 +32,7 @@ at 5,6 = trigger intro2_window if intro2_tilly == 2 and night
 [more brf_inn]
 # The window for the lamp.
 tiles 12,2 = v
-at 12,3 = npc intro2_lamp if intro2_lamp
+at 12,3 = thing lampshade if intro2_lamp
 
 [more hcl_city]
 # Before the chandler's: an old couple with an old lampshade.
