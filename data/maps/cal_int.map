@@ -562,6 +562,7 @@ grid:
 name = Wicke & Wax, Chandlers
 theme = house
 kind = interior
+enter = hcl_chandler_enter
 encounters = -
 B = warp hcl_city C on +
 1 = npc hcl_wicke

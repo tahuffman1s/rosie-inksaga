@@ -7,6 +7,13 @@ script:
   # Barrowdowns comes up inside (hcl_wards_enter).
   if !corwin_joined and !hcl_got_in
     end
+  # In Candle Week there is one Highcalder, and the King is in his bed (fall_city.map).
+  if q.mq07 >= 10 and q.mq07 < 40
+    warp fal_bunting A
+    end
+  if hesper_erased and !hcl_whitened
+    set hcl_whitened
+    run hcl_after_the_fall
   if q.mq01 >= 10 and q.mq01 < 50
     * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side. You have never seen a city this big.
     * The lamps here are lit day and night. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
@@ -16,10 +23,33 @@ script:
     quest mq01 50
   elif aldric_dead and q.mq07 >= 100 and !hcl_came_back
     set hcl_came_back
-    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody walks on that side.
-    * On the other side there is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
+    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody goes near them.
+    * There is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
   elif saffi_joined and !intro_purse_seen and !aldric_dead and day
     run intro_purse
+
+# What is white of the city since the fall: every door is left that somebody may want.
+[script hcl_after_the_fall]
+script:
+  scene white hcl_city 1,2 5x3
+  scene white hcl_city 1,5 1x4
+  scene white hcl_city 1,10 6x3
+  scene white hcl_city 12,24 3x3
+  scene white hcl_city 3,17 4x2
+  scene white hcl_city 11,17 2x2
+  scene white hcl_city 36,2 4x2
+  scene white hcl_city 44,10 2x2
+  scene white hcl_city 43,17 2x3
+  scene white hcl_city 26,20 5x2
+  scene white hcl_city 17,20 4x2
+  scene white hcl_city 28,24 5x2
+  scene white hcl_city 35,15 8x2
+
+[script hcl_chandler_enter]
+script:
+  # (Who has rooms over the shop comes down into Candle Week.)
+  if q.mq07 >= 10 and q.mq07 < 40
+    warp fal_chandler 12,6
 
 [script hcl_wards_enter]
 script:
