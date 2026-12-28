@@ -26,6 +26,8 @@ struct Ctx<'a> {
     written: BTreeSet<String>,
     used_npcs: BTreeSet<String>,
     used_quests: BTreeSet<String>,
+    /// Every stage that something moves a quest to.
+    stages: BTreeSet<(String, i32)>,
     used_scripts: BTreeSet<String>,
     used_monsters: BTreeSet<String>,
     maps: BTreeMap<String, Map>,
@@ -112,6 +114,9 @@ impl Ctx<'_> {
                     if text.trim().is_empty() {
                         self.err(at, "an empty line of speech".into());
                     }
+                    if text.split(|c: char| !c.is_alphanumeric()).any(|w| w == "Wren") && !text.contains("Jenny Wren") {
+                        self.err(at, format!("the hero may have another name; write {{wren}}: {text:.40}..."));
+                    }
                     if text.chars().count() > 520 {
                         self.warn(at, format!("a very long line ({} characters); break it up: {:.40}...", text.chars().count(), text));
                     }
@@ -135,6 +140,7 @@ impl Ctx<'_> {
                             }
                         }
                     }
+                    self.stages.insert((q.clone(), stage));
                     self.used_quests.insert(q);
                 }
                 Stmt::Battle { mons, alone, .. } => {
@@ -158,6 +164,16 @@ impl Ctx<'_> {
                 Stmt::Trace(sp) => {
                     if !self.db.symbols.contains_key(&sp) {
                         self.err(at, format!("no spell with a symbol {sp:?}"));
+                    }
+                }
+                Stmt::Until(h) => {
+                    if !(0..=23).contains(&h) {
+                        self.err(at, format!("time until {h}: an hour from 0 to 23"));
+                    }
+                }
+                Stmt::Choice(opts) => {
+                    if opts.is_empty() || opts.iter().all(|o| o.cond.is_some()) {
+                        self.err(at, "a choice whose every answer has an `if`: there may be nothing to say".into());
                     }
                 }
                 Stmt::Pick(_) => {}
@@ -305,7 +321,7 @@ impl Ctx<'_> {
 }
 
 pub fn check(db: &Db, sprites: &Sprites) -> Report {
-    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), used_quests: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), maps: BTreeMap::new() };
+    let mut cx = Ctx { db, r: Report::default(), read: BTreeMap::new(), written: BTreeSet::new(), used_npcs: BTreeSet::new(), used_quests: BTreeSet::new(), stages: BTreeSet::new(), used_scripts: BTreeSet::new(), used_monsters: BTreeSet::new(), maps: BTreeMap::new() };
     let at_of = |kind: &str, id: &str| db.origin.get(&format!("{kind} {id}")).cloned().unwrap_or_else(|| format!("[{kind} {id}]"));
 
     for h in db.heroes.values() {
@@ -511,6 +527,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
         if let Some((q, n)) = &b.quest {
             cx.used_quests.insert(q.clone());
+            cx.stages.insert((q.clone(), *n));
             if !db.quests.get(q).is_some_and(|q| q.stages.iter().any(|s| s.0 == *n)) {
                 cx.err(&at, format!("no quest {q} with a stage {n}"));
             }
@@ -529,6 +546,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
         if let Some((q, n)) = &s.quest {
             cx.used_quests.insert(q.clone());
+            cx.stages.insert((q.clone(), *n));
             if !db.quests.get(q).is_some_and(|q| q.stages.iter().any(|s| s.0 == *n)) {
                 cx.err(&at, format!("no quest {q} with a stage {n}"));
             }
@@ -704,6 +722,12 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     for id in db.quests.keys() {
         if !cx.used_quests.contains(id) {
             cx.warn(&at_of("quest", id), "no script ever starts it".into());
+        } else {
+            for (n, _) in db.quests[id].stages.iter().filter(|s| s.0 != 100).chain([&(100, String::new())]) {
+                if !cx.stages.contains(&(id.clone(), *n)) {
+                    cx.err(&at_of("quest", id), if *n == 100 { "nothing ever finishes it".into() } else { format!("nothing ever moves it to stage {n}") });
+                }
+            }
         }
     }
     for id in db.scripts.keys() {

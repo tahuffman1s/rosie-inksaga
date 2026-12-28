@@ -353,7 +353,7 @@ face = face.folk.elder_f.4
 script:
   isl_needle_nan: I sew sails and flags, and I do tattoos. I use the same needle for all of it. What do you want?
   if party elowen
-    isl_needle_nan: Now that's a lovely tattoo. Don't cover it up, girl, let me see. Who did that arm? Nobody did. It GREW there. Sixty years I've been doing this, and I've never made one as good.
+    isl_needle_nan: Now that's a lovely tattoo. Don't cover it up, let me see. Who did that arm? Nobody did. It GREW there. Sixty years I've been doing this, and I've never made one as good.
     elowen: It is not a decoration. It shows everything that has happened to me. And it is fading, from the wrist up. If you have a needle that can stop that, I will sit very still.
     isl_needle_nan: No, my lamb. I'm sorry. I can put ink in, but I can't bring that back.
   else

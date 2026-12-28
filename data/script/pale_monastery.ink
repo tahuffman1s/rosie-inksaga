@@ -11,7 +11,9 @@ script:
     if party elowen
       elowen: It is too quiet here. Something is wrong.
     xp 2000
-    if q.mq09 >= 20 and q.mq09 < 30
+    if q.lst_lamp == 10 and has pal_ash_wick
+    quest lst_lamp 20
+  if q.mq09 >= 20 and q.mq09 < 30
       quest mq09 30
 
 [npc asm_porter]
@@ -121,11 +123,11 @@ sprite = char.ferrun
 face = face.ferrun
 script:
   if q.mq09 < 30
-    asm_ferrun: You have come early, child. Sit by the wall. We are not ready for you yet.
+    asm_ferrun: You have come early. Sit by the wall. We are not ready for you yet.
   elif q.mq09 == 30
     run asm_ferrun_meets
   elif q.mq09 == 40
-    asm_ferrun: Go down, child. Three floors. He will speak gently to you, and some of what he says will be true. Stop him anyway.
+    asm_ferrun: Go down, lamplighter. Three floors. He will speak gently to you, and some of what he says will be true. Stop him anyway.
     choice
       "Bless us first, Abbot."
         asm_ferrun: I do not bless people. I read. But sit a moment, and I will say your friends' names. It will help.
@@ -145,16 +147,16 @@ script:
         save
       "We'll go."
   elif q.mq10 == 0
-    asm_ferrun: It is gone. The Road will be safe again by spring. Go back to Lastlight, child. Your friends are waiting for you at a fire.
+    asm_ferrun: It is gone. The Road will be safe again by spring. Go back to Lastlight. Your friends are waiting for you at a fire.
   else
     asm_ferrun: I am too old for the mountain. I will stay here and read. If there is still something to read tomorrow night, I will know that you won.
-    asm_ferrun: Take your time at the top, child. Eat something first. I have read ten thousand lives, and you would be surprised how often that was the trouble.
+    asm_ferrun: Take your time at the top. Eat something first. I have read ten thousand lives, and you would be surprised how often that was the trouble.
 
 [script asm_ferrun_meets]
 script:
   * The Hall of Recital has stools for a hundred people, and nearly all are empty. An old blind man sits under the altar. He turns his head to listen.
   asm_ferrun: You walk like a lamplighter. Heel first, looking up. And there are others with you. You must tell me who they are.
-  asm_ferrun: Come here, child. Closer. Give me your hand.
+  asm_ferrun: Come here. Closer. Give me your hand.
   * His hands are dry and very light. He holds yours for a while without speaking. Then he lets out a breath.
   asm_ferrun: Yes. Still warm. I held your hand once before, in the south, when you came for the Plume. I told you then that I felt a blank sheet, and that it was warm, as if someone had only just lifted the pen.
   asm_ferrun: There is something I did not tell you. Nineteen years ago I had a letter from Osric, about something he had found in a cupboard. It was about you. I have kept a page for you in this house ever since. I may only give it to you by hand.
@@ -174,7 +176,7 @@ script:
     corwin: Eleven went down, the porter says. Nine came up. We'll be careful.
   asm_ferrun: Your page is on the lectern at the bottom, past the third floor. I put it there myself the day I came north. I thought it was the safest place in the world.
   asm_ferrun: He cannot bleach it, because there is no name on it. But he will have read it. I am sorry for that. You should have been the first.
-  asm_ferrun: Brother Hasp will open the stair for you. Stop Sallow, child. Then go on past him, and read your page.
+  asm_ferrun: Brother Hasp will open the stair for you. Stop Sallow. Then go on past him, and read your page.
   quest mq09 40
 
 [script asm_ferrun_after]
@@ -200,7 +202,7 @@ script:
     asm_ferrun: The Dvarrin have cut a door into the glacier for you. I heard the explosions. They woke me up.
   if pal_ally_flag
     asm_ferrun: And there are sailors on the ridge above it, with harpoons. Their Admiral says you do not duel a thing like that, you fish for it. I think I would like her.
-  asm_ferrun: Kill it, and the way is open. Go carefully, child. Its eye will show you the world as if you had never been in it. It does that to everyone. For you it will not work.
+  asm_ferrun: Kill it, and the way is open. Go carefully, lamplighter. Its eye will show you the world as if you had never been in it. It does that to everyone. For you it will not work.
   quest mq09 70
   xp 3000
 
@@ -548,6 +550,6 @@ script:
     isolde: He told me nothing can live unwritten. He was certain. That's why I erased my own name.
     isolde: He was wrong. I want to be there when he finds out.
   * You hear a stick tapping on the stair behind you. It stops.
-  asm_ferrun: You have read it. Come up when you are ready, child, and not before. There is a stair in the corner that leads to the Hall. I will have the brazier lit for you.
+  asm_ferrun: You have read it. Come up when you are ready, and not before. There is a stair in the corner that leads to the Hall. I will have the brazier lit for you.
   xp 8000
   quest mq09 60

@@ -48,7 +48,7 @@ script:
   if knows_origin
     * You lie awake with the warm page inside your coat. There is no name at the top of it.
   * Nobody sleeps much. Everybody pretends to.
-  time 480
+  time until 7
   heal
   fx dark
   * First light. Snow is falling. It is ordinary snow, from an ordinary grey sky. The White Thing is dead, and the weather has started to move again.
@@ -96,7 +96,7 @@ script:
   lst_cf_corwin: Whatever is up there, and whatever you choose to do about it, I'll be on your left with my shield. Nobody ordered me to. I want to.
   if knows_origin
     lst_cf_corwin: And about that page of yours. I heard you read it. I can't say I followed it. Pass me that awl.
-  lst_cf_corwin: I'd follow you up that mountain, Wren.
+  lst_cf_corwin: I'd follow you up that mountain, {wren}.
   * He has never called you by your name before. He sits down again quickly and picks up the strap.
   lst_cf_corwin: Don't thank me. Thank the armour. ... No. Thank me, just this once. I think I've earned it.
   set lst_cf_corwin_done

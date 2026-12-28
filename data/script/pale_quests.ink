@@ -87,8 +87,10 @@ script:
   choice
     "Then stand it. We'll stand it with you."
       lst_capt: You've a mountain to climb, and you want to spend the night in a ditch with me? ... Thank you. I'd be glad of it.
+      time until 23
       * The east picket is a ditch with a fire in it. All round it is white. After midnight the dogs in town stop barking, and something stands up out of the snow.
       battle white_thing white_thing pale_stalker pale_stalker noflee
+      time until 6
       * Dawn. Captain Brask is sitting on the edge of the ditch. She is bandaging her own arm, and swearing.
       lst_capt: "Of teeth." Well, it did bite me. I need sixteen stitches. Then I'm having a pie.
       lst_capt: Tell your novice her book's wrong. Be kind about it.
@@ -99,6 +101,7 @@ script:
     "Captain, in the Queen's name: you are off the picket tonight."
       lst_capt: In the Queen's name? You've no right to say that.
       lst_capt: But it's what she'd say, if she knew. Damn you. All right.
+      time until 6
       * Nobody stands the east picket that night. She has the ditch filled with burning pitch, and watches from the wall with all her archers. Something comes to the edge of the light and waits. At dawn it is gone.
       lst_capt: Nobody died. I feel like a coward, but nobody died. Don't you ever tell Wain.
       set asm_brask_ordered

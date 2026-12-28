@@ -12,7 +12,7 @@ when = day
 script:
   Now, what did I come out for?
   Bread, candles, string. Bread, candles... string.
-  My feet hurt already, and it's not even noon.
+  My feet hurt already. I've only been to the well.
   Somebody has moved my bucket.
   I should fix that door. I say that every day.
   Ooh, that smells good. Who's baking?
@@ -738,7 +738,7 @@ how = near
 when = party corwin
 script:
   Is that Ser Corwin Hale? I thought he was dead.
-  Evening, Ser Corwin. You look... upright.
+  Well, well, Ser Corwin. You look... upright.
 
 [bark near_nib]
 who = merchant guard
@@ -770,7 +770,7 @@ how = near
 when = party mari
 script:
   I can see the wall through your friend.
-  Is that girl all right? She's hugging my dog.
+  Is your friend all right? She's hugging my dog.
 
 [bark near_again]
 who = elder child
@@ -911,11 +911,17 @@ script:
   I found a ladder by the lamp. Whose ladder is that?
 
 [bark hollowmere_child]
-who = child dog
+who = child
 where = hlm
 when = q.mq00 < 70
 script:
   Did you see the big boar? It went THROUGH the fence!
+
+[bark hollowmere_dog]
+who = dog
+where = hlm
+when = q.mq00 >= 70
+script:
   *barks at the well* *stops* *looks sad*
 
 [bark highcalder]
@@ -1033,12 +1039,6 @@ script:
   Good day, wall. Good day, bucket. Good day, small dog!
   So many people, and none of them see through.
   What is that smell? Onions! I have read about onions.
-
-[bark mari_rain]
-who = mari
-when = rain
-script:
-  It is falling ON me. How forward of it.
 
 [bark isolde_walk]
 who = isolde

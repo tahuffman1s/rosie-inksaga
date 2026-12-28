@@ -177,7 +177,7 @@ script:
     xp 60
   elif q.hcl_posy == 10
     hcl_maud: Take it to Under-clerk Sprote, in the Long Hall. He's thin, with a long neck. Give it to him yourself and say it's "from an admirer". Then watch his face.
-  elif q.mq01 >= 60 and !pryce_exposed and !aldric_dead
+  elif q.mq01 >= 70 and !pryce_exposed and !aldric_dead
     hcl_maud: You've been up at the Keep, haven't you? You've got dust from King's Hill on your boots.
     hcl_maud: Would you help an old woman? I have a posy for a gentleman in the Long Hall, and my knees can't manage the hill. His name is Under-clerk Sprote. He's expecting it, though he won't be pleased.
     choice
@@ -480,7 +480,7 @@ script:
   if library_saved
     hcl_inn_caravan: The Library is safe! I heard it at Tamar, and I bought everyone there a drink. Thank you, from all of Qasreth.
   elif saffi_revealed
-    hcl_inn_caravan: That little scholar is the Calligarch's NIECE? I brought her here from Zahirat three years ago! She corrected the spelling on all my papers!
+    hcl_inn_caravan: That little scholar is the Calligarch's NIECE? I brought her here from Zahirat two years ago! She corrected the spelling on all my papers!
   else
     hcl_inn_caravan: I have forty camels in the city stable, and your city prices are terrible.
     hcl_inn_caravan: There is trouble in the Great Library at Zahirat. The books are going blank on the shelves. The Calligarch has hired a doctor to stop it. He has a soft voice and very clean hands. I did not like him.
@@ -613,7 +613,10 @@ script:
     hcl_tam: A thin clerk came from the Keep. He gave me ten gold to make a candle, just like the King's. The same wax and wick, and the same seal on the bottom.
     hcl_tam: But he wanted it a finger shorter than the real one is NOW. He'd measured the real one with a bit of string.
     hcl_tam: So I made it. It was ten gold! I didn't think. But if he swaps the candles, everyone will believe the King is nearly dead. Why would he want that?
-    hcl_tam: He's coming for it tonight. I can't give it to him, and I can't keep it here. Please take it. You'll know what to do.
+    if pryce_exposed
+      hcl_tam: He never came back for it. Mistress Wicke dusts that shelf on Saturday. I can't keep it here. Please take it. You'll know what to do.
+    else
+      hcl_tam: He's coming for it tonight. I can't give it to him, and I can't keep it here. Please take it. You'll know what to do.
     give hcl_false_candle
     quest hcl_candle 20
 
@@ -731,7 +734,7 @@ script:
   hcl_vellacott: I sell maps. I walked every road in Caldermark to draw them, before my hip got bad.
   choice
     "Where does the road go from here?"
-      hcl_vellacott: The High Road goes west, to Brindleford and the Tamsin Vale. The north road goes to Greywatch. A short way east is the hill of Saint Aumra's Rest.
+      hcl_vellacott: The High Road goes west, to Brindleford and the Tamsin Vale. The north road goes to Greywatch. A short way south-east is the hill of Saint Aumra's Rest.
       hcl_vellacott: Outside the kingdom, north-west is Mosswater and the Thornwald. North-east is Cinderfoot and the Deepholds of Brannoch. South, over the dry hills, is Tamar and all of Qasreth. The coast road goes east to Port Sable. South-west is the Gloamfen. Wear boots there.
       if !has_writ
         hcl_vellacott: But you can't cross any border this year without a writ.
@@ -830,7 +833,17 @@ name = Father Ansel
 sprite = char.priest
 face = face.folk.priest.3
 script:
-  if q.hcl_candle == 20 and has hcl_false_candle
+  if q.hcl_candle == 20 and has hcl_false_candle and aldric_dead
+    hcl_ansel: That is the King's candle. No. It cannot be. I saw it go out.
+    * You tell him about Tam, and about the clerk with the bit of string. Father Ansel turns the candle over and looks at the seal.
+    hcl_ansel: It is good work. Leave it with me. People come here in the dark now, and we are short of candles.
+    take hcl_false_candle
+    * He puts it on the altar and lights it. A woman in the last pew looks up.
+    rep monks 2
+    set hcl_candle_end 3
+    quest hcl_candle 100
+    xp 160
+  elif q.hcl_candle == 20 and has hcl_false_candle
     hcl_ansel: What are you carrying so carefully? ...Ah. I bless the King's real candle every winter. This is a copy.
     hcl_ansel: Somebody wanted to fool people with this. They would have thought the King was dying. Would you like to know what I would do with it?
     choice
@@ -1048,7 +1061,7 @@ script:
   else
     hcl_goody_kerr: I never had any children. People ask me because of the second bed. I keep it ready, and I couldn't tell you who for. It just feels wrong not to.
     if isolde_spared
-      hcl_goody_kerr: A woman came by in the spring. She was tall and grey, and she walked like a soldier. She didn't say a word, so I gave her supper. I cried the whole time, and I don't know why. She's coming back on Sundays.
+      hcl_goody_kerr: A woman came by the other evening. She was tall and grey, and she walked like a soldier. She didn't say a word, so I gave her supper. I cried the whole time, and I don't know why. She's coming back on Sundays.
 
 [script hcl_kerr_sampler]
 script:
@@ -1127,11 +1140,11 @@ script:
       "I'm going to make the Hall pay for it."
         hcl_jory: Ha! Holt won't like that. But do it! Then the Hall will have to keep it lit, by their own rules. That's clever.
   elif q.hcl_darkrow == 10
-    hcl_jory: There are four lamps: the east end, the middle of the wall, the sharp bend, and the far corner. Be careful at the bend. That's where I'd hide, if I were a monster.
+    hcl_jory: There are four lamps: the west end, the middle of the wall, the sharp bend, and the far corner. Be careful at the bend. That's where I'd hide, if I were a monster.
   else
     hcl_jory: That's a lamplighter's coat! Sit down. I looked after the lamps in the Wards for fifty years, until my knees got too bad.
-    hcl_jory: See that wall across the water? That's Dark Row. It has four lamps. The Hall stopped lighting them last winter, because nobody there pays rates. Now people go the long way round. And something has moved in there. It drips.
-    hcl_jory: I'd do it myself, but my legs only get me as far as the bridge.
+    hcl_jory: You passed a long wall on the way here, on this side of the canal. That's Dark Row. It has four lamps. The Hall stopped lighting them last winter, because nobody there pays rates. Now people go the long way round. And something has moved in there. It drips.
+    hcl_jory: I'd do it myself, but my legs only get me as far as the door.
     choice
       "I'll light them."
         hcl_jory: Good! Take the short ladder. It's behind the door.
@@ -1145,7 +1158,7 @@ script:
 [script hcl_dark1]
 script:
   if q.hcl_darkrow == 10 and !hcl_dark1
-    * The east lamp of Dark Row. It is dry and covered in soot. You clean it, fill it, and draw Kindle: up, and down.
+    * The west lamp of Dark Row. It is dry and covered in soot. You clean it, fill it, and draw Kindle: up, and down.
     fx flash
     * The lamp is lit for the first time since winter. The shadows move back a little.
     set hcl_dark1

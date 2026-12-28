@@ -366,7 +366,7 @@ script:
         grv_hild: Please do. They say you can read what the Fading took. I am not sure I believe it, but I have tried everything else.
         run grv_anvil_begin
       "Maybe it was always nine hundred and ninety-nine."
-        grv_hild: Child, I am a smith. I can count.
+        grv_hild: Lamplighter, I am a smith. I can count.
         run grv_anvil_begin
       "I have other work."
         grv_hild: So have I. Nine hundred and ninety-nine anvils.
@@ -599,7 +599,7 @@ script:
   elif grv_moot_defied
     grv_shop_gossip: She broke the seal of the whole Moot! Nobody has done that since Bolli Nine-Writs, and he was drunk. She was SOBER!
   else
-    grv_shop_gossip: You came in with the Ironvow girl. Her mother was Flintlaw's sister, you know, and just as loud. Dorrin was the quiet one.
+    grv_shop_gossip: You came in with Brakka Ironvow. Her mother was Flintlaw's sister, you know, and just as loud. Dorrin was the quiet one.
 
 [npc grv_armourer]
 name = Proof-Master Gunnar
@@ -800,6 +800,14 @@ script:
     if dph_grindle_fought
       end
     dph_grindle: Go by, lamp-smell. Keeper says. First cheese came down Tuesday on a rope. Grindle did not eat the rope. Is that right?
+  elif dph_grindle_passed and q.dph_toll == 0
+    dph_grindle: Lamp-smell. You paid. Grindle has the mark, see? Go by.
+    choice
+      "We'll go by, then."
+      "I could still take your stone to the Clerk."
+        dph_grindle: You WILL? Little people never will. Here. Carry flat. Grindle bit the letters careful.
+        give dph_petition
+        quest dph_toll 10
   elif q.dph_toll == 10
     dph_grindle: You have Grindle's stone. You take it UP, to the clerk who go scratch-scratch. Then you come and say what she say. Grindle wait. Grindle is good at wait.
   else

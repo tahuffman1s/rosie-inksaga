@@ -22,6 +22,8 @@ script:
       vrs_mari: I am not dead. I was only erased. And I do not care about the rules. Stand aside!
     battle marginal_angel unsent_letter unsent_letter unsent_letter noflee
     set vrs_archive_cleared
+    if q.vrs_forty_q == 10 and has vrs_bell_clapper
+      quest vrs_forty_q 20
     xp 1000
     * The creature folds its wings, and the letters stop moving. In the imperial cabinet you find a small square of grey paper, sealed with the mark of an open book.
     give vrs_maris_letter

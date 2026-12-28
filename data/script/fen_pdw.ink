@@ -479,7 +479,9 @@ script:
     pdw_pike: Signed at last! In green ink, with a frog's thumbprint! I'd frame it if I didn't have to hand it in.
   pdw_pike: Here's an odd thing, though. I've sold in Puddlewick for twenty years, and I'm sure it was a bigger town. My ledger says forty households, in my own writing. I've counted the doors twice this week, and there are only about a dozen.
   if q.mq06 >= 100
-    pdw_pike: I'm going home tomorrow, by Hollowmere. The carters on the High Road say Highcalder is full of bunting just now too. I don't trust it. What have they got to celebrate?
+    pdw_pike: I'm going home tomorrow, by Hollowmere.
+    if q.mq07 >= 10 and q.mq07 < 40
+      pdw_pike: The carters on the High Road say Highcalder is full of bunting just now. I don't trust it. What have they got to celebrate?
 
 [npc pdw_lumen]
 name = Brother Lumen

@@ -312,7 +312,7 @@ script:
 
 [script hlm_evening]
 script:
-  * Osric comes home at dusk. He bars the door and checks it twice.
+  * It is dark by the time Osric is home. He bars the door and checks it twice.
   * He does not sit down. He reaches behind the last can in the oil cupboard and takes out a small piece of folded cloth.
   hlm_osric: That knife on your belt. I gave it to you when you were twelve. I told you it was a quill-knife, for trimming wicks.
   hlm_osric: I didn't tell you where it came from.
@@ -671,8 +671,8 @@ face = face.folk.villager_f.2
 script:
   if osric_taken
     hlm_jess: You're going away, aren't you? Who'll do the lamps? No, never mind. We'll manage. We managed before... before...
-    hlm_jess: Here, take this with you. Don't argue, {wren}.
     if !hlm_jess_gift
+      hlm_jess: Here, take this with you. Don't argue, {wren}.
       give tincture 2
       set hlm_jess_gift
   else

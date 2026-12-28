@@ -11,7 +11,7 @@ script:
     * At first nothing happens. Then a bud appears on the lowest branch and opens.
     take vrs_upward_water
     quest vrs_tobin_q 20
-    vrs_ysolwe: One leaf, after two years. Give me a moment with it. I can read leaves, but this writing is strange to me.
+    vrs_ysolwe: One leaf, after all this time. Give me a moment with it. I can read leaves, but this writing is strange to me.
   elif q.vrs_tobin_q == 20
     vrs_ysolwe: It is in your people's letters, very small. "T.R. and M.A." "Edda, aged 9." "J. loves nobody, so there." People have carved their names in this oak for three hundred years, and here they all are.
     vrs_ysolwe: The oak remembers your village. Take the leaf to the well-keeper. He will know the names.

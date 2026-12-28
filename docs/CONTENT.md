@@ -171,6 +171,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `title "Quire One" "The King's Peace"` | a chapter card |
 | `fx flash` | an effect. `flash`: the panel flashes clean and the lamp leaps (lightning). `dark`: the view goes black, and the lamp low, until `fx light`, a change of map or the end of the script. `shake`, `blank`, `page`: the whole panel is redrawn at once, which on e-ink is a visible jolt |
 | `time 60` | pass game time, in minutes |
+| `time until 7` | pass game time until it is that hour (0 to 23): for a scene that ends at dawn |
 | `name wren` | let the player name the hero |
 | `party` | open the party chooser (who walks, who waits) |
 | `ending 1` | play an ending (1 Stet, 2 Rewrite, 3 Palimpsest) and the credits |

@@ -119,7 +119,7 @@ script:
   if q.mq04 <= 20
     zah_hashim: Walk to the edge of the blue carpet and no further. I will announce you. Your papers do not give your titles, so I will have to do it without them.
   elif q.mq04 < 50 and saffi_revealed
-    zah_hashim: Lady Safiya, in the hall, in boots! It took me a year to teach that child to curtsey. Now she has forgotten it all.
+    zah_hashim: Lady Safiya, in the hall, in boots! It took me a year to teach her to curtsey. Now she has forgotten it all.
     zah_hashim: I am glad to see her. Please don't tell anyone I said so.
   elif q.mq04 >= 80 and library_saved
     zah_hashim: I carried buckets at the fire, in a ceremonial robe. I have kept the robe.
@@ -249,7 +249,7 @@ script:
   choice
     "You could have told us."
       if party saffi
-        saffi: At the Athenaeum I was just a poor girl from the south who was good at fire. Nobody bowed. Nobody let me win. Once I got a problem WRONG and a lecturer told me so, in front of everyone! I bought them all cake.
+        saffi: At the Athenaeum I was just a poor scholar from the south who was good at fire. Nobody bowed. Nobody let me win. Once I got a problem WRONG and a lecturer told me so, in front of everyone! I bought them all cake.
         saffi: I was going to tell you. I was.
       else
         "Saffi": At the Athenaeum nobody bowed to me. Once I got a problem wrong and a lecturer told me so. I bought everyone cake.
@@ -276,7 +276,7 @@ script:
   zah_nasrin: (she squares the edges of the papers in front of her)
   zah_nasrin: The order is signed. A Calligarch does not take back an order. But it says "the infected stacks", and it does not say which ones those are. I wrote it that way on purpose.
   zah_nasrin: You have seven days, Safiya. Go below, and take your lamplighter. If something else is causing this, bring it up here and put it on my desk. I will look at it.
-  zah_sallow: Of course. Let the child look. But I would not go below the third floor, my dears. It is much worse there.
+  zah_sallow: Of course. Let her look. But I would not go below the third floor, my dears. It is much worse there.
   if party saffi
     saffi: (whispering, as you turn to go) She hasn't eaten. There's a full plate under that table.
   * The stair to the Blank Stacks is in the south-west corner of the Great Library.
@@ -706,7 +706,7 @@ script:
 [script zah_fire_result]
 script:
   warp zah_city 25,21
-  time 180
+  time until 18
   if qas_fire >= 2
     set library_saved
     * It takes the rest of the day, with buckets and sleds of sand. At last the roaring stops. The fire is out.
@@ -915,13 +915,13 @@ script:
     saffi: Granted. One dipper. No, TWO. And she can keep her dates. Signed, Safiya al-Zahir, of the blood, for the Calligarch. I'm writing it on the back. There. It's eleven hundred years late and I'm SORRY.
     * The scroll in her hands lies still. It is only paper now. All the other scrolls turn a little toward her.
     qas_djinn: (one voice now, a tired old woman's) ...Two dippers. Thank you. That is generous. They were good dates.
-    qas_djinn: You cannot read us all, child.
+    qas_djinn: You cannot read us all, my dear.
     saffi: No. But I can have you all carried up and put on my aunt's desk. She reads everything. And I'll read some too, on the road. I'll take a sack.
-    qas_djinn: A sack. (The paper rustles. It may be laughing.) ELEVEN CALLIGARCHS, AND YOU ARE THE FIRST TO ANSWER US. TAKE THE PEN, LITTLE ONE. WE NEVER WANTED IT.
+    qas_djinn: A sack. (The paper rustles. It may be laughing.) ELEVEN CALLIGARCHS, AND YOU ARE THE FIRST TO ANSWER US. TAKE THE PEN, SAFIYA. WE NEVER WANTED IT.
   else
     * Saffi steps past you, picks up the nearest scroll and breaks the seal. She reads it aloud. It is from a widow of Tamar, who asks for one dipper of water a day from a well.
     "Saffi": Granted. Two dippers. It's eleven hundred years late and I'm sorry. The rest are going up to my aunt's desk. She reads everything.
-    qas_djinn: (one voice now, an old woman's) Two dippers. That is generous. TAKE THE PEN, LITTLE ONE. WE NEVER WANTED IT.
+    qas_djinn: (one voice now, an old woman's) Two dippers. That is generous. TAKE THE PEN. WE NEVER WANTED IT.
   * The scrolls lie still. You take the shining feather from the stone desk.
   fx light
   give plume_dawn_item

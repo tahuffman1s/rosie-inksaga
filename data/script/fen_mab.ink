@@ -63,7 +63,7 @@ sprite = char.ferrun
 face = face.ferrun
 script:
   if q.mq06 < 40
-    mab_ferrun: Not yet, child. Go round by the gate and let Hasp welcome you. He enjoys it.
+    mab_ferrun: Not yet. Go round by the gate and let Hasp welcome you. He enjoys it.
   elif q.mq06 == 40
     run mab_ferrun_first
   elif q.mq06 < 80
@@ -85,7 +85,7 @@ script:
       mab_ferrun: I know. It is right here on my desk. We will get to it. First there is something I have wanted to tell you for a long time.
     "Who told you I was coming?"
       mab_ferrun: Nobody. Nobody can tell me anything about you. I only knew that someone would have to come, and that it would be the one person I could not read.
-  mab_ferrun: I have read ten thousand lives, child. I held yours once. It was a blank sheet, and it was warm. Someone had only just lifted the pen.
+  mab_ferrun: I have read ten thousand lives. I held yours once. It was a blank sheet, and it was warm. Someone had only just lifted the pen.
   choice
     "Whose pen?"
       mab_ferrun: I know whose. I am not going to tell you.
@@ -97,11 +97,11 @@ script:
       mab_ferrun: They say it as if you had lost something. Everyone else's life is already written down somewhere. I have read ten thousand of them. Half of those people would have swapped with you.
   mab_ferrun: Now, let me tell you what we do here.
   mab_ferrun: When a person dies, their story comes to us: a line in the lists, and a book on the shelf. We read the book aloud once, from start to finish, so that somebody has heard it. Then we shelve it. We don't judge anyone.
-  mab_ferrun: For nine years the lists have had gaps. A line comes with nothing on it, and no book follows. These people have not died, child. Something else has happened to them, and we don't know what to do with the blank lines.
+  mab_ferrun: For nine years the lists have had gaps. A line comes with nothing on it, and no book follows. These people have not died. Something else has happened to them, and we don't know what to do with the blank lines.
   mab_ferrun: We leave the lines blank. Our Rule says we must never guess. I have novices who cry at night for these people and don't know their names.
   if party corwin
-    corwin: Greywatch. There were a hundred and twelve men there. I'd bet you have a hundred and twelve blank lines for them.
-    mab_ferrun: A hundred and eleven. One of them died of a fever the week before. We read him. He was very proud of his horse. I'm glad, Ser Corwin, that I can tell you about one of them.
+    corwin: Greywatch. There were ninety-one men there. I'd bet you have ninety-one blank lines for them.
+    mab_ferrun: Ninety. One of them died of a fever the week before. We read him. He was very proud of his horse. I'm glad, Ser Corwin, that I can tell you about one of them.
   if party elowen
     elowen: Abbot. If someone who is fading came to you while they were still here... if they asked to be read early, so that somebody had heard it...
     mab_ferrun: I cannot read the living, Elowen Ashbough. But I can tell you this. Your book is not on my shelves, and there is no blank line for you. I checked this morning. Then I made Vesper check.
@@ -193,7 +193,7 @@ script:
   mab_ferrun: Think. To take five Plumes from five strongholds, the Clean Page would have to win five battles. If one person collects all five and carries them in one bag, they only have to win once.
   choice
     "You think I've been allowed to gather them."
-      mab_ferrun: I think so. Every one of these was guarded, and you got past every guard. Nobody in a blank mask ever seriously tried to get there before you. I am blind, child, but I am not stupid.
+      mab_ferrun: I think so. Every one of these was guarded, and you got past every guard. Nobody in a blank mask ever seriously tried to get there before you. I am blind, but I am not stupid.
     "Then where do I take them?"
       mab_ferrun: I don't know. But someone will ask you to bring them to a safe place, and it will be someone you trust. When that message comes, be very careful of the one who meets you.
     "Let them try."
@@ -209,7 +209,7 @@ script:
 [script mab_ferrun_after]
 script:
   if plumes_lost
-    mab_ferrun: I heard. The lists shook when it happened. I won't scold you, child. I warned you, and you went because it was someone you loved. That was no fault of yours. They counted on it.
+    mab_ferrun: I heard. The lists shook when it happened. I won't scold you. I warned you, and you went because it was someone you loved. That was no fault of yours. They counted on it.
     mab_ferrun: The pen is gone, but you are still here. I would rather have it that way round.
   elif aldric_dead
     mab_ferrun: The Candle King's book came this morning. I read it myself. He worried about a great many people by name, and one of the names was yours.
@@ -280,7 +280,7 @@ script:
       if party saffi
         saffi: A young woman, writing on the wall of a state library, and nobody stopped her. She must have been important. An ordinary student would never be allowed.
         mab_emeric: Young? Why young?
-        saffi: The shape of the letters. She closes her loops like a student. Twenty, I'd say. I did it until last year. ...Don't look at me like that. It's simply how you date handwriting.
+        saffi: The shape of the letters. She closes her loops like a student. Twenty, I'd say. I did it until two years ago. ...Don't look at me like that. It's simply how you date handwriting.
       give mab_grey_candle 4
       give seed_wit
       xp 900
@@ -409,7 +409,7 @@ script:
     quest pdw_hat 20
   elif q.mab_harrow == 10
     mab_vesper: Harrow, Tam, pikeman, Greywatch. Yes. His wife asks the hosteller every morning, and the hosteller asks me. I was afraid to tell her the truth, so I said "not yet".
-    mab_vesper: There is no line for Tam Harrow. There are a hundred and eleven blank lines under "Greywatch, the garrison of". They all came in one night, two winters ago. I sat up and watched them appear.
+    mab_vesper: There is no line for Tam Harrow. There are ninety blank lines under "Greywatch, the garrison of". They all came in one night, this spring. I sat up and watched them appear.
     mab_vesper: I don't know what to tell her. Her husband isn't dead, and our Rule only covers the dead. You have been to Greywatch, I think. You may know more than I do. Tell her what you think is best.
     quest mab_harrow 20
   elif q.mq06 >= 100
@@ -622,7 +622,7 @@ script:
     give well_water 2
     xp 500
   else
-    "The Reader at the Pool": Go in, child. Morrow is reading tonight, and you make her lose her place.
+    "The Reader at the Pool": Go in. Morrow is reading tonight, and you make her lose her place.
 
 [script mab_pool_scene]
 script:

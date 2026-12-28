@@ -248,7 +248,7 @@ script:
   fal_scholar_cellar: She didn't do it for money. Vael was her favourite pupil, and he showed her a world where her child was alive. I don't know if I could have said no.
   if party saffi
     saffi: She told me to do as I was told. She's never said that before, not once. I should have KNOWN.
-    fal_scholar_cellar: Child, she was trying to get you to the stairs.
+    fal_scholar_cellar: Safiya, she was trying to get you to the stairs.
 
 # ---------------------------------------------------------------- the Under-Calder
 
@@ -354,7 +354,7 @@ script:
     corwin: Lamplighter, wait. I found something out about her this year, and she ought to hear it. Will you let me tell her?
     choice
       "Tell her, Corwin. She lives."
-        corwin: Isolde. I found the page where you struck out your name. It's still there under the line. You can read it if you tilt the page. You were never erased, you stubborn woman. You can still come back.
+        corwin: Isolde. I went back to the ford and found your name on the rail, next to mine. You can still read it under the cut. You were never erased, you stubborn woman. You can still come back.
         "Isolde": ... You went and looked for it?
         corwin: I did. It took me a while. I was drunk for nine years.
         * She gets up. She does not take his hand, but she leaves the sword where it is. She looks at the white wall where the city was, and then at the Princess.
@@ -415,9 +415,18 @@ script:
   if has fal_second_candle and q.fal_candle >= 10 and q.fal_candle < 30
     * You still have the box with the Second Candle. You have carried it all this way.
     choice
-      "Your father told me to give you this when it was time."
+      "Your father told me to give you this when it was time." if q.fal_candle == 20
         * Rosalind opens the box and runs her thumb down the side of the Second Candle. Then she sets it in the empty candlestick she has carried all night. It fits.
         fal_rosalind: Odile Wickham made this, didn't she? ... I won't light it here. I'll light it at Brindleford, in front of everyone who got out. Thank you, {wren}.
+        take fal_second_candle
+        quest fal_candle 100
+        set fal_candle_queen
+        rep crown 10
+        give ring_will
+        xp 500
+      "Odile Wickham made this for him. I never got to him with it." if q.fal_candle == 10
+        * Rosalind opens the box and runs her thumb down the side of the Second Candle. Then she sets it in the empty candlestick she has carried all night. It fits.
+        fal_rosalind: He would have said no. ...I won't light it here. I'll light it at Brindleford, in front of everyone who got out. Thank you, {wren}.
         take fal_second_candle
         quest fal_candle 100
         set fal_candle_queen

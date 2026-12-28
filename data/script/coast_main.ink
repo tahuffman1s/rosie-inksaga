@@ -294,6 +294,7 @@ script:
             end
           "(Put it away.) Never mind. Deal."
             psb_captain_fenn: Yes. Good. Dealing. With my own cards. These ones here. Ha ha.
+      "(Keep it in your coat.)"
   psb_captain_fenn: You bet four hundred gold, and I bet my sloop. Best of three hands. You can hold, draw a card, or raise and hope I believe you. Shall we?
   choice
     "Four hundred. Deal." if gold >= 400
@@ -516,7 +517,7 @@ script:
       gul_okoro: Right. Out of my yard, all of you. Come back when the hammering stops. Prentice! PRENTICE! Heat the pitch!
       take psb_salvage_deed
       take isl_hags_net
-      time 720
+      time until 8
       fx dark
       * The hammering goes on all day and all night. In the morning Okoro walks round and round the hull, looking for faults. At last she cannot find any.
       fx light

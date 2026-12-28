@@ -20,7 +20,7 @@ script:
     * There is nobody else waiting.
   elif !has_writ
     tmr_clerk: Do you have a Form of Entry? No? Then you may rest and shop here at the oasis, but nobody south of here will let you in.
-  elif tmr_wells_truth
+  elif tmr_wells_truth and !tmr_wells_quiet
     tmr_clerk: Since the Warden told everyone the truth, they are all digging. I have made a new form, the "Declaration of Shovels". I am very proud of it.
   elif q.mq04 >= 100
     tmr_clerk: I have you in the book as "Miscellaneous, Exalted". They tell me it should now be "Friend of the Calligarch". I have asked for permission to change it.
@@ -56,7 +56,7 @@ sprite = char.child_m
 face = face.folk.child_m.2
 move = wander
 script:
-  if tmr_wells_truth
+  if tmr_wells_truth and !tmr_wells_quiet
     tmr_waterboy: We're digging by the grove! The lizard man walked round and round with his eyes shut, and then he said HERE, and the ground was damp! I've got my own spade. It's a spoon.
   else
     tmr_waterboy: I hand out the water. One dipper for a person, two for a mule. Nobody gets three. I don't make the rules.
@@ -66,7 +66,7 @@ name = Mahsa
 sprite = char.villager_f
 face = face.folk.villager_f.0
 script:
-  if tmr_wells_truth
+  if tmr_wells_truth and !tmr_wells_quiet
     tmr_washer: The Warden stood up at the pool and read out the true levels, three years of them. Nobody said a word. Then old Samira said, "Well, I knew that," and everybody laughed.
   elif q.tmr_wells == 100
     tmr_washer: The caravan's gone, and the Warden's letting a bit more water out. She looks better. She hadn't been sleeping.
@@ -151,11 +151,13 @@ script:
     tmr_idris: South-east corner, past my tent. You can't miss it.
   elif q.tmr_wells == 20
     tmr_idris: Dry? Not fouled, but dry? Then why did she say... Go and ask her. If I go, I'll only shout.
+  elif tmr_wells_quiet
+    tmr_idris: She says the well's cleared, and I've got my water. All of it. There were people digging in the date grove at midnight. I didn't ask.
   elif tmr_wells_truth
     tmr_idris: I was going to leave and never come back. An oasis with no water is no use to me. Then they started digging, and my drovers joined in, and I ended up lending them the mules.
     tmr_idris: We leave tomorrow. I'll be back in the autumn to see how it went.
   elif q.tmr_wells == 100
-    tmr_idris: She's given me half my water. HALF. The mules will be thirsty all the way to Zahirat, but at least we can go. Here's your gold.
+    tmr_idris: She's given me half my water. HALF. The mules will be thirsty all the way to Zahirat, but at least we can go.
   else
     tmr_idris: I carry paper and salt. The whole Dominion needs both.
 
@@ -206,7 +208,7 @@ script:
     "What are people talking about?"
       if q.mq04 < 30
         tmr_innkeeper: Zahirat. The Library's books have some kind of sickness, and the Calligarch has a new physician. He's as pale as a candle. The caravan men say even their mules were afraid of him.
-      elif tmr_wells_truth
+      elif tmr_wells_truth and !tmr_wells_quiet
         tmr_innkeeper: They're digging, and I'm feeding the diggers. The whole oasis eats at one table now. It costs me a fortune, but I love it.
       else
         tmr_innkeeper: Water. It's always water here. The pool's low, whatever the ledger says. I can see it when I wash up.
@@ -248,7 +250,7 @@ script:
   elif q.tmr_overdue == 100 and tmr_book_sold
     tmr_scholar: You sold it? To a collector? ...Then I need not worry about the fine. But nobody will read it now. I thought I would feel happier.
   elif q.tmr_overdue == 100 and library_burned
-    tmr_scholar: I read it to the copyists, all of it, the week before the fire. They made three copies. One of those was out on loan when the Library burned, so it is safe.
+    tmr_scholar: I read it to the copyists, all of it. They made three copies, and they sent them to three different towns. They have learned to be careful.
   elif q.tmr_overdue == 100
     tmr_scholar: I read it to them. It took four afternoons. They laughed at the joke on page ninety. A whole room of them! They made me read it twice.
   else

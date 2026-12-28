@@ -178,7 +178,7 @@ script:
         cal_prior: Of course. That is what this house is for.
         inn 0
       "Bless you, Father."
-        cal_prior: And you, child. You are a lamplighter, as she was. Remember to rest sometimes.
+        cal_prior: And you. You are a lamplighter, as she was. Remember to rest sometimes.
 
 [npc cal_cantor]
 name = Brother Cantor

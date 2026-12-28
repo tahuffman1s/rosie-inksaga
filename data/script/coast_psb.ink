@@ -160,7 +160,7 @@ name = Quarter-Warden Shale
 sprite = char.guard
 face = face.folk.guard.3
 script:
-  if q.psb_q_bell == 100
+  if psb_verger_done
     psb_quarter_watch: The bell's stopped. It's the first quiet night-watch I've had in a year. I thought I'd like it more than I do.
   else
     psb_quarter_watch: This is the edge of the Drowned Quarter. The shoemakers lived here, sixty years ago. Then the sea-wall broke one night, and the water took four streets and a chapel.
@@ -578,7 +578,7 @@ face = face.folk.elder_f.2
 script:
   if q.psb_q_bell == 100
     if psb_bell_rung
-      psb_widow_anstice: You rang it with him. He'd have liked that. He rang it alone for forty years. I think he always wanted some help, but he never asked.
+      psb_widow_anstice: You rang it with him. He'd have liked that. He always rang it alone. I think he always wanted some help, but he never asked.
     else
       psb_widow_anstice: It's quiet now, and I can sleep. I thought that was what I wanted. I miss him. I keep the rope on his side of the bed.
   elif q.psb_q_bell == 20
@@ -609,7 +609,7 @@ script:
         psb_widow_anstice: The warden at the Quarter does, but nobody listened to him, so he's stopped saying it. Will you go?
         quest psb_q_bell 10
       "It may only be the tide moving it."
-        psb_widow_anstice: The tide wouldn't ring it too slowly, child. Only Abel did that. Please go and look.
+        psb_widow_anstice: The tide wouldn't ring it too slowly, dear. Only Abel did that. Please go and look.
 
 [npc psb_captain_orrery]
 name = Captain Orrery
@@ -649,7 +649,7 @@ script:
   if party nib
     psb_murkin_ma: NIB! Wipe those feet. Has Nib eaten? Nib has not eaten. Sit. Big folk, sit too. There are flies in honey. Nobody leaves Plash's house hungry.
     nib: Mama Plash is not Nib's real mama. She is everyone's mama. There is a lot of soup.
-    psb_murkin_ma: Nib came to this door eleven winters ago, so small, singing a song about houses. He would not say where he was from. Plash asked in every lily-town from here to Puddlewick. Nobody had heard of his village. It made Nib sad, so Plash stopped asking.
+    psb_murkin_ma: Nib came to this door nine winters ago, so small, singing a song about houses. He would not say where he was from. Plash asked in every lily-town from here to Puddlewick. Nobody had heard of his village. It made Nib sad, so Plash stopped asking.
   elif plume_tides
     psb_murkin_ma: You looked after our Nib on the burning ship. Plash heard about it. Plash has cousins under every pier. There is honey-fly in the pot. Eat. No arguing.
   else

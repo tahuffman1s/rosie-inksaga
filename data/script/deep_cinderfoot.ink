@@ -113,8 +113,9 @@ script:
   if !brakka_joined
     cdf_watcher: I'm taking bets. Evens if she hits the left side of the Gate, two to one on the right side, ten to one on the bailiff. She knows about it. She takes a tenth.
     choice
-      "A copper on the left side."
+      "A copper on the left side." if !cdf_bet
         if gold >= 5
+          set cdf_bet
           gold -5
           cdf_watcher: Done. The next slab's on the hour. ...You know what, you look honest. I'll pay you now and save you the walk. She never misses the left side.
           gold 10

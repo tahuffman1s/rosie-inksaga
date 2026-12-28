@@ -3,15 +3,29 @@
 
 [script hcl_enter]
 script:
+  # Before the gate and without a knight one has not got in yet; the passage from the
+  # Barrowdowns comes up inside (hcl_wards_enter).
+  if !corwin_joined and !hcl_got_in
+    end
   if q.mq01 >= 10 and q.mq01 < 50
     * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side. You have never seen a city this big.
-    * The lamps are lit, even at midday. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
+    * The lamps here are lit day and night. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
     * There is a great well of magic ink somewhere under the streets. You can feel it humming through your boots.
     if party corwin
       corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
     quest mq01 50
-  elif saffi_joined and !intro_purse_seen and !aldric_dead
+  elif aldric_dead and q.mq07 >= 100 and !hcl_came_back
+    set hcl_came_back
+    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody walks on that side.
+    * On the other side there is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
+  elif saffi_joined and !intro_purse_seen and !aldric_dead and day
     run intro_purse
+
+[script hcl_wards_enter]
+script:
+  if !corwin_joined and !hcl_got_in
+    * You climb a long stair and come out beside an old well, among washing lines. This is not a barrow. It is a street.
+    set hcl_got_in
 
 [npc hcl_gate_serjeant]
 name = Gate-Serjeant Brock
@@ -41,6 +55,9 @@ script:
     hcl_gate_guard: You're here with Ser Corwin. I served under you at the Ashford muster, ser. You won't remember me.
     corwin: Brock. You had a bad cough, and you couldn't hold a pike straight.
     hcl_gate_guard: ...I still have the cough, ser. Go on in, and welcome home.
+  elif !corwin_joined
+    hcl_gate_guard: I had the gate shut all day, and I never saw you come through it. ...Do I want to know?
+    hcl_gate_guard: No, I don't. You can go in and out. Just do it when I'm looking the other way.
   else
     hcl_gate_guard: The token's good. Go on in. Watch your purse in the Lanternmarket.
 
@@ -84,8 +101,8 @@ script:
       hcl_saffi: Vane... He was a master here! He taught Ember magic, and he left twenty years ago. Nobody will say why. I asked, and I got a week of porter duty.
   hcl_saffi: "...remembers what is struck." It says you REMEMBER people who were erased. That's not possible. There are four books that prove it's not possible. Well, two books. The other two are my essays.
   if party corwin
-    corwin: Lass, the letter goes to the Archmagister, into her own hand. That's what the man asked for. I'll carry you up there with it if I have to.
-    hcl_saffi: "Lass"? I am a scholar of the Athenaeum. ...Is that sword real? Never mind. I'm coming.
+    corwin: Scholar, the letter goes to the Archmagister, into her own hand. That's what the man asked for. I'll carry you up there with it if I have to.
+    hcl_saffi: You can't CARRY people up the stairs of the Athenaeum. ...Is that sword real? Never mind. I'm coming.
   hcl_saffi: Come on. Bring the letter. Don't touch anything, and if a book talks to you, don't answer. The Archmagister has to see this. And I'm staying in the room, because I found it.
   * She is already running up the stairs. You follow her.
   warp hcl_ath_study A
@@ -106,7 +123,7 @@ script:
     "It means I remember people who are gone."
       hcl_hesper: Yes. But there is more to it than that.
     "It means they couldn't erase me."
-      hcl_hesper: They tried? ...Yes, I see they did. Sit down, child.
+      hcl_hesper: They tried? ...Yes, I see they did. Sit down.
   hcl_hesper: Every living thing has a True Name. The True Names are kept in the Margin, the bright edge of the world, where people wait to be born. A mage of my rank can look there and find anyone.
   hcl_hesper: But when I look for you, there is only a gap. You have no True Name. That is what Unwritten means.
   hcl_hesper: No prophecy can find you. The Redactors cannot erase you, because they need a True Name to do it. And when they erase someone else, you still remember. You are the only witness we have.
@@ -135,7 +152,7 @@ script:
     "Then they can't. Can they?"
       hcl_hesper: I wish I could say no. I am not sure.
   hcl_hesper: The gods broke the First Pen, so nobody could use it to erase things. They gave away its five feathers, the Plumes. Dawn went to Qasreth, Stone to the Dvarrin of the mountains, Leaf to the Sylvar of the forest, Tides to the sea-folk, and Dusk to the monks of Morrow.
-  hcl_hesper: You know the rhyme. Every child does. "Five to write and one to mend..."
+  hcl_hesper: You know the rhyme. Everybody does. "Five to write and one to mend..."
   hcl_saffi: "...crown the hand that holds the pen." It's a skipping song. We had different words at home.
   hcl_hesper: It is also the last line left of a very old book. This school burned that book eight hundred years ago. I would like to know why.
   hcl_hesper: I am afraid someone is gathering the Five Plumes, {wren}. Places that used to answer my letters have stopped. One of our border keeps has gone silent. And now Redactors come to your village and look for a quill-knife and someone who remembers.
@@ -349,10 +366,10 @@ script:
   elif q.mq01 == 80
     run hcl_court_return
   elif q.mq01 == 70
-    hcl_aldric: Go to Greywatch, child, and bring me word of my garrison. There are ninety-one men there. I used to know all their names.
+    hcl_aldric: Go to Greywatch, lamplighter, and bring me word of my garrison. There are ninety-one men there. I used to know all their names.
   elif plume_leaf and plume_stone and plume_dawn
     hcl_aldric: Rosalind says you have three Plumes. I made her tell me twice! I so seldom get good news.
-    hcl_aldric: The candle is lower now. You are trying not to look at it. It is all right, child. Look.
+    hcl_aldric: The candle is lower now. You are trying not to look at it. It is all right. Look.
   elif plume_leaf or plume_stone or plume_dawn
     hcl_aldric: You found a Plume! Sit down a moment, and tell me what the country looked like. I never get out now.
   else
@@ -372,6 +389,8 @@ script:
     run hcl_candle_rosalind
   elif q.gry_names < 100 and has gry_roll
     run gry_roll_rosalind
+  elif q.mq01 == 70 and !corwin_joined
+    hcl_rosalind: Fetch Ser Corwin first. He is at the Speckled Hen in Brindleford. The road to Greywatch is not on any map we have left, and he has walked it.
   elif q.mq01 == 70
     hcl_rosalind: Pryce was very quick to suggest Greywatch, wasn't he? I do not trust him.
     hcl_rosalind: Look at everything there, and bring me proof. The council will not listen to me without it. They think I am too young.
@@ -409,7 +428,7 @@ script:
   * A candle burns beside him on an iron stand. It is about as long as your thumb. Everyone is careful not to make a draught.
   * A young woman in riding clothes stands on his right. This is Princess Rosalind. On his left stands a neat man in grey with a folder. He is Chancellor Pryce.
   hcl_chamberlain: Majesty, the Archmagister has sent a witness about the Fading. From... Hollowmere. In the Tamsin Vale.
-  hcl_aldric: Hollowmere. The mill with the green wheel. I rode through there when I was a boy. Come closer, child. My eyes are bad now.
+  hcl_aldric: Hollowmere. The mill with the green wheel. I rode through there when I was a boy. Come closer. My eyes are bad now.
   if party corwin
     * The King sees Corwin behind you.
     hcl_aldric: Hale. Corwin Hale. They told me you were a carpenter now.
@@ -417,7 +436,7 @@ script:
     hcl_aldric: You gave me back your spurs when you left. I kept them for you. They are in that chest.
     corwin: ...I don't deserve them, sire.
     hcl_aldric: That is for me to say. It is good to see you, old friend.
-  hcl_aldric: Now, child. The Archmagister does not send people to me for nothing. Tell me what you saw.
+  hcl_aldric: Now, lamplighter. The Archmagister does not send people to me for nothing. Tell me what you saw.
   choice
     "Tell him everything: the well, Tobin, the masks, Osric."
       * You tell him about the white well and Tobin Reed's house, about the Moot Oak, and about Osric. The King listens with his eyes shut.
@@ -448,7 +467,9 @@ script:
   hcl_pryce: The witness wants answers, Highness. Greywatch is the place to find them.
   * The King rubs his eyes and looks at the candle.
   hcl_aldric: I cannot call up the army without proof. Edmund is right about that. But Rosalind is right too. Something is wrong up there.
-  hcl_aldric: Go to Greywatch, child. Look around, then come back and tell me what you found. I will believe you, whatever is in that folder. You have my word.
+  if !corwin_joined
+    hcl_aldric: Take Corwin Hale with you. He commanded there, and nobody knows that road better. They tell me he drinks at an inn in Brindleford now. The Speckled Hen.
+  hcl_aldric: Go to Greywatch. Look around, then come back and tell me what you found. I will believe you, whatever is in that folder. You have my word.
   hcl_rosalind: Then they will have supplies from the Keep, and money from my own purse. Chamberlain, see to it.
   gold 150
   give salve 3
@@ -479,6 +500,8 @@ script:
       * He turns and walks away down the Long Hall. Nobody stops him. You shout for the door-warden, but he only asks you who you mean.
       set hcl_pryce_fled
       set pryce_exposed
+      if q.hcl_posy == 10
+        quest hcl_posy 30
     "It was quiet, Chancellor. Nothing to report."
       hcl_pryce_hall: Quiet. Yes, I thought it would be. Well, go in and tell His Majesty. He worries so.
       * He goes back to his folder. You still have the order in your coat.
@@ -521,6 +544,8 @@ script:
     give seed_luck
     set hcl_pryce_taken
   set pryce_exposed
+  if q.hcl_posy == 10
+    quest hcl_posy 30
   if party corwin
     corwin: Nine years ago I got an order. "Fall back, do not engage, do not record." I never knew who signed it. I thought it was the King.
     hcl_aldric: It was not me, Corwin. I never saw it. Nine years! You should have come and shouted at me.

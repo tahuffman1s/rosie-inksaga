@@ -42,9 +42,9 @@ script:
   add tom_clues 1
   * The bed by the wall is neatly made. Somebody makes it every morning, but nobody sleeps in it. There is something odd about the old varnish on the bedpost.
   * You rub the bedpost and find words cut with a knife. "T.C. HIS BED. KEEP OFF, PELL." Below are marks for a child's height: "BESS, 3." "BESS, 4." "BESS, 5, AND CHEEKY." They stop at six.
-  * There is a dog's bowl on the floor by the bed. Someone has painted a name on it: BUTTON.
+  * There is a dog's bowl on the floor by the bed. Someone has painted a name on it: SPOKE.
   if party saffi
-    saffi: His initials were T.C. He had a daughter called Bess and a dog called Button. And someone still makes his bed and doesn't know why. I don't want to make a list of this one.
+    saffi: His initials were T.C. He had a daughter called Bess and a dog called Spoke. And someone still makes his bed and doesn't know why. I don't want to make a list of this one.
   run tom_check
 
 [script tom_clue_tag]
@@ -131,7 +131,7 @@ script:
 script:
   cmp_mari: Thomas Cartwright, of Brindleford. Wayfarer of the Lodge, nine notches. Your father made wheels. You have a daughter named Bess, who writes to you every year. And you have a dog.
   * For a moment you can see him: a broad man in a patched coat, with his hat in both hands. He looks as if he might cry.
-  "Thomas Cartwright": Cartwright. That's me. Da made wheels. I was making her a little cart. I'd done three wheels. ... Bess. BESS! She'll be fifteen now. She'll be tall, like her mother. And Button... miss, is my dog...
+  "Thomas Cartwright": Cartwright. That's me. Da made wheels. I was making her a little cart. I'd done three wheels. ... Bess. BESS! She'll be fifteen now. She'll be tall, like her mother. And Spoke... miss, is my dog...
   if q.cmp_dog >= 100
     cmp_mari: I have met your dog, Master Cartwright. He is well. He has waited for you for nine years, and he never gave up.
   else
@@ -164,7 +164,7 @@ face = face.tom
 script:
   * The second bed looks empty, but there is a dent in the blanket. A very old dog is lying across the foot of it, as if across somebody's feet.
   if q.cmp_dog >= 100
-    * Button opens one eye, thumps his tail twice and goes back to sleep.
+    * Spoke opens one eye, thumps his tail twice and goes back to sleep.
   if hesper_erased
     * There is a new line on the bedpost, under BESS, 5, AND CHEEKY: "BESS, 15. TALL, I'M TOLD." And under that, freshly cut: "HIGHCALDER'S HURT. BRAM'S HOLDING ON. WISH I COULD HELP."
   else

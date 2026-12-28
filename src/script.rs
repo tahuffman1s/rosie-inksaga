@@ -81,6 +81,8 @@ pub enum Stmt {
     Flip { map: String, to: String },
     /// Pass game time, in minutes.
     Time(i32),
+    /// Pass game time until it is this hour (`time until 7`).
+    Until(i32),
     /// Open the party chooser.
     Party,
 }
@@ -457,6 +459,7 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "title" => Stmt::Title(need(0, "a heading")?.to_string(), a(1).unwrap_or("").to_string()),
         "save" => Stmt::Save,
         "name" => Stmt::Name(id(0, "a hero")?),
+        "time" if a(0) == Some("until") => Stmt::Until(int(1, None)?),
         "time" => Stmt::Time(int(0, None)?),
         "party" => Stmt::Party,
         _ => return Err(format!("unknown command {head:?} (a spoken line is `who: text`, narration `* text`)")),
