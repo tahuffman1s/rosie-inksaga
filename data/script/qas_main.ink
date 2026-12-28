@@ -706,7 +706,7 @@ script:
 [script zah_fire_result]
 script:
   warp zah_city 25,21
-  time 180
+  time until 18
   if qas_fire >= 2
     set library_saved
     * It takes the rest of the day, with buckets and sleds of sand. At last the roaring stops. The fire is out.

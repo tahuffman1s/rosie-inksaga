@@ -265,7 +265,7 @@ script:
   col_vesper: I said I'd come as high as an old woman could be carried. Four Dvarrin brought me up in a chair. They sang the whole way. I now know eleven verses about a goat.
   choice
     "Rest here."
-      col_vesper: Sit down, child. The water's hot. Tell me your names.
+      col_vesper: Sit down. The water's hot. Tell me your names.
       heal
       save
     "Change who walks with me."
@@ -469,7 +469,7 @@ script:
     col_vael: You have read your page at the monastery. I can see that. Then you know what she asked for.
     col_vael: She wanted "someone to be older than", for her name-day. I told her she could not have that just by asking. It was the last thing I ever taught her, and I was wrong. Here you are.
   col_vael: Please listen to me. I am not going to hurt you. I never wanted to hurt anyone.
-  col_vael: I can write a world where she lives. Osric is never taken. Your knight's village is still there. The Sylvar girl's arm is whole. Nobody is erased. Nobody dies. No little girl is ever lost in the white while her father runs to her and is too slow.
+  col_vael: I can write a world where she lives. Osric is never taken. Your knight's village is still there. The Sylvar archer's arm is whole. Nobody is erased. Nobody dies. No little girl is ever lost in the white while her father runs to her and is too slow.
   col_vael: And I can write you into it, with a real name. You would have a sister to boss you about. Nobody would leave you on a doorstep. Tell me what is wrong with that. I have looked for nine years, and I cannot find it.
   if party mari
     mari: I can tell you. I held that pen when I was twenty. In your world nothing would ever surprise anyone. Nothing would ever change. I know, because I lived in it. It was called Asterane.
@@ -489,7 +489,7 @@ script:
       col_vael: Sallow used to say that. Now I am saying it. When did I start to do that?
     "It's perfect. Nobody could ever change. That's what's wrong with it."
       col_vael: Hesper said that too, on the first day. Then I showed her the page where her son does not die. After that she stopped saying it.
-  col_vael: It is too late for me to stop, child. I have erased so many people. If I finish, I can bring everything back, and better. If I stop now, then I am only a man who did something terrible because he was sad.
+  col_vael: It is too late for me to stop. I have erased so many people. If I finish, I can bring everything back, and better. If I stop now, then I am only a man who did something terrible because he was sad.
   col_vael: So I am going to finish. You are going to try to stop me, because Osric raised you, and he would have tried too. I am sorry. I should have knocked on his door.
   battle vael_1 noflee
   * His grey coat is torn at the shoulder. He looks at the tear, surprised. Then he lifts the pen. This time he does not write in the air. He writes on the PAGE.

@@ -454,7 +454,7 @@ script:
 
 [script lst_council]
 script:
-  * The Long Hearth is a big old hall with a map-table in the middle. The girl at the head of it wears riding leathers and a sword. She has no crown.
+  * The Long Hearth is a big old hall with a map-table in the middle. The young woman at the head of it wears riding leathers and a sword. She has no crown.
   lst_rosalind: {wren}! You're thin, and you've been under the world. Sit down before you fall down. That's my first royal order.
   lst_rosalind: Father is dead, and I haven't been crowned. There hasn't been time, and I'm not sure how much of Caldermark is left. So just call me Rosalind.
   if party mari
@@ -462,7 +462,7 @@ script:
     lst_rosalind: Princess. I'm told your city is under mine. I'm sorry about the noise.
     mari: You are forgiven. We could hear your bells from below. We liked them.
   lst_rosalind: Here's where we stand. I sent riders to everyone you ever helped and everyone you ever fought beside. I told them the lamplighter was going north, and asked who would come.
-  lst_vesper: The Order of Morrow was here already. We came nine years ago, and we have read the names of this town's dead ever since. We will help you, child. We also look after the White Road.
+  lst_vesper: The Order of Morrow was here already. We came nine years ago, and we have read the names of this town's dead ever since. We will help you, lamplighter. We also look after the White Road.
   if pal_ally_sylvar
     lst_faelar: The Thornwald is here, with two hundred archers. You broke the jars and gave us our memories back. We have not forgotten that we owe you.
     if party elowen
@@ -476,7 +476,7 @@ script:
     lst_dorrin: Gravenhold is here. I was against it. But the Moot voted to march, and I obey the vote. I had my objection carved in stone and brought it along. It weighs a ton and a quarter.
     if party brakka
       brakka: UNCLE! You came! And you hauled a rock all the way up here to say you didn't want to!
-      lst_dorrin: Stop grinning, girl. The law is the law.
+      lst_dorrin: Stop grinning, niece. The law is the law.
   else
     lst_rosalind: Gravenhold has shut its gates. They sent us a stone slab. All it says is "WE ARE STILL HERE". I've put it by the door. People touch it for luck.
     if party brakka
@@ -506,7 +506,7 @@ script:
   lst_rosalind: Now the bad news. Captain Brask sent forty soldiers up that mountain in the autumn. Twelve came back, and they couldn't remember the other twenty-eight. An army can't fight if its people keep being erased.
   lst_vesper: The Order can help with that, and so can you. Our monastery keeps the true list. It holds the name of everyone who was ever erased. It is written in ash-ink, which the enemy's knife cannot see.
   lst_vesper: A name is very hard to erase while someone is reading it aloud. With that list, we can read this whole army up the mountain, name by name, and keep them safe.
-  lst_vesper: But we have heard nothing from the monastery for two weeks. The Abbot is there. He left word in spring: "When the blank sheet comes, send it to me. There is a page here that I may only give by hand." I think that is you, child.
+  lst_vesper: But we have heard nothing from the monastery for two weeks. The Abbot is there. He left word in spring: "When the blank sheet comes, send it to me. There is a page here that I may only give by hand." I think that is you.
   choice
     "Then I'll go and get it."
       lst_rosalind: Thank you. I had a speech ready in case you said no.
@@ -528,7 +528,7 @@ sprite = char.monk
 face = face.folk.monk.5
 script:
   if q.mq09 < 20
-    lst_vesper: Speak to the Queen first, child. This is her hall.
+    lst_vesper: Speak to the Queen first. This is her hall.
   elif !knows_origin
     lst_vesper: I kept the southern lists under Abbot Ferrun for thirty years. I never saw the page he means. I think he kept it under his pillow. He said it was always warm.
   elif q.mq10 == 0
@@ -863,7 +863,7 @@ script:
     lst_henna: But the wick's nearly finished. It's a special kind, made with ash from the monks' read lists. There's a waystone lamp on the second league of the White Road. A spare wick should be coiled up in its base.
     lst_henna: Bring me that wick, and the Lamp will keep the white forty yards further away.
     quest lst_lamp 10
-  elif q.lst_lamp == 10
+  elif q.lst_lamp < 100
     if has pal_ash_wick
       run lst_lamp_choice
     else

@@ -302,7 +302,7 @@ kind = companion
 region = Caldermark
 level = 32
 stage 10 = Mari wants to be introduced to a dog, properly. There is an old one at the Brindleford Lodge hall who waits by the door. Speak to him there.
-stage 20 = Mari has met Button the dog, and he has defended her. Speak to Mari in any Lodge hall.
+stage 20 = Mari has met Spoke the dog, and he has defended her. Speak to Mari in any Lodge hall.
 
 [npc cmp_mari]
 name = Mari
@@ -350,44 +350,44 @@ script:
     cmp_mari: I am watching the soup. It has begun to bubble.
 
 [npc gld_button]
-name = Button
+name = Spoke
 sprite = char.dog
 face = face.folk.dog.3
 script:
   if q.cmp_dog == 10
     run cmp_dog_meet
   elif tom_named
-    * Button is not by the door any more. He is asleep at the foot of the second bed, lying across a pair of boots you cannot see. His paws twitch. He is running in his dream.
+    * Spoke is not by the door any more. He is asleep at the foot of the second bed, lying across a pair of boots you cannot see. His paws twitch. He is running in his dream.
   elif q.cmp_dog >= 20
-    * Button thumps his tail once. He looks past you to see if Mari has come too. Then he puts his chin on his paws and watches the door.
+    * Spoke thumps his tail once. He looks past you to see if Mari has come too. Then he puts his chin on his paws and watches the door.
   elif tom_c2
-    * Button is an old grey dog. His bowl is under the second bed. He lies where he can see both the bed and the door. He has been waiting for T.C. for nine years.
+    * Spoke is an old grey dog. His bowl is under the second bed. He lies where he can see both the bed and the door. He has been waiting for T.C. for nine years.
   else
     * An old grey dog lies by the door. He looks up every time someone comes in. It is never the person he wants. He puts his chin down again.
-    * Hetty Marl calls from the desk: "That's Button. He was here before me. He'll take a crust from you, but he won't follow you. He's waiting for somebody. Don't ask me who. I can never think."
+    * Hetty Marl calls from the desk: "That's Spoke. He was here before me. He'll take a crust from you, but he won't follow you. He's waiting for somebody. Don't ask me who. I can never think."
 
 [script cmp_dog_meet]
 script:
-  * You crouch and hold out your hand. Button smells it and seems satisfied. Then he looks past you.
-  * Mari comes forward. She takes hold of her skirts and gives Button a very deep curtsy.
+  * You crouch and hold out your hand. Spoke smells it and seems satisfied. Then he looks past you.
+  * Mari comes forward. She takes hold of her skirts and gives Spoke a very deep curtsy.
   cmp_mari: Sir. I am Marginalia, last Princess-Scribe of Asterane. My people wrote about dogs, but we did not do it well. I have a longer speech, but I am told you like it short.
-  * Button gets up slowly, walks over and puts his nose in her hand. It goes through her hand a little. He does not seem to mind.
+  * Spoke gets up slowly, walks over and puts his nose in her hand. It goes through her hand a little. He does not seem to mind.
   cmp_mari: Oh.
   cmp_mari: He is looking at me. Really at ME. Most people here look straight through me, {wren}. He does not. Are all dogs like this? And you just have them in the street?
-  * She kneels down. Button leans on her. She is hardly solid enough to lean on. He leans anyway.
-  cmp_mari: He is waiting for someone. I can read it in the air beside him. A man used to stand just there. He came every evening and said one word. I can almost hear it. ... Button. He was saying his name.
+  * She kneels down. Spoke leans on her. She is hardly solid enough to lean on. He leans anyway.
+  cmp_mari: He is waiting for someone. I can read it in the air beside him. A man used to stand just there. He came every evening and said one word. I can almost hear it. ... Spoke. He was saying his name.
   if tom_named
     cmp_mari: It was Master Cartwright. Of course it was. Everyone else forgot him, {wren}, but nobody can make a dog forget. So he waited for nine years.
   else
     cmp_mari: The man has been erased. I can see the mark where he was. Everyone else has forgotten him, but nobody can make a dog forget. So he is still waiting.
-  * Button lifts his head and growls. He is looking at the door.
+  * Spoke lifts his head and growls. He is looking at the door.
   * White hounds come straight through the wall. They have no faces, only outlines. They take no notice of you. They have smelled Mari, who is half erased already, and they have come to finish it.
-  * Button is nineteen years old and has four teeth. He walks out and stands in front of her.
+  * Spoke is nineteen years old and has four teeth. He walks out and stands in front of her.
   battle blank_hound blank_hound faded_hound
   if won
-    * The hounds fade away. Button sits down and scratches his ear.
+    * The hounds fade away. Spoke sits down and scratches his ear.
     cmp_mari: He stood in front of me. He is old, and he has only four teeth, and he defended me. He did not ask who I was. He had only smelled my hand.
-    * She holds up her hand. The fight has made her weaker, and the lamplight shines right through it. Button licks it anyway. Mari giggles. You have never heard her do that before.
+    * She holds up her hand. The fight has made her weaker, and the lamplight shines right through it. Spoke licks it anyway. Mari giggles. You have never heard her do that before.
     cmp_mari: That is... there was a word for it. We thought it was too silly to keep. It TICKLES! Nobody has tickled me for two thousand years.
     cmp_mari: "Fairly loyal." I was eleven, and I let them write that. It was wrong. Come and find me in a Lodge hall, {wren}. I have a mistake to correct.
     quest cmp_dog 20

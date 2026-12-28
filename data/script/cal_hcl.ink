@@ -14,6 +14,10 @@ script:
     if party corwin
       corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
     quest mq01 50
+  elif aldric_dead and q.mq07 >= 100 and !hcl_came_back
+    set hcl_came_back
+    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody walks on that side.
+    * On the other side there is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
   elif saffi_joined and !intro_purse_seen and !aldric_dead and day
     run intro_purse
 

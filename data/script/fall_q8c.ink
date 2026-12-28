@@ -129,7 +129,7 @@ script:
     vrs_mari: I am sorry, Preceptor. I was guarding the gate of the Deep Margin.
     ast_auberon: That is no excuse. ... Who is this with you? I look, and I cannot read a name.
     vrs_mari: No. Nobody can. Is it not wonderful?
-    ast_auberon: It is very odd. ... Go carefully, child. I have marked you present today. Please come back safely.
+    ast_auberon: It is very odd. ... Go carefully, Serenity. I have marked you present today. Please come back safely.
   else
     ast_auberon: I was the Princess-Scribe's teacher. She has not come to a lesson in a very long time. I mark her absent every morning.
     ast_auberon: She was the best pupil I ever had, and the only one who argued. She once asked me why we had used magic to get rid of death. I had no answer, so I gave her extra homework.

@@ -62,6 +62,7 @@ script:
     fal_courier: The royal coach is waiting, with six horses. Shall I take you straight there?
     choice
       "Take us now."
+        time until 18
         * The coach does not stop once. You reach Highcalder at dusk. Every tower is hung with flags.
         warp fal_bunting A
       "Not yet. We'll come by road."

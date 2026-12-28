@@ -78,7 +78,7 @@ script:
 where = inn
 when = q.mq01 >= 80
 script:
-  corwin: I knew some of those men at Greywatch. Not their names. I couldn't remember one of their names.
+  corwin: I knew more of those men at Greywatch than I said. I had Ashby's name. The others I had to look in the face, and I had nothing.
   choice
     "That wasn't your fault. It was the Fading."
       corwin: Maybe. But I used to be proud of knowing every name.
@@ -225,7 +225,7 @@ script:
       if jars_smashed
         elowen: Sad, some days. She remembers all of it now. She writes that it is better to be sad and to know why.
       else
-        elowen: She writes that the weather is nice. She wrote that last time as well.
+        elowen: She writes that the weather is nice. It is addressed to "the tall archer".
     "You don't have to tell us."
       elowen: I know. That is why I can.
 
@@ -443,8 +443,8 @@ script:
   corwin: When this is over, I'm going to mend that fence in Brindleford. I left it half done.
   choice
     "I'll hold the posts."
-      corwin: You will. And you'll complain about it. I look forward to that, {wren}.
-      * He used your name. He does not seem to have noticed.
+      corwin: You will. And you'll complain about it. I look forward to that.
+      * He starts counting posts on his fingers.
     "Build a gate instead."
       corwin: Hm. A gate. That's not bad.
 

@@ -43,7 +43,7 @@ script:
   * It takes him two tries to stand up. He does not ask for a lamp. You give him yours anyway.
   * He goes down the mountain ahead of the army. All round him the white places are slowly getting their colours back.
   quest mq10 100
-  time 600
+  time until 19
   warp col_ep_well A
 
 [script col_ep1_enter]
@@ -77,7 +77,7 @@ script:
     col_e1_corwin: Isolde takes the night watch. Some people come up and can't remember their own names for an hour. She sits with them and tells them. She's good at it.
   else
     col_e1_corwin: I look for Isolde in the queue every evening. She's not come yet. I've told the guards to let her in, whatever name she gives.
-  col_e1_corwin: Go on down, Wren. He's been asking every evening whether you've eaten.
+  col_e1_corwin: Go on down, {wren}. He's been asking every evening whether you've eaten.
 
 [npc col_e1_isolde]
 name = Dame Isolde
@@ -183,7 +183,7 @@ script:
   if party mari
     mari: {wren}. No. It is the same mistake. Please do not
   if party corwin
-    corwin: Wren, d
+    corwin: {wren}, d
   if party saffi
     saffi: Wait. Three things. One
   if party elowen
@@ -399,7 +399,7 @@ script:
     mari: {wren}. I am not fading. I am on the page. I am on the same page as bread!
   * Down the mountain the voices have stopped reading names. Now they are shouting, and laughing, and crying. All through the army, people are looking up. Somebody they had lost is walking towards them through the snow, pale as paper, and saying their name.
   quest mq10 100
-  time 600
+  time until 19
   warp col_ep_dusk A
 
 [script col_ep3_enter]
@@ -422,7 +422,7 @@ script:
   "Osric": {wren}! You look terrible. Have you eaten? I can't cook any more, I can't hold the pan. But I can stand behind you and tell you what you're doing wrong.
   choice
     "Os. The lane. 'Run, and don't.' Don't what?"
-      "Osric": Don't forget your scarf. It was April, and you never wore one! Have you been worrying about that for two years? Oh, child. I'm sorry.
+      "Osric": Don't forget your scarf. It was April, and you never wore one! Have you been worrying about that for two years? Oh, {wren}. I'm sorry.
     "You knew what I was. All along."
       "Osric": I knew you were a baby in a cupboard, and you were hungry. I guessed the rest.
   "Osric": Vaughn came by. He stood on the step for ten minutes before he knocked. I told him he was nineteen years late. He laughed. I haven't heard him laugh since we were students. Then he sat in my good chair and cried.
@@ -435,7 +435,7 @@ face = face.corwin
 script:
   col_e3_corwin: My second company's back. All of them. They're pale as milk, and they still argue about whose turn it is to stand guard. I read out the roll this morning, and they answered. I've waited ten years for that.
   col_e3_corwin: The village on the Greywatch road is back too. They know what I did. Last week their headman came up to me in the market. He said: "You were the last to leave. I watched you." Then he bought me a drink. I told him why I don't drink now, so he drank it for me.
-  col_e3_corwin: I'm Knight-Commander again. I've got two garrisons now, a living one and a ghost one. ... I've had the armour cleaned, Wren. Did you notice?
+  col_e3_corwin: I'm Knight-Commander again. I've got two garrisons now, a living one and a ghost one. ... I've had the armour cleaned, {wren}. Did you notice?
 
 [npc col_e3_isolde]
 name = Dame Isolde

@@ -257,7 +257,7 @@ script:
         vrs_osric: "We." Good. I'm glad you're not leaving it all to me.
     vrs_osric: Now the hard part. Vael has the five Plumes. With those he can erase things, but he can't WRITE. To write the world again, he needs the Palimpsest Crown. The old empire made it and never used it. "Five to write and one to mend."
     vrs_osric: He hasn't got it yet. It's down here, and so is the person who hid it.
-    vrs_osric: There's a young woman from the old city to the south. She was erased long ago, and you can almost see through her. For two years she's come to the south gate every evening to watch me light the lamps. She never comes in.
+    vrs_osric: There's a young woman from the old city to the south. She was erased long ago, and you can almost see through her. She was the first thing I saw down here that wasn't dark. Every evening she comes to the south gate to watch me light the lamps. She never comes in.
     vrs_osric: She only ever asked me one thing. Had I ever met a person who could not be read? I said I'd raised one. It gave her quite a shock.
     vrs_osric: She'll be at the south gate now. Go and talk to her. She's been waiting for you for a very long time.
     quest mq08 40
@@ -386,7 +386,7 @@ script:
   set mari_joined
   quest mq08 50
   xp 600
-  * Mari steps past the last lamp into Lamptown, for the first time in two years. She looks down at her feet and smiles.
+  * Mari steps past the last lamp into Lamptown, for the first time. She looks down at her feet and smiles.
 
 # ---------------------------------------------------------------- Hesper
 
@@ -400,7 +400,7 @@ script:
     vrs_hesper: {wren}. Yes, it's me. I remember everything I did. I had rather hoped I wouldn't.
     if party saffi
       saffi: Hesper Lune. Hesper Lune. I said that name every day. I couldn't remember whose it was, but I knew it mattered. And it's you!
-      vrs_hesper: Safiya. You said it every day? ... Oh, my dear girl. Come here. No, don't, I'm all over chalk. Just let me look at you.
+      vrs_hesper: Safiya. You said it every day? ... Oh, my dear. Come here. No, don't, I'm all over chalk. Just let me look at you.
     vrs_hesper: Osric's in the house with the lamps. I can hear him. He wrote to me for years, and I stopped answering. Then I did the very thing he warned me about. How can I knock on his door now?
     choice
       "He's walked past this bench eleven times."

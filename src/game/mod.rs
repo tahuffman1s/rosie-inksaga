@@ -1364,6 +1364,10 @@ impl Game {
                     return;
                 }
                 Stmt::Time(n) => self.save.clock_shift += n,
+                Stmt::Until(hour) => {
+                    let now = self.time().rem_euclid(86_400) / 60;
+                    self.save.clock_shift += (hour as i64 * 60 - now).rem_euclid(1440) as i32;
+                }
                 Stmt::Party => {
                     self.mode = Mode::Menu(Box::new(menu::Menu::at(menu::Tab::Party)));
                     self.touch(Dirty::Screen);

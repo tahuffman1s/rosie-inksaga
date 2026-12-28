@@ -174,7 +174,7 @@ script:
         nib: Most of them get it wrong. They sing goat for goose.
         nib: ...But they do sing it. That's true. That's why Nib taught it to them.
       "You haven't dropped one yet."
-        nib: Not yet. No. Twelve years, and not one. All right. Nib is up. Do not look at Nib for a moment, Nib has pond in his eye.
+        nib: Not yet. No. Nine years, and not one. All right. Nib is up. Do not look at Nib for a moment, Nib has pond in his eye.
   * Now the Library turns to {wren}, last of all.
   * It looks for {wren}'s life, and finds no pages. For a while nothing happens.
   "Ghost-text": THERE IS NOTHING UNDER THAT NAME. BORROWER, WE CANNOT READ YOU. YOU WILL HAVE TO TELL US YOURSELF. WHAT DO YOU REGRET? WHAT WOULD YOU ERASE IF YOU COULD?
@@ -247,7 +247,7 @@ script:
   set fen_reading_passed
   xp 3000
   if party corwin
-    corwin: Leave the pen where it is. ...Come on, {wren}.
+    corwin: Leave the pen where it is. ...Come on, lamplighter.
   if party nib
     nib: Nib remembers the verse again! The twelfth house. It's the one with the door that would not shut, and a goose in it. Nib has all forty.
   if party saffi
