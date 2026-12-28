@@ -408,10 +408,16 @@ impl Save {
     /// gold and the books. What belongs to the story stays behind.
     pub fn begin_again(&self, db: &Db) -> Save {
         let keeps = |id: &String| db.items.get(id).is_some_and(|i| !matches!(i.kind.as_str(), "key"));
+        // (What still lies in a prison is theirs too.)
+        let mut all = self.items.clone();
+        for (id, n) in self.jail.iter().flat_map(|j| &j.evidence) {
+            let c = all.entry(id.clone()).or_insert(0);
+            *c = (*c + n).min(99);
+        }
         Save {
             kind: SAVE_KIND,
             old_friends: self.heroes.iter().cloned().chain(self.old_friends.iter().cloned()).collect(),
-            items: self.items.iter().filter(|(id, _)| keeps(id)).map(|(k, v)| (k.clone(), *v)).collect(),
+            items: all.into_iter().filter(|(id, _)| keeps(id)).collect(),
             gold: self.gold,
             seen: self.seen.iter().filter(|s| !s.starts_with("chat.")).cloned().collect(),
             beaten: self.beaten.clone(),
