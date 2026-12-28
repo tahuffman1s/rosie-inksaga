@@ -4,8 +4,10 @@
 script:
   if !fal_shelter_seen
     set fal_shelter_seen
-    * The cellar of the Gutter Lamp. There are barrels, a fire, and sixty people sitting close together. Nobody is talking.
-    * The Princess comes down the steps. There is no room to kneel, so a man takes off his hat. Then everyone does.
+    scene here fal_rosalind 9,12
+    * The cellar of the Gutter Lamp. Sixty people are sitting close together. Nobody is talking.
+    scene walk fal_rosalind 9,6
+    * There is no room to kneel, so a man takes off his hat. Then everyone does.
     fal_rosalind: Put those back on, it's cold. Who's keeping count? ... You, the bell-ringer? Good. Write down every name twice, and give one copy to somebody else. Then we'll know if anyone is erased.
     fal_rosalind: {wren}. The sewer door is behind the big barrel. When you're ready, we'll go down, and these people will follow in groups of ten. Take the time you need first.
     quest mq07 60
@@ -18,10 +20,12 @@ script:
   if q.fal_candle == 30 and has fal_second_candle
     fal_hob: What's in the ... Aumra's eye. That's a coronation candle! You can't burn that. They'd lock you up in the Keep for it.
     fal_hob: ... But there's no Keep now, is there? And there's sixty people down here in the dark.
-    * Hob takes off his hat. He sets the Second Candle on the big barrel and lights it. It burns tall and bright. At the back, somebody begins to cry quietly.
+    * Hob takes off his hat. He stands the Second Candle in the middle of the floor, where everyone can see it, and lights it.
     take fal_second_candle
     quest fal_candle 100
     set fal_candle_cellar
+    scene wait 4
+    * At the back, somebody begins to cry quietly.
     rep marginals 5
     give lucky_coin
     xp 500
@@ -153,6 +157,7 @@ script:
     choice
       "I'll look for her in the Wards."
         quest fal_cat 10
+        scene white fal_wards_1 44,2 3x2
         fal_tess: She won't come to "puss". You have to say her name like you're a bit cross.
       "She'll be all right. Cats look after themselves."
         fal_tess: People always say that when they won't help.
@@ -266,22 +271,40 @@ script:
 [script fal_sewer_boss]
 script:
   if !fal_sewer_cleared
-    * You reach the last weir. There is daylight ahead. But the water in between is white, and there are hounds without faces standing in it. With them is a grey knight who still wears the King's badge.
+    scene here fal_aldous 8,17
+    scene here fal_hound_a 8,15
+    scene here fal_hound_b 8,19
+    scene here fal_redactor_a 10,16
+    scene here fal_rosalind near
+    * You can smell the river. The way up is ahead. The hounds have no faces. The grey knight still wears the King's badge.
     fal_rosalind: That's Ser Aldous. He taught me to ride. ... Don't hold back because of me. He wouldn't want that.
     battle faded_knight blank_hound blank_hound redactor_expurgator noflee
     set fal_sewer_cleared
     xp 700
-    * The grey knight goes down on one knee and stays there. The Princess touches his shoulder as she passes.
+    scene hide fal_hound_a fal_hound_b fal_redactor_a
+    scene fall fal_aldous
+    scene walk fal_rosalind 7,18
+    * The Princess puts her cloak over him.
 
 # ---------------------------------------------------------------- the Old Bridge
 
 [script fal_gate_scene]
 script:
   if !hesper_erased and q.mq07 >= 60
-    * You are in the yard of the Old Gate. The gate behind you is still open. A line of Redactors is walking down the Keep road with their brushes.
-    * The only way out is the bridge. The bridge is narrow, and sixty people are still climbing out of the sewer.
+    if day
+      time until 21
+    scene here fal_rosalind near
+    * The yard of the Old Gate. The only way out is the bridge. It is narrow, and people are still climbing out of the sewer.
+    scene here fal_redactor_a 1,6
+    scene here fal_redactor_b 1,7
+    scene here fal_redactor_c 1,8
+    scene face hero 1,7
+    scene face fal_rosalind 1,7
+    * Behind you the city gate stands open. Redactors are coming down the Keep road with their brushes.
     fal_rosalind: We can't get them all across in time. {wren}, we can't.
-    * Somebody comes through the gate ahead of the Redactors. It is Hesper. She is running, with one hand on the wall.
+    scene here fal_hesper 2,7
+    scene walk fal_hesper 8,7
+    * It is Hesper. She has run all the way.
     fal_hesper: I can move my hands again. I've come to help.
     if party saffi
       saffi: Archmagister ...
@@ -293,19 +316,32 @@ script:
         fal_hesper: Because this is my fault. I taught Vael, and I gave him the Plumes. Aldric died while I was doing it. For six weeks I looked at that page of his, and I never asked who else would be hurt.
       "Then hold the gate."
         fal_hesper: Yes. Thank you. I will.
-    * She turns to face the gate and draws one symbol in the air, as tall as the arch. The first Redactors run into it and stop. They push, but it holds.
+    scene walk fal_hesper 6,7
+    scene face fal_hesper 1,7
+    * She draws one symbol in the air, as tall as the arch.
+    scene put stet 4,7
+    scene troop fal_redactor_a 3,6 fal_redactor_b 3,7 fal_redactor_c 3,8
+    scene shake
+    * The Redactors push, but it holds.
     fal_hesper: This symbol is a Stet. It means "let it stand". I learned it from Osric. It will hold as long as I do.
     fal_hesper: {wren}. Catch.
     give fal_well_key
     fal_hesper: That's the key to the oldest well in the city. It's over the bridge, on the green. The well doesn't go down to water. It goes through to the other side of the world. Vael can't follow you there. He doesn't know about that door.
     fal_hesper: Find Osric. He'll be down there, looking after everybody. Tell him ... no. He'll know.
-    * At the far end of the Keep road, a man in black and white motley walks out from among the Redactors. He is twirling something long, and he waves.
+    scene troop fal_redactor_a 2,5 fal_redactor_b 2,6 fal_redactor_c 2,8
+    scene here fal_dele 1,7
+    scene walk fal_dele 3,7
+    * The Redactors make room for a man in black and white motley. He is twirling something long, and he waves.
     "Mister Dele": Archmagister! You're in my way again! Stet, stet, stet ...
     fal_hesper: Dele.
     "Mister Dele": ... Oh, you've said it for me! Thank you.
-    * He draws a line in the air. It goes through her symbol, and through her. Hesper is gone. For a moment the Stet still stands there without her.
-    scene erase fal_bridge 1,7 1x1 quill
-    * Then the gate is gone too. A white wall stands in its place, and the city is shut behind it. Hesper's key is still warm in your hand. Nobody else here remembers her.
+    * He draws a line in the air. It goes through her symbol, and through her.
+    scene erase who fal_hesper quill
+    * Hesper is gone. For a moment the Stet still stands there without her.
+    scene lift stet
+    scene hide fal_dele fal_redactor_a fal_redactor_b fal_redactor_c
+    scene erase fal_bridge 1,3 4x9
+    * The gate is gone too, and the road, and the city behind it. Hesper's key is still warm in your hand. Nobody else here remembers her.
     set hesper_erased
     fal_rosalind: Why have we stopped? {wren}, who were you talking to? ... Why am I crying? I'm not hurt.
     if party saffi
@@ -325,8 +361,8 @@ script:
 script:
   if fal_isolde_done or q.mq07 < 70
     end
-  * In the middle of the Old Bridge stands a tall knight in dark plate. Her long sword is point-down in front of her. The crest on her armour has a line cut through it.
-  * There is frost on her shoulders. She has been waiting for some time.
+  scene here fal_rosalind 23,7
+  * A tall knight in dark plate. The crest on her armour has a line cut through it. There is frost on her shoulders. She has been waiting for some time.
   if party corwin
     "Isolde": Corwin. You're walking on her left. You remembered.
     corwin: The heir's knight walks on the left. You taught me that.
@@ -346,8 +382,9 @@ script:
     "Move, or we'll move you."
       "Isolde": Good. That's simple. Come on, then.
   battle isolde_2 noflee
-  set fal_isolde_done
-  * Her sword falls and slides across the bridge. She is down on one knee, with one hand on the stone. The river is loud below.
+  scene fall fal_isolde
+  scene put sword 28,6
+  * Her sword slides across the bridge. She is down. The river is loud below.
   if cmp_struck_name_done and party corwin
     "Isolde": Finish it, Corwin. You owe me that.
     corwin: Lamplighter, wait. I found something out about her this year, and she ought to hear it. Will you let me tell her?
@@ -356,32 +393,55 @@ script:
         corwin: Isolde. I went back to the ford and found your name on the rail, next to mine. You can still read it under the cut. You were never erased, you stubborn woman. You can still come back.
         "Isolde": ... You went and looked for it?
         corwin: I did. It took me a while. I was drunk for nine years.
-        * She gets up. She does not take his hand, but she leaves the sword where it is. She looks at the white wall where the city was, and then at the Princess.
+        scene rise fal_isolde
+        * She does not take his hand, but she leaves the sword where it is. She looks back to where the city was, and then at the Princess.
+        scene face fal_isolde 23,7
         "Isolde": Majesty. I can't serve you. I gave my word to Vael, and I won't break it. But I can say I never saw you cross this bridge. Go.
-        * Dame Isolde walks away to the east, into the river mist. Corwin picks up her sword and leans it against the wall of the bridge. She will find it there if she comes back.
+        scene walk fal_isolde 33,7
+        scene hide fal_isolde
+        * Dame Isolde is gone into the river mist. Corwin leaves her sword where it is. She will find it there if she comes back.
         set isolde_spared
         rep crown 5
       "No. She'd only stop us again later."
         corwin: ... Aye. It's your decision. I had to ask.
         "Isolde": The lamplighter's right, Corwin. I would. Don't be angry about it.
-        * She gets to her feet and steps back, where the wall of the bridge is gone. Dame Isolde Kerr falls into the Calder in her heavy armour. She does not come up again.
+        run fal_isolde_falls
         corwin: I spoke at her funeral once. I can't do it twice. Walk on.
   else
     "Isolde": Good. You did what you had to.
     if party corwin
       corwin: Isolde. Give me your hand. You can come back from this. There has to be a way.
       "Isolde": I heard you were mending fences, Corwin. It suits you. But no. You don't know where my name is. Nobody does. I made sure of that.
-    * She gets to her feet and steps back, where the wall of the bridge is gone. Dame Isolde Kerr falls into the Calder in her heavy armour. She does not come up again.
+    run fal_isolde_falls
     if party corwin
       corwin: ... I spoke at her funeral once. She told me it was a good speech.
+  set fal_isolde_done
   quest mq07 80
   xp 1200
+
+[npc fal_isolde]
+name = Isolde
+sprite = char.isolde
+face = face.isolde
+script:
+  run fal_isolde_scene
+
+[script fal_isolde_falls]
+script:
+  scene rise fal_isolde
+  scene walk fal_isolde 26,8
+  * She gets to her feet and steps back, where the wall of the bridge is gone.
+  scene here fal_isolde 26,9
+  scene fall fal_isolde
+  scene hide fal_isolde
+  * Dame Isolde Kerr falls into the Calder in her heavy armour. She does not come up again.
 
 [npc fal_pryce]
 name = Chancellor Pryce
 sprite = char.pryce
 face = face.pryce
 script:
+  scene here fal_rosalind near
   fal_pryce: Your Highness. And the lamplighter. How tiresome. I had a boat waiting, and a boatman, but it seems your friends in white have erased him.
   fal_pryce: Let me say this first. I never wanted to harm the city. I was promised a new ruler and an orderly handover.
   fal_rosalind: You sent my father's soldiers to Greywatch to be made into the Faded. And you smiled at me across the council table the same afternoon.
@@ -395,10 +455,12 @@ script:
       fal_pryce: Yes. I am. And I shall stay in it.
   * He takes a blank white mask from under his arm, frowns at it, and puts it on.
   battle pryce redactor_scraper redactor_scraper noflee
-  set fal_pryce_done
-  * The mask breaks in two and falls off. Chancellor Pryce looks old and small, and very surprised.
+  scene put mask 43,6
+  * The mask falls off. Chancellor Pryce looks old and small, and very surprised.
   fal_pryce: But I was right. ... I was always right. Why did nobody ...
-  * He sits down on the bank against a lamp-post. The white spreads over him, and he is gone.
+  * There is white on his sleeve, where the mask touched it. It spreads.
+  scene erase who fal_pryce
+  set fal_pryce_done
   fal_rosalind: I wanted to hang him. I had it all planned. ...Leave the mask.
   rep crown 5
   give ring_wit
@@ -444,11 +506,15 @@ script:
     "Hold Brindleford. We'll be back."
       fal_rosalind: Make sure you are.
   fal_rosalind: I don't know what you'll find down there. But Vael has erased a great many people. If you meet them, bring me their names. I want every one of them on my list.
-  * The Queen of Caldermark gathers her sixty people and sets off on the east road in the dark. Somewhere in the middle a baby is crying.
+  scene troop fal_rosalind 16,7 fal_refugee_a 11,8 fal_refugee_b 16,8 fal_crowd_a 12,9 fal_crowd_b 14,8 fal_crowd_c 15,6 fal_crowd_d 16,9
+  scene hide fal_rosalind fal_refugee_a fal_refugee_b fal_crowd_a fal_crowd_b fal_crowd_c fal_crowd_d fal_maud_green
+  * The Queen of Caldermark sets off on the east road with her sixty people. Somewhere in the middle a baby is crying.
   quest mq07 100
   quest mq08 10
   set chapter 8
   xp 1000
+  scene hero 9,6
+  scene face hero 8,5
   * The well-cover has an iron lock shaped like an open eye. The key turns easily. There is no water below. There is only a pale light, and it is upside down.
   * You drop a pebble in. It falls down, slows, and then falls UP, away from you, out into the light on the other side.
 

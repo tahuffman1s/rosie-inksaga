@@ -74,12 +74,19 @@ face = face.vael
 script:
   fal_vael: Not here. Not yet.
 
+[script fal_vault_enter]
+script:
+  if q.mq07 < 40
+    scene face fal_hesper 8,1
+
 [script fal_vault_scene]
 script:
   if q.mq07 >= 40
     end
-  * The vault under the Athenaeum is a round room. Five chalk circles are drawn on the floor, with a sixth in the middle. All of them are empty.
-  * Hesper Lune stands at the lectern with her back to the stairs. She has grown thin since the spring.
+  * Hesper Lune has her back to the stairs. The chalk circles on the floor are empty.
+  scene hero 8,6
+  scene face fal_hesper hero
+  * She has grown thin since the spring.
   fal_hesper: {wren}. You look older. I expect that's my fault. I sent you out as a lamplighter, and look at all you've done since.
   if party saffi
     saffi: Archmagister, where are the other mages? You need five people for this. I can take Dawn! I know the Dawn line, I've practised it ...
@@ -94,13 +101,17 @@ script:
     "Let's get this done."
       fal_hesper: Yes. Let's.
   fal_hesper: The Plumes, {wren}. Put them in my hands, please. Leaf first, in the order they were given.
+  scene hero 8,4
   * You hand them over one by one. Leaf is cool. Stone is heavy. Dawn shines on your palm. Tides won't keep still. Dusk is last, and it is hard to let go.
   * She holds all five. She does not put them in the circles. She closes her eyes.
   fx dark
   fal_hesper: I buried my husband, {wren}. And my son. He showed me a world where they are still alive.
   fal_hesper: I am so sorry. But I am not sorry enough to stop.
-  * A man walks out of the shadow behind the lectern, where there is no door. He is tall, with grey at his temples, and dressed like a clerk. His left sleeve is buttoned to the wrist.
+  scene here fal_vael 9,2
+  fx light
+  * A man stands behind the lectern, where there is no door. He is tall, with grey at his temples, and dressed like a clerk. His left sleeve is buttoned to the wrist.
   fal_vael: Archmagister. Thank you.
+  scene walk fal_vael 9,3
   * He takes the Plumes out of her hands. She lets him.
   if party corwin
     corwin: Vael. Vaughn Vael. You kept the King's records. You held the book when I was made a knight.
@@ -125,26 +136,51 @@ script:
   fal_vael: You will think I bribed Hesper. I did not. I showed her a page of the world I am going to write. In it, her boy is thirty. He has a beard, and he comes to supper on Tuesdays. I only left out the fever that killed him.
   fal_vael: That is all I want to do. I will write the world again, and leave out the fevers and the Fading. Nobody will lose a child.
   fal_vael: I am not going to hurt you.
-  * He looks at {wren} a moment longer and frowns, as if he knows that face but cannot place it. Then he steps back into the shadow and is gone. The five Plumes are gone with him.
+  * He looks at {wren} a moment longer and frowns, as if he knows that face but cannot place it. Then he steps back behind the lectern.
+  scene walk fal_vael 9,1
+  scene hide fal_vael
+  * He is gone, and the five Plumes are gone with him.
   set plumes_lost
-  fx shake
-  * You hear boots on the stairs. Redactors in white masks are coming down in single file.
+  * You hear boots on the stairs.
+  scene here fal_redactor_a 8,11
+  scene here fal_redactor_b 8,12
+  scene here fal_redactor_c 8,13
+  scene face hero 8,13
+  scene troop fal_redactor_a 8,7 fal_redactor_b 7,8 fal_redactor_c 9,8
   if party saffi
     saffi: She let them IN. Archmagister! You taught me the seals on that door! You taught me!
   fal_hesper: Run, {wren}. I can't ... I can't move my hands. What have I done?
   battle redactor_eraser redactor_scraper redactor_scraper redactor_expurgator noflee
-  * The last mask cracks on the floor. Then, high above you, a great bell begins to ring. Nobody in Highcalder has heard it for forty-one years.
-  * It is the bell of Calder Keep. It rings once.
-  fx flash
-  * In a room at the top of the Keep, the King's candle goes out.
+  scene hide fal_redactor_a fal_redactor_b fal_redactor_c
+  * The last mask cracks on the floor. Then, high above you, a great bell begins to ring. It is the bell of Calder Keep. Nobody has heard it for forty-one years.
+  run fal_candle_out
   set aldric_dead
   if party corwin
     corwin: ... That's the bell for the King. He's dead.
     corwin: Up the stairs, everybody. We'll grieve for him later.
   fal_hesper: Aldric. Oh, Aldric. I should have been with you ... Go. GO! Vael will start erasing now. He'll start with the city, to see if the five Plumes are enough.
-  * She does not come with you. When you look back from the stairs, she is still standing at the lectern, holding out her empty hands.
+  scene hero 8,12
+  scene face hero 8,3
+  scene face fal_hesper hero
+  * She does not come with you. She is still holding out her empty hands.
   quest mq07 40
   warp fal_struck H
+
+# In the Keep, at the same moment: nobody of the party is there.
+[script fal_candle_out]
+script:
+  warp fal_kings_chamber 6,12
+  scene hide hero
+  scene here fal_rosalind 6,3
+  scene face fal_rosalind 7,3
+  fal_aldric: What's that bell?
+  fal_rosalind: It's for the Plumes, Father. They've come home.
+  fal_aldric: Liar. ... Good girl.
+  scene lamps off
+  scene wait 6
+  * The candle has gone out.
+  warp fal_vault 8,4
+  scene face fal_hesper 8,4
 
 # ---------------------------------------------------------------- the struck city
 
@@ -152,9 +188,17 @@ script:
 script:
   if !fal_struck_seen
     set fal_struck_seen
-    fx blank
-    * The door of the Athenaeum is gone. There is only a white patch where it was, and the white is spreading.
-    * The flags are still up, but the city is being erased, one house at a time. People stop in the street, try to say a name, and can't. Then they turn grey and walk on.
+    if day
+      time until 20
+    scene here fal_passer 12,8
+    * The door of the Athenaeum is gone.
+    scene erase fal_struck 10,1 5x5
+    * The flags are still up. A woman stops in the street, tries to say a name, and can't.
+    scene hide fal_passer
+    scene here fal_grey_a 12,8
+    scene wait 3
+    * She has turned grey.
+    scene walk fal_grey_a 15,7
     * Nobody is screaming.
     if party elowen
       elowen: This is how it was in the Glade. But there it was slower.
@@ -177,8 +221,8 @@ script:
 
 [script fal_rosalind_scene]
 script:
-  * Princess Rosalind stands at the shut gate of Calder Keep in a borrowed grey cloak. She is holding an empty candlestick.
-  fal_rosalind: {wren}. You're alive. Good. I was with him when he died. He asked what the bell was, and I said it was for the Plumes. He said, "Liar. Good girl." That was all.
+  * Princess Rosalind is wearing somebody else's grey cloak. She is holding an empty candlestick.
+  fal_rosalind: {wren}. You're alive. Good. I was with him when he died. It was very quick.
   fal_rosalind: Then the west tower vanished. The steward was talking to me, and he vanished too. I've known him since I could walk, and I can't remember his name.
   choice
     "The Plumes are gone. Hesper gave them to Vael."
@@ -215,19 +259,34 @@ script:
 script:
   if !fal_mob_done
     set fal_mob_done
-    * People come up the Keep road in their festival clothes, with ribbons in their hair. They have turned grey. They are the Faded, who have forgotten who they are.
+    scene here fal_grey_a 24,11
+    scene here fal_grey_b 24,12
+    scene here fal_grey_c 24,13
+    scene here fal_grey_d 25,12
+    scene troop fal_grey_a 19,11 fal_grey_b 19,12 fal_grey_c 19,13 fal_grey_d 20,12
+    * They are in their festival clothes, with ribbons in their hair, and all grey. They are the Faded, who have forgotten who they are.
     * They do not know you, and they do not mean any harm. But they block the way, and they will not stop.
-    battle faded_citizen faded_citizen faded_citizen faded_knight
     if party elowen
       elowen: Do not kill them. Knock them down and step over. They may yet remember who they are.
+    battle faded_citizen faded_citizen faded_citizen faded_knight
+    scene fall fal_grey_a fal_grey_b fal_grey_c fal_grey_d
+    * They lie in the road, breathing. One still has her ribbon.
 
 [script fal_struck_patrol]
 script:
   if !fal_patrol_done
     set fal_patrol_done
-    * Redactors in white masks block the alley. They are painting the houses with long brushes. Wherever they paint, the wall goes white and the door is gone.
+    scene here fal_redactor_a 29,17
+    scene here fal_redactor_b 30,18
+    scene here fal_engine 30,20
+    * Redactors in white masks block the alley. They have long brushes.
+    scene erase fal_struck 28,14 5x3 quill
+    * There was a house there.
+    scene face fal_redactor_a 28,17
+    scene face fal_redactor_b 28,18
     "Redactor": Survivors, with a lamp. Erase them, brothers, and the lamp too.
     battle redactor_scraper redactor_scraper redactor_eraser censor_engine
+    scene hide fal_redactor_a fal_redactor_b fal_engine
 
 [npc fal_crier_faded]
 name = Town Crier
@@ -248,7 +307,7 @@ script:
   choice
     "Come with us, Robin. We'll look together."
       fal_flag_child_s: All right. But if we find him, tell him I didn't move first.
-      * Robin takes hold of the Princess's cloak.
+      * Robin takes hold of your coat.
       set fal_robin_saved
     "Stay by the fountain. Don't go near the white."
       fal_flag_child_s: I know THAT. I'm not little.
@@ -293,6 +352,7 @@ script:
       set fal_coll_saved
     "We light the next one."
       fal_lamplighter_s: Aye. Aye, so we do. I'll light the lamps in the Wards, then. People will need to see their way down.
+      scene leave fal_lamplighter_s
       set fal_coll_saved
     "I don't know."
       fal_lamplighter_s: No. Nor do I. Eighty-nine. Ninety.
@@ -344,13 +404,17 @@ script:
 [script fal_wards_boss]
 script:
   if !fal_wards_cleared
-    * You reach the bottom of the Wards. A brass machine on four legs blocks the lane. It is inking out a row of houses, window by window, while the Redactors watch.
+    scene here fal_engine 9,23
+    scene here fal_redactor_a 10,22
+    scene here fal_redactor_b 10,24
+    * The bottom of the Wards. A brass machine on four legs stands in the lane, dripping ink.
     "Eraser": You have brought us the heir. Good. We were going to look for her tomorrow.
     if party brakka
       brakka: That machine has Dvarrin gears in it. Somebody SOLD them that! When I find out who, I'm taking them to court.
     battle censor_engine redactor_eraser redactor_scraper noflee
     set fal_wards_cleared
-    * The machine falls to its knees and leaks ink. Behind it is a tavern sign with a painted lamp. Under the sign a cellar door stands open, and there is light inside.
+    scene hide fal_engine fal_redactor_a fal_redactor_b
+    * Where the machine stood there are steps down to a cellar door. It is open, and there is light inside. Somebody has painted a lamp on it.
     xp 600
 
 [npc fal_comma]
@@ -379,14 +443,29 @@ stage 20 = Comma was sitting on the doorstep of a house that is gone. Carry her 
 
 [script fal_bell_scene]
 script:
+  scene lift bell
+  scene put bell 14,5
   if q.fal_bell == 10
-    * The bell of the Low Wards hangs in an open frame at the crossing. Its name used to be written round the rim, but it has been erased.
+    * The bell of the Low Wards. Its name used to be written round the rim, but it has been erased.
     choice
       "Ring it."
-        * You pull the rope. The bell is out of tune and very loud.
-        * All the Faded in the alleys turn toward the sound.
+        scene hero 14,6
+        scene face hero 14,5
+        scene shake
+        * The bell is out of tune and very loud.
+        scene here fal_grey_a 16,4
+        scene here fal_grey_b 16,8
+        scene here fal_grey_d 13,8
+        scene troop fal_grey_a 15,5 fal_grey_b 15,7 fal_grey_d 14,7
         battle faded_citizen faded_citizen faded_knight faded_citizen faded_knight
-        * When the fight is over, more people come. But they walk past you, downhill, toward the light of the cellar. They remember the bell. They used to follow it home every evening.
+        scene hide fal_grey_a fal_grey_b fal_grey_d
+        scene here fal_grey_a 11,6
+        scene here fal_grey_c 10,6
+        scene here fal_passer 9,6
+        scene troop fal_grey_a 16,7 fal_grey_c 16,5 fal_passer 15,6
+        * These don't want to fight. They remember the bell. They used to follow it home every evening.
+        scene hide fal_grey_a fal_grey_c fal_passer
+        * They have gone on down, toward the light of the cellar.
         set fal_bell_rung
         quest fal_bell 20
       "It's too loud. Leave it."

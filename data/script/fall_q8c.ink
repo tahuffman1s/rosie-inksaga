@@ -107,7 +107,7 @@ script:
     "One of you is the Plume of Tides, and one is the Plume of Stone. Stone has to stand still."
       "Second twin": ... That is new. That is NEW! Who wins?
       "First twin": We don't know. We don't KNOW who wins! Quickly, stand still!
-      * They run away down the street, laughing.
+      scene leave ast_twins
     "I'm not very good at games."
       "First twin": Neither are we, any more.
 
@@ -154,6 +154,9 @@ name = Sentinel Nine
 sprite = char.knight
 face = face.folk.knight.3
 script:
+  if ast_golem_spoken
+    ast_sentinel: I AM STANDING OVER HERE. ONE CAN SEE THE POOL.
+    end
   ast_sentinel: HALT. THIS IS THE GARDEN OF HER SERENITY THE EMPRESS. STATE THE WORD OF THE DAY.
   if q.ast_golem_q == 0
     quest ast_golem_q 10
@@ -161,6 +164,7 @@ script:
     "'Presently.'" if ast_knows_word
       ast_sentinel: ... THAT IS THE WORD. I HAVE WAITED SEVEN HUNDRED AND THIRTY THOUSAND DAYS FOR SOMEONE TO SAY IT.
       ast_sentinel: PASS, FRIEND. I SHALL GO AND STAND OVER THERE NOW. I HAVE NEVER STOOD OVER THERE.
+      scene walk ast_sentinel 41,22
       set ast_golem_done
       set ast_golem_spoken
       quest ast_golem_q 100
@@ -171,7 +175,8 @@ script:
       ast_sentinel: I UNDERSTAND. BUT I MUST DEFEND THE GATE. PLEASE DO NOT TAKE IT PERSONALLY.
       battle asteranean_golem asteranean_golem
       if won
-        * Sentinel Nine falls in two pieces in the gateway. The garden is open. On the other side of the wall, the gardener has stopped working.
+        scene fall ast_sentinel
+        * Sentinel Nine lies in the gateway. The garden is open. On the other side of the wall, the gardener has stopped working.
         set ast_golem_done
         quest ast_golem_q 100
         xp 500
@@ -449,9 +454,19 @@ script:
 
 [script ast_drafts_scene]
 script:
+  scene lift draft1
+  scene lift draft2
+  scene lift draft3
+  scene put draft1 8,5
+  scene put draft2 10,5
+  scene put draft3 12,5
   if ast_truth_known
     end
-  * This is the lowest hall. Three pages hang on the far wall, each as tall as a tower. A pale light shines through them.
+  scene hero 10,7
+  scene here vrs_mari 9,7
+  scene face hero 10,5
+  scene face vrs_mari 9,5
+  * This is the lowest hall. Three great pages hang here, and a pale light shines through them.
   * The first page shows a world of giants and walking mountains. One heavy line has been drawn through it. In the margin there is a small, neat note in different handwriting.
   vrs_mari: That is the first world. The note is by Oblivar, the sixth god, whom we call the Editor. Read it. His writing never fades on this side.
   * "Cruel without knowing it. The strong eat the weak and none of them can say why. I advise: begin again." It is signed with a small empty circle.

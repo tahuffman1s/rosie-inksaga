@@ -43,7 +43,8 @@ script:
 [script plume_check]
 script:
   if plume_leaf and plume_stone and plume_dawn and plume_tides and plume_dusk and q.mq07 == 0
-    * You hear a horse coming fast. A rider in the King's grey pulls up and jumps down, covered in mud.
+    scene come fal_courier near
+    * A rider in the King's grey, covered in mud. He has run the last part.
     fal_courier: {wren} of Hollowmere? Please say yes. I've looked for you in four countries.
     fal_courier: I have a letter from Her Highness the Princess Rosalind. "My father the King is dying. The physicians say he has days. He is asking for the lamplighter."
     fal_courier: "The Archmagister has prepared the vault of the Athenaeum. The Five Plumes are not safe on the road. Bring them home and we will lock them away. Come quickly. R."
@@ -63,10 +64,11 @@ script:
     choice
       "Take us now."
         time until 18
-        * The coach does not stop once. You reach Highcalder at dusk. Every tower is hung with flags.
+        * The coach does not stop once.
         warp fal_bunting A
       "Not yet. We'll come by road."
         fal_courier: Then come soon. The coach will wait on the high road beside the city. Look for its lamps. The King doesn't have long.
+        scene leave fal_courier
   elif q.mq07 == 0
     set fal_plume_count 0
     if plume_leaf
@@ -105,7 +107,7 @@ script:
     set fal_arrived
     title "Chapter Seven" "The Candle Gutters"
     set chapter 7
-    * Highcalder. Every lamp-post has a ribbon. Paper feathers hang over the Keep road in fives: green, grey, gold, blue and violet.
+    * Highcalder. Every lamp-post has a ribbon. The paper feathers hang in fives: green, grey, gold, blue and violet.
     * It is Candle Week, and people have heard that the Five Plumes are coming home. Strangers are buying each other drinks.
     if party corwin
       corwin: Flags. The last time they hung flags on this road, I was riding at the front of the parade.
@@ -400,6 +402,10 @@ script:
     xp 300
   else
     fal_aldric: Go on. Take the Plumes to the vault. I'll be here. I still have nearly a thumbnail left.
+
+[script fal_king_candle]
+script:
+  * The coronation candle of Aldric IX. Forty-one years ago it was as tall as he was. Now it is shorter than a thumbnail. The flame is steady.
 
 [npc fal_physician]
 name = Physician Royal

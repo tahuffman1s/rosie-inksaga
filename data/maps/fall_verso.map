@@ -13,6 +13,7 @@ A = mark on :
 B = thin fal_oldwell W
 T = npc vrs_tobin
 L = trigger vrs_lamp_one touch on :
+out 15,6 = !vrs_lamp_1
 N = npc vrs_grey_soldier
 C = chest ink_flask 2
 1 = sign "LAMPTOWN, east. Follow the lamps. If a lamp is out, tell Osric."
@@ -62,6 +63,8 @@ J = npc vrs_joss
 P = npc vrs_watchman
 L = trigger vrs_lamp_two touch
 V = trigger vrs_lamp_three touch
+out 31,23 = !vrs_lamp_2
+out 20,27 = !vrs_lamp_3
 U = npc vrs_children
 F = npc vrs_turnip_man
 B = npc vrs_bride
@@ -83,7 +86,7 @@ t..*..:...*f.t*f.........:.B.....t
 t.,...:....f..*f.........:....o.ot
 t.....:.,..ff.ff....D....:.....Q.t
 t.P...:.......Y........X.:..E.o.ot
-t.....:.........l........:.......t
+t...l.:.........l........:.......t
 :A:::::::::::::::::::::::::::::::t
 t.2..............:l............l.t
 t........N.......:........J......t
@@ -99,7 +102,7 @@ t....,*..........:......w......l.t
 t................:.F"""........L.t
 to.o.Z.......*,..:.."""....--....t
 t.H..........,...:.."""....--.*..t
-to.o............M:.Vl............t
+to.o.............:MVl............t
 t.*....*.........:...........*..Ct
 ttttttttttttttttt:tttttttttttttttt
 
@@ -280,12 +283,12 @@ grid:
 #################
 #b.b.b.b.b.b.b..#
 #...............#
-#..F.....I......#
+#..F...........I#
 #..............C#
 #...............#
 #......h........#
-#...m......m....#
-#....S.......K..#
+#......Km..m....#
+#....S..........#
 #...............#
 #...............#
 #...............#
@@ -603,7 +606,8 @@ A = warp vrs_margin_6 > on <
 O = trigger vrs_oblivar_scene
 W = trigger vrs_warden_scene
 K = trigger vrs_crown_scene
-X = npc vrs_oblivar if met_oblivar
+X = npc vrs_oblivar
+Y = npc vrs_warden on : if !vrs_warden_dead
 C = chest phoenix_quill 2
 grid:
 ^^^###########^^^
@@ -621,10 +625,10 @@ grid:
 ^^^#....:....#^^^
 ^^^#.|..:..|.#^^^
 ^^^#....:....#^^^
-^^^#WWWWWWWWW#^^^
 ^^^#....:....#^^^
+^^^#....Y....#^^^
 ^^^#.|..:..|.#^^^
-^^^#....:....#^^^
+^^^#WWWWWWWWW#^^^
 ^^^#.X..:....#^^^
 ^^^#....:....#^^^
 ^^^#.|..:..|.#^^^
@@ -734,3 +738,12 @@ group = 2 marginal_angel footnote_fiend
 group = 1 draft_horror erased_thing
 group = 1 marginal_angel inverted_knight
 
+
+# ---------------------------------------------------------------- what the scenes want to be seen
+
+[more vrs_binding]
+at 8,3 = thing crown on a if !crown_taken
+at 7,17 = thing keys if vrs_warden_dead
+
+[more ast_city]
+at 41,22 = npc ast_sentinel if ast_golem_spoken

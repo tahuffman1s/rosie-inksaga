@@ -78,11 +78,11 @@ S = npc fal_ward_sergeant
 T = trigger fal_struck_mob once on :
 U = trigger fal_struck_patrol once
 F = npc fal_crier_faded
-E = npc fal_flag_child_s
+E = npc fal_flag_child_s if !fal_robin_saved
 M = npc fal_student_s
 O = npc fal_candle_monk_s
-W = npc fal_maud_s
-N = npc fal_lamplighter_s
+W = npc fal_maud_s if !fal_shelter_seen
+N = npc fal_lamplighter_s if !fal_coll_saved
 X = npc fal_faded_citizen
 Y = npc fal_faded_guard
 P = npc fal_dog_s
@@ -104,16 +104,16 @@ grid:
 ^.......:........T.......:.....%.^
 ^::::::::::::::::T:::::::::::::::^
 ^.l.......E......T.......:.......^
-^..........%%%%%%....*z*.:..%%%%%^
-^.,rrrrrrr.%%%%%%.....W..:..%%%%%^
-^..rrrrrrr.%%%%%%...X....:..%%%%%^
+^..........%%%%%%....*z*.:..rrrrr^
+^.,rrrrrrr.%%%%%%.....W..:..rrrrr^
+^..rrrrrrr.%%%%%%...X....:..#v#v#^
 ^..#v#v#v#.%%%%%%........:..U..S.^
 ^...:::::::%%%%%%:::::::::::U:::D^
 ^.............,..........:..U....^
 ^...........X..l.........:....z..^
-^....z.m.z........%%%%%%.:..rrrrr^
-^....x...z.,..z...%%%%%%.:..rrrrr^
-^.,......P.z.,..,.%%%%%%.:..#v#v#^
+^....z.m.z........%%%%%%.:..%%%%%^
+^....x...z.,..z...%%%%%%.:..%%%%%^
+^.,......P.z.,..,.%%%%%%.:..%%%%%^
 ^..z.....w....%%%.%%%%%%.:....,..^
 ^..t..X......,.%%........:.tyt...^
 ^,t.........y*y.,.......%%%......^
@@ -131,12 +131,12 @@ K = npc fal_aldric
 R = npc fal_rosalind
 P = npc fal_physician
 S = npc fal_steward
-Z = sign "The coronation candle of Aldric IX. Forty-one years ago it was as tall as he was. Now it is shorter than a thumbnail. The flame is steady."
+Z = trigger fal_king_candle touch
 grid:
 ####v#######v####
 #kh............k#
-#.......b.Z.....#
-#......Kb.......#
+#.......b.l.....#
+#......Kb.Z.....#
 #...............#
 #....R.....P....#
 #...._______....#
@@ -186,12 +186,13 @@ kind = interior
 encounters = -
 dark = 1
 A = warp fal_athenaeum V on <
+enter = fal_vault_enter
 T = trigger fal_vault_scene once
-E = npc fal_hesper
+E = npc fal_hesper if q.mq07 < 40
 grid:
 #################
 #kkkk.......kkkk#
-#.......a.......#
+#.....l.a.l.....#
 #.......E.......#
 #....|_____|....#
 #j...._____....j#
@@ -305,6 +306,7 @@ A = warp fal_sewer_4 > on <
 T = trigger fal_gate_scene
 I = trigger fal_isolde_scene on =
 P = npc fal_pryce if pryce_exposed and !fal_pryce_done
+Y = npc fal_isolde on = if !fal_isolde_done
 X = warp fal_oldwell A
 Z = mark on :
 1 = sign "The Old Bridge. It is older than the Keep."
@@ -313,15 +315,15 @@ grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^^^^^^^^^^^^^^^^~~~~~~~~~~~~~~~~~~~~~ttttttttttttt^
 ^^^^^^^^^^^^^^^^~~~~~~~~~~~~~~~~~~~~~.............^
-^#........T....^~~~~~~~~~~~~~~~~~~~~~.......y*y...^
-^#.l......T..x.^~~~~~~~~~~~~~~~~~~~~~.............^
-^#....A...T...1^~~~~~~~~~~~~~~~~~~~~~.l..P........^
-^#........T.....========I============............X^
-^+::::::::T:::::========I============:::::::::::ZX^
-^#........T.....========I============............X^
-^#...C....T....^~~~~~~~~~~~~~~~~~~~~~.l...........^
-^#.l......T.u..^~~~~~~~~~~~~~~~~~~~~~.............^
-^#........T....^~~~~~~~~~~~~~~~~~~~~~......*y.....^
+^...#.....T....^~~~~~~~~~~~~~~~~~~~~~.......y*y...^
+^...#l....T..x.^~~~~~~~~~~~~~~~~~~~~~.............^
+^...#.A...T...1^~~~~~~~~~~~~~~~~~~~~~.l..P........^
+^...#.....T.....========I============............X^
+^:::+:::::T:::::========I=Y==========:::::::::::ZX^
+^...#.....T.....========I============............X^
+^...#C....T....^~~~~~~~~~~~~~~~~~~~~~.l...........^
+^...#l....T.u..^~~~~~~~~~~~~~~~~~~~~~.............^
+^...#.....T....^~~~~~~~~~~~~~~~~~~~~~......*y.....^
 ^^^^^^^^^^^^^^^^~~~~~~~~~~~~~~~~~~~~~.............^
 ^^^^^^^^^^^^^^^^~~~~~~~~~~~~~~~~~~~~~ttttttttttttt^
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -337,8 +339,8 @@ A = warp fal_bridge Z on :
 T = thin vrs_wellfoot A if q.mq07 >= 100
 W = mark
 R = npc fal_rosalind if q.mq07 < 100
-N = npc fal_refugee_a
-O = npc fal_refugee_b
+N = npc fal_refugee_a if q.mq07 < 100
+O = npc fal_refugee_b if q.mq07 < 100
 M = npc fal_maud_green if q.mq07 < 100
 G = npc fal_captain
 E = mark on :
@@ -429,3 +431,81 @@ group = 2 censor_engine
 group = 2 redactor_expurgator blank_hound blank_hound
 group = 1 censor_engine redactor_eraser sewer_blot
 
+# ---------------------------------------------------------------- what the scenes want to be seen
+
+[more fal_bunting]
+at 6,6 = thing ribbon on l
+at 10,6 = thing ribbon on l
+at 23,6 = thing ribbon on l
+at 27,6 = thing ribbon on l
+at 20,9 = thing ribbon on l
+at 30,9 = thing ribbon on l
+at 2,13 = thing ribbon on l
+at 15,20 = thing ribbon on l
+at 4,5 = thing pennants on #
+at 12,5 = thing pennants on #
+at 20,4 = thing pennants on #
+at 22,4 = thing pennants on #
+at 26,4 = thing pennants on v
+at 30,4 = thing pennants on v
+at 4,17 = thing pennants on v
+at 8,17 = thing pennants on v
+at 12,17 = thing pennants on v
+at 29,16 = thing pennants on v
+at 31,16 = thing pennants on v
+at 29,23 = thing pennants on v
+at 31,23 = thing pennants on v
+at 19,23 = thing pennants on #
+at 28,27 = npc fal_coach_horse
+at 29,27 = npc fal_coach_horse
+
+[more fal_struck]
+at 6,6 = thing ribbon on l
+at 10,6 = thing ribbon on l
+at 23,6 = thing ribbon on l
+at 27,6 = thing ribbon on l
+at 20,9 = thing ribbon on l
+at 30,9 = thing ribbon on l
+at 2,13 = thing ribbon on l
+at 15,20 = thing ribbon on l
+at 4,5 = thing pennants on #
+at 20,4 = thing pennants on #
+at 22,4 = thing pennants on #
+at 28,4 = thing pennants on v
+at 30,4 = thing pennants on v
+at 4,17 = thing pennants on v
+at 6,17 = thing pennants on v
+
+[more fal_vault]
+at 8,4 = thing circle on _
+at 6,5 = thing circle on _
+at 10,5 = thing circle on _
+at 7,7 = thing circle
+at 9,7 = thing circle
+at 8,6 = thing circle on _
+
+[more fal_shelter]
+at 8,8 = thing tall_candle if fal_candle_cellar
+at 4,8 = npc fal_crowd_a
+at 11,8 = npc fal_crowd_b
+at 13,9 = npc fal_crowd_c
+at 2,11 = npc fal_crowd_d
+at 10,12 = npc fal_robin_cellar if fal_robin_saved
+at 14,4 = npc fal_coll_cellar if fal_coll_saved
+
+[more fal_bridge]
+tiles 22,8 = l
+tiles 30,6 = l
+at 7,4 = npc fal_crowd_a if q.mq07 < 80
+at 6,9 = npc fal_crowd_b if q.mq07 < 80
+at 8,10 = npc fal_crowd_c if q.mq07 < 80
+at 7,11 = npc fal_crowd_d if q.mq07 < 80
+
+[more fal_oldwell]
+at 6,9 = npc fal_crowd_a if q.mq07 < 100
+at 9,10 = npc fal_crowd_b if q.mq07 < 100
+at 12,5 = npc fal_crowd_c if q.mq07 < 100
+at 12,10 = npc fal_crowd_d if q.mq07 < 100
+
+[more fal_chandler]
+at 12,6 = warp home_hcl A on < if home_own_hcl

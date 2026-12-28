@@ -7,7 +7,7 @@ face = face.folk.sylvar_warden.4
 script:
   if q.vrs_tobin_q == 10 and has vrs_upward_water
     vrs_ysolwe: Water from the well-keeper? He is a kind man. He comes and tells the oak about a drought.
-    * Ysolwe pours the cup over the roots. The water floats for a moment, then sinks into the pale ground.
+    * Ysolwe pours the cup over the roots. The water floats for a moment, then sinks into the dark ground.
     * At first nothing happens. Then a bud appears on the lowest branch and opens.
     take vrs_upward_water
     quest vrs_tobin_q 20
@@ -200,7 +200,7 @@ script:
   vrs_card_player: I reckon he lost that bet, though. I'm still here.
 
 [npc vrs_weeper]
-name = A man by the hearth
+name = A man with a mug
 sprite = char.elder_m
 face = face.folk.elder_m.5
 script:
@@ -418,7 +418,10 @@ script:
   if party nib
     nib: ... That's it. That's the one. "Louder, and with thunder." Mother used to sing that part and bang a pot.
     vrs_oolo: She's at Number Seven, Nibling. She has banged that pot every evening for nine years, in case you could hear it. Go on. And wipe your feet.
-    * Nib goes. He does not hop. He walks, quite slowly.
+    scene here fal_nib 14,7
+    scene walk fal_nib 10,6
+    scene hide fal_nib
+    * He did not hop.
     * After a while, you hear somebody banging a pot at Number Seven, very loudly.
     set vrs_nib_home
     xp 800

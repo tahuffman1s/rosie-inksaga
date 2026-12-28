@@ -85,7 +85,7 @@ script:
     title "Chapter Eight" "The Back of the Page"
     set chapter 8
     * You climbed down a well, but now you are climbing up out of one. The bucket beside you is full, and its water is running up the rope.
-    * The ground is as pale as paper. The sky is black, with faint lines across it. The small bright lights high above are not stars. They are wells, seen from below.
+    * What is white at home is black here, and what is black is white. The small bright lights high above are not stars. They are wells, seen from below.
     if party saffi
       saffi: We're on the other side of the world! Nobody at the Athenaeum is going to believe me. Except ... there's no Athenaeum any more.
     if party corwin
@@ -206,17 +206,24 @@ script:
         set vrs_lamp_1
         add vrs_lamps_lit 1
       "Later."
+  elif !vrs_lamp_1
+    * The lamp at the Well-foot is out.
 
 # ---------------------------------------------------------------- Lamptown
 
 [script vrs_lamptown_enter]
 script:
   if q.mq08 == 20
-    * You see a town, with a street, a green and a row of lamps. The houses come from six different countries, and no two match.
+    scene put ladder 5,11
+    scene here vrs_osric 5,11
+    scene face vrs_osric 4,11
+    * You see a town. The houses come from six different countries, and no two match.
     * Somebody is up a ladder at the first lamp, with a trimming-knife in his teeth. He looks down.
+    scene face vrs_osric hero
     * The knife falls out of his mouth.
     vrs_osric: {wren}!
-    * Osric Vane comes down the ladder much too fast. He misses the last rung and doesn't notice.
+    scene walk vrs_osric 3,12
+    * Osric Vane missed the last rung, and he hasn't noticed.
     vrs_osric: {wren}! You look terrible. Sit down. Have you eaten?
     vrs_osric: ... No, I suppose we have the end of the world to deal with. Food after that, then.
     choice
@@ -234,6 +241,9 @@ script:
       saffi: How did ... I haven't SAID anything yet.
       vrs_osric: No, but you're about to.
     vrs_osric: Come to the Lamp-house. It's in the north-west corner, by the oak. I'll put the kettle on.
+    scene lift ladder
+    scene walk vrs_osric 6,6
+    scene hide vrs_osric
     quest mq08 30
 
 [npc vrs_osric]
@@ -318,6 +328,8 @@ script:
         set vrs_lamp_2
         add vrs_lamps_lit 1
       "Later."
+  elif !vrs_lamp_2
+    * The lamp by the pond is out.
 
 [script vrs_lamp_three]
 script:
@@ -331,6 +343,8 @@ script:
         set vrs_lamp_3
         add vrs_lamps_lit 1
       "Later."
+  elif !vrs_lamp_3
+    * The lamp at the south gate is out.
 
 [npc vrs_lis]
 name = Lis
@@ -383,11 +397,12 @@ script:
     brakka: Two thousand years! And they call ME stubborn.
   vrs_mari: The rest is a long story. Come with me to my city, Asterane-Beneath, a little south of here. Under the palace is the Hall of Drafts, where we kept our records. You should read the truth for yourself.
   vrs_mari: May I walk with you? I have a stylus, and I know some magic. And I would very much like to see what you do next.
+  scene walk vrs_mari 18,24
+  * Mari has stepped past the last lamp into Lamptown, for the first time. She looks down at her feet and smiles.
   join mari
   set mari_joined
   quest mq08 50
   xp 600
-  * Mari steps past the last lamp into Lamptown, for the first time. She looks down at her feet and smiles.
 
 # ---------------------------------------------------------------- Hesper
 

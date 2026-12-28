@@ -14,7 +14,10 @@ script:
 [script vrs_archive_boss]
 script:
   if !vrs_archive_cleared
-    * The last room of the Archive. The shelves are stuffed with letters up to the ceiling, and all of them are moving. A tall creature with wings of paper stands in front of the last cabinet. It has many hands, and it is sorting letters.
+    scene hero 25,14
+    scene here vrs_clerk 23,13
+    scene face hero 23,14
+    * The last room of the Archive. All the letters on the shelves are moving. The creature with the paper wings has many hands, and it is sorting.
     "The Dead-letter Clerk": NOT KNOWN AT THIS ADDRESS. RETURN TO SENDER. SENDER NOT KNOWN. KEEP. KEEP. KEEP.
     if mari_joined
       vrs_mari: That cabinet holds the imperial post. My letter is in it. Clerk! I am the sender. I have come to collect it.
@@ -25,7 +28,8 @@ script:
     if q.vrs_forty_q == 10 and has vrs_bell_clapper
       quest vrs_forty_q 20
     xp 1000
-    * The creature folds its wings, and the letters stop moving. In the imperial cabinet you find a small square of grey paper, sealed with the mark of an open book.
+    scene fall vrs_clerk
+    * The creature has folded its wings, and the letters have stopped moving. In the imperial cabinet you find a small square of grey paper, sealed with the mark of an open book.
     give vrs_maris_letter
     if mari_joined
       vrs_mari: That is my writing. I was twenty. I always made my capitals too tall.
@@ -49,8 +53,9 @@ script:
     vrs_mari: "Mother. I have hidden it where they will not look. Do not send anyone after me. If I do not come back, know that I was not afraid, or not very. The secret word is the first word you ever said to me."
     vrs_mari: ... Oh. Of course. I should have known.
     vrs_mari: Welcome.
-    fx flash
-    * The Sealed Scribe unfolds its hands and fades away. The gate is open, and it is dark inside.
+    * The Sealed Scribe unfolds its hands.
+    scene erase who vrs_seal
+    * The gate is open, and it is dark inside.
     * From far below comes a slow sound, like a ring of keys turning.
     set vrs_seal_open
     if q.mq08 < 80
@@ -92,7 +97,9 @@ name = Oblivar
 sprite = char.oblivar
 face = face.oblivar
 script:
-  if crown_taken
+  if !met_oblivar
+    run vrs_oblivar_scene
+  elif crown_taken
     vrs_oblivar: You came back. Nobody ever comes back. ... Vael has the Crown, then. He will write his new world at the top of the last mountain. When he does, he will tear a hole in this one, and I shall be pulled up through it.
     vrs_oblivar: I do not want that. Remember it, little blank. I did not want to.
   else
@@ -102,7 +109,7 @@ script:
 script:
   if met_oblivar
     end
-  * The Binding. It is a long hall with no roof, only darkness above. Something huge lies under the floor, all along the left side. You can see one hand. Each finger is as thick as a column.
+  * The Binding. It is a long hall with no roof, and nothing above it. Something huge is chained here. Most of him is under the floor.
   * You can hear crying. It comes from everywhere above you: from Lamptown, from Asterane, from the fen and the Archive. All of it can be heard in this room.
   * Then a voice speaks. It is not loud. It sounds very tired.
   vrs_oblivar: Someone new. And I cannot read you. You are blank. They have sent me a blank page at last, and I have no pen.
@@ -167,25 +174,30 @@ script:
 script:
   if vrs_warden_dead or !met_oblivar
     end
-  * A robed shape fills the hall from wall to wall. There is no face under its hood. A huge iron ring of keys hangs at its belt. Each key is a quill with a name cut into it.
+  * There is no face under the hood. A huge iron ring of keys hangs at its belt. Each key is a quill with a name cut into it.
   * It turns the ring slowly, looking for your name. It reaches the end and starts again. Your name is not there.
   if mari_joined
     vrs_mari: It cannot find you. It has a key for every name ever written, but it has none for you. I think it is confused.
   if party brakka
     brakka: A prisoner with no trial, and five judges who've run off! I've got my maul here, and I object!
   battle margin_warden noflee
+  scene fall vrs_warden
+  scene wait 3
   set vrs_warden_dead
-  * The Warden falls to its knees. The ring breaks, and ten thousand quills roll across the floor.
-  * Far above, in Lamptown, the sound of keys stops. The people there have heard it ever since they came. Six hundred of them look up.
+  * The ring has broken, and there are quills all over the floor.
+  * The sound of keys has stopped. You have heard it ever since the gate.
   xp 3000
 
 [script vrs_crown_scene]
 script:
   if crown_taken or !vrs_warden_dead
     end
-  * You reach the head of the hall. A plain grey circlet lies on a plain stone. There is no dust on it.
+  scene hero 8,5
+  scene here vrs_mari 7,4
+  * A plain grey circlet lies on a plain stone. There is no dust on it.
   vrs_mari: There it is. I put it down when I was twenty, and I could never go near it again. It reads everyone who comes close. If it finds your name, it is only a crown, and you are only a king.
   vrs_mari: It was made to rewrite the world. But it will not work for anyone whose name can be read. We did not know that when we made it. I found out on the stairs.
+  scene lift crown
   * She lifts the Crown in both hands and holds it out to you. You take it. It weighs almost nothing.
   give vrs_crown
   vrs_mari: I give this to the one I cannot read. Do not put it on. Not here, and not yet. Just keep it away from Vael. Put it in your pack, with the bread.
@@ -200,14 +212,21 @@ script:
   heal
   * Then, from the dark at the far end of the hall, somebody claps slowly.
   "Mister Dele": Oh, well DONE! You beat the gaoler, you broke the seal, and now the little blank has the Crown. I didn't have to do a thing! You did all the work for me.
-  * Mister Dele walks up the hall in his black and white motley, twirling a quill as long as a scythe. He steps over the fallen keys.
+  scene here fal_dele 8,14
+  scene face hero 8,14
+  scene face vrs_mari 8,14
+  scene walk fal_dele 8,9
+  * Mister Dele is twirling a quill as long as a scythe.
   "Mister Dele": I'll take that, thank you. And then I'll erase the frog. And then, to be tidy, the rest of you.
   if party nib
+    scene here fal_nib 9,6
+    scene face fal_nib 8,9
     nib: Motley man. Nib has something of yours.
     "Mister Dele": The little thief! Still running? I've quite forgotten what you took. Was it a button? A bell?
     nib: A button. Off your coat. The day you stood on our bell-frame. Nib took it to prove that you were there. So that everyone would know it was YOU who did it.
     "Mister Dele": ... How very sentimental. Dele.
-    * He draws a line through Nib. It stops in the air and shivers. Nib is still there.
+    * He draws a line through Nib. It stops in the air and shivers.
+    scene wait 3
     nib: You cannot erase Nib. Nib is in a song now. Forty houses sing it every evening on this side of the world, very loudly. You would have to erase the song too. And it is very, very silly. Nobody can forget it.
     "Mister Dele": Stet? ... No. No, no, no! That's not how it GOES!
   else
@@ -215,18 +234,26 @@ script:
   if party corwin
     corwin: Behind me, lamplighter. I owe him this, for the gate at Highcalder.
   battle dele_3 noflee
-  * The great quill breaks in two. Mister Dele stares at the pieces.
+  * The great quill has broken in two. Mister Dele stares at the pieces.
   "Mister Dele": Oh. It's my turn. Do you know ... I never once wondered ... what it was like ...
-  * He draws a line in the air, out of habit. But there is nobody in front of him except himself. His motley turns white and disappears. His grinning mask falls to the floor.
+  * He draws a line in the air, out of habit. But there is nobody in front of him except himself.
+  scene erase who fal_dele quill
+  scene put grin 8,9
+  * Only his grinning mask is left.
   set dele_dead
   if party nib
-    * Nib walks over to the mask. He takes a small bone button out of his vest and looks at it for a while. Then he puts it down beside the mask.
+    scene walk fal_nib 9,9
+    * He takes a small bone button out of his vest and looks at it for a while. Then he puts it down beside the mask.
     nib: There. Nib has given it back. Nib is not a thief.
     xp 1000
   xp 2500
-  fx shake
-  * Then the darkness above the Binding tears open.
-  * It is a long, ragged tear in the world. Cold white daylight shines through it, from the snow of the far north. A man stands on the other side, looking down. The five Plumes are glowing in his left hand.
+  scene face hero 8,1
+  scene face vrs_mari 8,1
+  scene shake
+  scene put tear 8,1
+  * The air above the stone has torn open from top to bottom. Snow blows in through the tear. That is the far north, on our side.
+  scene here fal_vael 8,1
+  * The five Plumes are glowing in his left hand.
   fal_vael: Thank you, Mister Dele. That will be all. You were always better at making a noise than at anything else.
   fal_vael: And thank you, Serenity. I could never have found the Crown by myself. I can read every hiding-place in the world, but you made yourself forget this one. I needed someone to carry it out to where I could see it.
   * He writes one line in the air with a Plume. The Palimpsest Crown is gone from your pack, and it is in his hands. He looks at you and frowns, as he did in the vault.
@@ -241,7 +268,8 @@ script:
       fal_vael: I have heard that said before, by someone wiser than you. I have made up my mind.
     "I'm coming to take that back."
       fal_vael: I know. I shall leave the way open for a moment. I find I want you to be there. I do not know why.
-  * He turns and walks away into the snow. The tear in the world stays open behind him, but it is slowly closing.
+  scene hide fal_vael
+  * He has walked away into the snow. The tear in the world is still open behind him, but it is slowly closing.
   vrs_mari: He has left it open. That is our way out. It leads to the far north of your side, under the snow. I can smell the cold. I have never smelled cold before.
   vrs_mari: But if I go through, I shall only be ghost-text there. My people do not last on your side. We fade.
   choice
@@ -251,9 +279,16 @@ script:
       vrs_mari: ... Rain. Water that falls out of the sky. We wrote eleven books about it, and I have never seen it. Yes. I will come.
     "It's your choice. I won't make it for you."
       vrs_mari: Thank you. I am coming.
-  * You hear many people running on the stairs behind you. One of them is ahead of the rest, and misses the last step.
+  * You hear many people running on the stairs behind you. One of them misses the last step.
+  scene here vrs_osric 8,13
+  scene here vrs_watchman 7,14
+  scene here vrs_grey_soldier 9,14
+  scene face hero 8,14
+  scene troop vrs_osric 8,7 vrs_watchman 6,8 vrs_grey_soldier 10,8
   vrs_osric: {wren}! The keys stopped. All of Lamptown heard it. I brought the lamp-watch, and a ladder. I don't know why I brought a ladder ...
-  * Osric Vane stops at the edge of the light. He looks up at the tear. Then he reaches out his hand, but it will not go through.
+  scene walk vrs_osric 9,4
+  scene face vrs_osric 8,1
+  * He looks up at the tear. Then he reaches out his hand, but it will not go through.
   vrs_osric: Ah. No. It won't let us through. Not yet. It knows which of us were erased.
   if hesper_erased
     vrs_osric: Hesper tried the thin place in the east yesterday, and that wouldn't let her through either. We belong to this side now. It'll take more than this to bring six hundred people home.
@@ -273,13 +308,15 @@ script:
   vrs_osric: Mari. Take my scarf. It's cold where you're going. Wind it round twice.
   vrs_mari: It is ... scratchy. And it smells of lamp-oil. Is that usual?
   vrs_osric: Aye. You'll get used to it.
+  scene put ladder 9,2
+  scene walk vrs_osric 10,2
   vrs_osric: Go on, {wren}. Mind the edges. I've got the ladder.
   if q.mq08 < 100
     quest mq08 100
     xp 3000
   set chapter 9
-  * You climb up through the tear. The edges are cold and rough, like torn paper. Mari goes through beside you with her eyes shut and Osric's scarf round her neck.
-  * Far below you can see a ring of dark lamps. Osric stands among them, holding one up to light your way.
-  fx page
-  * Up is up again, and down is down. Snow is falling. You are back on our side of the world, in the far north, at the edge of the Pale, the white land where everything has been erased. A little way off you can see the lights of a town. Mari has opened her eyes, and she is looking at the snow.
+  scene troop hero 8,2 vrs_mari 7,2
+  * The edges are cold and rough, like torn paper. Mari goes through beside you with her eyes shut and Osric's scarf round her neck.
+  * When you look back, Osric is holding up a lamp to light your way.
   flip recto 93,24
+  * Up is up again, and down is down. Snow is falling. You are back on our side of the world, in the far north, at the edge of the Pale, the white land where everything has been erased. A little way off you can see the lights of a town. Mari has opened her eyes, and she is looking at the snow.
