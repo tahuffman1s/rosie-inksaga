@@ -55,6 +55,7 @@ fn settle(g: &mut Game, asked: &mut BTreeMap<String, usize>) {
 pub fn walk(db: Rc<Db>, sprites: Rc<Sprites>, max_sweeps: usize) -> Walk {
     let mut g = Game::new(db.clone(), sprites, None);
     g.auto_win = true;
+    g.blind = true;
     let mut asked = BTreeMap::new();
     let mut log = Vec::new();
     g.new_game();

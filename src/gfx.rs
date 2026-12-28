@@ -113,6 +113,8 @@ pub struct Blit {
     pub pale: bool,
     /// Drawn as a black shape.
     pub shade: bool,
+    /// In the dark: 0 as it is, 255 black.
+    pub dim: u8,
 }
 
 impl Blit {
@@ -125,6 +127,7 @@ impl Blit {
         if self.pale {
             v = (136 + (v as u16 / 34) * 17).min(255) as u8;
         }
+        v = (v as u32 * (255 - self.dim as u32) / 255) as u8;
         if self.invert {
             v = 255 - v;
         }

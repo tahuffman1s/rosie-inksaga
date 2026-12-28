@@ -39,6 +39,8 @@ src/battle.rs   the rules of a fight (pure: no drawing)
 src/glyph.rs    reading a drawn stroke as a glyph
 src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a Canvas
 src/game/stage.rs  what moves in the picture, and how
+src/game/diorama.rs the map in perspective: ground, walls, roofs, furniture, light, haze
+src/game/turn.rs   every tile seen from its four sides
 src/game/map.rs    the maps in the menu
 src/guide.rs    where a quest goes on, read out of the scripts
 src/panel.rs    the picture on its way to the panel, as Tusche's dots
@@ -53,6 +55,15 @@ quick modes and back leaves black squares and shadows. The panel is cleaned with
 when the place changes, when a battle begins, and after every ten whole screens. The SDK's
 own refresh planner shows only the first picture and the one after sleep.
 `tests/content.rs` walks a village on Tusche's simulated panel and compares the two.
+
+The map is drawn as a diorama (`src/game/diorama.rs`): from above and in front, in
+perspective, from the back to the front. `Game::cell` says how a tile stands: flat, a block
+(walls, roofs), a picture that stands upright (trees), a box (furniture) or a run (a fence
+that goes away from us). It is drawn once for a page and kept, with the tile, the depth and
+the light of every dot; people are drawn over it and hidden by what is nearer. Taps are
+looked up in the same picture (`Game::tile_at`), so there is no arithmetic from dots to
+tiles anywhere; tests ask `Game::spot_of`. Inside, near walls are low and small rooms are
+seen from nearer.
 
 What moves (`src/game/stage.rs`): `Game::paint` draws what stands still and puts the rest on
 the stage as actors; `Game::animate` draws again only the actors that look different now.

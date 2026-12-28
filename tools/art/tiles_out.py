@@ -25,7 +25,7 @@ def main():
         print("ERROR:", e)
     for tid, t in T.items():
         for k, v in t.items():
-            if k not in NAMES and k not in ("sky", "ground_bg"):
+            if k not in NAMES and k not in ("sky", "ground_bg", "roof.slope", "dome"):
                 print("ERROR: theme", tid, "bad tile name", k)
             for s in v:
                 if s not in L.SPR:

@@ -5,6 +5,8 @@
 //! made from the one sprite each thing has (a breath, a step, a ripple), except the
 //! faces, which have drawn ones (`<face>.blink`, `<face>.talk`).
 
+use super::diorama::{Diorama, VW};
+use super::VIEW;
 use crate::gfx::{rect, Blit, Sprite, CLEAR};
 use rosie_app::rosie_platform::Rect;
 use rosie_app::rosie_ui::canvas::Canvas;
@@ -90,6 +92,27 @@ pub struct Actor {
     pub act: Act,
     /// Nothing is drawn outside this.
     pub within: Rect,
+    /// On the map, how it stands there; `None`: it is a picture of the interface.
+    pub on: On,
+}
+
+/// How an actor is part of the diorama.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum On {
+    /// Of the interface: `scale` dots a pixel, over everything.
+    Screen,
+    /// Upright: so many dots across and high, so near (`diorama::depth_at`). What stands
+    /// nearer hides it; `ghost`: but one sees through that who is there.
+    Upright { size: (i32, i32), depth: u16, ghost: bool, shadow: bool },
+    /// It is the ground of this tile (`diorama::id`).
+    Ground(u32),
+}
+
+impl Actor {
+    /// A picture of the interface.
+    pub fn new(spr: Rc<Sprite>, x: i32, y: i32, scale: i32, act: Act, within: Rect) -> Actor {
+        Actor { spr, blink: None, talk: None, x, y, scale, how: Blit::default(), act, within, on: On::Screen }
+    }
 }
 
 #[derive(Clone)]
@@ -103,11 +126,12 @@ struct Drawn {
     within: Rect,
     /// The empty bar under a full one.
     other: Option<Rc<Sprite>>,
+    on: On,
 }
 
 impl PartialEq for Drawn {
     fn eq(&self, o: &Drawn) -> bool {
-        Rc::ptr_eq(&self.spr, &o.spr) && (self.x, self.y, self.scale, self.pose, self.how) == (o.x, o.y, o.scale, o.pose, o.how)
+        Rc::ptr_eq(&self.spr, &o.spr) && (self.x, self.y, self.scale, self.pose, self.how, self.on) == (o.x, o.y, o.scale, o.pose, o.how, o.on)
     }
 }
 
@@ -115,6 +139,12 @@ impl Drawn {
     /// Where it may have drawn: a lean reaches one pixel past the sprite.
     fn area(&self) -> Rect {
         let s = self.scale;
+        match self.on {
+            On::Ground(_) => return self.within,
+            // And its shadow below it.
+            On::Upright { size: (w, h), .. } => return rect(self.x - 4, self.y - 1, w + 8 + w / 6, h + 2 + w / 9).intersect(&self.within),
+            On::Screen => {}
+        }
         rect(self.x - s, self.y, (self.spr.w + 2) * s, self.spr.h * s).intersect(&self.within)
     }
 }
@@ -249,7 +279,7 @@ impl Actor {
                 y -= (t / 150) as i32 * s;
             }
         }
-        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within, other: if matches!(self.act, Act::Bar { .. }) { self.blink.clone() } else { None } })
+        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within, other: if matches!(self.act, Act::Bar { .. }) || matches!(self.on, On::Ground(_)) { self.blink.clone() } else { None }, on: self.on })
     }
 
     /// Does it move from one moment to the next, and not only now and then?
@@ -278,6 +308,8 @@ pub struct Stage {
     pub in_view: usize,
     /// The button under the finger: black for white. Nothing moves meanwhile.
     pressed: Option<Rect>,
+    /// The map as it is drawn, for the actors that stand in it.
+    pub dio: Rc<Diorama>,
 }
 
 impl Stage {
@@ -344,7 +376,7 @@ impl Stage {
             for d in next.iter().flatten() {
                 let part = d.area().intersect(r);
                 if !part.is_empty() {
-                    draw(c, d, part);
+                    draw(c, d, part, &self.dio);
                 }
             }
             if let Some(l) = self.lid {
@@ -368,7 +400,7 @@ fn copy(dst: &mut [u8], src: &[u8], w: usize, r: Rect) {
 }
 
 /// The part `part` (of the screen) of an actor.
-fn draw(c: &mut Canvas, d: &Drawn, part: Rect) {
+fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
     let s = d.scale.max(1);
     let (w, h) = (d.spr.w, d.spr.h);
     let whole = !d.spr.px.contains(&CLEAR);
@@ -416,6 +448,59 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect) {
         ((0..w).contains(&sx) && (0..h).contains(&sy)).then_some((sx, sy))
     };
     let cw = c.width as usize;
+    match d.on {
+        On::Screen => {}
+        On::Ground(id) => {
+            for y in part.y..part.bottom() {
+                for x in part.x..part.right() {
+                    let o = ((y - VIEW.y) * VW + x - VIEW.x) as usize;
+                    if dio.owner.get(o) != Some(&id) {
+                        continue;
+                    }
+                    let t = dio.tex[o] as i32;
+                    let p = from(t % 16, t / 16).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
+                    let p = match &d.other {
+                        Some(g) if p == CLEAR => g.px[t as usize % g.px.len()],
+                        _ => p,
+                    };
+                    if p != CLEAR {
+                        let v = (p as u32 * 17 * dio.light[o] as u32 / 255) as u8;
+                        c.pixels[y as usize * cw + x as usize] = if d.how.invert { 255 - v } else { v };
+                    }
+                }
+            }
+            return;
+        }
+        On::Upright { size: (dw, dh), depth, ghost, shadow } => {
+            // Behind something up to the head, one still sees that someone is there.
+            let head = ((d.y + dh * 2 / 5 - VIEW.y) * VW + d.x + dw / 2 - VIEW.x) as usize;
+            let ghost = ghost && dio.depth.get(head).is_some_and(|z| *z > depth);
+            let (cx, foot, rx, ry) = (d.x + dw / 2 + dw / 14, d.y + dh - 1, dw * 2 / 5, (dw / 9).max(2));
+            for y in part.y..part.bottom() {
+                for x in part.x..part.right() {
+                    let o = ((y - VIEW.y) * VW + x - VIEW.x) as usize;
+                    let hidden = dio.depth.get(o).is_some_and(|z| *z > depth);
+                    let (sx, sy) = (((x - d.x) * w).div_euclid(dw), ((y - d.y) * h).div_euclid(dh));
+                    let p = from(sx, sy).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
+                    let at = y as usize * cw + x as usize;
+                    if p == CLEAR {
+                        let (a, b) = (((x - cx) * ry) as i64, ((y - foot) * rx) as i64);
+                        if shadow && !hidden && a * a + b * b < ((rx * ry) as i64).pow(2) {
+                            let v = c.pixels[at];
+                            c.pixels[at] = if d.how.invert { 255 - (255 - v) / 2 } else { v / 2 };
+                        }
+                        continue;
+                    }
+                    // Behind a house or a tree: only half of the dots.
+                    if hidden && !(ghost && (x + y) % 2 == 0) {
+                        continue;
+                    }
+                    c.pixels[at] = d.how.grey(p);
+                }
+            }
+            return;
+        }
+    }
     let (x0, y0) = ((part.x - d.x).div_euclid(s), (part.y - d.y).div_euclid(s));
     let (x1, y1) = ((part.right() - 1 - d.x).div_euclid(s), (part.bottom() - 1 - d.y).div_euclid(s));
     for y in y0..=y1 {
@@ -451,7 +536,7 @@ mod tests {
     }
 
     fn walker(from: (i32, i32), since: u64) -> Actor {
-        Actor { spr: dot(), blink: None, talk: None, x: 60, y: 60, scale: 3, how: Blit::default(), act: Act::Person { phase: 0, from, since, takes: 200 }, within: rect(0, 0, 200, 200) }
+        Actor { spr: dot(), blink: None, talk: None, x: 60, y: 60, scale: 3, how: Blit::default(), act: Act::Person { phase: 0, from, since, takes: 200 }, within: rect(0, 0, 200, 200), on: On::Screen }
     }
 
     #[test]
@@ -491,7 +576,7 @@ mod tests {
         let mut st = Stage::default();
         let flat = |v: u8| Rc::new(Sprite { w: 100, h: 10, px: vec![v; 1000] });
         let act = Act::Bar { from: 80, to: 20, since: 1000 };
-        st.cast.push(Actor { spr: flat(0), blink: Some(flat(15)), talk: None, x: 50, y: 50, scale: 1, how: Blit::default(), act, within: rect(0, 0, 200, 200) });
+        st.cast.push(Actor { spr: flat(0), blink: Some(flat(15)), talk: None, x: 50, y: 50, scale: 1, how: Blit::default(), act, within: rect(0, 0, 200, 200), on: On::Screen });
         st.open(&mut c, 1000, false);
         let full = |c: &Canvas| (0..100).filter(|x| c.pixels[52 * 200 + 50 + x] == 0).count();
         assert_eq!(full(&c), 80);

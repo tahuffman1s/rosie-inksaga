@@ -512,6 +512,34 @@ def thatch(seed, base="a", dark="6", hi="d", eave=True):
     return g
 
 
+def straw(seed, base="a", dark="6", hi="d"):
+    """Thatch as it lies on the slope: straw running down it, no edges."""
+    r = rng(seed)
+    g = grid(base)
+    for (x, y) in scatter(r, 34, 1):
+        V(g, x, y, y + r.randrange(2, 5), dark if r.random() < .45 else hi)
+    for x in range(16):
+        # The ends of a layer, ragged.
+        y = 7 + (x * 5 + seed) % 4
+        P(g, x, y, dark)
+        P(g, (x + 8) % 16, (y + 8) % 16, dark if x % 3 else base)
+    return g
+
+
+def boards_down(seed):
+    """Tarred boards that run down the slope, with battens."""
+    r = rng(seed)
+    g = grid("5")
+    for x in (0, 5, 11):
+        V(g, x, 0, 15, "2")
+        V(g, x + 1, 0, 15, "8")
+    for (x, y) in scatter(r, 8, 2):
+        V(g, x, y, y + 2, "4")
+    for x in (3, 8, 14):
+        P(g, x, (x * 5) % 16, "9")
+    return g
+
+
 def leafroof(seed, base="8", line="3", hi="b", eave=True):
     """Big overlapping leaves."""
     g = grid(base)
@@ -601,6 +629,15 @@ def domes(top):
         d = roll(d, 0, 1)
     g = over(g, d)
     H(g, 0, 15, 14 if not top else 15, "b")
+    return g
+
+
+def terrace():
+    """A flat plastered roof."""
+    g = grid("f")
+    speck(g, rng(21), 7, "c", 3)
+    for (x, y) in ((3, 4), (4, 4), (5, 5), (11, 11), (12, 11)):
+        P(g, x, y, "d")
     return g
 
 
@@ -760,6 +797,7 @@ def build(T):
         "wall.top": timber(4, 3, footing=False, shadow=False),
         "roof": thatch(5),
         "roof.top": thatch(6, eave=False),
+        "roof.slope": straw(6),
         "door": door_in(timber(7, 0), DOOR_SQ, "b5"),
         "window": window_in(timber(8, 0), WINDOW, "dc"),
         "tree": art(OAK),
@@ -818,6 +856,7 @@ def build(T):
         "wall.top": boards(307, footing=False),
         "roof": tarred(308),
         "roof.top": tarred(308, eave=False),
+        "roof.slope": boards_down(308),
         "door": door_in(boards(309), DOOR_SQ, "b3 85 63"),
         "window": window_in(boards(310), WINDOW, "de be"),
         "tree": art(BENT),
@@ -877,6 +916,7 @@ def build(T):
         "wall.top": reeds(506, footing=False),
         "roof": thatch(507, "8", "4", "b"),
         "roof.top": thatch(508, "8", "4", "b", eave=False),
+        "roof.slope": straw(508, "8", "4", "b"),
         "door": door_in(rw, DOOR, "b4 86 64"),
         "window": window_in(rw, ARCHWIN),
         "tree": remap(art(OAK), "ca 86 43 75"),
@@ -933,6 +973,7 @@ def build(T):
         "wall.top": fade(SPR["tile.village.wall.top"]),
         "roof": fade(SPR["tile.village.roof"]),
         "roof.top": fade(SPR["tile.village.roof.top"]),
+        "roof.slope": fade(SPR["tile.village.roof.slope"]),
         "door": fade(SPR["tile.village.door"]),
         "window": fade(SPR["tile.village.window"]),
         "tree": halfgone(fade(art(OAK)), 1),
@@ -968,6 +1009,8 @@ def build(T):
         "wall.top": flat,
         "roof": domes(False),
         "roof.top": domes(True),
+        "roof.slope": terrace(),
+        "dome": art(DOME),
         "door": door_in(ww, DOOR, "b5 84 63 ef"),
         "window": window_in(ww, ARCHWIN),
         "tree": art(PALM),

@@ -136,7 +136,7 @@ fn a_lamp_can_be_tapped() {
                 continue;
             }
             g.paint();
-            let (px, py) = (4 + (solid.0 - page(solid).0 * 17) * 48 + 24, 44 + (solid.1 - page(solid).1 * 15) * 48 + 24);
+            let (px, py) = g.spot_of(solid.0, solid.1);
             g.input(Input::Tap(px, py));
             for _ in 0..12 {
                 g.input(Input::Tick);
@@ -295,4 +295,72 @@ fn three_saves_and_a_spare() {
 fn the_clock_tells_am_and_pm() {
     use inksaga::game::clock;
     assert_eq!([clock(0, 5, false), clock(11, 59, false), clock(12, 0, false), clock(18, 41, false), clock(18, 41, true)], ["12:05 AM", "11:59 AM", "12:00 PM", "6:41 PM", "18:41"]);
+}
+
+#[test]
+fn every_tile_has_four_sides() {
+    use inksaga::game::turn::{turned, Kind, WAYS};
+    let (db, sprites, _) = load();
+    let mut seen = 0;
+    for (theme, t) in &db.themes {
+        for (ch, names) in &t.tiles {
+            for name in names {
+                let s = sprites.get(name).unwrap_or_else(|| panic!("{theme}: no sprite {name}"));
+                let four: Vec<_> = WAYS.iter().map(|w| turned(s, *ch, *w)).collect();
+                assert!(four.iter().all(|f| (f.w, f.h, f.px.len()) == (s.w, s.h, s.px.len())), "{name}");
+                // What stands looks different from the front, the side and the back.
+                if inksaga::game::turn::kind(*ch) != Kind::Flat && inksaga::game::turn::kind(*ch) != Kind::Tuft {
+                    assert!(four[0].px != four[1].px, "{name} ({ch}) is the same from its side");
+                }
+                seen += 1;
+            }
+        }
+    }
+    assert!(seen > 500, "{seen} tiles");
+}
+/// Every page of a quarter of the maps, drawn: something is on it, and where the leader
+/// stands can be tapped.
+fn draw_all_pages(part: usize) {
+    let (db, sprites, _) = load();
+    let dir = tempfile::tempdir().unwrap();
+    let mut g = Game::new(db.clone(), sprites, Some(dir.path().to_path_buf()));
+    g.new_game();
+    let mut ids: Vec<String> = db.maps.keys().cloned().collect();
+    ids.extend(db.dungeons.keys().map(|d| format!("{d}_1")));
+    ids.extend(db.worlds.keys().cloned());
+    ids.sort();
+    let mut pages = 0;
+    for id in ids.iter().skip(part).step_by(4) {
+        let (w, h) = g.debug_size(id);
+        for py in 0..(h + 14) / 15 {
+            for px in 0..(w + 16) / 17 {
+                g.debug_look(id, px * 17 + 8, py * 15 + 7);
+                let dots = g.debug_view();
+                assert!(dots, "{id}: nothing is drawn on page {px} {py}");
+                pages += 1;
+            }
+        }
+    }
+    println!("{pages} pages");
+    assert!(pages > 90, "{pages}");
+}
+
+#[test]
+fn every_page_can_be_drawn_1() {
+    draw_all_pages(0);
+}
+
+#[test]
+fn every_page_can_be_drawn_2() {
+    draw_all_pages(1);
+}
+
+#[test]
+fn every_page_can_be_drawn_3() {
+    draw_all_pages(2);
+}
+
+#[test]
+fn every_page_can_be_drawn_4() {
+    draw_all_pages(3);
 }

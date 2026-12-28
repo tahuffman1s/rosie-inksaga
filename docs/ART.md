@@ -63,6 +63,12 @@ white, greys as a dot pattern (`inkshot`'s `dots` writes that picture). Therefor
 | Battle scene | `scene.<name>` | 136x100 | opaque; the horizon at row 52, light and calm in the middle; `tools/art/scenes.py` |
 | Effect | `fx.<name>` | 32x32 | see-through background |
 
+**Tiles have four sides.** Draw a tile once, as seen from the front; `src/game/turn.rs`
+makes the other three, and `Game::way` chooses: furniture faces away from its wall, boards
+lie across the way one walks, stairs lead to where one steps off. A roof may have a
+`.slope` sprite: the surface only, running down the slope, without ridge or eaves (these
+are added where the roof ends). Do not draw edges into anything that repeats.
+
 **Monsters face the viewer** (front or three-quarter view, like the enemy side of a
 classic first-person battle screen). See-through background. Feet or base on the
 bottom rows, centred. Use the whole canvas.

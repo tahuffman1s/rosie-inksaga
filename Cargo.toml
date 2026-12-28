@@ -1,6 +1,6 @@
 [package]
 name = "inksaga"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 description = "Inksaga: The Palimpsest Crown. A turn-based RPG for Rosie on eros"

@@ -1,6 +1,8 @@
 //! The game: it takes what the player does and paints a picture. It knows nothing of the
 //! device, so the panel, the simulator and the tests all drive the same thing.
 
+pub mod diorama;
+pub mod turn;
 mod fight;
 mod map;
 mod menu;
@@ -12,7 +14,9 @@ use crate::script::{Block, Stmt, Vars, Vm};
 use crate::state::{moon_phase, Save};
 use crate::world::{self, Ent, Map, PAGE_H, PAGE_W};
 use rosie_app::rosie_platform::Rect;
-use stage::{Act, Actor, Stage};
+use diorama::{Cam, Cell, Diorama, Light, Prop, Run, Shape, Stands, Trim};
+use turn::Way;
+use stage::{Act, Actor, On, Stage};
 use rosie_app::rosie_ui::canvas::Canvas;
 use rosie_app::rosie_ui::text::{Align, Text};
 use std::collections::VecDeque;
@@ -21,8 +25,6 @@ use std::rc::Rc;
 
 pub const W: i32 = 825;
 pub const H: i32 = 1200;
-/// A tile on the screen.
-pub const T: i32 = 48;
 pub const VIEW: Rect = Rect::new(4, 44, 816, 720);
 pub const PANEL: Rect = Rect::new(4, 770, 816, 424);
 
@@ -135,6 +137,11 @@ pub struct Game {
     guide: Rc<crate::guide::Guide>,
     /// What the guide said last, and what it was asked.
     lead: Option<(String, Option<Lead>)>,
+    /// Leave the landscape out of the picture: for the walker of the tests, who reads only
+    /// the panel (every page is drawn by a test of its own).
+    pub blind: bool,
+    /// What the diorama that is kept shows.
+    dio_key: String,
 }
 
 /// Where the main quest goes on.
@@ -212,6 +219,53 @@ impl Vars for Env<'_> {
             }
         }
     }
+}
+
+/// Where on their tile people stand (from its back), and how large they are.
+const FOOT: f32 = 0.8;
+const PERSON: f32 = 1.12;
+/// How high the wall of a house is (tiles).
+const WALL: f32 = 1.35;
+/// How far from its back the ridge of a roof is.
+const RIDGE: f32 = 0.42;
+
+/// The height of a roof `long` tiles deep, `t` (0..1) of the way from its back eave.
+fn roof(t: f32, long: f32) -> f32 {
+    let rise = (long * 0.45).clamp(0.6, 1.7);
+    let t = t.clamp(0.0, 1.0);
+    WALL + rise * if t < RIDGE { t / RIDGE } else { (1.0 - t) / (1.0 - RIDGE) }
+}
+
+/// Tiles whose picture stands upright, and how large it is.
+fn tall(ch: char) -> Option<f32> {
+    Some(match ch {
+        't' => 1.6,
+        '^' => 1.9,
+        '|' | 'l' | 'i' => 1.4,
+        'w' | 'a' | 'k' | 'h' => 1.15,
+        'y' | 'o' | 's' | 'b' | 'c' | 'm' | 'u' | 'x' | 'p' | 'j' | 'g' | 'f' | 'n' | 'z' | 'q' => 1.0,
+        _ => return None,
+    })
+}
+
+/// A sprite that was drawn with its ground: without it.
+fn cut_out(s: &Rc<Sprite>, ground: &Rc<Sprite>) -> Rc<Sprite> {
+    if s.px.contains(&gfx::CLEAR) || s.px.len() != ground.px.len() {
+        return s.clone();
+    }
+    // From the edges inwards, as far as it is as light as the ground is.
+    let low = ground.px.iter().copied().filter(|p| *p != gfx::CLEAR).min().unwrap_or(0).max(8);
+    let (w, h) = (s.w, s.h);
+    let mut px = s.px.clone();
+    let mut todo: Vec<(i32, i32)> = (0..w).map(|x| (x, 0)).chain((0..h).flat_map(|y| [(0, y), (w - 1, y)])).collect();
+    while let Some((x, y)) = todo.pop() {
+        if x < 0 || y < 0 || x >= w || y >= h || px[(y * w + x) as usize] == gfx::CLEAR || px[(y * w + x) as usize] < low {
+            continue;
+        }
+        px[(y * w + x) as usize] = gfx::CLEAR;
+        todo.extend([(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]);
+    }
+    Rc::new(Sprite { w, h, px })
 }
 
 /// How many games can be kept.
@@ -337,6 +391,8 @@ impl Game {
             facing: std::collections::HashMap::new(),
             guide: Rc::default(),
             lead: None,
+            blind: false,
+            dio_key: String::new(),
         };
         g.guide = Rc::new(crate::guide::Guide::new(&g.db));
         g.slot = g.last_slot().unwrap_or(0);
@@ -618,6 +674,28 @@ impl Game {
         if self.vm.is_some() {
             self.step_script();
         }
+    }
+    /// How large a map is (tiles).
+    pub fn debug_size(&mut self, map: &str) -> (i32, i32) {
+        self.load_map(map);
+        (self.map.w, self.map.h)
+    }
+    /// Look at the page of a map that a place is on; no script runs.
+    pub fn debug_look(&mut self, map: &str, x: i32, y: i32) {
+        if self.map.id != map {
+            self.load_map(map);
+        }
+        (self.save.x, self.save.y) = (x, y);
+        self.page = (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H));
+        self.mode = Mode::Field;
+        self.slides.clear();
+        self.paint();
+    }
+    /// Whether the landscape in the picture is more than one flat tone.
+    pub fn debug_view(&self) -> bool {
+        let mut n = [0usize; 256];
+        self.stage.dio.px.iter().for_each(|p| n[*p as usize] += 1);
+        n.iter().filter(|n| **n > 0).count() > 3
     }
     pub fn debug_fight(&mut self, mons: &[String]) {
         self.start_fight(mons, false, true, false);
@@ -1411,8 +1489,10 @@ impl Game {
     fn rub(&mut self, stroke: &[(i32, i32)]) {
         let (x0, x1) = (stroke.iter().map(|p| p.0).min().unwrap_or(0), stroke.iter().map(|p| p.0).max().unwrap_or(0));
         let (y0, y1) = (stroke.iter().map(|p| p.1).min().unwrap_or(0), stroke.iter().map(|p| p.1).max().unwrap_or(0));
-        let tile = |px: i32, py: i32| (self.page.0 * PAGE_W + (px - VIEW.x).div_euclid(T), self.page.1 * PAGE_H + (py - VIEW.y).div_euclid(T));
-        let (a, b) = (tile(x0, y0), tile(x1, y1));
+        // Every tile the scribble went over.
+        let over: Vec<(i32, i32)> = stroke.iter().filter_map(|p| self.tile_at(p.0, p.1)).collect();
+        let (a, b) = ((over.iter().map(|t| t.0).min().unwrap_or(-9), over.iter().map(|t| t.1).min().unwrap_or(-9)), (over.iter().map(|t| t.0).max().unwrap_or(-9), over.iter().map(|t| t.1).max().unwrap_or(-9)));
+        let _ = (x0, x1, y0, y1);
         let found: Vec<Ent> = self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Rub { .. }) && self.ent_live(e) && e.x >= a.0 - 1 && e.x <= b.0 + 1 && e.y >= a.1 - 1 && e.y <= b.1 + 1).cloned().collect();
         self.touch(Dirty::Some);
         let mut any = false;
@@ -1679,9 +1759,9 @@ impl Game {
                         self.touch(Dirty::Screen);
                     }
                     _ if VIEW.contains(x, y) => {
-                        let tx = self.page.0 * PAGE_W + (x - VIEW.x) / T;
-                        let ty = self.page.1 * PAGE_H + (y - VIEW.y) / T;
-                        self.walk_to(tx, ty);
+                        if let Some((tx, ty)) = self.tile_at(x, y) {
+                            self.walk_to(tx, ty);
+                        }
                     }
                     _ => {}
                 }
@@ -1747,7 +1827,7 @@ impl Game {
         let icon = icon.and_then(|i| self.sprites.get(i).cloned());
         let (x, y) = gfx::button(&mut self.canvas, &mut self.text, r, icon.as_deref(), label, on, dim);
         if let Some(spr) = icon.filter(|_| on) {
-            self.stage.cast.push(Actor { spr, blink: None, talk: None, x, y, scale: 2, how: Blit::default(), act: Act::Bob { phase: 0, every: 550 }, within: r });
+            self.stage.cast.push(Actor::new(spr, x, y, 2, Act::Bob { phase: 0, every: 550 }, r));
         }
         if !dim {
             self.hits.push((r, id));
@@ -1767,7 +1847,7 @@ impl Game {
     pub(crate) fn act(&mut self, name: &str, x: i32, y: i32, scale: i32, how: Blit, act: Act, within: Rect) -> bool {
         let Some(spr) = self.sprites.get(name).cloned() else { return false };
         let (blink, talk) = if matches!(act, Act::Face { .. }) { (self.sprites.get(&format!("{name}.blink")).cloned(), self.sprites.get(&format!("{name}.talk")).cloned()) } else { (None, None) };
-        self.stage.cast.push(Actor { spr, blink, talk, x, y, scale, how, act, within });
+        self.stage.cast.push(Actor { blink, talk, how, ..Actor::new(spr, x, y, scale, act, within) });
         true
     }
 
@@ -1796,7 +1876,7 @@ impl Game {
         draw(self);
         let spr = self.grab(r, Some(&was));
         self.canvas.pixels = was;
-        self.stage.cast.push(Actor { spr, blink: None, talk: None, x: r.x, y: r.y, scale: 1, how: Blit::default(), act, within: rect(0, 0, W, H) });
+        self.stage.cast.push(Actor::new(spr, r.x, r.y, 1, act, rect(0, 0, W, H)));
     }
 
     /// A part of the picture as a sprite.
@@ -1833,7 +1913,7 @@ impl Game {
         let spr = self.grab(r, None);
         gfx::bar(&mut self.canvas, r, 0, 1, grey);
         let empty = self.grab(r, None);
-        self.stage.cast.push(Actor { spr, blink: Some(empty), talk: None, x: r.x, y: r.y, scale: 1, how: Blit::default(), act: Act::Bar { from, to, since }, within: r });
+        self.stage.cast.push(Actor { blink: Some(empty), ..Actor::new(spr, r.x, r.y, 1, Act::Bar { from, to, since }, r) });
     }
 
     /// The finger came down here (or, `None`, it slid away): the button under it goes in.
@@ -1957,14 +2037,320 @@ impl Game {
         self.sprites.get(name).cloned()
     }
 
-    /// The first tile of the page, and how far the company sees.
-    fn sight(&self) -> (i32, i32, i32) {
-        let r = match self.map.dark {
-            0 => 99,
-            1 => 5,
-            _ => 3,
+    fn sprite_of(&self, name: &str) -> Option<Rc<Sprite>> {
+        self.sprites.get(name).cloned()
+    }
+
+    /// Inside: rooms and caves, whose near walls are cut low so that one sees in.
+    fn indoors(&self) -> bool {
+        self.map.kind != "world" && (self.map.theme != "keep" || matches!(self.map.kind.as_str(), "interior" | "dungeon")) && !matches!(self.map.theme.as_str(), "village" | "city" | "port" | "sylvar" | "marsh" | "snow" | "pale" | "desert_city" | "forest" | "dunes" | "coastfield")
+    }
+
+    /// The tile at a place; outside, the land goes on past the edge of the map.
+    fn tile_beyond(&self, x: i32, y: i32) -> char {
+        if self.map.inside(x, y) || self.indoors() {
+            return self.map.tile(x, y);
+        }
+        match self.map.tile(x.clamp(0, self.map.w - 1), y.clamp(0, self.map.h - 1)) {
+            // Not half a house, a door or a sign, over and over.
+            c @ ('t' | 'y' | '~' | '-' | '^' | '.' | ',' | '"' | '_' | '%' | '*') => c,
+            ':' if x < 0 || x >= self.map.w => ':',
+            _ => '.',
+        }
+    }
+
+    /// Which way a tile faces: furniture away from its wall, stairs to where one steps
+    /// off, boards across the way one walks; and what has no front, any way.
+    fn way(&self, ch: char, x: i32, y: i32) -> Way {
+        let at = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy);
+        let wall = |c: char| matches!(c, '#' | 'v' | '^' | ' ' | '+');
+        let run = |dx: i32, dy: i32| (1..12).take_while(|k| at(dx * k, dy * k) == ch).count();
+        let (across, along) = (run(1, 0) + run(-1, 0), run(0, 1) + run(0, -1));
+        match ch {
+            '=' | ':' | '_' => {
+                let Some(grain) = self.tile_sprite(ch, x, y).and_then(|s| turn::grain(&s)) else { return Way::South };
+                // A floor lies as it is laid, but for a passage.
+                if across == along || (ch == '_' && across.min(along) > 1) {
+                    Way::South
+                } else if (along > across) == grain {
+                    Way::South
+                } else {
+                    Way::West
+                }
+            }
+            '~' | '-' if across < 2 && along > 2 => Way::West,
+            '~' | '-' => Way::South,
+            '<' | '>' | 'd' => {
+                let open = |c: char| crate::db::walkable(c);
+                match () {
+                    _ if open(at(0, 1)) => Way::South,
+                    _ if open(at(0, -1)) => Way::North,
+                    _ if open(at(-1, 0)) => Way::West,
+                    _ if open(at(1, 0)) => Way::East,
+                    _ => Way::South,
+                }
+            }
+            'k' | 'c' | 'h' | 'a' | 'x' | 'b' | 's' | 'g' | 'i' | 'n' | 'm' => {
+                let (n, w, e, s) = (wall(at(0, -1)), wall(at(-1, 0)), wall(at(1, 0)), wall(at(0, 1)));
+                let column = along > 0 && across == 0;
+                match () {
+                    _ if n && !(column && (w || e)) => Way::South,
+                    _ if w => Way::East,
+                    _ if e => Way::West,
+                    // Two rows of shelves turn to the passage between them.
+                    _ if column && ch != 'm' => {
+                        if crate::db::walkable(at(1, 0)) { Way::East } else { Way::West }
+                    }
+                    _ if s && !matches!(ch, 's' | 'i' | 'g') => Way::North,
+                    _ => Way::South,
+                }
+            }
+            '.' | ',' | '"' | '*' | '%' => match self.tile_sprite(ch, x, y).and_then(|s| turn::grain(&s)) {
+                Some(_) => Way::South,
+                None => turn::WAYS[(hash(x * 3 + 1, y * 5) % 4) as usize],
+            },
+            't' | 'y' | 'o' | '^' | 'z' => turn::WAYS[(hash(x * 3 + 1, y * 5) % 4) as usize],
+            _ => Way::South,
+        }
+    }
+
+    /// The sprite of a tile, turned the way it faces.
+    fn turned(&self, ch: char, x: i32, y: i32) -> Option<Rc<Sprite>> {
+        let s = self.tile_sprite(ch, x, y)?;
+        Some(match self.way(ch, x, y) {
+            Way::South => s,
+            way => Rc::new(turn::turned(&s, ch, way)),
+        })
+    }
+
+    /// Trees and rocks do not grow in rows: how far from its place, and how much larger.
+    fn grown(&self, ch: char, x: i32, y: i32) -> ((f32, f32), f32) {
+        if !matches!(ch, 't' | '^' | 'y' | 'o') {
+            return ((0.0, 0.0), 1.0);
+        }
+        let r = |k: i32| (hash(x * 13 + k * 7, y * 11 + k * 3) % 100) as f32 / 100.0;
+        let much = if ch == 't' || ch == '^' { 1.0 } else { 0.4 };
+        // One in front of a path is low, or it would hide who walks there.
+        if crate::db::walkable(self.tile_beyond(x, y - 1)) && self.map.kind != "world" && ch != 'y' && ch != 'o' {
+            return (((r(1) - 0.5) * 0.3, 0.06), 0.74 + r(3) * 0.08);
+        }
+        (((r(1) - 0.5) * 0.44 * much, -r(2) * 0.4 * much), 1.0 + (r(3) - 0.4) * 0.34 * much)
+    }
+
+    /// A piece of furniture as a box; `None`: it is no box.
+    fn prop(&self, ch: char, x: i32, y: i32) -> Option<Prop> {
+        let (deep, high) = match ch {
+            'k' | 'h' => (0.5, 1.12),
+            'c' => (0.6, 0.62),
+            'a' => (0.6, 0.72),
+            'x' => (0.75, 0.72),
+            'b' => (1.0, 0.36),
+            _ => return None,
         };
-        (self.page.0 * PAGE_W, self.page.1 * PAGE_H, r)
+        let s = self.tile_sprite(ch, x, y).filter(|s| turn::boxy(s))?;
+        let way = self.way(ch, x, y);
+        let plain = |p: u8| Rc::new(Sprite { w: 16, h: 16, px: (0..256).map(|i| if i % 16 == 0 || i % 16 == 15 || i / 16 == 0 || i / 16 == 15 { p.saturating_sub(4) } else { p }).collect() });
+        let same = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy) == ch;
+        // Across and deep; its back to the wall.
+        let (mut x0, mut x1, mut v0, mut v1) = match way {
+            Way::South => (0.0, 1.0, 0.0, deep),
+            Way::North => (0.0, 1.0, 1.0 - deep, 1.0),
+            Way::East => (0.0, deep, 0.0, 1.0),
+            Way::West => (1.0 - deep, 1.0, 0.0, 1.0),
+        };
+        let (front, side, top) = match ch {
+            // Seen from above; its head at the wall.
+            'b' => {
+                let blanket = plain(turn::common(&s));
+                let bed = Rc::new(turn::crop(&turn::turned(&s, 'b', way), 0));
+                (x0, x1, v0, v1) = (0.06, 0.94, 0.02, 0.96);
+                (blanket.clone(), blanket, bed)
+            }
+            'c' => {
+                // One counter goes round the corner.
+                (x0, x1, v0, v1) = (0.2, 0.8, 0.2, 0.8);
+                if same(-1, 0) || (matches!(way, Way::South | Way::North) && !same(0, 1) && !same(0, -1)) {
+                    x0 = 0.0;
+                }
+                if same(1, 0) || (matches!(way, Way::South | Way::North) && !same(0, 1) && !same(0, -1)) {
+                    x1 = 1.0;
+                }
+                if same(0, -1) {
+                    v0 = 0.0;
+                }
+                if same(0, 1) {
+                    v1 = 1.0;
+                }
+                let front = Rc::new(turn::crop(&s, 5));
+                let mut top = Sprite { w: 16, h: 16, px: vec![14; 256] };
+                for i in 0..16 {
+                    for (on, o) in [(!same(0, -1), i), (!same(0, 1), 240 + i), (!same(-1, 0), i * 16), (!same(1, 0), i * 16 + 15)] {
+                        if on {
+                            top.px[o] = 1;
+                        }
+                    }
+                }
+                (front.clone(), front, Rc::new(top))
+            }
+            'x' => {
+                (x0, x1, v0, v1) = (0.1, 0.9, 0.15, 0.15 + deep);
+                let front = Rc::new(turn::crop(&s, 0));
+                (front.clone(), front.clone(), plain(turn::common(&front)))
+            }
+            _ => {
+                let front = Rc::new(turn::crop(&s, 0));
+                (front.clone(), Rc::new(turn::side(&front)), plain(turn::common(&front).max(6)))
+            }
+        };
+        Some(Prop { x0, x1, v0, v1, high, way, front, side, top })
+    }
+
+    /// How a tile of the map stands in the diorama; what moves is not in it.
+    fn cell(&self, x: i32, y: i32) -> Cell {
+        let ch = self.tile_beyond(x, y);
+        let blank = || Rc::new(Sprite { w: 16, h: 16, px: vec![0; 256] });
+        let ground = self.turned('.', x, y).unwrap_or_else(blank);
+        let own = |ch: char| self.turned(ch, x, y).unwrap_or_else(|| ground.clone());
+        let flat = |top: Rc<Sprite>, h: f32| Cell::of(Shape::Flat { under: top.px.contains(&gfx::CLEAR).then(|| ground.clone()), top, h });
+        let at = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy);
+        let (north, south) = (at(0, -1), at(0, 1));
+        let inside = self.indoors();
+        let wall = |c: char| matches!(c, '#' | 'v' | '^' | ' ');
+        // The front of a wall, and the top of it.
+        let theme = self.db.themes.get(&self.map.theme).or_else(|| self.db.themes.get("common"));
+        let names = |c: char| theme.and_then(|t| t.tiles.get(&c)).or_else(|| self.db.themes.get("common").and_then(|t| t.tiles.get(&c)));
+        let face = |c: char| names(c).and_then(|n| n.get((hash(x, y) % n.len().max(1) as u32) as usize)).and_then(|n| self.sprite_of(n)).unwrap_or_else(blank);
+        let cap = || names('#').and_then(|n| self.sprite_of(&format!("{}.top", n.first()?))).unwrap_or_else(blank);
+        // A roof as it lies on the slope: without its edges, which are where it ends.
+        let slope = || {
+            let n = names('r').and_then(|n| n.first());
+            n.and_then(|n| self.sprite_of(&format!("{n}.slope")).or_else(|| self.sprite_of(&format!("{n}.top"))).or_else(|| self.sprite_of(n))).unwrap_or_else(blank)
+        };
+        let block = |h: f32, top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32| Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim: Trim::default() });
+        let flat_roofs = self.map.theme == "desert_city";
+        // One row of a roof, `up` rows from its back.
+        let roofed = |top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32, up: i32, long: f32| {
+            let deep = face_at as f32 / 16.0;
+            let covers = |dx: i32| matches!((ch, at(dx, 0)), ('r', 'r')) || (ch != 'r' && at(dx, -1) == 'r');
+            let mut trim = Trim { left: !covers(-1), right: !covers(1), back: flat_roofs && up == 0, front: up as f32 + deep >= long - 0.01 };
+            if flat_roofs {
+                trim.front = trim.front || (ch == 'r' && !matches!(south, 'r' | '#' | 'v' | '+' | 'd'));
+                let h = WALL + 0.12;
+                return Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim });
+            }
+            let high = |t: f32| roof(t / long, long);
+            let peak = (RIDGE * long - up as f32) / deep;
+            let ridge = if peak > 0.02 && peak < 0.98 { (peak, high(RIDGE * long)) } else { (0.0, 0.0) };
+            Cell::of(Shape::Block { back: high(up as f32), ridge, front: high(up as f32 + deep), top, face, face_at, ground: ground.clone(), trim })
+        };
+        let above = || (1..12).take_while(|k| at(0, -k) == 'r').count() as i32;
+        match ch {
+            ' ' => Cell::of(Shape::Void),
+            // Deep in the wall there is nothing to see.
+            '#' | 'v' | '^' if inside && (-1..=1).all(|dy| (-1..=1).all(|dx| wall(at(dx, dy)) || at(dx, dy) == '+')) => Cell::of(Shape::Void),
+            // Inside, a wall that has the room behind it is cut down to its foot.
+            '#' | 'v' | '^' if inside || (self.map.kind == "dungeon" && ch != '^') => {
+                // The next ones behind it (nearer to us) step up to their full height.
+                let deep = (1..4).take_while(|k| wall(at(0, -k))).count();
+                let h = [if inside { 0.2 } else { 0.35 }, 0.62, 1.15, 1.15][deep];
+                block(h, cap(), face(if ch == '^' { '#' } else { ch }), 16)
+            }
+            // The walls of a city, and trees that stand like a wall.
+            '^' if self.map.kind != "world" && matches!(self.map.theme.as_str(), "city" | "sylvar" | "desert_city") => {
+                let h = if crate::db::walkable(north) { 0.6 } else { 1.7 };
+                let mut c = block(h, if self.map.theme == "city" { cap() } else { slope() }, face(if flat_roofs { '#' } else { '^' }), 16);
+                if let (Shape::Block { trim, .. }, true) = (&mut c.shape, flat_roofs) {
+                    let ends = |dx: i32, dy: i32| !matches!(at(dx, dy), '^' | '#' | 'r' | 'v');
+                    *trim = Trim { left: ends(-1, 0), right: ends(1, 0), back: ends(0, -1), front: ends(0, 1) };
+                }
+                c
+            }
+            // A door in a wall at our left or right is seen from its edge; one in the wall
+            // before us is where that wall has a gap.
+            '+' if wall(north) && wall(south) && !matches!(north, 'r') => {
+                let run = Run { spr: face('+'), from: 0, to: 16, thick: 0.2 };
+                Cell { run: Some(run), ..flat(ground.clone(), 0.0) }
+            }
+            '+' if inside && crate::db::walkable(north) => flat(ground.clone(), 0.0),
+            '+' | 'd' if inside && !wall(south) && !crate::db::walkable(north) => block(1.15, cap(), face(ch), 5),
+            'r' => {
+                let (up, down) = (above(), (1..12).take_while(|k| at(0, *k) == 'r').count() as i32);
+                let walled = matches!(at(0, down + 1), '#' | 'v' | '+' | 'd');
+                let long = (up + down + 1) as f32 + if walled { 5.0 / 16.0 } else { 0.0 };
+                let mut c = roofed(slope(), face('#'), 16, up, long);
+                if flat_roofs {
+                    // A dome in the middle of it.
+                    let side = |d: i32| (1..12).take_while(|k| at(d * k, 0) == 'r').count() as i32;
+                    let (l, w) = (side(-1), side(-1) + side(1) + 1);
+                    if up == (up + down) / 2 && l == w / 2 && w >= 3 {
+                        let size = (w.min(up + down + 2) as f32 * 0.6).clamp(1.2, 2.2);
+                        c.stands = self.sprite_of("tile.desert_city.dome").map(|spr| Stands { spr, size, at: (if w % 2 == 0 { -0.5 } else { 0.0 }, 0.0), up: WALL + 0.12 });
+                    }
+                }
+                c
+            }
+            // The front of a house stands back a little, so that one can stand at the door.
+            '#' | 'v' | '+' | 'd' if matches!(north, 'r' | '#' | 'v') => match above() {
+                0 => block(WALL, cap(), face(ch), 5),
+                up => roofed(slope(), face(ch), 5, up, up as f32 + 5.0 / 16.0),
+            },
+            '#' | 'v' => block(WALL, cap(), face(ch), 16),
+            // A cave in the foot of a mountain.
+            'd' if north == '^' => Cell { stands: Some(Stands { spr: face('d'), size: 1.25, at: (0.0, 0.0), up: 0.0 }), ..flat(ground.clone(), 0.0) },
+            '~' => flat(own(ch), -0.22),
+            '-' => flat(own(ch), -0.08),
+            'f' if !matches!(self.map.theme.as_str(), "forest") && self.map.kind != "world" => {
+                let spr = self.tile_sprite('f', x, y).unwrap_or_else(blank);
+                let to = |dx: i32, dy: i32| at(dx, dy) == 'f';
+                let (n, s, w, e) = (to(0, -1), to(0, 1), to(-1, 0), to(1, 0));
+                let mut c = flat(ground.clone(), 0.0);
+                if n || s {
+                    // It stands where the rest of the fence does, 14/16 from the back.
+                    c.run = Some(Run { spr: spr.clone(), from: if n { 0 } else { 13 }, to: if s { 16 } else { 14 }, thick: 0.15 });
+                }
+                if w || e || !(n || s) {
+                    // Only the half that goes on.
+                    let half = (n || s) && w != e;
+                    let part = if half { Rc::new(Sprite { w: 16, h: 16, px: spr.px.iter().enumerate().map(|(i, p)| if (i % 16 < 7 && e) || (i % 16 > 8 && w) { gfx::CLEAR } else { *p }).collect() }) } else { spr };
+                    c.stands = Some(Stands { spr: part, size: 1.0, at: (0.0, 0.0), up: 0.0 });
+                }
+                c
+            }
+            _ => match tall(ch) {
+                None => flat(own(ch), 0.0),
+                Some(size) => {
+                    if let Some(p) = self.prop(ch, x, y) {
+                        return Cell { prop: Some(p), ..flat(ground.clone(), 0.0) };
+                    }
+                    let moves = self.tile_act(ch, x, y).is_some() && self.on_page(x, y);
+                    let size = if self.map.kind == "world" { size * if ch == '^' { 1.15 } else { 0.9 } } else { size };
+                    let (off, more) = self.grown(ch, x, y);
+                    let stands = (!moves).then(|| Stands { spr: cut_out(&own(ch), &ground), size: size * more, at: off, up: 0.0 });
+                    Cell { stands, ..flat(ground.clone(), 0.0) }
+                }
+            },
+        }
+    }
+
+    fn on_page(&self, x: i32, y: i32) -> bool {
+        (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H)) == self.page
+    }
+
+    /// What gives light where it is dark: the lamp of the party, and lamps and hearths.
+    fn lights(&self) -> Vec<Light> {
+        if self.map.dark == 0 {
+            return Vec::new();
+        }
+        let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
+        let mut v = vec![Light { u: (self.save.x - ox) as f32 + 0.5, v: (self.save.y - oy) as f32 + 0.6, r: if self.map.dark == 1 { 7.0 } else { 4.5 } }];
+        for y in -3..PAGE_H {
+            for x in -2..PAGE_W + 2 {
+                if matches!(self.map.tile(ox + x, oy + y), 'l' | 'h') {
+                    v.push(Light { u: x as f32 + 0.5, v: y as f32 + 0.8, r: 2.6 });
+                }
+            }
+        }
+        v
     }
 
     /// The ground and all that stands on it for good; and those who move, on the stage.
@@ -1976,44 +2362,44 @@ impl Game {
             gfx::rule(&mut self.canvas, 150, 660, W - 300);
             return;
         }
-        if self.blackout {
+        if self.blackout || self.blind {
             self.canvas.fill_rect(VIEW, 0);
             return;
         }
-        let (ox, oy, sight) = self.sight();
-        let ground = self.tile_sprite('.', 0, 0);
-        let me = (self.save.x, self.save.y);
-        for ty in 0..PAGE_H {
-            for tx in 0..PAGE_W {
-                let (mx, my) = (ox + tx, oy + ty);
-                let (px, py) = (VIEW.x + tx * T, VIEW.y + ty * T);
-                let ch = self.map.tile(mx, my);
-                let far = (mx - me.0).pow(2) + (my - me.1).pow(2) > sight * sight;
-                if ch == ' ' || far {
-                    self.canvas.fill_rect(rect(px, py, T, T), 0);
-                    continue;
-                }
-                match self.tile_sprite(ch, mx, my) {
-                    Some(s) => {
-                        if s.px.contains(&gfx::CLEAR) {
-                            match self.tile_sprite('.', mx, my).or(ground.clone()) {
-                                Some(g) => gfx::blit(&mut self.canvas, &g, px, py, 3, Blit::default()),
-                                None => self.canvas.fill_rect(rect(px, py, T, T), 238),
-                            }
-                        }
-                        // What moves is left to the stage.
-                        if self.tile_act(ch, mx, my).is_none() {
-                            gfx::blit(&mut self.canvas, &s, px, py, 3, Blit::default());
-                        }
-                    }
-                    None => fallback_tile(&mut self.canvas, ch, px, py),
-                }
-            }
+        self.look();
+        let dio = self.stage.dio.clone();
+        for y in 0..diorama::VH {
+            let (from, to) = ((y * diorama::VW) as usize, ((VIEW.y + y) * W + VIEW.x) as usize);
+            self.canvas.pixels[to..to + diorama::VW as usize].copy_from_slice(&dio.px[from..from + diorama::VW as usize]);
         }
         if self.map.verso {
             self.canvas.invert_rect(VIEW);
         }
         self.cast_view();
+    }
+
+    /// Have the diorama of where the party is: made when the page, the map or (in the
+    /// dark) the place of the lamp is another.
+    fn look(&mut self) {
+        let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
+        let key = format!("{} {:?} {:?} {}", self.map.id, self.page, lamp, self.save.tiles.len());
+        if key == self.dio_key {
+            return;
+        }
+        let fog = if self.indoors() || self.map.dark > 0 { 0 } else { 255 };
+        let d = Diorama::render(self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.lights(), fog, |x, y| self.cell(x, y));
+        self.stage.dio = Rc::new(d);
+        self.dio_key = key;
+    }
+
+    /// A small room is seen from nearer.
+    fn camera(&self) -> Cam {
+        if self.map.kind != "interior" || self.map.w > PAGE_W || self.map.h > PAGE_H {
+            return Cam::default();
+        }
+        let room: Vec<(i32, i32)> = (0..self.map.h).flat_map(|y| (0..self.map.w).map(move |x| (x, y))).filter(|(x, y)| !matches!(self.map.tile(*x, *y), '#' | 'v' | '^' | ' ')).collect();
+        let (Some(x0), Some(x1), Some(y0), Some(y1)) = (room.iter().map(|p| p.0).min(), room.iter().map(|p| p.0).max(), room.iter().map(|p| p.1).min(), room.iter().map(|p| p.1).max()) else { return Cam::default() };
+        Cam::on(x0, y0, x1, y1)
     }
 
     /// How a tile of this kind moves, if it does.
@@ -2030,80 +2416,133 @@ impl Game {
         })
     }
 
+    /// Put a picture upright on the page: `at` tiles from its corner, `size` tiles large.
+    fn stand(&mut self, spr: Rc<Sprite>, at: (f32, f32), size: f32, how: Blit, act: Act, ghost: bool) {
+        let (u, v) = at;
+        let r = self.stage.dio.cam.standing(u, v, size);
+        let on = On::Upright { size: (r.w as i32, r.h as i32), depth: diorama::depth_at(v) + 1, ghost, shadow: true };
+        // Where one walks from, as a place on the screen too.
+        let act = match act {
+            Act::Person { phase, from, since, takes } => {
+                let f = self.stage.dio.cam.standing(from.0 as f32 + 0.5, from.1 as f32 + FOOT, size);
+                Act::Person { phase, from: (f.x + VIEW.x + (f.w as i32 - r.w as i32) / 2, f.bottom() - r.h as i32 + VIEW.y), since, takes }
+            }
+            a => a,
+        };
+        self.stage.cast.push(Actor { how, on, ..Actor::new(spr, r.x + VIEW.x, r.y + VIEW.y, 3, act, VIEW) });
+    }
+
     /// Bring on all that moves on the page: water, grass, fires, people, the leader.
     fn cast_view(&mut self) {
-        if self.map.w == 0 || self.blackout {
+        if self.map.w == 0 || self.blackout || self.blind {
             return;
         }
-        let (ox, oy, sight) = self.sight();
+        let begun = self.stage.cast.len();
+        let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
         let me = (self.save.x, self.save.y);
         let invert = self.map.verso;
-        let plain = Blit { invert, ..Default::default() };
-        let seen = |x: i32, y: i32| (x - me.0).pow(2) + (y - me.1).pow(2) <= sight * sight;
+        let lights = self.lights();
+        let bright = |x: i32, y: i32| diorama::lit(&lights, (x - ox) as f32 + 0.5, (y - oy) as f32 + 0.7);
+        let dim = |x: i32, y: i32| ((1.0 - bright(x, y)) * 255.0) as u8;
+        let plain = |x: i32, y: i32| Blit { invert, dim: dim(x, y), ..Default::default() };
         for my in oy..oy + PAGE_H {
             for mx in ox..ox + PAGE_W {
                 let ch = self.map.tile(mx, my);
-                let Some(act) = self.tile_act(ch, mx, my).filter(|_| seen(mx, my)) else { continue };
-                if let Some(spr) = self.tile_sprite(ch, mx, my) {
-                    self.stage.cast.push(Actor { spr, blink: None, talk: None, x: VIEW.x + (mx - ox) * T, y: VIEW.y + (my - oy) * T, scale: 3, how: plain, act, within: VIEW });
+                let Some(act) = self.tile_act(ch, mx, my).filter(|_| bright(mx, my) > 0.05) else { continue };
+                let (Some(spr), Some(ground)) = (self.turned(ch, mx, my), self.turned('.', mx, my)) else { continue };
+                if let Some(p) = self.prop(ch, mx, my) {
+                    // The fire in a hearth, if one sees into it.
+                    if p.way == Way::South {
+                        let cam = self.stage.dio.cam;
+                        let (u, v) = ((mx - ox) as f32, (my - oy) as f32 + p.v1);
+                        let (l, foot, _) = cam.project(u + p.x0, v, 0.0);
+                        let (r, top, _) = cam.project(u + p.x1, v, p.high);
+                        let (l, r, top, foot) = (l.round() as i32, r.round() as i32, top.round() as i32, foot.round() as i32);
+                        let on = On::Upright { size: (r - l, foot - top), depth: diorama::depth_at(v) + 1, ghost: false, shadow: false };
+                        self.stage.cast.push(Actor { how: plain(mx, my), on, ..Actor::new(p.front, l + VIEW.x, top + VIEW.y, 3, act, VIEW) });
+                    }
+                    continue;
+                }
+                if let Some(size) = tall(ch) {
+                    let size = if self.map.kind == "world" { size * 0.9 } else { size };
+                    let (off, more) = self.grown(ch, mx, my);
+                    self.stand(cut_out(&spr, &ground), ((mx - ox) as f32 + 0.5 + off.0, (my - oy) as f32 + 0.86 + off.1), size * more, plain(mx, my), act, false);
+                } else if let Some(area) = self.stage.dio.area.get(&diorama::id(mx, my)).copied() {
+                    let how = Blit { invert, ..Default::default() };
+                    self.stage.cast.push(Actor { blink: Some(ground), how, on: On::Ground(diorama::id(mx, my)), ..Actor::new(spr, 0, 0, 3, act, area.intersect(&VIEW)) });
                 }
             }
         }
-        let at = |x: i32, y: i32| (VIEW.x + (x - ox) * T, VIEW.y + (y - oy) * T);
+        let at = |x: i32, y: i32| ((x - ox) as f32 + 0.5, (y - oy) as f32 + FOOT);
         let now = self.now_ms;
         self.slides.retain(|_, (_, since, takes)| now < *since + *takes);
         for i in 0..self.map.ents.len() {
             let e = self.map.ents[i].clone();
-            if e.x < ox || e.x >= ox + PAGE_W || e.y < oy || e.y >= oy + PAGE_H || !seen(e.x, e.y) || !self.ent_live(&e) {
+            if !self.on_page(e.x, e.y) || bright(e.x, e.y) <= 0.05 || !self.ent_live(&e) {
                 continue;
             }
-            let (px, py) = at(e.x, e.y);
             let phase = hash(e.x * 7 + i as i32, e.y) as u64 % 4000;
+            let how = plain(e.x, e.y);
+            let still = |g: &mut Game, name: &str, size: f32| {
+                if let Some(spr) = g.sprite_of(name) {
+                    g.stand(spr, at(e.x, e.y), size, how, Act::Still, false);
+                }
+            };
             match &e.kind {
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
-                    let act = Act::Person { phase, from: at(from.0, from.1), since, takes };
+                    let act = Act::Person { phase, from: (from.0 - ox, from.1 - oy), since, takes };
                     let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
-                    let how = Blit { pale, invert, mirror, ..Default::default() };
-                    if !self.act(&format!("{spr}.{side}"), px, py, 3, how, act, VIEW) && !self.act(&format!("{spr}.d"), px, py, 3, Blit { mirror: false, ..how }, act, VIEW) {
-                        self.act("char.villager_m.d", px, py, 3, plain, act, VIEW);
+                    let turned = self.sprite_of(&format!("{spr}.{side}"));
+                    let mirror = mirror && turned.is_some();
+                    if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
+                        self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
                     }
                 }
                 EntKind::Chest { .. } => {
                     let open = self.save.var(&self.flag_of(&e, 'c')) != 0;
-                    self.act(if open { "tile.chest.open" } else { "tile.chest" }, px, py, 3, plain, Act::Still, VIEW);
+                    still(self, if open { "tile.chest.open" } else { "tile.chest" }, 0.95);
                 }
                 EntKind::Sign(_) => {
-                    if let Some(spr) = self.tile_sprite('s', e.x, e.y) {
-                        self.stage.cast.push(Actor { spr, blink: None, talk: None, x: px, y: py, scale: 3, how: plain, act: Act::Still, within: VIEW });
+                    if let Some(spr) = self.turned('s', e.x, e.y) {
+                        self.stand(spr, at(e.x, e.y), 1.0, how, Act::Still, false);
                     }
                 }
                 EntKind::Thin { .. } => {
-                    self.act("tile.thin", px, py, 3, plain, Act::Shimmer { phase }, VIEW);
+                    if let Some(spr) = self.sprite_of("tile.thin") {
+                        self.stand(spr, at(e.x, e.y), 1.0, how, Act::Shimmer { phase }, false);
+                    }
                 }
                 EntKind::Rub { .. } => {
                     let found = self.save.var(&self.flag_of(&e, 'r')) != 0;
-                    self.act(if found { "tile.rub" } else { "tile.rub.faint" }, px, py, 3, plain, Act::Still, VIEW);
+                    still(self, if found { "tile.rub" } else { "tile.rub.faint" }, 1.0);
+                    if let Some(On::Upright { shadow, .. }) = self.stage.cast.last_mut().map(|a| &mut a.on) {
+                        *shadow = false;
+                    }
                 }
                 EntKind::Warp { .. } if self.map.kind == "world" => {
-                    self.act(&format!("tile.w.{}", map::place_icon(e.sym)), px, py, 3, plain, Act::Still, VIEW);
+                    still(self, &format!("tile.w.{}", map::place_icon(e.sym)), 1.5);
                 }
                 _ => {}
             }
         }
         // The leader.
-        let (px, py) = at(me.0, me.1);
         let lead = self.save.party.first().cloned().unwrap_or_else(|| "wren".into());
         let on_water = self.map.tile(me.0, me.1) == '~';
         let base = if on_water { "char.ship".to_string() } else { self.db.heroes.get(&lead).map_or("char.wren".into(), |h| h.sprite.clone()) };
         let (suffix, mirror) = side_of(self.save.dir);
         let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
-        let act = Act::Person { phase: self.save.steps as u64, from: at(from.0, from.1), since, takes };
-        if !self.act(&format!("{base}.{suffix}"), px, py, 3, Blit { mirror, invert, ..Default::default() }, act, VIEW) {
-            self.act(&format!("{base}.d"), px, py, 3, plain, act, VIEW);
+        let act = Act::Person { phase: self.save.steps as u64, from: (from.0 - ox, from.1 - oy), since, takes };
+        if let Some(spr) = self.sprite_of(&format!("{base}.{suffix}")).or_else(|| self.sprite_of(&format!("{base}.d"))) {
+            self.stand(spr, at(me.0, me.1), PERSON, Blit { mirror, invert, ..Default::default() }, act, true);
         }
+        // From the back to the front; the ground first.
+        self.stage.cast[begun..].sort_by_key(|a| match a.on {
+            On::Upright { depth, .. } => depth,
+            _ => 0,
+        });
         // Where the main quest goes on.
         if self.in_view_lead() {
             let lead = self.lead().filter(|l| l.at != Some(me));
@@ -2112,18 +2551,39 @@ impl Game {
                 let mid = |a: i32, len: u32| a + len as i32 / 2 - 24;
                 let (icon, px, py, scale) = match (dx, dy) {
                     (0, 0) => {
-                        let (px, py) = at(x, y);
-                        ("icon.arrow.d", px + 8, (py - 34).max(VIEW.y + 2), 2)
+                        let (u, v) = at(x, y);
+                        let r = self.stage.dio.cam.standing(u, v, PERSON);
+                        ("icon.arrow.d", r.x + r.w as i32 / 2 - 16 + VIEW.x, (r.y + VIEW.y - 36).max(VIEW.y + 2), 2)
                     }
                     // On another page of the map: at the edge that leads there.
-                    (1.., _) => ("icon.arrow.r", VIEW.x + VIEW.w as i32 - 52, mid(VIEW.y, VIEW.h), 3),
-                    (..=-1, _) => ("icon.arrow.l", VIEW.x + 4, mid(VIEW.y, VIEW.h), 3),
+                    (1.., _) => ("icon.arrow.r", VIEW.x + VIEW.w as i32 - 52, mid(VIEW.y, VIEW.h) + 130, 3),
+                    (..=-1, _) => ("icon.arrow.l", VIEW.x + 4, mid(VIEW.y, VIEW.h) + 130, 3),
                     (_, 1..) => ("icon.arrow.d", mid(VIEW.x, VIEW.w), VIEW.y + VIEW.h as i32 - 52, 3),
-                    _ => ("icon.arrow.u", mid(VIEW.x, VIEW.w), VIEW.y + 6, 3),
+                    _ => ("icon.arrow.u", mid(VIEW.x, VIEW.w), VIEW.y + 200, 3),
                 };
                 self.act(icon, px, py, scale, Blit::default(), Act::Bob { phase: 0, every: 420 }, VIEW);
             }
         }
+    }
+
+    /// The tile of the map that is seen at a place on the screen: whoever stands there,
+    /// else the ground, the wall or the roof.
+    fn tile_at(&self, x: i32, y: i32) -> Option<(i32, i32)> {
+        let (vx, vy) = (x - VIEW.x, y - VIEW.y);
+        let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
+        let someone = self.map.ents.iter().filter(|e| self.on_page(e.x, e.y) && matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Rub { .. }) && self.ent_live(e)).filter(|e| self.stage.dio.cam.standing((e.x - ox) as f32 + 0.5, (e.y - oy) as f32 + FOOT, PERSON).contains(vx, vy)).max_by_key(|e| e.y);
+        if let Some(e) = someone {
+            return Some((e.x, e.y));
+        }
+        let o = self.stage.dio.owner.get((vy * diorama::VW + vx) as usize).copied().filter(|o| *o != 0)?;
+        let t = diorama::tile_of(o);
+        self.map.inside(t.0, t.1).then_some(t)
+    }
+
+    /// Where on the screen a tile of this page is (its middle), for tests.
+    pub fn spot_of(&self, x: i32, y: i32) -> (i32, i32) {
+        let (px, py, _) = self.stage.dio.cam.project((x - self.page.0 * PAGE_W) as f32 + 0.5, (y - self.page.1 * PAGE_H) as f32 + 0.6, 0.0);
+        (px as i32 + VIEW.x, py as i32 + VIEW.y)
     }
 
     pub(crate) fn paint_status(&mut self) {
@@ -2498,42 +2958,5 @@ pub(crate) fn glyph_word(g: &str) -> &'static str {
         "star" => "star",
         "hook" => "hook",
         _ => "glyph",
-    }
-}
-
-/// A tile for which no sprite is drawn yet: plain but readable.
-fn fallback_tile(c: &mut Canvas, ch: char, x: i32, y: i32) {
-    let (bg, mark): (u8, Option<u8>) = match ch {
-        '.' | ',' | '_' | 'q' => (238, None),
-        ':' | '=' | '+' | '<' | '>' | 'd' => (204, Some(119)),
-        '"' | '*' | '-' => (221, Some(153)),
-        '#' | '^' | 'r' | 'v' => (85, Some(34)),
-        't' | 'y' | 'f' => (238, Some(68)),
-        '~' => (136, Some(204)),
-        '%' => (255, None),
-        _ => (238, Some(102)),
-    };
-    c.fill_rect(rect(x, y, T, T), bg);
-    if let Some(m) = mark {
-        match ch {
-            't' | 'y' | 'f' => c.fill_circle(x as f32 + 24.0, y as f32 + 22.0, 18.0, m),
-            '#' | '^' | 'r' | 'v' => {
-                c.fill_rect(rect(x, y + 22, T, 3), m);
-                c.fill_rect(rect(x + 22, y, 3, 22), m);
-            }
-            '~' | '-' | '"' | '*' => {
-                c.fill_rect(rect(x + 8, y + 14, 14, 3), m);
-                c.fill_rect(rect(x + 26, y + 30, 14, 3), m);
-            }
-            ':' | '=' => c.fill_rect(rect(x + 6, y + 6, 4, 4), m),
-            '<' | '>' | '+' | 'd' => {
-                c.fill_rect(rect(x + 8, y + 8, 32, 32), m);
-                c.fill_rect(rect(x + 12, y + 12, 24, 24), if ch == 'd' { 0 } else { 238 });
-            }
-            _ => {
-                c.fill_rect(rect(x + 10, y + 12, 28, 28), 0);
-                c.fill_rect(rect(x + 13, y + 15, 22, 22), m.saturating_add(100));
-            }
-        }
     }
 }

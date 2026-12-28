@@ -1206,6 +1206,24 @@ aa6aaa6aa6aaaaaa
 6aa6a6da6a6aa6a6
 6666666666666666
 
+@ tile.village.roof.slope 16 16
+aad6d66ada6aaaa6
+6adda66aaa6a6aaa
+aaadd6aad66aa6aa
+aaada6dada6aaa6a
+daada6dadaaaaa6a
+d6adaadadaaaaa6a
+66ad6adaaaaaaaa6
+666d6a6aaa6aaa66
+66a66aa6aaa6ada6
+66ad6a6a6a6a6da6
+66aa666ad66ad6a6
+6adaaa6add6addad
+6adaaa6aad6da6ad
+6adaaa6dad6da6ad
+6adaaa6dadada6ad
+6a6ada6dda6daaad
+
 @ tile.village.door 16 16
 1111111111111111
 4411111111111144
@@ -1997,6 +2015,24 @@ aa7aaccccccccccc
 5592955555555555
 4452555555555444
 2222222222222222
+
+@ tile.port.roof.slope 16 16
+2855528555528554
+2855528555528554
+2845528555528554
+2845528555528555
+2845548555528555
+2855548555528555
+2855548555528595
+2855528555528545
+2855528595548545
+2855528555548545
+2855528555548555
+2855528555524555
+2855528555524555
+2855548554524555
+2855548554528555
+2859548554528555
 
 @ tile.port.door 16 16
 1111111111111111
@@ -2825,6 +2861,24 @@ bbbbbbbbbbbbbbbb
 88888888b88b8884
 488484884b488484
 4444444444444444
+
+@ tile.marsh.roof.slope 16 16
+b8b8b48b8488b4b8
+b848b84b8b48bb88
+b8b488b88bb8bb84
+88b884bb8bbb8b8b
+88b884b888bb8b8b
+88b884b888bb8b8b
+88b884b888bb8b8b
+4848488448bb4484
+8488848484bb8488
+884888448b4b8448
+888488448b848484
+88488848b8848884
+88488848b8848884
+8848888848848884
+8848888844848b84
+4888888884884bb4
 
 @ tile.marsh.door 16 16
 1111111111111111
@@ -3690,6 +3744,24 @@ ffefffeffeffffff
 effefeffefeffefe
 eeeeeeeeeeeeeeee
 
+@ tile.pale.roof.slope 16 16
+fffefeefffeffffe
+effffeefffefefff
+fffffefffeeffeff
+fffffeffffefffef
+fffffeffffffffef
+feffffffffffffef
+eeffeffffffffffe
+eeefefefffefffee
+eefeeffefffefffe
+eeffefefefefeffe
+eeffeeeffeeffefe
+efffffefffefffff
+efffffefffeffeff
+efffffefffeffeff
+efffffeffffffeff
+efefffefffefffff
+
 @ tile.pale.door 16 16
 bbbbbbbbbbbbbbbb
 ddbbbbbbbbbbbbdd
@@ -4193,6 +4265,42 @@ f15955555555331f
 1eeeeeeeeeeeeee1
 1111111111111111
 bbbbbbbbbbbbbbbb
+
+@ tile.desert_city.roof.slope 16 16
+fffffffcffffffff
+ffffffffffffffff
+fffffffffffffcff
+ffffffffffffffff
+fffddfffffffffff
+fffffdffffffffff
+fffffffffffffffc
+ffffcfffffffffff
+ffffffffffffffff
+fffffffffffffcff
+ffffffffffffffff
+cffffffffffddfff
+ffffffffffffffff
+fffffcffffffffff
+ffffffffffffffff
+ffffffffffffffff
+
+@ tile.desert_city.dome 16 16
+.......11.......
+......1771......
+....11555511....
+...1595555531...
+..195955555331..
+.19595555555331.
+.15955555555331.
+1595555555553331
+1555555555553331
+1555555555533331
+1111111111111111
+1fdfdfdfdfdfdfd1
+1eeeeeeeeeeeeee1
+1111111111111111
+................
+................
 
 @ tile.desert_city.door 16 16
 1111111111111111
