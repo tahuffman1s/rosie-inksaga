@@ -12,6 +12,7 @@
 //! wait MS                 let the time go on, a look at a time
 //! shot FILE.pgm           write the picture
 //! dots FILE.pgm           write it as the panel shows it, in dots
+//! shop ID | deed | emote WHAT | law WHAT | sneak | wanted HOLD GOLD | steal ITEM N     the law: the panel for who is nearest
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -59,6 +60,18 @@ fn main() {
             Some("menu") => g.debug_menu(n(1) as usize),
             Some("join") => {
                 g.save.join(&db, w[1]);
+            }
+            Some("deed") => g.debug_deed(),
+            Some("law") => g.debug_law(w[1]),
+            Some("emote") => g.debug_emote(w[1]),
+            Some("shop") => g.debug_shop(w[1]),
+            Some("beat_them") => g.debug_beat(),
+            Some("sneak") => g.save.sneak = !g.save.sneak,
+            Some("wanted") => {
+                g.save.bounty.insert(w[1].into(), n(2));
+            }
+            Some("steal") => {
+                g.save.stolen.insert(w[1].into(), n(2).max(1));
             }
             Some("hour") => g.now_unix += n(1) as i64 * 3600,
             Some("save") => g.write_save(),

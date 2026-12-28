@@ -16,6 +16,8 @@ use std::rc::Rc;
 /// How long a bubble comes, and how long it takes to go (ms).
 pub const COMES_MS: u64 = 180;
 pub const GOES_MS: u64 = 1500;
+/// How long one sees what someone feels.
+const FEELS_MS: u64 = 1700;
 /// So many lines are remembered as heard.
 const HEARD: usize = 700;
 
@@ -146,7 +148,7 @@ impl Game {
         b.lines.iter().filter(|l| !self.save.heard.contains(&line_id(l))).collect()
     }
 
-    fn remember(&mut self, line: &str) {
+    pub(super) fn remember(&mut self, line: &str) {
         self.save.heard.push(line_id(line));
         let over = self.save.heard.len().saturating_sub(HEARD);
         self.save.heard.drain(..over);
@@ -197,7 +199,7 @@ impl Game {
     }
 
     /// A number that has nothing to do with the tale (its dice are not touched).
-    fn rand_free(&self, n: i32) -> i32 {
+    pub(super) fn rand_free(&self, n: i32) -> i32 {
         let mut x = self.rand.get();
         x ^= x << 13;
         x ^= x >> 7;
@@ -260,9 +262,60 @@ impl Game {
         new
     }
 
+    /// Show for a moment what someone (`None`: the leader) feels: `alert` `question` `heart`
+    /// `note` `dots` `anger` `sleep` `coin`.
+    pub(crate) fn emote(&mut self, who: Option<usize>, what: &str) {
+        let spr = self.icon_bubble(what);
+        self.life.bubbles.retain(|b| b.who != who);
+        self.life.bubbles.push(Bubble { who, spr, since: self.now_ms, life: COMES_MS + FEELS_MS + GOES_MS / 2 });
+    }
+
+    /// The same, and then they say something.
+    pub(crate) fn emote_and_say(&mut self, who: Option<usize>, what: &str, text: &str) {
+        self.emote(who, what);
+        self.life.queue.push_back(Turn { at: self.now_ms + 1100, who, text: text.to_string() });
+    }
+
+    /// What someone feels who is left to themselves.
+    fn mood(&self, i: usize) -> Option<&'static str> {
+        let is = |g: &str| self.is_any(i, &[g.to_string()]);
+        if self.sleeps(i) {
+            return Some("sleep");
+        }
+        let some: &[&str] = match () {
+            _ if is("child") => &["heart", "note", "question"],
+            _ if is("dog") || is("cat") => &["heart"],
+            _ if is("animal") || is("ghost") => return None,
+            _ if is("bard") => &["note"],
+            _ if is("merchant") || is("innkeeper") => &["coin", "dots", "note"],
+            _ if is("guard") => &["dots"],
+            _ if is("learned") => &["question", "dots", "alert"],
+            _ if is("elder") => &["heart", "dots"],
+            _ => &["dots", "note", "question"],
+        };
+        Some(some[self.rand_free(some.len() as i32) as usize])
+    }
+
+    /// What shows on someone's face when they are spoken to. Not always.
+    pub(crate) fn welcome(&mut self, i: usize) {
+        if self.blind || self.auto_win || self.rand_free(100) >= 55 {
+            return;
+        }
+        let what = if self.sleeps(i) { "alert" } else if self.is_any(i, &["child".into(), "dog".into(), "cat".into()]) { "heart" } else { ["alert", "question", "dots", "note"][self.rand_free(4) as usize] };
+        self.emote(Some(i), what);
+    }
+
     /// Someone has something to say, if anyone has.
     fn pipe_up(&mut self) -> bool {
         let people = self.people();
+        // Now and then nobody says anything, and one sees it all the same.
+        if !people.is_empty() && self.rand_free(100) < 24 {
+            let i = people[self.rand_free(people.len() as i32) as usize];
+            if let Some(what) = self.mood(i) {
+                self.emote(Some(i), what);
+                return true;
+            }
+        }
         let me = (self.save.x, self.save.y);
         let now = self.now_ms;
         // Whoever the player comes near may turn to them.
@@ -271,6 +324,18 @@ impl Game {
             if self.rand_free(100) < 55 {
                 self.life.greeted.insert(i, now);
                 if let Some((b, line, _)) = self.choose(Some(i), true, &people) {
+                    // They notice who it is, and then speak.
+                    if self.rand_free(100) < 45 {
+                        self.emote(Some(i), "alert");
+                        self.begin_bark(Some(i), None, b, line);
+                        for t in &mut self.life.queue {
+                            t.at += 900;
+                        }
+                        if let Some(s) = &mut self.life.said {
+                            s.1 += 900;
+                        }
+                        return true;
+                    }
                     self.begin_bark(Some(i), None, b, line);
                     return self.live();
                 }
@@ -349,28 +414,18 @@ impl Game {
         let mut c = Canvas::new(w as u32, (h + tail) as u32);
         c.fill(255);
         gfx::text_in(&mut c, &mut self.text, text, style, rect(13, 7, tw, th as i32 + 4), Align::Center, Some(5));
-        let mut px: Vec<u8> = c.pixels.iter().map(|p| if *p < 128 { 0 } else { 15 }).collect();
-        // The edge: round at the corners, two dots thick, and a tail in the middle.
-        let r = 9;
-        for y in 0..h + tail {
-            for x in 0..w {
-                let (dx, dy) = ((r - x).max(x - (w - 1 - r)).max(0), (r - y).max(y - (h - 1 - r)).max(0));
-                let d = dx * dx + dy * dy;
-                let o = (y * w + x) as usize;
-                let t = y - (h - 3);
-                let half = (tail - t) * 2 / 3;
-                let in_tail = t >= 0 && (x - w / 2).abs() <= half;
-                let line = |on: bool| if on { 0 } else { 15 };
-                if in_tail && y >= h - 3 {
-                    px[o] = line((x - w / 2).abs() > half - 2 || t >= tail + 1);
-                } else if y >= h || d > r * r {
-                    px[o] = CLEAR;
-                } else if d > (r - 2) * (r - 2) || x < 2 || y < 2 || x >= w - 2 || y >= h - 2 {
-                    px[o] = 0;
-                }
-            }
+        edged(&c, w, h, tail)
+    }
+
+    /// A small one with a picture in it.
+    fn icon_bubble(&mut self, what: &str) -> Rc<Sprite> {
+        let (w, h, tail) = (46, 44, 11);
+        let mut c = Canvas::new(w as u32, (h + tail) as u32);
+        c.fill(255);
+        if let Some(s) = self.sprites.get(&format!("icon.em.{what}")) {
+            gfx::blit(&mut c, s, 7, 6, 2, gfx::Blit::default());
         }
-        Rc::new(Sprite { w, h: h + tail, px })
+        edged(&c, w, h, tail)
     }
 
     /// Bring the bubbles on, each over who speaks.
@@ -407,4 +462,30 @@ impl Game {
     pub(crate) fn bubbles(&self) -> usize {
         self.life.bubbles.len()
     }
+}
+
+/// What is written on `c` (black and white), with the edge of a bubble round it.
+fn edged(c: &Canvas, w: i32, h: i32, tail: i32) -> Rc<Sprite> {
+    let mut px: Vec<u8> = c.pixels.iter().map(|p| if *p < 128 { 0 } else { 15 }).collect();
+    // The edge: round at the corners, two dots thick, and a tail in the middle.
+    let r = 9;
+    for y in 0..h + tail {
+        for x in 0..w {
+            let (dx, dy) = ((r - x).max(x - (w - 1 - r)).max(0), (r - y).max(y - (h - 1 - r)).max(0));
+            let d = dx * dx + dy * dy;
+            let o = (y * w + x) as usize;
+            let t = y - (h - 3);
+            let half = (tail - t) * 2 / 3;
+            let in_tail = t >= 0 && (x - w / 2).abs() <= half;
+            let line = |on: bool| if on { 0 } else { 15 };
+            if in_tail && y >= h - 3 {
+                px[o] = line((x - w / 2).abs() > half - 2 || t >= tail + 1);
+            } else if y >= h || d > r * r {
+                px[o] = CLEAR;
+            } else if d > (r - 2) * (r - 2) || x < 2 || y < 2 || x >= w - 2 || y >= h - 2 {
+                px[o] = 0;
+            }
+        }
+    }
+    Rc::new(Sprite { w, h: h + tail, px })
 }

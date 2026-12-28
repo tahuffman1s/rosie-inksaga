@@ -15,6 +15,8 @@ mod tests;
 mod tests_intro;
 #[cfg(test)]
 mod tests_lock;
+#[cfg(test)]
+mod tests_crime;
 mod crime;
 mod craft;
 mod fight;
@@ -194,6 +196,8 @@ pub struct Game {
     pub(crate) life: life::Life,
     /// What was said last: by whom, their face, and the words.
     said: (String, Option<String>, String),
+    /// What the law knows, and what it is doing about it.
+    pub(crate) crimes: crime::Crimes,
     /// The buttons at the corner of the view, as they were painted.
     corner: (bool, bool, Option<&'static str>),
 }
@@ -497,6 +501,7 @@ impl Game {
             forced: None,
             camped: false,
             life: Default::default(),
+            crimes: Default::default(),
             tall: false,
             signs: std::collections::HashMap::new(),
             said: Default::default(),
@@ -725,6 +730,7 @@ impl Game {
                 self.map.ents.push(Ent { sym: '\u{E800}', x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
             }
         }
+        self.law_map();
         true
     }
 
@@ -1548,7 +1554,7 @@ impl Game {
         let me = (self.save.x, self.save.y);
         for i in 0..self.map.ents.len() {
             let EntKind::Npc(id) = &self.map.ents[i].kind else { continue };
-            if !db.npcs.get(id).is_some_and(|n| n.wander) || self.save.rand(100) >= 22 {
+            if !db.npcs.get(id).is_some_and(|n| n.wander) || self.is_down(i) || self.save.rand(100) >= 22 {
                 continue;
             }
             let (x, y) = (self.map.ents[i].x, self.map.ents[i].y);
@@ -1784,6 +1790,12 @@ impl Game {
                 if let Some(s) = db.npcs.get(id).and_then(|n| n.script.clone()) {
                     let me = self.map.ents.iter().position(|o| (o.x, o.y, o.sym) == (e.x, e.y, e.sym));
                     self.hush();
+                    if me.is_some_and(|i| self.law_talk(i)) {
+                        return;
+                    }
+                    if let Some(i) = me {
+                        self.welcome(i);
+                    }
                     let work = self.jobs_talk(id);
                     let busy = !work.is_empty();
                     self.pending.extend(work);
@@ -1814,6 +1826,7 @@ impl Game {
             }
             EntKind::Sign(text) => self.say("", text),
             EntKind::Thing(what) if what == "coffer" => self.open_coffer(),
+            EntKind::Thing(what) if what == "evidence" => self.law("evidence"),
             EntKind::Thing(_) => self.board("read"),
             EntKind::Rub { script } => {
                 if self.save.var(&self.flag_of(&e, 'r')) != 0 {
@@ -2995,6 +3008,7 @@ impl Game {
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
                     if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
+                        let s = if self.is_down(i) { crime::kneeling(&s) } else { s };
                         self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" {
@@ -3047,6 +3061,7 @@ impl Game {
         let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
         let act = Act::Person { phase: self.save.steps as u64, from: (from.0 - ox, from.1 - oy), since, takes, idle: if on_water { life::Idle::None } else { life::Idle::Look } };
         if let Some(spr) = self.sprite_of(&format!("{base}.{suffix}")).or_else(|| self.sprite_of(&format!("{base}.d"))) {
+            let spr = if self.save.sneak { crime::crouching(&spr) } else { spr };
             self.stand(spr, at(me.0, me.1), PERSON, Blit { mirror, invert, ..Default::default() }, act, true);
             if suffix == "d" {
                 let aside = self.sprite_of(&format!("{base}.l"));

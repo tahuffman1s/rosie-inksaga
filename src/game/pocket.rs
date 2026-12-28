@@ -91,8 +91,11 @@ impl Game {
     /// key to their strongbox. Gold is `gold`.
     pub(crate) fn belongings(&self, ent: usize) -> Vec<(String, i32)> {
         let Some((id, sheet)) = self.sheet_of(ent) else { return Vec::new() };
-        // Rooms seldom say how strong they are.
         let small = self.is_any(ent, &["child".to_string()]);
+        // An animal has none, and nobody robs a friend.
+        if sheet.spared && !small {
+            return Vec::new();
+        }
         let mut out: Vec<(String, i32)> = sheet.items;
         if small {
             out.retain(|i| matches!(i.0.as_str(), "straw_button" | "crow_feather"));
@@ -274,9 +277,7 @@ fn caught(g: &mut Game, p: &Pocket) {
     }
     g.practise("hands", 1);
     g.touch(Dirty::Screen);
-    if g.crime(Crime::Pocket, Some(p.ent)) {
-        return;
-    }
+    g.caught(Crime::Pocket, p.ent);
     let db = g.db.clone();
     let lines = db.habits.get(p.habit).map(|h| h.caught.clone()).unwrap_or_default();
     let k = g.save.rand(lines.len().max(1) as i32) as usize;

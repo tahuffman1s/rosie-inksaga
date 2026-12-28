@@ -669,7 +669,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     }
     // What is defined and never used; what is read and never set.
     for id in db.npcs.keys() {
-        if !cx.used_npcs.contains(id) && !script_speaker(db, id) {
+        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !script_speaker(db, id) {
             cx.warn(&at_of("npc", id), "stands on no map and speaks in no script".into());
         }
     }
@@ -679,13 +679,13 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }
     let read = std::mem::take(&mut cx.read);
     for (name, at) in read {
-        if !cx.written.contains(&name) {
+        if !cx.written.contains(&name) && !name.starts_with("law_") {
             cx.warn(&at, format!("reads {name:?}, which no script ever sets (a slip of the pen?)"));
         }
     }

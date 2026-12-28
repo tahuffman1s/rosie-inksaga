@@ -845,9 +845,17 @@ pub(crate) fn shop_input(g: &mut Game, input: Input, hit: Option<u32>) {
             let k = s.page * ROWS + (id - 610) as usize;
             if s.sell {
                 if let Some(it) = sellable(g).get(k).and_then(|i| db.items.get(i)) {
+                    if g.hot(&it.id) >= g.save.count(&it.id) && !g.fence(&s.shop.id) {
+                        s.note = "No. I know whose that is.".into();
+                        g.mode = Mode::Shop(s);
+                        return;
+                    }
                     g.save.give(&it.id, -1);
                     g.save.gold += it.price / 2;
                     s.note = format!("Sold {} for {} gold.", it.name, it.price / 2);
+                    if g.fence(&s.shop.id) {
+                        g.cooled(&it.id);
+                    }
                 }
             } else if let Some(it) = s.shop.items.get(k).and_then(|i| db.items.get(i)) {
                 if g.save.gold < it.price {
@@ -890,7 +898,9 @@ pub(crate) fn paint_shop(g: &mut Game, s: &ShopUi) {
             }
             let sub = if sub.is_empty() { it.desc.clone() } else if who.is_empty() || s.sell { format!("{sub}   {}", it.desc) } else { sub };
             let short = if !s.sell && g.save.gold < it.price { "Too dear: " } else { "" };
-            list_row(g, k, 610 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("{short}{price} gold, have {have}"), sub: &sub, on: false });
+            let hot = if s.sell { g.hot(id) } else { 0 };
+            let right = if hot >= have && hot > 0 && !g.fence(&s.shop.id) { "stolen".into() } else if hot > 0 { format!("{price} gold, have {have}, {hot} stolen") } else { format!("{short}{price} gold, have {have}") };
+            list_row(g, k, 610 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &right, sub: &sub, on: false });
         }
     }
     if ids.is_empty() {

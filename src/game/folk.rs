@@ -4,7 +4,8 @@
 
 use super::Game;
 use crate::db::{Db, EntKind};
-use crate::script::{self, Stmt};
+use crate::script::{self, Cond, Stmt};
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The countries that have a law of their own: id, name, and the regions (the start of a
 /// map's id) in them.
@@ -21,8 +22,9 @@ pub const HOLDS: [(&str, &str, &[&str]); 9] = [
 ];
 
 pub fn hold_of(map: &str) -> Option<(&'static str, &'static str)> {
-    let region = map.split('_').next().unwrap_or(map);
-    HOLDS.iter().find(|h| h.2.contains(&region)).map(|h| (h.0, h.1))
+    // (`gld_lodge_brf` is in Brindleford, whoever owns the house.)
+    let region = |w: &str| HOLDS.iter().find(|h| h.2.contains(&w)).map(|h| (h.0, h.1));
+    map.split('_').find_map(region).or_else(|| (map == "gld_lamplit").then(|| (HOLDS[0].0, HOLDS[0].1)))
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -55,6 +57,45 @@ fn matters(db: &Db, id: &str) -> bool {
     out
 }
 
+/// People the tale needs though their own words do not show it (`Db::needed`): they speak in
+/// somebody else's scene, or remember something that is asked for elsewhere.
+pub fn needed(db: &Db) -> BTreeSet<String> {
+    let mut out: BTreeSet<String> = ["law_warder", "law_cellmate"].map(String::from).into();
+    // Who reads a variable, and who lets whom speak. (The talk of the street decides nothing.)
+    let mut readers: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let mut read = |c: &Cond, by: &str| {
+        let mut names = Vec::new();
+        c.names(&mut names);
+        names.into_iter().for_each(|n| {
+            readers.entry(n).or_default().insert(by.to_string());
+        });
+    };
+    let blocks: Vec<(String, &script::Block)> = db.npcs.values().filter_map(|n| Some((n.id.clone(), n.script.as_ref()?))).chain(db.scripts.iter().map(|(k, b)| (format!("script {k}"), b))).collect();
+    for (by, b) in &blocks {
+        script::visit_conds(b, &mut |c| read(c, by));
+        script::visit(b, &mut |s| {
+            if let Stmt::Say { who, .. } = s {
+                if who != by && db.npcs.contains_key(who) {
+                    out.insert(who.clone());
+                }
+            }
+        });
+    }
+    let on_maps = db.maps.values().flat_map(|m| m.ents.iter()).chain(db.dungeons.values().flat_map(|d| d.ents.iter().map(|e| &e.1)));
+    on_maps.filter_map(|e| e.cond.as_ref()).chain(db.places.values().filter_map(|p| p.cond.as_ref())).for_each(|c| read(c, "map"));
+    for n in db.npcs.values() {
+        let Some(b) = &n.script else { continue };
+        script::visit(b, &mut |s| {
+            if let Stmt::Set(v, _) | Stmt::Add(v, _) = s {
+                if readers.get(v).is_some_and(|r| r.iter().any(|w| *w != n.id)) {
+                    out.insert(n.id.clone());
+                }
+            }
+        });
+    }
+    out
+}
+
 /// The sheet of a person who lives on a map of this level.
 pub fn sheet(db: &Db, id: &str, level: i32) -> Sheet {
     let sprite = db.npcs.get(id).map_or("", |n| n.sprite.strip_prefix("char.").unwrap_or(&n.sprite));
@@ -62,9 +103,11 @@ pub fn sheet(db: &Db, id: &str, level: i32) -> Sheet {
     let is = |g: &str| groups.contains(&g) || sprite == g;
     let seed = seed_of(id);
     let roll = |k: u32, n: u32| (seed.rotate_left(k * 5 + 3) ^ (seed >> (k % 13))) % n.max(1);
-    let spared = is("child") || is("animal");
+    // (Nor against the party's own, who stand about in the Lodge.)
+    let friend = db.heroes.values().any(|h| h.sprite.strip_prefix("char.") == Some(sprite));
+    let spared = is("child") || is("animal") || friend;
     let (role, up) = match () {
-        _ if spared => ("minion", -3),
+        _ if spared && !friend => ("minion", -3),
         _ if is("guard") => ("tank", 7),
         _ if is("learned") => ("caster", 2),
         _ if is("holy") => ("caster", 0),
@@ -95,7 +138,7 @@ pub fn sheet(db: &Db, id: &str, level: i32) -> Sheet {
     }
     let rich = if is("noble") { 6 } else if is("merchant") || is("innkeeper") { 4 } else if is("child") { 0 } else { 2 };
     let gold = if is("animal") { 0 } else { 1 + rich * (3 + level) * (60 + roll(9, 80) as i32) / 100 };
-    Sheet { level, role, essential: matters(db, id), spared, gold, items }
+    Sheet { level, role, essential: matters(db, id) || db.needed.contains(id), spared, gold, items }
 }
 
 impl Game {
@@ -117,7 +160,8 @@ impl Game {
 
     /// Someone in the uniform of the place?
     pub(crate) fn is_guard(&self, ent: usize) -> bool {
-        self.is_any(ent, &["guard".to_string()])
+        // (Not everyone in the uniform of the place wears one that the sprites know.)
+        self.is_any(ent, &["guard".to_string()]) || matches!(&self.map.ents[ent].kind, EntKind::Npc(id) if id.starts_with("law_watch"))
     }
 
     /// Can one see the other (no wall between)?

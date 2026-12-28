@@ -238,7 +238,7 @@ pub enum EntKind {
     Rub { script: String },
     /// Something hidden (`[secret]`), there once one knows of it.
     Secret(String),
-    /// Something the game puts there by itself: `coffer`, `board` (`Game::load_map`).
+    /// Something the game puts there by itself: `coffer`, `board`, `evidence` (`Game::load_map`).
     Thing(String),
     /// A named spot and nothing else (where a warp arrives).
     Mark,
@@ -363,6 +363,8 @@ pub struct Db {
     /// What people do while a hand is in their pocket, and what their strongboxes hold.
     pub habits: Vec<crate::game::pocket::Habit>,
     pub coffers: Vec<crate::game::lock::Stock>,
+    /// People the tale cannot do without (`game::folk::needed`).
+    pub needed: std::collections::BTreeSet<String>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -704,6 +706,7 @@ impl Db {
                 None => errs.push(format!("[world {id}]: like = {like}: no such world")),
             }
         }
+        db.needed = crate::game::folk::needed(&db);
         (db, errs)
     }
 

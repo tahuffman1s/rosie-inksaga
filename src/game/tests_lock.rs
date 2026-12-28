@@ -186,6 +186,8 @@ fn a_lock_is_picked_by_tapping() {
     g.mode = Mode::Field;
     g.save.items.clear();
     let (x, y) = g.coffer().unwrap();
+    // Nobody is in the room (who sees it is tested in tests_crime).
+    g.map.ents.retain(|e| !matches!(e.kind, EntKind::Npc(_)));
     // Without a pick there is nothing to be done.
     g.interact(x, y);
     assert_eq!(g.mode_name(), "say");

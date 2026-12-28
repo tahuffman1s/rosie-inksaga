@@ -407,8 +407,7 @@ pub(crate) fn start_door(g: &mut Game, level: i32, script: &str) {
 impl Lock {
     fn new(level: i32, what: What, name: String) -> Lock {
         let level = level.clamp(1, 5);
-        let note = ["One pin, and it sits low.", "Two pins. Both sit low.", "Three pins, all of them down.", "Four pins, all of them down.", "Five pins. Somebody paid good money for this."][level as usize - 1];
-        Lock { what, name, level, pins: vec![false; level as usize], at: 0, jump: None, height: 0, note: note.into(), snapped: false, begun: false, inside: None }
+        Lock { what, name, level, pins: vec![false; level as usize], at: 0, jump: None, height: 0, note: String::new(), snapped: false, begun: false, inside: None }
     }
 
     /// Does time pass for it (does it want ticks, about seven a second)?
@@ -443,7 +442,6 @@ fn take(g: &mut Game, owner: &str, gold: i32, items: Vec<(String, i32)>) {
     let db = g.db.clone();
     let today = g.today();
     g.save.taken.insert(format!("coffer:{}", g.map.id), today);
-    let whose = g.coffer_owner().and_then(|o| o.1);
     // Nobody misses it if they are dead.
     let theirs = !g.gone(owner);
     g.save.gold += gold;
@@ -460,7 +458,7 @@ fn take(g: &mut Game, owner: &str, gold: i32, items: Vec<(String, i32)>) {
         }
     }
     let text = format!("You take {}.", listed(&told));
-    if theirs && g.crime(Crime::Theft(worth), whose) {
+    if theirs && g.crime(Crime::Theft(worth), None) {
         g.toast = Some((text, 14));
     } else {
         g.say("", &text);
@@ -564,8 +562,8 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         // Somebody may hear it.
         if let What::Coffer { owner } = &l.what {
             if !g.gone(owner) {
-                let whose = g.coffer_owner().and_then(|o| o.1);
-                if g.crime(Crime::Lock, whose) {
+                // (The owner may be in the room as well.)
+                if g.crime(Crime::Lock, None) {
                     g.touch(Dirty::Screen);
                     return;
                 }
@@ -674,16 +672,16 @@ const CASE: (i32, i32, i32, i32) = (64, 118, 640, 580);
 pub(crate) fn paint(g: &mut Game, l: &Lock) {
     gfx::window(&mut g.canvas, VIEW);
     gfx::window(&mut g.canvas, PANEL);
-    gfx::text_in(&mut g.canvas, &mut g.text, &l.name, &gfx::HEAD, rect(120, 26, W - 240, 40), Align::Center, Some(1));
     let (x, y, w) = (PANEL.x + 34, PANEL.y + 30, PANEL.w as i32 - 68);
     if let Some((gold, items)) = &l.inside {
+        gfx::text_in(&mut g.canvas, &mut g.text, &l.name, &gfx::HEAD, rect(120, 26, W - 240, 40), Align::Center, Some(1));
         paint_inside(g, *gold, items);
         gfx::text_in(&mut g.canvas, &mut g.text, &l.note, &gfx::STORY_I, rect(x, y + 60, w, 120), Align::Center, Some(2));
         g.icon_button(rect(x, y + 250, w / 2 - 10, 96), Some("icon.hand"), "Take it", 746, false, false);
         g.icon_button(rect(x + w / 2 + 10, y + 250, w / 2 - 10, 96), Some("icon.x"), "Leave it", 744, false, false);
         return;
     }
-    gfx::text_in(&mut g.canvas, &mut g.text, NAMES[l.level as usize - 1], &gfx::UI, rect(120, 68, W - 240, 30), Align::Center, Some(1));
+    gfx::text_in(&mut g.canvas, &mut g.text, NAMES[l.level as usize - 1], &gfx::HEAD, rect(120, 48, W - 240, 44), Align::Center, Some(1));
     paint_case(g, l);
     gfx::text_in(&mut g.canvas, &mut g.text, &l.note, &gfx::STORY_I, rect(x, y, w - 150, 40), Align::Left, Some(1));
     let picks = g.save.count("lockpick");
@@ -698,7 +696,7 @@ pub(crate) fn paint(g: &mut Game, l: &Lock) {
     let half = w / 2 - 10;
     g.icon_button(rect(x, y + 66, half, 156), Some("icon.pick"), "Push", 741, false, moving || picks == 0);
     g.button(rect(x + half + 20, y + 66, half, 156), "Set", 742, false, !moving);
-    g.button(rect(x, y + 250, half, 96), "Force", 743, false, moving || picks == 0 || tried);
+    g.icon_button(rect(x, y + 250, half, 96), Some("icon.force"), "Force", 743, false, moving || picks == 0 || tried);
     g.icon_button(rect(x + half + 20, y + 250, half, 96), Some("icon.x"), "Leave", 744, false, false);
 }
 

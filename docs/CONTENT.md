@@ -150,6 +150,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `battle isolde_1 noflee nolose` | losing does not end the game; the script goes on with `won` 0 |
 | `battle isolde_1 noflee nolose alone corwin` | a duel: that hero fights by themselves (if they have joined; else the company does), and the foe is cut down to one fighter's measure |
 | `shop brf_general` | open a shop |
+| `law stop` | the nearest guard stops the party (the rest of `law` belongs to `data/script/law.ink`) |
 | `cards tarry` | play Blot for gold against a `[gambler]` (`data/db/gamblers.db`) |
 | `trace kindle` | the player traces the symbol of a spell, in no danger; whoever spoke last goes on looking on. Then `traced` is how good it was (0 to 100), and `won` whether it held (34 or more) |
 | `pick 1` | a lock on something that is no door, so hard (1 is easy); then test `won` |
