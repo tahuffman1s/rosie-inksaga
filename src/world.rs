@@ -438,6 +438,20 @@ fn carve_grove(m: &mut Map, rng: &mut Rng, seed: u32) {
 
 /// Floor `n` (from 1) of a dungeon.
 pub fn dungeon(d: &DungeonDef, n: i32) -> Map {
+    let mut m = grown(d, n);
+    for &(_, x, y, c) in d.tiles.iter().filter(|t| t.0 == n) {
+        m.set(x, y, c);
+    }
+    for (_, x, y, e) in d.more.iter().filter(|t| t.0 == n) {
+        if let Some(c) = e.under {
+            m.set(*x, *y, c);
+        }
+        m.ents.push(Ent { sym: e.sym, x: *x, y: *y, kind: e.kind.clone(), cond: e.cond.clone(), nth: 0 });
+    }
+    m
+}
+
+fn grown(d: &DungeonDef, n: i32) -> Map {
     let (w, h) = (d.size.0.clamp(1, 6) * PAGE_W, d.size.1.clamp(1, 6) * PAGE_H);
     let seed = d.seed.wrapping_mul(7919).wrapping_add(n as u32 * 104_729);
     let mut rng = Rng::new(seed as u64);

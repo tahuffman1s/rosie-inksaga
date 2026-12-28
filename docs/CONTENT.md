@@ -163,6 +163,11 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
 | `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
+| in a scene a place is `12,4`, or `near` (free, two steps before the leader), `ahead`, `hero`, or somebody's id (then: beside them) | for the floors of dungeons, where nobody knows where the leader stands |
+| `scene stand NPC near`, `scene kneel NPC` | there at once (also who is not on this map); down on one knee, until `rise`. `leave` and `hide` take several |
+| `scene fly THING 4,5 hero` (`stays`) | something goes through the air: `arrow slab light`, or an icon (`plume.leaf`) |
+| `scene put THING near`, `scene clear THING` | it lies there, in nobody's way (`brooch jar arrow`, or an icon), and is gone again |
+| `scene lights 3,4 6x2` | a light goes up from each of these tiles |
 | `scene look 20,4` | the page of that place is shown until the script ends |
 | `craft cooking` | open a craft: `cooking` `smithing` `enchanting`; then test `won`: did anything come of it |
 | `home buy_brf` | the house `[house brf]` is theirs now (sets `home_own_brf`) |
@@ -335,6 +340,7 @@ F = sign "Brindleford. Toll 2 pence. No writ, no crossing."
 G = trigger brf_bridge_scene once         # runs when stepped on (once: only the first time;
                                           # touch: it belongs to a thing beside it, and passing by does nothing)
 H = rub brf_glyphstone                    # hidden until the player rubs the spot; then runs the script
+J = thing cart if !cheese_sold             # it only stands there: cart catapult seal fire, or a tile without a letter (`in.forge.door`)
 I = thin vrs_brindleford A                # a thin place: the way through the page to that map and spot
 grid:
 tttttttttttttttttt
@@ -387,6 +393,9 @@ f2 = rub glyph_barrow_stone
 f3 = npc barrow_king_shade  # the first npc or trigger of a floor stands at its far end
 f3 = chest old_crown
 ```
+
+`[more barrows_2]` puts tiles and things on a floor once it is made, as on a map (`tiles 21,6 = %%%`,
+`at 5,4 = thing fire`); look first where things are. `sprite = mon.bear` makes somebody a beast, in its size.
 
 Its floors are maps named `barrows_1` .. `barrows_3`; warp into one with
 `warp barrows_1 <` (the way in is the symbol `<`, the way on `>`). A `trigger` on

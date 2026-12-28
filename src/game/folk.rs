@@ -105,7 +105,7 @@ pub fn sheet(db: &Db, id: &str, level: i32) -> Sheet {
     let roll = |k: u32, n: u32| (seed.rotate_left(k * 5 + 3) ^ (seed >> (k % 13))) % n.max(1);
     // (Nor against the party's own, who stand about in the Lodge.)
     let friend = db.heroes.values().any(|h| h.sprite.strip_prefix("char.") == Some(sprite));
-    let spared = is("child") || is("animal") || friend;
+    let spared = is("child") || is("animal") || sprite.starts_with("mon.") || friend;
     let (role, up) = match () {
         _ if spared && !friend => ("minion", -3),
         _ if is("guard") => ("tank", 7),

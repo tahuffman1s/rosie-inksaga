@@ -103,6 +103,7 @@ pub fn idle_of(sprite: &str) -> Idle {
         "smith" | "farmer" | "innkeeper" | "bard" => Idle::Work,
         "guard" | "knight" | "qasrethi_guard" | "dvarrin_guard" | "sylvar_warden" => Idle::Guard,
         "ghost" | "faded" => Idle::Float,
+        s if s.starts_with("mon.") => Idle::None,
         _ => Idle::Look,
     }
 }
