@@ -238,6 +238,8 @@ pub enum EntKind {
     Rub { script: String },
     /// Something hidden (`[secret]`), there once one knows of it.
     Secret(String),
+    /// Something the game puts there by itself: `coffer`, `board` (`Game::load_map`).
+    Thing(String),
     /// A named spot and nothing else (where a warp arrives).
     Mark,
 }
@@ -338,8 +340,8 @@ pub struct Theme {
 pub struct Db {
     pub heroes: BTreeMap<String, HeroDef>,
     pub spells: BTreeMap<String, Spell>,
-    pub items: BTreeMap<String, Item>,
-    pub monsters: BTreeMap<String, Monster>,
+    pub items: Book<Item>,
+    pub monsters: Book<Monster>,
     pub npcs: BTreeMap<String, Npc>,
     pub quests: BTreeMap<String, Quest>,
     pub shops: BTreeMap<String, Shop>,
@@ -351,6 +353,8 @@ pub struct Db {
     pub worlds: BTreeMap<String, WorldDef>,
     pub themes: BTreeMap<String, Theme>,
     pub templates: BTreeMap<String, MapDef>,
+    /// The symbol of each spell that is drawn.
+    pub symbols: BTreeMap<String, Vec<(f32, f32)>>,
     pub chats: BTreeMap<String, Chat>,
     pub barks: Vec<Rc<Bark>>,
     pub secrets: BTreeMap<String, Secret>,
@@ -358,6 +362,136 @@ pub struct Db {
     pub gamblers: BTreeMap<String, Gambler>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
+}
+
+/// A book of things by id, which also knows things that are written nowhere: a sword that was
+/// forged well, a guard one has quarrelled with. Such an id says how to make the thing
+/// ([`Item::make`], [`Monster::make`]); it is made once and kept for good.
+#[derive(Default)]
+pub struct Book<T: 'static> {
+    map: BTreeMap<String, T>,
+    made: std::cell::RefCell<std::collections::HashMap<String, Option<&'static T>>>,
+}
+
+pub trait Made: Sized {
+    fn make(book: &BTreeMap<String, Self>, id: &str) -> Option<Self>;
+}
+
+impl<T: Made> Book<T> {
+    pub fn get(&self, id: &str) -> Option<&T> {
+        self.map.get(id).or_else(|| *self.made.borrow_mut().entry(id.to_string()).or_insert_with(|| T::make(&self.map, id).map(|t| &*Box::leak(Box::new(t)))))
+    }
+    pub fn contains_key(&self, id: &str) -> bool {
+        self.get(id).is_some()
+    }
+}
+impl<T> std::ops::Deref for Book<T> {
+    type Target = BTreeMap<String, T>;
+    fn deref(&self) -> &Self::Target {
+        &self.map
+    }
+}
+impl<T> std::ops::DerefMut for Book<T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.map
+    }
+}
+
+/// How well a thing was made: `~q1` to `~q3` at the end of its id.
+pub const QUALITIES: [&str; 4] = ["", "Fine", "Superb", "Masterly"];
+
+/// `sword_3~q2~ember1`: a superb one of it, with the first enchantment of Ember.
+pub fn item_id(base: &str, quality: i32, enchant: Option<(&str, i32)>) -> String {
+    let mut s = base.split('~').next().unwrap_or(base).to_string();
+    if quality > 0 {
+        s.push_str(&format!("~q{}", quality.min(3)));
+    }
+    if let Some((school, power)) = enchant {
+        s.push_str(&format!("~{school}{}", power.clamp(1, 3)));
+    }
+    s
+}
+
+/// The quality and the enchantment that an id tells of.
+pub fn item_parts(id: &str) -> (&str, i32, Option<(&str, i32)>) {
+    let mut w = id.split('~');
+    let base = w.next().unwrap_or(id);
+    let (mut q, mut e) = (0, None);
+    for p in w {
+        match p.strip_prefix('q').and_then(|n| n.parse().ok()) {
+            Some(n) => q = n,
+            None => {
+                let at = p.len().saturating_sub(1);
+                e = p.get(at..).and_then(|n| n.parse().ok()).map(|n| (&p[..at], n));
+            }
+        }
+    }
+    (base, q, e)
+}
+
+impl Made for Item {
+    fn make(book: &BTreeMap<String, Item>, id: &str) -> Option<Item> {
+        if !id.contains('~') {
+            return None;
+        }
+        let (base, q, enchant) = item_parts(id);
+        let mut it = book.get(base)?.clone();
+        it.id = id.to_string();
+        let gear = matches!(it.kind.as_str(), "weapon" | "armor" | "charm");
+        if q > 0 {
+            let k = q.clamp(1, 3) as usize;
+            it.name = format!("{} {}", QUALITIES[k], it.name);
+            it.price = it.price * [100, 150, 220, 350][k] / 100;
+            for v in it.stats.iter_mut().filter(|v| **v > 0) {
+                *v = (*v * [100, 112, 125, 140][k] / 100).max(*v + k as i32);
+            }
+            if let Some((verb, arg)) = &mut it.use_ {
+                if let (true, Ok(n)) = (matches!(verb.as_str(), "heal" | "mp" | "revive"), arg.parse::<i32>()) {
+                    let better = n * [100, 125, 160, 200][k] / 100;
+                    it.desc = it.desc.replace(&n.to_string(), &better.to_string());
+                    *arg = better.to_string();
+                }
+            }
+        }
+        if let Some((school, power)) = enchant.filter(|_| gear) {
+            let n = power.clamp(1, 3);
+            // hp mp atk def mag res spd lck
+            let (of, stat, add) = match school {
+                "ember" => ("Embers", 2, 2),
+                "rime" => ("Frost", 4, 2),
+                "storm" => ("Storms", 6, 2),
+                "stone" => ("Stone", 3, 3),
+                "leaf" => ("Leaves", 0, 15),
+                "dawn" => ("the Dawn", 5, 3),
+                "dusk" => ("the Dusk", 7, 3),
+                _ => return None,
+            };
+            it.stats[stat] += add * n;
+            if it.kind == "weapon" {
+                it.element = school.to_string();
+            } else if !it.resist.iter().any(|r| r == school) {
+                it.resist.push(school.to_string());
+            }
+            it.name = format!("{} of {of}{}", it.name, ["", " II", " III"][n as usize - 1]);
+            it.price += 120 * n * n;
+        }
+        Some(it)
+    }
+}
+
+impl Made for Monster {
+    /// `folk:char.guard:12:tank:Captain Hild`: a person as a foe (sprite, level, role, name).
+    fn make(_: &BTreeMap<String, Monster>, id: &str) -> Option<Monster> {
+        let mut w = id.strip_prefix("folk:")?.splitn(4, ':');
+        let (sprite, level, role, name) = (w.next()?, w.next()?.parse::<i32>().ok()?, w.next()?, w.next()?);
+        let skills = match role {
+            "tank" => vec![("shield_bash", 2), ("stun_blow", 1)],
+            "caster" => vec![("ember1", 2), ("rime1", 1)],
+            "swift" => vec![("flurry", 1), ("sting", 1)],
+            _ => vec![("slam", 1)],
+        };
+        Some(Monster { id: id.to_string(), name: name.to_string(), sprite: format!("{sprite}.d"), level, role: role.to_string(), family: "folk".into(), skills: skills.into_iter().map(|(s, n)| (s.to_string(), n)).collect(), stats: monster_stats(level, role, false), ..Default::default() })
+    }
 }
 
 fn list(s: &str) -> Vec<String> {
@@ -518,7 +652,28 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
     m
 }
 
+impl Spell {
+    /// Is it magic, and so drawn? (Blows and tricks are not.)
+    pub fn drawn(&self) -> bool {
+        !self.phys && self.school != "tech" && !self.glyph.is_empty()
+    }
+}
+
 impl Db {
+    /// Give every spell its symbol: within a school, in the order of their ids.
+    fn draw_symbols(&mut self) {
+        let mut n: BTreeMap<String, usize> = BTreeMap::new();
+        for s in self.spells.values().filter(|s| s.drawn()) {
+            let k = n.entry(s.school.clone()).or_default();
+            if s.id == "kindle" {
+                self.symbols.insert(s.id.clone(), crate::symbol::kindle());
+                continue;
+            }
+            self.symbols.insert(s.id.clone(), crate::symbol::symbol(&s.school, s.tier, *k));
+            *k += 1;
+        }
+    }
+
     /// Read everything. The second value lists what is wrong with the files themselves
     /// (cross-references are [`crate::check`]'s).
     pub fn load(files: &[(String, String)]) -> (Db, Vec<String>) {
@@ -532,6 +687,7 @@ impl Db {
                 db.add(&b, &mut errs);
             }
         }
+        db.draw_symbols();
         // A world that is like another has its land.
         let likes: Vec<(String, String)> = db.worlds.values().filter_map(|w| w.like.clone().map(|l| (w.id.clone(), l))).collect();
         for (id, like) in likes {

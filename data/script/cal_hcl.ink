@@ -160,7 +160,7 @@ script:
   set saffi_joined
   rep lamplit 3
   give ink_vial 3
-  * (Saffi joins the party. She casts Ember and Rime, and will learn Storm later. Casting costs Ink. Draw the glyph larger for the stronger spells, once she has learned them.)
+  * (Saffi joins the party. She casts Ember and Rime, and will learn Storm later. Casting costs Ink, and every spell has its own symbol to trace.)
   hcl_hesper: One more thing, {wren}. Do not say the word "Unwritten" at court. Just say you saw what happened.
   hcl_hesper: Someone has been looking for a person like you for a very long time. I do not want them to hear about it.
   quest mq01 60

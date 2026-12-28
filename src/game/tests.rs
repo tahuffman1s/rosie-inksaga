@@ -419,3 +419,90 @@ fn every_secret_can_be_heard_and_found() {
         }
     }
 }
+
+#[test]
+fn every_spell_has_a_symbol_of_its_own() {
+    let g = game(None);
+    let all: Vec<_> = g.db.symbols.iter().collect();
+    assert!(all.len() > 35, "{}", all.len());
+    let mut closest = (0, "", "");
+    for (i, (a, p)) in all.iter().enumerate() {
+        assert!(p.iter().all(|p| (0.0..=1.0).contains(&p.0) && (0.0..=1.0).contains(&p.1)), "{a}");
+        assert_eq!(crate::symbol::score(&[p.to_vec()], p), 100, "{a}");
+        for (b, q) in &all[i + 1..] {
+            let like = crate::symbol::score(&[p.to_vec()], q).min(crate::symbol::score(&[q.to_vec()], p));
+            if like > closest.0 {
+                closest = (like, a, b);
+            }
+        }
+    }
+    println!("the most alike: {closest:?}");
+    assert!(closest.0 < 90, "{closest:?}");
+}
+
+#[test]
+fn a_spell_is_as_good_as_its_symbol() {
+    // In battle: well drawn, badly drawn, and out of time.
+    let mut hurt = Vec::new();
+    for percent in [100, 72, 12] {
+        let mut g = game(None);
+        for h in &mut g.save.heroes {
+            h.level = 20;
+        }
+        let db = g.db.clone();
+        g.save.heal_all(&db);
+        g.save.party = vec!["wren".into()];
+        g.debug_fight(&["moss_troll".to_string()]);
+        assert!(tap(&mut g, 341) && tap(&mut g, 350), "skills, and the first of them");
+        assert!(g.wants_tick() && g.wants_ink());
+        g.debug_trace(percent);
+        let hp = |g: &Game| if let Mode::Fight(f) = &g.mode { (f.b.heroes[0].hp, f.b.foes[0].hp) } else { panic!() };
+        if percent == 12 {
+            while matches!(&g.mode, Mode::Fight(f) if f.drawing()) {
+                g.now_ms += 140;
+                g.input(Input::Tick);
+            }
+        } else if percent == 72 {
+            assert!(tap(&mut g, 363));
+        }
+        let Mode::Fight(f) = &g.mode else { panic!() };
+        assert!(!f.drawing(), "{percent}");
+        let said = f.told();
+        hurt.push((hp(&g), said));
+    }
+    println!("{hurt:#?}");
+    assert!(hurt[0].1.iter().any(|t| t.contains("perfect symbol")));
+    assert!(!hurt[1].1.iter().any(|t| t.contains("perfect")));
+    assert!(hurt[2].1.iter().any(|t| t.contains("backfires")));
+    // In the field, and with the time a better mage has.
+    let mut g = game(None);
+    let t = |g: &Game, edge| super::trace::Trace::new(g, "mend", rect(0, 0, 100, 100), edge).limit;
+    let plain = t(&g, 0);
+    assert!(t(&g, 10) > plain && t(&g, -10) < plain);
+    g.save.skills.insert("magic".into(), (30, 0));
+    assert!(t(&g, 0) > plain);
+    g.save.heroes[0].level = 5;
+    g.save.heroes[0].spells = vec!["mend".into()];
+    g.save.heroes[0].hp = 5;
+    g.save.heroes[0].mp = 20;
+    g.debug_menu(0);
+    assert!(tap(&mut g, 430) && tap(&mut g, 424) && tap(&mut g, 450));
+    g.paint();
+    g.debug_trace(100);
+    assert!(g.save.heroes[0].hp > 5);
+}
+
+#[test]
+fn the_panel_folds_away() {
+    let mut g = game(None);
+    g.paint();
+    let spot = g.spot_of(5, 5);
+    assert!(tap(&mut g, 16));
+    g.paint();
+    assert!(g.save.settings.folded && g.view().h > 1100);
+    assert_eq!(g.spot_of(5, 5), spot, "the page stays where it was");
+    assert!(g.stage.dio.high > 1100);
+    assert!(tap(&mut g, 16));
+    g.paint();
+    assert_eq!(g.view(), VIEW);
+}

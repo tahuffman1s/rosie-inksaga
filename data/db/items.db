@@ -13,6 +13,13 @@ use = heal 25
 price = 8
 desc = Restores 25 health.
 
+[item lockpick]
+name = Lockpick
+kind = loot
+price = 12
+icon = icon.key
+desc = A thin bent wire. It snaps if you hurry.
+
 [item tincture]
 name = Tincture
 kind = use

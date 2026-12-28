@@ -5,7 +5,7 @@
 //! something away: a thing hidden near by, a quest nobody would have told.
 
 use super::stage::{Act, Actor};
-use super::{diorama, facing, Game, FOOT, H, PAGE_H, PAGE_W, PERSON, VIEW, W};
+use super::{diorama, facing, Game, FOOT, PAGE_H, PAGE_W, PERSON, VIEW};
 use crate::db::{Bark, EntKind};
 use crate::gfx::{self, rect, Sprite, CLEAR};
 use rosie_app::rosie_ui::canvas::Canvas;
@@ -133,7 +133,7 @@ impl Game {
 
     /// Those who stand on the page and are awake to talk.
     pub(super) fn people(&self) -> Vec<usize> {
-        (0..self.map.ents.len()).filter(|i| matches!(self.map.ents[*i].kind, EntKind::Npc(_)) && self.on_page(self.map.ents[*i].x, self.map.ents[*i].y) && self.ent_live(&self.map.ents[*i])).collect()
+        (0..self.map.ents.len()).filter(|i| matches!(self.map.ents[*i].kind, EntKind::Npc(_)) && self.seen(self.map.ents[*i].x, self.map.ents[*i].y) && self.ent_live(&self.map.ents[*i])).collect()
     }
 
     fn apart(&self, a: usize, b: (i32, i32)) -> i32 {
@@ -380,7 +380,7 @@ impl Game {
         for b in &self.life.bubbles {
             let (x, y) = match b.who {
                 Some(i) => match self.map.ents.get(i) {
-                    Some(e) if self.on_page(e.x, e.y) => (e.x, e.y),
+                    Some(e) if self.seen(e.x, e.y) => (e.x, e.y),
                     _ => continue,
                 },
                 None => (self.save.x, self.save.y),
@@ -388,7 +388,7 @@ impl Game {
             let r = self.stage.dio.cam.standing((x - ox) as f32 + 0.5, (y - oy) as f32 + FOOT, PERSON);
             let (w, h) = (b.spr.w, b.spr.h);
             let left = (VIEW.x + r.x + r.w as i32 / 2 - w / 2).clamp(VIEW.x + 2, VIEW.x + diorama::VW - w - 2);
-            let mut top = (VIEW.y + r.y - h + 2).max(VIEW.y + 2);
+            let mut top = (VIEW.y + r.y - h + 2).max(VIEW.y + 70);
             // Not over what the other one says.
             for _ in 0..3 {
                 let me = rect(left, top, w, h);
@@ -398,7 +398,7 @@ impl Game {
             }
             taken.push(rect(left, top, w, h));
             let act = Act::Bubble { since: b.since, life: b.life };
-            self.stage.cast.push(Actor::new(b.spr.clone(), left, top, 1, act, rect(VIEW.x, VIEW.y, W - 2 * VIEW.x, (H - VIEW.y).min(VIEW.h as i32))));
+            self.stage.cast.push(Actor::new(b.spr.clone(), left, top, 1, act, self.view()));
         }
     }
 

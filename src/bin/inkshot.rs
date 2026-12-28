@@ -70,6 +70,8 @@ fn main() {
             Some("cards") => g.debug_cards(w[1]),
             Some("look") => g.debug_look_of(inksaga::game::look::Look { skin: n(1) as u8, face: n(2) as u8, eyes: n(3) as u8, extra: n(4) as u8, hair: n(5) as u8, tone: n(6) as u8, wear: n(7) as u8, cloth: n(8) as u8 }),
             Some("maker") => g.debug_maker(),
+            Some("trace") => g.debug_trace(n(1)),
+            Some("fold") => g.save.settings.folded = !g.save.settings.folded,
             Some("recap") => g.debug_recap(),
             Some("set") => g.save.set(w[1], n(2)),
             Some("give") => g.save.give(w[1], n(2).max(1)),

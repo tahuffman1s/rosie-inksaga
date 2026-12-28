@@ -64,8 +64,9 @@ fn a_fight_by_hand_and_by_glyph() {
     g.debug_fight(&["blot".to_string(), "blot".to_string()]);
     g.paint();
     assert_eq!(g.mode_name(), "fight");
-    // A caret drawn over the field is Kindle; then strokes until it is over.
-    g.input(Input::Stroke(inksaga::glyph::drawn("caret", 300, 200, 120)));
+    // The symbol of Kindle drawn from memory casts it; then strokes until it is over.
+    g.input(Input::Stroke(db.symbols["kindle"].iter().map(|p| (300 + (p.0 * 190.0) as i32, 200 + (p.1 * 190.0) as i32)).collect()));
+    assert!(g.save.skills.contains_key("magic"), "a symbol that is known is cast");
     let mut rounds = 0;
     while g.mode_name() == "fight" && rounds < 400 {
         g.paint();

@@ -297,7 +297,7 @@ name = Clemence
 sprite = char.mage
 face = face.folk.mage.7
 script:
-  hcl_student_b: A small glyph makes a small spell. Draw it large, and you get the stronger one, if you've learned it. Draw it NEATLY, and it does more. Draw it badly, and it goes wrong.
+  hcl_student_b: Draw the symbol NEATLY, and the spell does more. Draw it badly, and it hits YOU. And if the monster is much stronger than you, your hand shakes, and you have less time.
   hcl_student_b: Dusk and Leaf spells are stronger under a full moon. Dawn spells are best at the new moon. I failed a test because I didn't believe that.
 
 [npc hcl_gardener]

@@ -3,6 +3,7 @@
 
 use super::diorama::{self, Cam, Diorama, Light};
 use super::stage::{Act, Actor, On};
+use super::trace::{praise, Trace};
 use super::{Dirty, Game, Input, Mode, PANEL, VIEW};
 use crate::battle::{Action, Battle, Outcome, Step};
 use crate::db::{Db, Target};
@@ -18,6 +19,8 @@ use std::rc::Rc;
 #[derive(Clone, PartialEq)]
 enum Sub {
     None,
+    /// The symbol of a spell is being drawn for this order.
+    Draw(Box<Trace>, Action),
     Skills(usize),
     Items(usize),
     /// An order that still needs its foe, or its ally.
@@ -91,6 +94,23 @@ impl Fight {
         f
     }
 
+    pub fn sheet(&self) -> Option<(String, Rect)> {
+        match &self.sub {
+            Sub::Draw(t, _) => Some((t.spell.clone(), t.area)),
+            _ => None,
+        }
+    }
+
+    /// All that this round still has to tell, for tests.
+    #[cfg(test)]
+    pub fn told(&self) -> Vec<String> {
+        std::iter::once(self.msg.clone()).chain(self.steps.iter().map(|s| s.text.clone())).collect()
+    }
+
+    pub fn drawing(&self) -> bool {
+        matches!((&self.phase, &self.sub), (Phase::Orders, Sub::Draw(..)))
+    }
+
     pub fn playing(&self, save: &Save) -> bool {
         matches!(self.phase, Phase::Playing) && save.settings.auto_text
     }
@@ -130,6 +150,34 @@ impl Fight {
         }
     }
 
+    /// Give the order; but if it is a spell that must be drawn, draw it first.
+    fn order(&mut self, g: &Game, a: Action) {
+        if let Action::Cast { spell, fair: 0, .. } = &a {
+            if g.save.settings.draw && self.b.allowed(&a) && g.db.spells.get(spell).is_some_and(|s| s.drawn()) {
+                let foes: Vec<i32> = self.b.foes.iter().filter(|f| f.alive()).map(|f| f.level).collect();
+                let edge = self.b.heroes[self.cur].level - foes.iter().sum::<i32>() / foes.len().max(1) as i32;
+                let t = Trace::new(g, spell, rect(VIEW.x + 208, VIEW.y + 96, 400, 400), edge);
+                self.sub = Sub::Draw(Box::new(t), a);
+                return;
+            }
+        }
+        let db = g.db.clone();
+        self.give(&db, a);
+    }
+
+    /// The symbol is done, or the time is up.
+    fn drawn(&mut self, g: &mut Game) {
+        let Sub::Draw(t, Action::Cast { spell, target, .. }) = std::mem::replace(&mut self.sub, Sub::None) else { return };
+        let score = t.score(g);
+        g.practise("magic", 1 + score / 12);
+        let fair = if score < crate::symbol::BOTCHED { -1 } else { score };
+        let db = g.db.clone();
+        self.give(&db, Action::Cast { spell, target, fair });
+        if matches!(self.phase, Phase::Orders) {
+            self.msg = praise(score).into();
+        }
+    }
+
     /// Show the next thing that happened. `false`: the round has been told.
     fn advance(&mut self) -> bool {
         let Some(s) = self.steps.pop_front() else { return false };
@@ -159,7 +207,7 @@ impl Fight {
         let total: i32 = sizes.iter().sum();
         let n = sizes.len().max(1) as i32;
         let tall = sizes.iter().copied().max().unwrap_or(32);
-        let scale = [6, 5, 4, 3, 2].into_iter().find(|s| total * s + (n - 1) * 16 <= 780 && tall * s <= 384).unwrap_or(2);
+        let scale = [9, 6, 5, 4, 3, 2].into_iter().find(|s| total * s + (n - 1) * 16 <= 780 && tall * s <= if tall < 24 { 160 } else { 384 }).unwrap_or(2);
         let gap = ((800 - total * scale) / (n + 1)).clamp(8, 90);
         let width = total * scale + gap * (n - 1);
         let mut x = VIEW.x + (VIEW.w as i32 - width) / 2;
@@ -176,8 +224,8 @@ impl Fight {
 }
 
 /// Where the foes stand, and where the party does (down from the top of the view).
-const FOOT: i32 = 448;
-const RANK: i32 = 522;
+const FOOT: i32 = 488;
+const RANK: i32 = 562;
 
 /// The country a battle is fought in, which decides what stands around it.
 fn scene_of(theme: &str, kind: &str, tile: char) -> &'static str {
@@ -360,7 +408,7 @@ fn look(g: &mut Game) {
     if g.indoors() {
         sky.fog = 0;
     }
-    let d = Diorama::render(Cam::battle(), AX, AY, &sky, |x, y| g.cell(x, y));
+    let d = Diorama::render(diorama::VH, Cam::battle(), AX, AY, &sky, |x, y| g.cell(x, y));
     g.map = map;
     g.page = page;
     g.stage.dio = Rc::new(d);
@@ -386,8 +434,12 @@ fn finish(g: &mut Game, f: &mut Fight) {
             s.mp = h.mp;
         }
     }
+    if f.b.outcome == Outcome::Won {
+        let mons: Vec<String> = f.b.foes.iter().map(|f| f.id.clone()).collect();
+        g.jobs_beaten(&mons);
+    }
     for foe in &f.b.foes {
-        if f.b.outcome == Outcome::Won {
+        if f.b.outcome == Outcome::Won && !foe.id.starts_with("folk:") {
             *g.save.beaten.entry(foe.id.clone()).or_insert(0) += 1;
             if g.db.monsters.get(&foe.id).is_some_and(|m| m.boss) {
                 g.save.tell(format!("You beat {}.", foe.name));
@@ -397,6 +449,10 @@ fn finish(g: &mut Game, f: &mut Fight) {
             g.save.seen.insert(format!("scan.{}", foe.id));
         }
     }
+}
+
+fn glyph_likeness(db: &Db, spell: &str, stroke: &[(i32, i32)]) -> Option<i32> {
+    db.symbols.get(spell).map(|s| crate::symbol::likeness(stroke, s))
 }
 
 pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
@@ -471,6 +527,13 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                 }
             }
         }
+        Phase::Orders if input == Input::Tick => {
+            g.dirty = Dirty::None;
+            if matches!(&f.sub, Sub::Draw(t, _) if t.over(g.now_ms)) {
+                f.drawn(g);
+                g.touch(Dirty::Some);
+            }
+        }
         Phase::Orders => {
             orders_input(g, &mut f, input, hit);
             f.since = g.now_ms;
@@ -489,7 +552,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
     let db = g.db.clone();
     let hero = f.b.heroes[f.cur].clone();
     // A spell chosen: who is it for?
-    let aim = |f: &mut Fight, spell: &str, fair: i32, near: Option<usize>| {
+    let aim = |g: &Game, f: &mut Fight, spell: &str, fair: i32, near: Option<usize>| {
         let Some(sp) = db.spells.get(spell) else { return };
         if hero.mp < sp.cost {
             f.msg = format!("{} needs more Ink for {} ({}).", hero.name, sp.name, sp.cost);
@@ -499,7 +562,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
         match sp.target {
             Target::Foe if near.is_none() && f.b.foes.iter().filter(|x| x.alive()).count() > 1 => f.sub = Sub::PickFoe(a),
             Target::Ally if near.is_none() && f.b.heroes.len() > 1 => f.sub = Sub::PickAlly(a),
-            _ => f.give(&db, a),
+            _ => f.order(g, a),
         }
     };
     match (input, hit) {
@@ -507,46 +570,46 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
             if !s.iter().any(|p| VIEW.contains(p.0, p.1)) {
                 return;
             }
-            let mut among: Vec<&str> = vec!["line"];
-            for (sp, _) in &hero.skills {
-                if let Some(d) = db.spells.get(sp) {
-                    if !d.glyph.is_empty() && !among.contains(&d.glyph.as_str()) {
-                        among.push(d.glyph.as_str());
-                    }
+            if let Sub::Draw(t, _) = &mut f.sub {
+                t.strokes.push(s);
+                if t.whole(g) {
+                    f.drawn(g);
                 }
-            }
-            let Some(r) = glyph::read(&s, &among) else {
-                f.msg = "No spell has that glyph. Open Skills to see them.".into();
                 return;
-            };
+            }
             // The foe the stroke was drawn over.
             let rects = f.foe_rects(g);
+            let (cx, cy) = (s.iter().map(|p| p.0).sum::<i32>() / s.len() as i32, s.iter().map(|p| p.1).sum::<i32>() / s.len() as i32);
             let near = (0..rects.len()).filter(|&i| f.b.foes[i].alive()).min_by_key(|&i| {
                 let c = (rects[i].x + rects[i].w as i32 / 2, rects[i].y + rects[i].h as i32 / 2);
-                (c.0 - r.centre.0 as i32).abs() + (c.1 - r.centre.1 as i32).abs() / 2
+                (c.0 - cx).abs() + (c.1 - cy).abs() / 2
             });
-            if r.glyph == "line" {
+            if glyph::read(&s, &["line"]).is_some_and(|r| r.glyph == "line") {
                 if let Some(t) = near {
                     f.give(&db, Action::Attack { target: t });
                 }
                 return;
             }
-            let want = if r.size < 190.0 { 1 } else if r.size < 360.0 { 2 } else { 3 };
-            let mut known: Vec<&crate::db::Spell> = hero.skills.iter().filter_map(|(s, _)| db.spells.get(s)).filter(|d| d.glyph == r.glyph).collect();
-            known.sort_by_key(|d| d.tier);
-            let pick = known.iter().rev().find(|d| d.tier <= want).or(known.first()).copied();
-            if let Some(sp) = pick {
-                let ally = match sp.target {
-                    // The one who needs it most.
-                    Target::Ally => {
-                        let fallen = sp.kind == "revive";
-                        (0..f.b.heroes.len()).filter(|&i| f.b.heroes[i].alive() != fallen).min_by_key(|&i| f.b.heroes[i].hp * 100 / f.b.heroes[i].max_hp().max(1)).or(Some(f.cur))
-                    }
-                    _ => near,
-                };
-                aim(f, &sp.id.clone(), r.fair, ally);
+            // A symbol drawn from memory, without an outline: a little better for it.
+            let best = hero.skills.iter().filter_map(|(id, _)| Some((glyph_likeness(&db, id, &s)?, id.clone()))).max();
+            match best {
+                Some((like, id)) if like >= 45 => {
+                    let Some(sp) = db.spells.get(&id) else { return };
+                    let ally = match sp.target {
+                        // The one who needs it most.
+                        Target::Ally => {
+                            let fallen = sp.kind == "revive";
+                            (0..f.b.heroes.len()).filter(|&i| f.b.heroes[i].alive() != fallen).min_by_key(|&i| f.b.heroes[i].hp * 100 / f.b.heroes[i].max_hp().max(1)).or(Some(f.cur))
+                        }
+                        _ => near,
+                    };
+                    g.practise("magic", 3 + like / 12);
+                    aim(g, f, &id, (like + 10).min(100), ally);
+                }
+                _ => f.msg = "That is no symbol you know. Open Skills to choose a spell.".into(),
             }
         }
+        (_, Some(363)) if matches!(f.sub, Sub::Draw(..)) => f.drawn(g),
         (Input::Back, _) | (_, Some(362)) => {
             if f.sub != Sub::None {
                 f.sub = Sub::None;
@@ -580,7 +643,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
         (_, Some(id)) if (300..310).contains(&id) => {
             let t = (id - 300) as usize;
             match f.sub.clone() {
-                Sub::PickFoe(Action::Cast { spell, fair, .. }) => f.give(&db, Action::Cast { spell, target: t, fair }),
+                Sub::PickFoe(Action::Cast { spell, fair, .. }) => f.order(g, Action::Cast { spell, target: t, fair }),
                 Sub::PickFoe(Action::Item { item, .. }) => f.give(&db, Action::Item { item, target: t }),
                 Sub::None | Sub::PickFoe(_) => f.give(&db, Action::Attack { target: t }),
                 _ => {}
@@ -589,7 +652,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
         (_, Some(id)) if (320..324).contains(&id) => {
             let t = (id - 320) as usize;
             match f.sub.clone() {
-                Sub::PickAlly(Action::Cast { spell, fair, .. }) => f.give(&db, Action::Cast { spell, target: t, fair }),
+                Sub::PickAlly(Action::Cast { spell, fair, .. }) => f.order(g, Action::Cast { spell, target: t, fair }),
                 Sub::PickAlly(Action::Item { item, .. }) => f.give(&db, Action::Item { item, target: t }),
                 _ => {}
             }
@@ -613,7 +676,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
             match f.sub.clone() {
                 Sub::Skills(page) => {
                     if let Some((sp, _)) = hero.skills.get(page * 5 + row) {
-                        aim(f, &sp.clone(), 0, None);
+                        aim(g, f, &sp.clone(), 0, None);
                     }
                 }
                 Sub::Items(page) => {
@@ -673,15 +736,14 @@ fn number(g: &mut Game, x: i32, y: i32, amount: i32, since: u64) {
     });
 }
 
-/// A glyph's shape, small, for the list of skills.
-fn draw_glyph(g: &mut Game, name: &str, x: i32, y: i32, size: i32) {
-    let pts = glyph::drawn(name, x, y, size);
-    for w in pts.windows(2) {
-        g.canvas.line(w[0].0 as f32, w[0].1 as f32, w[1].0 as f32, w[1].1 as f32, 3.0, 0);
+/// The symbol of a spell, small, for lists.
+pub(super) fn draw_symbol(g: &mut Game, spell: &str, x: i32, y: i32, size: i32, thick: f32) {
+    let Some(s) = g.db.symbols.get(spell) else { return };
+    let p: Vec<(f32, f32)> = s.iter().map(|p| (x as f32 + p.0 * size as f32, y as f32 + p.1 * size as f32)).collect();
+    for w in p.windows(2) {
+        g.canvas.line(w[0].0, w[0].1, w[1].0, w[1].1, thick, 0);
     }
-    if let Some(p) = pts.first() {
-        g.canvas.fill_circle(p.0 as f32, p.1 as f32, 4.0, 0);
-    }
+    g.canvas.fill_circle(p[0].0, p[0].1, thick * 1.3, 0);
 }
 
 /// Someone on the ground of the battle, with their shadow.
@@ -693,7 +755,6 @@ fn stand(g: &mut Game, name: &str, r: Rect, scale: i32, how: Blit, act: Act) {
 
 pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let db = g.db.clone();
-    g.paint_status();
     // The ground of the place, running away from us.
     look(g);
     let dio = g.stage.dio.clone();
@@ -709,7 +770,8 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let rects = f.foe_rects(g);
     for (i, r) in rects.iter().enumerate() {
         let foe = &f.b.foes[i];
-        if f.gone[i] || (!foe.alive() && !matches!(f.phase, Phase::Playing)) {
+        // They step aside while a symbol is drawn.
+        if f.drawing() || f.gone[i] || (!foe.alive() && !matches!(f.phase, Phase::Playing)) {
             continue;
         }
         let scale = (r.w as i32 / g.sprites.get(&foe.sprite).map_or(32, |s| s.w.max(s.h))).max(1);
@@ -772,6 +834,12 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
             g.act(&name, r.x + (r.w as i32 - 32 * k) / 2, r.y + (r.h as i32 - 32 * k) / 2, k, Blit::default(), Act::Burst { since: f.since }, VIEW);
         }
     }
+    if let (Phase::Orders, Sub::Draw(t, _)) = (&f.phase, &f.sub) {
+        t.paint(g);
+    }
+    if !f.drawing() {
+        g.paint_status();
+    }
     // What is happening.
     let mr = rect(VIEW.x, VIEW.y + VIEW.h as i32 - 116, VIEW.w as i32, 116);
     gfx::window(&mut g.canvas, mr);
@@ -779,7 +847,8 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let msg = match (&f.phase, &f.sub) {
         (Phase::Orders, Sub::PickFoe(_)) => "Choose an enemy.".to_string(),
         (Phase::Orders, Sub::PickAlly(_)) => "Choose an ally.".to_string(),
-        (Phase::Orders, _) if f.msg.is_empty() => format!("{}: tap an enemy to attack, draw a glyph on it to cast, or choose below.", hero.name),
+        (Phase::Orders, Sub::Draw(t, _)) => format!("{}: trace the symbol of {}, from the ring on. Tap Cast when it is done.", hero.name, db.spells.get(&t.spell).map_or("", |s| s.name.as_str())),
+        (Phase::Orders, _) if f.msg.is_empty() => format!("{}: tap an enemy to attack, draw a symbol to cast, or choose below.", hero.name),
         _ => f.msg.clone(),
     };
     gfx::text_in(&mut g.canvas, &mut g.text, &msg, &gfx::STORY, rect(mr.x + 20, mr.y + 16, mr.w as i32 - 40, 84), Align::Left, Some(2));
@@ -788,6 +857,14 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let listing = matches!(f.sub, Sub::Skills(_) | Sub::Items(_)) && matches!(f.phase, Phase::Orders);
     if listing {
         paint_list(g, f);
+        return;
+    }
+    if let (Phase::Orders, Sub::Draw(t, _)) = (&f.phase, &f.sub) {
+        gfx::text_in(&mut g.canvas, &mut g.text, "Time", &gfx::UI_B, rect(PANEL.x + 40, PANEL.y + 36, 90, 30), Align::Left, Some(1));
+        t.paint_time(g, rect(PANEL.x + 130, PANEL.y + 38, 640, 26));
+        gfx::text_in(&mut g.canvas, &mut g.text, "The closer you keep to the symbol, the stronger the spell. If it goes badly wrong, it turns on you.", &gfx::STORY, rect(PANEL.x + 40, PANEL.y + 92, 730, 90), Align::Left, Some(2));
+        g.icon_button(rect(PANEL.x + 40, PANEL.y + 220, 350, 100), Some("icon.check"), "Cast", 363, false, false);
+        g.icon_button(rect(PANEL.x + 420, PANEL.y + 220, 350, 100), Some("icon.x"), "Back", 362, false, false);
         return;
     }
     let (x, w) = (PANEL.x + 24, 566);
@@ -860,8 +937,7 @@ fn paint_list(g: &mut Game, f: &Fight) {
                 .iter()
                 .filter_map(|(s, _)| db.spells.get(s))
                 .map(|s| {
-                    let how = if s.glyph.is_empty() { String::new() } else { ["", "Draw small. ", "Draw medium. ", "Draw large. "][s.tier.clamp(0, 3) as usize].to_string() };
-                    (s.name.clone(), format!("{} Ink", s.cost), format!("{how}{}", s.desc), (!s.glyph.is_empty()).then(|| s.glyph.clone()), s.cost <= hero.mp)
+                    (s.name.clone(), format!("{} Ink", s.cost), s.desc.clone(), s.drawn().then(|| s.id.clone()), s.cost <= hero.mp)
                 })
                 .collect(),
             *p,
@@ -876,7 +952,7 @@ fn paint_list(g: &mut Game, f: &Fight) {
         gfx::plate(&mut g.canvas, r, 255, 3);
         let mut tx = r.x + 14;
         if let Some(gl) = gl {
-            draw_glyph(g, gl, r.x + 14, r.y + 12, 36);
+            draw_symbol(g, gl, r.x + 12, r.y + 10, 44, 2.6);
             tx = r.x + 62;
         }
         gfx::text_in(&mut g.canvas, &mut g.text, name, if *ok { &gfx::UI_B } else { &gfx::UI }, rect(tx, r.y + 6, 330, 26), Align::Left, Some(1));

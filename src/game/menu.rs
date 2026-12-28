@@ -2,7 +2,8 @@
 //! the map, and the settings. And the shops.
 
 use super::stage::Act;
-use super::{book, glyph_word, map, Dirty, Game, Input, Mode, H, W};
+use super::trace::{praise, Trace};
+use super::{book, map, Dirty, Game, Input, Mode, H, W};
 use crate::db::{Shop, STATS};
 use crate::gfx::{self, rect, Blit};
 use crate::world::Map;
@@ -42,11 +43,21 @@ pub(crate) struct Menu {
     /// Which of [`book::PAGES`] is open, and which monster in it.
     pub(super) sub: usize,
     pub(super) monster: Option<String>,
+    /// A spell that is being drawn: by which hero.
+    trace: Option<(Trace, usize)>,
 }
 
 impl Menu {
+    pub fn sheet_of(&self) -> Option<(String, Rect)> {
+        self.trace.as_ref().map(|t| (t.0.spell.clone(), t.0.area))
+    }
+    /// The sheet that is drawn on.
+    pub fn sheet(&self) -> Option<Rect> {
+        self.trace.as_ref().map(|t| rect(t.0.area.x - 30, t.0.area.y - 30, t.0.area.w as i32 + 60, t.0.area.h as i32 + 60))
+    }
+
     pub fn at(tab: Tab) -> Menu {
-        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None, kind: 0, sub: 0, monster: None }
+        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None, kind: 0, sub: 0, monster: None, trace: None }
     }
 }
 
@@ -208,12 +219,50 @@ fn use_item(g: &mut Game, item: &str, hero: usize) -> Result<String, String> {
             }
             h.spells.push(arg.clone());
             let sp = db.spells.get(&arg);
-            format!("{name} learned {}{}.", sp.map_or(arg.as_str(), |s| s.name.as_str()), sp.filter(|s| !s.glyph.is_empty()).map_or(String::new(), |s| format!(" (draw a {})", glyph_word(&s.glyph))))
+            format!("{name} learned {}.", sp.map_or(arg.as_str(), |s| s.name.as_str()))
         }
         _ => return Err("No effect.".into()),
     };
     g.save.give(item, -1);
     Ok(out)
+}
+
+/// A spell cast outside of battle, drawn so well (0: not drawn). Returns what to tell.
+fn cast_here(g: &mut Game, hero: usize, spell: &str, score: i32) -> String {
+    let db = g.db.clone();
+    let Some(sp) = db.spells.get(spell) else { return String::new() };
+    let caster = &g.save.heroes[hero];
+    let (name, max, mag, level) = (caster.name.clone(), caster.stats(&db)[0], caster.stats(&db)[4], caster.level);
+    g.save.heroes[hero].mp -= sp.cost;
+    let drawn = g.save.settings.draw && sp.drawn();
+    if drawn {
+        g.practise("magic", 1 + score / 12);
+        if score < crate::symbol::BOTCHED {
+            let h = &mut g.save.heroes[hero];
+            h.hp = (h.hp - max / 7).max(1);
+            return format!("The symbol breaks! {} hurts {name}.", sp.name);
+        }
+    }
+    let worth = crate::symbol::worth(if drawn { score } else { 0 });
+    let how = if drawn { format!("{} ", praise(score)) } else { String::new() };
+    if sp.id == "lantern" {
+        g.save.glow = 220 * worth / 100;
+        return format!("{how}A light goes with you for a while.");
+    }
+    let power = (mag * sp.power / 100 + level * 2 + sp.power / 6) * worth / 100;
+    let party = g.save.party.clone();
+    let mut order: Vec<usize> = (0..g.save.heroes.len()).filter(|&i| party.contains(&g.save.heroes[i].id) && g.save.heroes[i].hp > 0).collect();
+    order.sort_by_key(|&i| g.save.heroes[i].hp * 100 / g.save.heroes[i].stats(&db)[0].max(1));
+    let all = sp.target == crate::db::Target::Allies;
+    let targets: Vec<usize> = if all { order } else { order.into_iter().take(1).collect() };
+    let mut told = Vec::new();
+    for i in targets {
+        let max = g.save.heroes[i].stats(&db)[0];
+        let was = g.save.heroes[i].hp;
+        g.save.heroes[i].hp = (was + power).min(max);
+        told.push(format!("{} +{}", g.save.heroes[i].name, g.save.heroes[i].hp - was));
+    }
+    format!("{how}{}.", told.join(", "))
 }
 
 pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
@@ -222,6 +271,40 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
     g.touch(Dirty::Some);
     let mut close = false;
     let mut run = None;
+    if let Some((t, hero)) = &mut m.trace {
+        let mut done = false;
+        match (&input, hit) {
+            (Input::Stroke(s), _) => {
+                t.strokes.push(s.clone());
+                done = t.whole(g);
+            }
+            (Input::Tick, _) => {
+                done = t.over(g.now_ms);
+                if !done {
+                    g.dirty = Dirty::None;
+                }
+            }
+            (_, Some(427)) => done = true,
+            (Input::Back, _) | (_, Some(428)) => {
+                m.trace = None;
+                g.mode = Mode::Menu(m);
+                return;
+            }
+            _ => {}
+        }
+        if done {
+            let (score, hero, spell) = (t.score(g), *hero, t.spell.clone());
+            m.trace = None;
+            m.note = cast_here(g, hero, &spell, score);
+        }
+        g.mode = Mode::Menu(m);
+        return;
+    }
+    if input == Input::Tick {
+        g.mode = Mode::Menu(m);
+        g.dirty = Dirty::None;
+        return;
+    }
     match (&input, hit) {
         (Input::Back, _) | (_, Some(405)) => {
             if m.view != View::Main {
@@ -362,23 +445,14 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                     let spell = g.save.heroes.get(m.hero).and_then(|h| h.spells.get(k).cloned());
                     if let Some(sp) = spell.and_then(|s| db.spells.get(&s)) {
                         let caster = &g.save.heroes[m.hero];
-                        if sp.kind != "heal" {
-                            m.note = sp.desc.clone();
+                        if sp.kind != "heal" && sp.id != "lantern" {
+                            m.note = format!("{} It is for battle.", sp.desc);
                         } else if caster.mp < sp.cost || caster.hp == 0 {
                             m.note = "Not enough Ink.".into();
+                        } else if g.save.settings.draw && sp.drawn() {
+                            m.trace = Some((Trace::new(g, &sp.id, rect(W / 2 - 230, 330, 460, 460), 0), m.hero));
                         } else {
-                            let power = caster.stats(&db)[4] * sp.power / 100 + caster.level * 2 + sp.power / 6;
-                            let all = sp.target == crate::db::Target::Allies;
-                            let party = g.save.party.clone();
-                            let mut order: Vec<usize> = (0..g.save.heroes.len()).filter(|&i| party.contains(&g.save.heroes[i].id) && g.save.heroes[i].hp > 0).collect();
-                            order.sort_by_key(|&i| g.save.heroes[i].hp * 100 / g.save.heroes[i].stats(&db)[0].max(1));
-                            let targets: Vec<usize> = if all { order } else { order.into_iter().take(1).collect() };
-                            for i in targets {
-                                let max = g.save.heroes[i].stats(&db)[0];
-                                g.save.heroes[i].hp = (g.save.heroes[i].hp + power).min(max);
-                            }
-                            g.save.heroes[m.hero].mp -= sp.cost;
-                            m.note = format!("Cast {}.", sp.name);
+                            m.note = cast_here(g, m.hero, &sp.id, 0);
                         }
                     }
                 }
@@ -418,6 +492,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         (_, Some(507)) => g.save.settings.foes = (g.save.settings.foes + 1) % 3,
         (_, Some(508)) => g.save.settings.clock24 = !g.save.settings.clock24,
         (_, Some(509)) => g.save.settings.guide = !g.save.settings.guide,
+        (_, Some(512)) => g.save.settings.draw = !g.save.settings.draw,
         (_, Some(510)) => g.save.settings.nights = !g.save.settings.nights,
         (_, Some(511)) => g.save.settings.weather = !g.save.settings.weather,
         (_, Some(506)) => g.save.settings.motion = !g.save.settings.motion,
@@ -510,6 +585,16 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
         g.news = false;
     }
     frame(g, m.tab);
+    if let Some((t, hero)) = &m.trace {
+        let (who, name) = (g.save.heroes[*hero].name.clone(), db.spells.get(&t.spell).map_or(String::new(), |s| s.name.clone()));
+        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{who} casts {name}"), &gfx::HEAD, rect(50, 156, W - 100, 44), Align::Center, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, "Trace the symbol, from the ring on.", &gfx::STORY_I, rect(50, 204, W - 100, 40), Align::Center, Some(1));
+        t.paint_time(g, rect(120, 254, W - 240, 22));
+        t.paint(g);
+        g.icon_button(rect(100, 880, 300, 90), Some("icon.check"), "Cast", 427, false, false);
+        g.icon_button(rect(425, 880, 300, 90), Some("icon.x"), "Back", 428, false, false);
+        return;
+    }
     let note = |g: &mut Game, y: i32| {
         gfx::text_in(&mut g.canvas, &mut g.text, &m.note, &gfx::STORY_I, rect(50, y, W - 100, 60), Align::Left, Some(2));
     };
@@ -614,16 +699,11 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             let page = m.page.min(pages - 1);
             for (k, id) in h.spells.iter().skip(page * ROWS).take(ROWS).enumerate() {
                 if let Some(sp) = db.spells.get(id) {
-                    let how = if sp.glyph.is_empty() { String::new() } else { format!("Draw a {}{}.  ", ["", "small ", "medium ", "large "][sp.tier.clamp(0, 3) as usize], glyph_word(&sp.glyph)) };
-                    let icon = if sp.glyph.is_empty() { Some(format!("icon.el.{}", sp.school)).filter(|i| g.sprites.has(i)).unwrap_or("icon.star".into()) } else { String::new() };
-                    list_row(g, k, 450 + k as u32, Row { icon: &icon, title: &sp.name, right: &format!("{} Ink", sp.cost), sub: &format!("{how}{}", sp.desc), on: false });
-                    if !sp.glyph.is_empty() {
+                    let icon = if sp.drawn() { String::new() } else { Some(format!("icon.el.{}", sp.school)).filter(|i| g.sprites.has(i)).unwrap_or("icon.star".into()) };
+                    list_row(g, k, 450 + k as u32, Row { icon: &icon, title: &sp.name, right: &format!("{} Ink", sp.cost), sub: &sp.desc, on: false });
+                    if sp.drawn() {
                         let r = row_rect(k);
-                        let pts = crate::glyph::drawn(&sp.glyph, r.x + 10, r.y + 20, 44);
-                        for w in pts.windows(2) {
-                            g.canvas.line(w[0].0 as f32, w[0].1 as f32, w[1].0 as f32, w[1].1 as f32, 3.5, 0);
-                        }
-                        g.canvas.fill_circle(pts[0].0 as f32, pts[0].1 as f32, 5.0, 0);
+                        super::fight::draw_symbol(g, id, r.x + 8, r.y + 18, 50, 2.8);
                     }
                 }
             }
@@ -707,15 +787,16 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 (508, "icon.sun", "Clock", if s.clock24 { "24 hours" } else { "AM / PM" }, ""),
                 (503, "icon.lamp", "Dim light in caves", yes(s.living_lamp), "The front light follows the game."),
                 (502, "icon.page", "Flip reader on the Verso", yes(s.turn_reader), "Play upside down on the other side of the world."),
+                (512, "icon.quill", "Draw spells", yes(s.draw), "Trace a symbol to cast. Off: just choose the spell."),
                 (505, "icon.x", "Save and quit to title", "", ""),
             ];
             for (k, (id, icon, label, value, sub)) in rows.iter().enumerate() {
-                let r = rect(60, 142 + k as i32 * 66, W - 120, 64);
+                let r = rect(60, 140 + k as i32 * 62, W - 120, 60);
                 row_in(g, r, *id, &Row { icon, title: label, right: value, sub, on: false }, 1);
             }
             let t = g.save.play_s;
-            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 938, W - 120, 30), Align::Center, Some(1));
-            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. Draw a glyph over it to cast; bigger glyphs cast stronger spells. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 968, W - 140, 60), Align::Center, None);
+            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 950, W - 120, 30), Align::Center, Some(1));
+            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. If you know a symbol by heart, draw it over the enemy to cast at once. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 980, W - 140, 60), Align::Center, None);
             note(g, 1032);
         }
     }

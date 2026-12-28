@@ -9,6 +9,7 @@ pub mod data;
 pub mod db;
 pub mod gfx;
 pub mod glyph;
+pub mod symbol;
 pub mod guide;
 pub mod script;
 pub mod state;

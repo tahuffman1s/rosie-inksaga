@@ -151,6 +151,7 @@ impl Ctx<'_> {
                         self.err(at, format!("no shop {s:?}"));
                     }
                 }
+                Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) => {}
                 Stmt::Cards(s) => {
                     if !self.db.gamblers.contains_key(&s) {
                         self.err(at, format!("no gambler {s:?}"));
@@ -237,7 +238,7 @@ impl Ctx<'_> {
                 EntKind::Trigger { script, .. } => format!("trigger {script}"),
                 EntKind::Thin { .. } => "a thin place".into(),
                 EntKind::Rub { script } => format!("rubbing {script}"),
-                EntKind::Secret(s) => format!("secret {s}"),
+                EntKind::Secret(s) | EntKind::Thing(s) => format!("secret {s}"),
                 EntKind::Mark => "a mark".into(),
             };
             let ok = match e.kind {
@@ -287,7 +288,7 @@ impl Ctx<'_> {
                     }
                     self.used_scripts.insert(script.clone());
                 }
-                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) => {}
+                EntKind::Sign(_) | EntKind::Mark | EntKind::Secret(_) | EntKind::Thing(_) => {}
             }
         }
     }

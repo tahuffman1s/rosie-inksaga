@@ -7,10 +7,17 @@ pub mod diorama;
 mod fish;
 pub mod life;
 pub mod look;
+mod trace;
 pub mod turn;
 #[cfg(test)]
 mod tests;
+mod crime;
+mod craft;
 mod fight;
+pub mod folk;
+mod jobs;
+mod lock;
+mod pocket;
 pub mod sky;
 mod map;
 mod menu;
@@ -33,7 +40,9 @@ use std::rc::Rc;
 
 pub const W: i32 = 825;
 pub const H: i32 = 1200;
-pub const VIEW: Rect = Rect::new(4, 44, 816, 720);
+pub const VIEW: Rect = Rect::new(4, 4, 816, 760);
+/// The view when the panel is folded away.
+pub const TALL: Rect = Rect::new(4, 4, 816, 1190);
 pub const PANEL: Rect = Rect::new(4, 770, 816, 424);
 
 #[derive(Clone, Debug, PartialEq)]
@@ -74,6 +83,11 @@ pub(crate) enum Mode {
     Inn { price: i32 },
     Blot(Box<blot::Blot>),
     Fish(Box<fish::Fishing>),
+    Deed(Box<crime::Deed>),
+    Lock(Box<lock::Lock>),
+    Pocket(Box<pocket::Pocket>),
+    Craft(Box<craft::Craft>),
+    Board(Box<jobs::Board>),
     /// What happened before, when a save is opened.
     Recap,
     Card { a: String, b: String },
@@ -162,10 +176,14 @@ pub struct Game {
     pub forced: Option<(i32, sky::Weather)>,
     /// The party has pitched a tent: time to talk.
     pub(crate) camped: bool,
+    /// The picture that is painted has the tall view.
+    tall: bool,
+    /// The words over the view, as they were made.
+    signs: std::collections::HashMap<String, Rc<Sprite>>,
     /// The talk of the street.
     pub(crate) life: life::Life,
     /// The buttons at the corner of the view, as they were painted.
-    corner: (bool, bool),
+    corner: (bool, bool, Option<&'static str>),
 }
 
 /// Where the main quest goes on.
@@ -321,6 +339,21 @@ fn cut_out(s: &Rc<Sprite>, ground: &Rc<Sprite>) -> Rc<Sprite> {
     Rc::new(Sprite { w, h, px })
 }
 
+/// What can be learned by doing it: id, name, and what it is good for.
+pub const SKILLS: [(&str, &str, &str); 7] = [
+    ("magic", "Magic", "More time to draw a symbol, and more of it is shown."),
+    ("fishing", "Fishing", "Larger fish, and a stronger line."),
+    ("cooking", "Cooking", "Harder dishes, and better ones."),
+    ("smithing", "Smithing", "Better metal, and finer work."),
+    ("enchanting", "Enchanting", "Stronger enchantments."),
+    ("locks", "Lockpicking", "Slower tumblers, and picks that last."),
+    ("hands", "Light Fingers", "Pockets and shelves, and nobody the wiser."),
+];
+
+pub fn skill_name(id: &str) -> &'static str {
+    SKILLS.iter().find(|s| s.0 == id).map_or("", |s| s.1)
+}
+
 /// How many games can be kept.
 pub const SLOTS: usize = 3;
 
@@ -450,7 +483,9 @@ impl Game {
             forced: None,
             camped: false,
             life: Default::default(),
-            corner: (false, false),
+            tall: false,
+            signs: std::collections::HashMap::new(),
+            corner: (false, false, None),
         };
         g.guide = Rc::new(crate::guide::Guide::new(&g.db));
         g.slot = g.last_slot().unwrap_or(0);
@@ -479,7 +514,7 @@ impl Game {
     }
     /// Is a walk in progress, or a battle playing itself: does the game want time?
     pub fn wants_tick(&self) -> bool {
-        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save)) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || self.toast.is_some()
+        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save) || f.drawing()) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || matches!(&self.mode, Mode::Deed(m) if m.waits()) || matches!(&self.mode, Mode::Lock(m) if m.waits()) || matches!(&self.mode, Mode::Pocket(m) if m.waits()) || matches!(&self.mode, Mode::Craft(m) if m.waits()) || matches!(&self.mode, Mode::Board(m) if m.waits()) || self.toast.is_some()
     }
     /// How long a step, or a beat of a battle, takes (ms).
     pub fn beat_ms(&self) -> u64 {
@@ -499,7 +534,7 @@ impl Game {
     }
     /// Does a moving finger leave ink (battles, rubbings)?
     pub fn wants_ink(&self) -> bool {
-        self.in_fight() || self.in_field()
+        self.in_fight() || self.in_field() || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some())
     }
     /// Is the party at a thin place, waiting for the reader to be turned?
     pub fn at_thin_place(&self) -> bool {
@@ -530,6 +565,11 @@ impl Game {
             Mode::Inn { .. } => "inn",
             Mode::Blot(_) => "blot",
             Mode::Fish(_) => "fish",
+            Mode::Deed(_) => "deed",
+            Mode::Lock(_) => "lock",
+            Mode::Pocket(_) => "pocket",
+            Mode::Craft(_) => "craft",
+            Mode::Board(_) => "board",
             Mode::Recap => "recap",
             Mode::Card { .. } => "card",
             Mode::Thin { .. } => "thin",
@@ -580,11 +620,11 @@ impl Game {
             return;
         }
         self.save.saved_at = self.now_unix;
-        let Some(text) = self.save.try_text() else {
-            self.toast = Some(("The game could not be saved.".into(), 12));
-            return;
-        };
         if let Some(p) = self.save_path() {
+            let Some(text) = self.save.try_text() else {
+                self.toast = Some(("The game could not be saved.".into(), 12));
+                return;
+            };
             let tmp = p.with_extension("tmp");
             if let Some(dir) = p.parent() {
                 let _ = std::fs::create_dir_all(dir);
@@ -661,6 +701,12 @@ impl Game {
         self.facing.clear();
         self.hush();
         self.save.map = id.to_string();
+        // What is not drawn on the maps: a strongbox, a notice board.
+        for (what, at) in [("coffer", self.coffer()), ("board", self.board_spot())] {
+            if let Some((x, y)) = at {
+                self.map.ents.push(Ent { sym: '\u{E800}', x, y, kind: EntKind::Thing(what.into()), cond: None, nth: 0 });
+            }
+        }
         true
     }
 
@@ -720,6 +766,7 @@ impl Game {
             return false;
         }
         match &e.kind {
+            EntKind::Npc(id) => !self.gone(id),
             EntKind::Secret(id) => self.save.var(&format!("secret.{id}")) == 0,
             _ => true,
         }
@@ -736,7 +783,7 @@ impl Game {
             (e.x, e.y) == (x, y)
                 && self.ent_live(e)
                 && match &e.kind {
-                    EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) => true,
+                    EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_) => true,
                     EntKind::Rub { .. } => false,
                     _ => false,
                 }
@@ -812,6 +859,18 @@ impl Game {
     pub fn debug_maker(&mut self) {
         self.mode = Mode::Maker(Box::new(look::Maker::new(self, true)));
     }
+    /// Draw the symbol that is asked for, so many per cent of it.
+    pub fn debug_trace(&mut self, percent: i32) {
+        let Some((spell, area)) = (match &self.mode {
+            Mode::Fight(f) => f.sheet(),
+            Mode::Menu(m) => m.sheet_of(),
+            _ => None,
+        }) else { return };
+        let Some(s) = self.db.symbols.get(&spell) else { return };
+        let n = (s.len() as i32 * percent / 100).max(2) as usize;
+        let p: Vec<(i32, i32)> = s[..n].iter().map(|p| (area.x + (p.0 * area.w as f32) as i32, area.y + (p.1 * area.h as f32) as i32)).collect();
+        self.input(Input::Stroke(p));
+    }
     pub fn debug_recap(&mut self) {
         self.mode = Mode::Recap;
     }
@@ -832,7 +891,7 @@ impl Game {
                 EntKind::Warp { map, .. } => (e.x, e.y, "warp", map.clone()),
                 EntKind::Thin { map, .. } => (e.x, e.y, "thin", map.clone()),
                 EntKind::Rub { .. } => (e.x, e.y, "rub", String::new()),
-                EntKind::Mark | EntKind::Secret(_) => (e.x, e.y, "mark", String::new()),
+                EntKind::Mark | EntKind::Secret(_) | EntKind::Thing(_) => (e.x, e.y, "mark", String::new()),
             })
             .collect()
     }
@@ -1113,6 +1172,24 @@ impl Game {
                         return;
                     }
                 }
+                Stmt::Law(what) => {
+                    self.law(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Craft(what) => {
+                    self.craft(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Board(what) => {
+                    self.board(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
                 Stmt::Cards(id) => {
                     if let Some(w) = db.gamblers.get(&id) {
                         self.mode = Mode::Blot(Box::new(blot::Blot::new(w.clone())));
@@ -1140,11 +1217,7 @@ impl Game {
                         if !h.spells.contains(&spell) {
                             h.spells.push(spell.clone());
                             let name = h.name.clone();
-                            let glyph = db.spells.get(&spell).map(|s| s.glyph.clone()).filter(|g| !g.is_empty());
-                            self.note(match glyph {
-                                Some(g) => format!("{name} learned {sp}. Draw a {} to cast it.", glyph_word(&g)),
-                                None => format!("{name} learned {sp}."),
-                            });
+                            self.note(format!("{name} learned {sp}."));
                         }
                     }
                 }
@@ -1217,6 +1290,27 @@ impl Game {
         }
     }
 
+    /// How good the leader is at something (0 to 50).
+    pub fn skill(&self, name: &str) -> i32 {
+        self.save.skills.get(name).map_or(0, |s| s.0)
+    }
+
+    /// They did it, and learned from it.
+    pub(crate) fn practise(&mut self, name: &str, much: i32) {
+        let s = self.save.skills.entry(name.to_string()).or_insert((0, 0));
+        s.1 += much.max(0);
+        let mut up = false;
+        while s.0 < 50 && s.1 >= 10 + s.0 * 4 {
+            s.1 -= 10 + s.0 * 4;
+            s.0 += 1;
+            up = true;
+        }
+        let level = s.0;
+        if up {
+            self.toast = Some((format!("{} is now {level}.", skill_name(name)), 14));
+        }
+    }
+
     /// Experience to everyone (those in reserve get most of it). Returns what to tell.
     pub(crate) fn gain_xp(&mut self, xp: i32) -> Vec<String> {
         let db = self.db.clone();
@@ -1228,11 +1322,7 @@ impl Game {
                 let mut s = format!("{} is now level {level}.", h.name);
                 for sp in spells {
                     if let Some(def) = db.spells.get(&sp) {
-                        s.push_str(&format!(" New spell: {}", def.name));
-                        if !def.glyph.is_empty() {
-                            s.push_str(&format!(" (the {})", glyph_word(&def.glyph)));
-                        }
-                        s.push('.');
+                        s.push_str(&format!(" New spell: {}.", def.name));
                     }
                 }
                 out.push(s);
@@ -1245,7 +1335,7 @@ impl Game {
         let db = self.db.clone();
         let seed = self.save.rand(1 << 30) as u64 + 1;
         let moon = self.env().moon();
-        for m in mons {
+        for m in mons.iter().filter(|m| !m.starts_with("folk:")) {
             self.save.seen.insert(m.clone());
         }
         if self.auto_win {
@@ -1269,6 +1359,10 @@ impl Game {
     pub(crate) fn end_fight(&mut self, won: bool, lost: bool, scripted: bool, nolose: bool) {
         self.save.set("won", won as i32);
         self.quiet_steps = 7;
+        if self.law_fight_over(won, lost) {
+            self.touch(Dirty::Full);
+            return;
+        }
         if lost && !nolose {
             self.vm = None;
             self.pending.clear();
@@ -1466,6 +1560,7 @@ impl Game {
         self.save.x = nx;
         self.save.y = ny;
         self.save.steps += 1;
+        self.save.glow = (self.save.glow - 1).max(0);
         self.quiet_steps -= 1;
         let page = (nx.div_euclid(PAGE_W), ny.div_euclid(PAGE_H));
         if page != self.page {
@@ -1534,6 +1629,10 @@ impl Game {
                 _ => {}
             }
         }
+        self.law_step();
+        if !self.in_field() || self.vm.is_some() {
+            return false;
+        }
         // Who lurks.
         let tile = self.map.tile(nx, ny);
         let safe = matches!(tile, ':' | '=' | '+') && self.map.kind != "dungeon";
@@ -1601,17 +1700,18 @@ impl Game {
     }
 
     /// Is there something to talk about, and somewhere to fish? For the corner of the view.
-    fn corner_now(&self) -> (bool, bool) {
+    fn corner_now(&self) -> (bool, bool, Option<&'static str>) {
         let rested = self.save.steps >= self.save.chat_at + 90 && self.map.kind != "interior";
-        (rested && self.next_chat("road").is_some(), self.fishing_spot().is_some())
+        (rested && self.next_chat("road").is_some(), self.fishing_spot().is_some(), self.craft_here().map(|c| c.0))
     }
 
     fn paint_corner(&mut self) {
         self.corner = self.corner_now();
         let mut x = VIEW.x + 10;
-        for (on, icon, label, id) in [(self.corner.0, "icon.talk", "Talk", 14u32), (self.corner.1, "icon.rod", "Fish", 15)] {
+        let make = self.craft_here().unwrap_or(("", "", ""));
+        for (on, icon, label, id) in [(self.corner.0, "icon.talk", "Talk", 14u32), (self.corner.1, "icon.rod", "Fish", 15), (self.corner.2.is_some(), make.1, make.2, 18)] {
             if on {
-                let r = rect(x, VIEW.y + VIEW.h as i32 - 74, 150, 64);
+                let r = rect(x, self.view().bottom() - if self.tall { 140 } else { 74 }, 150, 64);
                 self.act_drawn(r, Act::Still, |g| g.icon_button(r, Some(icon), label, id, false, false));
                 x += 160;
             }
@@ -1649,7 +1749,10 @@ impl Game {
                 if let Some(s) = db.npcs.get(id).and_then(|n| n.script.clone()) {
                     let me = self.map.ents.iter().position(|o| (o.x, o.y, o.sym) == (e.x, e.y, e.sym));
                     self.hush();
-                    if let Some(text) = me.and_then(|i| self.greeting(i)) {
+                    let work = self.jobs_talk(id);
+                    let busy = !work.is_empty();
+                    self.pending.extend(work);
+                    if let Some(text) = me.and_then(|i| self.greeting(i)).filter(|_| !busy) {
                         self.pending.push_back(Stmt::Say { who: id.clone(), text });
                     }
                     self.run(s);
@@ -1675,6 +1778,8 @@ impl Game {
                 }
             }
             EntKind::Sign(text) => self.say("", text),
+            EntKind::Thing(what) if what == "coffer" => self.open_coffer(),
+            EntKind::Thing(_) => self.board("read"),
             EntKind::Rub { script } => {
                 if self.save.var(&self.flag_of(&e, 'r')) != 0 {
                     if let Some(s) = db.scripts.get(script) {
@@ -1720,7 +1825,7 @@ impl Game {
 
     pub fn input(&mut self, input: Input) {
         if let Input::Ink(a, b) = input {
-            if self.wants_ink() && VIEW.contains(a.0, a.1) {
+            if self.wants_ink() && self.ink_area().contains(a.0, a.1) {
                 // Straight onto the picture: nothing else of it changes.
                 self.ink.push((a, b));
                 self.draw_ink();
@@ -1947,6 +2052,11 @@ impl Game {
                 }
             }
             Mode::Blot(_) => blot::input(self, input, hit),
+            Mode::Deed(_) => crime::input(self, input, hit),
+            Mode::Lock(_) => lock::input(self, input, hit),
+            Mode::Pocket(_) => pocket::input(self, input, hit),
+            Mode::Craft(_) => craft::input(self, input, hit),
+            Mode::Board(_) => jobs::input(self, input, hit),
             Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
             Mode::Menu(_) => {
@@ -1994,6 +2104,20 @@ impl Game {
                         }
                     }
                     Some(15) => self.go_fishing(),
+                    Some(17) => {
+                        self.save.sneak = !self.save.sneak;
+                        self.touch(Dirty::Some);
+                    }
+                    Some(18) => {
+                        if let Some((what, _, _)) = self.craft_here() {
+                            self.path.clear();
+                            self.craft(what);
+                        }
+                    }
+                    Some(16) => {
+                        self.save.settings.folded = !self.save.settings.folded;
+                        self.touch(Dirty::Screen);
+                    }
                     Some(10) => {
                         self.mode = Mode::Menu(Box::new(menu::Menu::at(menu::Tab::Party)));
                         self.touch(Dirty::Screen);
@@ -2010,8 +2134,15 @@ impl Game {
                         self.mode = Mode::Menu(Box::new(menu::Menu::at(menu::Tab::Items)));
                         self.touch(Dirty::Screen);
                     }
-                    _ if VIEW.contains(x, y) => {
+                    _ if self.view().contains(x, y) => {
                         if let Some((tx, ty)) = self.tile_at(x, y) {
+                            if self.save.sneak {
+                                let near = (tx - self.save.x).abs() <= 1 && (ty - self.save.y).abs() <= 1;
+                                let who = self.map.ents.iter().position(|e| (e.x, e.y) == (tx, ty) && matches!(e.kind, EntKind::Npc(_)) && self.ent_live(e));
+                                if near && (who.is_some_and(|i| self.tapped_person(i)) || (who.is_none() && self.tapped_thing(tx, ty))) {
+                                    return;
+                                }
+                            }
                             self.walk_to(tx, ty);
                         }
                     }
@@ -2019,7 +2150,7 @@ impl Game {
                 }
             }
             Input::Stroke(s) => {
-                if !s.iter().any(|p| VIEW.contains(p.0, p.1)) {
+                if !s.iter().any(|p| self.view().contains(p.0, p.1)) {
                     return;
                 }
                 if crate::glyph::is_rubbing(&s) {
@@ -2280,7 +2411,7 @@ impl Game {
         self.stage.cast.clear();
         if self.map.dark > 0 {
             self.paint_view();
-            self.stage.reopen(&self.canvas, VIEW);
+            self.stage.reopen(&self.canvas, self.view());
         } else {
             self.cast_view();
         }
@@ -2648,6 +2779,24 @@ impl Game {
         }
     }
 
+    /// The part of the picture that shows the map.
+    pub(crate) fn view(&self) -> Rect {
+        if self.tall { TALL } else { VIEW }
+    }
+
+    /// Where a finger leaves ink.
+    fn ink_area(&self) -> Rect {
+        match &self.mode {
+            Mode::Menu(m) => m.sheet().unwrap_or(VIEW),
+            _ => self.view(),
+        }
+    }
+
+    /// Is a tile seen: on the page, or before it where the view is tall?
+    pub(crate) fn seen(&self, x: i32, y: i32) -> bool {
+        self.on_page(x, y) || (self.tall && x.div_euclid(PAGE_W) == self.page.0 && (0..9).contains(&(y - (self.page.1 + 1) * PAGE_H)))
+    }
+
     fn on_page(&self, x: i32, y: i32) -> bool {
         (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H)) == self.page
     }
@@ -2656,23 +2805,23 @@ impl Game {
     fn paint_view(&mut self) {
         if self.map.w == 0 {
             // Before the first page: the Blank.
-            self.canvas.fill_rect(VIEW, 255);
+            self.canvas.fill_rect(self.view(), 255);
             self.icon("ui.emblem", W / 2 - 192, 150, 6, Act::Float { row: 28 });
             gfx::rule(&mut self.canvas, 150, 660, W - 300);
             return;
         }
         if self.blackout || self.blind {
-            self.canvas.fill_rect(VIEW, 0);
+            self.canvas.fill_rect(self.view(), 0);
             return;
         }
         self.look();
         let dio = self.stage.dio.clone();
-        for y in 0..diorama::VH {
+        for y in 0..self.view().h as i32 {
             let (from, to) = ((y * diorama::VW) as usize, ((VIEW.y + y) * W + VIEW.x) as usize);
             self.canvas.pixels[to..to + diorama::VW as usize].copy_from_slice(&dio.px[from..from + diorama::VW as usize]);
         }
         if self.map.verso {
-            self.canvas.invert_rect(VIEW);
+            self.canvas.invert_rect(self.view());
         }
         self.cast_view();
     }
@@ -2681,11 +2830,11 @@ impl Game {
     /// dark) the place of the lamp is another.
     fn look(&mut self) {
         let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
-        let key = format!("{} {:?} {:?} {} {} {:?}", self.map.id, self.page, lamp, self.save.tiles.len(), self.ambient(), self.weather());
+        let key = format!("{} {:?} {:?} {} {} {:?}", self.map.id, self.page, lamp, self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather());
         if key == self.dio_key {
             return;
         }
-        let d = Diorama::render(self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.sky(), |x, y| self.cell(x, y));
+        let d = Diorama::render(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.sky(), |x, y| self.cell(x, y));
         self.stage.dio = Rc::new(d);
         self.dio_key = key;
     }
@@ -2727,7 +2876,7 @@ impl Game {
             }
             a => a,
         };
-        self.stage.cast.push(Actor { how, on, ..Actor::new(spr, r.x + VIEW.x, r.y + VIEW.y, 3, act, VIEW) });
+        self.stage.cast.push(Actor { how, on, ..Actor::new(spr, r.x + VIEW.x, r.y + VIEW.y, 3, act, self.view()) });
     }
 
     /// Bring on all that moves on the page: water, grass, fires, people, the leader.
@@ -2756,7 +2905,7 @@ impl Game {
                         let how = Blit { dim: dim(mx, my) / 2, ..Default::default() };
                         for puff in 0..2 {
                             let act = Act::Smoke { phase: hash(mx, my) as u64 % 1300 + puff * 2600 };
-                            self.stage.cast.push(Actor { how, ..Actor::new(smoke.clone(), x as i32 - 6 * scale + VIEW.x, y as i32 - 13 * scale + VIEW.y, scale, act, VIEW) });
+                            self.stage.cast.push(Actor { how, ..Actor::new(smoke.clone(), x as i32 - 6 * scale + VIEW.x, y as i32 - 13 * scale + VIEW.y, scale, act, self.view()) });
                         }
                     }
                 }
@@ -2771,7 +2920,7 @@ impl Game {
                         let (r, top, _) = cam.project(u + p.x1, v, p.high);
                         let (l, r, top, foot) = (l.round() as i32, r.round() as i32, top.round() as i32, foot.round() as i32);
                         let on = On::Upright { size: (r - l, foot - top), depth: diorama::depth_at(v) + 1, ghost: false, shadow: false };
-                        self.stage.cast.push(Actor { how: plain(mx, my), on, ..Actor::new(p.front, l + VIEW.x, top + VIEW.y, 3, act, VIEW) });
+                        self.stage.cast.push(Actor { how: plain(mx, my), on, ..Actor::new(p.front, l + VIEW.x, top + VIEW.y, 3, act, self.view()) });
                     }
                     continue;
                 }
@@ -2781,7 +2930,7 @@ impl Game {
                     self.stand(cut_out(&spr, &ground), ((mx - ox) as f32 + 0.5 + off.0, (my - oy) as f32 + 0.86 + off.1), size * more, plain(mx, my), act, false);
                 } else if let Some(area) = self.stage.dio.area.get(&diorama::id(mx, my)).copied() {
                     let how = Blit { invert, ..Default::default() };
-                    self.stage.cast.push(Actor { blink: Some(ground), how, on: On::Ground(diorama::id(mx, my)), ..Actor::new(spr, 0, 0, 3, act, area.intersect(&VIEW)) });
+                    self.stage.cast.push(Actor { blink: Some(ground), how, on: On::Ground(diorama::id(mx, my)), ..Actor::new(spr, 0, 0, 3, act, area.intersect(&self.view())) });
                 }
             }
         }
@@ -2790,7 +2939,7 @@ impl Game {
         self.slides.retain(|_, (_, since, takes)| now < *since + *takes);
         for i in 0..self.map.ents.len() {
             let e = self.map.ents[i].clone();
-            if !self.on_page(e.x, e.y) || bright(e.x, e.y) <= 0.05 || !self.ent_live(&e) {
+            if !self.seen(e.x, e.y) || bright(e.x, e.y) <= 0.05 || !self.ent_live(&e) {
                 continue;
             }
             let phase = hash(e.x * 7 + i as i32, e.y) as u64 % 4000;
@@ -2823,6 +2972,9 @@ impl Game {
                 EntKind::Chest { .. } => {
                     let open = self.save.var(&self.flag_of(&e, 'c')) != 0;
                     still(self, if open { "tile.chest.open" } else { "tile.chest" }, 0.95);
+                }
+                EntKind::Thing(what) => {
+                    still(self, &format!("tile.{what}"), if what == "board" { 1.3 } else { 0.95 });
                 }
                 EntKind::Secret(_) => {
                     still(self, "tile.secret", 0.9);
@@ -2871,7 +3023,7 @@ impl Game {
             On::Upright { depth, .. } => depth,
             _ => 0,
         });
-        self.cast_weather(VIEW);
+        self.cast_weather(self.view());
         self.cast_bubbles();
         // Where the quest goes on.
         if self.in_view_lead() {
@@ -2888,10 +3040,10 @@ impl Game {
                     // On another page of the map: at the edge that leads there.
                     (1.., _) => ("icon.arrow.r", VIEW.x + VIEW.w as i32 - 52, mid(VIEW.y, VIEW.h) + 130, 3),
                     (..=-1, _) => ("icon.arrow.l", VIEW.x + 4, mid(VIEW.y, VIEW.h) + 130, 3),
-                    (_, 1..) => ("icon.arrow.d", mid(VIEW.x, VIEW.w), VIEW.y + VIEW.h as i32 - 52, 3),
+                    (_, 1..) => ("icon.arrow.d", mid(VIEW.x, VIEW.w), self.view().bottom() - 52, 3),
                     _ => ("icon.arrow.u", mid(VIEW.x, VIEW.w), VIEW.y + 200, 3),
                 };
-                self.act(icon, px, py, scale, Blit::default(), Act::Bob { phase: 0, every: 420 }, VIEW);
+                self.act(icon, px, py, scale, Blit::default(), Act::Bob { phase: 0, every: 420 }, self.view());
             }
         }
     }
@@ -2901,7 +3053,7 @@ impl Game {
     fn tile_at(&self, x: i32, y: i32) -> Option<(i32, i32)> {
         let (vx, vy) = (x - VIEW.x, y - VIEW.y);
         let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
-        let someone = self.map.ents.iter().filter(|e| self.on_page(e.x, e.y) && matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Rub { .. }) && self.ent_live(e)).filter(|e| self.stage.dio.cam.standing((e.x - ox) as f32 + 0.5, (e.y - oy) as f32 + FOOT, PERSON).contains(vx, vy)).max_by_key(|e| e.y);
+        let someone = self.map.ents.iter().filter(|e| self.seen(e.x, e.y) && matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_) | EntKind::Rub { .. }) && self.ent_live(e)).filter(|e| self.stage.dio.cam.standing((e.x - ox) as f32 + 0.5, (e.y - oy) as f32 + FOOT, PERSON).contains(vx, vy)).max_by_key(|e| e.y);
         if let Some(e) = someone {
             return Some((e.x, e.y));
         }
@@ -2916,21 +3068,114 @@ impl Game {
         (px as i32 + VIEW.x, py as i32 + VIEW.y)
     }
 
+    /// Something drawn over the view without a ground of its own: black, with a white edge
+    /// so that it can be read over anything.
+    fn sign(&mut self, key: &str, w: i32, h: i32, draw: impl FnOnce(&mut Canvas, &mut Text, &Sprites)) -> Rc<Sprite> {
+        if let Some(s) = self.signs.get(key) {
+            return s.clone();
+        }
+        let mut c = Canvas::new(w as u32, h as u32);
+        c.fill(136);
+        draw(&mut c, &mut self.text, &self.sprites);
+        let ink = |x: i32, y: i32| x >= 0 && y >= 0 && x < w && y < h && c.pixels[(y * w + x) as usize] != 136;
+        let mut px = vec![gfx::CLEAR; (w * h) as usize];
+        for y in 0..h {
+            for x in 0..w {
+                let o = (y * w + x) as usize;
+                if ink(x, y) {
+                    px[o] = c.pixels[o] / 17;
+                    continue;
+                }
+                let edge = (-3..=3).any(|dy: i32| (-3..=3).any(|dx: i32| dx * dx + dy * dy <= 10 && ink(x + dx, y + dy)));
+                if edge {
+                    px[o] = 15;
+                }
+            }
+        }
+        let s = Rc::new(Sprite { w, h, px });
+        if self.signs.len() > 40 {
+            self.signs.clear();
+        }
+        self.signs.insert(key.to_string(), s.clone());
+        s
+    }
+
+    /// The name of the place, the hour, the moon and the gold, over the view.
     pub(crate) fn paint_status(&mut self) {
-        self.canvas.fill_rect(rect(0, 0, W, 43), 255);
-        self.canvas.fill_rect(rect(0, 38, W, 3), 0);
-        self.canvas.fill_rect(rect(0, 35, W, 1), 0);
         let env = self.env();
         let (hour, minute, moon) = (env.hour(), env.minute(), env.moon());
-        let name = if matches!(self.mode, Mode::Title) { "Inksaga".to_string() } else { self.map.name.clone() };
-        self.icon("icon.flag", 8, 1, 2, Act::Flag);
-        gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(46, 5, 430, 30), Align::Left, Some(1));
-        self.sprite(&format!("icon.moon.{moon}"), W - 40, 1, 2, Blit::default());
-        gfx::text_in(&mut self.canvas, &mut self.text, &clock(hour, minute, self.save.settings.clock24), &gfx::UI_B, rect(W - 164, 5, 118, 30), Align::Right, Some(1));
+        let within = rect(0, 0, W, H);
+        let name = self.map.name.clone();
+        let flourish = |c: &mut Canvas, x: i32, y: i32, w: i32| {
+            // A line that thins out, and a knot in the middle.
+            c.fill_rect(rect(x, y, w, 3), 0);
+            c.fill_rect(rect(x + 14, y + 6, w - 28, 1), 0);
+            for k in 0..9 {
+                let half = 8 - (k - 4i32).abs() * 2;
+                c.fill_rect(rect(x + w / 2 - half, y - 3 + k, half * 2 + 1, 1), 0);
+            }
+            for e in [x, x + w] {
+                c.fill_circle(e as f32, y as f32 + 1.0, 4.5, 0);
+            }
+        };
+        let tw = (self.text.width(&name, &gfx::HEAD) as i32 + 6).min(470);
+        let s = self.sign(&format!("place {name}"), tw + 70, 66, |c, t, sprites| {
+            if let Some(f) = sprites.get("icon.flag") {
+                gfx::blit(c, f, 6, 6, 3, Blit::default());
+            }
+            gfx::text_in(c, t, &name, &gfx::HEAD, rect(58, 6, tw + 6, 40), Align::Left, Some(1));
+            flourish(c, 62, 50, tw.max(60) - 8);
+        });
+        self.stage.cast.push(Actor::new(s, 10, 8, 1, Act::Still, within));
+        let time = clock(hour, minute, self.save.settings.clock24);
+        let tw = self.text.width(&time, &gfx::HEAD) as i32 + 6;
+        let w = tw + 74;
+        let s = self.sign(&format!("time {time} {moon}"), w, 66, |c, t, sprites| {
+            gfx::text_in(c, t, &time, &gfx::HEAD, rect(8, 6, tw + 6, 40), Align::Left, Some(1));
+            if let Some(m) = sprites.get(&format!("icon.moon.{moon}")) {
+                gfx::blit(c, m, tw + 18, 4, 3, Blit::default());
+            }
+            flourish(c, 12, 50, tw - 4);
+        });
+        self.stage.cast.push(Actor::new(s, W - w - 8, 8, 1, Act::Still, within));
         let gold = self.save.gold.to_string();
-        let w = self.text.width(&gold, &gfx::UI_B) as i32;
-        gfx::text_in(&mut self.canvas, &mut self.text, &gold, &gfx::UI_B, rect(W - 184 - w, 5, w + 10, 30), Align::Left, Some(1));
-        self.icon("icon.coin", W - 224 - w, 1, 2, Act::Coin);
+        let tw = self.text.width(&gold, &gfx::HEAD) as i32 + 6;
+        let s = self.sign(&format!("gold {gold}"), tw + 14, 48, |c, t, _| {
+            gfx::text_in(c, t, &gold, &gfx::HEAD, rect(6, 4, tw + 6, 40), Align::Left, Some(1));
+        });
+        self.stage.cast.push(Actor::new(s, W - tw - 24, 72, 1, Act::Still, within));
+        // The coin keeps turning, on a white rim.
+        let rim = self.sign("rim", 48, 48, |c, _, _| c.fill_circle(24.0, 24.0, 20.0, 255));
+        self.stage.cast.push(Actor::new(rim, W - tw - 74, 72, 1, Act::Still, within));
+        self.icon("icon.coin", W - tw - 66, 80, 2, Act::Coin);
+    }
+
+    /// The tab that folds the panel away, or brings it back; and folded, how the party is.
+    fn paint_tab(&mut self) {
+        let folded = self.save.settings.folded;
+        let y = if folded { H - 58 } else { PANEL.y - 30 };
+        let r = rect(W / 2 - 56, y, 112, if folded { 52 } else { 40 });
+        self.act_drawn(r, Act::Still, |g| {
+            gfx::plate(&mut g.canvas, r, 255, 3);
+            let icon = if folded { "icon.arrow.u" } else { "icon.arrow.d" };
+            g.sprite(icon, r.x + 40, r.y + if folded { 8 } else { 2 }, 2, Blit::default());
+            g.hit(rect(r.x - 14, r.y - 12, 140, r.h as i32 + 16), 16);
+        });
+        if !folded {
+            return;
+        }
+        let db = self.db.clone();
+        let rows: Vec<(String, [i32; 4])> = self.save.active().iter().map(|h| (db.heroes.get(&h.id).map_or(String::new(), |d| d.face.clone()), [h.hp, h.stats(&db)[0], h.mp, h.stats(&db)[1]])).collect();
+        for (i, (face, [hp, mhp, mp, mmp])) in rows.into_iter().enumerate() {
+            let x = if i < 2 { 12 + i as i32 * 164 } else { W - 338 + (i as i32 - 2) * 164 };
+            let r = rect(x, H - 62, 156, 56);
+            self.act_drawn(r, Act::Still, |g| {
+                gfx::plate(&mut g.canvas, r, 255, 3);
+                g.sprite(&face, r.x + 8, r.y + 9, 1, Blit::default());
+                gfx::bar(&mut g.canvas, rect(r.x + 48, r.y + 11, 96, 13), hp, mhp, 0);
+                gfx::bar(&mut g.canvas, rect(r.x + 48, r.y + 29, 96, 11), mp, mmp, 102);
+            });
+        }
     }
 
     /// Health and Ink, each with its picture: two bars in `r`.
@@ -3007,9 +3252,15 @@ impl Game {
         let bx = PANEL.x + 592;
         self.canvas.fill_rect(rect(bx - 10, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
         self.canvas.fill_rect(rect(bx - 6, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
-        for (i, (label, icon, id)) in [("Party", "icon.shield", 10u32), ("Items", "icon.bag", 13), ("Quests", "icon.quest", 11), ("Map", "icon.map", 12)].into_iter().enumerate() {
-            let r = rect(bx + 4, PANEL.y + 28 + i as i32 * 93, 194, 84);
-            self.icon_button(r, Some(icon), label, id, false, false);
+        let mut rows = vec![("Party", "icon.shield", 10u32), ("Items", "icon.bag", 13), ("Quests", "icon.quest", 11), ("Map", "icon.map", 12)];
+        // Once somebody has shown them how.
+        if self.save.var("taught_sneak") != 0 {
+            rows.push(("Sneak", "icon.hand", 17));
+        }
+        let step = 372 / rows.len() as i32;
+        for (i, (label, icon, id)) in rows.into_iter().enumerate() {
+            let r = rect(bx + 4, PANEL.y + 28 + i as i32 * step, 194, step - 9);
+            self.icon_button(r, Some(icon), label, id, id == 17 && self.save.sneak, false);
             if id == 11 && self.news {
                 // There is something new to read.
                 self.icon("icon.star", r.x + 6, r.y + 6, 2, Act::Bob { phase: 0, every: 400 });
@@ -3067,47 +3318,56 @@ impl Game {
         self.hits.clear();
         self.stage.clear();
         self.canvas.fill(255);
+        self.tall = self.save.settings.folded && matches!(self.mode, Mode::Field);
         let mode = std::mem::replace(&mut self.mode, Mode::Field);
         match &mode {
             Mode::Title => self.paint_title(),
             Mode::Slots { new, plus, ask } => self.paint_slots(*new, *plus, *ask),
             Mode::Recap => book::paint_recap(self),
             Mode::Blot(b) => blot::paint(self, b),
+            Mode::Deed(m) => crime::paint(self, m),
+            Mode::Lock(m) => lock::paint(self, m),
+            Mode::Pocket(m) => pocket::paint(self, m),
+            Mode::Craft(m) => craft::paint(self, m),
+            Mode::Board(m) => jobs::paint(self, m),
             Mode::Fish(f) => {
-                self.paint_status();
                 self.paint_view();
+                self.paint_status();
                 fish::paint(self, f);
             }
             Mode::Field => {
                 self.paint_view();
                 self.stage.in_view = self.stage.cast.len();
                 self.paint_status();
-                self.paint_field_panel();
+                if !self.tall {
+                    self.paint_field_panel();
+                }
+                self.paint_tab();
                 if self.vm.is_none() && !self.blackout && !self.blind {
                     self.paint_corner();
                 }
             }
             Mode::Say { name, face, pages, page } => {
-                self.paint_status();
                 self.paint_view();
+                self.paint_status();
                 self.paint_say(name, face.as_deref(), &pages[*page], *page + 1 < pages.len());
             }
             Mode::Choice { labels, .. } => {
-                self.paint_status();
                 self.paint_view();
+                self.paint_status();
                 self.paint_choice(labels);
             }
             Mode::Inn { price } => {
-                self.paint_status();
                 self.paint_view();
+                self.paint_status();
                 gfx::window(&mut self.canvas, PANEL);
                 gfx::text_in(&mut self.canvas, &mut self.text, &format!("A room costs {price} gold. Everyone is healed and the game is saved."), &gfx::STORY, rect(PANEL.x + 30, PANEL.y + 30, PANEL.w as i32 - 60, 120), Align::Left, None);
                 self.button(rect(PANEL.x + 40, PANEL.y + 190, 340, 90), "Stay", 100, false, self.save.gold < *price);
                 self.button(rect(PANEL.x + 430, PANEL.y + 190, 340, 90), "Leave", 101, false, false);
             }
             Mode::Thin { .. } => {
-                self.paint_status();
                 self.paint_view();
+                self.paint_status();
                 gfx::window(&mut self.canvas, PANEL);
                 let turn = self.save.settings.turn_reader;
                 let msg = if turn { "You can cross to the other side here.\nTurn the reader upside down, or tap Cross." } else { "You can cross to the other side here." };
@@ -3141,7 +3401,7 @@ impl Game {
         self.mode = mode;
         self.stage.lid = None;
         if let Some((t, _)) = self.toast.clone() {
-            let r = rect(90, VIEW.y + VIEW.h as i32 - 76, W - 180, 60);
+            let r = rect(90, self.view().bottom() - if self.tall { 150 } else { 76 }, W - 180, 60);
             gfx::window(&mut self.canvas, r);
             gfx::text_in(&mut self.canvas, &mut self.text, &t, &gfx::UI, rect(r.x + 14, r.y + 18, r.w as i32 - 28, 30), Align::Center, Some(1));
             self.stage.lid = Some(r);
@@ -3294,27 +3554,5 @@ impl Game {
         } else {
             (x, y)
         }
-    }
-}
-
-pub(crate) fn glyph_word(g: &str) -> &'static str {
-    match g {
-        "line" => "stroke",
-        "caret" => "caret",
-        "vee" => "vee",
-        "zig" => "zigzag",
-        "square" => "lintel",
-        "circle" => "ring",
-        "triangle" => "triangle",
-        "spiral" => "spiral",
-        "wave" => "wave",
-        "check" => "tick",
-        "arrow" => "arrowhead",
-        "ell" => "corner",
-        "loop" => "loop",
-        "eight" => "figure of eight",
-        "star" => "star",
-        "hook" => "hook",
-        _ => "glyph",
     }
 }

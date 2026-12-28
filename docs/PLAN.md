@@ -46,6 +46,7 @@ src/game/sky.rs    the time of day, lamp light and the weather
 src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
+src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -107,6 +108,16 @@ has lain for three hours: the `past =` of each finished chapter, `Save::log`, an
 line of a `[bark]` in a bubble that dries up into spots; the lines heard (the last 700) are in
 the save and are not said again. A bark with `once =` gives something away: it sets a flag,
 which makes a `[secret]` appear on a map or begins a quest. `tests.rs` hears and finds them all.
+
+**Spells are drawn** (`src/symbol.rs`): every spell that is magic has a symbol nobody else has,
+made of its school's sign and two flourishes. The outline comes and goes in pieces
+(`Act::Come`); the time to trace it grows with the skill Magic and with the levels one is above
+the foes. The score is the `fair` of `Action::Cast`; below `BOTCHED` the spell turns on the
+caster. A symbol drawn from memory over a foe casts at once.
+
+The view has no strip of its own for the name, the hour and the gold: they are signs over it
+(`Game::sign`). The panel folds away (`Settings::folded`); the page then stays where it is, and
+the land before it is seen (`TALL`).
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

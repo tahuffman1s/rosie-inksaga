@@ -332,7 +332,7 @@ impl Battle {
         let mut d = atk as i64 * atk as i64 * power as i64 / ((atk + def).max(1) as i64 * 100);
         d = d * self.rng.range(90, 110) as i64 / 100;
         // A fair hand.
-        d = d * (100 + fair * 30 / 100) as i64 / 100;
+        d = d * crate::symbol::worth(fair) as i64 / 100;
         let mut note = "";
         if !school.is_empty() && school != "tech" {
             if t.weak.iter().any(|w| w == school) {
@@ -388,6 +388,18 @@ impl Battle {
             }
             self.get(me).mp -= sp.cost;
         }
+        if fair < 0 {
+            // The symbol broke: it turns on who drew it.
+            steps.push(Step { text: format!("{}'s symbol breaks! {} backfires!", a.name, sp.name), who: Some(me), fx: sp.school.clone(), ..Default::default() });
+            let d = (a.max_hp() / 7 + sp.power / 12).clamp(1, (a.hp - 1).max(1));
+            if a.hp > 1 {
+                self.hurt(me, d, steps, format!("{} takes {d}.", a.name), &sp.school);
+            }
+            if let Some((st, _)) = sp.status.as_ref().filter(|s| matches!(s.0.as_str(), "burn" | "slow" | "sleep" | "silence" | "blind" | "poison")) {
+                self.apply_status(me, st, 50, steps);
+            }
+            return;
+        }
         let foes_side = !me.0;
         let targets: Vec<(bool, usize)> = match sp.target {
             Target::Foe => self.living_from(foes_side, target).map(|i| (foes_side, i)).into_iter().collect(),
@@ -405,7 +417,7 @@ impl Battle {
             Target::Allies => (0..self.side(me.0).len()).filter(|&i| sp.kind == "revive" || self.side(me.0)[i].alive()).map(|i| (me.0, i)).collect(),
             Target::Slf => vec![me],
         };
-        let fair_word = if fair >= 85 { " Perfect glyph!" } else if fair >= 60 { " Good glyph." } else { "" };
+        let fair_word = if fair >= 90 { " A perfect symbol!" } else if fair >= 75 { " A fine symbol!" } else { "" };
         let verb = if sp.school == "tech" || !a.hero { "uses" } else { "casts" };
         steps.push(Step { text: format!("{} {verb} {}.{fair_word}", a.name, sp.name), who: Some(me), fx: sp.school.clone(), ..Default::default() });
         for who in targets {
@@ -451,7 +463,7 @@ impl Battle {
                         continue;
                     }
                     let mut h = a.stat(4) * sp.power / 100 + a.level * 2 + sp.power / 6;
-                    h = h * self.moon_bonus(&sp.school) / 100 * (100 + fair * 30 / 100) / 100;
+                    h = h * self.moon_bonus(&sp.school) / 100 * crate::symbol::worth(fair) / 100;
                     let tm = self.get(who);
                     let h = h.min(tm.max_hp() - tm.hp);
                     tm.hp += h;
@@ -907,7 +919,7 @@ mod tests {
                 .iter()
                 .map(|h| match (h.id.as_str(), hurt) {
                     ("elowen", Some(t)) if h.mp >= 4 => Action::Cast { spell: "leaf1".into(), target: t, fair: 0 },
-                    ("saffi", _) if h.mp >= 4 => Action::Cast { spell: "ember1".into(), target: 0, fair: 50 },
+                    ("saffi", _) if h.mp >= 4 => Action::Cast { spell: "ember1".into(), target: 0, fair: 65 },
                     _ => Action::Attack { target: 0 },
                 })
                 .collect();
@@ -974,15 +986,15 @@ mod tests {
                                     }
                                     if hurt.len() >= 2 {
                                         if let Some(s) = best(&["leaf"], "heal", true) {
-                                            return Action::Cast { spell: s, target: 0, fair: 40 };
+                                            return Action::Cast { spell: s, target: 0, fair: 65 };
                                         }
                                     }
                                     match (hurt.first(), best(&["leaf"], "heal", false)) {
-                                        (Some(t), Some(s)) => Action::Cast { spell: s, target: *t, fair: 40 },
-                                        _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 40 }),
+                                        (Some(t), Some(s)) => Action::Cast { spell: s, target: *t, fair: 65 },
+                                        _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 65 }),
                                     }
                                 }
-                                _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 40 }),
+                                _ => best(&[], "dmg", false).map_or(Action::Attack { target: 0 }, |s| Action::Cast { spell: s, target: 0, fair: 65 }),
                             }
                         })
                         .collect();

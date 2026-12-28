@@ -45,6 +45,11 @@ pub enum Stmt {
     /// `alone`: one hero fights it by themselves (a duel), if they are of the company.
     Battle { mons: Vec<String>, noflee: bool, nolose: bool, alone: Option<String> },
     Shop(String),
+    /// Something of the law, of the crafts, or of the notice boards: see `Game::law`,
+    /// `Game::craft`, `Game::board`.
+    Law(String),
+    Craft(String),
+    Board(String),
     /// Play Blot for gold against this gambler.
     Cards(String),
     Inn(i32),
@@ -392,6 +397,9 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         }
         "shop" => Stmt::Shop(id(0, "a shop")?),
         "cards" => Stmt::Cards(id(0, "a gambler")?),
+        "law" => Stmt::Law(id(0, "what")?),
+        "craft" => Stmt::Craft(id(0, "what")?),
+        "board" => Stmt::Board(id(0, "what")?),
         "inn" => Stmt::Inn(int(0, None)?),
         "warp" => {
             max(2)?;

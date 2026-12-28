@@ -114,7 +114,7 @@ impl Game {
         let mut lights = Vec::new();
         if self.map.dark > 0 {
             // The lamp of the party.
-            lights.push(Light { u: (self.save.x - ox) as f32 + 0.5, v: (self.save.y - oy) as f32 + 0.6, r: if self.map.dark == 1 { 7.0 } else { 4.5 }, front: false });
+            lights.push(Light { u: (self.save.x - ox) as f32 + 0.5, v: (self.save.y - oy) as f32 + 0.6, r: if self.map.dark == 1 { 7.0 } else { 4.5 } + if self.save.glow > 0 { 4.0 } else { 0.0 }, front: false });
         }
         if ambient < 0.7 {
             let night = self.map.dark == 0;

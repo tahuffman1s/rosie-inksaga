@@ -65,7 +65,7 @@ fn length(p: &[Pt]) -> f32 {
 }
 
 /// `n` points evenly along the stroke.
-fn resample(p: &[Pt], n: usize) -> Vec<Pt> {
+pub fn resample(p: &[Pt], n: usize) -> Vec<Pt> {
     let total = length(p);
     if p.len() < 2 || total <= 0.0 {
         return vec![p.first().copied().unwrap_or((0.0, 0.0)); n];

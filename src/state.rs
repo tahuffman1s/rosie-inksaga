@@ -54,6 +54,40 @@ pub struct Settings {
     /// Rain, snow and fog.
     #[serde(default = "yes")]
     pub weather: bool,
+    /// Spells are drawn; else they are only chosen.
+    #[serde(default = "yes")]
+    pub draw: bool,
+    /// The panel under the map is folded away.
+    #[serde(default)]
+    pub folded: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Jail {
+    pub hold: String,
+    pub map: String,
+    pub x: i32,
+    pub y: i32,
+    pub days: i32,
+    /// What the party had to give up at the door.
+    #[serde(default)]
+    pub evidence: BTreeMap<String, i32>,
+}
+
+/// A piece of work for somebody, of which there is always more.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Job {
+    /// hunt bring fish cook smith letter ...
+    pub kind: String,
+    /// The npc who wants it done, and the map they are on.
+    pub who: String,
+    pub map: String,
+    /// What it is about: a monster, an item, an npc.
+    pub what: String,
+    pub need: i32,
+    pub done: i32,
+    pub gold: i32,
+    pub text: String,
 }
 
 fn normal() -> i32 {
@@ -66,7 +100,7 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true, clock24: false, foes: 1, guide: true, nights: true, weather: true }
+        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true, clock24: false, foes: 1, guide: true, nights: true, weather: true, draw: true, folded: false }
     }
 }
 
@@ -117,6 +151,33 @@ pub struct Save {
     /// The lines of the street that were heard lately.
     #[serde(default)]
     pub heard: Vec<u32>,
+    /// What the leader has practised: level, and how far to the next.
+    #[serde(default)]
+    pub skills: BTreeMap<String, (i32, i32)>,
+    /// Steps for which the light of a spell lasts.
+    #[serde(default)]
+    pub glow: i32,
+    /// What the law wants of the party, by country (`game::folk::hold_of`), in gold.
+    #[serde(default)]
+    pub bounty: BTreeMap<String, i32>,
+    /// So many of these items are not theirs.
+    #[serde(default)]
+    pub stolen: BTreeMap<String, i32>,
+    /// People who are dead: since what day of the game.
+    #[serde(default)]
+    pub dead: BTreeMap<String, i64>,
+    /// What was taken from people (`npc:item`) and out of places, and on what day.
+    #[serde(default)]
+    pub taken: BTreeMap<String, i64>,
+    /// In prison: where from (map, x, y), and what is locked away there.
+    #[serde(default)]
+    pub jail: Option<Jail>,
+    /// Work taken on from the notice boards, or from someone.
+    #[serde(default)]
+    pub jobs: Vec<Job>,
+    /// Moving quietly.
+    #[serde(default)]
+    pub sneak: bool,
     /// The endings seen, in this game and those before it.
     #[serde(default)]
     pub endings: BTreeSet<i32>,
@@ -336,6 +397,7 @@ impl Save {
             settings: self.settings.clone(),
             look: self.look,
             blot: self.blot,
+            skills: self.skills.clone(),
             clock_shift: self.clock_shift,
             ..Save::default()
         }

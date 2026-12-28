@@ -125,7 +125,7 @@ script:
       hlm_osric: She always is. I really must pay her.
   hlm_osric: Right. You know what to do. Fill the lamp, pinch the wick, and light it with Kindle.
   hlm_osric: We always test them by day. People need them to get home at night.
-  * (Your first spell is Kindle. In a fight, draw its glyph over an enemy with your finger: one stroke up, one stroke down, like a roof. For the lamps, just stand in front of them.)
+  * (Your first spell is Kindle. Its symbol is one stroke up and one stroke down, like a roof. For the lamps, just stand in front of them.)
   take hlm_lamp_oil
   quest mq00 30
 
@@ -206,7 +206,8 @@ script:
   * You hear a crash and a squeal from the south, beyond the lane. Then a woman starts to swear.
   hlm_osric: Ah. That's Edda. The quillboar must be in her garden again. It likes her beans.
   hlm_osric: Go and chase it off, before she tries to do it herself. You've got your knife. And you can use Kindle if you need it.
-  hlm_osric: In a fight, draw the glyph right on the enemy, small and neat. Each spell uses up some Ink, so don't waste it.
+  hlm_osric: Every spell has its own symbol. I'll hold my lamp so you can see the lines. You follow them with your finger. But a lamp flickers, mind. You'll never see all of it at once.
+  hlm_osric: Keep close to the line and the spell is strong. Rush it, or let the fire die down first, and it can turn round and bite you. I lost an eyebrow that way. Twice.
   quest mq00 50
 
 [script hlm_garden]
@@ -214,7 +215,7 @@ script:
   if q.mq00 == 50
     * The bean-rows are flat. A quillboar is digging in the middle of them. It is a big pig covered in goose-quills with sharp black tips.
     hlm_miller: Don't just look at it! It's eaten all the early peas!
-    * (Your first fight. Draw a line across an enemy to cut it with your knife. Draw the Kindle glyph, like a little roof, to cast the spell. You can also use the menu. The page-forward key repeats your last order.)
+    * (Your first fight. Draw a line across an enemy to cut it with your knife. For a spell, open Skills and trace its symbol before the time runs out. If you know the symbol by heart, draw it over the enemy.)
     battle quillboar nolose
     if won
       * The quillboar has had enough. It crashes through the fence and runs away.

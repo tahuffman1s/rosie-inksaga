@@ -76,6 +76,10 @@ pub enum Act {
     Smoke { phase: u64 },
     /// A speech bubble: it runs together out of drops, and dries up into them.
     Bubble { since: u64, life: u64 },
+    /// The `k`-th of so many pieces of an outline, of which so many are seen at a time.
+    Come { k: u64, of: u64, seen: u64, since: u64 },
+    /// A bar that runs out. The actor's `blink` is the empty bar.
+    Drain { since: u64, takes: u64 },
     /// A number that springs up and settles.
     Pop { since: u64 },
 }
@@ -204,6 +208,21 @@ impl Actor {
                     160..=POP_MS => -4,
                     _ => 0,
                 };
+            }
+            Act::Come { k, of, seen, since } => {
+                let t = now.saturating_sub(since) / 650 + of - seen / 2;
+                let place = (k + of * 4 - t % of) % of;
+                if place >= seen {
+                    return None;
+                }
+                // At the ends of what is seen it is on its way.
+                if place == 0 || place + 1 == seen {
+                    how.thin = 8;
+                }
+            }
+            Act::Drain { since, takes } => {
+                let left = 32 - (now.saturating_sub(since) * 32 / takes.max(1)).min(32) as i32;
+                pose = Pose::Fill(self.spr.w * left / 32);
             }
             Act::Bubble { since, life } => {
                 let t = now.saturating_sub(since);
@@ -375,7 +394,7 @@ impl Actor {
                 y -= (t / 150) as i32 * s;
             }
         }
-        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within, other: if matches!(self.act, Act::Bar { .. }) || matches!(self.on, On::Ground(_)) { self.blink.clone() } else { None }, on: self.on })
+        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within, other: if matches!(self.act, Act::Bar { .. } | Act::Drain { .. }) || matches!(self.on, On::Ground(_)) { self.blink.clone() } else { None }, on: self.on })
     }
 
     /// Does it move from one moment to the next, and not only now and then?
