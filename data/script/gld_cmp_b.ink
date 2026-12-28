@@ -59,7 +59,7 @@ script:
   elif gld_hall == 8
     cmp_brakka: Ice isn't stone. I carved my name in it, and it looked lovely. Then the sun came out and it MELTED!
   elif q.cmp_suit >= 100
-    cmp_brakka: I've got to go back to Gallery Nine in spring and read those names out loud. I promised to do it every year. Don't let me forget. HA! You'd be the one to ask!
+    cmp_brakka: I've got to go back to Gallery Nine next spring and read those names out loud. I promised to do it every year. Don't let me forget. HA! You'd be the one to ask!
   else
     cmp_brakka: I'm resting the maul. It gets tired. I don't. HA! Go on with you.
 
@@ -71,7 +71,7 @@ script:
   gld_hulda: That makes sixty-one. I have stamped them all. You were very young when you brought me the first. You had your mother's lamp with you. You said, "It promised. It has to answer." I have never forgotten that.
   gld_hulda: And this is the witness. Not a Dvarrin, and not in any book, I'm told. Hm. So nobody can erase what this witness says. The court has never had one like that. They will argue about it for forty years.
   cmp_brakka: Forty years! You hear that, lamplighter? She thinks we'll all still BE here in forty years! There's hope in you after all, Keelstone!
-  gld_hulda: Somebody has to keep the records, whatever happens. Go and talk to your mountain, girl. There is no fee. There never has been.
+  gld_hulda: Somebody has to keep the records, whatever happens. Go and talk to your mountain, Ironvow. There is no fee. There never has been.
   give cmp_writ
   quest cmp_suit 20
 
@@ -136,7 +136,7 @@ script:
   gld_hulda: Sixty-two already? You have never made two claims in one... What is that? That is not a claim. That is one tag, cut in two.
   cmp_brakka: We've made peace. Ironvow and Brannoch. We were both wronged, and the lamplighter saw it all. It answered, Hulda. It ANSWERED! It's been lying still for sixty years so it wouldn't hurt anyone else. It only wanted to turn over.
   * Hulda Keelstone looks at the two brass halves. She looks at Brakka. Then she takes off her spectacles and wipes them on her beard.
-  gld_hulda: I have sixty-one receipts for you, girl. I kept them all in a rack by my bed. I never thought I would need the word SETTLED. I do not have a stamp for it. I shall have to cut it by hand.
+  gld_hulda: I have sixty-one receipts for you, Ironvow. I kept them all in a rack by my bed. I never thought I would need the word SETTLED. I do not have a stamp for it. I shall have to cut it by hand.
   * It takes her some time. Her eyes are wet. Then she strikes each half once with her hammer.
   gld_hulda: It is written down. "Both parties wronged." The other judges will HATE it. Witness, make your mark.
   * You have no stamp and no tag. You press your thumb, black with charcoal, into the soft wax beside the names. Hulda looks at the print closely.

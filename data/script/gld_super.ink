@@ -38,7 +38,10 @@ script:
     "Nobody. And nobody is going to erase me. Sit back down."
       "The First Giant": HA! YOU TALK LIKE A GIANT. GOOD. THEN WE WILL FIGHT LIKE GIANTS.
   if party brakka
-    brakka: HA! That's the mountain's brother, wide awake and angry! He said not to serve this one any papers. Fine. I brought the maul!
+    if q.cmp_suit >= 30
+      brakka: HA! That's the mountain's brother, wide awake and angry! He said not to serve this one any papers. Fine. I brought the maul!
+    else
+      brakka: HA! Look at the SIZE of it! And I never brought any papers. Fine. I brought the maul!
   "The First Giant": SHOW ME HOW STRONG THE NEW PEOPLE ARE.
   battle first_giant noflee
   if won
@@ -92,7 +95,7 @@ script:
       "The Proofreader": It is NOT all right. My whole work is to know. I have to know.
     "You took away a king's second chin. Haven't you done enough?"
       "The Proofreader": That chin was a mistake. ... And I enjoyed it a little.
-    "The Editor has met me. He let me stay."
+    "The Editor has met me. He let me stay." if met_oblivar
       "The Proofreader": The Editor has grown soft, down there in the dark. I have not. Somebody must do the work properly.
   if party mari
     mari: I know you. You came to Asterane in our last year. You told the Senate that our empire had gone on too long. We laughed. We should have asked who sent you.

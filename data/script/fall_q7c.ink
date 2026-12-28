@@ -354,7 +354,7 @@ script:
     corwin: Lamplighter, wait. I found something out about her this year, and she ought to hear it. Will you let me tell her?
     choice
       "Tell her, Corwin. She lives."
-        corwin: Isolde. I found the page where you struck out your name. It's still there under the line. You can read it if you tilt the page. You were never erased, you stubborn woman. You can still come back.
+        corwin: Isolde. I went back to the ford and found your name on the rail, next to mine. You can still read it under the cut. You were never erased, you stubborn woman. You can still come back.
         "Isolde": ... You went and looked for it?
         corwin: I did. It took me a while. I was drunk for nine years.
         * She gets up. She does not take his hand, but she leaves the sword where it is. She looks at the white wall where the city was, and then at the Princess.

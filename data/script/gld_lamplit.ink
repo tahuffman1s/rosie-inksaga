@@ -19,7 +19,7 @@ script:
         gld_ottoline: Lune. ... No, I cannot remember her. But you can, so I shall write it down. "Lune, H., held the gate." There.
       "You'll remember her one day."
         gld_ottoline: I shan't. We both know that. But it was kind of you to say so. Sit down.
-  elif gld_spill_done
+  elif q.gld_o10 >= 100
     gld_ottoline: All thirty columns have a name now. I drew a thirty-first this morning and left it empty. We may find something new.
   elif hesper_erased
     gld_ottoline: The hall is open. If the world is disappearing, somebody must write it down. What have you seen?
@@ -466,7 +466,7 @@ name = Magister Emeritus Cobb
 sprite = char.elder_m
 face = face.folk.elder_m.5
 script:
-  if gld_spill_done
+  if q.gld_o10 >= 100
     gld_tutor: So all thirty columns have a name now. I never thought I'd live to see it. I was a bit afraid of it, to be honest. But here we are.
   elif gld_stones >= 5
     gld_tutor: You've got a black thumb. You must have rubbed a lot of stones. I used to do that. Then they gave me a nice chair, and I never got out of it. Don't let them give you a chair.

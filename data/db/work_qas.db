@@ -424,6 +424,7 @@ kind = bring
 what = vellum_scrap
 need = 2 4
 title = Scraps for the copyists
+when = !library_burned
 note = The Library is still short of paper. {n} {whats}, whatever size. They pay me and I pay you, and nobody asks for a form if we're quick.
 done = That will make a whole chapter, if it's a short one. Quick, take the money, somebody is coming with a form.
 

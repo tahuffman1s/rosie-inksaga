@@ -191,7 +191,7 @@ script:
     quest gld_t04 100
     gld_ibid: That is all I have for you now. But Op Cit, who keeps our den under the Night Bazaar in Zahirat, has asked for "a foreign face, not stupid". I told him about you.
   elif q.gld_t08 >= 100 and q.gld_t09 == 0
-    gld_ibid: Close the door and bolt it. ... Last night we found a hidden note at the Tanners' pump. It is not one of ours. It says: "The Footnote's true name, for a clean page. The binder's, at the new moon."
+    gld_ibid: Close the door and bolt it. ... Last night we found a hidden note at the Tanners' pump. It is not one of ours. It says: "The Footnote's true name, for a clean page. The binder's, on Thursday night."
     gld_ibid: Someone is selling the Footnote to the Redactors. "A clean page" is how the masks pay. They make you forget your sorrows. And "the binder's" is HERE, so it is one of us. Only three have been here long enough: Wat, Passim, and me.
     gld_ibid: I cannot look into it myself, because I might be the one. Talk to each of us, then tell me who you think it is. I will accept your answer, {wren}, even if it is me.
     quest gld_t09 10
@@ -208,12 +208,12 @@ script:
           gld_ibid: Passim carries every slip. If anyone had the chance... Very well.
           set gld_accused 2
         "You, Ibid. Nobody else is clever enough."
-          gld_ibid: ... Well, I did ask. Very well. I shall sit here with my hands on the table until the new moon, and you may watch me.
+          gld_ibid: ... Well, I did ask. Very well. I shall sit here with my hands on the table until then, and you may watch me.
           set gld_accused 3
         "None of you. None of you knows the name."
           gld_ibid: None of us... Hm. HM! Wat does not know, Passim does not know, and I do not know. So the note is selling something the writer does not have. Then the writer is a fool, or the note is a trap.
           set gld_accused 0
-      gld_ibid: The new moon is tonight. Wait with me in the front shop. If a buyer comes, we shall at least learn who it is.
+      gld_ibid: It is Thursday tonight. Wait with me in the front shop. If a buyer comes, we shall at least learn who it is.
       quest gld_t09 20
     else
       gld_ibid: Wat is by the pillar, counting. Try the bed for Passim. Speak to both of them, and then to me.
@@ -297,7 +297,7 @@ kind = guild
 region = Caldermark
 level = 24
 stage 10 = Someone in the Highcalder den is offering to sell the Footnote's name to the Redactors. Speak to Nine-Fingers Wat and to Passim in the den, then tell Ibid who you think it is.
-stage 20 = The buyer comes to the binder's at the new moon. Ask Ibid for the job again to keep watch in the front shop.
+stage 20 = The buyer comes to the binder's on Thursday night. That is tonight. Ask Ibid for the job again to keep watch in the front shop.
 stage 30 = The note was a trap, written by the Footnote. Speak to Ibid.
 
 [quest gld_t10]

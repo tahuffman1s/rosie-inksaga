@@ -22,7 +22,10 @@ script:
     * Corwin is standing by the wall of hooks with a cup in his hand. He isn't drinking from it.
     cmp_corwin: Every hall has a wall like this. There's a hook with your name on it, and they turn it to the wall if you don't come home.
     cmp_corwin: Nine years ago I spoke at Isolde Kerr's funeral. There was an empty coffin with her shield on it. I said she was the best of us. And she was there, standing at the back.
-    cmp_corwin: She's alive, lamplighter. She's working for the Redactors, and she's scored out her own crest. Isolde never did anything without a reason. I want to know what it was.
+    if fal_isolde_done
+      cmp_corwin: And she was on the Old Bridge with her crest scored out, and she never told me why. Isolde never did anything without a reason. I still want to know what it was.
+    else
+      cmp_corwin: She's alive, lamplighter. She's working for the Redactors, and she's scored out her own crest. Isolde never did anything without a reason. I want to know what it was.
     cmp_corwin: She stayed behind to guard Harrow's Ford while I took the army south. She never came back. By morning the whole village was erased, and nobody but me remembered it.
     cmp_corwin: If anyone got out of that village, they went south. The first open door on that road is the Lodge at Highcalder, and Bram writes down everyone who comes in. I want to read his book for 1190. I don't want to do it alone.
     choice
@@ -185,17 +188,23 @@ script:
 
 [script cmp_struck_end]
 script:
-  cmp_corwin: I keep taking that rubbing out to read it. The paper's wearing thin. I'll have to stop, or there'll be nothing left to show her.
-  cmp_corwin: A knight is someone who keeps a promise, even when it's hard. Isolde promised to serve Vael, to keep those people safe. She's kept that promise for nine years. I can't ask her to break it.
-  cmp_corwin: But I can tell her that her name is still on that rail, next to mine. I've read it, and so have you. And nobody can make you forget. So her name is safe now.
-  cmp_corwin: We'll meet her again, and she'll have her sword out. When we do, put me in front. I never could beat her. I just want to tell her.
-  choice
-    "You'll be in front. I promise."
-      cmp_corwin: Hm. I know what your promises are worth. Thank you.
-    "What if she cuts your head off while you're talking?"
-      cmp_corwin: Then I'll have to be quick. She always said I talked too long.
-    "Say it well. You may only get one try."
-      cmp_corwin: One's enough. I won't waste it.
+  if fal_isolde_done
+    cmp_corwin: I keep taking that rubbing out to read it. The paper's wearing thin.
+    cmp_corwin: A knight is someone who keeps a promise, even when it's hard. Isolde promised to serve Vael, to keep those people safe. She kept that promise for nine years.
+    cmp_corwin: She went off that bridge thinking nobody knew where her name was. It was on the rail the whole time, next to mine. I'd have liked to tell her.
+    cmp_corwin: Well. I've read it, and so have you, and nobody can make you forget. So that's one place she's safe.
+  else
+    cmp_corwin: I keep taking that rubbing out to read it. The paper's wearing thin. I'll have to stop, or there'll be nothing left to show her.
+    cmp_corwin: A knight is someone who keeps a promise, even when it's hard. Isolde promised to serve Vael, to keep those people safe. She's kept that promise for nine years. I can't ask her to break it.
+    cmp_corwin: But I can tell her that her name is still on that rail, next to mine. I've read it, and so have you. And nobody can make you forget. So her name is safe now.
+    cmp_corwin: We'll meet her again, and she'll have her sword out. When we do, put me in front. I never could beat her. I just want to tell her.
+    choice
+      "You'll be in front. I promise."
+        cmp_corwin: Hm. I know what your promises are worth. Thank you.
+      "What if she cuts your head off while you're talking?"
+        cmp_corwin: Then I'll have to be quick. She always said I talked too long.
+      "Say it well. You may only get one try."
+        cmp_corwin: One's enough. I won't waste it.
   cmp_corwin: Here, watch my feet. This is how she stood on guard. Feet wide, shield high, and nothing moves you. She taught it to every squire at Greywatch. I haven't done it since the night I left. My legs still remember.
   learn corwin iron_vow
   give seed_guard
@@ -279,7 +288,7 @@ script:
         run cmp_notes_two
       "Saffi, have a look at his list of books while I think." if party saffi
         saffi: One: you've spelled "encyclopaedia" wrong. Two: you've mixed up Marwan the Elder and Marwan the Younger. Three: half these prices are out of date. Four...
-        cmp_bookseller: Stop! Please, stop! Who is this child? ... You write just like her. She was your mother? Oh, I am a fool. Take the book. It belongs to you.
+        cmp_bookseller: Stop! Please, stop! Who is this? ... You write just like her. She was your mother? Oh, I am a fool. Take the book. It belongs to you.
         run cmp_notes_two
       "Not today."
         cmp_bookseller: I will keep it for you. I read a page of the notes every evening. She is very rude about Nasrin the Second. I enjoy it.
@@ -304,9 +313,7 @@ name = Three-Ball Ines
 sprite = char.merchant
 face = face.folk.merchant.5
 script:
-  if q.cmp_houses == 20
-    run cmp_houses_bell
-  elif q.cmp_notes == 20
+  if q.cmp_notes == 20
     cmp_pawnbroker: The child's book, with the scribbles? You can HAVE it. I don't want any money. I just want it out of my shop.
     cmp_pawnbroker: The pencil is disappearing. Every page was full of it when the book came in. Now the back pages are bare, and it gets worse every month. It scares me. Take it away.
     give cmp_book_three
@@ -315,8 +322,10 @@ script:
       saffi: That's my book. I learned to read from it. I chewed that corner. ... It's fading, like the villages. They're erasing my mother's writing, and I never even read all of it. I was only NINE...
       saffi: No. Let's make a plan. We need a table and a good lamp. I'll read every word that's left out loud to you, because nobody can make you forget. Come on.
     quest cmp_notes 30
+  elif q.cmp_houses == 20
+    run cmp_houses_bell
   elif q.cmp_houses >= 30
-    cmp_pawnbroker: That frog paid in full. I counted it again, and he paid too much. I'd tell him, but he'd be insulted.
+    cmp_pawnbroker: The bell's paid for and the ticket's torn up. It's very quiet in here without it. The cat keeps looking at the shelf.
   else
     cmp_pawnbroker: I lend money, and I keep your things until you pay it back. Don't tell me your troubles. Everybody has some.
 

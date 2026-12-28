@@ -184,6 +184,7 @@ who = gul_innkeeper gul_goodwife
 kind = cheer
 to = gul_keeper_boy
 title = Little Jem can't sleep
+when = !isl_hag_dead
 note = Nell Harrow's boy isn't sleeping. He counts for the light all night, and there's no light. Could somebody go and give him something better to count? Please don't promise him anything about his da.
 hello = One, two, three... I'm at two hundred. I'm not allowed to stop, because what if it comes on and I miss it?
 say = "Let's take turns. You sleep, and I'll count till morning." | You'd do that? All the way round? ...It's nine breaths. You have to do nine. Don't do eight. I'll just shut my eyes to check that you're doing it right.

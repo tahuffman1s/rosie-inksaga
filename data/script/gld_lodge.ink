@@ -32,11 +32,11 @@ script:
     run gld_join_finish
     gld_hetty: There's your token. Don't lose it.
   elif q.gld_l02 == 0
-    gld_hetty: I have a job I didn't put on the board. A drover called Garrow Pike says the Old Sow came out of the hedge at the fair field and gored two of his bullocks. He'll pay forty gold to have her dead. Pike never pays that much for anything.
+    gld_hetty: I have a job I didn't put on the board. A drover called Garrow Pike says the Grey Sow came out of the hedge at the fair field and gored two of his bullocks. He'll pay forty gold to have her dead. Pike never pays that much for anything.
     gld_hetty: She's a quillboar as big as a hay cart. She's lived in that hedge for thirty years and never touched the cattle. Go and find out what changed. The fair field is past the bridge. Look for the pens.
     quest gld_l02 10
   elif q.gld_l02 == 10
-    * You find the fair field and the hedge. The Old Sow is in the ditch behind the slaughter pens. She is old and grey, with quills like spears. She is watching you.
+    * You find the fair field and the hedge. The Grey Sow is in the ditch behind the slaughter pens. She is old and grey, with quills like spears. She is watching you.
     * There are seven striped piglets in Pike's own pen, tied shut with his twine. They are squealing. Their new quills are tipped with ink.
     choice
       "Cut the twine. Let her take them home."
@@ -49,7 +49,7 @@ script:
       "Kill her. That's what the notice says."
         battle quillboar_sow quillboar
         if won
-          * The Old Sow falls. The piglets in the pen go quiet. There are seven of them.
+          * The Grey Sow falls. The piglets in the pen go quiet. There are seven of them.
           quest gld_l02 20
       "Not yet."
   elif q.gld_l02 == 20
@@ -74,12 +74,12 @@ script:
       gld_hetty: The carters talk about you now. They say you can be trusted.
 
 [quest gld_l02]
-name = The Old Sow's Share
+name = The Grey Sow's Share
 kind = guild
 region = Caldermark
 level = 5
-stage 10 = A drover wants the Old Sow of the fair field dead. Hetty wants to know what changed after thirty quiet years. Ask Hetty for work again to walk out to the fair field.
-stage 20 = The trouble with the Old Sow is over. Tell Hetty Marl how it ended.
+stage 10 = A drover wants the Grey Sow of the fair field dead. Hetty wants to know what changed after thirty quiet years. Ask Hetty for work again to walk out to the fair field.
+stage 20 = The trouble with the Grey Sow is over. Tell Hetty Marl how it ended.
 
 [npc gld_pell]
 name = Old Pell
@@ -306,7 +306,7 @@ script:
     run gld_join_finish
     gld_tamsel: It is brass. It will last some centuries longer than you will. I meant that kindly.
   elif q.gld_l04 == 0
-    gld_tamsel: There is a bear. She has come out of Harrow Holt, south of the forest's edge, three times this autumn. She breaks into the trappers' stores but eats nothing. She stands there looking confused, and then goes home.
+    gld_tamsel: There is a bear. She has come out of Harrow Holt, south of the forest's edge, three times this spring. She breaks into the trappers' stores but eats nothing. She stands there looking confused, and then goes home.
     gld_tamsel: The Mosswater families will pay a hundred and fifty gold to have her killed. I have known that bear for sixty years. She used to know me too. Take this honey. Find out what is wrong with her before you fight her.
     give gld_honey
     quest gld_l04 10
@@ -315,7 +315,7 @@ script:
   elif q.gld_l04 == 20
     if gld_bear_saved
       gld_tamsel: A memory-eater was riding on her back and drinking her memories. So she was not raiding the stores. She was looking for something and could not remember what.
-      gld_tamsel: The families will pay you for killing the real pest, and I will add to it. In the spring I will take her some honey and see if she knows me.
+      gld_tamsel: The families will pay you for killing the real pest, and I will add to it. When the bees have some to spare I will take her honey, and see if she knows me.
       gold 220
       give bow_4
       give seed_life
@@ -353,7 +353,7 @@ script:
       battle memory_eater jar_thing jar_thing
       if won
         * The jars break, and her memories come out: the smell of snow, a cub on her back, the way to a stream. The bear lifts her head from the honey and looks at the trees. She knows where she is.
-        * Then she gives a huge yawn and goes to sleep for the winter. She is a month late.
+        * Then she gives a huge yawn and walks off toward the stream. She does not look back.
         set gld_bear_saved
         quest gld_l04 20
     "She's the bounty. Finish it."
@@ -614,7 +614,9 @@ script:
     run gld_join_finish
     gld_josune: Welcome aboard! I mean that.
   elif q.gld_l07 == 0
-    gld_josune: This is Harbourmoot business, and I don't like it. You know the light on Lantern Rock went out. Since then somebody has lit a fire on Gallows Head every night. Three boats have followed it onto the Teeth.
+    gld_josune: This is Harbourmoot business, and I don't like it. When the light on Lantern Rock went out, somebody started lighting a fire on Gallows Head. Every night. Three boats have followed it onto the Teeth.
+    if isl_hag_dead
+      gld_josune: The Rock's lit again, thank Nix. But the fire's still up there, and now there are two lights to choose from.
     gld_josune: The Moot says it's a wrecker, and offers four hundred gold for him. I'd hang a wrecker myself. But a wrecker robs the ships, and nobody's touched these. The cargo's still washing in.
     gld_josune: Go up Gallows Head tonight. Find out who keeps that fire, and why. Then come and tell me before you tell the Moot.
     quest gld_l07 10
@@ -623,7 +625,7 @@ script:
     battle wreck_ghoul wreck_ghoul brine_hag
     if won
       * He lowers the boat hook. His eyes are white, and he looks a little to your left. He is blind. Round his neck is an old Lodge token, worn smooth.
-      "Old man": Is the light showing? I can't see it, but I can feel it. The lamp on Lantern Rock is out, and the boats need something to guide them home.
+      "Old man": Is the light showing? I can't see it, but I can feel it. The lamp on Lantern Rock went out, and the boats need something to guide them home.
       "Old man": I'm Tobiah Crane. I was at the Port Sable hall until my eyes went. Josune gave me a pension and a chair, but I wanted to be useful. Is it in the right place? I found Gallows Head by the feel of the wind.
       * The fire is bright, but it is on the wrong headland. Gallows Head is a mile south of the channel. The rocks called the Teeth lie between them.
       quest gld_l07 20
@@ -632,7 +634,7 @@ script:
     gld_josune: The Moot wants a wrecker. If I give them Tobiah, they'll hang him. And he was only trying to help.
     choice
       "Tell the Moot there's no wrecker. I moved his fire to the north head myself."
-        gld_josune: You moved it? With him? ... And it shows the right way from there. Then there's a light on the channel again, for the first time since the Rock went dark.
+        gld_josune: You moved it? With him? ... And it shows the right way from there. Then there's a light on that side of the channel. There never was one before.
         gld_josune: I'll tell the Moot the Lodge has dealt with it. And I'll tell the three crews the truth. They deserve an apology.
         set gld_tobiah_light
         gold 250
