@@ -176,11 +176,16 @@ fn main() {
                     g.paint();
                     match g.mode_name() {
                         "say" | "card" => g.input(Input::Forward),
+                        "fight" => g.debug_win(),
                         "namer" => g.input(Input::Tap(412, 888)),
                         "choice" => {
                             let (_, id) = (0, 100);
                             let _ = id;
                             g.input(Input::Tap(400, 800));
+                        }
+                        "scene" => {
+                            g.now_ms += 140;
+                            g.input(Input::Tick);
                         }
                         _ => break,
                     }

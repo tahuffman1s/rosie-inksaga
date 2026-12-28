@@ -166,7 +166,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene hide hero` | the leader is not shown: for a scene at another place, after a `warp` there |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
 | `scene water MAP 3,4 6x2` | these tiles become water, from the left |
-| `scene lamps off` (`on`) | every lamp and window of the map, until it is left |
+| `scene lamps off` (`on`) | every lamp and window of the map, until it is left; in a room it is dark then |
 | in a scene a place is `12,4`, or `near` (free, two steps before the leader), `ahead`, `hero`, or somebody's id (then: beside them) | for the floors of dungeons, where nobody knows where the leader stands |
 | `scene stand NPC near`, `scene kneel NPC` | there at once (also who is not on this map); down on one knee, until `rise`. `leave` and `hide` take several |
 | `scene fly THING 4,5 hero` (`stays`) | something goes through the air: `arrow slab light`, or an icon (`plume.leaf`) |
@@ -175,6 +175,10 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene beside NPC` (or `NPC 3,4`), `scene behind NPC` | one of the party, who are all where the leader is, steps out to a free place next to them; and back (by itself when the script ends) |
 | `scene near NPC`, `scene cross NPC 3,4 5,6` | like `come`, but to a free place by the leader (in a dungeon); on at the first place and to the second |
 | `scene prop SPRITE 3,4 1.2`, `scene strike SPRITE`, `scene tile 3,4 z` | a picture stands there, so large; gone again; another tile. All three until the map is entered anew. For good: `A = show SPRITE 1.2 on . if ..` on the map |
+| `scene foes 8,5 blot blot`, `scene foes` | monsters stand about there before they are fought (as large as their pictures); and are gone |
+| `scene leap NPC 12,4` | in one jump, over whatever lies between (`hero` too) |
+| `scene visit MAP A`, `scene back` | off to another place without its `enter =`, for a scene that happens elsewhere (rooms and fields in `gld_jobs.map`, `fen_vision.map`); and back to where one stood when the script began. The way is no way for the guide |
+| a place may also be `@3` or `@3,-1` | so many tiles ahead of the leader (and to the right) |
 | `scene look 20,4` | the page of that place is shown until the script ends |
 | `scene friends 6,8 10,8 8,9`, `scene friends in` | those who go with the leader (at most three) step out and stand there; they come back (`[npc party_corwin]` and so on) |
 | `scene come A 6,4 B 8,4` | several at once; whom the map has too, but whose `if` does not hold, stays away |
@@ -215,6 +219,11 @@ battle toll_bully toll_bully
 if won
   set brf_bullies_beaten
 ```
+
+A place in a `scene` may be `@3` or `@3,-1`: so many tiles ahead of the leader and to the right,
+or the nearest free tile (for floors that are generated). `set down.NPC`: that person lies on the
+ground from now on. An `[npc]` with `size = 2` is drawn so many times as large as a person, and its
+sprite may be a monster's (`mon.bear`).
 
 ### Quests
 
@@ -412,6 +421,7 @@ level = 6
 encounters = enc_barrows
 seed = 11                   # any number; change it for a different layout
 dark = 1
+wet = 50                    # optional: so many hundredths of the floor stand under water
 world = barrowdowns         # the place its first way in comes out at (or: up = map_id SYMBOL)
 down = other_map A          # optional: the last floor's way on leads there
 f1 = chest tincture 2

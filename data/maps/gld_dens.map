@@ -120,7 +120,8 @@ level = 8
 dark = 0
 A = warp hcl_city G on +
 O = npc gld_ottoline
-B = npc gld_benedick
+B = npc gld_benedick if q.gld_o08 != 10
+Y = warp gld_cellar A on >
 P = npc gld_pim
 S = npc gld_stationer
 R = rub gld_practice_stone
@@ -132,7 +133,7 @@ grid:
 #################
 #kkkk#H.h.#kkkkE#
 #...............#
-#.k..O.......B..#
+#.k..O.......B.Y#
 #.k.ccc.........#
 #...............#
 #.Q.....:::...q.#
@@ -144,6 +145,32 @@ grid:
 #.q.....:::..S..#
 #R......:::.ccc.#
 #########A#######
+
+[map gld_cellar]
+name = Under the Guild Hall
+theme = library
+kind = interior
+encounters = -
+level = 8
+dark = 1
+A = warp gld_lamplit Y on <
+B = npc gld_benedick if q.gld_o08 == 10
+grid:
+#################
+#x.x#kkkk#kkkkkk#
+#...............#
+#...*......*..A.#
+#.k...l.*.......#
+#.k...*B..*.....#
+#.k....*........#
+#...*......*..k.#
+#.............k.#
+#.kkkk...kkkk.k.#
+#...............#
+#u.u.........x.x#
+#uu.........xxx.#
+#...............#
+#################
 
 [map cmp_harrowby_bridge]
 name = Harrow's Ford

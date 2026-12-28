@@ -25,7 +25,13 @@ script:
     end
   if q.gld_giant == 0
     quest gld_giant 10
-  * The cairn is hollow, and the thing under it slowly stands up. You see a shoulder, then a stone jaw, then two grey eyes as big as mill-wheels. It is a giant.
+  scene visit gld_room_giant A
+  scene hide gld_giant
+  * The cairn is hollow. In front of you is a heap of rock.
+  scene shake
+  scene here gld_giant 8,8
+  scene shake
+  * The heap of rock has stood up. It has two grey eyes as big as mill-wheels.
   "The First Giant": YOU ARE SMALL. EVERYONE IS SMALL NOW. THE GODS USED TO MAKE BIG THINGS. THEY USED TO MAKE GIANTS.
   "The First Giant": I AM THE FIRST THING THEY EVER MADE. THEY SAID I WAS CRUDE. THEY TURNED MY BROTHERS INTO MOUNTAINS. I HAVE WAITED HERE FOR ONE OF THEM TO SAY IT TO MY FACE.
   * The giant looks at you and narrows its eyes.
@@ -46,8 +52,8 @@ script:
   battle first_giant noflee
   if won
     set gld_giant_done
-    fx shake
-    * The giant sits down, and the stones of the cairn settle around it again. It looks at you. You are still standing.
+    scene shake
+    * The giant sits down, and dust falls from the roof. It looks at you. You are still standing.
     "The First Giant": HM. YOU ARE SMALL, BUT YOU ARE STRONG. THE GODS LEARNED SOMETHING AFTER ME. I AM GLAD TO KNOW IT.
     "The First Giant": I WILL SLEEP NOW. NOBODY ORDERED ME TO. I WANT TO. TAKE THE THINGS THE DVARRIN LEFT HERE. TAKE THIS STONE TOO. IT IS A PIECE OF ME.
     give gld_giants_knuckle
@@ -60,6 +66,7 @@ script:
     xp 30000
     quest gld_giant 100
     "The First Giant": LAMP-CARRIER. YOU WILL MEET THE ONE WITH THE BLANK FACE, WHO READS EVERYTHING. TELL HIM I WAS CRUDE, AS HE SAID. BUT HE SHOULD NOT HAVE SAID IT. HE WILL KNOW WHO I AM.
+  scene back
 
 [quest gld_proof]
 name = Final Proofs
@@ -87,7 +94,9 @@ script:
     end
   if q.gld_proof == 0
     quest gld_proof 10
-  * The room at the top of the spire has no walls. Pages hang all round it on lines. A tall, thin figure moves between them. It wears huge spectacles and holds a pencil as long as a lance.
+  scene visit gld_room_proof A
+  scene hero 8,10
+  * The room at the top of the spire has no walls. Pages hang all round it on lines. Whoever that is, the pencil is as long as a lance.
   "The Proofreader": There you are! I have been looking for you for nineteen years. I check the world for mistakes. You are a mark that nobody made. You should not be here.
   "The Proofreader": I do not hate you. Mister Dele enjoyed erasing people, so I sent him away. I am not like him. But I cannot leave a mistake alone.
   choice
@@ -106,8 +115,7 @@ script:
   battle the_proofreader proof_reader proof_reader noflee
   if won
     set gld_proof_done
-    fx page
-    * The Proofreader sits down slowly on its stool. Its pencil has broken in two. It tries to fit the halves together, but they will not hold.
+    * The Proofreader sits down slowly. Its pencil has broken in two. It tries to fit the halves together, but they will not hold.
     "The Proofreader": I tried to cross you out eleven times, and it did not work. You are like the paper itself, before anyone has written on it. ... So you are not a mistake.
     "The Proofreader": I have checked every word since the world began, and I never once looked at the paper. ... Stay as you are. Take the pencil. It is no use to me now. Take these as well. I was saving them for a perfect world, but there will never be one.
     give gld_red_pencil
@@ -123,10 +131,12 @@ script:
     xp 40000
     quest gld_proof 100
     * It goes back to its pages. It takes one down, reads it, and hangs it up again without changing anything.
+  scene back
 
 [npc gld_proofreader]
 name = The Proofreader
-sprite = char.scholar
+sprite = mon.proofreader_boss
+size = 1.6
 face = face.folk.scholar.3
 script:
   if gld_proof_done

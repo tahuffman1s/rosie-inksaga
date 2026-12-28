@@ -76,8 +76,7 @@ pub fn names(w: &str) -> (Vec<&str>, Option<&str>) {
     match w.as_slice() {
         ["put" | "take", what, ..] if full(what) => (Vec::new(), Some(what)),
         ["come", all @ ..] => (all.iter().step_by(2).copied().collect(), None),
-        ["erase", "who", id, ..] => (vec![id], None),
-        ["fade" | "kneel" | "sink" | "emerge" | "walk" | "leave" | "hide" | "fall" | "rise" | "face", id, ..] if *id != "hero" => (vec![id], None),
+        ["fade" | "sink" | "emerge", id, ..] => (vec![id], None),
         _ => (Vec::new(), None),
     }
 }
@@ -248,7 +247,7 @@ impl Game {
                     let mut on = false;
                     for (i, way) in ways.iter_mut() {
                         if let Some(p) = way.pop_front() {
-                            self.pace(Some(*i), p);
+                            self.pace(Some(*i), p, 280);
                             on = true;
                         } else if let (true, EntKind::Npc(id)) = (*off, self.map.ents[*i].kind.clone()) {
                             self.hide(&id);

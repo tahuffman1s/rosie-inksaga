@@ -333,3 +333,7 @@ grid:
 ~~~~~~~~"""""~~~~~~"F""~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[more fen_heronry]
+at 30,3 = npc pdw_stiltshanks if q.pdw_heron < 20
+at 31,4 = npc pdw_chick if q.pdw_heron < 20

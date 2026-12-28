@@ -258,6 +258,9 @@ impl Actor {
                     // Whole pixels of the sprite: it keeps to its own grid.
                     let go = |a: i32, b: i32| b + ((a - b) as i64 * (takes - t) as i64 / takes as i64 / s as i64) as i32 * s;
                     (x, y) = (go(from.0, x), go(from.1, y));
+                    if takes == super::scene::LEAP {
+                        y -= (150 * t * (takes - t) / (takes * takes)) as i32 / s * s;
+                    }
                     let half = takes.clamp(120, 300);
                     if t % half < half * 3 / 5 {
                         pose = Pose::Step(((since / half + t / half + phase) % 2) as u8);

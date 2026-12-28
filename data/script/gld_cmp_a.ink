@@ -114,7 +114,11 @@ script:
       cmp_corwin: You haven't tried Dvarrin soup. Right. Let's go.
     "You've waited nine years. Knock."
       cmp_corwin: That's an order, is it? Right. Let's go.
-  * He knocks at the kitchen hatch. A small old human woman comes out, wiping flour from her hands.
+  scene walk cmp_corwin 3,6
+  * He knocks at the kitchen hatch.
+  scene here cmp_wenna 5,2
+  scene walk cmp_wenna 4,6
+  * She is a small old human woman, and she is wiping flour from her hands.
   cmp_wenna: If it's about the salt, the Dvarrin like it. ... Oh. A knight. We don't get knights up here.
   cmp_corwin: Mistress, in the autumn of 1190 you came to Highcalder in a carter's wagon. May I ask where you came from?
   cmp_wenna: I don't know, ser. None of us did. When I try to remember, it's all white. The first thing I know is a bridge in the dark, and somebody carrying me. I was fifty-one.
@@ -147,14 +151,16 @@ script:
     end
   * North of the river there is nothing at all, not even ruins. The road crosses the bridge and stops in plain white.
   corwin: Harrow's Ford. There was a mill here, and a bell. There was a woman who sold us eggs and charged far too much. ... Twenty-two planks. Wenna was right.
-  * Three figures in blank masks stand up at the far end of the bridge. They have been on guard here for a long time.
+  scene foes 6,4 redactor_censor redactor_acolyte redactor_acolyte
+  * Three people in blank masks have stood up at the far end of the bridge. They have been on guard here for a long time.
   "Picket": Nobody comes to this bridge. We have guarded it for nine years, in case somebody remembers what was here. And now here is the knight who left.
   "Picket": Dame Isolde said you would never come. She said you would rather drink.
   corwin: She's usually right. Not today. Get off her bridge.
   battle redactor_censor redactor_acolyte redactor_acolyte
   if won
     set cmp_bridge_won
-    * The guards are gone. Only their masks are left on the planks. Corwin looks at the bridge rail, where names are cut into the stone.
+    scene foes
+    * Only their masks are left. Corwin looks at the bridge rail, where names are cut into the stone.
     corwin: It was a custom at Greywatch. On your first night guarding the ford, you cut your name in the rail. Mine is there. Hers was next to it. We did it on the same night. Lamplighter, you can read things that have been rubbed out. Would you?
 
 [script cmp_bridge_rub]
@@ -426,25 +432,35 @@ script:
   if party elowen
     set cmp_with 1
   if !cmp_with
-    * There is a clearing with a fallen chimney and a low stone covered in moss. Three grey figures with bows stand round it. This is Alder Fenn's grave. Elowen should be here for this. Bring her with you.
+    scene visit gld_room_clearing A
+    scene foes 8,7 faded_warden faded_warden thorn_knight
+    * This is Alder Fenn's grave. Three grey figures with bows are guarding it. Elowen should be here for this. Bring her with you.
+    scene back
     end
-  * A cabin stood in this clearing once. Only the chimney is left. Three grey figures guard a low stone covered in moss. Two of them are Sylvar, and the skin of their arms is completely bare.
+  scene visit gld_room_clearing A
+  scene foes 8,7 faded_warden faded_warden thorn_knight
+  scene hero 8,11
+  * There was a cabin here once. Three grey figures are guarding a low stone covered in moss. Two of them are Sylvar, and the skin of their arms is completely bare.
   elowen: That is Ysmeine. She guarded the south woods after me. And that is Corrow, who could never learn to whistle. They have forgotten everything except that they must guard this place. They do not know why.
   elowen: Look at them, {wren}. That will happen to me. It is very quiet. I thought it would look more like a fight.
   * The grey wardens turn and raise their bows.
   battle faded_warden faded_warden thorn_knight
   if won
     set cmp_holt_won
-    * The wardens stop fighting and lie still. Elowen kneels and laces up Ysmeine's open sleeve.
+    scene fall faded_warden
+    scene hero 8,9
+    * The wardens lie still. Elowen kneels and laces up Ysmeine's open sleeve.
     elowen: She would not want anyone to see her arm like this. ... Read me the stone, {wren}. I cut it deep, but now it is covered in moss. I am afraid that his name is gone. I do not want to be the one to find out.
+  scene back
 
 [script cmp_fenn_grave]
 script:
   if q.cmp_arm == 10 and !cmp_holt_won
     run cmp_holt_scene
   if q.cmp_arm != 10 or !cmp_holt_won
-    * There is a low stone here, thick with moss, in a clearing where a cabin stood. The moss looks odd, as if it hides something. You should leave it alone for now.
+    * The moss here looks odd. There may be something under it, but you leave it alone for now.
     end
+  scene visit gld_room_clearing B
   * You lay paper on the moss and rub. Neat Sylvar letters appear: "ALDER FENN. FIFTY-ONE WINTERS. HE SET SNARES BADLY AND WAS LOVED WELL. E. A. CUT THIS."
   * There is more writing lower down. It is a human's untidy writing, scratched with the point of a knife.
   * "El. When you've forgot me, as you'll have to, there's string in the tin. It's good string. Use it. A. F."
@@ -467,6 +483,7 @@ script:
     quest cmp_arm 20
   else
     * You put the tin back where it was. Elowen should be the one to open it. Bring her here in the party.
+  scene back
 
 [script cmp_arm_end]
 script:

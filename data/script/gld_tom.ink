@@ -130,7 +130,8 @@ script:
 [script tom_named_scene]
 script:
   cmp_mari: Thomas Cartwright, of Brindleford. Wayfarer of the Lodge, nine notches. Your father made wheels. You have a daughter named Bess, who writes to you every year. And you have a dog.
-  * For a moment you can see him: a broad man in a patched coat, with his hat in both hands. He looks as if he might cry.
+  scene here gld_tom_seen 7,13
+  * He has his hat in both hands. He looks as if he might cry.
   "Thomas Cartwright": Cartwright. That's me. Da made wheels. I was making her a little cart. I'd done three wheels. ... Bess. BESS! She'll be fifteen now. She'll be tall, like her mother. And Spoke... miss, is my dog...
   if q.cmp_dog >= 100
     cmp_mari: I have met your dog, Master Cartwright. He is well. He has waited for you for nine years, and he never gave up.
@@ -146,6 +147,7 @@ script:
       "Thomas Cartwright": Finished it. Aye. That's what they always ask at the hall. Did you finish the job? I did.
   cmp_mari: I cannot bring him back to your side. I do not know how. But he has his name again, so he is not lost. He can go home now.
   "Thomas Cartwright": Brindleford. The bed by the wall. I bet Pell's had his boots on my blanket, the old thief. ... Thank you, miss. And thank your friend for me. I can't see you, friend, but I think I can feel you there.
+  scene hide gld_tom_seen
   * The token in your pack grows hot. When you take it out, there are faint letters on it: THOMAS CARTWRIGHT.
   take tom_blank_token
   give tom_cartwright_token
@@ -158,11 +160,11 @@ script:
   cmp_mari: In Asterane we had lists of every name there was. I do not think we ever said one the way you just did. ... Thank you for letting me help.
 
 [npc tom_home]
-name = Thomas Cartwright
-sprite = char.tom
-face = face.tom
+name = Spoke
+sprite = char.dog
+face = face.folk.dog.3
 script:
-  * The second bed looks empty, but there is a dent in the blanket. A very old dog is lying across the foot of it, as if across somebody's feet.
+  * The second bed looks empty, but there is a dent in the blanket. Spoke is asleep at the foot of it, as if across somebody's boots.
   if q.cmp_dog >= 100
     * Spoke opens one eye, thumps his tail twice and goes back to sleep.
   if hesper_erased

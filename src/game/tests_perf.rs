@@ -395,14 +395,15 @@ fn the_panel_misses_nothing() {
 #[test]
 fn a_step_in_the_dark_is_the_whole_picture() {
     let mut g = game(None);
-    let dark: Vec<(String, i32, i32, i32)> = all_maps(&g).into_iter().filter(|m| m.3 > 0).step_by(9).collect();
+    let dark: Vec<(String, i32, i32, i32)> = all_maps(&g).into_iter().filter(|m| m.3 > 0).collect();
     assert!(dark.len() > 10);
     for (map, ..) in dark {
         stand_on(&mut g, &map, 12);
         for _ in 0..4 {
             let to = [(1, 0), (0, 1), (-1, 0)].map(|d| (g.save.x + d.0, g.save.y + d.1)).into_iter().find(|p| g.on_page(p.0, p.1));
             (g.save.x, g.save.y) = to.unwrap_or(g.pos());
-            g.paint_step();
+            // (As `step` does it: the buttons in the corner are not the lamp's.)
+            if g.corner == g.corner_now() { g.paint_step() } else { g.paint() }
         }
         let was = g.canvas.pixels.clone();
         g.stage.dio = Rc::default();

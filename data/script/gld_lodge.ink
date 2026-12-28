@@ -36,22 +36,40 @@ script:
     gld_hetty: She's a quillboar as big as a hay cart. She's lived in that hedge for thirty years and never touched the cattle. Go and find out what changed. The fair field is past the bridge. Look for the pens.
     quest gld_l02 10
   elif q.gld_l02 == 10
-    * You find the fair field and the hedge. The Grey Sow is in the ditch behind the slaughter pens. She is old and grey, with quills like spears. She is watching you.
-    * There are seven striped piglets in Pike's own pen, tied shut with his twine. They are squealing. Their new quills are tipped with ink.
+    scene visit gld_job_fair A
+    scene hero 9,10
+    * That is the Grey Sow, by the hedge. Her quills are like spears. She is watching you.
+    * The pen is Pike's own, and it is tied shut with his twine. The seven piglets in it are squealing. Their new quills are tipped with ink.
     choice
       "Cut the twine. Let her take them home."
-        * The piglets run out. The Sow does not charge, but two of her grown young do.
+        tile gld_job_fair 9,7 .
+        scene leap gld_piglet_4 7,8
+        scene leap gld_piglet_1 7,6
+        scene leap gld_piglet_6 8,9
+        * The Sow does not charge, but two of her grown young do.
+        scene foes 8,8 quillboar quillboar hedge_sprite
         battle quillboar quillboar hedge_sprite
         if won
-          * After the fight the Sow is gone. The seven piglets are following her into the hedge. She has left you one quill, a foot long.
+          scene foes
+          scene hide gld_piglet_1
+          scene hide gld_piglet_2
+          scene hide gld_piglet_3
+          scene hide gld_piglet_4
+          scene hide gld_piglet_5
+          scene hide gld_piglet_6
+          scene hide gld_piglet_7
+          scene leave gld_sow
+          * She has gone through the hedge, and all seven went after her. She has left you one quill, a foot long.
           set gld_sow_spared
           quest gld_l02 20
       "Kill her. That's what the notice says."
         battle quillboar_sow quillboar
         if won
-          * The Grey Sow falls. The piglets in the pen go quiet. There are seven of them.
+          scene fall gld_sow
+          * The piglets in the pen go quiet.
           quest gld_l02 20
       "Not yet."
+    scene back
   elif q.gld_l02 == 20
     if gld_sow_spared
       gld_hetty: So Pike locked up her piglets for the quills. They write without ink, and the Athenaeum pays a shilling each. The mother came to get them back, and his bullocks were in the way.
@@ -157,13 +175,20 @@ script:
     gld_bram: Finish his job and bring me the token. The Downs road is west of here. Look for the place where the crows won't land.
     quest gld_l03 10
   elif q.gld_l03 == 10
-    * You go west along the Downs road, to a place where the crows will not land. Two wights with crowns are standing over a body. A folded paper is flapping round their heads.
+    set down.gld_voss
+    scene visit gld_job_downs A
+    scene foes 7,4 barrow_wight barrow_wight unread_letter
+    scene hero 9,8
+    * Here is the place on the Downs road. The crows keep well away from it.
     battle barrow_wight barrow_wight unread_letter
     if won
-      * Ansel Voss is dead. The token is in his fist. The paper that fought you drops beside him. It is a sealed letter. On it is written "Mother, at the Lodge."
+      scene foes
+      scene hero 7,6
+      * Ansel Voss is dead. The token is in his fist. The paper that fought you lies beside him. It is a sealed letter. On it is written "Mother, at the Lodge."
       give gld_voss_token
       give gld_voss_letter
       quest gld_l03 20
+    scene back
   elif q.gld_l03 == 20
     take gld_voss_token
     * Bram takes the token in his oak hand and closes the hand gently.
@@ -344,22 +369,28 @@ stage 20 = The bear will not trouble anyone again. Tell Tamsel Rowanwake at the 
 script:
   if q.gld_l04 != 10
     end
-  * There is a hollow under a fallen heart-oak. The bear is sitting in it. She looks at you, then at her paws. She seems to have forgotten what she was doing.
+  scene here gld_bear @3
+  * The bear looks at you, then at her paws. She seems to have forgotten what she was doing.
   * There is something on her shoulder, hard to see in the fur. It has a long snout, a hunched back, and a row of little jars that clink.
   choice
     "Open the honey, and get that thing off her."
-      * The bear smells the honey and hurries over to it. The thing on her back loses its balance, drops off and stands up.
+      scene walk gld_bear @1
+      scene foes @3 memory_eater jar_thing jar_thing
+      * She has her nose in the honey. The thing on her back has lost its balance and dropped off.
       take gld_honey
       battle memory_eater jar_thing jar_thing
       if won
+        scene foes
         * The jars break, and her memories come out: the smell of snow, a cub on her back, the way to a stream. The bear lifts her head from the honey and looks at the trees. She knows where she is.
-        * Then she gives a huge yawn and walks off toward the stream. She does not look back.
+        scene leave gld_bear
+        * She has gone to find her stream. She did not look back.
         set gld_bear_saved
         quest gld_l04 20
     "She's the bounty. Finish it."
       battle forgetful_bear
       if won
-        * The bear fights badly at first, then harder as she remembers how. When she falls, a hunched shape jumps off her back and runs into the bracken with its jars full.
+        scene fall gld_bear
+        * She fought badly at first, then harder as she remembered how. A hunched shape jumps off her back and runs into the bracken with its jars full.
         take gld_honey
         quest gld_l04 20
     "Back away."
@@ -425,14 +456,19 @@ script:
     give gld_slate
     quest gld_l05 10
   elif q.gld_l05 == 10
-    * You reach the Seventh Sump. The water is black and smells of old pennies. The troll is pale and blind, and it turns its head toward your footsteps. You hold up the heavy slate and read it aloud.
+    scene visit gld_job_sump A
+    scene hero 7,8
+    * The water of the Seventh Sump smells of old pennies. The troll is blind. It turns its head toward your footsteps. You hold up the heavy slate and read it aloud.
+    scene walk gld_troll 7,7
     * The troll listens to the end. Then it eats the slate.
     take gld_slate
     battle deep_troll gravel_imp gravel_imp
     if won
-      * The notice was given, and now the troll is dead. In its hoard, among goat bones and boots, you find a surveyor's chain and a measuring rod. On a cord round the troll's wrist is a stamped brass beard-tag.
+      scene fall gld_troll
+      * The notice was given. In the troll's hoard, among goat bones and boots, you find a surveyor's chain and a measuring rod. On a cord round the troll's wrist is a stamped brass beard-tag.
       * The tag reads: OWED BY ODDA BRIGHTSEAM TO THE TROLL OF THE SEVENTH SUMP, FOR SAFE PASSAGE: THREE GOATS. A later stamp says: UNPAID.
       quest gld_l05 20
+    scene back
   elif q.gld_l05 == 20
     gld_hulda: Notice given, and the claim collected. What did it leave? A chain, a rod... What is that in your hand?
     choice
@@ -525,12 +561,16 @@ script:
     gld_farid: Someone is forging my hand. It comes from the archive room behind this hall. I am afraid to go in there after dark. Will you look?
     quest gld_l06 10
   elif q.gld_l06 == 10
-    * The archive has three cabinets and three thousand pigeonholes. At the edge of the lamplight, a scroll unrolls a little. It writes a line on itself in Farid's hand and rolls up again.
+    scene visit gld_job_archive A
+    scene hero 8,10
+    * One of the scrolls has come out of its pigeonhole. It writes a line on itself in Farid's hand and rolls up again.
     * It is the Lodge's own bounty ledger, and it has teeth. It has been eating third copies for years. It has learned what a bounty is for.
     battle scroll_mimic scroll_mimic ink_elemental
     if won
+      scene hide gld_ledger
       * Among the shreds are a dozen forged notices that were never put up. Each names something that annoyed the ledger: a cat, the kite-flying child, a scroll in the tax office. One reads "FARID AL-QALAM, STEWARD. THREE GOLD. DEAD."
       quest gld_l06 20
+    scene back
   elif q.gld_l06 == 20
     gld_farid: It was the ledger? My own ledger! I talked to that scroll for nine years. I read it my poetry. ... Perhaps that was why.
     choice
@@ -621,14 +661,22 @@ script:
     gld_josune: Go up Gallows Head tonight. Find out who keeps that fire, and why. Then come and tell me before you tell the Moot.
     quest gld_l07 10
   elif q.gld_l07 == 10
-    * You climb Gallows Head after dark. A driftwood fire is burning in an iron basket. Below the cliff, dead sailors are climbing out of the sea toward it. An old man is trying to hold them off with a boat hook.
+    run gld_till_dark
+    scene visit gld_job_head A
+    scene fire 9,6 1
+    scene foes 9,10 wreck_ghoul wreck_ghoul brine_hag
+    * Dead sailors are climbing out of the sea toward the fire. The old man is trying to hold them off with a boat hook.
+    scene hero 9,8
     battle wreck_ghoul wreck_ghoul brine_hag
     if won
+      scene foes
+      scene walk gld_tobiah 10,8
       * He lowers the boat hook. His eyes are white, and he looks a little to your left. He is blind. Round his neck is an old Lodge token, worn smooth.
       "Old man": Is the light showing? I can't see it, but I can feel it. The lamp on Lantern Rock went out, and the boats need something to guide them home.
       "Old man": I'm Tobiah Crane. I was at the Port Sable hall until my eyes went. Josune gave me a pension and a chair, but I wanted to be useful. Is it in the right place? I found Gallows Head by the feel of the wind.
       * The fire is bright, but it is on the wrong headland. Gallows Head is a mile south of the channel. The rocks called the Teeth lie between them.
       quest gld_l07 20
+    scene back
   elif q.gld_l07 == 20
     gld_josune: It was Tobiah? Oh, Tobiah, you daft old man. His token's on my WALL. He taught me how to make them. And three boats...
     gld_josune: The Moot wants a wrecker. If I give them Tobiah, they'll hang him. And he was only trying to help.
@@ -732,12 +780,18 @@ script:
     gld_mudge: So go and kill it. Count the heads carefully and bring Mudge the number. Mudge will enjoy the Council meeting very much.
     quest gld_l08 10
   elif q.gld_l08 == 10
-    * You reach the Eel Meres at dusk. The water is black, and the floating pens are torn open. Three heads rise out of the lilies and look at you.
+    scene visit gld_job_meres A
+    scene hero 8,9
+    * These are the Eel Meres. The floating pens are torn open. Three heads look down at you.
     battle mire_hydra leech_swarm leech_swarm
     if won
+      scene fall gld_hydra
       * You count the heads you cut off. There were three, then five, and then more grew. That makes eight.
-      * There is a lump in the last and largest neck, and it moves. You cut it open carefully. A Murkin eel-herd climbs out. He is grey all over, and he does not seem to know what the water is.
+      * There is a lump in the last and largest neck, and it moves. You cut it open carefully.
+      scene here gld_dabbet 9,7
+      * A Murkin eel-herd has climbed out. He is grey all over, and he does not seem to know what the water is.
       quest gld_l08 20
+    scene back
   elif q.gld_l08 == 20
     gld_mudge: EIGHT? Eight heads! Sixteen hundred gold! Oh, the Council will be angry. Mudge will read them their own notice, very slowly.
     gld_mudge: ... And one of ours was inside, you say. Swallowed whole, and grey now. That will be Dabbet, who herded the east pens. He has a wife on Second Stilt. She never asked where he was. Now Mudge knows why. She has forgotten him.
@@ -831,12 +885,19 @@ script:
     gld_annic: The hut's still there. I've seen it from the ridge, a dark square in the white. I want the board that's inside, and every notice on it. Even if they're blank. They're ours.
     quest gld_l09 10
   elif q.gld_l09 == 10
-    * You walk a day north. The white here is not snow. There is nothing there at all. The hut stands alone in the middle of it. White shapes are standing round it.
+    time 600
+    scene visit gld_job_sorrel A
+    scene foes 8,6 white_thing pale_stalker blank_elemental
+    scene hero 8,9
+    * It is a day's walk north. The white here is not snow. There is nothing there at all.
     battle white_thing pale_stalker blank_elemental noflee
     if won
-      * Inside there are six hooks with six tokens, all rubbed smooth. A dozen notices are pinned to the board, and all of them are blank. You take them down one by one.
+      scene visit gld_job_hut A
+      scene hero 8,5
+      * There are six hooks with six tokens, all rubbed smooth. A dozen notices are pinned to the board, and all of them are blank. You take them down one by one.
       * The oldest has one mark left on it. It is an inky thumbprint, where a wayfarer pressed the corner flat.
       quest gld_l09 20
+    scene back
   elif q.gld_l09 == 20
     * Annic lays the blank notices out on the table, one beside another, and straightens the corners.
     gld_annic: Twelve jobs. Nobody will ever know what they were. A lost goat, maybe, or a wolf. And somebody took each one, and went.
@@ -897,7 +958,8 @@ script:
 
 [script gld_barrow_offer]
 script:
-  * Bram goes to the board. He reaches under all the other notices with his oak hand and takes out an old brown sheet. The writing is hurried.
+  scene walk gld_bram 5,2
+  * He reaches under all the other notices with his oak hand and takes out an old brown sheet. The writing is hurried.
   gld_bram: "The monks of Saint Aumra's hear a voice under the Downs at night, reading aloud. It reads names. The names are of people still living. Ten gold. Come and look."
   gld_bram: That was thirty-one years ago. I wrote it out for the abbot, and then I took the job with five others. Hask. Dunn. The Merrow twins. And a boy called Wick. He'd had his token for nine days.
   gld_bram: There's a dead king under there, older than Caldermark. The monks say Morrow reads every life once, to its end. This king shut his book so she couldn't finish it. He needs other people's names to stay in the world, so he takes them from gravestones, and from the tokens of the dead.
@@ -962,7 +1024,9 @@ script:
 script:
   if q.gld_l10 >= 20 or gld_barrow_done or gld_barrow_early
     end
-  * The fourth level is one room. There is a throne in it, made of things from graves: shields, cradles, wedding cups, a child's shoe. Hundreds of tokens hang from it on strings. The king on the throne is reading the names on them aloud, slowly.
+  scene visit gld_room_throne A
+  scene hero 8,8
+  * The throne is made of things from graves: shields, cradles, wedding cups, a child's shoe. Hundreds of tokens hang from it on strings. The king is reading the names on them aloud, slowly.
   "The Barrow King": ...Hask, who laughed. Dunn, who sang. Voss, who was careful, but not careful enough...
   "The Barrow King": Ah. I hear living feet. Come closer. Let me see your names. I collect them.
   * The empty eyes turn to you. The king stops reading.
@@ -979,19 +1043,20 @@ script:
   "The Barrow King": No. I think I will take you instead. A blank page is worth a great deal to me. I have no room left on mine.
   battle barrow_king palimpsest_knight palimpsest_knight noflee
   if won
-    * The crown rolls away, and the tokens scatter across the floor. The king on the throne looks small and tired. He is holding a book, and he will not open it.
+    * The crown rolls away, and the tokens scatter across the floor. The king looks tired. He is holding a book, and he will not open it.
     "The Barrow King": ...There was only one page left. I looked ahead. I should not have looked. It said: "and he was mourned for a season, and then the barley came in."
     "The Barrow King": That was all. They were sad for a little while, and then they went back to the harvest. I could not bear it.
     choice
       "It's a good ending. People had food again."
         "The Barrow King": ...People ate. Yes. I never read it that way, in nine hundred years. Read it to me. I cannot. My eyes are not my own.
-        * You open the book at the last page and read him the one line. He listens to every word. When you reach the word "barley", the throne is empty.
+        * You open the book at the last page and read him the one line. He listens to every word.
       "You stole other people's names to hide from this. Read it."
         "The Barrow King": That is hard, but it is fair. Very well. Hold the lamp.
-        * He opens the book himself. It takes all his strength. He reads the one line, and when he reaches the word "barley", the throne is empty.
+        * He opens the book himself. It takes all his strength. He reads the one line.
       "(Say nothing. Hold the lamp for him.)"
-        * You hold the lamp. After a while he opens the book and reads the one line. When he reaches the word "barley", the throne is empty.
-    fx light
+        * You hold the lamp. After a while he opens the book and reads the one line.
+    scene hide gld_barrow_king
+    * At the word "barley" there is nobody on the throne.
     * You find five tokens on the floor that feel warm: HASK. DUNN. MERROW. MERROW. WICK. In the door frame there is a small dark thing, still gripping the stone. It is a hand. It has been there for thirty-one years.
     give gld_barrow_crown
     if q.gld_l10 == 0
@@ -999,3 +1064,4 @@ script:
       set gld_barrow_early
     else
       quest gld_l10 20
+    scene back

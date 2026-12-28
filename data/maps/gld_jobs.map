@@ -1,0 +1,792 @@
+# Where the guilds' work is done: the Lodge's ten jobs, the Marginals' ten, the bounties of the
+# boards, and the last rooms of the guilds' dungeons. One comes here only in a scene
+# (`scene visit`, and `scene back`), so none has a way out.
+
+[map gld_job_fair]
+name = The fair field, Brindleford
+theme = village
+kind = field
+encounters = -
+A = mark
+S = npc gld_sow
+1 = npc gld_piglet_1
+2 = npc gld_piglet_2
+3 = npc gld_piglet_3
+4 = npc gld_piglet_4
+5 = npc gld_piglet_5
+6 = npc gld_piglet_6
+7 = npc gld_piglet_7
+grid:
+yyyyyyyyyyyyyyyyy
+yy.y..yyyyy..y.yy
+y.....,....,....y
+,......S........,
+"..,......fffff..
+"".......1f23.f..
+"......,..4.5.f..
+..........f67.f,.
+.,........fffff..
+.................
+......,.....,....
+:::::::::::::::::
+......A..........
+..,.........,....
+t......,........t
+
+[map gld_job_downs]
+name = The Downs road
+theme = village
+kind = field
+encounters = -
+A = mark on :
+V = npc gld_voss
+C = npc gld_crow_a
+D = npc gld_crow_b
+grid:
+..............."t
+C.....o...,......
+.....ogo.........
+......,......D...
+..............o..
+.......V......go.
+..............,..
+....,............
+.................
+..,..............
+:::::::::::::::A:
+........,........
+...o........,....
+..ogo............
+t...............t
+
+[map gld_job_sump]
+name = The Seventh Sump
+theme = mine
+kind = field
+encounters = -
+dark = 1
+A = mark
+T = npc gld_troll
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^^..zz..^^^^^^
+^^^~~.....z~~^^^^
+^^~~~......~~~^^^
+^^~~~......~~~^^^
+^^~~~..T..~~~~^^^
+^^~~......~~~^^^^
+^^^~.......~~^^^^
+^^^^.......^^^^^^
+^^^^..z....^^^^^^
+^^^^^......^^^^^^
+^^^^^^....^^^^^^^
+^^^^^^...^^^^^^^^
+^^^^^^^A.^^^^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map gld_job_archive]
+name = The archive of the Zahirat hall
+theme = library
+kind = field
+encounters = -
+dark = 1
+A = mark
+S = npc gld_ledger
+grid:
+#################
+#kkkkkk...kkkkkk#
+#...............#
+#kkkkkk...kkkkkk#
+#...............#
+#kkkkkk...kkkkkk#
+#...............#
+#kkkkkk.S.kkkkkk#
+#......l........#
+#kkkkkk...kkkkkk#
+#...............#
+#..mm...........#
+#...............#
+#......A........#
+#################
+
+[map gld_job_head]
+name = Gallows Head
+theme = coastfield
+kind = field
+encounters = -
+A = mark
+F = npc gld_tobiah
+grid:
+................t
+.................
+......,.....o....
+.........A.......
+..,..............
+.........l.......
+...........F.....
+.....o.........,.
+,,......,........
+^^^^^^......^^^^^
+~~~~~--....--~~~~
+~~~~~~--------~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+
+[map gld_job_meres]
+name = The Eel Meres
+theme = marsh
+kind = field
+encounters = -
+A = mark
+H = npc gld_hydra
+grid:
+~~~~~~~~~~~~~~~~~
+~~""~~~~~~~~~"~~~
+~~~~~~~~~~~~~~~~~
+~fff~~~~~~~~fff~~
+~f~f~~~---~~f~~~~
+~f~~~~--H--~~~f~~
+~~~~~~-----~~ff~~
+~~*~~~-----~~~~~~
+~~~~~~--*--~~*~~~
+~~~~~~.-----~~~~~
+~~"~~......~~~~~~
+~~~~........~""~~
+~"~.........~~~~~
+~~~....A...~~~~~~
+~~~~......~~~~~~~
+
+[map gld_job_sorrel]
+name = Sorrel's End
+theme = pale
+kind = field
+encounters = -
+A = mark
+grid:
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%.rrrrr.%%%%%
+%%%%..rrrrr..%%%%
+%%%%..##+##..%%%%
+%%%%.........%%%%
+%%%%.........%%%%
+%%%%%.......%%%%%
+%%%%%%.....%%%%%%
+%%%%%%%....%%%%%%
+%%%%%%%...%%%%%%%
+%%%%%%%%..%%%%%%%
+%%%%%%%%..%%%%%%%
+%%%%%%%%A.%%%%%%%
+%%%%%%%%..%%%%%%%
+
+[map gld_job_hut]
+name = The hut at Sorrel's End
+theme = house
+kind = field
+encounters = -
+dark = 1
+A = mark
+S = sign "Twelve notices, all of them blank."
+grid:
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%#########%%%%
+%%%%#...S...#%%%%
+%%%%#.......#%%%%
+%%%%#.b...q.#%%%%
+%%%%#.....m.#%%%%
+%%%%#.......#%%%%
+%%%%#.......#%%%%
+%%%%####A####%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+
+[map gld_job_tun]
+name = The Tun and Gavel
+theme = house
+kind = field
+encounters = -
+A = mark
+G = npc gld_gant
+F = npc gld_gant_friend
+B = npc gld_tun_drinker
+C = npc gld_tun_host
+grid:
+#################
+#u.u.u.h..u.u.u.#
+#...............#
+#.C.............#
+#cccccc.....GqF.#
+#..........qmmq.#
+#...............#
+#.q..q..........#
+#.mm.m.....q.q..#
+#.q..B.....mmm..#
+#...........q...#
+#...............#
+#..l.........l..#
+#......A........#
+#################
+
+[map gld_job_row]
+name = Hobday and Daughter, Binders' Row
+theme = city
+kind = field
+encounters = -
+A = mark
+grid:
+rrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrr
+rrrrrrrrrrrrrrrrr
+#v##v###v+##v##v#
+...........s.....
+.................
+,........,.......
+:::::::::::::::::
+.................
+......A..........
+...l.........l...
+.................
+yyyyyyyyyyyyyyyyy
+yyyyyyyyyyyyyyyyy
+
+[map gld_job_print]
+name = Hobday and Daughter, inside
+theme = house
+kind = field
+encounters = -
+dark = 1
+A = mark
+D = npc gld_dog_a
+E = npc gld_dog_b
+grid:
+#################
+#kkk.n.n.n.kkkk.#
+#...............#
+#.......mm......#
+#.......q.......#
+#...............#
+#.n.n...........#
+#......D.E......#
+#...............#
+#.n.n......k.k.k#
+#...............#
+#..........k.k.k#
+#...............#
+#...............#
+########A########
+
+[map gld_job_crale]
+name = Crale's warehouse
+theme = house
+kind = field
+encounters = -
+dark = 1
+A = mark
+G = npc gld_guard_a
+H = npc gld_guard_b
+grid:
+#################
+#uuuuu.xxxxx.uuu#
+#uuuu..xxxx...uu#
+#...............#
+#..ccccc........#
+#...............#
+#.........l.....#
+#........G.uqH..#
+#...............#
+#xx.........xx..#
+#xxx.......xxxx.#
+#uuu...uu..uuuu.#
+#......uu.......#
+#...............#
+########A########
+
+[map gld_job_hill]
+name = Tanners' Hill
+theme = city
+kind = field
+encounters = -
+A = mark
+grid:
+rrrrr::::::rrrrrr
+rrrrr.::::.rrrrrr
+#v#v#.::::.#v##v#
+.....,::::.......
+......::::...l...
+rrrr..::::..rrrrr
+rrrr..::::..rrrrr
+##v#..::::..#v#v#
+......::::.......
+...l..::::.......
+......::::..,....
+xx....::::....ux.
+.A....::::......,
+......::::.......
+......::::.......
+
+[map gld_job_tomb]
+name = The old necropolis
+theme = dunes
+kind = field
+encounters = -
+A = mark
+M = npc gld_mirror
+S = sign "IBN-WAHAB. He gave to all who asked."
+grid:
+.....g.....g....g
+^^^^^^^^^^^^^....
+^^^^^^^^^^^^^..g.
+^^^####S###^^....
+^^^#......#^^.g..
+...M...........,.
+.................
+.g....._.....g...
+......___........
+.......___....g..
+.g......__.......
+........._..g....
+.......A.........
+..,.........,....
+t...............t
+
+[map gld_job_shop]
+name = Loose Leaves, the front shop
+theme = library
+kind = field
+encounters = -
+dark = 1
+A = mark
+I = npc gld_ibid
+D = warp gld_den_hcl A on +
+grid:
+#################
+#kkkkkkkkkkkkkkk#
+#...............#
+#.k.k.......k.k.#
+#.k.k.......k.k.#
+#...............#
+#.......mm......#
+#.k.k.......k.k.#
+#.k.k.......k.k.#
+#...............#
+#.....A.I.......#
+#...ccccccc.....#
+#...............#
+#...............#
+########D########
+
+[map gld_out_1]
+name = Outside Brindleford
+theme = village
+kind = field
+encounters = -
+A = mark
+grid:
+tt....,......yy.t
+t................
+...rrrr..........
+...rrrr......,...
+...#v+#..........
+......,..........
+,................
+............,....
+.....A...........
+"""....fff.fff...
+""""...f""""""f..
+"""....f""""""f..
+......,f""""""f..
+.......ffffffff..
+t......,.........
+
+[map gld_out_2]
+name = Outside Highcalder
+theme = village
+kind = field
+encounters = -
+A = mark on :
+grid:
+ttt....:.....tt.t
+tt.....:......t..
+......::.........
+.....::....,.....
+.....:...........
+....::......"""..
+....:......""""".
+....:......."""..
+....::...........
+.....::..........
+......:..,.......
+.,....:.......s..
+......A..........
+......:.....,..t.
+t.....:........tt
+
+[map gld_out_3]
+name = Outside Ilvanwy
+theme = forest
+kind = field
+encounters = -
+A = mark on :
+grid:
+ttttttttttttttttt
+tttt..t.::.t.tttt
+ttt.....::....ttt
+tt..,...::.....tt
+t......::...,...t
+t......::.......t
+tt....::......*.t
+t.....::.......tt
+t..*..::.......tt
+tt.....::..,....t
+ttt....::......tt
+tt......::....ttt
+ttt.....A:....ttt
+tttt....::..ttttt
+tttttttt::ttttttt
+
+[map gld_out_4]
+name = Under Gravenhold
+theme = mine
+kind = field
+encounters = -
+dark = 1
+A = mark
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^^.....^^^^^^^
+^^^..x......l^^^^
+^^............^^^
+^^..o.........^^^
+^^............o^^
+^^^............^^
+^^^....,.......^^
+^^.l..........^^^
+^^............^^^
+^^^..........^^^^
+^^^^........^^^^^
+^^^^^.A....^^^^^^
+^^^^^^....^^^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map gld_out_5]
+name = Outside Zahirat
+theme = dunes
+kind = field
+encounters = -
+A = mark
+grid:
+.....,........t..
+.o...........tt..
+.................
+..........,......
+.................
+..,..............
+...........w.....
+.................
+....,............
+.............,...
+.................
+.................
+.......A.........
+,.............o..
+......,..........
+
+[map gld_out_6]
+name = The shore at Port Sable
+theme = coastfield
+kind = field
+encounters = -
+A = mark
+grid:
+~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+~~~~~~~==~~~~~~~~
+~~~~~~~==~~~~~~~~
+---~~~-==--~~~---
+..----.==.----...
+.......==........
+..x...,..........
+.xx........,.....
+.................
+,..............o.
+.................
+.......A.........
+....,......,.....
+t...............t
+
+[map gld_out_7]
+name = The eel road, Puddlewick
+theme = marsh
+kind = field
+encounters = -
+A = mark
+grid:
+~~~~~~~~~~~~~~~~~
+~~""~~~~~~~""~~~~
+~~~---...---~~~~~
+~~--........--~~~
+~--..........--~~
+~-............-~~
+~-.....,......-~~
+~--..........--~~
+~~--........--"~~
+~"~~--....--~~~~~
+~~~~~~=..~~~~~~~~
+~~~~~~==~~~~~"~~~
+~~"~~~A=~~~~~~~~~
+~~~~~~==~~~""~~~~
+~~~~~~==~~~~~~~~~
+
+[map gld_out_8]
+name = The south fence, Lastlight
+theme = snow
+kind = field
+encounters = -
+A = mark
+grid:
+%%%%%%%%%%%%%%%%%
+.....%%...%%%%...
+.................
+...........,.....
+.................
+....,............
+.................
+............t....
+.................
+ffffff...ffffffff
+.................
+..xx.............
+..xx...A......l..
+.................
+t.........,.....t
+
+[map gld_room_well]
+name = The well of Glasswell
+theme = cave
+kind = field
+encounters = -
+dark = 1
+A = mark
+grid:
+^^^^^^^^^^^^^^^^^
+^^^^........^^^^^
+^^^..........^^^^
+^^...~~~~~....^^^
+^^..~~~~~~~...^^^
+^^..~~~~~~~....^^
+^^..~~~~~~~..mq^^
+^^...~~~~~.....^^
+^^^.....u.....^^^
+^^^...........^^^
+^^^^.........^^^^
+^^^^^.......^^^^^
+^^^^^^.....^^^^^^
+^^^^^^^.A.^^^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map gld_room_race]
+name = The under-race
+theme = ruin
+kind = field
+encounters = -
+dark = 1
+A = mark
+M = npc gld_corbel
+grid:
+#################
+#...............#
+#...nnn......M..#
+#...nnn.........#
+#~~~nnn~~~~~~=~~#
+#~~~~~~~~~~~~=~~#
+#~~~~~~~~~~~~=~~#
+#...............#
+#...............#
+#..z............#
+#...............#
+#...........x.x.#
+#...............#
+#.......A.......#
+#################
+
+[map gld_room_spill]
+name = The great cistern
+theme = sewer
+kind = field
+encounters = -
+dark = 1
+A = mark
+S = npc gld_spill
+grid:
+#################
+#~~~~~~~~~~~~~~~#
+#~~~~~~~~~~~~~~~#
+#~~|~~~~~~~~~|~~#
+#~~~~~~~~~~~~~~~#
+#~~~~~~~-~~~~~~~#
+#~~~~~~-S-~~~~~~#
+#~~|~~~---~~~|~~#
+#~~~~~~~-~~~~~~~#
+#~~~~~~~=~~~~~~~#
+#~~~~~~~=~~~~~~~#
+#.......=.......#
+#...............#
+#.......A.......#
+#################
+
+[map gld_room_spill_dry]
+name = The great cistern
+theme = sewer
+kind = field
+encounters = -
+dark = 1
+A = mark
+S = npc gld_spill_small
+grid:
+#################
+#...............#
+#..,.......,....#
+#..|.........|..#
+#...............#
+#.....,.........#
+#.......S.......#
+#..|.........|..#
+#..........,....#
+#.......=.......#
+#..,....A.......#
+#.......=.......#
+#...............#
+#...............#
+#################
+
+[map gld_room_throne]
+name = The Barrow King's room
+theme = tomb
+kind = field
+encounters = -
+dark = 1
+A = mark
+K = npc gld_barrow_king
+grid:
+#################
+#...............#
+#.....z.a.z.....#
+#...jx..K..xj...#
+#...zl.....lz...#
+#...............#
+#.|...........|.#
+#...............#
+#...............#
+#.|...........|.#
+#...............#
+#.l...........l.#
+#...............#
+#.......A.......#
+######..+..######
+
+[map gld_room_vault]
+name = The lowest cellar of the Assay House
+theme = keep
+kind = field
+encounters = -
+dark = 1
+A = mark
+1 = npc gld_dicer_a
+2 = npc gld_dicer_b
+3 = npc gld_dicer_c
+P = npc gld_pound on .
+grid:
+#################
+#x.x.......u.u.u#
+#.....fffff.....#
+#.....f.P.f.....#
+#.....ff.ff.....#
+#.....1...2.....#
+#.....m.3.......#
+#...............#
+#.l...........l.#
+#...............#
+#uu...........xx#
+#uu...........xx#
+#...............#
+#.......A.......#
+#################
+
+[map gld_room_giant]
+name = Under the cairn
+theme = cave
+kind = field
+encounters = -
+dark = 1
+A = mark
+G = npc gld_giant
+grid:
+^^^^^^^^^^^^^^^^^
+^^^...........^^^
+^^.............^^
+^^.............^^
+^o.............o^
+^...............^
+^...............^
+^o.............o^
+^.......G.......^
+^^.............^^
+^^..o.......o..^^
+^^^...........^^^
+^^^^.........^^^^
+^^^^^^..A..^^^^^^
+^^^^^^^^^^^^^^^^^
+
+[map gld_room_proof]
+name = The top of the spire
+theme = pale
+kind = field
+encounters = -
+A = mark
+P = npc gld_proof_standing
+grid:
+%%%%%%%%%%%%%%%%%
+%%%...*...*...%%%
+%%..*...*...*..%%
+%...............%
+%.*...*...*...*.%
+%...............%
+%..*....P....*..%
+%......mm.......%
+%.*...........*.%
+%...*.......*...%
+%...............%
+%%..*.......*..%%
+%%%...........%%%
+%%%%%%..A..%%%%%%
+%%%%%%%%%%%%%%%%%
+
+[map gld_room_clearing]
+name = Alder Fenn's clearing, Harrow Holt
+theme = forest
+kind = field
+encounters = -
+A = mark
+B = mark
+grid:
+ttttttttttttttttt
+ttttttttttttttttt
+tttttt.....tttttt
+tttt.........tttt
+ttt..z...z....ttt
+ttt..h...z..*..tt
+tt...z.zz......tt
+tt.............tt
+tt......g......tt
+tt..*...B.....*tt
+ttt...........ttt
+ttt...........ttt
+tttt....A....tttt
+tttttt.....tttttt
+ttttttttttttttttt

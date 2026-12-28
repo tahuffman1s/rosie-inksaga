@@ -194,12 +194,21 @@ impl Ctx<'_> {
                     }
                     let (who, thing) = crate::game::scene::whom(&w.split(' ').collect::<Vec<_>>());
                     for id in who {
-                        if !self.db.npcs.contains_key(&id) {
+                        if !self.db.npcs.contains_key(&id) && !self.db.monsters.contains_key(&id) {
                             self.err(at, format!("scene {w}: no person [npc {id}]"));
                         }
                         self.used_npcs.insert(id);
                     }
                     self.things.extend(thing);
+                    match w.split(' ').collect::<Vec<_>>().as_slice() {
+                        ["visit", map, to] => self.spot(at, map, to),
+                        ["foes", _, who @ ..] => {
+                            for m in who.iter().filter(|m| !self.db.monsters.contains_key(**m)).collect::<Vec<_>>() {
+                                self.err(at, format!("`scene foes`: no monster {m:?}"));
+                            }
+                        }
+                        _ => {}
+                    }
                 }
                 Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_) => {}
                 Stmt::Cards(s) => {
@@ -522,7 +531,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         if let Some(s) = &n.script {
             cx.script(&at, s);
         }
-        cx.sprite(sprites, &if n.sprite.starts_with("mon.") { n.sprite.clone() } else { format!("{}.d", n.sprite) });
+        cx.sprite(sprites, &if sprites.has(&n.sprite) { n.sprite.clone() } else { format!("{}.d", n.sprite) });
         if !n.face.is_empty() {
             cx.sprite(sprites, &n.face);
         }

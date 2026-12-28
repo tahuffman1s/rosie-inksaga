@@ -67,6 +67,8 @@ mod night;
 mod tests_night;
 #[cfg(test)]
 mod tests_wood;
+#[cfg(test)]
+mod tests_show;
 mod map;
 mod menu;
 pub mod stage;
@@ -399,6 +401,12 @@ fn lit_window(s: &Sprite) -> Rc<Sprite> {
         }
     }
     Rc::new(out)
+}
+
+/// A grey that is none of the sixteen.
+const CUT: u8 = 123;
+fn corner(r: Rect, (x, y): (i32, i32)) -> bool {
+    (x < 6 || x >= r.w as i32 - 6) && (y < 6 || y >= r.h as i32 - 6)
 }
 
 /// A picture put on the map by a scene (`scene put`, `prop`): one walks through it.
@@ -792,6 +800,10 @@ impl Game {
             self.before = Some(Box::new(self.save.clone()));
         }
     }
+    /// Where the leader stood when the script that runs began, and looked.
+    pub(crate) fn began(&self) -> Option<(String, i32, i32, u8)> {
+        self.before.as_ref().map(|b| (b.map.clone(), b.x, b.y, b.dir))
+    }
     /// Nothing is left of the game that was played.
     fn forget(&mut self) {
         self.vm = None;
@@ -961,7 +973,7 @@ impl Game {
             }
         }
         self.touch(Dirty::Screen);
-        if let Some(s) = self.map.enter.clone().and_then(|s| db.scripts.get(&s).cloned()) {
+        if let Some(s) = self.map.enter.clone().filter(|_| !self.staged.visit).and_then(|s| db.scripts.get(&s).cloned()) {
             match &mut self.vm {
                 Some(vm) => vm.enter(s),
                 None => self.vm = Some(Vm::new(s)),
@@ -973,7 +985,7 @@ impl Game {
     }
 
     fn mark_page(&mut self) {
-        if matches!(self.map.kind.as_str(), "world" | "dungeon" | "field") {
+        if matches!(self.map.kind.as_str(), "world" | "dungeon" | "field") && !self.staged.visit {
             self.save.pages.insert(format!("{}:{}:{}", self.map.id, self.page.0, self.page.1));
         }
     }
@@ -1067,6 +1079,9 @@ impl Game {
     pub fn debug_run(&mut self, script: &str) {
         let db = self.db.clone();
         if let Some(s) = db.scripts.get(script).or_else(|| db.npcs.get(script)?.script.as_ref()) {
+            if self.vm.is_none() {
+                self.before = None;
+            }
             self.run(s.clone());
         }
     }
@@ -2594,8 +2609,13 @@ impl Game {
         #[cfg(test)]
         let whole = self.canvas.pixels.clone();
         let was = gfx::part(&self.canvas, all);
+        // (Its corners are cut: what is left of this grey there, which nothing is drawn in, is
+        // not of it, however light or dark the ground is.)
+        for (x, y) in (0..r.h as i32).flat_map(|y| (0..r.w as i32).map(move |x| (x, y))).filter(|p| corner(r, *p)) {
+            self.canvas.pixels[((r.y + y) * W + r.x + x) as usize] = CUT;
+        }
         draw(self);
-        let spr = self.grab(r, Some((&was, all)));
+        let spr = self.grab(r);
         gfx::put_back(&mut self.canvas, &was, all);
         #[cfg(test)]
         assert!(whole == self.canvas.pixels, "something was drawn far outside of {r:?}");
@@ -2603,14 +2623,13 @@ impl Game {
     }
 
     /// A part of the picture as a sprite.
-    fn grab(&self, r: Rect, was: Option<(&[u8], Rect)>) -> Rc<Sprite> {
+    fn grab(&self, r: Rect) -> Rc<Sprite> {
         let (w, h) = (r.w as i32, r.h as i32);
         let mut px = Vec::with_capacity((w * h) as usize);
         for y in 0..h {
             for x in 0..w {
                 let i = ((r.y + y) * W + r.x + x) as usize;
-                let corner = (x < 6 || x >= w - 6) && (y < 6 || y >= h - 6);
-                px.push(if corner && was.is_some_and(|(b, at)| b[((r.y + y - at.y) * at.w as i32 + r.x + x - at.x) as usize] == self.canvas.pixels[i]) { gfx::CLEAR } else { self.canvas.pixels[i] / 17 });
+                px.push(if self.canvas.pixels[i] == CUT { gfx::CLEAR } else { self.canvas.pixels[i] / 17 });
             }
         }
         Rc::new(Sprite { w, h, px })
@@ -2633,9 +2652,9 @@ impl Game {
             return;
         }
         gfx::bar(&mut self.canvas, r, 1, 1, grey);
-        let spr = self.grab(r, None);
+        let spr = self.grab(r);
         gfx::bar(&mut self.canvas, r, 0, 1, grey);
-        let empty = self.grab(r, None);
+        let empty = self.grab(r);
         self.stage.cast.push(Actor { blink: Some(empty), ..Actor::new(spr, r.x, r.y, 1, Act::Bar { from, to, since }, r) });
     }
 
@@ -3366,7 +3385,11 @@ impl Game {
                     }
                 }
                 EntKind::Npc(id) => {
-                    let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
+                    // (A monster that waits to be fought is as large as its picture.)
+                    let foe = self.db.monsters.get(id).filter(|_| !self.db.npcs.contains_key(id));
+                    let spr = self.db.npcs.get(id).map(|n| &n.sprite).or(foe.map(|m| &m.sprite)).map_or("char.villager_m".to_string(), |s| s.clone());
+                    let is_foe = foe.is_some();
+                    let large = self.db.npcs.get(id).map_or(0.0, |n| n.size);
                     // (The Faded are drawn pale: once more, and they were white on white.)
                     let pale = spr.ends_with("ghost") || self.db.npcs.get(id).is_some_and(|n| n.white);
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
@@ -3377,7 +3400,13 @@ impl Game {
                     if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of(&spr)).or_else(|| self.sprite_of("char.villager_m.d")) {
                         let (s, act) = if let Some(s) = self.staged_look(id, &s) { (s, Act::Still) } else if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
                         // (The sixth god is no larger in his picture than others are; a beast that is looks it.)
-                        let size = if spr == "char.oblivar" { 3.4 } else if s.w > 16 { s.w as f32 / 20.0 } else { PERSON };
+                        let size = match () {
+                            _ if large > 0.0 => PERSON * large,
+                            _ if spr == "char.oblivar" => 3.4,
+                            _ if is_foe => PERSON * (s.w as f32 / 32.0).max(1.0),
+                            _ if s.w > 16 => s.w as f32 / 20.0,
+                            _ => PERSON,
+                        };
                         self.stand(s, at(e.x, e.y), size, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
                         if side == "d" && !self.abed(i) {
@@ -3467,7 +3496,7 @@ impl Game {
         let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
         let act = Act::Person { phase: self.save.steps as u64, from: (from.0 - ox, from.1 - oy), since, takes, idle: if on_water { life::Idle::None } else { life::Idle::Look } };
         if let Some(spr) = self.sprite_of(&format!("{base}.{suffix}")).or_else(|| self.sprite_of(&format!("{base}.d"))) {
-            let spr = if self.save.sneak { crime::crouching(&spr) } else { spr };
+            let spr = if self.save.sneak { crime::crouching(&spr) } else { self.staged_look("hero", &spr).unwrap_or(spr) };
             self.stand(spr, at(me.0, me.1), PERSON, Blit { mirror, invert, ..Default::default() }, act, true);
             if suffix == "d" {
                 let aside = self.sprite_of(&format!("{base}.l"));

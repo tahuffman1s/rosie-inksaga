@@ -643,6 +643,13 @@ fn grown(d: &DungeonDef, n: i32) -> Map {
             }
         }
     }
+    if d.wet > 0 {
+        for (x, y) in open {
+            if m.tile(x, y) == '.' && noise(x, y, 4, seed) * 100.0 < d.wet as f32 {
+                m.set(x, y, '-');
+            }
+        }
+    }
     // Walls only where they border the open: the rest is the dark.
     if !outside {
         let old = m.tiles.clone();
