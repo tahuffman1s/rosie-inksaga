@@ -47,6 +47,7 @@ src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
+src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -118,6 +119,12 @@ caster. A symbol drawn from memory over a foe casts at once.
 The view has no strip of its own for the name, the hour and the gold: they are signs over it
 (`Game::sign`). The panel folds away (`Settings::folded`); the page then stays where it is, and
 the land before it is seen (`TALL`).
+
+**The law** (`src/game/crime.rs`, words in `data/script/law.ink`): a crime counts only when somebody
+sees it (`Game::crime`), and is owed in the country it was done in (`Save::bounty`). A guard who sees
+the leader then stops them. One prison map, `law_jail`, serves every country. Who can die is
+`folk::sheet`'s `essential`, with `Db::needed` for those whom other people's scenes need. Large
+towns with too few guards are given some when the map is loaded (`law_watch_<country>_<n>`).
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

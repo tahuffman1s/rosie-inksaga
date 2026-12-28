@@ -255,7 +255,7 @@ fn scene_of(theme: &str, kind: &str, tile: char) -> &'static str {
         "library" => "library",
         "house" | "tent" => "room",
         "forge" => "forge",
-        "hall" | "keep" | "abbey" | "dvarrin" | "asterane" | "colophon" => "hall",
+        "hall" | "keep" | "cells" | "abbey" | "dvarrin" | "asterane" | "colophon" => "hall",
         _ => "plains",
     }
 }

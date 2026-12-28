@@ -13,6 +13,9 @@ impl Pocket {
     }
 }
 
+/// Reach into the pocket of this person of the map.
+pub(crate) fn start(_g: &mut Game, _ent: usize) {}
+
 pub(crate) fn input(g: &mut Game, _input: Input, _hit: Option<u32>) {
     let Mode::Pocket(_m) = std::mem::replace(&mut g.mode, Mode::Field) else { return };
 }

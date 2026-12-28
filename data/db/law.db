@@ -1,0 +1,26 @@
+# The prison looks like a keep, with bars where that has a parapet.
+
+[theme cells]
+sky = tile.in.keep.far
+ground_bg = tile.in.keep.ground
+ground = tile.in.keep.ground tile.in.keep.ground.2 tile.in.keep.ground.3
+detail = tile.in.keep.detail
+road = tile.in.keep.road
+floor = tile.in.keep.floor
+flowers = tile.in.keep.flowers
+grass = tile.in.keep.floor
+wall = tile.in.keep.wall
+peak = tile.in.keep.wall.top
+door = tile.in.keep.door
+cave = tile.in.keep.cave
+window = tile.in.keep.window
+up = tile.in.keep.up
+down = tile.in.keep.down
+pillar = tile.in.keep.pillar
+rubble = tile.in.keep.rubble
+boulder = tile.in.keep.boulder
+lamp = tile.in.keep.lamp
+fence = tile.in.cells.bars
+water = tile.in.keep.water
+shallows = tile.in.keep.shallows
+bridge = tile.in.keep.bridge

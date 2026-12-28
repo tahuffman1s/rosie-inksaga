@@ -1,0 +1,34 @@
+# The one prison of the game, whichever country has put you in it (src/game/crime.rs).
+# D is the door of the cell: shut (f) from the moment they are put in, until the lock gives.
+
+[map law_jail]
+name = The Cells
+theme = cells
+kind = interior
+encounters = -
+level = 1
+dark = 0
+A = mark
+C = npc law_cellmate
+S = trigger law_bed
+T = trigger law_door if !law_open
+D = mark on +
+E = mark
+W = npc law_warder
+X = trigger law_way_out on +
+grid:
+#################
+#b.jb#bz.p#k.kk##
+#S...#....#....##
+#A.C.#z...#..E.##
+#.T..#..q.#....##
+#fDff#ffff##.####
+#...............#
+#l.............l#
+#.......W.......#
+#......qmmq.....#
+#...............#
+#..|.........|..#
+#...............#
+#l.x.........u.l#
+#######XXX#######
