@@ -1,9 +1,9 @@
 id          = "eros.inksaga"
 name        = "Inksaga"
-version     = "0.1.0"
+version     = "0.2.0"
 exec        = "bin/inksaga"
 icon        = "icon.svg"
 min_rosie   = "0.2.6"
-description = "Inksaga: The Palimpsest Crown. An old-school turn-based fantasy RPG made for the page: draw glyphs to cast, turn the reader over to walk the back of the world; ten chapters, seven companions, guilds, side quests and three endings; in sixteen greys; no network, no sound"
+description = "Inksaga: The Palimpsest Crown. An old-school turn-based fantasy RPG made for the page: draw glyphs to cast, turn the reader over to walk the back of the world; ten chapters, seven companions, guilds, side quests and three endings; animated; no network, no sound"
 author      = "Travis Huffman and the Rosie contributors"
 permissions = ["light"]

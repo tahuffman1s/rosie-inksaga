@@ -11,6 +11,7 @@ stage 20 = You have the Muster Roll of Greywatch: ninety-one names. The Crown co
 [npc gry_wat]
 name = Wat
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   if q.mq01 >= 80
     if q.gry_names == 100
@@ -41,12 +42,14 @@ script:
 [npc gry_wat_dog]
 name = Garrison Dog
 sprite = char.dog
+face = face.folk.dog.2
 script:
   * A brindled keep-dog with a watch-tower on its collar. It has ninety-one masters and none of them will throw a stick. It leans on you with its whole weight.
 
 [npc gry_faded_sentry]
 name = Faded Sentry
 sprite = char.faded
+face = face.folk.faded.3
 script:
   gry_faded_sentry: Halt. Who... comes. Give the word.
   choice
@@ -64,6 +67,7 @@ script:
 [npc gry_faded_cook]
 name = Faded Cook
 sprite = char.faded
+face = face.folk.faded.3
 script:
   * A grey man in an apron is stirring a great iron pot. The pot is empty and the fire has been out for weeks.
   gry_faded_cook: Ninety-one for supper. It is always ninety-one. Tell the Serjeant it will be late. Something is missing from it. I have tasted it and tasted it.

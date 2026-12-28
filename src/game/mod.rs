@@ -2,7 +2,9 @@
 //! device, so the panel, the simulator and the tests all drive the same thing.
 
 mod fight;
+mod map;
 mod menu;
+pub mod stage;
 
 use crate::db::{Db, EntKind};
 use crate::gfx::{self, rect, Blit, Sprite, Sprites};
@@ -10,6 +12,7 @@ use crate::script::{Block, Stmt, Vars, Vm};
 use crate::state::{moon_phase, Save};
 use crate::world::{self, Ent, Map, PAGE_H, PAGE_W};
 use rosie_app::rosie_platform::Rect;
+use stage::{Act, Actor, Stage};
 use rosie_app::rosie_ui::canvas::Canvas;
 use rosie_app::rosie_ui::text::{Align, Text};
 use std::collections::VecDeque;
@@ -21,7 +24,7 @@ pub const H: i32 = 1200;
 /// A tile on the screen.
 pub const T: i32 = 48;
 pub const VIEW: Rect = Rect::new(4, 44, 816, 720);
-pub const PANEL: Rect = Rect::new(4, 770, 816, 388);
+pub const PANEL: Rect = Rect::new(4, 770, 816, 424);
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Input {
@@ -53,7 +56,7 @@ pub enum Dirty {
 pub(crate) enum Mode {
     Title,
     Field,
-    Say { name: String, face: Option<Rc<Sprite>>, pages: Vec<String>, page: usize },
+    Say { name: String, face: Option<String>, pages: Vec<String>, page: usize },
     Choice { labels: Vec<String>, bodies: Vec<Block> },
     Fight(Box<fight::Fight>),
     Menu(Box<menu::Menu>),
@@ -106,6 +109,18 @@ pub struct Game {
     pub flare: bool,
     /// Where the people who stroll began.
     homes: std::collections::HashMap<usize, (i32, i32)>,
+    /// The time the picture is for (ms; the device lends its own).
+    pub now_ms: u64,
+    /// What moves in the picture.
+    pub(crate) stage: Stage,
+    /// Nothing moves by itself (the player is away, or wants it so).
+    pub asleep: bool,
+    /// Who is on the way from one tile to the next: the leader (`None`), or a thing of
+    /// the map by its number. Where from, since when, and how long it takes.
+    slides: std::collections::HashMap<Option<usize>, ((i32, i32), u64, u64)>,
+    strolled: u64,
+    /// The face that speaks does so until then.
+    talks: u64,
 }
 
 pub(crate) struct Env<'a> {
@@ -168,6 +183,11 @@ impl Vars for Env<'_> {
             }
         }
     }
+}
+
+/// How long a face speaks for a page of talk (ms).
+fn talk_ms(text: &str) -> u64 {
+    (text.chars().count() as u64 * 38).clamp(500, 4500)
 }
 
 fn hash(x: i32, y: i32) -> u32 {
@@ -243,6 +263,12 @@ impl Game {
             blackout: false,
             flare: false,
             homes: std::collections::HashMap::new(),
+            now_ms: 0,
+            stage: Stage::default(),
+            asleep: false,
+            slides: std::collections::HashMap::new(),
+            strolled: 0,
+            talks: 0,
         };
         g.paint();
         g
@@ -267,6 +293,22 @@ impl Game {
     /// Is a walk in progress, or a battle playing itself: does the game want time?
     pub fn wants_tick(&self) -> bool {
         (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save)) || self.toast.is_some()
+    }
+    /// How long a step, or a beat of a battle, takes (ms).
+    pub fn beat_ms(&self) -> u64 {
+        if self.in_field() {
+            [230, 160, 110][(self.save.settings.stride.clamp(1, 3) - 1) as usize]
+        } else {
+            140
+        }
+    }
+    /// Does something move from one moment to the next (a step, a blow, ink)?
+    pub fn lively(&self) -> bool {
+        self.wants_tick() || self.stage.quick(self.now_ms)
+    }
+    /// Is there anything that moves by itself, now and then?
+    pub fn awake(&self) -> bool {
+        !self.asleep && self.save.settings.motion
     }
     /// Does a moving finger leave ink (battles, rubbings)?
     pub fn wants_ink(&self) -> bool {
@@ -386,6 +428,7 @@ impl Game {
         }
         self.map = m;
         self.homes.clear();
+        self.slides.clear();
         self.save.map = id.to_string();
         true
     }
@@ -403,7 +446,7 @@ impl Game {
             (map.to_string(), None)
         };
         if !self.load_map(&map) {
-            self.toast = Some((format!("(the way to {map} is not written yet)"), 6));
+            self.toast = Some((format!("({map} is missing)"), 6));
             return;
         }
         let (x, y) = at.or_else(|| self.map.spot(to)).unwrap_or((self.map.w / 2, self.map.h / 2));
@@ -434,7 +477,7 @@ impl Game {
     }
 
     fn mark_page(&mut self) {
-        if self.map.kind == "world" {
+        if matches!(self.map.kind.as_str(), "world" | "dungeon" | "field") {
             self.save.pages.insert(format!("{}:{}:{}", self.map.id, self.page.0, self.page.1));
         }
     }
@@ -608,21 +651,72 @@ impl Game {
         let (name, face) = if who.is_empty() {
             (String::new(), None)
         } else if let Some(n) = who.strip_prefix('"') {
-            (n.to_string(), None)
+            (n.to_string(), self.face_of(n))
         } else if let Some(h) = db.heroes.get(who) {
-            (self.save.hero(who).map_or(h.name.clone(), |x| x.name.clone()), self.sprites.get(&h.face).cloned())
+            (self.save.hero(who).map_or(h.name.clone(), |x| x.name.clone()), Some(h.face.clone()))
         } else if let Some(n) = db.npcs.get(who) {
-            (n.name.clone(), self.sprites.get(&n.face).cloned())
+            (n.name.clone(), Some(n.face.clone()).filter(|f| self.sprites.has(f)).or_else(|| self.face_of(&n.name)))
         } else {
             (who.to_string(), None)
         };
         let wren = self.save.hero("wren").map_or("Wren".to_string(), |h| h.name.clone());
         let text = text.replace("{wren}", &wren).replace("{gold}", &self.save.gold.to_string());
-        let width = if face.is_some() { PANEL.w - 190 } else { PANEL.w - 56 };
+        let width = if face.is_some() { PANEL.w - 218 } else { PANEL.w - 62 };
         let style = if name.is_empty() { gfx::STORY_I } else { gfx::STORY };
         let pages = paginate(&mut self.text, &text, &style, width, 7);
+        self.talks = self.now_ms + talk_ms(&pages[0]);
         self.mode = Mode::Say { name, face, pages, page: 0 };
         self.touch(Dirty::Some);
+    }
+
+    /// A face for a name that is only written in a script: that of the person, hero or
+    /// monster of the name, else one that fits the words of it. Voices have none.
+    fn face_of(&self, name: &str) -> Option<String> {
+        let bare = name.strip_prefix("The ").unwrap_or(name);
+        let same = |n: &str| n == name || n.strip_prefix("The ").unwrap_or(n) == bare;
+        let known = self
+            .db
+            .heroes
+            .values()
+            .find(|h| same(&h.name))
+            .map(|h| h.face.clone())
+            .or_else(|| self.db.npcs.values().find(|n| same(&n.name) && !n.face.is_empty()).map(|n| n.face.clone()))
+            .or_else(|| self.db.npcs.values().find(|n| !n.face.starts_with("face.folk") && !n.face.is_empty() && bare.contains(n.name.split(' ').next().unwrap_or(&n.name))).map(|n| n.face.clone()))
+            .or_else(|| self.db.monsters.values().find(|m| same(&m.name)).map(|m| m.sprite.clone()));
+        let k = name.bytes().fold(7u32, |a, b| a.wrapping_mul(31).wrapping_add(b as u32));
+        known.filter(|f| self.sprites.has(f)).or_else(|| {
+            let low = bare.to_lowercase();
+            let any = |w: &[&str]| low.split(|c: char| !c.is_alphanumeric()).any(|x| w.contains(&x));
+            if any(&["voice", "wall", "stone", "ice", "note", "letter", "hand", "shelf", "book", "door", "plaque", "sign", "mountain"]) {
+                return None;
+            }
+            let (kind, n) = if any(&["ghost", "text", "spirit"]) {
+                ("ghost", 8)
+            } else if any(&["faded", "grey", "drowned", "hollow"]) {
+                ("faded", 8)
+            } else if any(&["woman", "wife", "widow", "lady", "mother", "queen"]) {
+                ("villager_f", 6)
+            } else if any(&["child", "boy", "twin"]) {
+                ("child_m", 5)
+            } else if any(&["girl", "daughter"]) {
+                ("child_f", 5)
+            } else if any(&["guard", "warden", "soldier", "captain", "paladin", "sentry", "serjeant", "sergeant"]) {
+                ("guard", 4)
+            } else if any(&["scholar", "clerk", "tutor", "librarian", "reader", "scribe", "magistrate"]) {
+                ("scholar", 8)
+            } else if any(&["monk", "brother", "sister", "priest", "acolyte"]) {
+                ("monk", 8)
+            } else if any(&["murkin", "frog"]) {
+                ("murkin_a", 6)
+            } else if any(&["merrow"]) {
+                ("merrow", 8)
+            } else if any(&["bully", "man", "foreman", "bosun", "purser", "pedlar", "master", "old"]) {
+                ("villager_m", 6)
+            } else {
+                return None;
+            };
+            Some(format!("face.folk.{kind}.{}", k % n)).filter(|f| self.sprites.has(f))
+        })
     }
 
     fn note(&mut self, s: String) {
@@ -699,7 +793,7 @@ impl Game {
                     self.note(if n >= 0 { format!("Received {n} gold.") } else { format!("Paid {} gold.", -n) });
                 }
                 Stmt::Xp(n) => {
-                    self.note(format!("The company gains {n} experience."));
+                    self.note(format!("Everyone gains {n} XP."));
                     let ups = self.gain_xp(n);
                     self.notes.extend(ups);
                 }
@@ -707,7 +801,7 @@ impl Game {
                     if self.save.join(&db, &id) {
                         let name = db.heroes.get(&id).map_or(id.clone(), |h| h.name.clone());
                         let waits = !self.save.party.contains(&id);
-                        self.note(if waits { format!("{name} joins the company, and waits in reserve.") } else { format!("{name} joins the company.") });
+                        self.note(if waits { format!("{name} joined, and is in reserve.") } else { format!("{name} joined the party.") });
                     }
                 }
                 Stmt::Leave(id) => self.save.leave(&id),
@@ -721,7 +815,7 @@ impl Game {
                             if stage >= 100 {
                                 self.note(format!("Quest complete: {}.", q.name));
                             } else if let Some((_, t)) = q.stages.iter().find(|(n, _)| *n == stage) {
-                                self.note(format!("{}: {}\n{t}", if was == 0 { "New quest" } else { "Journal" }, q.name));
+                                self.note(format!("{}: {}\n{t}", if was == 0 { "New quest" } else { "Quest updated" }, q.name));
                             }
                         }
                     }
@@ -750,7 +844,7 @@ impl Game {
                 }
                 Stmt::Heal => {
                     self.save.heal_all(&db);
-                    self.note("The company is rested and whole.".into());
+                    self.note("Everyone is healed.".into());
                 }
                 Stmt::Learn(hero, spell) => {
                     let sp = db.spells.get(&spell).map_or(spell.clone(), |s| s.name.clone());
@@ -760,8 +854,8 @@ impl Game {
                             let name = h.name.clone();
                             let glyph = db.spells.get(&spell).map(|s| s.glyph.clone()).filter(|g| !g.is_empty());
                             self.note(match glyph {
-                                Some(g) => format!("{name} learns {sp}. Its glyph: the {}.", glyph_word(&g)),
-                                None => format!("{name} learns {sp}."),
+                                Some(g) => format!("{name} learned {sp}. Draw a {} to cast it.", glyph_word(&g)),
+                                None => format!("{name} learned {sp}."),
                             });
                         }
                     }
@@ -842,10 +936,10 @@ impl Game {
         for h in &mut self.save.heroes {
             let share = if party.contains(&h.id) { xp } else { xp * 7 / 10 };
             for (level, spells) in h.gain(&db, share) {
-                let mut s = format!("{} reaches level {level}.", h.name);
+                let mut s = format!("{} is now level {level}.", h.name);
                 for sp in spells {
                     if let Some(def) = db.spells.get(&sp) {
-                        s.push_str(&format!(" Learns {}", def.name));
+                        s.push_str(&format!(" New spell: {}", def.name));
                         if !def.glyph.is_empty() {
                             s.push_str(&format!(" (the {})", glyph_word(&def.glyph)));
                         }
@@ -1048,6 +1142,7 @@ impl Game {
             if matches!(self.map.tile(nx, ny), '.' | ',' | '_') && open_round && near_home && free {
                 self.map.ents[i].x = nx;
                 self.map.ents[i].y = ny;
+                self.slides.insert(Some(i), ((x, y), self.now_ms, 620));
                 // On the page that is shown, it is seen.
                 if nx.div_euclid(PAGE_W) == self.page.0 && ny.div_euclid(PAGE_H) == self.page.1 {
                     self.touch(Dirty::Quick);
@@ -1076,6 +1171,7 @@ impl Game {
             self.touch(Dirty::Quick);
             return false;
         }
+        self.slides.insert(None, ((self.save.x, self.save.y), self.now_ms, self.beat_ms()));
         self.save.x = nx;
         self.save.y = ny;
         self.save.steps += 1;
@@ -1083,6 +1179,7 @@ impl Game {
         let page = (nx.div_euclid(PAGE_W), ny.div_euclid(PAGE_H));
         if page != self.page {
             self.page = page;
+            self.slides.clear();
             self.mark_page();
             self.touch(Dirty::Screen);
         } else {
@@ -1197,11 +1294,11 @@ impl Game {
                     self.save.set(&flag, 1);
                     if item == "gold" {
                         self.save.gold += n;
-                        self.say("", &format!("The chest holds {n} gold."));
+                        self.say("", &format!("Found {n} gold."));
                     } else {
                         self.save.give(item, *n);
                         let name = db.items.get(item).map_or(item.clone(), |i| i.name.clone());
-                        self.say("", &if *n > 1 { format!("The chest holds {name} x{n}.") } else { format!("The chest holds {name}.") });
+                        self.say("", &if *n > 1 { format!("Found {name} x{n}.") } else { format!("Found {name}.") });
                     }
                 }
             }
@@ -1233,7 +1330,7 @@ impl Game {
                 any = true;
                 if let EntKind::Rub { script } = &e.kind {
                     if let Some(s) = self.db.clone().scripts.get(script) {
-                        self.say("", "Under the rubbing, pale letters rise out of the surface like breath on glass.");
+                        self.say("", "The rubbing shows hidden writing.");
                         self.vm = Some(Vm::new(s.clone()));
                         return;
                     }
@@ -1241,7 +1338,7 @@ impl Game {
             }
         }
         if !any {
-            self.toast = Some(("The rubbing shows nothing here.".into(), 5));
+            self.toast = Some(("Nothing hidden here.".into(), 5));
         }
     }
 
@@ -1250,13 +1347,15 @@ impl Game {
     pub fn input(&mut self, input: Input) {
         if let Input::Ink(a, b) = input {
             if self.wants_ink() && VIEW.contains(a.0, a.1) {
+                // Straight onto the picture: nothing else of it changes.
                 self.ink.push((a, b));
-                self.touch(Dirty::Quick);
+                self.draw_ink();
             }
             return;
         }
-        if !matches!(input, Input::Tick) {
+        if !matches!(input, Input::Tick) && !self.ink.is_empty() {
             self.ink.clear();
+            self.touch(Dirty::Some);
         }
         if input == Input::Tick {
             if let Some((_, n)) = &mut self.toast {
@@ -1286,6 +1385,7 @@ impl Game {
                 if matches!(input, Input::Tap(..) | Input::Forward | Input::Stroke(_)) {
                     if *page + 1 < pages.len() {
                         *page += 1;
+                        self.talks = self.now_ms + talk_ms(&pages[*page]);
                         self.touch(Dirty::Some);
                     } else {
                         self.mode = Mode::Field;
@@ -1328,7 +1428,7 @@ impl Game {
                         self.save.clock_shift += (7 * 60 - now).rem_euclid(1440);
                         self.mode = Mode::Field;
                         self.write_save();
-                        self.say("", "The company sleeps, and wakes whole. (The game is saved.)");
+                        self.say("", "Everyone is healed. Game saved.");
                     }
                     Some(100) => self.toast = Some(("Not enough gold.".into(), 5)),
                     Some(101) => {
@@ -1416,10 +1516,7 @@ impl Game {
     fn field_input(&mut self, input: Input, hit: Option<u32>) {
         match input {
             Input::Tick => {
-                for _ in 0..self.save.settings.stride.clamp(1, 4) {
-                    if !self.in_field() {
-                        break;
-                    }
+                {
                     if let Some((nx, ny)) = self.path.pop_front() {
                         if !self.step(nx, ny) {
                             self.path.clear();
@@ -1431,8 +1528,6 @@ impl Game {
                     } else if let Some((dx, dy)) = self.onward.take() {
                         let (nx, ny) = (self.save.x + dx, self.save.y + dy);
                         self.step(nx, ny);
-                    } else {
-                        break;
                     }
                 }
             }
@@ -1517,7 +1612,11 @@ impl Game {
         self.hits.push((r, id));
     }
     pub(crate) fn button(&mut self, r: Rect, label: &str, id: u32, on: bool, dim: bool) {
-        gfx::button(&mut self.canvas, &mut self.text, r, label, on, dim);
+        self.icon_button(r, None, label, id, on, dim);
+    }
+    pub(crate) fn icon_button(&mut self, r: Rect, icon: Option<&str>, label: &str, id: u32, on: bool, dim: bool) {
+        let icon = icon.and_then(|i| self.sprites.get(i).cloned());
+        gfx::button(&mut self.canvas, &mut self.text, r, icon.as_deref(), label, on, dim);
         if !dim {
             self.hits.push((r, id));
         }
@@ -1530,6 +1629,78 @@ impl Game {
             }
             None => false,
         }
+    }
+
+    /// Put a thing that moves on the stage: it is drawn when all that stands is painted.
+    pub(crate) fn act(&mut self, name: &str, x: i32, y: i32, scale: i32, how: Blit, act: Act, within: Rect) -> bool {
+        let Some(spr) = self.sprites.get(name).cloned() else { return false };
+        let (blink, talk) = if matches!(act, Act::Face { .. }) { (self.sprites.get(&format!("{name}.blink")).cloned(), self.sprites.get(&format!("{name}.talk")).cloned()) } else { (None, None) };
+        self.stage.cast.push(Actor { spr, blink, talk, x, y, scale, how, act, within });
+        true
+    }
+
+    /// A portrait in a frame, alive. `id` tells whose it is: nobody blinks with another.
+    pub(crate) fn portrait(&mut self, face: &str, x: i32, y: i32, scale: i32, pale: bool, talks: u64, hurt: u64) {
+        let side = 32 * scale;
+        self.canvas.fill_rect(rect(x - 4, y - 2, side + 8, side + 4), 0);
+        self.canvas.fill_rect(rect(x - 2, y - 4, side + 4, side + 8), 0);
+        self.canvas.fill_rect(rect(x - 1, y - 1, side + 2, side + 2), 255);
+        self.canvas.fill_rect(rect(x, y, side, side), 238);
+        let phase = face.bytes().fold(11u64, |a, b| (a * 33 + b as u64) % 100_003);
+        let how = Blit { pale, ..Default::default() };
+        let act = if pale { Act::Still } else { Act::Face { phase, talks, hurt } };
+        self.act(face, x, y, scale, how, act, rect(x, y, side, side));
+    }
+
+    fn draw_ink(&mut self) {
+        let grey = if self.map.verso && self.in_field() { 255 } else { 0 };
+        for (a, b) in &self.ink {
+            self.canvas.line(a.0 as f32, a.1 as f32, b.0 as f32, b.1 as f32, 6.0, grey);
+        }
+    }
+
+    /// Bring what moves up to `self.now_ms`. Was anything drawn?
+    pub fn animate(&mut self) -> bool {
+        let mut any = false;
+        if self.in_field() && self.awake() && self.path.is_empty() && self.onward.is_none() && self.now_ms > self.strolled + 1300 {
+            // Nobody waits for the player to walk before they do.
+            self.strolled = self.now_ms;
+            let was = self.dirty;
+            self.stroll();
+            if self.dirty == Dirty::Quick && was == Dirty::None {
+                self.dirty = Dirty::None;
+                self.paint_step();
+                any = true;
+            }
+        }
+        let awake = self.awake();
+        any |= self.stage.act(&mut self.canvas, self.now_ms, awake);
+        if any && !self.ink.is_empty() {
+            self.draw_ink();
+        }
+        any
+    }
+
+    /// After a step: only who stands where has changed. (In the dark the lamp's light
+    /// moved too.)
+    pub fn paint_step(&mut self) {
+        if !self.in_field() || self.toast.is_some() || self.blackout {
+            self.paint();
+            return;
+        }
+        let rest = self.stage.cast.split_off(self.stage.in_view);
+        self.stage.cast.clear();
+        if self.map.dark > 0 {
+            self.paint_view();
+            self.stage.reopen(&self.canvas, VIEW);
+        } else {
+            self.cast_view();
+        }
+        self.stage.in_view = self.stage.cast.len();
+        self.stage.cast.extend(rest);
+        let awake = self.awake();
+        self.stage.act(&mut self.canvas, self.now_ms, awake);
+        self.draw_ink();
     }
 
     fn tile_sprite(&self, ch: char, x: i32, y: i32) -> Option<Rc<Sprite>> {
@@ -1549,31 +1720,38 @@ impl Game {
         self.sprites.get(name).cloned()
     }
 
+    /// The first tile of the page, and how far the company sees.
+    fn sight(&self) -> (i32, i32, i32) {
+        let r = match self.map.dark {
+            0 => 99,
+            1 => 5,
+            _ => 3,
+        };
+        (self.page.0 * PAGE_W, self.page.1 * PAGE_H, r)
+    }
+
+    /// The ground and all that stands on it for good; and those who move, on the stage.
     fn paint_view(&mut self) {
         if self.map.w == 0 {
             // Before the first page: the Blank.
             self.canvas.fill_rect(VIEW, 255);
+            self.sprite("ui.emblem", W / 2 - 192, 150, 6, Blit::default());
+            gfx::rule(&mut self.canvas, 150, 660, W - 300);
             return;
         }
         if self.blackout {
             self.canvas.fill_rect(VIEW, 0);
             return;
         }
-        let (ox, oy) = (self.page.0 * PAGE_W, self.page.1 * PAGE_H);
-        let inv = false;
+        let (ox, oy, sight) = self.sight();
         let ground = self.tile_sprite('.', 0, 0);
-        let dark_r = match self.map.dark {
-            0 => 99,
-            1 => 5,
-            _ => 3,
-        };
         let me = (self.save.x, self.save.y);
         for ty in 0..PAGE_H {
             for tx in 0..PAGE_W {
                 let (mx, my) = (ox + tx, oy + ty);
                 let (px, py) = (VIEW.x + tx * T, VIEW.y + ty * T);
                 let ch = self.map.tile(mx, my);
-                let far = (mx - me.0).pow(2) + (my - me.1).pow(2) > dark_r * dark_r;
+                let far = (mx - me.0).pow(2) + (my - me.1).pow(2) > sight * sight;
                 if ch == ' ' || far {
                     self.canvas.fill_rect(rect(px, py, T, T), 0);
                     continue;
@@ -1582,91 +1760,102 @@ impl Game {
                     Some(s) => {
                         if s.px.contains(&gfx::CLEAR) {
                             match self.tile_sprite('.', mx, my).or(ground.clone()) {
-                                Some(g) => gfx::blit(&mut self.canvas, &g, px, py, 3, Blit { invert: inv, ..Default::default() }),
+                                Some(g) => gfx::blit(&mut self.canvas, &g, px, py, 3, Blit::default()),
                                 None => self.canvas.fill_rect(rect(px, py, T, T), 238),
                             }
                         }
-                        gfx::blit(&mut self.canvas, &s, px, py, 3, Blit { invert: inv, ..Default::default() });
+                        // What moves is left to the stage.
+                        if self.tile_act(ch, mx, my).is_none() {
+                            gfx::blit(&mut self.canvas, &s, px, py, 3, Blit::default());
+                        }
                     }
                     None => fallback_tile(&mut self.canvas, ch, px, py),
                 }
             }
         }
-        // Things and people.
-        let ents: Vec<Ent> = self.map.ents.iter().filter(|e| e.x >= ox && e.x < ox + PAGE_W && e.y >= oy && e.y < oy + PAGE_H && self.ent_live(e)).cloned().collect();
-        for e in ents {
-            if (e.x - me.0).pow(2) + (e.y - me.1).pow(2) > dark_r * dark_r {
+        if self.map.verso {
+            self.canvas.invert_rect(VIEW);
+        }
+        self.cast_view();
+    }
+
+    /// How a tile of this kind moves, if it does.
+    fn tile_act(&self, ch: char, x: i32, y: i32) -> Option<Act> {
+        let phase = hash(x, y) as u64 % 4000;
+        let world = self.map.kind == "world";
+        Some(match ch {
+            '~' => Act::Water { row: y },
+            '-' if !world => Act::Water { row: y },
+            '"' | '*' => Act::Wind { at: (x, y), slow: false },
+            't' | 'y' if !matches!(self.map.theme.as_str(), "cave" | "mine") => Act::Wind { at: (x, y), slow: true },
+            'h' | 'l' => Act::Flame { phase },
+            _ => return None,
+        })
+    }
+
+    /// Bring on all that moves on the page: water, grass, fires, people, the leader.
+    fn cast_view(&mut self) {
+        if self.map.w == 0 || self.blackout {
+            return;
+        }
+        let (ox, oy, sight) = self.sight();
+        let me = (self.save.x, self.save.y);
+        let invert = self.map.verso;
+        let plain = Blit { invert, ..Default::default() };
+        let seen = |x: i32, y: i32| (x - me.0).pow(2) + (y - me.1).pow(2) <= sight * sight;
+        for my in oy..oy + PAGE_H {
+            for mx in ox..ox + PAGE_W {
+                let ch = self.map.tile(mx, my);
+                let Some(act) = self.tile_act(ch, mx, my).filter(|_| seen(mx, my)) else { continue };
+                if let Some(spr) = self.tile_sprite(ch, mx, my) {
+                    self.stage.cast.push(Actor { spr, blink: None, talk: None, x: VIEW.x + (mx - ox) * T, y: VIEW.y + (my - oy) * T, scale: 3, how: plain, act, within: VIEW });
+                }
+            }
+        }
+        let at = |x: i32, y: i32| (VIEW.x + (x - ox) * T, VIEW.y + (y - oy) * T);
+        let now = self.now_ms;
+        self.slides.retain(|_, (_, since, takes)| now < *since + *takes);
+        for i in 0..self.map.ents.len() {
+            let e = self.map.ents[i].clone();
+            if e.x < ox || e.x >= ox + PAGE_W || e.y < oy || e.y >= oy + PAGE_H || !seen(e.x, e.y) || !self.ent_live(&e) {
                 continue;
             }
-            let (px, py) = (VIEW.x + (e.x - ox) * T, VIEW.y + (e.y - oy) * T);
+            let (px, py) = at(e.x, e.y);
+            let phase = hash(e.x * 7 + i as i32, e.y) as u64 % 4000;
             match &e.kind {
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
-                    if !self.sprite(&format!("{spr}.d"), px, py, 3, Blit { pale, ..Default::default() }) {
-                        fallback_person(&mut self.canvas, px, py, hash(e.x, e.y));
+                    let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
+                    let act = Act::Person { phase, from: at(from.0, from.1), since, takes };
+                    if !self.act(&format!("{spr}.d"), px, py, 3, Blit { pale, invert, ..Default::default() }, act, VIEW) {
+                        self.act("char.villager_m.d", px, py, 3, plain, act, VIEW);
                     }
                 }
                 EntKind::Chest { .. } => {
                     let open = self.save.var(&self.flag_of(&e, 'c')) != 0;
-                    if !self.sprite(if open { "tile.chest.open" } else { "tile.chest" }, px, py, 3, Blit::default()) {
-                        self.canvas.fill_rect(rect(px + 8, py + 14, 32, 26), 0);
-                        self.canvas.fill_rect(rect(px + 11, py + 17, 26, 20), if open { 255 } else { 153 });
-                    }
+                    self.act(if open { "tile.chest.open" } else { "tile.chest" }, px, py, 3, plain, Act::Still, VIEW);
                 }
                 EntKind::Sign(_) => {
-                    if let Some(s) = self.tile_sprite('s', e.x, e.y) {
-                        gfx::blit(&mut self.canvas, &s, px, py, 3, Blit::default());
-                    } else {
-                        self.canvas.fill_rect(rect(px + 10, py + 8, 28, 20), 0);
-                        self.canvas.fill_rect(rect(px + 13, py + 11, 22, 14), 255);
-                        self.canvas.fill_rect(rect(px + 22, py + 28, 4, 16), 0);
+                    if let Some(spr) = self.tile_sprite('s', e.x, e.y) {
+                        self.stage.cast.push(Actor { spr, blink: None, talk: None, x: px, y: py, scale: 3, how: plain, act: Act::Still, within: VIEW });
                     }
                 }
                 EntKind::Thin { .. } => {
-                    if !self.sprite("tile.thin", px, py, 3, Blit::default()) {
-                        self.canvas.stroke_circle(px as f32 + 24.0, py as f32 + 24.0, 18.0, 3.0, 0);
-                        self.canvas.stroke_circle(px as f32 + 24.0, py as f32 + 24.0, 10.0, 2.0, 119);
-                    }
+                    self.act("tile.thin", px, py, 3, plain, Act::Shimmer { phase }, VIEW);
                 }
                 EntKind::Rub { .. } => {
-                    if self.save.var(&self.flag_of(&e, 'r')) != 0 {
-                        if !self.sprite("tile.rub", px, py, 3, Blit::default()) {
-                            self.canvas.stroke_circle(px as f32 + 24.0, py as f32 + 24.0, 12.0, 2.0, 85);
-                        }
-                    } else {
-                        // What bleeds through: three faint dots, for those who look.
-                        for k in 0..3 {
-                            self.canvas.fill_rect(rect(px + 14 + k * 9, py + 30 - k * 5, 3, 3), 187);
-                        }
-                    }
+                    let found = self.save.var(&self.flag_of(&e, 'r')) != 0;
+                    self.act(if found { "tile.rub" } else { "tile.rub.faint" }, px, py, 3, plain, Act::Still, VIEW);
                 }
                 EntKind::Warp { .. } if self.map.kind == "world" => {
-                    let icon = match e.sym {
-                        'C' => "city",
-                        'V' => "village",
-                        'D' => "cave",
-                        'R' => "ruin",
-                        'T' => "tower",
-                        'K' => "keep",
-                        'P' => "port",
-                        'A' => "abbey",
-                        'S' => "stone",
-                        'M' => "camp",
-                        'F' => "forest",
-                        'X' => "peak",
-                        _ => "town",
-                    };
-                    if !self.sprite(&format!("tile.w.{icon}"), px, py, 3, Blit::default()) {
-                        self.canvas.fill_rect(rect(px + 8, py + 12, 32, 28), 0);
-                        self.canvas.fill_rect(rect(px + 12, py + 16, 24, 20), 255);
-                    }
+                    self.act(&format!("tile.w.{}", map::place_icon(e.sym)), px, py, 3, plain, Act::Still, VIEW);
                 }
                 _ => {}
             }
         }
         // The leader.
-        let (px, py) = (VIEW.x + (me.0 - ox) * T, VIEW.y + (me.1 - oy) * T);
+        let (px, py) = at(me.0, me.1);
         let lead = self.save.party.first().cloned().unwrap_or_else(|| "wren".into());
         let on_water = self.map.tile(me.0, me.1) == '~';
         let base = if on_water { "char.ship".to_string() } else { self.db.heroes.get(&lead).map_or("char.wren".into(), |h| h.sprite.clone()) };
@@ -1676,110 +1865,145 @@ impl Game {
             3 => ("l", true),
             _ => ("d", false),
         };
-        if !self.sprite(&format!("{base}.{suffix}"), px, py, 3, Blit { mirror, ..Default::default() }) && !self.sprite(&format!("{base}.d"), px, py, 3, Blit::default()) {
-            fallback_person(&mut self.canvas, px, py, 7);
-            self.canvas.fill_rect(rect(px + 20, py + 2, 8, 6), 0);
-        }
-        if self.map.verso {
-            self.canvas.invert_rect(VIEW);
-        }
-        // Ink under the finger.
-        for (a, b) in self.ink.clone() {
-            self.canvas.line(a.0 as f32, a.1 as f32, b.0 as f32, b.1 as f32, 5.0, if self.map.verso { 255 } else { 0 });
+        let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
+        let act = Act::Person { phase: self.save.steps as u64, from: at(from.0, from.1), since, takes };
+        if !self.act(&format!("{base}.{suffix}"), px, py, 3, Blit { mirror, invert, ..Default::default() }, act, VIEW) {
+            self.act(&format!("{base}.d"), px, py, 3, plain, act, VIEW);
         }
     }
 
     pub(crate) fn paint_status(&mut self) {
-        self.canvas.fill_rect(rect(0, 0, W, 42), 255);
-        self.canvas.fill_rect(rect(0, 41, W, 2), 0);
+        self.canvas.fill_rect(rect(0, 0, W, 43), 255);
+        self.canvas.fill_rect(rect(0, 38, W, 3), 0);
+        self.canvas.fill_rect(rect(0, 35, W, 1), 0);
         let env = self.env();
         let (hour, minute, moon) = (env.hour(), env.minute(), env.moon());
         let name = if matches!(self.mode, Mode::Title) { "Inksaga".to_string() } else { self.map.name.clone() };
-        gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(12, 9, 430, 30), Align::Left, Some(1));
-        let right = format!("{} gold    {hour}:{minute:02}", self.save.gold);
-        gfx::text_in(&mut self.canvas, &mut self.text, &right, &gfx::UI, rect(430, 10, 330, 30), Align::Right, Some(1));
-        if !self.sprite(&format!("icon.moon.{moon}"), 772, 5, 2, Blit::default()) {
-            self.canvas.stroke_circle(788.0, 21.0, 11.0, 2.0, 0);
-            if moon == 4 {
-                self.canvas.fill_circle(788.0, 21.0, 7.0, 119);
-            }
+        self.sprite("icon.flag", 8, 1, 2, Blit::default());
+        gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(46, 5, 430, 30), Align::Left, Some(1));
+        self.sprite(&format!("icon.moon.{moon}"), W - 40, 1, 2, Blit::default());
+        gfx::text_in(&mut self.canvas, &mut self.text, &format!("{hour}:{minute:02}"), &gfx::UI_B, rect(W - 130, 5, 84, 30), Align::Right, Some(1));
+        let gold = self.save.gold.to_string();
+        let w = self.text.width(&gold, &gfx::UI_B) as i32;
+        gfx::text_in(&mut self.canvas, &mut self.text, &gold, &gfx::UI_B, rect(W - 150 - w, 5, w + 10, 30), Align::Left, Some(1));
+        self.sprite("icon.coin", W - 190 - w, 1, 2, Blit::default());
+    }
+
+    /// Health and Ink, each with its picture: two bars in `r`.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn paint_bars(&mut self, r: Rect, hp: i32, mhp: i32, mp: i32, mmp: i32) {
+        let half = r.h as i32 / 2;
+        let num = 96;
+        for (k, (icon, a, b, grey)) in [("icon.heart", hp, mhp, 0u8), ("icon.ink", mp, mmp, 102)].into_iter().enumerate() {
+            let y = r.y + k as i32 * half;
+            self.sprite(icon, r.x, y + half / 2 - 16, 2, Blit::default());
+            gfx::bar(&mut self.canvas, rect(r.x + 38, y + half / 2 - 9, r.w as i32 - 38 - num, 18), a, b, grey);
+            gfx::text_in(&mut self.canvas, &mut self.text, &format!("{a}/{b}"), &gfx::NUM, rect(r.x + r.w as i32 - num, y + half / 2 - 11, num, 24), Align::Right, Some(1));
         }
     }
 
-    /// A row for each of the company: face, name, level, health and Ink.
-    pub(crate) fn paint_party(&mut self, x: i32, y: i32, w: i32, row_h: i32, mark: Option<usize>) {
+    /// A row for each of the party: face, name, level, health and Ink. One or two of them
+    /// have the room to be seen large.
+    fn paint_party(&mut self, r: Rect) {
         let db = self.db.clone();
-        let rows: Vec<(String, String, i32, i32, i32, i32, i32)> = self
+        let rows: Vec<(String, String, String, i32, [i32; 4], i32)> = self
             .save
             .active()
             .iter()
             .map(|h| {
                 let s = h.stats(&db);
-                (h.id.clone(), h.name.clone(), h.level, h.hp, s[0], h.mp, s[1])
+                let def = db.heroes.get(&h.id);
+                let need = crate::state::xp_need(h.level);
+                (h.name.clone(), def.map_or(String::new(), |d| d.title.clone()), def.map_or(String::new(), |d| d.face.clone()), h.level, [h.hp, s[0], h.mp, s[1]], (need - h.xp).max(0))
             })
             .collect();
-        for (i, (id, name, level, hp, mhp, mp, mmp)) in rows.into_iter().enumerate() {
-            let ry = y + i as i32 * row_h;
-            if mark == Some(i) {
-                self.canvas.fill_rect(rect(x, ry, w, row_h - 4), 221);
+        let large = rows.len() <= 2;
+        let row_h = if large { r.h as i32 / 2 } else { r.h as i32 / 4 };
+        let scale = if large { 4 } else { 2 };
+        if rows.len() == 1 {
+            // Alone, there is room for what to do next.
+            let next = db.quests.values().filter(|q| q.kind == "main").find_map(|q| {
+                let st = self.save.var(&format!("q.{}", q.id));
+                (st > 0 && st < 100).then(|| (q.name.clone(), q.stages.iter().rev().find(|(n, _)| *n <= st).map_or(String::new(), |(_, t)| t.clone())))
+            });
+            if let Some((name, text)) = next {
+                let y = r.y + r.h as i32 / 2;
+                gfx::rule(&mut self.canvas, r.x, y + 8, r.w as i32 - 8);
+                self.sprite("icon.quest", r.x + 6, y + 28, 2, Blit::default());
+                gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(r.x + 48, y + 30, r.w as i32 - 60, 28), Align::Left, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, &text, &gfx::SMALL, rect(r.x + 10, y + 64, r.w as i32 - 24, 120), Align::Left, Some(5));
             }
-            let face = db.heroes.get(&id).map(|h| h.face.clone()).unwrap_or_default();
-            if !self.sprite(&face, x + 4, ry + 4, 2, Blit::default()) {
-                self.canvas.fill_rect(rect(x + 4, ry + 4, 64, 64), 0);
-                self.canvas.fill_rect(rect(x + 7, ry + 7, 58, 58), 238);
+        }
+        for (i, (name, title, face, level, [hp, mhp, mp, mmp], need)) in rows.into_iter().enumerate() {
+            let y = r.y + i as i32 * row_h;
+            self.portrait(&face, r.x + 6, y + (row_h - 32 * scale) / 2, scale, hp == 0, 0, 0);
+            let x = r.x + 32 * scale + 26;
+            let w = r.x + r.w as i32 - x;
+            if large {
+                gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::HEAD, rect(x, y + 10, w - 90, 40), Align::Left, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::UI_B, rect(x + w - 90, y + 18, 90, 28), Align::Right, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, &format!("{title}   {need} XP to next level"), &gfx::SMALL, rect(x, y + 50, w, 22), Align::Left, Some(1));
+                self.paint_bars(rect(x, y + 78, w, 72), hp, mhp, mp, mmp);
+            } else {
+                gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::NAME, rect(x, y + 14, 150, 32), Align::Left, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::SMALL, rect(x, y + 48, 120, 22), Align::Left, Some(1));
+                self.paint_bars(rect(x + 150, y + 8, w - 150, row_h - 16), hp, mhp, mp, mmp);
             }
-            gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::NAME, rect(x + 78, ry + 2, 200, 30), Align::Left, Some(1));
-            gfx::text_in(&mut self.canvas, &mut self.text, &format!("Lv {level}"), &gfx::SMALL, rect(x + 78, ry + 32, 70, 20), Align::Left, Some(1));
-            let bw = w - 300;
-            gfx::bar(&mut self.canvas, rect(x + 290, ry + 10, bw, 16), hp, mhp, 0);
-            gfx::bar(&mut self.canvas, rect(x + 290, ry + 40, bw, 12), mp, mmp, 119);
-            gfx::text_in(&mut self.canvas, &mut self.text, &format!("{hp}/{mhp}"), &gfx::NUM, rect(x + 170, ry + 6, 112, 22), Align::Right, Some(1));
-            gfx::text_in(&mut self.canvas, &mut self.text, &format!("{mp}/{mmp}"), &gfx::SMALL, rect(x + 170, ry + 36, 112, 20), Align::Right, Some(1));
         }
     }
 
     fn paint_field_panel(&mut self) {
         gfx::window(&mut self.canvas, PANEL);
-        self.paint_party(PANEL.x + 14, PANEL.y + 14, 560, 76, None);
-        let bx = PANEL.x + 596;
-        for (i, (label, id)) in [("Company", 10u32), ("Journal", 11), ("Map", 12), ("Satchel", 13)].into_iter().enumerate() {
-            self.button(rect(bx, PANEL.y + 16 + i as i32 * 90, 204, 76), label, id, false, false);
+        self.paint_party(rect(PANEL.x + 26, PANEL.y + 18, 550, PANEL.h as i32 - 36));
+        let bx = PANEL.x + 592;
+        self.canvas.fill_rect(rect(bx - 10, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
+        self.canvas.fill_rect(rect(bx - 6, PANEL.y + 28, 1, PANEL.h as i32 - 56), 0);
+        for (i, (label, icon, id)) in [("Party", "icon.shield", 10u32), ("Items", "icon.bag", 13), ("Quests", "icon.quest", 11), ("Map", "icon.map", 12)].into_iter().enumerate() {
+            self.icon_button(rect(bx + 4, PANEL.y + 28 + i as i32 * 93, 194, 84), Some(icon), label, id, false, false);
         }
     }
 
-    fn paint_say(&mut self, name: &str, face: Option<&Sprite>, text: &str, more: bool) {
+    fn paint_say(&mut self, name: &str, face: Option<&str>, text: &str, more: bool) {
         gfx::window(&mut self.canvas, PANEL);
-        let mut x = PANEL.x + 28;
+        let mut x = PANEL.x + 32;
         if let Some(f) = face {
-            self.canvas.fill_rect(rect(PANEL.x + 22, PANEL.y + 22, 136, 136), 0);
-            gfx::blit(&mut self.canvas, f, PANEL.x + 26, PANEL.y + 26, 4, Blit::default());
-            x = PANEL.x + 176;
+            let (px, py) = (PANEL.x + 34, PANEL.y + 34);
+            match self.sprites.get(f).cloned() {
+                // A monster speaks: as it is in battle, within the same frame.
+                Some(s) if s.w > 32 || f.starts_with("mon.") => {
+                    self.portrait("", px, py, 4, false, 0, 0);
+                    let k = (128 / s.w.max(s.h)).max(1);
+                    self.act(f, px + (128 - s.w * k) / 2, py + 128 - s.h * k, k, Blit::default(), Act::Foe { phase: 0, hurt: 0 }, rect(px, py, 128, 128));
+                }
+                _ => self.portrait(f, px, py, 4, false, self.talks, 0),
+            }
+            x = PANEL.x + 188;
         }
-        let mut y = PANEL.y + 22;
+        let mut y = PANEL.y + 24;
+        let w = PANEL.x + PANEL.w as i32 - 30 - x;
         if !name.is_empty() {
-            gfx::text_in(&mut self.canvas, &mut self.text, name, &gfx::NAME, rect(x, y, 500, 34), Align::Left, Some(1));
-            y += 38;
+            gfx::text_in(&mut self.canvas, &mut self.text, name, &gfx::HEAD, rect(x, y, w - 20, 38), Align::Left, Some(1));
+            self.canvas.fill_rect(rect(x, y + 38, w - 20, 2), 0);
+            self.canvas.fill_rect(rect(x, y + 42, w - 20, 1), 0);
+            y += 48;
         }
         let style = if name.is_empty() { gfx::STORY_I } else { gfx::STORY };
-        let w = PANEL.x + PANEL.w as i32 - 28 - x;
-        gfx::text_in(&mut self.canvas, &mut self.text, text, &style, rect(x, y, w, PANEL.h as i32 - (y - PANEL.y) - 20), Align::Left, None);
-        // A mark that there is more: a little triangle.
-        let (mx, my) = (PANEL.x + PANEL.w as i32 - 44, PANEL.y + PANEL.h as i32 - 36);
-        for k in 0..8 {
-            self.canvas.fill_rect(rect(mx + k, my + k, 16 - 2 * k, 1), if more { 0 } else { 136 });
-        }
+        gfx::text_in(&mut self.canvas, &mut self.text, text, &style, rect(x, y, w, PANEL.h as i32 - (y - PANEL.y) - 16), Align::Left, None);
+        // A mark that there is more, or that this is all.
+        let icon = if more { "icon.arrow.d" } else { "icon.check" };
+        self.act(icon, PANEL.x + PANEL.w as i32 - 62, PANEL.y + PANEL.h as i32 - 50, 2, Blit::default(), if more { Act::Foe { phase: 0, hurt: 0 } } else { Act::Still }, PANEL);
     }
 
     fn paint_choice(&mut self, labels: &[String]) {
         gfx::window(&mut self.canvas, PANEL);
         let n = labels.len().max(1) as i32;
-        let h = ((PANEL.h as i32 - 28) / n).min(86);
+        let h = ((PANEL.h as i32 - 48) / n).min(92);
         for (i, l) in labels.iter().enumerate() {
-            let r = rect(PANEL.x + 18, PANEL.y + 14 + i as i32 * h, PANEL.w as i32 - 36, h - 8);
-            self.canvas.fill_rect(r, 0);
-            self.canvas.fill_rect(rect(r.x + 2, r.y + 2, r.w as i32 - 4, r.h as i32 - 4), 255);
-            let (_, th) = self.text.measure(l, &gfx::STORY, Some(r.w - 40), Some(2));
-            gfx::text_in(&mut self.canvas, &mut self.text, l, &gfx::STORY, rect(r.x + 20, r.y + (r.h as i32 - th as i32) / 2 - 2, r.w as i32 - 40, r.h as i32), Align::Left, Some(2));
+            let r = rect(PANEL.x + 30, PANEL.y + 26 + i as i32 * h, PANEL.w as i32 - 60, h - 8);
+            gfx::plate(&mut self.canvas, r, 255, 4);
+            let (_, th) = self.text.measure(l, &gfx::STORY, Some(r.w - 78), Some(2));
+            self.sprite("icon.arrow.r", r.x + 12, r.y + (r.h as i32 - 36) / 2, 2, Blit::default());
+            gfx::text_in(&mut self.canvas, &mut self.text, l, &gfx::STORY, rect(r.x + 58, r.y + (r.h as i32 - 4 - th as i32) / 2 - 2, r.w as i32 - 78, r.h as i32), Align::Left, Some(2));
             self.hit(r, 100 + i as u32);
         }
     }
@@ -1787,12 +2011,15 @@ impl Game {
     /// Paint the picture for the state as it is. Call after every input.
     pub fn paint(&mut self) {
         self.hits.clear();
+        self.stage.clear();
+        self.canvas.fill(255);
         let mode = std::mem::replace(&mut self.mode, Mode::Field);
         match &mode {
             Mode::Title => self.paint_title(),
             Mode::Field => {
                 self.paint_status();
                 self.paint_view();
+                self.stage.in_view = self.stage.cast.len();
                 self.paint_field_panel();
             }
             Mode::Say { name, face, pages, page } => {
@@ -1809,35 +2036,36 @@ impl Game {
                 self.paint_status();
                 self.paint_view();
                 gfx::window(&mut self.canvas, PANEL);
-                gfx::text_in(&mut self.canvas, &mut self.text, &format!("A bed for the night: {price} gold. The company will be healed and the game saved."), &gfx::STORY, rect(PANEL.x + 30, PANEL.y + 30, PANEL.w as i32 - 60, 120), Align::Left, None);
-                self.button(rect(PANEL.x + 40, PANEL.y + 190, 340, 90), "Stay the night", 100, false, self.save.gold < *price);
-                self.button(rect(PANEL.x + 430, PANEL.y + 190, 340, 90), "Not now", 101, false, false);
+                gfx::text_in(&mut self.canvas, &mut self.text, &format!("A room costs {price} gold. Everyone is healed and the game is saved."), &gfx::STORY, rect(PANEL.x + 30, PANEL.y + 30, PANEL.w as i32 - 60, 120), Align::Left, None);
+                self.button(rect(PANEL.x + 40, PANEL.y + 190, 340, 90), "Stay", 100, false, self.save.gold < *price);
+                self.button(rect(PANEL.x + 430, PANEL.y + 190, 340, 90), "Leave", 101, false, false);
             }
             Mode::Thin { .. } => {
                 self.paint_status();
                 self.paint_view();
                 gfx::window(&mut self.canvas, PANEL);
                 let turn = self.save.settings.turn_reader;
-                let msg = if turn { "The page is thin here. You can feel the other side of it.\nTurn the reader upside down to pass through." } else { "The page is thin here. You can feel the other side of it." };
+                let msg = if turn { "You can cross to the other side here.\nTurn the reader upside down, or tap Cross." } else { "You can cross to the other side here." };
                 gfx::text_in(&mut self.canvas, &mut self.text, msg, &gfx::STORY_I, rect(PANEL.x + 30, PANEL.y + 30, PANEL.w as i32 - 60, 150), Align::Left, None);
-                self.button(rect(PANEL.x + 40, PANEL.y + 220, 340, 90), "Pass through", 100, false, false);
+                self.button(rect(PANEL.x + 40, PANEL.y + 220, 340, 90), "Cross", 100, false, false);
                 self.button(rect(PANEL.x + 430, PANEL.y + 220, 340, 90), "Stay", 101, false, false);
             }
             Mode::Card { a, b } => {
-                self.canvas.fill(255);
-                self.canvas.fill_rect(rect(120, 470, W - 240, 3), 0);
+                self.page_edge();
+                gfx::rule(&mut self.canvas, 120, 474, W - 240);
                 gfx::text_in(&mut self.canvas, &mut self.text, a, &gfx::HEAD, rect(40, 400, W - 80, 60), Align::Center, Some(1));
                 gfx::text_in(&mut self.canvas, &mut self.text, b, &gfx::BIG, rect(40, 500, W - 80, 200), Align::Center, Some(3));
                 self.sprite("ui.emblem", W / 2 - 64, 200, 2, Blit::default());
             }
             Mode::Namer { name, .. } => self.paint_namer(name),
             Mode::GameOver => {
-                self.canvas.fill(255);
-                gfx::text_in(&mut self.canvas, &mut self.text, "The page goes white.", &gfx::BIG, rect(40, 380, W - 80, 80), Align::Center, Some(1));
-                gfx::text_in(&mut self.canvas, &mut self.text, "But what was written once can be read again.", &gfx::STORY_I, rect(80, 470, W - 160, 80), Align::Center, None);
+                self.page_edge();
+                self.sprite("icon.skull", W / 2 - 64, 220, 8, Blit::default());
+                gfx::text_in(&mut self.canvas, &mut self.text, "Defeated", &gfx::BIG, rect(40, 380, W - 80, 80), Align::Center, Some(1));
+                gfx::text_in(&mut self.canvas, &mut self.text, "You can go on from your last save.", &gfx::STORY_I, rect(80, 470, W - 160, 80), Align::Center, None);
                 let has = self.has_save();
-                self.button(rect(212, 620, 400, 90), "Read on from the last save", 1, false, !has);
-                self.button(rect(212, 740, 400, 90), "Close the book", 2, false, false);
+                self.button(rect(212, 620, 400, 90), "Load last save", 1, false, !has);
+                self.button(rect(212, 740, 400, 90), "Main menu", 2, false, false);
             }
             Mode::Ending { n, page } => self.paint_ending(*n, *page),
             Mode::Fight(f) => fight::paint(self, f),
@@ -1845,29 +2073,55 @@ impl Game {
             Mode::Shop(s) => menu::paint_shop(self, s),
         }
         self.mode = mode;
+        self.stage.lid = None;
         if let Some((t, _)) = self.toast.clone() {
             let r = rect(90, VIEW.y + VIEW.h as i32 - 76, W - 180, 60);
             gfx::window(&mut self.canvas, r);
             gfx::text_in(&mut self.canvas, &mut self.text, &t, &gfx::UI, rect(r.x + 14, r.y + 18, r.w as i32 - 28, 30), Align::Center, Some(1));
+            self.stage.lid = Some(r);
         }
+        let awake = self.awake();
+        self.stage.open(&mut self.canvas, self.now_ms, awake);
+        self.draw_ink();
+    }
+
+    /// The edge of a whole page, and a rule under its title.
+    pub(crate) fn page_edge(&mut self) {
+        self.page_edge_of(5);
+    }
+    pub(crate) fn page_edge_of(&mut self, knot: i32) {
+        self.canvas.fill(255);
+        gfx::frame(&mut self.canvas, rect(8, 8, W - 16, H - 16), 4, 0);
+        gfx::frame(&mut self.canvas, rect(16, 16, W - 32, H - 32), 1, 0);
+        gfx::frame(&mut self.canvas, rect(20, 20, W - 40, H - 40), 1, 0);
+        gfx::corners(&mut self.canvas, rect(8, 8, W - 16, H - 16), knot);
     }
 
     fn paint_title(&mut self) {
-        self.canvas.fill(255);
-        self.sprite("ui.emblem", W / 2 - 128, 150, 4, Blit::default());
-        gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG.color(0), rect(0, 440, W, 80), Align::Center, Some(1));
-        self.canvas.fill_rect(rect(250, 520, W - 500, 2), 0);
-        gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown", &gfx::HEAD, rect(0, 536, W, 50), Align::Center, Some(1));
+        self.page_edge();
+        self.sprite("ui.emblem", W / 2 - 128, 110, 4, Blit::default());
+        gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG, rect(0, 396, W, 70), Align::Center, Some(1));
+        gfx::rule(&mut self.canvas, 150, 480, W - 300);
+        gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown", &gfx::HEAD, rect(0, 502, W, 50), Align::Center, Some(1));
+        // The cast walks on.
+        let folk = ["wren", "corwin", "saffi", "elowen", "brakka", "nib", "mari"];
+        let x0 = (W - folk.len() as i32 * 92) / 2;
+        for (i, id) in folk.iter().enumerate() {
+            let (x, y) = (x0 + i as i32 * 92 + 6, 580);
+            self.canvas.fill_rect(rect(x + 8, y + 76, 64, 4), 0);
+            let act = Act::Person { phase: i as u64 * 430, from: (x, y), since: 0, takes: 0 };
+            self.act(&format!("char.{id}.d"), x, y, 5, Blit::default(), act, rect(0, 0, W, H));
+        }
         let has = self.has_save();
-        self.button(rect(212, 680, 400, 86), "Continue", 1, false, !has);
-        self.button(rect(212, 790, 400, 86), "A new tale", 2, false, false);
-        self.button(rect(212, 900, 400, 86), "Close the book", 3, false, false);
-        gfx::text_in(&mut self.canvas, &mut self.text, "Tap to walk and to speak. Draw glyphs to cast. Page keys: on, and back.", &gfx::SMALL, rect(40, 1080, W - 80, 30), Align::Center, Some(1));
+        self.icon_button(rect(212, 720, 400, 92), Some("icon.book"), "Continue", 1, false, !has);
+        self.icon_button(rect(212, 832, 400, 92), Some("icon.quill"), "New game", 2, false, false);
+        self.icon_button(rect(212, 944, 400, 92), Some("icon.x"), "Quit", 3, false, false);
+        gfx::text_in(&mut self.canvas, &mut self.text, "Tap to walk and talk. Draw a glyph to cast a spell.", &gfx::SMALL, rect(40, 1090, W - 80, 30), Align::Center, Some(1));
     }
 
     fn paint_namer(&mut self, name: &str) {
-        self.canvas.fill(255);
-        gfx::text_in(&mut self.canvas, &mut self.text, "What is the lamplighter called?", &gfx::HEAD, rect(40, 120, W - 80, 50), Align::Center, Some(1));
+        self.page_edge();
+        gfx::text_in(&mut self.canvas, &mut self.text, "Choose a name", &gfx::HEAD, rect(40, 120, W - 80, 50), Align::Center, Some(1));
         gfx::window(&mut self.canvas, rect(212, 210, 400, 90));
         gfx::text_in(&mut self.canvas, &mut self.text, name, &gfx::BIG, rect(212, 222, 400, 70), Align::Center, Some(1));
         for i in 0..26u32 {
@@ -1875,12 +2129,12 @@ impl Game {
             let label = ((b'A' + i as u8) as char).to_string();
             self.button(rect(68 + cx * 100, 360 + cy * 100, 90, 90), &label, 200 + i, false, false);
         }
-        self.button(rect(568, 660, 190, 90), "Rub out", 226, false, name.is_empty());
-        self.button(rect(212, 840, 400, 96), "That is the name", 227, false, name.is_empty());
+        self.button(rect(568, 660, 190, 90), "Delete", 226, false, name.is_empty());
+        self.button(rect(212, 840, 400, 96), "Done", 227, false, name.is_empty());
     }
 
     fn paint_ending(&mut self, n: i32, page: usize) {
-        self.canvas.fill(255);
+        self.page_edge();
         let (title, line) = match n {
             2 => ("Rewrite", "A kind world, and no one in it who remembers the price."),
             3 => ("Palimpsest", "Let both sides be read."),
@@ -1895,23 +2149,28 @@ impl Game {
             1 => {
                 let s = &self.save;
                 let hours = s.play_s / 3600;
-                let text = format!("{} of Hollowmere\n\n{} hours and {} minutes on the page\n{} steps walked\nLevel {}\n{} of the bestiary met\n\nThe company:\n{}", s.heroes.first().map_or("Wren", |h| h.name.as_str()), hours, s.play_s / 60 % 60, s.steps, s.lead_level(), s.seen.iter().filter(|x| !x.starts_with("scan.")).count(), s.heroes.iter().map(|h| h.name.clone()).collect::<Vec<_>>().join(", "));
+                let text = format!("{} of Hollowmere\n\nTime played: {} h {} min\n{} steps walked\nLevel {}\n{} monsters met\n\nParty:\n{}", s.heroes.first().map_or("Wren", |h| h.name.as_str()), hours, s.play_s / 60 % 60, s.steps, s.lead_level(), s.seen.iter().filter(|x| !x.starts_with("scan.")).count(), s.heroes.iter().map(|h| h.name.clone()).collect::<Vec<_>>().join(", "));
                 gfx::text_in(&mut self.canvas, &mut self.text, &text, &gfx::STORY, rect(80, 300, W - 160, 600), Align::Center, None);
             }
             _ => {
                 gfx::text_in(&mut self.canvas, &mut self.text, "INKSAGA", &gfx::BIG, rect(0, 420, W, 80), Align::Center, Some(1));
-                gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown\n\nwritten for the page you are holding\n\nThank you for reading to the end.", &gfx::STORY, rect(80, 520, W - 160, 400), Align::Center, None);
+                gfx::text_in(&mut self.canvas, &mut self.text, "The Palimpsest Crown\n\nmade for eros\n\nThank you for playing.", &gfx::STORY, rect(80, 520, W - 160, 400), Align::Center, None);
             }
         }
     }
 
     /// The picture for the panel: the canvas, turned over when the reader is.
     pub fn frame(&self) -> Vec<u8> {
-        let mut p = self.canvas.pixels.clone();
-        if self.upside_down {
-            p.reverse();
-        }
+        let mut p = vec![0; self.canvas.pixels.len()];
+        self.frame_into(&mut p);
         p
+    }
+    /// The same into a picture that is there already.
+    pub fn frame_into(&self, out: &mut [u8]) {
+        out.copy_from_slice(&self.canvas.pixels);
+        if self.upside_down {
+            out.reverse();
+        }
     }
     /// A touch on the panel, as a place in the picture.
     pub fn from_panel(&self, x: i32, y: i32) -> (i32, i32) {
@@ -1980,12 +2239,4 @@ fn fallback_tile(c: &mut Canvas, ch: char, x: i32, y: i32) {
             }
         }
     }
-}
-
-fn fallback_person(c: &mut Canvas, x: i32, y: i32, seed: u32) {
-    let shade = [68u8, 119, 170][(seed % 3) as usize];
-    c.fill_circle(x as f32 + 24.0, y as f32 + 14.0, 11.0, 0);
-    c.fill_circle(x as f32 + 24.0, y as f32 + 14.0, 8.0, 238);
-    c.fill_rect(rect(x + 12, y + 24, 24, 21), 0);
-    c.fill_rect(rect(x + 15, y + 27, 18, 15), shade);
 }

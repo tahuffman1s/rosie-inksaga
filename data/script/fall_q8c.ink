@@ -29,6 +29,7 @@ script:
 [npc ast_herald]
 name = Herald of the North Gate
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   ast_herald: Be welcome to Asterane, city of the unfading. The news of the day is as follows.
   ast_herald: The Empress has reviewed the fountains. The Third Legion has returned from the Giant Marches with honour and few edits. Rain has been proposed for Thursday and is under consideration.
@@ -41,6 +42,7 @@ script:
 [npc ast_lampwright]
 name = Lampwright Sorrel
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   ast_lampwright: You carry a lamplighter's knife. A colleague! We do it otherwise here. Our lamps burn dark, and one lights them by taking the light away. The effect is much the same. One still has to go out in the evening.
   ast_lampwright: Your man in the town of the scraped came down the south road, his first week, and asked to borrow a ladder. I had not been asked for anything in nineteen hundred years. I gave him four.
@@ -48,6 +50,7 @@ script:
 [npc ast_vespers]
 name = Lord and Lady Vesper
 sprite = char.ghost
+face = face.folk.ghost.5
 script:
   ast_vespers: My lady wife maintains that the fountain was moved three paces east in the reign of the fourth Empress.
   "Lady Vesper": It was moved, my lord. I was there. You were also there. You were looking at a bird.
@@ -64,6 +67,7 @@ script:
 [npc ast_mapmaker]
 name = Mapmaker Ilex
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   ast_mapmaker: I am mapping your world from beneath. One takes sightings on the wells. That bright one is your capital. Was. It went dim three nights ago, and I have had to ink it grey.
   ast_mapmaker: The difficulty is that from here your coasts are all the wrong way round, and your rivers run backward, and your north is a hole. I have marked the hole "pending".
@@ -74,6 +78,7 @@ script:
 [npc ast_doctor]
 name = Doctor Quillane
 sprite = char.ghost
+face = face.folk.ghost.1
 script:
   ast_doctor: Physician. I have not had a patient since we abolished ailment. I keep my hand in by taking the pulse of statues.
   ast_doctor: Your companions are the first people I have seen in two millennia with anything wrong with them. Bruises! A cough! Is that one LIMPING? Oh, you are a walking library. Sit down, all of you.
@@ -83,6 +88,7 @@ script:
 [npc ast_astronomer]
 name = Astronomer Peregrine
 sprite = char.ghost
+face = face.folk.ghost.3
 script:
   ast_astronomer: Your people call them stars and wish on them. We called them stars also, and catalogued them. On this side one sees what they are. Wells. Every one a place where the page is thin.
   ast_astronomer: There is a new dark patch in the north, growing a little each month, where the wells are going out one by one. I have named it. One should not name things one is afraid of; it gives them an address. But I am an astronomer. I could not help it.
@@ -91,6 +97,7 @@ script:
 [npc ast_twins]
 name = The Lantern Twins
 sprite = char.ghost
+face = face.folk.ghost.2
 move = wander
 script:
   "First twin": We are nine. We have been nine for two thousand years. We know every game.
@@ -107,6 +114,7 @@ script:
 [npc ast_pear_seller]
 name = Fruiterer Amaranth
 sprite = char.ghost
+face = face.folk.ghost.5
 script:
   ast_pear_seller: Pears. They are remembered pears; I will not deceive a guest. One eats the recollection. It is quite nourishing, if you were ever fond of pears.
   shop ast_pear_shop
@@ -114,6 +122,7 @@ script:
 [npc ast_auberon]
 name = Preceptor Auberon
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   if mari_joined
     ast_auberon: Serenity. You have not attended a lesson in one thousand nine hundred and ninety-eight years. I have marked you absent each morning. I felt it my duty.
@@ -128,6 +137,7 @@ script:
 [npc ast_gardener]
 name = Gardener Linnet
 sprite = char.ghost
+face = face.folk.ghost.6
 script:
   ast_gardener: The Empress's walled garden. Sentinel Nine keeps the gate and requires the word of the day. It is very faithful. It was given the word on the morning of the Scraping and nobody has been able to tell it another.
   ast_gardener: I have not been inside in two thousand years. I prune what I can reach over the wall. The Laureate wrote the daily words; she may recall that one. Pray do not break the Sentinel. It is the only one of us that never doubted.
@@ -142,6 +152,7 @@ stage 10 = Sentinel Nine guards the Empress's walled garden in Asterane and want
 [npc ast_sentinel]
 name = Sentinel Nine
 sprite = char.knight
+face = face.folk.knight.3
 script:
   ast_sentinel: HALT. THIS IS THE GARDEN OF HER SERENITY THE EMPRESS. STATE THE WORD OF THE DAY.
   if q.ast_golem_q == 0
@@ -189,6 +200,7 @@ stage 20 = The count is done: four at Ammery, one at Corisande's, and House Toll
 [npc ast_registrar]
 name = Registrar Thessaly
 sprite = char.ghost
+face = face.folk.ghost.5
 script:
   if q.ast_census_q == 0
     ast_registrar: The Office of the Census. We are presently engaged upon the count for the year of the Scraping. It is a little overdue. The enumerators were all erased, and then so was I, and one loses momentum.
@@ -231,12 +243,14 @@ script:
 [npc ast_under_clerk]
 name = Under-clerk Fennimore
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   ast_under_clerk: I file the returns. There have been no returns. I file the absence of returns, by date. It is very nearly the same work and a good deal lighter.
 
 [npc ast_ammery_f]
 name = Master Ammery
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   if q.ast_census_q == 10 and !ast_c1
     ast_ammery_f: The census! At last. I have had our particulars by heart for two thousand years. Four persons. Myself; my wife; our daughter Clemency; and my wife's mother, who is resting.
@@ -248,6 +262,7 @@ script:
 [npc ast_ammery_m]
 name = Mistress Ammery
 sprite = char.ghost
+face = face.folk.ghost.7
 script:
   ast_ammery_m: Will you take something? We have the recollection of tea. Clemency, a cup for our guest. The good recollection.
   ast_ammery_m: You must excuse the house. We have had the same Tuesday in it for some time. One does try to vary the flowers.
@@ -255,6 +270,7 @@ script:
 [npc ast_ammery_d]
 name = Clemency Ammery
 sprite = char.ghost
+face = face.folk.ghost.7
 script:
   ast_ammery_d: Are you really from the front of the page? Is it true you get OLDER? On purpose?
   choice
@@ -266,6 +282,7 @@ script:
 [npc ast_ammery_g]
 name = The grandmother, resting
 sprite = char.ghost
+face = face.folk.ghost.5
 script:
   * An old, pale lady lies on the day-bed with her eyes closed and her hands folded. She is the only person in Asterane who looks tired.
   "Grandmother Ammery": I am not asleep. I am waiting for the day to be over. It has been a very long day. Tell them I am resting. It saves discussion.
@@ -273,6 +290,7 @@ script:
 [npc ast_corisande]
 name = The Widow Corisande
 sprite = char.ghost
+face = face.folk.ghost.6
 script:
   if q.ast_census_q == 10 and !ast_c2
     ast_corisande: One person. Myself. And a cat, which is strictly speaking a drawing of a cat; my husband made it, the week before he chose to be read to the end.
@@ -284,6 +302,7 @@ script:
 [npc ast_neighbour]
 name = Goodman Lark
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   if q.ast_census_q == 10 and !ast_c3
     ast_neighbour: Tolliver? Gone up. All five. One night there was a sound like a page turning and their lamps were on the wrong side.
@@ -297,6 +316,7 @@ script:
 [npc ast_hospitaller]
 name = Hospitaller Benedick
 sprite = char.ghost
+face = face.folk.ghost.1
 script:
   ast_hospitaller: The Hospitable Interval. You are our first guests of the present era. The beds have been aired daily since the Scraping. I should not like you to think them damp.
   choice
@@ -311,6 +331,7 @@ script:
 [npc ast_guest_a]
 name = Senator Oriel
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   ast_guest_a: I voted for the Crown. I wish that entered somewhere. The motion was: "That Asterane make an instrument by which a people may write itself beyond revision." Carried, ninety to four.
   ast_guest_a: The four said: and if the Scriveners take it ill? We said: they made us able to read. They cannot object to our having learned to write. ... They objected.
@@ -318,6 +339,7 @@ script:
 [npc ast_guest_b]
 name = A traveller, Faded
 sprite = char.faded
+face = face.folk.faded.2
 script:
   * This one is not ghost-text. He is grey, and solid, and sits with a cup he has not touched. One of the half-erased, wandered down from somewhere above, too far gone to stay and not gone enough to arrive.
   "Faded traveller": They're kind here. They keep bringing tea. I can't tell them I can't taste it. It'd hurt their feelings, and they've only got the four.
@@ -325,6 +347,7 @@ script:
 [npc ast_halcyon]
 name = Mistress Halcyon
 sprite = char.ghost
+face = face.folk.ghost.6
 script:
   ast_halcyon: Robes, staves, and tokens of regard. All goods are of the Second Writing and have not gone out of fashion, there having been no fashion since.
   if mari_joined
@@ -334,6 +357,7 @@ script:
 [npc ast_poet_npc]
 name = The Laureate, Cassivere
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   ast_poet_npc: I wrote the words of the day. Every gate in Asterane, every morning, one word, never repeated. A small office. I took it seriously. A password is the shortest poem there is.
   if q.ast_golem_q == 10 and !ast_knows_word
@@ -347,6 +371,7 @@ script:
 [npc ast_varro]
 name = Strategos Varro
 sprite = char.ghost
+face = face.folk.ghost.3
 script:
   if q.ast_apology_q == 0
     ast_varro: Varro, Strategos of the Third Legion. I stand here because it is where I stood when the knife fell. A soldier holds his post.
@@ -389,6 +414,7 @@ stage 10 = Strategos Varro of Asterane wrote the Princess-Scribe an apology two 
 [npc ast_chamberlain]
 name = Chamberlain Ammeline
 sprite = char.ghost
+face = face.folk.ghost.7
 script:
   if !mari_joined
     ast_chamberlain: The stair to the Hall of Drafts is closed, by order of the Princess-Scribe, until the Princess-Scribe shall return. She has been a little while. I do not presume to estimate.
@@ -400,12 +426,14 @@ script:
 [npc ast_throne_page]
 name = Page of the Empty Chair
 sprite = char.ghost
+face = face.folk.ghost.1
 script:
   ast_throne_page: I attend the Empress's chair. The Empress was scraped at noon with her hand on her daughter's shoulder, and did not come through; some did not. The chair came through. One attends what one has.
 
 [npc ast_archivist]
 name = Keeper of Drafts
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   ast_archivist: Below are the three great pages. The world as it was first written. The world as we were written. And a third sheet, blank when we hung it, which has since filled itself in. That one is yours. We have been reading you with interest.
   ast_archivist: You are a cautious draft. Death in the first line. One sees why. One still wishes they had asked us before deciding we were the mistake.

@@ -27,6 +27,7 @@ stage 20 = The list had a white line in it. Rubbed, it gave a name: DAVY PASK. T
 [npc gul_net_mender]
 name = Net-Mender Joan
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   if gul_tallow_sold
     gul_net_mender: Exciseman's fined half the town. For CANDLES. I've a summons here I can't read, because I've nothing to read it by. There's a joke in that and I'm too cross to find it.
@@ -39,6 +40,7 @@ script:
 [npc gul_dog]
 name = A Dog
 sprite = char.dog
+face = face.folk.dog.1
 script:
   * A brindled dog sits at the edge of the quay beside a patch of planking that is white, like new wood, like spilled milk. It is watching the harbour mouth. Its tail moves once when a boat comes in, and stops when the boat is not the one.
   if q.gul_q_dog == 0
@@ -54,12 +56,14 @@ script:
 [npc gul_dog_home_npc]
 name = Brindle
 sprite = char.dog
+face = face.folk.dog.0
 script:
   * The brindled dog is asleep across the shop door with its chin on a coil of rope. Every so often, without waking, it lifts one ear towards the sea.
 
 [npc gul_fisher_hob]
 name = Hob Tull
 sprite = char.sailor
+face = face.folk.sailor.2
 script:
   if isl_hag_dead
     gul_fisher_hob: First night out in a month and I filled the boat. The light came round and I said good evening to it. Don't tell the others.
@@ -70,6 +74,7 @@ script:
 [npc gul_goodwife]
 name = Goodwife Penhallow
 sprite = char.villager_f
+face = face.folk.villager_f.1
 move = wander
 script:
   if q.gul_q_tallow == 100 and gul_tallow_burned
@@ -82,6 +87,7 @@ script:
 [npc gul_child_tansy]
 name = Tansy
 sprite = char.child_f
+face = face.folk.child_f.3
 move = wander
 script:
   if q.psb_q_stew == 10 and !gul_egg_given
@@ -126,6 +132,7 @@ script:
 [npc gul_prentice]
 name = Okoro's Prentice
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if psb_ship == 3
     gul_prentice: I pitched every seam of the Marginal Gains twice, because she said the first time was "a suggestion". If she leaks it's the sea's fault. I've told the sea.
@@ -136,6 +143,7 @@ script:
 [npc gul_wreck_watch]
 name = Sal the Caulker's Mate
 sprite = char.sailor
+face = face.folk.sailor.6
 script:
   if psb_ship == 3
     gul_wreck_watch: Empty slip. Looks wrong. I'd got used to her lying there like a dog that won't be shifted.
@@ -148,6 +156,7 @@ script:
 [npc gul_stranger]
 name = Mister Crisp
 sprite = char.noble_m
+face = face.folk.noble_m.4
 script:
   if q.gul_q_tallow == 100
     if gul_tallow_sold
@@ -193,6 +202,7 @@ script:
 [npc gul_old_marget]
 name = Old Marget
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   if q.gul_q_dog == 100
     gul_old_marget: Davy Pask. I've said it over to myself every morning since you told the town. Doesn't bring a face. But I'll tell you, my arm remembers handing somebody his dinner over that quay wall. Every day at noon. My ARM does.
@@ -206,6 +216,7 @@ script:
 [npc gul_gardener]
 name = Abel Coombe
 sprite = char.farmer
+face = face.folk.farmer.3
 script:
   gul_gardener: Kale. It's the only thing that'll stand the salt. I've grown kale on this plot for thirty years and I've hated every leaf.
   if isl_hag_dead
@@ -216,12 +227,14 @@ script:
 [npc gul_chicken]
 name = A Hen
 sprite = char.chicken
+face = face.folk.chicken.0
 script:
   * The hen regards {wren} with one eye, then the other, comes to no conclusion, and resumes her work on the shipwright's sawdust.
 
 [npc gul_fisher_wyn]
 name = Wyn Penhallow
 sprite = char.sailor
+face = face.folk.sailor.3
 script:
   if has_ship
     gul_fisher_wyn: That's a sea-going hull you've got. Listen: if you pass a patch of white water, dead flat, no birds over it, go ROUND. Don't sail across to look. A Sable brig did. The brig came back. Some of the crew were sort of... thin.
@@ -233,6 +246,7 @@ script:
 [npc gul_innkeeper]
 name = Ruth Sandall
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   gul_innkeeper: The Net and Needle. Fifteen the night, and there's fish pie, and if you don't like fish pie there's the road.
   choice
@@ -248,6 +262,7 @@ script:
 [npc gul_inn_keeper_light]
 name = Colm, the Under-Keeper
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if isl_hag_dead
     gul_inn_keeper_light: He was under a mattress on the third landing. All month. Keeping the log in his HEAD. And I ran. He's forgiven me. He says a keeper who runs lives to trim the wick. I've not forgiven me. I'm going back up Monday.
@@ -260,6 +275,7 @@ script:
 [npc gul_inn_fisher]
 name = Granfer's Lad
 sprite = char.sailor
+face = face.folk.sailor.2
 script:
   gul_inn_fisher: You're not from here. Good. Settle a thing. Is it bad luck to whistle on a boat, or only to whistle a tune with a ship's name in it?
   choice
@@ -275,6 +291,7 @@ script:
 [npc gul_shop_pask]
 name = Amos Pask
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   if q.gul_q_dog == 100 and gul_dog_home == 1
     gul_shop_pask: He's under the counter. Won't eat till I've said good morning to him by name. I call him Brindle. I tried "Davy's dog" once and had to go and stand in the yard for a bit. I don't know why. I'm not a man who stands in yards.
@@ -304,6 +321,7 @@ script:
 [npc gul_pask_son]
 name = A Customer
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if gul_tallow_sold
     gul_pask_son: Fined four shillings for a pound of candles. I'd have paid the duty if the duty hadn't been six. Someone gave them that ledger. I'd like a word with someone.
@@ -315,6 +333,7 @@ script:
 [npc gul_sister_ebb]
 name = Sister Ebb
 sprite = char.priest
+face = face.folk.priest.7
 script:
   if q.gul_q_tallow == 20 and has gul_tallow_ledger
     gul_sister_ebb: That's Jory's book. Don't open it in here; I know what's in it. I'm in it. Fourteen pounds of tallow dips for this chapel, because I will not have the list of the drowned read by the light of oil nobody can afford.
@@ -345,6 +364,7 @@ script:
 [npc gul_mourner]
 name = A Woman in Black
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   gul_mourner: I come and read my Tom's line every day. "T. Sandall, the Kittiwake, off the bar." Eight words. I've got so I can see them with my eyes shut.
   if q.gul_q_dog >= 20
@@ -372,6 +392,7 @@ script:
 [npc gul_keeper_wife]
 name = Nell Harrow
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if isl_hag_dead and !gul_nell_told
     gul_keeper_wife: I saw it. Middle of the night, the whole wall of this room went gold and then dark and then gold. I've lain in that light nineteen years. I knew before I was awake.
@@ -407,6 +428,7 @@ script:
 [npc gul_keeper_boy]
 name = Little Jem
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   if isl_hag_dead
     gul_keeper_boy: Da says I can come up and wind the clockwork when I'm ten. I'm seven. I've worked it out. It's ages. I'm going to be ten as fast as I can.
@@ -416,6 +438,7 @@ script:
 [npc gul_granfer_tull]
 name = Granfer Tull
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   gul_granfer_tull: I fished this bar when the Merrow still came up to trade on the sand. You'd leave a knife on a rock at dusk and there'd be a pearl on it at dawn. No words. No bargaining. Never once cheated, in forty years, on either side.
   if plume_tides
@@ -426,6 +449,7 @@ script:
 [npc gul_twin_ada]
 name = Ada Marsh
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if isl_hag_dead
     gul_twin_ada: They've put Father on the list. We went and read it together, Ida and me. We agreed it was well lettered. We haven't agreed on anything since.
@@ -435,6 +459,7 @@ script:
 [npc gul_twin_ida]
 name = Ida Marsh
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if isl_hag_dead
     gul_twin_ida: I was right and I'd give anything not to have been. Ada won't let me say that. She says it's still being right. She's right.
@@ -444,6 +469,7 @@ script:
 [npc gul_tallow_man]
 name = The Tallow Man
 sprite = char.thief
+face = face.folk.thief.1
 script:
   if q.gul_q_tallow == 100
     if gul_tallow_returned
@@ -484,6 +510,7 @@ script:
 [npc gul_smuggler_chief]
 name = Black-Wick Jory
 sprite = char.pirate
+face = face.folk.pirate.2
 script:
   if gul_jory_done
     gul_smuggler_chief: You've what you came for. The casks are still mine. Off you go, and tell nobody the way in; half of nobody knows it already.
@@ -522,6 +549,7 @@ script:
 [npc gul_yard_caulker]
 name = Old Davit
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if psb_ship == 3
     gul_yard_caulker: I told her that net was cursed. She said, "Davit, everything on a boat is cursed, that's what holds it together." Forty years I've worked for that woman and never won an argument.

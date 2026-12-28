@@ -97,6 +97,7 @@ script:
 [npc zah_palace_guard]
 name = Inkguard of the Door
 sprite = char.qasrethi_guard
+face = face.folk.qasrethi_guard.2
 script:
   if !has_writ
     zah_palace_guard: The Calligarch receives petitions on the ninth day of the month, in writing, through the Bureau of Seals. This is not the ninth day, you are not in writing, and I am not the Bureau.
@@ -113,6 +114,7 @@ script:
 [npc zah_hashim]
 name = Hashim, Chamberlain of Protocol
 sprite = char.noble_m
+face = face.folk.noble_m.2
 script:
   if q.mq04 <= 20
     zah_hashim: You will approach to the edge of the blue carpet and no further. You will be announced. You will not be announced correctly, because your papers do not give your degrees, and that is your own affair.
@@ -129,6 +131,7 @@ script:
 [npc zah_throne_guard]
 name = Inkguard
 sprite = char.qasrethi_guard
+face = face.folk.qasrethi_guard.3
 script:
   if q.mq04 < 40
     zah_throne_guard: (very quietly, not moving his lips) The physician's hands. Watch them. He washes them when no one has touched him.
@@ -140,6 +143,7 @@ script:
 [npc zah_courtier]
 name = Lady Tahmineh
 sprite = char.noble_f
+face = face.folk.noble_f.2
 script:
   if !saffi_revealed
     zah_courtier: Two years since the Calligarch's niece "went to study in the provinces". Which provinces? No one says. At court, what no one says is said very loudly.
@@ -301,6 +305,7 @@ script:
 [npc zah_yusra]
 name = Keeper Yusra
 sprite = char.scholar
+face = face.folk.scholar.6
 script:
   if q.tmr_overdue == 20 and has tmr_overdue_book
     zah_yusra: From the Office of Overdue Accounts? They never send anyone up. They send invoices. What is... give me that.
@@ -406,6 +411,7 @@ script:
 [npc qas_sentinel]
 name = Serrak Sentinel
 sprite = char.serrak
+face = face.folk.serrak.2
 script:
   if q.mq04 < 60
     qas_sentinel: The gate is the Track. The Track is not for you. Not yet. Elder says who.
@@ -417,6 +423,7 @@ script:
 [npc qas_hesht]
 name = Elder Hesht of the Long Shadow
 sprite = char.serrak
+face = face.folk.serrak.5
 script:
   if q.mq04 < 50
     qas_hesht: You are warm and you talk. Sit, if you must. The fire is free. The dunes are not.
@@ -468,6 +475,7 @@ script:
 [npc qas_cairn]
 name = A cairn of glass
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   if qas_cairn_done
     * The cairn stands as you left it. The wind has already smoothed your footprints from around it, all but one.
@@ -500,6 +508,7 @@ script:
 [npc qas_trialkeeper]
 name = Zhirr the Exile
 sprite = char.serrak
+face = face.folk.serrak.5
 script:
   if q.mq04 > 60
     qas_trialkeeper: You passed. Go. Do not look at me. I am the part of the lesson that stays behind.
@@ -574,6 +583,7 @@ script:
 [npc qas_ssevrik]
 name = Ssevrik
 sprite = char.serrak
+face = face.folk.serrak.0
 script:
   if q.mq04 < 60
     qas_ssevrik: You are the softskins with the wax. I am Ssevrik. I read dunes. I am told I also read them aloud, too often. Speak to the Elder. Then perhaps to me.
@@ -585,6 +595,7 @@ script:
 [npc qas_ssevrik_tomb]
 name = Ssevrik
 sprite = char.serrak
+face = face.folk.serrak.0
 script:
   if q.mq04 < 80
     qas_ssevrik_tomb: The door, as promised. You are early for it. Your city is on fire; I would see to that first. The door has waited eleven reigns. It is good at it.
@@ -859,6 +870,7 @@ script:
 [npc qas_djinn]
 name = The Unread
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   if plume_dawn
     * A heap of scrolls, each with its seal neatly broken, stacked as if for filing. On the topmost someone has written, in a hurried seventeen-year-old hand: "Granted. S."

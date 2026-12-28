@@ -28,7 +28,7 @@ pub struct Hero {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Settings {
-    /// Steps drawn per stride: 1 shows every step, more is quicker on a slow panel.
+    /// How fast the company walks: 1 to 3.
     pub stride: i32,
     /// On the Verso the picture is upside down and the reader is held so.
     pub turn_reader: bool,
@@ -36,11 +36,18 @@ pub struct Settings {
     pub living_lamp: bool,
     /// Battles play their messages by themselves.
     pub auto_text: bool,
+    /// People, water, grass and faces move by themselves.
+    #[serde(default = "yes")]
+    pub motion: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { stride: 1, turn_reader: true, living_lamp: true, auto_text: true }
+        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true }
     }
 }
 

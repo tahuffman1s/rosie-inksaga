@@ -43,6 +43,7 @@ script:
 [npc lst_capt]
 name = Captain Maud Brask
 sprite = char.guard
+face = face.folk.guard.7
 script:
   if q.asm_ahead == 10
     run asm_ahead_brask
@@ -72,6 +73,7 @@ script:
 [npc lst_sledge]
 name = Orrin Six-Dogs
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   lst_sledge: Sledge. Six dogs. Used to be seven. Don't ask which one's missing, they don't know either and it upsets them.
   if !pal_road_walked
@@ -98,6 +100,7 @@ script:
 [npc lst_bede]
 name = Brother Bede
 sprite = char.monk
+face = face.folk.monk.1
 script:
   if q.mq09 < 20
     lst_bede: The Order came north with the first blank, friend. Nine years. We are the ally nobody has to count, because nobody remembers inviting us.
@@ -113,6 +116,7 @@ script:
 [npc lst_ithiel]
 name = Warden Ithiel
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.2
 script:
   if q.mq09 < 90
     lst_ithiel: Two hundred bows of the Thornwald, lamplighter, and every one of us remembers why we are angry. You did that. You gave us back the sore places.
@@ -127,6 +131,7 @@ script:
 [npc lst_warden2]
 name = Warden Corin Farleaf
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.0
 script:
   lst_warden2: Three hundred and forty years I have walked under a roof of leaves. There is no roof here. The sky simply continues.
   lst_warden2: I am told humans are born under this and think nothing of it. I begin to understand why you are all in such a hurry.
@@ -134,6 +139,7 @@ script:
 [npc lst_thurn]
 name = Thurn Emberjaw
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.0
 script:
   if q.mq09 < 90
     lst_thurn: Three hundred hammers and a siege-train, and the Moot's vote carved on a slab so nobody can say later we weren't asked.
@@ -147,6 +153,7 @@ script:
 [npc lst_hammer2]
 name = Sapper Hild
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   lst_hammer2: Do you know what I miss? An echo. You shout in a proper hall and the mountain tells you you're there. Shout out here and it just takes it.
   if knows_origin
@@ -155,6 +162,7 @@ script:
 [npc lst_layla]
 name = Scribe-Sergeant Layla
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.5
 script:
   if q.mq09 < 90
     lst_layla: The Calligarch sends four hundred pens and the swords that guard them. We are writing the town, lamplighter. Every roof, every name, every morning, in triplicate.
@@ -170,6 +178,7 @@ script:
 [npc lst_copyist]
 name = Copyist Yusuf
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.0
 script:
   lst_copyist: Cold. I had read about cold. The accounts did not convey that it is personal.
   lst_copyist: My ink freezes in the well. I keep the bottle inside my shirt, and now I am writing the defence of the world in something at the temperature of my armpit. Put that in your saga.
@@ -177,6 +186,7 @@ script:
 [npc lst_jory]
 name = Jory Half-a-Crown
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if q.mq09 < 90
     lst_jory: Don't mind the smell, it's the harpoons. Whale-irons. The Admiral reckoned anything that big and that white, you don't duel. You fish.
@@ -190,6 +200,7 @@ script:
 [npc lst_bosun]
 name = Bosun Aggie Tarr
 sprite = char.sailor
+face = face.folk.sailor.6
 script:
   lst_bosun: We dragged two longboats up here on runners. Don't ask why. The Admiral said "you never know", and with her you never do.
   lst_bosun: I've sailed off the edge of charts before. This is the first time the edge came to meet me.
@@ -197,6 +208,7 @@ script:
 [npc lst_refugee]
 name = Marguerite of Farrowdean
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   lst_refugee: I'm from Farrowdean. No, you won't have heard of it. Nobody has. That's rather the trouble.
   lst_refugee: I walked out to buy thread. When I walked back there was a field of white and a road that stopped. I stood there with the thread.
@@ -209,6 +221,7 @@ script:
 [npc lst_pip]
 name = Pip
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   if lst_lamp_bright
@@ -220,6 +233,7 @@ script:
 [npc lst_dog]
 name = Biscuit
 sprite = char.dog
+face = face.folk.dog.2
 script:
   if q.pal_hunt >= 10 and not has lst_collar and !pal_dog_done
     * Biscuit is lying on the edge of the white square with his chin on something. He looks at you for a while, and then he moves his chin.
@@ -236,6 +250,7 @@ script:
 [npc lst_odile]
 name = Gran Odile
 sprite = char.elder_f
+face = face.folk.elder_f.2
 script:
   lst_odile: I sweep this step every morning. It's the Coombes' step. Half a step. I sweep the half.
   lst_odile: He'll tell you it was always that size, the house. Don't you argue with him. I did, and he cried, and he didn't know what about. That's the cruellest part. The crying stays and the reason goes.
@@ -245,6 +260,7 @@ script:
 [npc lst_garrick]
 name = Garrick Fenn
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if q.pal_hunt == 0
     lst_garrick: Hunter. I was. Now I mostly keep the picket fed. You going east?
@@ -286,6 +302,7 @@ script:
 [npc lst_pell]
 name = Ambrose Pell
 sprite = char.scholar
+face = face.folk.scholar.0
 move = wander
 script:
   if q.lst_census == 0
@@ -374,6 +391,7 @@ script:
 [npc lst_faded_man]
 name = A Faded Man
 sprite = char.faded
+face = face.folk.faded.1
 script:
   * A grey man standing just inside the circle of the Lamp, facing it, hands held out a little as if to a stove.
   if q.lst_lamp >= 10
@@ -494,6 +512,7 @@ script:
 [npc lst_vesper]
 name = Sister Vesper
 sprite = char.monk
+face = face.folk.monk.5
 script:
   if q.mq09 < 20
     lst_vesper: Speak to the Queen first, child. It is her hall. I only read in it.
@@ -509,6 +528,7 @@ script:
 [npc lst_faelar]
 name = Warden-Captain Faelar
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.3
 script:
   lst_faelar: I have stood in councils of the Sylvar that lasted a season. This one has lasted a morning and decided more. I begin to see how your kind built so much so badly, so quickly.
   if q.mq09 >= 90
@@ -519,6 +539,7 @@ script:
 [npc lst_dorrin]
 name = High Graver Dorrin Flintlaw
 sprite = char.dorrin
+face = face.dorrin
 script:
   lst_dorrin: I said seal the gates. I was outvoted, four hammers to three, and here I stand in the snow at my age. Do you know what I've learned? Nothing. I was right. It's cold and we may all die.
   lst_dorrin: But I'll tell you what I saw on the road north. A village with one wall left, and on the wall in chalk: "we were here." Chalk. Ink runs and chalk washes and some fool wrote it anyway.
@@ -530,6 +551,7 @@ script:
 [npc lst_idris]
 name = Scribe-General Idris al-Katib
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.3
 script:
   lst_idris: I have commanded the Calligarch's pens for twenty years. I have never before been asked to deploy them as artillery. One adapts.
   if q.mq09 >= 60
@@ -540,6 +562,7 @@ script:
 [npc lst_marisol]
 name = Admiral Marisol Vance
 sprite = char.marisol
+face = face.marisol
 script:
   lst_marisol: Look at them all being solemn. A Dvarrin, a Sylvar, a scribe and a nun. It's the start of a joke and I'm the end of it.
   lst_marisol: I'll tell you why I came, lamplighter, since you'll not ask. I've run from every law there is. Thought there was nothing I'd stand still for. Then some grey-faced clerk decides he'll rub out the sea because it made his little girl sad.
@@ -550,6 +573,7 @@ script:
 [npc lst_herald]
 name = Fenwick, Herald
 sprite = char.noble_m
+face = face.folk.noble_m.0
 script:
   lst_herald: I am the herald of the court of Caldermark. The court of Caldermark is that table. I announce people to it. Most of them are already standing at it. I announce them anyway.
   if q.mq09 >= 100
@@ -562,6 +586,7 @@ script:
 [npc lst_berta]
 name = Berta Holloway
 sprite = char.innkeeper
+face = face.folk.innkeeper.6
 script:
   if q.mq10 >= 10 and q.col_cairn == 0
     lst_berta: You're going up. Don't deny it, the whole town knows, there's been a collection.
@@ -590,6 +615,7 @@ script:
 [npc lst_tansy]
 name = Tansy Rue
 sprite = char.bard
+face = face.folk.bard.4
 script:
   lst_tansy: I'm a ballad-singer. I came north because every song I know has started dropping verses, and I wanted to see where they were going.
   lst_tansy: "The Miller's Three Daughters". There are two daughters in it now. It still scans. That's what frightens me: it still scans.
@@ -602,6 +628,7 @@ script:
 [npc lst_oldsoldier]
 name = Serjeant Dunmore
 sprite = char.knight
+face = face.folk.knight.3
 script:
   if q.col_cairn == 10 and not has col_token_tag and !col_tokens_laid
     lst_oldsoldier: Berta's told you. Aye. Here.
@@ -622,6 +649,7 @@ script:
 [npc lst_cook]
 name = Fonz Marrow
 sprite = char.villager_m
+face = face.folk.villager_m.2
 script:
   if q.lst_stew == 0
     lst_cook: Don't touch that. Don't touch that either. You're the lamplighter? Then you've an appetite and no opinions, which is my favourite customer.
@@ -680,6 +708,7 @@ script:
 [npc lst_wilmot]
 name = Wilmot Ash
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   lst_wilmot: Ash's Necessaries. I had a sign that said "and Luxuries". I took it down. It was upsetting people.
   if q.mq10 >= 10
@@ -694,6 +723,7 @@ script:
 [npc lst_dorcas]
 name = Dorcas Penn
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   if q.lst_letters == 0
     lst_dorcas: Post. Yes, there's post. This is a town, not a snowdrift.
@@ -740,6 +770,7 @@ script:
 [npc lst_tolley]
 name = Mrs Tolley
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   lst_tolley: Candles. I'm buying candles. I buy a dozen a week and I couldn't tell you what for, I've a perfectly good lamp.
   lst_tolley: I put one in the back window every night. I've no notion who it's for. But I'll tell you this, young person: the one night I didn't, I couldn't sleep for the feeling I'd left someone out in the dark.
@@ -747,6 +778,7 @@ script:
 [npc lst_hroda]
 name = Hroda Vann
 sprite = char.smith
+face = face.folk.smith.4
 script:
   if has lst_letter_hroda
     * She takes the letter with the tongs, out of habit, and then with her hand.
@@ -768,6 +800,7 @@ script:
 [npc lst_hrolf]
 name = Hrolf Vann
 sprite = char.smith
+face = face.folk.smith.3
 script:
   lst_hrolf: She'll have told you she does edges. Edges are an opinion. Plate is a fact.
   if party corwin
@@ -783,6 +816,7 @@ script:
 [npc lst_kit]
 name = Kit
 sprite = char.child_m
+face = face.folk.child_m.3
 script:
   if lst_letter_h
     lst_kit: Gran says I'm to stand up straight. She says I come from tall. I'm not tall YET. She says that's the good part, that I've got it still to come.
@@ -796,6 +830,7 @@ script:
 [npc lst_henna]
 name = Henna Lightbody
 sprite = char.elder_f
+face = face.folk.elder_f.3
 script:
   if q.col_cairn == 10 and not has col_token_wick and !col_tokens_laid
     lst_henna: For the cairn? Then take this. It's the end of the old wick. An inch of every night this town got through. I'd like the mountain to know we were stubborn.
@@ -856,6 +891,7 @@ script:
 [npc lst_amity]
 name = Sister Amity
 sprite = char.priest
+face = face.folk.priest.5
 script:
   if has lst_letter_amity
     * Sister Amity reads standing up, the way she does everything.
@@ -883,6 +919,7 @@ script:
 [npc lst_patient]
 name = A Faded Woman
 sprite = char.faded
+face = face.folk.faded.5
 script:
   * She is folding a blanket into quarters. When it is folded she shakes it out, and folds it into quarters.
   "Faded woman": ... corners to corners, and then you ... corners to ...
@@ -893,6 +930,7 @@ script:
 [npc lst_greyman]
 name = A Faded Soldier
 sprite = char.faded
+face = face.folk.faded.3
 script:
   "Faded soldier": Second company ... hold till relieved ... hold till ...
   if party corwin
@@ -905,6 +943,7 @@ script:
 [npc lst_edda]
 name = Edda
 sprite = char.redactor
+face = face.folk.redactor.2
 script:
   if q.lst_mask == 10
     * Behind the last bed, in the angle of the wall: a girl of perhaps sixteen in a novice's white robe, with a blank mask in her lap, face up, like a plate.
@@ -961,6 +1000,7 @@ script:
 [npc lst_coombe]
 name = Mr Coombe
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   lst_coombe: Mind the wall. People walk into it. They expect more house. I don't know why; it's always been this size.
   lst_coombe: One room and half a loft. A bachelor's house. I built it for... I built it.
@@ -975,6 +1015,7 @@ script:
 [npc lst_ines]
 name = Ines Quill
 sprite = char.scholar
+face = face.folk.scholar.7
 script:
   if q.col_cairn == 10 and not has col_token_stake and !col_tokens_laid
     lst_ines: Berta's cairn. Yes. Take a stake. It's notched for the north boundary of the March of Farrow, which isn't. Put it where the map stops. A map ought to say where it stops; it's only honest.

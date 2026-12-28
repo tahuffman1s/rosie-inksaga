@@ -1,7 +1,7 @@
 # Inksaga: The Palimpsest Crown
 
 An old-school, turn-based fantasy RPG for [Rosie](https://github.com/tahuffman1s/rosie) on eros
-(PocketBook InkPad Lite), made for the page it is played on: sixteen greys, crisp pixels,
+(PocketBook InkPad Lite), made for the page it is played on: crisp, animated pixels in black and white dots,
 a serif face for the story, and controls no other screen would suggest.
 
 The world of Aumeren is a manuscript. Magic is writing, death is being read to the end, and
@@ -19,7 +19,7 @@ the one person who remembers what is erased.
 | **Scribble** on a wall | A rubbing: hidden ghost-text shows through |
 | **Turn the reader upside down** at a thin place | Pass through the page to the Verso, and play with the reader held that way |
 | Page forward | Read on; confirm; in battle, the same orders again |
-| Page back | Back; the company's book (party, satchel, journal, map, settings) |
+| Page back | Back; the menu (party, items, quests, map, options) |
 
 The clock and the moon are the real ones: night falls when it does, and the full moon swells
 Dusk and Leaf magic. The front light dims in caves (it can be told not to). The game saves at

@@ -37,6 +37,7 @@ stage 30 = The Chancellor's household has scattered and Sprote with it. Take the
 [npc hcl_crier]
 name = The City Crier
 sprite = char.villager_m
+face = face.folk.villager_m.2
 script:
   if aldric_dead
     hcl_crier: Oyez. Oyez. The candle is out. There is no more news. There will be no more news until somebody tells me what to cry.
@@ -52,6 +53,7 @@ script:
 [npc hcl_stall_fish]
 name = Barnaby Gudgeon
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if q.hcl_overdue == 10 and !hcl_bk_tides
     hcl_stall_fish: "Tables of the Tides"? That's not overdue, that's in USE. How d'you think I know when the Sable boats come up-river? I look in the book. Book says Thursday, I'm on the quay Thursday.
@@ -76,6 +78,7 @@ script:
 [npc hcl_stall_books]
 name = Mistress Folio
 sprite = char.scholar
+face = face.folk.scholar.4
 script:
   if has bar_letter and q.bar_letter == 10
     hcl_stall_books: What have you... oh. Oh, my. That's a barrow letter. Ghost-text on real vellum, four hundred years if it's a day, seal unbroken. I have a collector in Zahirat who would pay two hundred and fifty for that and never ask where it walked from.
@@ -98,6 +101,7 @@ script:
 [npc hcl_stall_spice]
 name = Farid of Tamar
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.0
 script:
   if library_burned
     hcl_stall_spice: You were in Zahirat when the Library burned. I can see it on you. No; do not tell me. I have a cousin who was a shelf-boy there. Buy something or go, and forgive me which.
@@ -113,6 +117,7 @@ script:
 [npc hcl_stall_tinker]
 name = Hod Flintpot
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.1
 script:
   if plume_stone
     hcl_stall_tinker: HA! The one that walked under Brannoch and out again! My cousin carved it on a tankard. It's a poor likeness. You're taller on the tankard.
@@ -127,6 +132,7 @@ script:
 [npc hcl_sylvar_herbwife]
 name = Saelith
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.1
 script:
   if jars_smashed
     hcl_sylvar_herbwife: I woke one morning remembering my sister's funeral. I had not known I had forgotten it. I wept all day, and at dusk I was glad. I am told I have you to thank. It is a strange gift. I thank you.
@@ -144,6 +150,7 @@ script:
 [npc hcl_maud]
 name = Maud
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.hcl_posy == 20
     if hcl_posy_read
@@ -200,6 +207,7 @@ script:
 [npc hcl_goodwife]
 name = Goodwife Tansy
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   if pryce_exposed
     hcl_goodwife: My husband clerked for Pryce. Came home the night it broke and burned his good coat in the yard. Said it had the man's hand on the shoulder of it, and he could feel it yet.
@@ -209,6 +217,7 @@ script:
 [npc hcl_urchin]
 name = Nim
 sprite = char.child_f
+face = face.folk.child_f.4
 move = wander
 script:
   if q.hcl_darkrow == 100
@@ -219,6 +228,7 @@ script:
 [npc hcl_bard]
 name = Jongleur
 sprite = char.bard
+face = face.folk.bard.0
 script:
   if plume_leaf and plume_stone and plume_dawn
     hcl_bard: I have a new one. "The Lamplighter's Round." Five verses, one per feather, and I've left the last two blank for you to finish. No hurry. But I do eat by this.
@@ -230,6 +240,7 @@ script:
 [npc hcl_beggar]
 name = Blind Peter
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   hcl_beggar: Alms for a man who can't see. Though I'll tell you for nothing, it's got easier lately. There's parts of this street I can see as well as you can now. The white parts. They look the same to everybody.
   choice
@@ -242,6 +253,7 @@ script:
 [npc hcl_watchman]
 name = Watchman Dodd
 sprite = char.guard
+face = face.folk.guard.2
 script:
   if aldric_dead
     hcl_watchman: Stay off the streets. I know that's no use. I'm saying it anyway.
@@ -253,6 +265,7 @@ script:
 [npc hcl_lookout]
 name = Idle Fellow
 sprite = char.thief
+face = face.folk.thief.3
 script:
   if rep.marginals >= 5
     hcl_lookout: Evening. Door's on the latch for friends.
@@ -262,12 +275,14 @@ script:
 [npc hcl_horse]
 name = Dray Horse
 sprite = char.horse
+face = face.folk.horse.1
 script:
   * A grey dray-horse the size of a small chapel. It breathes on you, warmly, with complete goodwill.
 
 [npc hcl_student_a]
 name = Ambrose
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if plume_dawn
     hcl_student_a: Is it true about Saffi? That she's... that her aunt is... She used to borrow my notes! I lent my notes to the blood of the Calligarchs and she said my handwriting was "a cry for help"!
@@ -280,6 +295,7 @@ script:
 [npc hcl_student_b]
 name = Clemence
 sprite = char.mage
+face = face.folk.mage.7
 script:
   hcl_student_b: Small glyph, small spell. Draw it large and, if you've learned the greater form, that's what answers. Draw it FAIR and it comes out illuminated: stronger, and rather pretty. Draw it like a spider fell in the ink and you get what you deserve.
   hcl_student_b: Dusk and Leaf pull harder under a full moon. Dawn's best at the new. I didn't believe it either until I failed a practical on the wrong night.
@@ -287,6 +303,7 @@ script:
 [npc hcl_gardener]
 name = Old Bartlemy
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   hcl_gardener: Forty years I've clipped this garden for the Order. Two statues: the Founder, and the one opposite. Don't ask me who the one opposite is. There's a plinth and a name-plate, and the name-plate's blank, and I polish it every Friday same as the other.
 
@@ -295,6 +312,7 @@ script:
 [npc hcl_librarian]
 name = Mistress Quarto
 sprite = char.scholar
+face = face.folk.scholar.5
 script:
   if q.hcl_overdue == 20
     hcl_librarian: Well?
@@ -353,6 +371,7 @@ script:
 [npc hcl_ath_reader]
 name = Magister Thessaly
 sprite = char.mage
+face = face.folk.mage.6
 script:
   if saffi_joined
     hcl_ath_reader: An Unwritten person is a contradiction in terms. I proved it in four theorems. I am told one has been walking about the building. I intend to ignore it until it goes away, which, by my proof, it already has.
@@ -362,12 +381,14 @@ script:
 [npc hcl_ath_sleeper]
 name = Sleeping Student
 sprite = char.scholar
+face = face.folk.scholar.1
 script:
   * Face down in "A Concordance of Storm Glyphs", volume nine. He has drooled on the lightning.
 
 [npc hcl_ath_dvarrin]
 name = Runewright Halla
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   hcl_ath_dvarrin: I am here on exchange from Gravenhold to study your "ink". Twenty years of it. My findings: it runs. You people keep your law in something that RUNS.
   if plume_stone
@@ -378,6 +399,7 @@ script:
 [npc hcl_ath_lector]
 name = Lector Brome
 sprite = char.scholar
+face = face.folk.scholar.3
 script:
   hcl_ath_lector: I lecture on the Scrivener Wars. Nine hundred: Qasreth and Caldermark burning each other's fields with sentences. This Order was founded to keep magic out of kings' hands.
   hcl_ath_lector: It has worked for three hundred years, chiefly because kings have not thought to ask nicely.
@@ -385,6 +407,7 @@ script:
 [npc hcl_ath_cat]
 name = The Stacks Cat
 sprite = char.cat
+face = face.folk.cat.0
 script:
   * A black cat asleep on the returns desk, on top of a slip that says DO NOT PUT THINGS ON THE RETURNS DESK.
 
@@ -393,6 +416,7 @@ script:
 [npc hcl_orla]
 name = Dame Orla Finch
 sprite = char.innkeeper
+face = face.folk.innkeeper.4
 script:
   hcl_orla: The Inkwell Arms. Clean sheets, hot water, and no magisters on the top floor since the incident.
   choice
@@ -414,12 +438,14 @@ script:
 [npc hcl_potboy]
 name = Wilkin
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   hcl_potboy: I'm to say "what'll it be" and not to say what's in the stew. So: what'll it be?
 
 [npc hcl_inn_dvarrin]
 name = Borin Coldchisel
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.0
 script:
   if moot_swayed
     hcl_inn_dvarrin: The gates are OPEN! By vote! Four hammers to three, and my own cousin the fourth! I am going home, and I am going to walk in through the front, slowly, so everyone sees.
@@ -432,6 +458,7 @@ script:
 [npc hcl_inn_caravan]
 name = Caravan-master Yusra
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.1
 script:
   if library_saved
     hcl_inn_caravan: The Library stands! I heard it at Tamar and bought the whole oasis a round, which at Tamar is water, and expensive. You have the thanks of every literate person south of the hills.
@@ -444,6 +471,7 @@ script:
 [npc hcl_inn_gossip]
 name = Mistress Pym
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if pryce_exposed
     hcl_inn_gossip: I always said there was something about Pryce. I said it to my sister. She says I never said it. She'd say that; she liked him.
@@ -453,12 +481,14 @@ script:
 [npc hcl_inn_minstrel]
 name = Harper Lowen
 sprite = char.bard
+face = face.folk.bard.3
 script:
   hcl_inn_minstrel: "The Candle King" has eleven verses, one for each king whose candle I can find record of. There ought to be twelve; the tune turns as if for a twelfth. I've stopped being surprised by that sort of thing. I've started leaving the room for it.
 
 [npc hcl_inn_sailor]
 name = Bosun Tolly
 sprite = char.sailor
+face = face.folk.sailor.0
 script:
   if has_ship
     hcl_inn_sailor: You've a ship! The Marginal Gains! I heard. I know that hull. She leaks at the third strake and she's lucky as sin. Don't ever paint her.
@@ -469,6 +499,7 @@ script:
 [npc hcl_armourer]
 name = Marian Hale
 sprite = char.smith
+face = face.folk.smith.7
 script:
   if party corwin
     hcl_armourer: Corwin Hale. Nine years, and you walk into my shop in my husband's brother's face and THAT mail.
@@ -481,6 +512,7 @@ script:
 [npc hcl_armour_girl]
 name = Joan Hale
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if party corwin
     hcl_armour_girl: Mother, is that HIM? He's not seven feet tall at all.
@@ -490,6 +522,7 @@ script:
 [npc hcl_sorrel]
 name = Fenwick Sorrel
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   hcl_sorrel: Sorrel's Remedies. For wounds, salve. For Ink-weariness, a vial. For death, a phoenix quill, which works more often than not, and I don't ask how.
   if !pryce_exposed
@@ -499,12 +532,14 @@ script:
 [npc hcl_cougher]
 name = Thin Clerk
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   hcl_cougher: I copy for the Chancery. Lately my own hand looks strange to me. As if someone had been practising it.
 
 [npc hcl_marlow]
 name = Dick Marlow
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   hcl_marlow: Marlow's. Bread that keeps, tea that wakes, and a camp-kit that'll get three nights out of one fire. Going far?
   if has_writ
@@ -514,6 +549,7 @@ script:
 [npc hcl_cook_shopper]
 name = Keep's Cook
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if aldric_dead
     hcl_cook_shopper: I made his broth forty years. I made it this morning. I'd got the bowl out before I remembered.
@@ -523,6 +559,7 @@ script:
 [npc hcl_wicke]
 name = Mistress Wicke
 sprite = char.merchant
+face = face.folk.merchant.7
 script:
   if aldric_dead
     hcl_wicke: My grandmother poured that candle. Forty years it burned. People will say that's a good candle. It's the only one I ever wanted to see fail slower.
@@ -533,6 +570,7 @@ script:
 [npc hcl_tam]
 name = Tam
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   if q.hcl_candle == 100
     if hcl_candle_end == 2
@@ -603,6 +641,7 @@ script:
 [npc hcl_holt]
 name = Warden Holt
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   if q.hcl_darkrow == 20
     hcl_holt: Dark Row? Lit? By whom? ...By you. A country lamplighter, on a Hall round, without a Hall ticket.
@@ -652,6 +691,7 @@ script:
 [npc hcl_lamper_a]
 name = Lamplighter Gil
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.hcl_darkrow == 100
     hcl_lamper_a: Dark Row's on my round now. Some up-country prentice lit it and shamed the Warden. Good. It's a foul walk, but it was fouler knowing it was dark.
@@ -661,12 +701,14 @@ script:
 [npc hcl_lamper_b]
 name = Lamplighter Sukey
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   hcl_lamper_b: You carry your own lantern? Dented, too. You want to get that seen to. ...No. Perhaps you don't. Some dents you keep.
 
 [npc hcl_vellacott]
 name = Mistress Vellacott
 sprite = char.scholar
+face = face.folk.scholar.7
 script:
   hcl_vellacott: Maps. Drawn from survey, not from hearsay; I walked every league of Caldermark before my hip went.
   choice
@@ -685,6 +727,7 @@ script:
 [npc hcl_carto_boy]
 name = Inky Ned
 sprite = char.child_m
+face = face.folk.child_m.4
 script:
   hcl_carto_boy: I do the sea. Wavy lines. Mistress says when I'm good at the sea I can do a hill.
 
@@ -693,6 +736,7 @@ script:
 [npc hcl_royal_gardener]
 name = Gardener Moss
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   if aldric_dead
     hcl_royal_gardener: He liked the stocks. I'll keep the stocks going.
@@ -702,6 +746,7 @@ script:
 [npc hcl_knight_drill]
 name = Dame Brenna
 sprite = char.knight
+face = face.folk.knight.7
 script:
   if party corwin
     hcl_knight_drill: Shields UP, you... Commander. Ser. I'd heard you were dead of drink in a cattle town.
@@ -715,30 +760,35 @@ script:
 [npc hcl_squire]
 name = Squire Tib
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   hcl_squire: I've been hitting this post since Lady Day. Dame Brenna says the post is winning on points.
 
 [npc hcl_acolyte_sun]
 name = Acolyte
 sprite = char.priest
+face = face.folk.priest.2
 script:
   hcl_acolyte_sun: The Temple of the First Hand. Aumra wrote the first word, and the word was a name. Go in; Father Ansel hears anyone. He says a name spoken aloud is harder to lose.
 
 [npc hcl_pryce_footman]
 name = Footman
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   hcl_pryce_footman: The Chancellor is not at home. The Chancellor is never at home. I have served this house six years and I have never once seen him eat.
 
 [npc hcl_seal_guard]
 name = Crown Serjeant
 sprite = char.guard
+face = face.folk.guard.0
 script:
   hcl_seal_guard: The traitor's house, sealed by the Princess's order. You're the witness? Then go in. She said you'd earned a look. Touch what you like; we've been afraid to.
 
 [npc hcl_lady_stroll]
 name = Lady Amabel
 sprite = char.noble_f
+face = face.folk.noble_f.1
 script:
   if pryce_exposed
     hcl_lady_stroll: One dined with that man. One laughed at his little jokes about filing. I have had the dining-chairs burned and I still feel he is sitting in one.
@@ -748,6 +798,7 @@ script:
 [npc hcl_old_soldier]
 name = Pensioner Rook
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   if party corwin
     hcl_old_soldier: Commander Hale! I was at the Greywatch retreat, ser. I've never said this to a soul. I KNOW we left something behind on that road. I can't tell you what. I only know I've been ashamed nine years and couldn't find the reason.
@@ -759,6 +810,7 @@ script:
 [npc hcl_ansel]
 name = Father Ansel
 sprite = char.priest
+face = face.folk.priest.3
 script:
   if q.hcl_candle == 20 and has hcl_false_candle
     hcl_ansel: What is it you are carrying so carefully? ...Ah. I have blessed the true one every Candlemas for thirty years. This is its shadow.
@@ -792,18 +844,21 @@ script:
 [npc hcl_temple_widow]
 name = A Widow
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   hcl_temple_widow: I light one for my husband every Thursday. Last Thursday I lit it and couldn't think of his face. Just for a breath. I've not been so frightened since he died.
 
 [npc hcl_temple_novice]
 name = Novice Piers
 sprite = char.monk
+face = face.folk.monk.0
 script:
   hcl_temple_novice: I am supposed to be contemplating the Open Eye. I keep contemplating lunch. Father Ansel says the Hand wrote lunch as well.
 
 [npc hcl_ottoline]
 name = Lady Ottoline Marsh
 sprite = char.noble_f
+face = face.folk.noble_f.4
 script:
   if q.hcl_overdue == 10 and !hcl_bk_dukes
     hcl_ottoline: A LIBRARY book? In this house? I do not borrow. I am lent to. There is a distinction, and people of quality observe it.
@@ -825,12 +880,14 @@ script:
 [npc hcl_butler]
 name = Hodge
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   hcl_butler: Her ladyship is at home to very few. I am at home to no one. It has been a satisfactory arrangement.
 
 [npc hcl_pryce_maid]
 name = Hester
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   hcl_pryce_maid: I kept this house six years and I couldn't tell you one thing about him. No letters from family. No portrait. He'd no favourite dish. I used to think: that's what a great man is, all work.
   hcl_pryce_maid: I think now there was just less of him than there is of most people. As if he'd been tidying himself away, a bit at a time, for years.
@@ -857,12 +914,14 @@ script:
 [npc hcl_w_ratcatcher]
 name = Ratcatcher Sim
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   hcl_w_ratcatcher: Rats is down this year. You'd think I'd be glad. But they've not died and they've not moved. They've just... there's fewer. I find the nests, warm, and nobody home.
 
 [npc hcl_w_girl]
 name = Jenny Wren
 sprite = char.child_f
+face = face.folk.child_f.4
 move = wander
 script:
   hcl_w_girl: That's MY name. Wren. Jenny Wren. You can't have it. ...You can share it. But I had it first.
@@ -870,6 +929,7 @@ script:
 [npc hcl_w_docker]
 name = Canal-man Abel
 sprite = char.sailor
+face = face.folk.sailor.0
 script:
   if aldric_dead
     hcl_w_docker: I've a barge. If it comes to it, I can get twenty down the canal and out by the water-gate. Tell people. Quietly.
@@ -879,12 +939,14 @@ script:
 [npc hcl_w_cat]
 name = Wards Cat
 sprite = char.cat
+face = face.folk.cat.1
 script:
   * A one-eared tom, sitting on a wall that is slightly too white. He will not sit on the white part.
 
 [npc hcl_w_wellwife]
 name = Mother Dunk
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   hcl_w_wellwife: This is the oldest well in Highcalder. Older than the Keep. Older than the walls. My gran said the city was built round it, like a pearl round grit.
   hcl_w_wellwife: Don't look down it at night. I'm not being fanciful. You see the stars in it, and they're the wrong stars.
@@ -898,6 +960,7 @@ script:
 [npc hcl_w_drunk]
 name = Soused Tom
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   hcl_w_drunk: I'm not Old Tom Nobody. People ask. I'm Tom Somebody. Tom Pargeter. I've a wife who'll tell you so at length.
   hcl_w_drunk: I met HIM, though. On the High Road, by the barrows. Grey old fellow, polite. Asked me what his name was. I said, how should I know? He said, that's what everybody says. He said it very tired.
@@ -905,6 +968,7 @@ script:
 [npc hcl_tamsin_ma]
 name = Bet Tamsin
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   if hcl_bk_best == 2
     hcl_tamsin_ma: She's on the bookwyrms now. Sounds it out with her finger. Her father couldn't read his own name on a pay-chit. Whatever you told them at the big library, bless you for it.
@@ -919,6 +983,7 @@ script:
 [npc hcl_posy]
 name = Posy
 sprite = char.child_f
+face = face.folk.child_f.1
 script:
   if hcl_bk_best == 2
     hcl_posy: "The book-wyrm is a lar-val dragon that eats li-braries." What's larval?
@@ -951,6 +1016,7 @@ script:
 [npc hcl_goody_kerr]
 name = Goody Kerr
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if party corwin and !hcl_kerr_met
     * The old woman looks up from her mending, and looks at Corwin for rather a long time.
@@ -976,12 +1042,14 @@ script:
 [npc hcl_washer_a]
 name = Doll Lather
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   hcl_washer_a: We wash for the Hill. You learn a house from its linen. The Chancellor's? Never a stain. Not ink, not wine, not sweat. Six years. That's not clean. That's something else.
 
 [npc hcl_washer_b]
 name = Young Sal
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if q.hcl_darkrow == 100
     hcl_washer_b: I walk home down the Row now. First time since Martinmas. You don't know what it is, a lit street, till you've had to go the long way round the dark one with the wet washing.
@@ -991,6 +1059,7 @@ script:
 [npc hcl_odalys]
 name = Odalys Fane
 sprite = char.elder_f
+face = face.folk.elder_f.5
 script:
   if q.bar_letter == 100
     if bar_letter_end == 1
@@ -1018,6 +1087,7 @@ script:
 [npc hcl_jory]
 name = Old Jory
 sprite = char.elder_m
+face = face.folk.elder_m.1
 script:
   if q.hcl_darkrow == 100
     if hcl_darkrow_end == 2

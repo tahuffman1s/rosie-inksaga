@@ -625,6 +625,14 @@ def rub():
     return g
 
 
+def faint():
+    # what bleeds through before a rubbing: three dots, for those who look
+    g = grid(".")
+    for (x, y) in ((5, 11), (8, 9), (11, 7)):
+        g[y][x] = "8"
+    return g
+
+
 def blank(seed):
     r = rng(seed)
     g = grid("f")
@@ -674,6 +682,7 @@ def build(T):
     put("tile.blank.3", blank(3))
     put("tile.thin", thin())
     put("tile.rub", rub())
+    put("tile.rub.faint", faint())
     put("tile.dark", grid("0"))
     t = {
         "sky": ["tile.common.sky"], "ground_bg": ["tile.common.ground"],

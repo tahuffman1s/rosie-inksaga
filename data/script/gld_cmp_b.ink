@@ -352,6 +352,7 @@ script:
 [npc gld_button]
 name = Button
 sprite = char.dog
+face = face.folk.dog.3
 script:
   if q.cmp_dog == 10
     run cmp_dog_meet

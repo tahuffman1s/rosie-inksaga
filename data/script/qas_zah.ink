@@ -6,6 +6,7 @@
 [npc zah_captain]
 name = Captain Arash of the Gate
 sprite = char.qasrethi_guard
+face = face.folk.qasrethi_guard.2
 script:
   if q.mq04 == 70 or q.mq04 == 75
     zah_captain: My nephew's in the east room! I've a post, I can't... Go, go, you're not on my count today!
@@ -22,6 +23,7 @@ script:
 [npc zah_petitioner]
 name = Goli, a petitioner
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if library_burned
     zah_petitioner: I have been in this queue since before the fire. I asked if the fire changed my place in it. They said the fire was a separate matter with a separate queue.
@@ -34,6 +36,7 @@ script:
 [npc zah_tout]
 name = Jamshid, arena tout
 sprite = char.bard
+face = face.folk.bard.3
 script:
   if q.zah_arena == 100 and !zah_arena_thrown
     zah_tout: THE ONE WHO BLOTTED THE UNBLOTTED! Walk with me. No, slower. Let them look. I am selling this walk by the pace.
@@ -48,6 +51,7 @@ script:
 [npc zah_bookmaker]
 name = Mahin the bookmaker
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   if q.zah_arena == 100 and zah_arena_thrown
     zah_bookmaker: A pleasure doing business. The record stands, the book balances, and nobody was hurt who wasn't paid for it. If you ever tire of honest work, you know my stall.
@@ -74,6 +78,7 @@ script:
 [npc zah_porter]
 name = Niloufar, a student
 sprite = char.scholar
+face = face.folk.scholar.6
 script:
   if q.mq04 == 70 or q.mq04 == 75
     zah_porter: There's no FORM! They keep saying there's no form! It's on FIRE!
@@ -89,6 +94,7 @@ script:
 [npc zah_child]
 name = Kian
 sprite = char.child_m
+face = face.folk.child_m.3
 move = wander
 script:
   if library_burned
@@ -101,6 +107,7 @@ script:
 [npc zah_serrak_trader]
 name = Tessk, salt-carrier
 sprite = char.serrak
+face = face.folk.serrak.3
 script:
   if library_saved and qas_trial_honour
     zah_serrak_trader: I pulled a sled into your paper-house. It was hot. I liked that part. The Elder says we owed. Now we do not. This is tidy.
@@ -113,6 +120,7 @@ script:
 [npc zah_inkseller]
 name = Dalia of the Black Stall
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.3
 script:
   if library_burned
     zah_inkseller: Ink's up. Paper's up. Every copyist in the Dominion is writing day and night to put back what was lost. I've never sold so much and I've never wanted to less.
@@ -128,6 +136,7 @@ script:
 [npc zah_spicer]
 name = Soraya
 sprite = char.merchant
+face = face.folk.merchant.7
 script:
   zah_spicer: Cinnamon, saffron, cumin, and these. Don't sniff these. A gentleman sniffed these and the Bureau is still looking for his moustache.
   if q.mq04 >= 80 and library_saved
@@ -140,6 +149,7 @@ script:
 [npc zah_curio]
 name = Old Javad
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   zah_curio: Curiosities. Each one comes with a provenance. The provenance is extra.
   if night
@@ -153,6 +163,7 @@ script:
 [npc zah_teaseller]
 name = Bibi Tea
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if q.mq04 == 70 or q.mq04 == 75
     zah_teaseller: Take the urn! Take the whole urn, it's water, isn't it? Go!
@@ -168,6 +179,7 @@ script:
 [npc zah_bookfence]
 name = "A dealer in second readings"
 sprite = char.thief
+face = face.folk.thief.1
 script:
   if q.tmr_overdue >= 10 and q.tmr_overdue < 30 and has tmr_overdue_book
     zah_bookfence: (without moving his eyes from your pack) Stack Nine, by the binding. There isn't any Stack Nine, since the spring. So that's the only one of its litter. A collector in Port Sable would pay my weight for it.
@@ -197,6 +209,7 @@ script:
 [npc zah_registrar]
 name = Registrar Behnam
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   if q.zah_forms == 20
     zah_registrar: A Certificate of Service. For Darius the copyist? Darius of the east room? (He does not consult anything.) Forty-one years, two months. Tax rolls of three Calligarchs. He never dropped a blot and he never once returned a pen-knife.
@@ -217,6 +230,7 @@ script:
 [npc zah_reader]
 name = Doctor Farrokh
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if library_burned
     zah_reader: Fifty years I read in that chair. I can give them back perhaps forty books, word for word, if they will send me a fast scribe and a slow afternoon. One finds out what one was for.
@@ -230,6 +244,7 @@ script:
 [npc zah_copyist]
 name = Shadi, a copyist
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.1
 script:
   if library_saved and qas_copyists_saved
     zah_copyist: You came through the east room. I'd have stayed, you know. I had hold of the Third Itinerary and I'd have stayed with it. I'm told that's stupid. I've decided it's a calling.
@@ -246,6 +261,7 @@ script:
 [npc zah_parviz]
 name = Parviz, under-librarian
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.zah_cat == 20
     zah_parviz: You found her? She's alive? And she won't... wait. Say that again. The books she sleeps on are still inked?
@@ -290,6 +306,7 @@ script:
 [npc zah_cat]
 name = Ibid
 sprite = char.cat
+face = face.folk.cat.2
 script:
   if q.zah_cat == 100
     * Ibid has been brought a cushion, a saucer and a small brass plate reading SUB-KEEPER OF RETURNS. She is asleep on the bare shelf beside all three.
@@ -316,6 +333,7 @@ script:
 [npc zah_mirza]
 name = Mirza, cistern-keeper
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if q.zah_requisition == 20
     zah_mirza: Approved? APPROVED? (He reads the seal. He turns it to the light. He bites it.) Eleven years. My wife said I would die with that form in my hand. I said I would be buried with it, so as to resubmit.
@@ -361,6 +379,7 @@ script:
 [npc zah_clerk_seals]
 name = Clerk of Window One
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
 script:
   if q.zah_forms == 10
     zah_clerk_seals: Form Nine-B. Small Pensions, Widows of Servants of the Pen. (He reads it. He reads the back. He holds it to the window.) In order. First seal.
@@ -383,6 +402,7 @@ script:
 [npc zah_clerk_req]
 name = Clerk of Window Two
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.4
 script:
   if q.zah_requisition == 10
     zah_clerk_req: A requisition. Valve-wheel, bronze, one. Submitted... dear me. This is one of ours. It is pending.
@@ -442,6 +462,7 @@ script:
 [npc zah_auditor]
 name = Auditor Golnar
 sprite = char.noble_f
+face = face.folk.noble_f.4
 script:
   if q.zah_hand == 10
     zah_auditor: You wish to know whether I have found irregularities in the Register of Clemency. That is a question a guilty person sends a friend to ask. Sit down. He has a good friend.
@@ -475,6 +496,7 @@ script:
 [npc zah_queuer]
 name = Man with number 406
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   if library_burned
     zah_queuer: They closed the windows for a day of mourning. Then reopened them an hour later to issue permits for the mourning. I am four hundred and six for a permit.
@@ -484,6 +506,7 @@ script:
 [npc zah_queuer2]
 name = Shirazi the caravan-factor
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if q.tmr_wells == 100 and tmr_wells_truth
     zah_queuer2: You've heard about Tamar? Spring failing, and the Warden stood up and SAID so. And instead of everybody running, they dug. With the lizard-folk reading the ground for them. I've routed my caravans through there twice since. One likes to trade with people who tell you the level.
@@ -497,6 +520,7 @@ script:
 [npc zah_fines_clerk]
 name = Clerk of Overdue Accounts
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.2
 script:
   if q.tmr_overdue == 10 and has tmr_overdue_book
     zah_fines_clerk: A return? Here? People do not return things here. They send a cousin. Give it to me.
@@ -526,6 +550,7 @@ script:
 [npc zah_innkeeper]
 name = Homa of the Folded Page
 sprite = char.innkeeper
+face = face.folk.innkeeper.5
 script:
   if library_burned
     zah_innkeeper: The rooms are full of scribes come from every town to help recopy. They pay in promises. I've a drawer of promises. Yours I'll take in coin: fifteen.
@@ -550,6 +575,7 @@ script:
 [npc zah_merchant_guest]
 name = Master Aldous of Brindleford
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   if library_burned
     zah_merchant_guest: I came to sell wool. I've stayed to carry bricks. Don't ask me why; they're not my bricks. A man sees a thing like that and his hands want something to do.
@@ -560,6 +586,7 @@ script:
 [npc zah_old_fighter]
 name = Rustam One-Ear
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.zah_arena == 100 and !zah_arena_thrown
     zah_old_fighter: You beat him. Clean. I fought him nineteen times and lost nineteen and I'd have given the other ear to see his face. They say he laughed. He would. Forty years waiting for someone to let him put it down.
@@ -571,6 +598,7 @@ script:
 [npc zah_storekeeper]
 name = Daoud
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if library_burned
     zah_storekeeper: Burn-balm's at cost. Don't thank me. I can't sell it at a profit and look at myself.
@@ -581,6 +609,7 @@ script:
 [npc zah_smith]
 name = Tahmasp
 sprite = char.smith
+face = face.folk.smith.1
 script:
   zah_smith: Qasrethi steel. Folded, quenched in oil, and inscribed along the fuller with its own certificate of temper. If it breaks, you may sue the blade.
   shop zah_weapons
@@ -588,6 +617,7 @@ script:
 [npc zah_armourer]
 name = Golshan
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.5
 script:
   if party corwin
     zah_armourer: That mail. No, don't tell me. Caldermark ring, three repairs in different hands, rust under the oil. It's kept you alive out of spite. I've nothing here it would thank me for replacing. I'll show you anyway.
@@ -598,6 +628,7 @@ script:
 [npc zah_scrivener]
 name = Master Anvari
 sprite = char.mage
+face = face.folk.mage.0
 script:
   if library_burned
     zah_scrivener: Paper at cost, ink at cost, pens free to any copyist with soot on them. I shall be ruined by spring, and I have never been so busy or so little sorry.
@@ -611,6 +642,7 @@ script:
 [npc zah_apprentice]
 name = Pouya, apprentice
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   if library_saved
     zah_apprentice: Master let me take every ward in the shop to the fire. Ember-wards, forty of them, hung on the doors like washing. They all cracked. He says that's what they're for. He only cried a bit.
@@ -622,6 +654,7 @@ script:
 [npc zah_arena_master]
 name = Arena Master Bahador
 sprite = char.knight
+face = face.folk.knight.1
 script:
   if q.zah_arena == 0
     zah_arena_master: The Arena of the Ledger. Nobody dies here; it spoils the books. You fight until one side cannot, the bone-setter sees to the rest, and the clerk writes it down. Five rungs on the ladder. Then Khalid.
@@ -730,6 +763,7 @@ script:
 [npc zah_khalid]
 name = Khalid the Unblotted
 sprite = char.knight
+face = face.folk.knight.2
 script:
   if q.zah_arena == 100 and zah_arena_thrown
     zah_khalid: You again. I've nothing to say to you that the ledger hasn't. Forty-one years. I'll be here.
@@ -746,6 +780,7 @@ script:
 [npc zah_spectator]
 name = Mitra, a regular
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   if q.zah_arena == 100 and !zah_arena_thrown
     zah_spectator: I had a standing bet with my late husband that Khalid would never lose. He's won it, the old goat, and he isn't even here to collect. I put the stake on his grave. Seemed only fair.
@@ -755,6 +790,7 @@ script:
 [npc zah_arena_healer]
 name = Bone-setter Zari
 sprite = char.priest
+face = face.folk.priest.4
 script:
   zah_arena_healer: Sit. Follow my finger. How many clerks? Good. You'll live; I haven't lost one yet, and the Master would dock me.
   heal
@@ -765,6 +801,7 @@ script:
 [npc zah_priest]
 name = Mother Parvaneh
 sprite = char.priest
+face = face.folk.priest.7
 script:
   if library_burned
     zah_priest: Aumra is the First Hand: she named things, and so they were. I have been asked all week whether a thing un-named is un-made. I say: go and name it, then. Loudly. Start with what you lost.
@@ -777,6 +814,7 @@ script:
 [npc zah_cured]
 name = A calm man
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if q.mq04 >= 80
     zah_cured: There was smoke. People ran about. I watched from the step. I felt that I ought to mind. I waited to mind. It was a nice day, apart from that.
@@ -791,6 +829,7 @@ script:
 [npc zah_mourner]
 name = Ziba
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.4
 script:
   if q.mq04 >= 80
     zah_mourner: He still doesn't know her name. But yesterday he stood a long time at her little bed, with his hand on the rail, and I didn't say anything. I'll not say he's coming back. I'll say he stood there.
@@ -803,6 +842,7 @@ script:
 [npc zah_shirin]
 name = Madam Shirin
 sprite = char.elder_f
+face = face.folk.elder_f.5
 script:
   if zah_shirin_read
     zah_shirin: No. I told you. I do not read the same page twice, and yours I could not read once. Go away and be a mystery somewhere it is not bad for business.
@@ -828,6 +868,7 @@ script:
 [npc zah_marjan]
 name = Marjan
 sprite = char.elder_f
+face = face.folk.elder_f.2
 script:
   if q.zah_forms == 0
     zah_marjan: You are strangers, so I can ask you. Everyone I know has already said no, and I should like a fresh no.
@@ -870,6 +911,7 @@ script:
 [npc zah_marjan_son]
 name = Sina
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   if q.zah_forms == 100
     zah_marjan_son: You did in a week what I couldn't in four months. I'd be ashamed, but I'm too relieved. I've stopped dreaming about queues.
@@ -883,6 +925,7 @@ script:
 [npc zah_poet]
 name = Omid the poet
 sprite = char.bard
+face = face.folk.bard.1
 script:
   if q.zah_verse == 0
     zah_poet: "City of scrolls, where even the sparrows are lettered..." You know it? Everyone knows it. My Ode. Seven verses. Children are made to learn it. I apologise to them individually.
@@ -945,6 +988,7 @@ script:
 [npc zah_poet_servant]
 name = Old Nasim
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if zah_verse_true
     zah_poet_servant: He came home and asked me who Laila was. Forty years I've kept this house and I could not tell him. But I went to the linen press, and there are two of everything. I showed him. We stood there like fools, the pair of us, looking at pillowcases.
@@ -964,6 +1008,7 @@ script:
 [npc zah_underscribe]
 name = Kourosh, under-scribe
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if q.zah_hand == 0 and q.mq04 >= 30
     zah_underscribe: (he does not look up from his copying; his lips barely move) You are foreigners. You carry another crown's seal. You are outside the count. I must tell someone who is outside the count or I shall be sick on the carpet.
@@ -1015,6 +1060,7 @@ script:
 [npc zah_laleh]
 name = Laleh
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if qas_cistern_fixed and library_saved
     zah_laleh: Forty years married to a man with one subject. A valve-wheel. I have heard about that wheel at breakfast. I have heard about it in his sleep. And then it saved the Library, and now I shall have to hear about it for forty more, and this time he'll be RIGHT.

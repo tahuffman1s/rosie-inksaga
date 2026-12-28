@@ -101,6 +101,7 @@ script:
 [npc vrs_tobin]
 name = Tobin Reed
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   if !vrs_met_tobin
     set vrs_met_tobin
@@ -166,6 +167,7 @@ stage 30 = The Moot Oak put out a single leaf, veined with the names of Hollowme
 [npc vrs_grey_soldier]
 name = A man in half a uniform
 sprite = char.guard
+face = face.folk.guard.3
 script:
   if q.vrs_roll_q == 10 and !vrs_roll_1
     vrs_grey_soldier: The clerk sent you. For the Roll. I've told her: I'd give a name if I had one about me. I was grey for a year, I think, walking a wall. Then somebody finished the job, and I woke up here all in one piece, which is more than I was.
@@ -331,6 +333,7 @@ script:
 [npc vrs_lis]
 name = Lis
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   vrs_lis: I trim the wicks. Osric does the high ones. I've been here longer than him, longer than anybody except the pale people, so really it's my town and I let him run it.
   choice

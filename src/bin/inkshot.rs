@@ -7,7 +7,9 @@
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
+//! wait MS                 let the time go on, a look at a time
 //! shot FILE.pgm           write the picture
+//! dots FILE.pgm           write it as the panel shows it, in dots
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -77,14 +79,32 @@ fn main() {
                 }
             }
             Some("say") => println!("[{}] {} @ {} {:?}", g.mode_name(), g.showing(), g.map_id(), g.pos()),
-            Some("shot") => {
-                g.paint();
+            Some("wait") => {
+                let mut beat = g.now_ms;
+                for _ in 0..n(1) / 16 {
+                    g.now_ms += 16;
+                    if g.wants_tick() && g.now_ms >= beat {
+                        beat = g.now_ms + g.beat_ms();
+                        g.input(Input::Tick);
+                        g.paint();
+                    }
+                    g.animate();
+                }
+            }
+            Some(kind @ ("shot" | "dots")) => {
                 let mut out = format!("P5\n{} {}\n255\n", inksaga::game::W, inksaga::game::H).into_bytes();
-                out.extend(g.frame());
+                let mut f = g.frame();
+                if kind == "dots" {
+                    let all = rosie_app::rosie_platform::Rect::new(0, 0, inksaga::game::W as u32, inksaga::game::H as u32);
+                    inksaga::panel::copy_part(&mut f, &g.frame(), inksaga::game::W as usize, all, true);
+                }
+                out.extend(f);
                 std::fs::write(w[1], out).unwrap();
             }
             Some(c) => eprintln!("unknown command {c}"),
         }
-        g.paint();
+        if !matches!(w[0], "wait" | "shot" | "dots") {
+            g.paint();
+        }
     }
 }

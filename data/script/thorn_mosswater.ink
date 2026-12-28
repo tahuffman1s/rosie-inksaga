@@ -90,6 +90,7 @@ stage 20 = The bear is dealt with. Tell Kestrel, by the bridge in Mosswater.
 [npc msw_dunstan]
 name = Dunstan Pike
 sprite = char.farmer
+face = face.folk.farmer.1
 script:
   if plume_leaf
     msw_dunstan: Sylvar at market again. Eleven of them Thursday. I counted, same as I count the geese. One of them asked my name and wrote it on a leaf, in case. I'd call that neighbourly, in a worrying sort of way.
@@ -109,6 +110,7 @@ script:
 [npc msw_thessaly]
 name = Thessaly
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.2
 script:
   if plume_leaf
     msw_thessaly: I have been home. I climbed the stair and my sister knew me, the second time. I came back down. Somebody should keep the stall, and I find I have grown used to a horizon.
@@ -131,6 +133,7 @@ script:
 [npc msw_orla]
 name = Orla Fenn
 sprite = char.merchant
+face = face.folk.merchant.7
 script:
   if plume_leaf
     msw_orla: Bowstaves, leaf-lacquer, moth-silk, as of Thursday. And do you know, I didn't haggle? First time in my life. Paid what she asked and said thank you. I must be sickening for something.
@@ -143,6 +146,7 @@ script:
 [npc msw_jory]
 name = Jory
 sprite = char.villager_m
+face = face.folk.villager_m.2
 script:
   if thw_path_open
     msw_jory: Still loaded. Still here. The horse has got used to the view. I think he'd take it badly now if we went anywhere.
@@ -155,6 +159,7 @@ script:
 [npc msw_tansy]
 name = Tansy
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   if q.msw_drawing == 100
     if msw_tansy_truth
@@ -201,6 +206,7 @@ script:
 [npc msw_nell]
 name = Nell Sedge
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if q.msw_ferry == 100
     if msw_ferry_opened
@@ -249,6 +255,7 @@ script:
 [npc msw_ambrose]
 name = Old Ambrose
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   if plume_leaf
     msw_ambrose: The gilded vein on the statue's leaf. Go and look. It's been dull as a spoon since before I was born, and this morning it's bright. I didn't polish it. I'm eighty-one; I don't polish.
@@ -273,6 +280,7 @@ script:
 [npc msw_dog]
 name = A Brown Dog
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * The dog is lying with its chin on its paws at the edge of a patch of white ground, the size and shape of a cottage. It looks up when you come near, thumps its tail twice, and looks back at the white.
   if party corwin
@@ -288,6 +296,7 @@ script:
 [npc msw_wick]
 name = Wick
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   msw_wick: Whose dog is that?
   msw_wick: I've lived next door to that bit of ground all my life. Never been anything on it. Chalk, I suppose. But I've got a spare key on my nail by the door that doesn't fit my door, and I keep cutting two slices of pie on a Sunday and carrying one out here.
@@ -301,6 +310,7 @@ script:
 [npc msw_twill]
 name = Gammer Twill
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.msw_bear == 100
     if msw_bear_fed
@@ -316,12 +326,14 @@ script:
 [npc msw_chicken]
 name = A Hen
 sprite = char.chicken
+face = face.folk.chicken.0
 script:
   * The hen regards you with one eye, then the other, and finds no improvement.
 
 [npc msw_kestrel]
 name = Kestrel
 sprite = char.knight
+face = face.folk.knight.7
 script:
   if q.msw_bear == 100
     msw_kestrel: Bear's gone, hives are standing, Gammer Twill has stopped shouting at me in particular. I'd call that a job. The Lodge at Ilvanwy keeps a better board than I do, if you get up there.
@@ -358,6 +370,7 @@ script:
 [npc msw_bear]
 name = A Very Large Bear
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * A bear the size of a hay-cart is sitting among the wreck of a hive with a skep on its head like a hat. It is humming. It looks at you with an expression of mild, total surprise, as if you, the hive and the morning had all just been invented.
   if party saffi
@@ -384,6 +397,7 @@ script:
 [npc msw_odo]
 name = Odo
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   msw_odo: Shh. I'm fishing. There's a pike in this pond called the Duke and he's a hundred years old and he's never been caught.
   if party brakka
@@ -401,6 +415,7 @@ script:
 [npc msw_hale_wife]
 name = Sib Hale
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if jars_smashed
     msw_hale_wife: I heard it. All the way down here, on the wind, the evening you were in the wood. Like geese, but it was people. My Hale put down his cup and said "that's the Glade, that's proper mourning, I've not heard that in a year". And then he cried himself, the great lump, and couldn't say why.
@@ -417,6 +432,7 @@ script:
 [npc msw_innkeeper]
 name = Marigold Fenn
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   if plume_leaf
     msw_innkeeper: Sylvar in the taproom last night. Three of them, drinking my worst cider with every sign of scholarship. One asked could she write my name on her arm, as I'd been kind. I said I charge extra for that. I didn't. I cried in the pantry.
@@ -439,6 +455,7 @@ script:
 [npc msw_bard]
 name = Lark Pennywhistle
 sprite = char.bard
+face = face.folk.bard.2
 script:
   msw_bard: Do you know "The Nine Oaks"? Everyone knows "The Nine Oaks". It's the song the Sylvar taught us; we sing it at every wedding from here to Brindleford.
   msw_bard: "One for the root and two for the rain, three for the road that comes home again..." And so on up to nine. Only I got to eight last night, with the whole room singing, and there wasn't a ninth.
@@ -452,6 +469,7 @@ script:
 [npc msw_woodcutter]
 name = Hale
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   if thw_path_open
     msw_woodcutter: I took the axe up as far as the first stone. A Sylvar girl came out of nowhere and marked me three trees. "These have agreed," she says. Agreed! I've been felling thirty years and never once asked.
@@ -465,6 +483,7 @@ script:
 [npc msw_bryn]
 name = Bryn Alder
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if has thw_jar_debt and q.msw_debt < 100
     if q.msw_debt == 0
@@ -512,6 +531,7 @@ script:
 [npc msw_marsh]
 name = Widow Marsh
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if q.msw_debt == 100
     if msw_debt_sold
@@ -548,12 +568,14 @@ script:
 [npc msw_cat]
 name = Bishop
 sprite = char.cat
+face = face.folk.cat.2
 script:
   * The cat looks at you, then at your boots, then away, having formed a broad view.
 
 [npc msw_hob]
 name = Hob Sedge
 sprite = char.sailor
+face = face.folk.sailor.1
 script:
   if q.msw_ferry == 100
     if msw_ferry_opened
@@ -596,6 +618,7 @@ script:
 [npc msw_pim]
 name = Pim
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if q.msw_moths == 100
     if msw_moths_pim

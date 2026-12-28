@@ -124,6 +124,7 @@ script:
 [npc gld_proofreader]
 name = The Proofreader
 sprite = char.scholar
+face = face.folk.scholar.3
 script:
   if gld_proof_done
     * It does not look up. It is reading a galley of the world, slowly, with its hands behind its back, like a visitor in a gallery who has been told not to touch.

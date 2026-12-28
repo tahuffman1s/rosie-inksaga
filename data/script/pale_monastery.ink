@@ -17,6 +17,7 @@ script:
 [npc asm_porter]
 name = Brother Latch
 sprite = char.monk
+face = face.folk.monk.2
 script:
   if q.mq09 < 50
     asm_porter: You walked the Road. Then you may come in. That is the whole of our door policy; it is the Road that is strict, not I.
@@ -30,6 +31,7 @@ script:
 [npc asm_keymonk]
 name = Brother Hasp
 sprite = char.monk
+face = face.folk.monk.0
 script:
   if q.mq09 < 40
     asm_keymonk: This is the undercroft stair. It is shut. The Abbot's word. Speak to him first; I open for his word and no other, and lately I am glad of the excuse.
@@ -42,6 +44,7 @@ script:
 [npc asm_reader]
 name = Sister Lection
 sprite = char.monk
+face = face.folk.monk.5
 script:
   asm_reader: ... Hobb, called Young Hobb though he was eighty. Kept bees. Was stung on the day of his wedding and laughed. Read to the end.
   asm_reader: Forgive me. I am in the middle of a village. We read at the well so that the water hears. It is a superstition. Most of what holds the world up is.
@@ -51,6 +54,7 @@ script:
 [npc asm_oldmonk]
 name = Brother Vigil
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   asm_oldmonk: These are the read. You see the blank stones. Visitors think they are unfinished. No. Those are the ones whose names were struck after we buried them. We leave the stone. A stone with nothing on it still says: here.
   if knows_origin
@@ -63,6 +67,7 @@ script:
 [npc asm_cat]
 name = Requiem
 sprite = char.cat
+face = face.folk.cat.0
 script:
   * A grey cat, sitting with great composure at the edge of a square of white ground. It is watching something in the white. Its tail moves.
   if party mari
@@ -75,6 +80,7 @@ script:
 [npc asm_bellman]
 name = Brother Toller
 sprite = char.monk
+face = face.folk.monk.2
 script:
   if q.mq09 < 50
     asm_bellman: I ring the bell. One stroke for each that is read to the end. I have not rung in a fortnight.
@@ -86,6 +92,7 @@ script:
 [npc asm_mourner]
 name = A Woman from the South
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   asm_mourner: I walked here from Mosswater. Four months. I wanted them to read my husband.
   asm_mourner: They looked. He is not on the list of the dead. He is on the other one. The Sister said: then he is not dead, madam, he is elsewhere. I said: where? She said: underneath.
@@ -200,6 +207,7 @@ script:
 [npc asm_chanter]
 name = Sister Antiphon
 sprite = char.monk
+face = face.folk.monk.7
 script:
   asm_chanter: We recite in pairs. One reads the life; one says "it is heard". I am a hearer. My reader went down to the undercroft eleven days ago to reason with the physician.
   if q.mq09 >= 50
@@ -210,6 +218,7 @@ script:
 [npc asm_vigil]
 name = Brother Wake
 sprite = char.monk
+face = face.folk.monk.3
 script:
   asm_vigil: Morrow is the Reader. People think that means she judges. She does not judge. She reads. Carefully, once, to the end, without skipping. Do you know how rare that is? Most of us are never once read without being skimmed.
   if knows_origin
@@ -220,6 +229,7 @@ script:
 [npc asm_gloss]
 name = Brother Anselm Gloss
 sprite = char.scholar
+face = face.folk.scholar.3
 script:
   if q.pal_words == 0
     asm_gloss: Hm? Oh. A visitor. Mind the slips. No, the other slips. Those are verbs.
@@ -278,6 +288,7 @@ script:
 [npc asm_tamsin]
 name = Novice Tamsin
 sprite = char.child_f
+face = face.folk.child_f.1
 script:
   if q.asm_ahead == 0
     asm_tamsin: Are you the one who can't be read? Then I can tell you, because you can't be on any list and so you can't tell the list on me.
@@ -321,6 +332,7 @@ script:
 [npc asm_copyist]
 name = Brother Minim
 sprite = char.monk
+face = face.folk.monk.2
 script:
   asm_copyist: Ash-ink. Do you know how it is made? When a life has been read to the end we burn the reading-copy and grind the ash with gall. So every name on the true list is written in other people's finished stories.
   asm_copyist: The knife does not see it. The knife looks for a True Name, and ash has none; it has been read already. We thought that made the list safe. Then the physician came with a bottle of something that does not look for names at all. It only looks for dark.
@@ -339,6 +351,7 @@ script:
 [npc asm_suet]
 name = Brother Suet
 sprite = char.monk
+face = face.folk.monk.0
 script:
   asm_suet: Barley, barley, and on feast days, barley with a rumour of onion. The Order holds that the body should not distract from the reading. I hold that the Order has never had my dumplings, because I am not allowed to make them.
   if party brakka
@@ -351,6 +364,7 @@ script:
 [npc asm_eater]
 name = Brother Ember
 sprite = char.monk
+face = face.folk.monk.1
 script:
   asm_eater: I was one of the nine who came up. From below. I am told I went down to argue with him.
   asm_eater: I do not remember the argument. I remember it was pleasant. He had a way of agreeing with you until you had nothing left. I came up the stair feeling very light. It was an hour before I noticed I could not think of my mother's name.
@@ -360,6 +374,7 @@ script:
 [npc asm_pilgrim]
 name = Ysbel, a Pilgrim
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   asm_pilgrim: I came to be read early. I'm eighty-four and I thought: why wait, get it done while I can still correct them.
   asm_pilgrim: They won't. They say it has to be to the END. I said I've been at the end for six years, it's just very slow. The Sister said, "Then there is more to read than you think, madam." Cheek. I rather liked her.
@@ -367,6 +382,7 @@ script:
 [npc asm_guestmaster]
 name = Brother Hospes
 sprite = char.monk
+face = face.folk.monk.1
 script:
   asm_guestmaster: The guest-house. The beds are hard and the blankets are honest. We ask nothing. You may leave something in the box if you wish, but most who come here have already given the Order all they had: somebody to read.
   choice
@@ -381,6 +397,7 @@ script:
 [npc asm_hollow_brother]
 name = A Hollow Brother
 sprite = char.monk
+face = face.folk.monk.2
 script:
   * A monk sitting on the floor with his back to a shelf, hands open in his lap. He looks up at your light, pleasantly, as at a visitor whose name is on the tip of his tongue.
   "Hollow brother": Oh. Good evening. Have you come to be eased? He is further down. He has such a gentle way.

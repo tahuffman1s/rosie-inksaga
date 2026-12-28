@@ -3,6 +3,7 @@
 [npc lst_tibb]
 name = Quartermaster Tibb
 sprite = char.villager_m
+face = face.folk.villager_m.4
 script:
   if q.mq09 < 90
     lst_tibb: The Company's Fire. It's laid, not lit. Her Majesty says it's lit when the lamplighter comes back from the east with the job done, and not before.

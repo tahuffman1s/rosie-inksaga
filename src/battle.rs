@@ -111,7 +111,7 @@ pub struct Battle {
 }
 
 /// The orders the Editor strikes, in the order he strikes them.
-pub const STRIKES: [&str; 5] = ["Run", "Guard", "Satchel", "Strike", "Skills"];
+pub const STRIKES: [&str; 5] = ["Run", "Guard", "Items", "Attack", "Skills"];
 
 fn status_rounds(s: &str) -> i32 {
     match s {
@@ -128,18 +128,18 @@ fn status_word(s: &str) -> &'static str {
     match s {
         "poison" => "is poisoned",
         "sleep" => "falls asleep",
-        "silence" => "is struck dumb",
+        "silence" => "is silenced",
         "blind" => "is blinded",
         "stun" => "is stunned",
         "burn" => "is burning",
-        "regen" => "begins to mend",
-        "haste" => "quickens",
+        "regen" => "starts to regenerate",
+        "haste" => "speeds up",
         "slow" => "is slowed",
         "protect" => "is shielded from blows",
         "shell" => "is shielded from magic",
-        "doom" => "has three rounds left",
-        "taunt" => "draws every eye",
-        _ => "is changed",
+        "doom" => "is doomed: three rounds left",
+        "taunt" => "draws the enemy's attention",
+        _ => "is affected",
     }
 }
 
@@ -283,7 +283,7 @@ impl Battle {
         let good = matches!(status, "regen" | "haste" | "protect" | "shell" | "taunt");
         if !good {
             if t.immune.iter().any(|s| s == status) || t.resist.iter().any(|s| s == status) {
-                steps.push(Step { text: format!("{} shrugs it off.", t.name), who: Some(who), ..Default::default() });
+                steps.push(Step { text: format!("{} resists.", t.name), who: Some(who), ..Default::default() });
                 return;
             }
             let chance = if t.boss { chance / 2 } else { chance };
@@ -315,7 +315,7 @@ impl Battle {
         let hero = t.hero;
         steps.push(Step { text, who: Some(who), amount: Some(dmg), fx: fx.to_string() });
         if dead {
-            steps.push(Step { text: if hero { format!("{name} falls.") } else { format!("{name} is unwritten.") }, who: Some(who), fx: "fall".into(), ..Default::default() });
+            steps.push(Step { text: if hero { format!("{name} falls.") } else { format!("{name} is defeated.") }, who: Some(who), fx: "fall".into(), ..Default::default() });
         }
     }
 
@@ -355,11 +355,11 @@ impl Battle {
         let a = self.get(me).clone();
         let t = self.side(!me.0)[ti].clone();
         if a.has("blind") && self.rng.chance(50) {
-            steps.push(Step { text: format!("{} strikes at {} and misses.", a.name, t.name), who: Some((!me.0, ti)), fx: "miss".into(), ..Default::default() });
+            steps.push(Step { text: format!("{} attacks {} and misses.", a.name, t.name), who: Some((!me.0, ti)), fx: "miss".into(), ..Default::default() });
             return;
         }
         let (d, crit, note) = self.damage(&a, &t, 100, true, &a.element, 0);
-        let text = format!("{} {} {}.{}{}", a.name, if a.hero { "strikes" } else { "attacks" }, t.name, if crit { " A telling blow!" } else { "" }, note);
+        let text = format!("{} {} {}.{}{}", a.name, if a.hero { "hits" } else { "attacks" }, t.name, if crit { " Critical hit!" } else { "" }, note);
         self.hurt((!me.0, ti), d, steps, text, "slash");
         if let Some((st, ch)) = a.on_hit.clone() {
             self.apply_status((!me.0, ti), &st, ch, steps);
@@ -370,11 +370,11 @@ impl Battle {
         let a = self.get(me).clone();
         if !free {
             if a.has("silence") && sp.school != "tech" {
-                steps.push(Step { text: format!("{} is struck dumb and cannot scrive.", a.name), who: Some(me), ..Default::default() });
+                steps.push(Step { text: format!("{} is silenced and can't cast.", a.name), who: Some(me), ..Default::default() });
                 return;
             }
             if a.mp < sp.cost {
-                steps.push(Step { text: format!("{} has not the Ink for {}.", a.name, sp.name), who: Some(me), ..Default::default() });
+                steps.push(Step { text: format!("{} needs more Ink for {}.", a.name, sp.name), who: Some(me), ..Default::default() });
                 return;
             }
             self.get(me).mp -= sp.cost;
@@ -396,8 +396,8 @@ impl Battle {
             Target::Allies => (0..self.side(me.0).len()).filter(|&i| sp.kind == "revive" || self.side(me.0)[i].alive()).map(|i| (me.0, i)).collect(),
             Target::Slf => vec![me],
         };
-        let fair_word = if fair >= 85 { " An illuminated hand!" } else if fair >= 60 { " A fair hand." } else { "" };
-        let verb = if sp.school == "tech" || !a.hero { "uses" } else { "scrives" };
+        let fair_word = if fair >= 85 { " Perfect glyph!" } else if fair >= 60 { " Good glyph." } else { "" };
+        let verb = if sp.school == "tech" || !a.hero { "uses" } else { "casts" };
         steps.push(Step { text: format!("{} {verb} {}.{fair_word}", a.name, sp.name), who: Some(me), fx: sp.school.clone(), ..Default::default() });
         for who in targets {
             let t = self.get(who).clone();
@@ -418,7 +418,7 @@ impl Battle {
                         }
                         let (d, crit, note) = self.damage(&a, &t, power, sp.phys, &sp.school, fair);
                         total += d;
-                        let text = format!("{} takes {d}.{}{note}", t.name, if crit { " A telling blow!" } else { "" });
+                        let text = format!("{} takes {d}.{}{note}", t.name, if crit { " Critical hit!" } else { "" });
                         self.hurt(who, d, steps, text, &sp.school);
                         if !self.get(who).alive() {
                             break;
@@ -428,7 +428,7 @@ impl Battle {
                         let m = self.get(me);
                         let heal = (total / 2).min(m.max_hp() - m.hp);
                         m.hp += heal;
-                        steps.push(Step { text: format!("{} drinks {heal} of it.", a.name), who: Some(me), amount: Some(-heal), fx: "heal".into() });
+                        steps.push(Step { text: format!("{} drains {heal} health.", a.name), who: Some(me), amount: Some(-heal), fx: "heal".into() });
                     }
                     if let Some((st, ch)) = &sp.status {
                         self.apply_status(who, st, *ch, steps);
@@ -464,11 +464,11 @@ impl Battle {
                 "revive" => {
                     let tm = self.get(who);
                     if tm.hp > 0 {
-                        steps.push(Step { text: format!("{} has no need of it.", t.name), who: Some(who), ..Default::default() });
+                        steps.push(Step { text: format!("{} doesn't need it.", t.name), who: Some(who), ..Default::default() });
                     } else {
                         tm.hp = (tm.max_hp() * sp.power.clamp(1, 100) / 100).max(1);
                         tm.status.clear();
-                        steps.push(Step { text: format!("{} is called back.", t.name), who: Some(who), amount: Some(-self.get(who).hp), fx: "heal".into() });
+                        steps.push(Step { text: format!("{} is revived.", t.name), who: Some(who), amount: Some(-self.get(who).hp), fx: "heal".into() });
                     }
                 }
                 "status" => {
@@ -476,7 +476,7 @@ impl Battle {
                         let before = steps.len();
                         self.apply_status(who, st, *ch, steps);
                         if steps.len() == before && t.alive() {
-                            steps.push(Step { text: format!("It does not take on {}.", t.name), who: Some(who), fx: "miss".into(), ..Default::default() });
+                            steps.push(Step { text: format!("It has no effect on {}.", t.name), who: Some(who), fx: "miss".into(), ..Default::default() });
                         }
                     }
                 }
@@ -499,7 +499,7 @@ impl Battle {
                     let n = tm.status.len();
                     tm.status.retain(|(s, _)| matches!(s.as_str(), "regen" | "haste" | "protect" | "shell" | "taunt"));
                     tm.buffs.retain(|(_, p, _)| *p > 0);
-                    let text = if tm.status.len() < n { format!("{} is made clean.", t.name) } else { format!("{} had nothing to cure.", t.name) };
+                    let text = if tm.status.len() < n { format!("{} is cured.", t.name) } else { format!("{} had nothing to cure.", t.name) };
                     steps.push(Step { text, who: Some(who), fx: "heal".into(), ..Default::default() });
                 }
                 "steal" => {
@@ -512,10 +512,10 @@ impl Battle {
                             self.get(who).stolen = true;
                             let name = db.items.get(&it).map_or(it.clone(), |i| i.name.clone());
                             self.loot.push(it);
-                            steps.push(Step { text: format!("{} relieves {} of a {name}.", a.name, t.name), who: Some(who), ..Default::default() });
+                            steps.push(Step { text: format!("{} steals a {name} from {}.", a.name, t.name), who: Some(who), ..Default::default() });
                         }
-                        Some(_) if !stolen => steps.push(Step { text: format!("{} fumbles it.", a.name), who: Some(who), fx: "miss".into(), ..Default::default() }),
-                        _ => steps.push(Step { text: format!("{} has nothing worth the trouble.", t.name), who: Some(who), ..Default::default() }),
+                        Some(_) if !stolen => steps.push(Step { text: format!("{} fails to steal.", a.name), who: Some(who), fx: "miss".into(), ..Default::default() }),
+                        _ => steps.push(Step { text: format!("{} has nothing to steal.", t.name), who: Some(who), ..Default::default() }),
                     }
                 }
                 "flee" => {
@@ -523,7 +523,7 @@ impl Battle {
                         self.try_flee(steps, true);
                     } else {
                         self.get(me).fled = true;
-                        steps.push(Step { text: format!("{} scurries off.", a.name), who: Some(me), fx: "fall".into(), ..Default::default() });
+                        steps.push(Step { text: format!("{} runs away.", a.name), who: Some(me), fx: "fall".into(), ..Default::default() });
                     }
                 }
                 _ => {}
@@ -555,7 +555,7 @@ impl Battle {
 
     fn try_flee(&mut self, steps: &mut Vec<Step>, sure: bool) {
         if self.noflee {
-            steps.push(Step { text: "There is no running from this.".into(), ..Default::default() });
+            steps.push(Step { text: "You can't run from this fight.".into(), ..Default::default() });
             return;
         }
         let ours: i32 = self.heroes.iter().filter(|h| h.alive()).map(|h| h.stat(6)).max().unwrap_or(1);
@@ -563,9 +563,9 @@ impl Battle {
         let chance = (55 + (ours - theirs) * 2 + self.round * 10).clamp(25, 95);
         if sure || self.rng.below(100) < chance {
             self.outcome = Outcome::Fled;
-            steps.push(Step { text: "The company gets away.".into(), ..Default::default() });
+            steps.push(Step { text: "You got away.".into(), ..Default::default() });
         } else {
-            steps.push(Step { text: "They cannot get away!".into(), ..Default::default() });
+            steps.push(Step { text: "You couldn't get away!".into(), ..Default::default() });
         }
     }
 
@@ -654,7 +654,7 @@ impl Battle {
                 continue;
             }
             if f.has("sleep") {
-                steps.push(Step { text: format!("{} sleeps.", f.name), who: Some(me), ..Default::default() });
+                steps.push(Step { text: format!("{} is asleep.", f.name), who: Some(me), ..Default::default() });
                 continue;
             }
             if f.has("stun") {
@@ -673,7 +673,7 @@ impl Battle {
                     }
                 }
                 Action::Item { item, target } => self.use_item(db, me, &item, target, &mut steps),
-                Action::Guard => steps.push(Step { text: format!("{} stands guard.", f.name), who: Some(me), ..Default::default() }),
+                Action::Guard => steps.push(Step { text: format!("{} guards.", f.name), who: Some(me), ..Default::default() }),
                 Action::Flee => {}
                 Action::Rewrite => {
                     let wren = self.heroes.iter().position(|h| h.id == "wren");
@@ -694,7 +694,7 @@ impl Battle {
                             t.hp = (t.max_hp() * 30 / 100).max(1);
                             t.status.clear();
                             let name = t.name.clone();
-                            steps.push(Step { text: format!("{} will not let it end there. {name} is called back.", f.name), who: Some((true, w)), amount: Some(-self.heroes[w].hp), fx: "heal".into() });
+                            steps.push(Step { text: format!("{} steps in. {name} is revived.", f.name), who: Some((true, w)), amount: Some(-self.heroes[w].hp), fx: "heal".into() });
                         }
                         _ => {
                             // Standing with the lamplighter: a hand on the shoulder
@@ -708,9 +708,9 @@ impl Battle {
                                     let h = (t.max_hp() * 22 / 100).min(t.max_hp() - t.hp);
                                     t.hp += h;
                                     let lead = t.name.clone();
-                                    steps.push(Step { text: format!("{} stands with {lead}, and {lead} is steadier for it.", f.name), who: Some((true, w)), amount: Some(-h), fx: "heal".into() });
+                                    steps.push(Step { text: format!("{} stands with {lead}, and {lead} recovers a little.", f.name), who: Some((true, w)), amount: Some(-h), fx: "heal".into() });
                                 }
-                                None => steps.push(Step { text: format!("{} holds the page.", f.name), who: Some(me), ..Default::default() }),
+                                None => steps.push(Step { text: format!("{} waits.", f.name), who: Some(me), ..Default::default() }),
                             }
                         }
                     }
@@ -751,14 +751,14 @@ impl Battle {
                 let tm = self.get(who);
                 tm.hp = tm.max_hp();
                 tm.mp = tm.max_mp();
-                steps.push(Step { text: format!("{} is made whole.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                steps.push(Step { text: format!("{} is fully healed.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
             }
             "revive" => {
                 let tm = self.get(who);
                 if tm.hp == 0 {
                     tm.hp = (tm.max_hp() * num.clamp(1, 100) / 100).max(1);
                     tm.status.clear();
-                    steps.push(Step { text: format!("{} is called back.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                    steps.push(Step { text: format!("{} is revived.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
                 } else {
                     steps.push(Step { text: "Nothing happens.".into(), ..Default::default() });
                 }
@@ -770,7 +770,7 @@ impl Battle {
                 } else {
                     tm.status.retain(|(s, _)| s != arg);
                 }
-                steps.push(Step { text: format!("{} is made clean.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
+                steps.push(Step { text: format!("{} is cured.", t.name), who: Some(who), fx: "heal".into(), ..Default::default() });
             }
             "cast" => {
                 if let Some(sp) = db.spells.get(arg).cloned() {
@@ -786,7 +786,7 @@ impl Battle {
         if self.struck < STRIKES.len() && self.foes.iter().any(|f| f.id == "the_editor" && f.alive()) {
             let word = STRIKES[self.struck];
             self.struck += 1;
-            let text = if self.struck == STRIKES.len() { format!("The Editor strikes \"{word}\" from the page. One word is left on it: Rewrite.") } else { format!("The Editor draws a line through a word. \"{word}\" is struck from the page.") };
+            let text = if self.struck == STRIKES.len() { format!("The Editor removes \"{word}\". Only Rewrite is left.") } else { format!("The Editor removes the \"{word}\" command.") };
             steps.push(Step { text, fx: "blank".into(), ..Default::default() });
         }
         for hero in [true, false] {
@@ -810,7 +810,7 @@ impl Battle {
                     let h = pct(8).min(t.max_hp() - t.hp);
                     if h > 0 {
                         t.hp += h;
-                        steps.push(Step { text: format!("{} mends {h}.", f.name), who: Some(who), amount: Some(-h), fx: "heal".into() });
+                        steps.push(Step { text: format!("{} regains {h} health.", f.name), who: Some(who), amount: Some(-h), fx: "heal".into() });
                     }
                 }
                 let t = self.get(who);
@@ -828,7 +828,7 @@ impl Battle {
                 t.buffs.retain(|(_, _, n)| *n > 0);
                 if doomed && self.get(who).alive() {
                     let hp = self.get(who).hp;
-                    self.hurt(who, hp, steps, format!("{}'s name is struck.", f.name), "blank");
+                    self.hurt(who, hp, steps, format!("{} runs out of time.", f.name), "blank");
                 }
             }
         }

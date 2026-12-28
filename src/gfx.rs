@@ -104,7 +104,7 @@ impl Sprites {
     }
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Blit {
     pub mirror: bool,
     /// Black for white (the Verso).
@@ -113,6 +113,23 @@ pub struct Blit {
     pub pale: bool,
     /// Drawn as a black shape.
     pub shade: bool,
+}
+
+impl Blit {
+    /// A sprite's grey (0..=15) as it is drawn (0..=255).
+    pub fn grey(&self, p: u8) -> u8 {
+        let mut v = p * 17;
+        if self.shade {
+            v = 0;
+        }
+        if self.pale {
+            v = (136 + (v as u16 / 34) * 17).min(255) as u8;
+        }
+        if self.invert {
+            v = 255 - v;
+        }
+        v
+    }
 }
 
 /// Draw `s` with its top left at (x, y), each pixel `scale` dots square.
@@ -128,16 +145,7 @@ pub fn blit(c: &mut Canvas, s: &Sprite, x: i32, y: i32, scale: i32, f: Blit) {
             if p == CLEAR {
                 continue;
             }
-            let mut v = p * 17;
-            if f.shade {
-                v = 0;
-            }
-            if f.pale {
-                v = (136 + (v as u16 / 34) * 17).min(255) as u8;
-            }
-            if f.invert {
-                v = 255 - v;
-            }
+            let v = f.grey(p);
             let x0 = x + sx * scale;
             if x0 >= cw || x0 + scale <= 0 {
                 continue;
@@ -156,50 +164,194 @@ pub fn rect(x: i32, y: i32, w: i32, h: i32) -> Rect {
     Rect::new(x, y, w.max(0) as u32, h.max(0) as u32)
 }
 
-/// The window everything is said in: white, a black edge, a thin line inside it.
+/// Letters in black or white with nothing between: the picture is shown in dots, and the
+/// soft edges of letters would be dots too. Returns the height drawn.
+fn letters(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, r: Rect, align: Align, lines: Option<usize>) -> i32 {
+    // Accents and tails may reach out of the lines a little.
+    let area = rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 12).intersect(&rect(0, 0, c.width as i32, c.height as i32));
+    let w = c.width as usize;
+    let rows = || (area.y.max(0)..area.bottom()).map(move |y| y as usize * w + area.x as usize);
+    let was: Vec<u8> = rows().flat_map(|o| c.pixels[o..o + area.w as usize].to_vec()).collect();
+    let h = t.draw(c, s, style, r, align, lines) as i32;
+    let ink = style.color as i32;
+    let mut i = 0;
+    for o in rows() {
+        for p in &mut c.pixels[o..o + area.w as usize] {
+            let old = was[i];
+            i += 1;
+            if *p != old {
+                // Thin strokes are kept: a little less than half of a dot is a dot.
+                *p = if (*p as i32 - old as i32).abs() * 9 >= (ink - old as i32).abs() * 4 { style.color } else { old };
+            }
+        }
+    }
+    h
+}
+
+/// A frame of `t` dots around `r`, inside it.
+pub fn frame(c: &mut Canvas, r: Rect, t: i32, grey: u8) {
+    let (w, h) = (r.w as i32, r.h as i32);
+    c.fill_rect(rect(r.x, r.y, w, t), grey);
+    c.fill_rect(rect(r.x, r.y + h - t, w, t), grey);
+    c.fill_rect(rect(r.x, r.y, t, h), grey);
+    c.fill_rect(rect(r.x + w - t, r.y, t, h), grey);
+}
+
+/// Pixel art given as rows (`#` black, `o` white, `+` grey, anything else see-through),
+/// each pixel `s` dots, mirrored across or down.
+fn stamp(c: &mut Canvas, art: &[&str], x: i32, y: i32, s: i32, fx: bool, fy: bool) {
+    let h = art.len() as i32;
+    for (j, row) in art.iter().enumerate() {
+        let w = row.len() as i32;
+        for (i, ch) in row.bytes().enumerate() {
+            let v = match ch {
+                b'#' => 0,
+                b'o' => 255,
+                b'+' => 153,
+                _ => continue,
+            };
+            let (i, j) = (if fx { w - 1 - i as i32 } else { i as i32 }, if fy { h - 1 - j as i32 } else { j as i32 });
+            c.fill_rect(rect(x + i * s, y + j * s, s, s), v);
+        }
+    }
+}
+
+/// The corner of a page: a knot, with a tendril along each side.
+const CORNER: [&str; 13] = [
+    ".######......",
+    "#oooooo#.....",
+    "#o####o####..",
+    "#o#oo#o#ooo#.",
+    "#o#oo#o#o#o#.",
+    "#o####o#o##..",
+    "#ooooooo#....",
+    ".#o####o#....",
+    ".#o#ooo#.....",
+    ".#o#o##......",
+    ".#oo#........",
+    "..##.........",
+    ".............",
+];
+/// The same for small windows: a stud.
+const STUD: [&str; 7] = ["...#...", "..#o#..", ".#ooo#.", "#oo#oo#", ".#ooo#.", "..#o#..", "...#..."];
+/// The middle of a rule.
+const GEM: [&str; 9] = ["....#....", "...###...", "..##o##..", ".##ooo##.", "##oo+oo##", ".##ooo##.", "..##o##..", "...###...", "....#...."];
+const LEAF: [&str; 7] = [".......##...", "....###oo#..", "..##ooo+o#..", "##oo++++oo##", "..##ooo+o#..", "....###oo#..", ".......##..."];
+
+/// The window everything is said in: a heavy edge, a thin line inside it, a knot in each
+/// corner and a shadow under it.
 pub fn window(c: &mut Canvas, r: Rect) {
+    let (w, h) = (r.w as i32, r.h as i32);
     c.fill_rect(r, 0);
-    c.fill_rect(rect(r.x + 3, r.y + 3, r.w as i32 - 6, r.h as i32 - 6), 255);
-    let (x, y, w, h) = (r.x + 6, r.y + 6, r.w as i32 - 12, r.h as i32 - 12);
-    c.fill_rect(rect(x, y, w, 1), 0);
-    c.fill_rect(rect(x, y + h - 1, w, 1), 0);
-    c.fill_rect(rect(x, y, 1, h), 0);
-    c.fill_rect(rect(x + w - 1, y, 1, h), 0);
+    c.fill_rect(rect(r.x + 3, r.y + 3, w - 6, h - 6), 255);
+    if h < 100 {
+        frame(c, rect(r.x + 6, r.y + 6, w - 12, h - 12), 1, 0);
+        for (x, y) in [(r.x, r.y), (r.x + w - 14, r.y), (r.x, r.y + h - 14), (r.x + w - 14, r.y + h - 14)] {
+            stamp(c, &STUD, x, y, 2, false, false);
+        }
+        return;
+    }
+    frame(c, rect(r.x + 7, r.y + 7, w - 14, h - 14), 2, 0);
+    corners(c, r, 2);
 }
 
-/// A button: a window with a word in the middle; black on white, or the reverse when `on`.
-pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, label: &str, on: bool, dim: bool) {
-    c.fill_rect(r, 0);
-    let inner = rect(r.x + 2, r.y + 2, r.w as i32 - 4, r.h as i32 - 4);
-    c.fill_rect(inner, if on { 0 } else { 255 });
-    let ink = if on { 255 } else if dim { 153 } else { 0 };
-    let style = UI_B.color(ink);
-    let (_, h) = t.measure(label, &style, Some(r.w), Some(1));
-    t.draw(c, label, &style, rect(r.x, r.y + (r.h as i32 - h as i32) / 2, r.w as i32, h as i32 + 4), Align::Center, Some(1));
+/// A knot in each corner of `r`.
+pub fn corners(c: &mut Canvas, r: Rect, s: i32) {
+    let (w, h, k) = (r.w as i32, r.h as i32, 13 * s);
+    for (fx, fy) in [(false, false), (true, false), (false, true), (true, true)] {
+        let (x, y) = (if fx { r.x + w - k } else { r.x }, if fy { r.y + h - k } else { r.y });
+        // The edge gives way to the knot.
+        stamp(c, &CORNER, x, y, s, fx, fy);
+    }
 }
 
-/// A bar that is `num` of `den` full.
+/// A rule across the page: two lines that taper, leaves, and a stone in the middle.
+pub fn rule(c: &mut Canvas, x: i32, y: i32, w: i32) {
+    let mid = x + w / 2;
+    c.fill_rect(rect(x + 16, y - 1, w - 32, 3), 0);
+    c.fill_rect(rect(x + 48, y - 5, w - 96, 1), 0);
+    c.fill_rect(rect(x + 48, y + 5, w - 96, 1), 0);
+    c.fill_rect(rect(mid - 48, y - 9, 96, 19), 255);
+    stamp(c, &LEAF, mid - 44, y - 7, 2, true, false);
+    stamp(c, &LEAF, mid + 20, y - 7, 2, false, false);
+    stamp(c, &GEM, mid - 13, y - 13, 3, false, false);
+    stamp(c, &STUD, x + 6, y - 7, 2, false, false);
+    stamp(c, &STUD, x + w - 20, y - 7, 2, false, false);
+}
+
+/// A box with its corners cut, as rows and buttons have: `lift` dots of shadow under it.
+pub fn plate(c: &mut Canvas, r: Rect, fill: u8, lift: i32) {
+    let (w, h) = (r.w as i32, r.h as i32 - lift);
+    for k in 0..lift {
+        c.fill_rect(rect(r.x + 4 + k, r.y + h + k, w - 6, 1), 0);
+        c.fill_rect(rect(r.x + w - 2 + k.min(1), r.y + 6 + k, 1, h - 6), 0);
+    }
+    c.fill_rect(rect(r.x + 6, r.y, w - 12, h), 0);
+    c.fill_rect(rect(r.x + 3, r.y + 3, w - 6, h - 6), 0);
+    c.fill_rect(rect(r.x, r.y + 6, w, h - 12), 0);
+    c.fill_rect(rect(r.x + 6, r.y + 2, w - 12, h - 4), fill);
+    c.fill_rect(rect(r.x + 5, r.y + 5, w - 10, h - 10), fill);
+    c.fill_rect(rect(r.x + 2, r.y + 6, w - 4, h - 12), fill);
+}
+
+/// A button: a raised plate with a word on it, and a picture before the word; black when
+/// `on`, and only an outline of dots when it cannot be pressed.
+pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, label: &str, on: bool, dim: bool) {
+    let lift = if on || dim { 0 } else { 4 };
+    plate(c, r, if on { 0 } else { 255 }, lift);
+    let h = r.h as i32 - lift;
+    if on {
+        frame(c, rect(r.x + 7, r.y + 7, r.w as i32 - 14, h - 14), 1, 255);
+    }
+    let style = if dim { UI.color(0) } else { UI_B.color(if on { 255 } else { 0 }) };
+    let (tw, th) = t.measure(label, &style, Some(r.w), Some(1));
+    let iw = if icon.is_some() { 40 } else { 0 };
+    let x = r.x + (r.w as i32 - tw as i32 - iw) / 2;
+    if let Some(i) = icon {
+        blit(c, i, x, r.y + (h - 32) / 2, 2, Blit::default());
+    }
+    letters(c, t, label, &style, rect(x + iw, r.y + (h - th as i32) / 2, tw as i32 + 8, th as i32 + 4), Align::Left, Some(1));
+    if dim {
+        // Worn away: every other dot.
+        for y in r.y..r.bottom() {
+            for x in r.x..r.right() {
+                if (x + y) % 2 == 0 {
+                    c.fill_rect(rect(x, y, 1, 1), 255);
+                }
+            }
+        }
+    }
+}
+
+/// A bar that is `num` of `den` full, with a notch at every quarter.
 pub fn bar(c: &mut Canvas, r: Rect, num: i32, den: i32, grey: u8) {
-    c.fill_rect(r, 0);
-    c.fill_rect(rect(r.x + 1, r.y + 1, r.w as i32 - 2, r.h as i32 - 2), 255);
-    let w = ((r.w as i32 - 4) as i64 * num.max(0) as i64 / den.max(1) as i64) as i32;
-    c.fill_rect(rect(r.x + 2, r.y + 2, w.min(r.w as i32 - 4), r.h as i32 - 4), grey);
+    let (w, h) = (r.w as i32, r.h as i32);
+    c.fill_rect(rect(r.x + 2, r.y, w - 4, h), 0);
+    c.fill_rect(rect(r.x, r.y + 2, w, h - 4), 0);
+    c.fill_rect(rect(r.x + 2, r.y + 2, w - 4, h - 4), 255);
+    let full = ((w - 6) as i64 * num.max(0) as i64 / den.max(1) as i64) as i32;
+    let full = if num > 0 { full.clamp(2, w - 6) } else { 0 };
+    c.fill_rect(rect(r.x + 3, r.y + 3, full, h - 6), grey);
+    for q in 1..4 {
+        let x = r.x + w * q / 4;
+        c.fill_rect(rect(x, r.y + 2, 1, h - 4), if x < r.x + 3 + full { 255 } else { 0 });
+    }
 }
 
 pub fn text(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, x: i32, y: i32, w: i32) -> i32 {
-    t.draw(c, s, style, rect(x, y, w, 2000), Align::Left, None) as i32
+    letters(c, t, s, style, rect(x, y, w, 2000), Align::Left, None)
 }
 pub fn text_in(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, r: Rect, align: Align, lines: Option<usize>) -> i32 {
-    t.draw(c, s, style, r, align, lines) as i32
+    letters(c, t, s, style, r, align, lines)
 }
 
 /// What the story is told in.
-pub const STORY: TextStyle = TextStyle::new(Family::Serif, 13.0, 400, 1.32);
-pub const STORY_I: TextStyle = TextStyle::new(Family::Serif, 13.0, 400, 1.32).italic();
+pub const STORY: TextStyle = TextStyle::new(Family::Serif, 13.0, 500, 1.32);
+pub const STORY_I: TextStyle = TextStyle::new(Family::Serif, 13.0, 500, 1.32).italic();
 pub const NAME: TextStyle = TextStyle::new(Family::Serif, 12.5, 700, 1.2);
 pub const BIG: TextStyle = TextStyle::new(Family::Serif, 26.0, 700, 1.1);
 pub const HEAD: TextStyle = TextStyle::new(Family::Serif, 17.0, 600, 1.15);
 pub const UI: TextStyle = TextStyle::new(Family::Sans, 11.0, 500, 1.2);
 pub const UI_B: TextStyle = TextStyle::new(Family::Sans, 11.5, 700, 1.2);
-pub const SMALL: TextStyle = TextStyle::new(Family::Sans, 9.0, 500, 1.2);
+pub const SMALL: TextStyle = TextStyle::new(Family::Sans, 9.0, 600, 1.2);
 pub const NUM: TextStyle = TextStyle::new(Family::Sans, 10.0, 700, 1.1);

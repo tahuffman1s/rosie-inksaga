@@ -92,6 +92,7 @@ script:
 [npc cmp_wenna]
 name = Wenna
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if cmp_struck_name_done
     cmp_wenna: Isolde. Isolde Kerr. I say it over the stockpot. I can't keep her face yet, but I've the name, and a name's a handle; you can carry a good deal by it. Soup?
@@ -266,6 +267,7 @@ script:
 [npc cmp_bookseller]
 name = Yusuf the Unbound
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if q.cmp_notes == 10
     cmp_bookseller: Books? I have books the way a river has fish; I do not ask them their histories. Lot Nine, the palace sale. Hm. Yes. I had Lot Nine. Schoolbooks and histories, all scribbled in. "Defaced". I sold most on, to sailors, for ballast.
@@ -300,6 +302,7 @@ script:
 [npc cmp_pawnbroker]
 name = Three-Ball Ines
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   if q.cmp_houses == 20
     run cmp_houses_bell

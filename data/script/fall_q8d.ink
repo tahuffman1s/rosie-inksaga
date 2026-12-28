@@ -36,6 +36,7 @@ script:
 [npc vrs_seal]
 name = The Sealed Scribe
 sprite = char.ghost
+face = face.folk.ghost.6
 script:
   * A figure of pale writing stands in the gate, its hands folded, its face the smooth oval of a wax seal. It is not a person. It is a sentence somebody wrote in the shape of one, and the sentence is: NO.
   if has vrs_maris_letter and mari_joined and !ast_truth_known

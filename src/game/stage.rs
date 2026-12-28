@@ -1,0 +1,390 @@
+//! What moves in the picture. `Game::paint` draws everything that stands still and puts
+//! the rest on the stage as actors: people, water, grass, fires, faces, foes. After that
+//! [`Stage::act`] can be asked at any moment what the actors look like then: it draws
+//! again only those that changed, over the picture kept from beneath them. Frames are
+//! made from the one sprite each thing has (a breath, a step, a ripple), except the
+//! faces, which have drawn ones (`<face>.blink`, `<face>.talk`).
+
+use crate::gfx::{rect, Blit, Sprite, CLEAR};
+use rosie_app::rosie_platform::Rect;
+use rosie_app::rosie_ui::canvas::Canvas;
+use std::rc::Rc;
+
+/// How a sprite is bent for one frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pose {
+    Still,
+    /// Everything above this row is one pixel lower: a breath.
+    Breath(i32),
+    /// One foot is off the ground: the left (0) or the right.
+    Step(u8),
+    /// The whole tile moved sideways, what leaves on one side coming in on the other.
+    Roll(i32),
+    /// The upper part leans sideways, the foot stays.
+    Lean(i32),
+    /// The inner part mirrored: a flame.
+    Flame,
+    Mirror,
+}
+
+/// What an actor does with its time (all times in ms).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Act {
+    Still,
+    /// A person who stands (breathes), or walks from a place on the screen to theirs.
+    Person { phase: u64, from: (i32, i32), since: u64, takes: u64 },
+    /// `row` is the tile's row on the map: rows ripple against each other.
+    Water { row: i32 },
+    /// Grass, flowers, bushes, trees: the wind comes over the page in gusts.
+    Wind { at: (i32, i32), slow: bool },
+    Flame { phase: u64 },
+    Shimmer { phase: u64 },
+    /// A portrait: blinks, and speaks until then. Shaken when hurt at that moment.
+    Face { phase: u64, talks: u64, hurt: u64 },
+    /// A monster in battle: breathes; recoils when hurt at that moment.
+    Foe { phase: u64, hurt: u64 },
+    /// An effect that is seen for a moment.
+    Burst { since: u64 },
+}
+
+pub const HURT_MS: u64 = 420;
+pub const BURST_MS: u64 = 620;
+
+#[derive(Clone)]
+pub struct Actor {
+    pub spr: Rc<Sprite>,
+    /// A face with its eyes shut, and with its mouth open.
+    pub blink: Option<Rc<Sprite>>,
+    pub talk: Option<Rc<Sprite>>,
+    pub x: i32,
+    pub y: i32,
+    pub scale: i32,
+    pub how: Blit,
+    pub act: Act,
+    /// Nothing is drawn outside this.
+    pub within: Rect,
+}
+
+#[derive(Clone)]
+struct Drawn {
+    spr: Rc<Sprite>,
+    x: i32,
+    y: i32,
+    scale: i32,
+    how: Blit,
+    pose: Pose,
+    within: Rect,
+}
+
+impl PartialEq for Drawn {
+    fn eq(&self, o: &Drawn) -> bool {
+        Rc::ptr_eq(&self.spr, &o.spr) && (self.x, self.y, self.scale, self.pose, self.how) == (o.x, o.y, o.scale, o.pose, o.how)
+    }
+}
+
+impl Drawn {
+    /// Where it may have drawn: a lean reaches one pixel past the sprite.
+    fn area(&self) -> Rect {
+        let s = self.scale;
+        rect(self.x - s, self.y, (self.spr.w + 2) * s, self.spr.h * s).intersect(&self.within)
+    }
+}
+
+impl Actor {
+    fn at(&self, now: u64, awake: bool) -> Option<Drawn> {
+        let (mut x, mut y, mut pose, mut spr, mut how) = (self.x, self.y, Pose::Still, &self.spr, self.how);
+        let s = self.scale;
+        // Three quarters of the way down, the shoulders of a small figure.
+        let chest = self.spr.h * 11 / 16;
+        // A breath: out for most of it, in for a little.
+        let breath = |phase: u64, every: u64| awake && (now + phase) % every < every * 2 / 5;
+        let recoil = |hurt: u64, x: &mut i32| {
+            let t = now.saturating_sub(hurt);
+            let struck = hurt > 0 && t < HURT_MS;
+            if struck {
+                *x += if t / 90 % 2 == 0 { s * 2 } else { -s * 2 };
+            }
+            struck
+        };
+        match self.act {
+            Act::Still => {}
+            Act::Person { phase, from, since, takes } => {
+                let t = now.saturating_sub(since);
+                if t < takes {
+                    // Whole pixels of the sprite: it keeps to its own grid.
+                    let go = |a: i32, b: i32| b + ((a - b) as i64 * (takes - t) as i64 / takes as i64 / s as i64) as i32 * s;
+                    (x, y) = (go(from.0, x), go(from.1, y));
+                    let half = takes.clamp(120, 300);
+                    if t % half < half * 3 / 5 {
+                        pose = Pose::Step(((since / half + t / half + phase) % 2) as u8);
+                    }
+                } else if breath(phase, 1500) {
+                    pose = Pose::Breath(chest);
+                }
+            }
+            Act::Water { row } if awake => {
+                let k = [0, 1, 2, 1][((now / 700 + row as u64 * 2) % 4) as usize];
+                pose = Pose::Roll(if row % 2 == 0 { k } else { -k });
+            }
+            Act::Wind { at, slow } if awake => {
+                let every = if slow { 900 } else { 450 };
+                match (now / every + (60 - at.0 as u64 % 60) + at.1 as u64 / 2) % 7 {
+                    0 | 2 => pose = Pose::Lean(1),
+                    1 if !slow => pose = Pose::Lean(2),
+                    _ => {}
+                }
+            }
+            Act::Flame { phase } if awake => {
+                if (now + phase) / 280 % 2 == 1 {
+                    pose = Pose::Flame;
+                }
+            }
+            Act::Shimmer { phase } if awake => {
+                if (now + phase) / 500 % 2 == 1 {
+                    pose = Pose::Mirror;
+                }
+            }
+            Act::Water { .. } | Act::Wind { .. } | Act::Flame { .. } | Act::Shimmer { .. } => {}
+            Act::Face { phase, talks, hurt } => {
+                recoil(hurt, &mut x);
+                let every = 2900 + phase % 2300;
+                let t = (now + phase) % every;
+                // Now and then twice.
+                let shut = t < 230 || (phase % 3 == 0 && (430..640).contains(&t));
+                if awake && shut && self.blink.is_some() {
+                    spr = self.blink.as_ref().unwrap_or(spr);
+                } else if now < talks && (now / 170 * 7 + phase) % 5 < 3 && self.talk.is_some() {
+                    spr = self.talk.as_ref().unwrap_or(spr);
+                }
+                if breath(phase * 7, 2600) {
+                    pose = Pose::Breath(self.spr.h - 5);
+                }
+            }
+            Act::Foe { phase, hurt } => {
+                if recoil(hurt, &mut x) {
+                    how.shade = now.saturating_sub(hurt) < 110;
+                } else if breath(phase, 1300 + self.spr.h as u64 * 12) {
+                    pose = Pose::Breath(self.spr.h * 2 / 3);
+                }
+            }
+            Act::Burst { since } => {
+                let t = now.saturating_sub(since);
+                if t >= BURST_MS {
+                    return None;
+                }
+                if t / 150 % 2 == 1 {
+                    pose = Pose::Mirror;
+                }
+                y -= (t / 150) as i32 * s;
+            }
+        }
+        Some(Drawn { spr: spr.clone(), x, y, scale: s, how, pose, within: self.within })
+    }
+
+    /// Does it move from one moment to the next, and not only now and then?
+    fn quick(&self, now: u64) -> bool {
+        match self.act {
+            Act::Person { since, takes, .. } => now < since + takes,
+            Act::Face { hurt, .. } | Act::Foe { hurt, .. } => hurt > 0 && now < hurt + HURT_MS,
+            Act::Burst { since } => now < since + BURST_MS,
+            _ => false,
+        }
+    }
+}
+
+#[derive(Default)]
+pub struct Stage {
+    pub cast: Vec<Actor>,
+    drawn: Vec<Option<Drawn>>,
+    /// The picture without its actors.
+    under: Vec<u8>,
+    /// What lies over the actors (a message): they do not draw here.
+    pub lid: Option<Rect>,
+    /// Actors before this one belong to the view, and are put up again at a step.
+    pub in_view: usize,
+}
+
+impl Stage {
+    /// The picture is about to be painted anew.
+    pub fn clear(&mut self) {
+        self.cast.clear();
+        self.drawn.clear();
+        self.lid = None;
+        self.in_view = 0;
+    }
+
+    /// What stands still is painted: keep it, and bring the actors on.
+    pub fn open(&mut self, c: &mut Canvas, now: u64, awake: bool) {
+        self.under.clone_from(&c.pixels);
+        self.drawn.clear();
+        self.act(c, now, awake);
+    }
+
+    /// A part of what stands still was painted again (without its actors).
+    pub fn reopen(&mut self, c: &Canvas, r: Rect) {
+        copy(&mut self.under, &c.pixels, c.width as usize, r);
+        self.drawn.iter_mut().filter(|d| d.as_ref().is_some_and(|d| !d.area().intersect(&r).is_empty())).for_each(|d| *d = None);
+    }
+
+    pub fn quick(&self, now: u64) -> bool {
+        self.cast.iter().any(|a| a.quick(now))
+    }
+
+    /// The actors as they are at `now`. Was anything drawn?
+    pub fn act(&mut self, c: &mut Canvas, now: u64, awake: bool) -> bool {
+        if self.under.len() != c.pixels.len() {
+            return false;
+        }
+        let next: Vec<Option<Drawn>> = self.cast.iter().map(|a| a.at(now, awake)).collect();
+        let mut dirty: Vec<Rect> = Vec::new();
+        for i in 0..next.len().max(self.drawn.len()) {
+            let (old, new) = (self.drawn.get(i).and_then(|d| d.as_ref()), next.get(i).and_then(|d| d.as_ref()));
+            if old == new {
+                continue;
+            }
+            match (old, new) {
+                // One that moved a little is one place, not two.
+                (Some(a), Some(b)) if !a.area().intersect(&b.area()).is_empty() => dirty.push(a.area().union(&b.area())),
+                _ => dirty.extend(old.iter().chain(new.iter()).map(|d| d.area())),
+            }
+        }
+        dirty.retain(|r| !r.is_empty());
+        let w = c.width as usize;
+        for r in &dirty {
+            copy(&mut c.pixels, &self.under, w, *r);
+            for d in next.iter().flatten() {
+                let part = d.area().intersect(r);
+                if !part.is_empty() {
+                    draw(c, d, part);
+                }
+            }
+            if let Some(l) = self.lid {
+                copy(&mut c.pixels, &self.under, w, l.intersect(r));
+            }
+        }
+        self.drawn = next;
+        !dirty.is_empty()
+    }
+}
+
+/// Copy `r` of a whole picture `w` wide into another.
+fn copy(dst: &mut [u8], src: &[u8], w: usize, r: Rect) {
+    if r.is_empty() {
+        return;
+    }
+    for y in r.y as usize..r.bottom() as usize {
+        let (a, b) = (y * w + r.x as usize, y * w + r.right() as usize);
+        dst[a..b].copy_from_slice(&src[a..b]);
+    }
+}
+
+/// The part `part` (of the screen) of an actor.
+fn draw(c: &mut Canvas, d: &Drawn, part: Rect) {
+    let s = d.scale.max(1);
+    let (w, h) = (d.spr.w, d.spr.h);
+    let whole = !d.spr.px.contains(&CLEAR);
+    let from = |x: i32, y: i32| -> Option<(i32, i32)> {
+        let (mut sx, mut sy) = (x, y);
+        match d.pose {
+            Pose::Still => {}
+            Pose::Breath(row) if y <= row => {
+                sy = y - 1;
+                if sy < 0 {
+                    if !whole {
+                        return None;
+                    }
+                    sy = 0;
+                }
+            }
+            Pose::Step(k) if y >= h - 4 && (x * 2 < w) == (k == 0) => sy = y + 1,
+            Pose::Roll(k) => sx = (x - k).rem_euclid(w),
+            // The tile is all ground: its rows lean by turns. Else the crown leans.
+            Pose::Lean(k) if whole => sx = if (0..w).contains(&x) && y / 2 % 2 == 0 { (x - k).rem_euclid(w) } else { x },
+            Pose::Lean(k) if y * 8 < h * 5 => sx = x - k.min(1),
+            Pose::Flame if (w / 4..w - w / 4).contains(&x) && (h / 8..h * 7 / 8).contains(&y) => sx = w - 1 - x,
+            Pose::Mirror => sx = w - 1 - x,
+            _ => {}
+        }
+        if d.how.mirror {
+            sx = w - 1 - sx;
+        }
+        ((0..w).contains(&x) || !whole).then_some(())?;
+        ((0..w).contains(&sx) && (0..h).contains(&sy)).then_some((sx, sy))
+    };
+    let cw = c.width as usize;
+    let (x0, y0) = ((part.x - d.x).div_euclid(s), (part.y - d.y).div_euclid(s));
+    let (x1, y1) = ((part.right() - 1 - d.x).div_euclid(s), (part.bottom() - 1 - d.y).div_euclid(s));
+    for y in y0..=y1 {
+        for x in x0..=x1 {
+            let Some((sx, sy)) = from(x, y) else { continue };
+            let p = d.spr.px[(sy * w + sx) as usize];
+            if p == CLEAR {
+                continue;
+            }
+            let v = d.how.grey(p);
+            let dot = rect(d.x + x * s, d.y + y * s, s, s).intersect(&part);
+            for yy in dot.y..dot.bottom() {
+                let o = yy as usize * cw;
+                c.pixels[o + dot.x as usize..o + dot.right() as usize].fill(v);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dot() -> Rc<Sprite> {
+        let mut px = vec![CLEAR; 256];
+        px[..16].fill(0);
+        px[240..].fill(0);
+        Rc::new(Sprite { w: 16, h: 16, px })
+    }
+
+    fn walker(from: (i32, i32), since: u64) -> Actor {
+        Actor { spr: dot(), blink: None, talk: None, x: 60, y: 60, scale: 3, how: Blit::default(), act: Act::Person { phase: 0, from, since, takes: 200 }, within: rect(0, 0, 200, 200) }
+    }
+
+    #[test]
+    fn a_walker_leaves_nothing_behind() {
+        let mut c = Canvas::new(200, 200);
+        c.fill(238);
+        let clean = c.pixels.clone();
+        let mut st = Stage::default();
+        st.cast.push(walker((12, 60), 1000));
+        st.open(&mut c, 1000, true);
+        for t in 1000..1300 {
+            st.act(&mut c, t, true);
+        }
+        // Where it came from there is only the ground.
+        for y in 0..200usize {
+            assert!(c.pixels[y * 200..y * 200 + 55].iter().all(|v| *v == 238), "row {y}");
+        }
+        assert_ne!(c.pixels, clean);
+        st.cast.clear();
+        st.act(&mut c, 1300, true);
+        assert_eq!(c.pixels, clean);
+    }
+
+    #[test]
+    fn asleep_nothing_moves_and_awake_it_breathes() {
+        let mut c = Canvas::new(200, 200);
+        let mut st = Stage::default();
+        st.cast.push(walker((60, 60), 0));
+        st.open(&mut c, 5000, false);
+        assert!((5000..9000).step_by(50).all(|t| !st.act(&mut c, t, false)));
+        assert!((9000..12000).step_by(50).any(|t| st.act(&mut c, t, true)));
+    }
+
+    #[test]
+    fn a_message_lies_over_the_actors() {
+        let mut c = Canvas::new(200, 200);
+        c.fill(100);
+        let mut st = Stage::default();
+        st.cast.push(walker((60, 60), 0));
+        st.lid = Some(rect(0, 50, 200, 80));
+        st.open(&mut c, 5000, true);
+        assert!(c.pixels.iter().all(|v| *v == 100));
+    }
+}

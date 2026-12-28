@@ -3,6 +3,7 @@
 [npc vrs_ysolwe]
 name = Ysolwe
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.4
 script:
   if q.vrs_tobin_q == 10 and has vrs_upward_water
     vrs_ysolwe: Water from the well-keeper. He is a courteous man. He talks to the oak about a drought; I believe it enjoys him.
@@ -32,6 +33,7 @@ script:
 [npc vrs_anwen]
 name = Anwen Marlow
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   vrs_anwen: You're new through. From Highcalder? The Low Wards? I ask everyone. I ask the ones who can't answer, too; it does no harm.
   vrs_anwen: A little girl, seven. And an old woman who'll say there's nobody missing. And a black cat with one white foot that won't come to "puss".
@@ -57,6 +59,7 @@ script:
 [npc vrs_hrolda]
 name = Hrolda Clausewright
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.0
 script:
   vrs_hrolda: I was Keeper of Statute Forty-one of the Wall of Law: "On the right of way of goats upon the Underway, and the liability of their owners." Don't laugh. Eleven feuds were settled by it.
   vrs_hrolda: They erased the statute. I had sworn by it; it was stamped on every tag in my beard. So the tags went blank, and then the beard, and then the rest of me, in that order. I'd like it noted I went by due process.
@@ -70,6 +73,7 @@ script:
 [npc vrs_joss]
 name = Joss Pike
 sprite = char.sailor
+face = face.folk.sailor.3
 script:
   vrs_joss: Bosun of the Merry Blot, out of Port Sable. A fellow in black and white motley came aboard at Corsair's Rest and bet the captain he could make the bosun disappear. Captain says, "Done, he's a rotten bosun."
   vrs_joss: I'm told the captain paid up. Cheerful. Never knew what he'd lost; reckoned he'd been short a bosun for years.
@@ -83,6 +87,7 @@ script:
 [npc vrs_watchman]
 name = Lamp-watch Brand
 sprite = char.guard
+face = face.folk.guard.2
 script:
   vrs_watchman: West gate. Osric's standing order: nobody comes through that gate without being offered soup and a name. In that order. He says a person can do without a name for an hour but not without soup.
   if q.mq08 >= 100
@@ -91,6 +96,7 @@ script:
 [npc vrs_children]
 name = Children of Lamptown
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   "Girl": We're playing Recto. I'm a baker and everybody knows my name and when I come in they say "Morning, Hetty!"
@@ -101,6 +107,7 @@ script:
 [npc vrs_turnip_man]
 name = Garrow
 sprite = char.farmer
+face = face.folk.farmer.0
 script:
   vrs_turnip_man: You plant the turnip leaf-down and it grows up into the ground. Took me a year to work that out. First crop, I'd a field of roots waving about in the air like fools.
   vrs_turnip_man: They come out white as paper and taste of something you nearly remember. Osric says that's as good as a turnip ever gets on either side.
@@ -108,6 +115,7 @@ script:
 [npc vrs_bride]
 name = Maren
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   vrs_bride: I went on my wedding morning. Between the house and the church. I've the dress yet.
   vrs_bride: There's a pool by the south-east lamp where you can see up, if the light's right: the wells are windows from this side. I watched him stand at the church door a while, looking as though he'd forgotten his hat. Then he went home.
@@ -121,6 +129,7 @@ script:
 [npc vrs_piper]
 name = Verse-monger Hale
 sprite = char.bard
+face = face.folk.bard.2
 script:
   vrs_piper: You know what else comes through? Verses. Every song up there with a line gone missing, every rhyme that stops short: the rest of it is down here, blowing about the streets. I collect them.
   vrs_piper: Here's one you'll know the top of. "Five to write and one to mend, crown the hand that holds the pen."
@@ -133,6 +142,7 @@ script:
 [npc vrs_steward]
 name = Steward Penhallow
 sprite = char.noble_m
+face = face.folk.noble_m.0
 script:
   vrs_steward: I was in the middle of a sentence. To Her Highness, on the west stair. "Majesty, the council begs that you will ..." and then I was standing in a turnip field with my mouth open.
   vrs_steward: Thirty-four years in the royal household and I shall never know what the council begged. It is maddening. It was probably about drains.
@@ -157,6 +167,7 @@ script:
 [npc vrs_innkeeper]
 name = Bess Nethercote
 sprite = char.innkeeper
+face = face.folk.innkeeper.5
 script:
   vrs_innkeeper: The Second Draft. It's a joke about ale and a joke about us, and Osric laughed at it, so it stayed.
   choice
@@ -171,6 +182,7 @@ script:
 [npc vrs_idris]
 name = Idris of the Lower Stacks
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.2
 script:
   vrs_idris: I was under-librarian of the ninth floor at Zahirat. When the books went blank, the words went somewhere. I followed them. Not on purpose; I was holding one.
   vrs_idris: They are all here. Every blanked page, drifting about like leaves. I have re-shelved four thousand volumes in the Roll-house. The lamplighter says a town needs a library before it needs a wall.
@@ -182,6 +194,7 @@ script:
 [npc vrs_card_player]
 name = Lucky Odo
 sprite = char.thief
+face = face.folk.thief.3
 script:
   vrs_card_player: I bet a stranger in Port Sable that he couldn't name one thing in this world that lasts. He looked at me a while and said, "Not you."
   vrs_card_player: Lost the bet and won the argument. I'm still here. Put that on my stone, if they ever let me have one.
@@ -189,6 +202,7 @@ script:
 [npc vrs_weeper]
 name = A man by the hearth
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   * He is crying quietly into a mug, in an unhurried way, like a man doing a job he has been at for some time.
   vrs_weeper: Don't mind me. I don't know what it's for. I came through with it. Somebody up there has stopped grieving me and it had to go somewhere.
@@ -199,6 +213,7 @@ script:
 [npc vrs_finch]
 name = Marrow Finch
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   vrs_finch: Finch and Nobody. I had a partner. That's all I've got of him: I know the sign's got room for two names. So I've left his half as it is, and when he walks in, he can sign it.
   shop vrs_general
@@ -206,12 +221,14 @@ script:
 [npc vrs_store_cat]
 name = The shop cat
 sprite = char.cat
+face = face.folk.cat.3
 script:
   * A cat is asleep on the flour sacks. Cats come through oftener than people. Nobody is surprised. Nobody ever quite knew where cats were to begin with.
 
 [npc vrs_dunmore]
 name = Dunmore
 sprite = char.smith
+face = face.folk.smith.2
 script:
   vrs_dunmore: Armourer to the Greywatch garrison, as was. Steel takes an edge better on this side. Don't ask me why. Brakka Ironvow could tell you and you'd be there a week.
   if party brakka
@@ -222,6 +239,7 @@ script:
 [npc vrs_striker]
 name = Striker Wat
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   vrs_striker: I was grey for a year. Walked a wall at Greywatch and didn't know my boots from my hat. Then some clown with a feather finished me off, and I woke up here with my whole head back.
   vrs_striker: Funny, that. They think they're ending you. It's the half-way that's the hell. All the way through, and you're a man again. Don't tell them. Let them go on thinking they've won.
@@ -231,6 +249,7 @@ script:
 [npc vrs_sabel]
 name = Quire-clerk Sabel
 sprite = char.scholar
+face = face.folk.scholar.5
 script:
   if q.vrs_roll_q == 0
     vrs_sabel: Name? ... No, you've a look of not having come through the ordinary way. You're the lamplighter's. Then I don't need yours. He's had it on the Roll since the first day, with "not here yet, thank goodness" beside it.
@@ -274,6 +293,7 @@ stage 10 = Three of the erased are not yet on the Roll: a soldier at the Well-fo
 [npc vrs_roll_reader]
 name = Goodwife Thrup
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   vrs_roll_reader: I come in every day and read my line. "Thrup, Agnes, of Brindleford, came through 3rd of Reaping." Just to see it's still there.
   vrs_roll_reader: It always is. I'll stop coming when I believe it. Not yet.
@@ -283,6 +303,7 @@ script:
 [npc vrs_matron]
 name = Mother Quince
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   vrs_matron: New ones lodge here till they've found their feet. Some come through with everything: name, trade, opinions. Some come through like a washed slate. You don't ask. You put soup in front of them.
   vrs_matron: The little one by the hearth hasn't said a word in a month. The tall fellow in the corner says plenty, and none of it's his name.
@@ -290,6 +311,7 @@ script:
 [npc vrs_no_name_child]
 name = A small girl
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   if q.vrs_roll_q == 10 and !vrs_roll_2
     * She is perhaps five. She is drawing on the hearthstone with a burnt stick: a house, a tall figure, a small figure. She does not look up.
@@ -309,6 +331,7 @@ script:
 [npc vrs_ilk]
 name = A man in the corner
 sprite = char.redactor
+face = face.folk.redactor.2
 script:
   if q.vrs_roll_q == 10 and !vrs_roll_3
     vrs_ilk: The clerk wants a name. I have one. It's Ilk. You may not give it to her.
@@ -333,6 +356,7 @@ script:
 [npc vrs_flicker]
 name = Flicker
 sprite = char.murkin_b
+face = face.folk.murkin_b.2
 script:
   vrs_flicker: Flicker was a will-o'-wisp! Flicker was grey and floaty and went bob, bob, bob over the mere and led a tax-man into a bog. Best year of Flicker's life.
   vrs_flicker: Then Flicker went out, pff, and woke up here with legs again. Legs! All that walking. Flicker asks you: is it worth it?
@@ -357,6 +381,7 @@ stage 20 = You have a small bronze clapper, shaped like a tadpole. Take it back 
 [npc vrs_plim]
 name = Plim the bell-keeper
 sprite = char.murkin_a
+face = face.folk.murkin_a.4
 script:
   if q.vrs_forty_q == 0
     vrs_plim: Hush. Plim is ringing the hour.
@@ -408,6 +433,7 @@ script:
 [npc vrs_oolo]
 name = Mother Oolo
 sprite = char.murkin_b
+face = face.folk.murkin_b.0
 script:
   vrs_oolo: Thirty-nine houses and a pond. We call it Forty; a town's allowed its pride.
   vrs_oolo: The motley one did it for a wager. He stood on the bell-frame and said, "A whole village, in one stroke, and nobody to notice: who'll give me odds?" And something laughed and took the bet. We never saw what.
@@ -419,6 +445,7 @@ script:
 [npc vrs_dab]
 name = Dab
 sprite = char.murkin_a
+face = face.folk.murkin_a.2
 move = wander
 script:
   vrs_dab: Dab was born down here! Dab has never seen a sky. Mother says it is like the ceiling but further up and somebody left the lamp on.
@@ -427,6 +454,7 @@ script:
 [npc vrs_sedge]
 name = Sedge
 sprite = char.murkin_a
+face = face.folk.murkin_a.2
 script:
   if q.vrs_forty_q == 100
     vrs_sedge: "Louder, and with thunder!" Sedge comes in on the thunder. It is the best part and Sedge was BORN for it.
@@ -436,6 +464,7 @@ script:
 [npc vrs_glup]
 name = Old Glup
 sprite = char.murkin_b
+face = face.folk.murkin_b.0
 script:
   vrs_glup: Fishing's no good here. The fish swim in the mud and the worms swim in the water. Glup has been sat here nine years out of pure spite.
   if party brakka
@@ -445,6 +474,7 @@ script:
 [npc vrs_wend]
 name = Wend
 sprite = char.murkin_a
+face = face.folk.murkin_a.4
 script:
   vrs_wend: Number Twenty-three. Wend keeps the lily-ropes. A house drifts off, Wend hauls it back. They drift south, always south, toward the Deep. Like something down there was breathing in.
   if q.mq08 >= 100

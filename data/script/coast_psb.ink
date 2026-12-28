@@ -55,6 +55,7 @@ stage 20 = Nobody can sing the last verse. Everybody can hum it. Tell the poet.
 [npc psb_watch_gate]
 name = Harbour Watchman
 sprite = char.guard
+face = face.folk.guard.2
 script:
   if plumes_lost
     psb_watch_gate: Highcalder's gone white, they say. Whole wards of it. We had carts through this gate all night and nobody on them would say where they were from. I don't think they knew.
@@ -69,6 +70,7 @@ script:
 [npc psb_redactor_asker]
 name = A Traveller in Grey
 sprite = char.redactor
+face = face.folk.redactor.1
 script:
   psb_redactor_asker: Good day. We are making an inquiry. A Murkin. So high. A waistcoat of lily pads, a habit of rhyme. He has an item belonging to our employer. There is a reward, and it is generous, and it is the only generous thing about us.
   if party nib
@@ -91,6 +93,7 @@ script:
 [npc psb_fishwife]
 name = Goody Marrable
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if q.psb_q_poet == 10 and !psb_poet_fish
     psb_fishwife: The Sable Roll? Course I know it. Sang it gutting herring since I was six. "Oh the tide came up on Cordwainers' Lane..." and round, and round, and then the last verse, the one about the...
@@ -113,6 +116,7 @@ script:
 [npc psb_child_pip]
 name = Pip
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   if nib_joined and !plume_tides
@@ -125,6 +129,7 @@ script:
 [npc psb_old_salt]
 name = Old Bartholomew
 sprite = char.sailor
+face = face.folk.sailor.0
 script:
   if q.psb_q_poet == 10 and !psb_poet_salt
     psb_old_salt: The Roll? I sang lead on the Roll before your father was a worry. Seven verses. A ship to each verse, every one lost off this coast, so's they'd not be forgot.
@@ -142,6 +147,7 @@ script:
 [npc psb_porter]
 name = Quay Porter
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   if plume_tides
     psb_porter: Half the Flag's hulls came limping in here scorched. I've carried more burnt rope this week than I've had hot dinners. The Admiral tips, I'll give her that.
@@ -152,6 +158,7 @@ script:
 [npc psb_quarter_watch]
 name = Quarter-Warden Shale
 sprite = char.guard
+face = face.folk.guard.3
 script:
   if q.psb_q_bell == 100
     psb_quarter_watch: Bell's stopped. First quiet night-watch I've had in a year. I thought I'd like it better than I do.
@@ -164,6 +171,7 @@ script:
 [npc psb_nix_crier]
 name = Brother Chance
 sprite = char.monk
+face = face.folk.monk.3
 script:
   psb_nix_crier: Friend! Have you considered that you might be wrong? About everything? Nix has. Nix considers it hourly. Come in and be uncertain with us.
   choice
@@ -177,6 +185,7 @@ script:
 [npc psb_flag_bard]
 name = Kit Larkspur
 sprite = char.bard
+face = face.folk.bard.1
 script:
   if q.psb_q_poet == 10 and !psb_poet_bard
     psb_flag_bard: The Sable Roll's my bread. Seven verses, seven wrecks; I get a penny a verse and tuppence if they cry.
@@ -194,6 +203,7 @@ script:
 [npc psb_cat]
 name = The Harbour Cat
 sprite = char.cat
+face = face.folk.cat.0
 script:
   * The cat is sitting with great concentration in front of a patch of cobbles that are a little whiter than the rest. It does not look round. There may have been a fish-stall here. There may have been a person at it.
   if party elowen
@@ -202,6 +212,7 @@ script:
 [npc psb_spice_merchant]
 name = Farid of Tamar
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.0
 script:
   if party saffi
     psb_spice_merchant: Peace on your house... Forgive me. You have the look of the Zahir line about the eyes. No, no, I say nothing, I saw nothing, I sell pepper.
@@ -215,6 +226,7 @@ script:
 [npc psb_town_crier]
 name = The Moot's Crier
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   if plumes_lost
     psb_town_crier: Hear ye! The King of Caldermark is dead and his city is... the Moot has not agreed on the word. Hear ye: something has happened to Highcalder. The price of passage north is suspended. The price of passage south has tripled.
@@ -241,6 +253,7 @@ script:
 [npc psb_innkeeper]
 name = Dorcas Whelk
 sprite = char.innkeeper
+face = face.folk.innkeeper.4
 script:
   psb_innkeeper: The Tarred Gull. Beds are dry, sheets are mostly dry, and the stew is my brother-in-law Barnaby's so I take no responsibility. Twenty-five the night.
   choice
@@ -258,6 +271,7 @@ script:
 [npc psb_guest_dvarrin]
 name = Hod Saltbraid
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.3
 script:
   if party brakka
     psb_guest_dvarrin: Ironvow! Dorrin's niece, in a tavern that MOVES when the tide comes in! Does your uncle know you're keeping company with water?
@@ -271,6 +285,7 @@ script:
 [npc psb_guest_poet]
 name = Ellis Thrum
 sprite = char.bard
+face = face.folk.bard.0
 script:
   if q.psb_q_poet == 100
     psb_guest_poet: They're singing it. My verse. The one about the gap. I heard a girl on the fish-quay get it wrong this morning, which is how you know a song's alive.
@@ -317,6 +332,7 @@ script:
 [npc psb_shop_general]
 name = Prudence Whelk
 sprite = char.merchant
+face = face.folk.merchant.6
 script:
   psb_shop_general: Whelk and Daughter. I'm the daughter. Mother's the Whelk, and she's at the Gull pretending to run an inn. What'll it be? Everything's waxed against the damp, including me.
   shop psb_general
@@ -324,6 +340,7 @@ script:
 [npc psb_shop_customer]
 name = A Pilot's Wife
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   if isl_hag_dead
     psb_shop_customer: Lamp-oil, please, Prudence, the good stuff. He's on nights again. I never thought I'd be glad to have the bed to myself.
@@ -333,6 +350,7 @@ script:
 [npc psb_shop_smith]
 name = Gideon Strake
 sprite = char.smith
+face = face.folk.smith.3
 script:
   psb_shop_smith: The Careened Anvil. Sea-steel, tinned against rust, every blade tested on a mooring post. If it'll cut wet rope it'll cut what you've got in mind.
   shop psb_armoury
@@ -340,6 +358,7 @@ script:
 [npc psb_smith_prentice]
 name = Wick
 sprite = char.child_m
+face = face.folk.child_m.4
 script:
   if party brakka
     psb_smith_prentice: Is that a real Dvarrin maul? Does it have a name? Master Strake says tools don't need names.
@@ -350,6 +369,7 @@ script:
 [npc psb_cartographer]
 name = Ysolde Marrin
 sprite = char.scholar
+face = face.folk.scholar.7
 script:
   if q.isl_q_remedy == 100
     psb_cartographer: The Sovereign Remedy. On my chart at last, in ink, with a little wreck beside it. Do you know what it is to finish a map? No. Nobody does. I shall start doubting it by Thursday.
@@ -387,6 +407,7 @@ script:
 [npc psb_chart_clerk]
 name = Inky Tobias
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   psb_chart_clerk: I do the lettering. "Here be shoals." "Here be more shoals." Mistress Marrin won't let me do sea-serpents. She says we've real ones and they don't need the encouragement.
   if knows_asterane
@@ -397,6 +418,7 @@ script:
 [npc psb_moot_fenwick]
 name = Moot-Member Fenwick
 sprite = char.noble_m
+face = face.folk.noble_m.0
 script:
   if plume_tides
     psb_moot_fenwick: The Admiral without her feather. Do you know what that does to insurance? No, of course not. You simply did it.
@@ -407,6 +429,7 @@ script:
 [npc psb_moot_sabra]
 name = Moot-Member Sabra
 sprite = char.noble_f
+face = face.folk.noble_f.3
 script:
   if plumes_lost
     psb_moot_sabra: Caldermark is finished as a market. I say that with real grief; they paid on time. The Moot must decide whether Port Sable is a city or a lifeboat. I shall vote lifeboat.
@@ -417,6 +440,7 @@ script:
 [npc psb_moot_clerk]
 name = Clerk of the Moot
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   if q.psb_q_manifest == 20 and has psb_manifest
     psb_moot_clerk: A manifest? Of the Patience? With... oh. Oh, I see. Every third line.
@@ -441,6 +465,7 @@ script:
 [npc psb_petitioner]
 name = A Petitioner
 sprite = char.farmer
+face = face.folk.farmer.6
 script:
   psb_petitioner: I've come about my brother. He was a pilot. He went up the Rock, and I want him entered. In the book. They say there's no body so there's no entry, and I say: I've a brother-shaped hole at my table, what more do you want?
   if isl_hag_dead
@@ -451,6 +476,7 @@ script:
 [npc psb_nix_priest]
 name = Mother Hazard
 sprite = char.priest
+face = face.folk.priest.7
 script:
   psb_nix_priest: The altar's there. Put a coin on it and spin it. If it lands drop-up, Nix has heard you. If it lands drop-down, Nix has heard you and finds it funny.
   choice
@@ -471,6 +497,7 @@ script:
 [npc psb_nix_gambler]
 name = A Ruined Gentleman
 sprite = char.noble_m
+face = face.folk.noble_m.4
 script:
   if psb_ship == 1
     psb_nix_gambler: Fenn LOST? To you? I've prayed for that for nine years. I'd like to say it's restored my faith but it was never Nix I doubted. It was Fenn's cuffs.
@@ -491,6 +518,7 @@ script:
 [npc psb_tally_clerk]
 name = Tally-Clerk Quoy
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if q.psb_q_manifest == 100
     if psb_manifest_filed
@@ -530,6 +558,7 @@ script:
 [npc psb_pilot_retired]
 name = Pilot Gaunt
 sprite = char.sailor
+face = face.folk.sailor.3
 script:
   if isl_hag_dead
     psb_pilot_retired: Lit. I can go back to work. I'd half hoped it'd stay dark, do you know that? I'm sixty-one. I was enjoying the excuse.
@@ -542,6 +571,7 @@ script:
 [npc psb_widow_anstice]
 name = Widow Anstice
 sprite = char.elder_f
+face = face.folk.elder_f.2
 script:
   if q.psb_q_bell == 100
     if psb_bell_rung
@@ -581,6 +611,7 @@ script:
 [npc psb_captain_orrery]
 name = Captain Orrery
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   if isl_kraken_dead
     psb_captain_orrery: Dead. You're sure. You saw the eye go out.
@@ -610,6 +641,7 @@ script:
 [npc psb_murkin_ma]
 name = Mama Plash
 sprite = char.murkin_a
+face = face.folk.murkin_a.4
 script:
   if party nib
     psb_murkin_ma: NIB. Wipe those feet. Has Nib eaten? Nib has not eaten. Sit. Big folk, sit, there are flies in honey, nobody leaves Plash's hungry.
@@ -623,6 +655,7 @@ script:
 [npc psb_murkin_kid]
 name = Tadpole Pol
 sprite = char.murkin_b
+face = face.folk.murkin_b.1
 move = wander
 script:
   if party nib
@@ -634,6 +667,7 @@ script:
 [npc psb_murkin_gran]
 name = Granny Sedge
 sprite = char.murkin_a
+face = face.folk.murkin_a.2
 script:
   psb_murkin_gran: Sedge is old. Sedge has laughed at four hundred and six funerals, which is manners, where Sedge is from. The world is a joke Nix told. It is rude not to laugh.
   if nib_joined
@@ -644,6 +678,7 @@ script:
 [npc psb_fishmonger]
 name = Josiah Brill
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   psb_fishmonger: Fish Hall prices, chalked fresh every tide. Eel's smoked over tarred oak; whelks are pickled in something my wife won't name. Both keep for a voyage. Neither keeps a secret; your crew will know you've had them.
   shop psb_fish
@@ -651,6 +686,7 @@ script:
 [npc psb_merrow_trader]
 name = Ssael of the Outer Shoal
 sprite = char.merrow
+face = face.folk.merrow.1
 script:
   if has isl_merrow_verse or isl_sung_in
     psb_merrow_trader: You have been in the Deep. You are humming, dry-foot. You do not know you are. It is the homecoming verse. ...I have not heard the low part since I came up to sell fish to people who write. Stand there a moment. Do not stop.
@@ -663,6 +699,7 @@ script:
 [npc psb_fish_buyer]
 name = Cook from the Calder Rose
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   if aldric_dead
     psb_fish_buyer: We're not sailing. The owners can't decide if there's still a Highcalder to sail to. I've sixty pounds of eel going off and a crew that wants paying by somebody who exists.
@@ -672,6 +709,7 @@ script:
 [npc psb_doctor_pell]
 name = Doctor Araminta Pell
 sprite = char.scholar
+face = face.folk.scholar.7
 script:
   if q.psb_q_cylinder == 100
     if psb_cylinder_kept
@@ -739,6 +777,7 @@ script:
 [npc psb_cook_barnaby]
 name = Cook Barnaby
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.psb_q_stew == 100
     psb_cook_barnaby: I make it Sundays now. Two bowls. I don't know why two. Hetty says I've always made two.
@@ -795,6 +834,7 @@ script:
 [npc psb_cook_niece]
 name = Hetty
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if q.psb_q_stew == 100
     psb_cook_niece: He hums when he cooks it. A tune I don't know. And I set two bowls without thinking and he doesn't say a word. I don't remember an aunt. I DON'T. But my hands lay her place.
@@ -807,6 +847,7 @@ script:
 [npc psb_flag_quartermaster]
 name = Quartermaster Ife
 sprite = char.pirate
+face = face.folk.pirate.2
 script:
   if plume_tides
     psb_flag_quartermaster: The Debt's gone and the Admiral's commissioning another. She wants to call it the Paid in Full. I've told her it's bad luck to gloat at a god. She said, "Ife, I've receipts."
@@ -822,6 +863,7 @@ script:
 [npc psb_flag_drunk]
 name = A Philosopher
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   psb_flag_drunk: I'll tell you what a ship is. A ship is a hole in the water that you pour money into. I'll tell you what money is. Money is. Hm. I had that.
   if plume_tides
@@ -830,6 +872,7 @@ script:
 [npc psb_card_sharp]
 name = Sprat
 sprite = char.thief
+face = face.folk.thief.3
 script:
   if has psb_marked_deck
     psb_card_sharp: Is that. Don't wave it about. Is that Fenn's wall-deck? The cold one? You went DOWN there for it?
@@ -868,6 +911,7 @@ script:
 [npc psb_flag_corsair_a]
 name = Corsair of the Regret
 sprite = char.pirate
+face = face.folk.pirate.2
 script:
   if psb_ship == 2
     psb_flag_corsair_a: You put us in the harbour. Me, the gunner, big Tobias and the bosun, in that order. I've been swimming since I was two and I never went in so educationally.
@@ -877,6 +921,7 @@ script:
 [npc psb_flag_corsair_b]
 name = Corsair of the Second Opinion
 sprite = char.pirate
+face = face.folk.pirate.0
 script:
   if psb_ship == 1
     psb_flag_corsair_b: You're the owner now. Captain Fenn paid us in promises. Do you pay in promises? Only I've a drawer full and the landlady won't take them.
@@ -886,6 +931,7 @@ script:
 [npc psb_flag_mute]
 name = The Man Who Was Aboard
 sprite = char.faded
+face = face.folk.faded.1
 script:
   * He is grey: not old, grey, the way a letter is grey that has been left in a window. He has a full glass in front of him and has had, by the dust on it, for some time.
   "The Man Who Was Aboard": I was... aboard. I was aboard the. We sailed out of. There were forty of us and a. A cat. I can see the cat.
@@ -913,6 +959,7 @@ script:
 [npc psb_drowned_squatter]
 name = Old Limpet
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   if psb_limpet_traded
     psb_drowned_squatter: Limpet's doing nicely, thank you for asking, nobody ever does. Tide brought me a chair this morning. Three legs. I've a wall to lean it on.
@@ -954,6 +1001,7 @@ script:
 [npc psb_drowned_verger]
 name = The Drowned Verger
 sprite = char.ghost
+face = face.folk.ghost.2
 script:
   if psb_verger_done
     * The bell hangs still. The water under it is very calm.

@@ -151,3 +151,94 @@ fn a_lamp_can_be_tapped() {
     }
     assert!(tried >= 1, "no town has a trigger in front of a solid thing to try this on");
 }
+
+/// What the panel shows is what the game drew, however the party walks about: no figure
+/// left where it was, no tile missed because the panel had no room for it.
+#[test]
+fn the_panel_shows_the_picture_and_nothing_else() {
+    use inksaga::game::{Dirty, H, W};
+    use inksaga::panel::Show;
+    use tusche::{sim::SimPanel, Profile};
+    let (db, sprites, _) = load();
+    for direct in [false, true] {
+        let mut g = Game::new(db.clone(), sprites.clone(), None);
+        g.new_game();
+        for _ in 0..300 {
+            match g.mode_name() {
+                "say" | "card" => g.input(Input::Forward),
+                "choice" => g.input(Input::Tap(400, 800)),
+                "namer" => {
+                    g.paint();
+                    g.input(Input::Tap(412, 888))
+                }
+                _ => break,
+            }
+            g.paint();
+        }
+        g.debug_go("hlm_village", "K");
+        g.paint();
+        let mut panel = SimPanel::new(W as usize, H as usize, Profile::default());
+        if direct {
+            panel = panel.with_direct();
+        }
+        let mut show = Show::default();
+        show.whole(&g);
+        assert!(show.flash(panel.at(0)).is_ok());
+        g.dirty = Dirty::None;
+        let (mut now, mut beat, mut drawn) = (3000u64, 0u64, 0);
+        let taps = [(180, 350), (640, 350), (380, 300), (700, 350), (100, 350), (520, 350)];
+        // Walk to and fro for eight seconds, looked at sixty times a second; in between a menu.
+        for look in 0..500u64 {
+            now += 16;
+            g.now_ms = now;
+            if look % 80 == 0 {
+                let (x, y) = taps[(look / 80) as usize % taps.len()];
+                g.input(Input::Tap(x, y));
+            }
+            if look == 200 || look == 230 {
+                g.input(Input::Back);
+            }
+            if g.wants_tick() && now >= beat {
+                g.input(Input::Tick);
+                beat = now + g.beat_ms();
+            }
+            match std::mem::replace(&mut g.dirty, Dirty::None) {
+                Dirty::None => {}
+                Dirty::Quick => g.paint_step(),
+                _ => g.paint(),
+            }
+            drawn += g.animate() as i32;
+            show.look(&g);
+            show.send(now, panel.at(now), None);
+        }
+        assert!(drawn > 60, "only {drawn} looks had anything move");
+        // It stands: what waited goes, and the dots arrive.
+        g.asleep = true;
+        for _ in 0..200 {
+            now += 16;
+            g.now_ms = now;
+            g.animate();
+            show.look(&g);
+            show.send(now, panel.at(now), None);
+        }
+        assert!(show.at_rest());
+        assert!(show.dots.iter().all(|v| *v == 0 || *v == 255), "a grey went to the panel");
+        let view = panel.view(now + 5000);
+        let wrong = view.iter().zip(&show.dots).filter(|(a, b)| (**a as i32 - **b as i32).abs() > 64).count();
+        assert_eq!(wrong, 0, "dots other than the picture (direct {direct})");
+        // And a picture painted from nothing is the same as the one that was kept up.
+        let kept = g.frame();
+        g.paint();
+        assert!(kept == g.frame(), "the picture kept up while it moved is not the picture");
+    }
+}
+
+/// Everyone who can be spoken to has a face, and every face has its moving frames.
+#[test]
+fn everyone_has_a_face_that_moves() {
+    let (db, sprites, _) = load();
+    for n in db.npcs.values() {
+        assert!(sprites.has(&n.face), "{} has no portrait ({:?}): run tools/art/assign_faces.py", n.id, n.face);
+        assert!(sprites.has(&format!("{}.blink", n.face)) || sprites.has(&format!("{}.talk", n.face)) || n.face == "face.oblivar", "{} does not move", n.face);
+    }
+}

@@ -5,6 +5,7 @@
 [npc gld_ibid]
 name = Ibid Crane
 sprite = char.scholar
+face = face.folk.scholar.1
 script:
   if !gld_met_ibid
     set gld_met_ibid
@@ -309,6 +310,7 @@ stage 10 = "You have earned the bottom of the page. You know where footnotes are
 [npc gld_fingers]
 name = Nine-Fingers Wat
 sprite = char.thief
+face = face.folk.thief.3
 script:
   if q.gld_t09 == 10
     set gld_ask_wat
@@ -333,6 +335,7 @@ script:
 [npc gld_passim]
 name = Passim
 sprite = char.thief
+face = face.folk.thief.1
 script:
   if q.gld_t09 == 10 and gld_den == 1
     set gld_ask_passim
@@ -367,6 +370,7 @@ script:
 [npc gld_maud_den]
 name = Maud
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.gld_t10 == 10
     run gld_footnote_reveal
@@ -451,6 +455,7 @@ script:
 [npc gld_opcit]
 name = Op Cit
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
 script:
   if !gld_met_opcit
     set gld_met_opcit
@@ -576,6 +581,7 @@ stage 20 = Nine hundred gold, tagged by the wards it was taken from. Settle the 
 [npc gld_dalila]
 name = Dalila Quickhenna
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.0
 script:
   if gld_greedy
     gld_dalila: Nine hundred, and not a copper under a door. I do weddings, friend. I paint the hands of brides in those wards. I know what nine hundred is in bread. Don't sit near me.
@@ -590,6 +596,7 @@ script:
 [npc gld_sal]
 name = Short Sal
 sprite = char.pirate
+face = face.folk.pirate.4
 script:
   if !gld_met_sal
     set gld_met_sal
@@ -729,6 +736,7 @@ script:
 [npc gld_keel]
 name = Keel
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if gld_ledger_burned
     gld_keel: I can still recite some. "Fairweather." "Goodenough." A deserter I called "Standfast", for a joke; he cried. All ash. They're safer. I keep telling my hands that. My hands want the pen.

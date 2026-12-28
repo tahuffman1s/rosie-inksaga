@@ -3,6 +3,7 @@
 [npc fal_porter]
 name = Porter (on punishment)
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   fal_porter: Name, business, and are you carrying any open flame, familiar spirit, or soup. ... Oh. It's you. It's THEM. Go down, go down, she said to send you straight down.
   if party saffi
@@ -13,6 +14,7 @@ script:
 [npc fal_scholar_a]
 name = Magister Crake
 sprite = char.mage
+face = face.folk.mage.3
 script:
   fal_scholar_a: A five-fold warding wants five scriveners at the points and a sixth to read back. That is not a custom. That is the arithmetic of the thing.
   fal_scholar_a: She has dismissed all of us and means to do it alone. I said, Hesper, one hand cannot hold five lines. She said, "Then it will have to hold them one at a time, Edwin, won't it," and patted my arm.
@@ -21,6 +23,7 @@ script:
 [npc fal_scholar_b]
 name = Archivist Pym
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   fal_scholar_b: I keep the reading-room ledger. Who took what, and when it came back.
   fal_scholar_b: The Archmagister has had the Vael bequest out since midwinter. All of it. The Royal Archivist's own notebooks, the ones he left when he ... left. She signed for them properly. She always does.
@@ -29,6 +32,7 @@ script:
 [npc fal_magister]
 name = Magister Oonagh
 sprite = char.mage
+face = face.folk.mage.4
 script:
   fal_magister: The stair is there. I'm told to let you pass and then to go home, and I'm going to do the first of those.
   fal_magister: I shall be sitting on the bottom step of the hall with a lamp and a book. If I'm not needed, I've lost an evening. I have lost evenings to worse.
@@ -36,6 +40,7 @@ script:
 [npc fal_cat_folio]
 name = Folio
 sprite = char.cat
+face = face.folk.cat.2
 script:
   * The Athenaeum's cat, Folio, regards you from a shelf marked DO NOT SHELVE CAT.
   if party nib
@@ -162,6 +167,7 @@ script:
 [npc fal_keep_guard]
 name = Keep Guard
 sprite = char.guard
+face = face.folk.guard.1
 script:
   if q.mq07 < 50
     fal_keep_guard: Gate's shut. It shut itself. I had the bar in my hands and then I was only standing here with my hands like this.
@@ -196,6 +202,7 @@ script:
 [npc fal_ward_sergeant]
 name = Watch-serjeant Dunn
 sprite = char.guard
+face = face.folk.guard.2
 script:
   if q.mq07 < 50
     fal_ward_sergeant: Low Wards alley. I'm holding it for Her Highness and nobody else. Is she with you? Then go and FETCH her, and I'll go on holding it.
@@ -225,6 +232,7 @@ script:
 [npc fal_crier_faded]
 name = Town Crier
 sprite = char.faded
+face = face.folk.faded.1
 script:
   fal_crier_faded: Oyez. By grace of ... by grace of ... Ninth of the Name, called the ... Oyez. The Five ... return this week to ...
   fal_crier_faded: Who writes these? ... Oyez.
@@ -233,6 +241,7 @@ script:
 [npc fal_flag_child_s]
 name = Robin
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   fal_flag_child_s: I'm the Plume of Tides. I'm waiting for Stone. He has to stand still, that's the game, so he'll be where I left him.
   fal_flag_child_s: I can't think who Stone is. But he'll be standing still. So I'll find him.
@@ -247,6 +256,7 @@ script:
 [npc fal_student_s]
 name = Lamplit Student
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   fal_student_s: I got the Third Almanac out. I don't know why. The whole library and I came out with the Third Almanac. It's wrong about everything. It's wrong about TIDES.
   fal_student_s: She was down there. The Archmagister. I heard her say "I am not sorry enough" through the floor. I thought it was a glyph. I wrote it down.
@@ -254,6 +264,7 @@ script:
 [npc fal_candle_monk_s]
 name = Brother Ansel
 sprite = char.monk
+face = face.folk.monk.3
 script:
   fal_candle_monk_s: I am reading the names. It is all I am for. A monk of Morrow reads the dead, each once, and shelves them.
   fal_candle_monk_s: But they are going faster than I can read, and they are not dead, and when I reach for the next name there is a space the shape of a name. I have never before lost my place.
@@ -262,6 +273,7 @@ script:
 [npc fal_maud_s]
 name = Maud
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   fal_maud_s: Don't stand there, love, you're a landmark. Low Wards alley, east side, past the watch-serjeant. Bottom of the Wards there's a tavern called the Gutter Lamp. Cellar. Say Maud sent you, and then say it again, because Hob never listens the first time.
   fal_maud_s: I've got forty through already. Don't ask a flower-seller how. I've a great many nephews.
@@ -271,6 +283,7 @@ script:
 [npc fal_lamplighter_s]
 name = Lamplighter Coll
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   fal_lamplighter_s: Eighty-nine. Ninety. ... Ninety. ... I light them and they're not there to be lit.
   fal_lamplighter_s: You're trade. Tell me. What does a lamplighter do when the street goes out and the lamp's still burning?
@@ -287,6 +300,7 @@ script:
 [npc fal_faded_citizen]
 name = A citizen, Faded
 sprite = char.faded
+face = face.folk.faded.3
 move = wander
 script:
   if rand < 34
@@ -301,6 +315,7 @@ script:
 [npc fal_faded_guard]
 name = A guard, Faded
 sprite = char.faded
+face = face.folk.faded.1
 script:
   * He stands at attention before a patch of white ground the size of a guard-post. He is guarding it very well.
   if party corwin
@@ -310,6 +325,7 @@ script:
 [npc fal_dog_s]
 name = A dog in a ribbon
 sprite = char.dog
+face = face.folk.dog.1
 script:
   * The dog in the violet ribbon sits facing a white stain on the cobbles, perfectly patient. It does not look round. Somebody is coming back, and it means to be here.
 
@@ -340,6 +356,7 @@ script:
 [npc fal_comma]
 name = Comma
 sprite = char.cat
+face = face.folk.cat.2
 script:
   * A small black cat with one white foot sits on a doorstep. There is no door behind the step, and no house behind the door. Only white, fraying at the edges.
   * The cat is looking into the white as a cat looks at a door that somebody is about to open.

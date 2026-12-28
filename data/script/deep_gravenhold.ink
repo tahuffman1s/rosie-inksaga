@@ -81,6 +81,7 @@ stage 20 = The Clerk has entered Grindle as Keeper of the Second Stair, at a sti
 [npc grv_gatewarden]
 name = Hafr Wicketward
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.1
 script:
   if !plume_stone
     grv_gatewarden: The Great Gate is shut by vote. The wicket is open by argument. I guard both. One of them I guard with a clear conscience.
@@ -93,6 +94,7 @@ script:
 [npc grv_crier]
 name = Shift-Crier Unn
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.4
 script:
   if q.mq03 < 40
     grv_crier: FOURTH BELL, and all's argued! The Moot sits on the motion of Deepening! The Great Gate stands shut by a vote of five to one with one asleep! The price of lamp oil is a scandal!
@@ -110,6 +112,7 @@ script:
 [npc grv_deepener]
 name = Styr Blockhewn
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.4
 script:
   if plume_stone and moot_swayed
     grv_deepener: I was a Deepener. I am still a Deepener, in my bones. But I went and read the new course on the Wall, and my brother's name is on it, and I did not know I had a brother. Whatever I am now, it is not a thing with a door to hide behind.
@@ -122,6 +125,7 @@ script:
 [npc grv_openhand]
 name = Liv Roadwright
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.1
 script:
   if plume_stone and moot_swayed
     grv_openhand: We march when the lamplighter sends word. I have never marched. I have built a great many roads and never once walked to the end of one. I have bought new boots. I look at them.
@@ -134,6 +138,7 @@ script:
 [npc grv_stranded]
 name = Osbert Tunn
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if !grv_gate_open
     grv_stranded: I sell buttons. I came in for a morning, the day of the vote, to sell buttons. Now I am the only human in Gravenhold and they keep asking me to explain things. "Why does your king burn a candle?" I don't KNOW. I sell BUTTONS.
@@ -145,6 +150,7 @@ script:
 [npc grv_bench_elder]
 name = Old Sverre
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   if plume_stone and moot_swayed
     grv_bench_elder: I read the new course this morning. Slowly. It took till the third bell. Every name, aloud. Somebody said, "Sverre, you never knew half of those." I said, "That is why it wants doing aloud."
@@ -155,6 +161,7 @@ script:
 [npc grv_carver]
 name = Mason Eirik
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.3
 script:
   if plume_stone and moot_swayed
     grv_carver: "THESE THINGS WERE SO." That is my line. I cut it. Then the names. The lamplighter reads them off the white and I cut them back in. It is the first time in my life I have carved to dictation from a wall.
@@ -165,6 +172,7 @@ script:
 [npc grv_advocate]
 name = Advocate Thyra Clause
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.0
 script:
   if q.mq03 >= 60 and grv_moot_defied
     grv_advocate: I have been retained by Runesmith Ironvow for her appeal. She paid me in advance, with a slab that said "IN ADVANCE". The case is hopeless. I have not been so happy in years.
@@ -178,6 +186,7 @@ script:
 [npc grv_child]
 name = Little Hlif
 sprite = char.child_f
+face = face.folk.child_f.4
 move = wander
 script:
   grv_child: This is my pebble. It has my first word on. Da carved it. It says NO.
@@ -194,6 +203,7 @@ script:
 [npc grv_lampkeeper]
 name = Lamp-Warden Ketil
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.0
 script:
   if !grv_lamp_met
     set grv_lamp_met
@@ -216,6 +226,7 @@ script:
 [npc grv_porter]
 name = Chain-Bearer Bui
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.0
 script:
   if q.dph_survey >= 100
     grv_porter: She has had me carry the great map down and lay it flat, and she has cut a hall onto it where there was solid rock. ORRINHOLD. I asked how she knew its shape. She said, "I don't. I have cut a question."
@@ -225,6 +236,7 @@ script:
 [npc grv_charmer]
 name = Asa Springward
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.0
 script:
   if !grv_spring_met
     set grv_spring_met
@@ -237,6 +249,7 @@ script:
 [npc grv_ivar]
 name = Ivar Stonesson
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.0
 script:
   if q.grv_tags >= 100
     if grv_tags_honest
@@ -312,6 +325,7 @@ script:
 [npc grv_hild]
 name = Master Hild Ninefinger
 sprite = char.smith
+face = face.folk.smith.5
 script:
   if q.grv_anvil >= 100
     if grv_anvil_truth
@@ -377,6 +391,7 @@ script:
 [npc grv_apprentice]
 name = Runa
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   if q.grv_anvil >= 100 and grv_anvil_truth
     grv_apprentice: Sigrun. My master was called Sigrun. I have said it forty times today. It does not bring back her face. But my hands know her grip on the tongs; Master Hild says I hold them wrong in exactly the way she must have. We are both learning her off me.
@@ -389,6 +404,7 @@ script:
 [npc grv_smith]
 name = Brand
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.2
 script:
   if q.cdf_letter >= 100
     grv_smith: She comes to the wicket on rest-days. I am teaching her to carve. She is teaching me to read ink. I can do my name. It looks like a spider's accident, but it says Brand, and it will say Brand until it rains.
@@ -426,6 +442,7 @@ script:
 [npc grv_innkeeper]
 name = Hallbjorn Deepcask
 sprite = char.innkeeper
+face = face.folk.innkeeper.3
 script:
   if q.grv_measure == 20
     grv_innkeeper: You have heard Dagfinn and you have heard the potter. Both my witnesses and his have agreed to be bound. Well, stranger? What is a pint?
@@ -502,6 +519,7 @@ script:
 [npc grv_inn_plaintiff]
 name = Dagfinn Stout
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.1
 script:
   if q.grv_measure >= 100
     if grv_measure_inn
@@ -521,6 +539,7 @@ script:
 [npc grv_inn_witness]
 name = Yrsa Claywright
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.2
 script:
   if q.grv_measure >= 100
     if grv_measure_statute
@@ -545,6 +564,7 @@ script:
 [npc grv_inn_bard]
 name = Skald Ormar
 sprite = char.bard
+face = face.folk.bard.3
 script:
   grv_inn_bard: I am reciting the Statute of Inheritance. As an epic. It has heroes: the Eldest Child, the Residual Legatee. It has a monster: Clause Fourteen.
   if plume_stone
@@ -559,6 +579,7 @@ script:
 [npc grv_shopkeep]
 name = Dalla Flint
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.4
 script:
   if q.mq03 < 60
     grv_shopkeep: Flint and Daughters. I am Flint; the daughters are in the back, arguing about the name. Remedies, flasks, bread that keeps. Every price is carved on the shelf. If you haggle, I must re-carve. Consider the shelf.
@@ -571,6 +592,7 @@ script:
 [npc grv_shop_gossip]
 name = Thordis Greywether
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if plume_stone
     grv_shop_gossip: I knew Ironvow as a child. She sued me for a ball that went over my wall. She was six. She WON. I have followed her career with dread and pride.
@@ -582,6 +604,7 @@ script:
 [npc grv_armourer]
 name = Proof-Master Gunnar
 sprite = char.smith
+face = face.folk.smith.1
 script:
   if !grv_arms_met
     set grv_arms_met
@@ -593,6 +616,7 @@ script:
 [npc grv_arms_prover]
 name = Eydis the Prover
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.5
 script:
   grv_arms_prover: I hit things. Nine times each. Thirty years. I have opinions about every smith in this hold and I express them with a maul.
   if party brakka
@@ -602,6 +626,7 @@ script:
 [npc grv_tally_clerk]
 name = Under-Tallier Finn
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.4
 script:
   if grv_sway_debt and !grv_debt_paid
     grv_tally_clerk: She stopped her beads. I have clerked here nineteen years. I did not know they COULD stop. I thought they were part of how she breathed.
@@ -613,6 +638,7 @@ script:
 [npc grv_echo_pupil]
 name = Lore-Pupil Sif
 sprite = char.scholar
+face = face.folk.scholar.6
 script:
   if grv_sway_riddle
     grv_echo_pupil: He has asked me to carve the third riddle over the door. And under it: ANSWERED BY ONE WHO COULD NOT BE ASKED. I said that makes no sense. He said, "Good. Then it will be remembered."
@@ -632,6 +658,7 @@ script:
 [npc grv_grandson]
 name = Torvi
 sprite = char.child_m
+face = face.folk.child_m.2
 script:
   if grv_sway_heir
     grv_grandson: Gran let me hold Da's pebble. It says MORE. Mine says BOOT. I asked which is better and she laughed till she had to sit down. I think that means mine.
@@ -642,12 +669,14 @@ script:
 [npc grv_hearth_cat]
 name = Slag
 sprite = char.cat
+face = face.folk.cat.1
 script:
   * A cat the colour of furnace ash, asleep on the one stool in the hall that nobody else is allowed to sit on. It opens one eye, considers the Statute of Trespass, and closes it again.
 
 [npc grv_tagsmith]
 name = Oddny Stampwell
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   if q.grv_tags >= 100 and grv_tags_honest
     grv_tagsmith: Forty-three re-sworn, with a witness who could read the stone. I struck every tag myself. I put a small mark on the back of each: a lamp. It is not in the Statute. Nobody has objected.
@@ -662,6 +691,7 @@ script:
 [npc grv_tag_customer]
 name = Hogni Twice-Wed
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.2
 script:
   grv_tag_customer: I am having a tag struck off. A debt, paid. It is the best feeling there is; she files it through and it drops in the bowl with a little ring. Some keep them. I have mine made into a spoon.
   if plume_stone
@@ -670,6 +700,7 @@ script:
 [npc grv_surveyor]
 name = Surveyor Alfhild
 sprite = char.scholar
+face = face.folk.scholar.7
 script:
   if q.dph_survey >= 100
     if grv_survey_truth
@@ -754,6 +785,7 @@ script:
 [npc dph_grindle]
 name = Grindle
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.3
 script:
   if q.dph_toll == 20
     * You tell him: entered, carved, Keeper of the Second Stair, one cheese a month.
@@ -810,6 +842,7 @@ script:
 [npc dph_oathless_camp]
 name = Ragnfrid the Unsworn
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.2
 script:
   if !dph_oathless_met
     set dph_oathless_met

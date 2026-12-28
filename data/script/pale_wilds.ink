@@ -30,6 +30,7 @@ script:
 [npc pal_dog]
 name = Old Nothing
 sprite = char.dog
+face = face.folk.dog.0
 script:
   * The third league. A dog as big as a calf is standing in the Road. It is white as the others are, but the white has a grey rim to it, like a coin worn at the edge, and it has, very faintly, a face.
   * It does not growl. It looks at you the way a dog looks at a stranger wearing its master's coat. Behind it the pack lies down in the snow, and waits to be told.

@@ -66,6 +66,7 @@ script:
 [npc psb_harbourmistress]
 name = Harbourmistress Odalys Crane
 sprite = char.noble_f
+face = face.folk.noble_f.0
 script:
   if q.mq05 == 10
     psb_harbourmistress: You want the Harbourmistress. You have her until the tide turns, which is eleven minutes. Begin.
@@ -202,6 +203,7 @@ script:
 [npc psb_mother_careen]
 name = Mother Careen
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   if !psb_careen_met
     psb_mother_careen: New boots on my floor. Good boots, bad polish, country mud. You'll be wanting the Roll.
@@ -242,6 +244,7 @@ script:
 [npc psb_captain_fenn]
 name = Captain Ambrose Fenn
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if psb_ship == 1
     psb_captain_fenn: Ah. The owner. How is she? Does she still pull to larboard when she's sulking? Don't tell me. I shall only pine.
@@ -369,6 +372,7 @@ script:
 [npc psb_captain_brannigan]
 name = Captain Hester Brannigan
 sprite = char.pirate
+face = face.folk.pirate.6
 script:
   if psb_ship == 2
     psb_captain_brannigan: There's my conqueror. Sit. No, sit, I'm buying, it's your money now anyway.
@@ -417,6 +421,7 @@ script:
 [npc psb_pier_second]
 name = Brannigan's Bosun
 sprite = char.sailor
+face = face.folk.sailor.0
 script:
   if psb_ship == 2
     psb_pier_second: I went in like a dropped piano. I heard them say so. I've been called worse, but never by so many people at once.
@@ -459,6 +464,7 @@ script:
 [npc isl_lantern_hag]
 name = The Lantern Hag
 sprite = char.merrow
+face = face.folk.merrow.5
 script:
   * The lamp room. The great lens is dark, and the dark has a shape: something vast and wet sits folded under the glass like a tide that forgot to go out, and in its arms, where the flame should be, it holds the lighthouse lamp.
   "The Lantern Hag": Shhh. Shhh, now. It's sleeping. I got it to sleep.
@@ -491,6 +497,7 @@ script:
 [npc gul_okoro]
 name = Tamsin Okoro
 sprite = char.smith
+face = face.folk.smith.4
 script:
   if psb_ship == 3
     gul_okoro: How's my boat? Don't say "fine". Nobody who says "fine" has looked in the bilge. Go and look in the bilge and come back and say something specific.
@@ -555,6 +562,7 @@ script:
 [npc isl_gate_boatswain]
 name = Boatswain Quarrel
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if has isl_merrow_verse
     isl_gate_boatswain: Back again. And walking different. You've been under the water and come up with something in your head. Go on, then. League custom. Let the gate hear it.
@@ -584,6 +592,7 @@ script:
 [npc isl_stair_guard]
 name = Stair-Warden
 sprite = char.pirate
+face = face.folk.pirate.2
 script:
   isl_stair_guard: Admiral's stair. Goes straight up to the court, no fighting, very restful. It's for people the Admiral's met. Has she met you? Then it's the front way, through the yard, same as everyone. Don't look at me like that. I didn't build the place. Nobody built the place.
 
@@ -606,6 +615,7 @@ script:
 [npc isl_tide_singer]
 name = Oonai, the Tide-Singer
 sprite = char.merrow
+face = face.folk.merrow.5
 script:
   if has isl_low_voice
     * {wren} holds out the whelk shell. The Tide-Singer does not take it. She bends, and puts her ear to it, and her eyes close.
@@ -657,6 +667,7 @@ script:
 [npc isl_hollow_siren]
 name = The Hollow Siren
 sprite = char.merrow
+face = face.folk.merrow.4
 script:
   * The bottom of the Undersong is a flooded hall where the water stands very still. In the middle of it, waist-deep, a Merrow woman is singing. No sound comes out. Instead, sound goes IN: the drip of the roof, the party's footsteps, {wren}'s own breath, all pulled thin toward her open mouth like smoke toward a door.
   * She turns. Where the others of her kind have a chord about them, a place in the hum, she has a silence the exact shape of a person.
@@ -690,6 +701,7 @@ script:
 [npc isl_teeth_prisoner]
 name = Purser Lowe
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if isl_lowe_freed
     isl_teeth_prisoner: I'm going. I'm composing myself. A man doesn't run out of a pirate fortress; he strolls, as if he'd been thinking of leaving anyway.
@@ -712,6 +724,7 @@ script:
 [npc isl_teeth_doorman]
 name = The Admiral's Chamberlain
 sprite = char.sailor
+face = face.folk.sailor.0
 script:
   isl_teeth_doorman: Stop. Wipe your feet. That's a Zahirati carpet through there and it was very difficult to steal.
   isl_teeth_doorman: Name? ...It's on the Roll. Sung in? ...The gate says so. Bosun Hale? ...Says you'll do. Well. That's everything. I've never had everything before. Usually one sends them back down for something.

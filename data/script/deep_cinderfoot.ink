@@ -51,6 +51,7 @@ desc = Thin iron leaves on a ring, punched by a golem. Eleven years of shifts, e
 [npc cdf_wellwife]
 name = Marjory Coombe
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   if !brakka_joined
     cdf_wellwife: Every hour, on the hour, a paving stone goes over my washing. I've stopped ducking. My sister in Brindleford has a cuckoo clock; I've got a Dvarrin.
@@ -65,6 +66,7 @@ script:
 [npc cdf_child]
 name = Pim
 sprite = char.child_m
+face = face.folk.child_m.0
 move = wander
 script:
   if !brakka_joined
@@ -82,6 +84,7 @@ script:
 [npc cdf_drunk]
 name = Wat Sorley
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   if q.cdf_canary >= 100 and cdf_strike
     cdf_drunk: I'm sober. Don't spread it. The Tally House is out, every man, and you can't picket drunk; Greta says it lowers the tone.
@@ -92,6 +95,7 @@ script:
 [npc cdf_carter]
 name = Thorgrim Axlewright
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.3
 script:
   if !grv_gate_open
     cdf_carter: Nine days. Nine days I have sat outside my own hold with a cart of human cheese for the Sworn Cup, because I was the wrong side of the door when they voted. The cheese has begun to express opinions.
@@ -104,6 +108,7 @@ script:
 [npc cdf_watcher]
 name = Silas Beck
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if !brakka_joined
     cdf_watcher: Evens she hits the left leaf, two to one the right, ten to one the bailiff. I'm running a book. She knows. She takes a tenth; says it's a filing fee.
@@ -127,6 +132,7 @@ script:
 [npc cdf_clerk]
 name = Ned Farrow
 sprite = char.scholar
+face = face.folk.scholar.1
 script:
   if q.cdf_foreman >= 100 and cdf_book_tally
     cdf_clerk: Eleven years of quarter hours. I've been set to add them up. It comes to more than the Company's worth. Mr Harrow has gone a colour I don't have an ink for.
@@ -137,6 +143,7 @@ script:
 [npc cdf_miner]
 name = Dunstan Pike
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if dph_foreman_dead
     cdf_miner: Somebody scrapped the Foreman. I heard it stopped mid-word. "YOU ARE D." And down. I've been saying "you are d" to the lads all week. It doesn't get old.
@@ -149,6 +156,7 @@ script:
 [npc cdf_dog]
 name = A Brown Dog
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * The dog is lying with its nose toward the churchyard, where there is a square of ground as white as a new page. Its tail moves when you come near, and stops when it sees you are not the right person.
   * It does not know who the right person is, any more. It knows about waiting.
@@ -156,6 +164,7 @@ script:
 [npc cdf_mourner]
 name = Ada Ansel
 sprite = char.elder_f
+face = face.folk.elder_f.5
 script:
   if q.cdf_plot >= 100 and cdf_plot_told
     cdf_mourner: "Jonas Ansel, hewer, husband of Ada." I say it every morning, like a lesson. It doesn't bring anything back. But it gives the crying somewhere to sit.
@@ -190,6 +199,7 @@ script:
 [npc cdf_letter_girl]
 name = Nell Pask
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if q.cdf_letter >= 100
     if cdf_letter_whole
@@ -233,6 +243,7 @@ script:
 [npc cdf_marrow]
 name = Abel Marrow
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   if q.cdf_canary >= 100
     if cdf_strike
@@ -267,6 +278,7 @@ script:
 [npc cdf_ricket]
 name = Tam Ricket
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   if q.cdf_claim >= 100
     if cdf_claim_truth
@@ -295,6 +307,7 @@ script:
 [npc cdf_gudrun]
 name = Gudrun Halfshare
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   if q.cdf_claim >= 100
     if cdf_claim_truth
@@ -382,6 +395,7 @@ script:
 [npc cdf_innkeeper]
 name = Bess Coaley
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   if !brakka_joined
     cdf_innkeeper: The Slag and Lantern. Beds are thirty. Yes, thirty. There's a lawyer with a siege engine up the road and every carter for ten leagues is stuck in my yard; I could charge sixty and they'd thank me.
@@ -407,6 +421,7 @@ script:
 [npc cdf_inn_miner]
 name = Garrick Stope
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if dph_foreman_dead
     cdf_inn_miner: First full week's pay in eleven years. I didn't know what to do with it. I bought a hat. I don't even like hats.
@@ -417,6 +432,7 @@ script:
 [npc cdf_inn_teamster]
 name = Hale Brannock
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   if !grv_gate_open
     cdf_inn_teamster: Forty barrels of lamp oil for the Thousand Anvils, bought, paid for and going nowhere. I've a contract. It's carved. D'you know what a Dvarrin does to you if you break a carved contract? Nothing. He just writes it on his beard, and then his grandchildren won't sell to yours.
@@ -426,6 +442,7 @@ script:
 [npc cdf_inn_singer]
 name = Lark Tolley
 sprite = char.bard
+face = face.folk.bard.4
 script:
   cdf_inn_singer: "Oh, the first man down was Jacky Dunn, and he went for the silver bright. And the second man down was..."
   * She stops. Her hand stays on the strings.
@@ -440,6 +457,7 @@ script:
 [npc cdf_shopkeep]
 name = Odd Thackeray
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if !brakka_joined
     cdf_shopkeep: Odd's Sundries. Odd's the name, not the stock. Though I'll grant you the stock. Going below? Everybody who comes in here with a clean face is going below.
@@ -452,6 +470,7 @@ script:
 [npc cdf_shop_customer]
 name = Ragna Underhill
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.4
 script:
   if !grv_gate_open
     cdf_shop_customer: I came out for an afternoon's marketing. One afternoon. Now I am an exile, with a string bag. He labels his jars in INK. I have told him. The salt says "sugar" every time it's damp.
@@ -461,6 +480,7 @@ script:
 [npc cdf_smith]
 name = Bram Halloran
 sprite = char.smith
+face = face.folk.smith.0
 script:
   cdf_smith: Halloran and Daughter. I'm Halloran. You want Daughter. I do the shoeing and the sign; she does anything with an edge.
   if grv_gate_open
@@ -469,6 +489,7 @@ script:
 [npc cdf_smith_daughter]
 name = Pru Halloran
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   if !brakka_joined
     cdf_smith_daughter: Dvarrin pattern, Cinderfoot iron. I learned off a hill-smith who came down for the cattle fair and stayed for the argument. Every blade's oath-cut in the fuller. I don't know what the oath says. I copy it very carefully.
@@ -481,6 +502,7 @@ script:
 [npc cdf_ricket_wife]
 name = Jen Ricket
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if q.cdf_claim >= 100 and cdf_claim_truth
     cdf_ricket_wife: Will Oakes. I've been laying his place for a month without knowing whose it was. I'll go on laying it. Tam says it's daft. Tam put a pasty on the plate Sunday when he thought I wasn't looking.
@@ -491,6 +513,7 @@ script:
 [npc cdf_curio_dealer]
 name = Vesper Quill
 sprite = char.noble_f
+face = face.folk.noble_f.1
 script:
   if cdf_pebble_sold and !cdf_pebble_back
     cdf_curio_dealer: The word-pebble? In the case, dear, between the owl and the saint. Eight hundred. It was five when I bought it, I know, but it has since acquired provenance. You gave it that. One oughtn't to sell things one may want back.
@@ -541,6 +564,7 @@ stage 20 = The slab named the plot: Jonas Ansel, hewer, husband of Ada. She does
 [npc cdf_priest]
 name = Knot-Father Wick
 sprite = char.priest
+face = face.folk.priest.2
 script:
   if q.cdf_plot >= 100
     if cdf_plot_told
@@ -572,6 +596,7 @@ script:
 [npc cdf_chapel_widow]
 name = Old Tobiah
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   cdf_chapel_widow: "Bind the roof, Binder. Bind the prop and the beam. Bind my lad's lamp to his hat and my lad to the cage and the cage to the rope." Forty years a hewer's father. You'd think the prayer would wear smooth. It doesn't.
   if dph_white_seen
@@ -626,6 +651,7 @@ stage 30 = Carry Brand's reply back to Nell Pask in Cinderfoot. It weighs eleven
 [npc cdf_factor]
 name = Mr Pell Harrow
 sprite = char.noble_m
+face = face.folk.noble_m.2
 script:
   if !cdf_factor_met
     set cdf_factor_met
@@ -697,6 +723,7 @@ script:
 [npc cdf_assayer]
 name = Sten Truegrain
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.3
 script:
   if q.cdf_letter >= 100 and cdf_letter_whole
     cdf_assayer: Nell Pask has declined my offer. In writing. In INK. I weighed the letter. It came to nothing at all, and I find I had hoped it would come to more.
@@ -709,6 +736,7 @@ script:
 [npc cdf_steward]
 name = Greta Lowe
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if !cdf_steward_met
     set cdf_steward_met
@@ -758,6 +786,7 @@ script:
 [npc cdf_tally_widow]
 name = Hesper Dunn
 sprite = char.elder_f
+face = face.folk.elder_f.3
 script:
   cdf_tally_widow: Named for the Archmagister, I was; my mother had ideas. I draw four pence a week widow's fund. My Jack's on that wall, third row. I can read it with my fingers in the dark. That's the good of stone.
   if cdf_strike
@@ -766,6 +795,7 @@ script:
 [npc cdf_tally_old]
 name = Borin Halfpick
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.4
 script:
   if !grv_gate_open
     cdf_tally_old: I have lived in Cinderfoot sixty years. My wife was human. They shut the Gate and all at once I am "one of the hill-folk caught outside". I was not caught. I was at home.
@@ -775,6 +805,7 @@ script:
 [npc cdf_tally_young]
 name = Col Stope
 sprite = char.child_m
+face = face.folk.child_m.2
 script:
   if dph_foreman_dead
     cdf_tally_young: Da says the Foreman's dead and I'm to go down Monday after all. I'd got used to being frightened of it. Now I've only the dark to be frightened of, and that's not got a name.
@@ -784,6 +815,7 @@ script:
 [npc cdf_canary]
 name = Duchess
 sprite = char.chicken
+face = face.folk.chicken.0
 script:
   if q.cdf_canary >= 100
     * Duchess is singing. It is not a tune. It is the noise of something very small insisting that it was right all along.
@@ -794,6 +826,7 @@ script:
 [npc cdf_marrow_wife]
 name = Hesta Marrow
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.cdf_canary >= 100
     cdf_marrow_wife: She started up the morning they boarded Second Level. Abel sat down on the floor and listened for an hour. Forty-four years married and that's twice I've seen him cry; the other was a pit pony.
@@ -803,6 +836,7 @@ script:
 [npc cdf_gudrun_nephew]
 name = Snorri
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.3
 script:
   if q.cdf_claim >= 100 and cdf_claim_truth
     cdf_gudrun_nephew: Aunt had me carve it under the stool, deep: WILL OAKES SAT HERE. I asked how tall he was, to get the height right. She said, "Tall. For a human. I think. Carve it at tall."
@@ -842,6 +876,7 @@ script:
 [npc dph_foreman]
 name = The Foreman
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.3
 script:
   * A golem of riveted iron with an anvil for a head stands square in the gallery, a punch in one fist and a ring of iron leaves in the other. A candle-stub burns on its brow where no candle ought to stay lit.
   "The Foreman": SHIFT IS NOT OVER. YOU ARE LATE BY ELEVEN YEARS. YOU ARE DOCKED.

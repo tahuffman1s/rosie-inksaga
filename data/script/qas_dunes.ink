@@ -4,6 +4,7 @@
 [npc qas_hatchling]
 name = Ikki, a hatchling
 sprite = char.serrak
+face = face.folk.serrak.5
 move = wander
 script:
   if q.mq04 >= 65 and qas_trial_honour
@@ -16,6 +17,7 @@ script:
 [npc qas_firekeeper]
 name = Rathss, fire-keeper
 sprite = char.serrak
+face = face.folk.serrak.0
 script:
   if library_burned
     qas_firekeeper: Your paper-house burned. At this fire I said the name of it, at dusk, with our own lost. "The Library." The hatchlings asked what it was. I said: a dune that softskins built, and tried to stop the wind.
@@ -34,6 +36,7 @@ script:
 [npc qas_trader]
 name = Ossk, trader
 sprite = char.serrak
+face = face.folk.serrak.1
 script:
   if q.slt_glass == 10
     if qas_trial_honour
@@ -55,6 +58,7 @@ script:
 [npc qas_exile]
 name = Shevvat, returned exile
 sprite = char.serrak
+face = face.folk.serrak.3
 script:
   if q.slt_glass == 10
     qas_exile: You want sand. I hear everything. Nobody speaks to me, so I listen.
@@ -76,6 +80,7 @@ script:
 [npc qas_dunescholar]
 name = Doctor Mahyar of the Athenaeum
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   if party saffi
     qas_dunescholar: Is that... Mistress al-Zahir? From the second-year Combustion seminar? You set my sleeve on fire!
@@ -90,6 +95,7 @@ script:
 [npc qas_tentkeeper]
 name = Hahn, tent-keeper
 sprite = char.serrak
+face = face.folk.serrak.2
 script:
   qas_tentkeeper: Guest tent. The beds are sand. Softskins complain. Then they sleep eleven hours. Eight gold. The water is extra, because it is water.
   choice
@@ -102,6 +108,7 @@ script:
 [npc qas_izzra]
 name = Izzra the sand-reader
 sprite = char.serrak
+face = face.folk.serrak.2
 script:
   if q.qas_wind == 0
     qas_izzra: Softskin feet. Four of you, or fewer; one is heavy and tries not to be. Come in. I am blind; I am not deaf.

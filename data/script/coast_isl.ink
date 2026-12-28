@@ -37,6 +37,7 @@ stage 30 = You know where the Sovereign Remedy lies, and you have her cargo: one
 [npc isl_dockmaster]
 name = Dockmaster Brine
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if q.isl_q_kraken == 20
     isl_dockmaster: You WHAT? The eye. Show me the. Sweet spilled Nix, that's the eye. That's looked at me. Off the Maw in '91, I was in the maintop, it looked at me like a man choosing a pie.
@@ -57,6 +58,7 @@ script:
 [npc isl_angler]
 name = A Corsair, Fishing
 sprite = char.pirate
+face = face.folk.pirate.3
 script:
   isl_angler: Shh. I've retired. I was a terror of the seas for eleven years and now I'm a terror of this one mackerel, who knows me, and despises me.
   if party brakka
@@ -66,6 +68,7 @@ script:
 [npc isl_bounty_board]
 name = The Bounty Post
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   * A mast-stump with notices nailed to it, and a boy paid to read them to those who can't. He does it in one breath.
   if isl_kraken_dead
@@ -84,6 +87,7 @@ script:
 [npc isl_ring_champion]
 name = Mauler Madge
 sprite = char.pirate
+face = face.folk.pirate.7
 script:
   if q.isl_q_ring == 100
     if isl_ring_thrown
@@ -158,6 +162,7 @@ script:
 [npc isl_ring_bookie]
 name = Pinch
 sprite = char.thief
+face = face.folk.thief.3
 script:
   if q.isl_q_ring == 100
     if isl_ring_thrown
@@ -183,6 +188,7 @@ script:
 [npc isl_pilot_kid]
 name = Reckon's Girl
 sprite = char.child_f
+face = face.folk.child_f.4
 script:
   if q.isl_q_remedy >= 20
     isl_pilot_kid: Grandda drew your wreck on the table in gravy. He does the whole coast in gravy. I'm not allowed to clear the plates till he's finished the soundings.
@@ -192,6 +198,7 @@ script:
 [npc isl_teeth_sentry]
 name = Flag Sentry
 sprite = char.pirate
+face = face.folk.pirate.3
 script:
   if isl_sung_in
     isl_teeth_sentry: Sung in? Then the Teeth are yours to climb. South gate, cliff road. Watch the afternoon watch. They're bored, and the Admiral says anybody that gets past them was worth seeing.
@@ -201,6 +208,7 @@ script:
 [npc isl_parrot]
 name = A Crow in a Bandana
 sprite = char.crow
+face = face.folk.crow.0
 script:
   "The Crow": Pieces of... pieces of... pieces.
   * It is a crow. Somebody has tied a blotted rag round its neck and tried to teach it the business. It looks at {wren} with the weary dignity of a bird miscast.
@@ -208,6 +216,7 @@ script:
 [npc isl_marooned]
 name = Marooned Bill
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   isl_marooned: I was marooned. Nine years on a rock the size of a cart. They came back for me in the end and I'd got used to it. I can't sleep in a bed now. I sleep on that barrel. The barrel understands.
   if has_ship
@@ -216,6 +225,7 @@ script:
 [npc isl_pedlar]
 name = A Pedlar of Relics
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   isl_pedlar: Genuine feather of the First Pen! Plume of Tides, the very one! Three gold. I've a bag of them. The Admiral's is a copy, I had it from a man.
   choice
@@ -232,12 +242,14 @@ script:
 [npc isl_gate_left]
 name = South Gate Watch
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   isl_gate_left: South road. Teeth at the end of it. There's corsairs' leavings in the long grass between: crabs big as dogs, sirens on the rocks, and the odd shipmate who drowned and won't accept it. Keep to the path and don't answer anything that sings.
 
 [npc isl_gate_right]
 name = South Gate Watch
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if q.isl_q_remedy >= 20
     isl_gate_right: The old physic-wreck? East along the shore from here, on the shingle below the red cliff. We leave her be. There's a purser aboard still doing his books, and he was a civil man, by all accounts, when he'd a pulse.
@@ -247,6 +259,7 @@ script:
 [npc isl_ship_dog]
 name = A Ship's Dog
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * A one-eared dog with a tarred tail is asleep in the exact middle of the lane, as one who has outlived three captains and expects to outlive this conversation.
 
@@ -255,6 +268,7 @@ script:
 [npc isl_innkeeper]
 name = Long Meg
 sprite = char.innkeeper
+face = face.folk.innkeeper.4
 script:
   isl_innkeeper: The Long Drop. Named for the privy, before you ask; it's over the cliff. Forty a night, and that's with a door that locks, which on this island is a luxury item.
   choice
@@ -270,6 +284,7 @@ script:
 [npc isl_inn_gunner]
 name = Master Gunner Tobe
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if plume_tides
     isl_inn_gunner: I was laying the Teeth's sea-battery on those fire-ships when the jester's quill broke. I felt it. Every gun on the rampart went off at once and none of us had touched a match. I'm a practical man. I'm having another drink.
@@ -279,6 +294,7 @@ script:
 [npc isl_inn_navigator]
 name = Navigator Sills
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   isl_inn_navigator: I keep the league's rutter. Courses, soundings, landmarks. I've started a second book. It's for places that were in the first book and aren't in the sea.
   if knows_asterane
@@ -289,6 +305,7 @@ script:
 [npc isl_inn_singer]
 name = Poll Marrow
 sprite = char.bard
+face = face.folk.bard.4
 script:
   if isl_debt_paid
     isl_inn_singer: She threw the bell from the stern window. I've made it eight verses. In mine she cries. She didn't cry. But a song's allowed to know better.
@@ -303,6 +320,7 @@ script:
 [npc isl_shop_fence]
 name = Mister Lightly
 sprite = char.thief
+face = face.folk.thief.2
 script:
   if has isl_remedy_cask
     isl_shop_fence: Hold still. Is that a Crown physic-cask? Sealed? With the old queen's cipher? I'll give you nine hundred for it and I'll have sold it by supper to a duke who thinks he's dying.
@@ -320,6 +338,7 @@ script:
 [npc isl_shop_armourer]
 name = Bess Halfhand
 sprite = char.smith
+face = face.folk.smith.6
 script:
   isl_shop_armourer: Back room's mine. Prize-goods: Qasrethi steel, Calder mail, a Dvarrin maul some fool tried to board us with. I've filed the names off. If you see your own crest, I'll knock a tenth off for the embarrassment.
   shop isl_armourer
@@ -327,6 +346,7 @@ script:
 [npc isl_needle_nan]
 name = Needle Nan
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   isl_needle_nan: Sails, flags and skin. I'll sew a main course or ink an anchor on your arm, and I use the same needle, so decide which you want before you sit.
   if party elowen
@@ -339,6 +359,7 @@ script:
 [npc isl_nan_customer]
 name = A Corsair, Regretting It
 sprite = char.pirate
+face = face.folk.pirate.3
 script:
   isl_nan_customer: I asked for "Mother". She's done "Moth". I daren't say. She's got the needle.
 
@@ -347,6 +368,7 @@ script:
 [npc isl_aunt_sixes]
 name = Aunt Sixes
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if isl_debt_paid
     isl_aunt_sixes: Paid. I felt it land. I was asleep and my dice jumped off the shelf and came up a one and a one; first honest ones I've seen from that pair in twenty years.
@@ -395,6 +417,7 @@ script:
 [npc isl_shrine_loser]
 name = A Man with One Boot
 sprite = char.pirate
+face = face.folk.pirate.0
 script:
   isl_shrine_loser: I bet a boot. I don't know why I bet a boot. The dice were warm and I'd nothing else on me but a boot. I'm waiting to see if my luck turns so I can win it back.
   isl_shrine_loser: It's that one, on the altar. With the candle in it.
@@ -413,6 +436,7 @@ script:
 [npc isl_old_reckon]
 name = Old Reckon
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if q.isl_q_remedy == 10
     isl_old_reckon: Marrin sent you. Don't deny it; you're holding half a chart like a man holding half a sandwich. I've the other half. Had. I burned it in '94 to spite her. Best fire I ever sat by.
@@ -430,6 +454,7 @@ script:
 [npc isl_surgeon]
 name = Surgeon Hacke
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   if isl_cask_given
     isl_surgeon: The fever broke on the second night. I've given a spoonful to every sick bunk on the strand since and there's a third of the cask left. Fifty-nine years in a wreck and it's the finest physic I ever handled. They made things properly, for queens.
@@ -457,6 +482,7 @@ script:
 [npc isl_patient]
 name = A Feverish Lad
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   if isl_cask_given
     isl_patient: I'm up. I'm allowed to the door and back. It tasted like a church. He says a queen was meant to have it. I said I'd say thank you to her and he went quiet.
@@ -468,6 +494,7 @@ script:
 [npc isl_merrow_ullo]
 name = Ullo, Shallow-Speaker
 sprite = char.merrow
+face = face.folk.merrow.0
 script:
   if plume_tides
     isl_merrow_ullo: The dry-foot who carried the feather out of the fire. The whole Deep hummed your going. You have a note here now, do you know? A guest-note. It is a little flat. We like it.
@@ -482,12 +509,14 @@ script:
 [npc isl_merrow_pearler]
 name = A Pearl-Diver
 sprite = char.merrow
+face = face.folk.merrow.7
 script:
   isl_merrow_pearler: I trade with the top. A pearl for a hook, a hook for a pearl. They always want it written. "Sign here." I sing them my name and they say that is not a signature. It is the only one I have. It took my mother a year to compose.
 
 [npc isl_merrow_bather]
 name = An Elder in the Shallows
 sprite = char.merrow
+face = face.folk.merrow.3
 script:
   isl_merrow_bather: Sit. Put your feet in. You top-folk hurry so. You are like the foam: very busy, very white, gone.
   if party elowen
@@ -497,6 +526,7 @@ script:
 [npc isl_merrow_child]
 name = A Merrow Child
 sprite = char.merrow
+face = face.folk.merrow.3
 move = wander
 script:
   isl_merrow_child: You have no gills! How do you sing under? ...You DON'T? But then when you are sad at the bottom of the water, who hears?
@@ -509,6 +539,7 @@ script:
 [npc isl_merrow_shells]
 name = The Shell-Seller
 sprite = char.merrow
+face = face.folk.merrow.3
 script:
   isl_merrow_shells: I will take your round metal. I do not know why you love it; it has no voice. Tap it. See? Dead. But the top-traders want it, so I want it, so here we are.
   shop isl_merrow_shells
@@ -516,6 +547,7 @@ script:
 [npc isl_merrow_warmer]
 name = Keeper of the Warm Pool
 sprite = char.merrow
+face = face.folk.merrow.2
 script:
   isl_merrow_warmer: You are tired in the bones, dry-foot. The warm pool mends that. Lie in it until the chord has gone round once. It asks thirty of your dead metal; the pool does not care, but I am saving for a hook.
   choice
@@ -526,6 +558,7 @@ script:
 [npc isl_merrow_philosopher]
 name = One Who Floats and Thinks
 sprite = char.merrow
+face = face.folk.merrow.2
 script:
   isl_merrow_philosopher: The top-folk say the world is a page. Perhaps. But a page lies ON something. A desk. A hand. We say: the sea is what the page floats on. When your page is scraped thin, it is our water that shows through.
   if knows_asterane
@@ -536,6 +569,7 @@ script:
 [npc isl_choir_alto]
 name = Choir-Voice Issa
 sprite = char.merrow
+face = face.folk.merrow.5
 script:
   if has isl_merrow_verse or isl_sung_in
     isl_choir_alto: We have our floor again. I had forgotten how it felt to sing with something under me. A year I have been treading water in my own song.
@@ -545,6 +579,7 @@ script:
 [npc isl_choir_bass]
 name = Choir-Voice Bram
 sprite = char.merrow
+face = face.folk.merrow.3
 script:
   if has isl_merrow_verse or isl_sung_in
     isl_choir_bass: It is back. I am not going to talk. I have talked flat for a year to anyone who would listen and it was like eating sand. I am only going to do THIS.
@@ -556,6 +591,7 @@ script:
 [npc isl_merrow_nurse]
 name = Nurse of the Pools
 sprite = char.merrow
+face = face.folk.merrow.6
 script:
   if q.psb_q_cylinder == 10 and has psb_wax_cylinder
     isl_merrow_nurse: What is that? A shell made by hands? For CATCHING a song? ...Ah. The dry-woman with the needle. She has sat off our islet in a boat for eleven summers, holding that thing up like a beggar's cup. We stop singing. We are not cruel. But one does not sing into a trap.
@@ -583,6 +619,7 @@ script:
 [npc isl_merrow_dicer]
 name = Old Thessaly, Who Throws Shells
 sprite = char.merrow
+face = face.folk.merrow.7
 script:
   isl_merrow_dicer: You want to see? Three cowries. Mouth up, mouth down. It is not a wager. It is a way of asking the water what it thinks. My grandmother's grandmother played it on this rock.
   isl_merrow_dicer: Then a dry man came with three bones that had dots. He said: "Same game. But we PUT something on it." She put the grey feather, because it was the nearest thing. She thought it was a new way of asking. He threw six, six, six, and laughed, and took it up the tide. She waited two days for him to throw again. She thought it was still his turn.
@@ -598,6 +635,7 @@ script:
 [npc isl_merrow_guard]
 name = Warden of the Far Pools
 sprite = char.merrow
+face = face.folk.merrow.3
 script:
   if isl_siren_dead
     isl_merrow_guard: It is quiet below. I can hear the drip again. I had her note, once; we hatched the same spring. I am singing it into the rest where she was. Somebody should.
@@ -618,6 +656,7 @@ script:
 [npc isl_castaway]
 name = Brother Anselm, Once
 sprite = char.monk
+face = face.folk.monk.2
 script:
   isl_castaway: I came to transcribe them. Forty years ago. An Athenaeum mission: "On the Oral Literature of the Merrow, with Notation." I had six notebooks and a crate of pens.
   isl_castaway: I listened for a year before I wrote a line. Then another year. One morning I picked up the pen and could not think what it was for. I have not written a word since. I cannot read now, either. Letters look like dead insects.
@@ -632,6 +671,7 @@ script:
 [npc isl_merrow_coralsmith]
 name = The Coral-Smith
 sprite = char.merrow
+face = face.folk.merrow.2
 script:
   isl_merrow_coralsmith: I grow rods and rings. You do not hammer coral; you persuade it. I sing at a branch for a season and it comes the shape I want, or the shape it wants, and we call that the same.
   shop isl_coralsmith
@@ -660,6 +700,7 @@ script:
 [npc isl_yard_powder]
 name = Powder-Monkey
 sprite = char.child_m
+face = face.folk.child_m.3
 script:
   if plume_tides
     isl_yard_powder: I ran forty charges up to the sea-battery the night of the fire and didn't drop one. The Admiral said I'd make a gunner. Then she said, "or a good cautionary tale." I'm going with gunner.
@@ -669,12 +710,14 @@ script:
 [npc isl_yard_cook]
 name = The Teeth's Cook
 sprite = char.villager_m
+face = face.folk.villager_m.2
 script:
   isl_yard_cook: Soup for two hundred, in a copper that was a church bell. It gives the broth a tone. Bosun Hale says it's always cold by the time it's up the stairs. I say the stairs are long and the Admiral built them, take it up with her.
 
 [npc isl_yard_lookout]
 name = Lookout
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if plume_tides
     isl_yard_lookout: I saw him come. That's the thing. I saw a white seam open in the air over the roads, like someone slitting a sail, and a man step out of it on to nothing, and then the fire. I shouted. I'd have shouted sooner if I'd believed it.
@@ -684,6 +727,7 @@ script:
 [npc isl_court_mate]
 name = First Mate Okonjo
 sprite = char.pirate
+face = face.folk.pirate.3
 script:
   if isl_vance_done
     isl_court_mate: We lost the Debt and eleven hulls beside. We lost not one hand. She had every boat on the island out pulling men from the water before the masts fell. That's what an Admiral is. The feather was only what people looked at.
@@ -693,6 +737,7 @@ script:
 [npc isl_court_nix_dicer]
 name = A Courtier with Dice
 sprite = char.thief
+face = face.folk.thief.1
 script:
   if isl_debt_paid
     isl_court_nix_dicer: The dice have gone honest. All over the Teeth, since she threw that bell. I've lost eleven straight. It's horrible. I think it might be fair.
@@ -702,6 +747,7 @@ script:
 [npc isl_court_gunner]
 name = Captain of the Guns
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if isl_r1 and !isl_vance_done
     isl_court_gunner: You put her on the carpet. I've served her nineteen years and seen that twice, and the other time was her mother.
@@ -711,6 +757,7 @@ script:
 [npc isl_court_cabin_boy]
 name = Dobbin
 sprite = char.child_m
+face = face.folk.child_m.3
 script:
   if isl_vance_done
     isl_court_cabin_boy: I rolled the keg for the last time. She says we're retiring it. It's going to be a table. It's the bravest sand in the world.
@@ -739,6 +786,7 @@ script:
 [npc isl_wreck_purser]
 name = Purser Venn
 sprite = char.ghost
+face = face.folk.ghost.3
 script:
   if isl_purser_done
     * The strong-room is empty. A loop of rope lies on the deck, still knotted, round nothing.

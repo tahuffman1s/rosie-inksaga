@@ -23,7 +23,7 @@ learn = 18 illuminate
 learn = 24 strike_out
 learn = 32 redact
 learn = 42 rewrite
-desc = An Unwritten foundling of Hollowmere. No name in the Margin; no fate to read.
+desc = A foundling raised by the lamplighter of Hollowmere.
 
 [hero corwin]
 name = Corwin
@@ -46,7 +46,7 @@ learn = 12 cleave
 learn = 17 old_oath
 learn = 22 hold_the_line
 learn = 30 last_stand
-desc = Once Knight-Commander of Caldermark. Keeps promises after they stop being convenient.
+desc = A former commander of the king's knights.
 
 [hero saffi]
 name = Saffi
@@ -74,7 +74,7 @@ learn = 25 ember3
 learn = 28 rime3
 learn = 31 storm3
 learn = 40 meteor
-desc = Safiya al-Zahir of Zahirat. Corrects grammar mid-battle.
+desc = A gifted young mage from Zahirat.
 
 [hero elowen]
 name = Elowen
@@ -103,7 +103,7 @@ learn = 30 leaf3
 learn = 34 heartseeker
 learn = 38 dawn3
 learn = 44 purify
-desc = A Sylvar ranger whose life-script is fading from the wrist upward.
+desc = A Sylvar ranger with a wasting illness.
 
 [hero brakka]
 name = Brakka
@@ -126,7 +126,7 @@ learn = 17 tinker
 learn = 20 rockslide
 learn = 24 rune_ward
 learn = 33 verdict
-desc = Dvarrin of the Deepholds. Her maul is named Counter-argument.
+desc = A Dvarrin smith who never loses an argument.
 
 [hero nib]
 name = Nib
@@ -150,7 +150,7 @@ learn = 24 lullaby
 learn = 27 pocket_sand
 learn = 32 big_hop
 learn = 36 jackpot
-desc = A Murkin thief and ballad-monger. The Greatest Jumper of the Lower Lilies.
+desc = A Murkin thief and singer.
 
 [hero mari]
 name = Mari
@@ -176,7 +176,7 @@ learn = 35 still
 learn = 37 blank2
 learn = 40 dusk3
 learn = 46 blank3
-desc = Ghost-text of the Second Writing. She has waited two thousand years for someone she could not read.
+desc = A ghost from a world that was erased.
 
 [hero isolde]
 name = Isolde
@@ -197,4 +197,4 @@ learn = 1 dark_edge
 learn = 1 sweep
 learn = 32 iron_vow
 learn = 38 name_cut
-desc = She struck her own name from the rolls so that no one could use it against the people she loved.
+desc = A knight who removed her own name from the records.

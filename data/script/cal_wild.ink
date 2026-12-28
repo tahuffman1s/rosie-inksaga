@@ -20,6 +20,7 @@ stage 20 = You have a rubbing of the lost verse. It gives thanks to six. Take it
 [npc bar_shade]
 name = A Soldier of the Downs
 sprite = char.ghost
+face = face.folk.ghost.0
 script:
   if q.bar_letter >= 10
     bar_shade: You have it still? Or it is delivered? Do not tell me which. I have only just learned to hope, and I should like to practise a while.
@@ -102,6 +103,7 @@ script:
 [npc cal_gatekeeper]
 name = Brother Porter
 sprite = char.monk
+face = face.folk.monk.0
 script:
   if aldric_dead
     cal_gatekeeper: The gate is open to anyone from the city. We have straw, soup, and no questions. Go in.
@@ -112,12 +114,14 @@ script:
 [npc cal_pilgrim]
 name = Pilgrim
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   cal_pilgrim: I walked from Gullsworth to pray for my son. He's at sea. Or he was lost at sea. Or I never had a son. I've walked eleven days and I change my mind at every milestone.
 
 [npc cal_novice]
 name = Novice Hew
 sprite = char.monk
+face = face.folk.monk.3
 move = wander
 script:
   cal_novice: I'm on well duty. Our water's still the right colour. Brother Infirmarian has me check it every hour and write "clear" in a book. Two months of "clear". I've started doing it in different hands, for variety.
@@ -125,6 +129,7 @@ script:
 [npc cal_herbalist]
 name = Brother Simples
 sprite = char.monk
+face = face.folk.monk.3
 script:
   cal_herbalist: Feverfew, comfrey, self-heal. And rue, for remembrance; I've planted three beds of it this year. I don't know that it works. It's what I can do.
   if jars_kept
@@ -133,6 +138,7 @@ script:
 [npc cal_sexton]
 name = Brother Delver
 sprite = char.monk
+face = face.folk.monk.2
 script:
   cal_sexton: Crypt's through that door. First brothers are down there, three levels of them, and they were quiet for five hundred years. This spring they've started reading. Aloud. I hear the office going up through the floor at night, and it's got a verse in it I don't know.
   cal_sexton: Prior says not to go down. Prior also says not to stop people who are armed and determined. I'd take a light. It's black as a hat.
@@ -140,6 +146,7 @@ script:
 [npc cal_prior]
 name = Prior Benedek
 sprite = char.priest
+face = face.folk.priest.3
 script:
   if q.gry_names < 100 and has gry_roll
     cal_prior: What is that you carry? A muster roll. Greywatch. ...Ninety-one, and their villages.
@@ -177,6 +184,7 @@ script:
 [npc cal_cantor]
 name = Brother Cantor
 sprite = char.monk
+face = face.folk.monk.1
 script:
   if q.cal_verse == 20 and has cal_verse
     * You give him the rubbing. He reads it moving his lips, then hums it, fitting the words to the breath after the third verse. They fit. They were made to.
@@ -222,6 +230,7 @@ script:
 [npc cal_penitent]
 name = Old Knight
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   if party corwin
     cal_penitent: Hale? Corwin Hale? They said you'd... well. They said the same of me. I took the cowl after the retreat. It's quieter than drink and the hours are worse.
@@ -253,6 +262,7 @@ script:
 [npc cal_infirmarian]
 name = Brother Leech
 sprite = char.monk
+face = face.folk.monk.2
 script:
   cal_infirmarian: We have one patient. A carter found him on the north road, walking south, grey to the lips. He has no fever. He has no anything. I ask his name and he says "it's read at night".
   cal_infirmarian: I have tried broth, I have tried bleeding, I have tried shouting. The only thing that makes him turn his head is the dusk reading of names. So I have him carried in for it. It is not physic. It is all I have.
@@ -262,6 +272,7 @@ script:
 [npc cal_faded_patient]
 name = Grey Man
 sprite = char.faded
+face = face.folk.faded.0
 script:
   if q.gry_names == 100 and gry_roll_end == 2
     cal_faded_patient: Here. ...Here. Hob Carter. Here, Serjeant.
@@ -272,6 +283,7 @@ script:
 [npc cal_hosteller]
 name = Brother Hosteller
 sprite = char.monk
+face = face.folk.monk.0
 script:
   cal_hosteller: Guests eat what the brothers eat, which is a penance, and drink what the brothers distil, which makes up for it. The still-room sells to travellers. For the roof.
   shop cal_abbey_shop

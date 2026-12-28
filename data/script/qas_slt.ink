@@ -4,6 +4,7 @@
 [npc slt_foreman]
 name = Foreman Rostam
 sprite = char.smith
+face = face.folk.smith.1
 script:
   if q.slt_strike == 0
     slt_foreman: Shift's stood down. Don't ask the Overseer why; he'll tell you "superstition". Ask me.
@@ -41,6 +42,7 @@ script:
 [npc slt_striker]
 name = Davud, a cutter
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.slt_strike == 100
     slt_striker: We're back at the face. Upper galleries only. Rostam calls the roll like a priest reading the dead, and we answer like it's a wedding. Makes a man feel he's on the books of the world.
@@ -51,6 +53,7 @@ script:
 [npc slt_waterwoman]
 name = Fereshteh at the well
 sprite = char.villager_f
+face = face.folk.villager_f.5
 script:
   if slt_paid_families
     slt_waterwoman: Eleven purses went out. I got one. I said, what's this for? They said, for your husband's back wages. I said, I've never had a husband. They said: sign here. So I signed. And then I went home and counted the hooks by the door, and there's two.
@@ -61,6 +64,7 @@ script:
 [npc slt_boy]
 name = Arman
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   slt_boy: I'm going to be a cutter. You get a tag with your name on. If you lose your tag you're nobody and they dock you. That's why you hang it on the board when you come up. So they know you came up.
@@ -70,6 +74,7 @@ script:
 [npc slt_carter]
 name = Sina's mate, a carter
 sprite = char.farmer
+face = face.folk.farmer.3
 script:
   if library_burned
     slt_carter: Carried salt to Zahirat the week of the fire. Came back with the cart full of singed books; the Keeper's sending them out to any town with a dry cellar. There's eighty in the Company Store behind the lamp-oil. We take turns reading them, so they know they're minded.
@@ -79,6 +84,7 @@ script:
 [npc slt_gossip]
 name = Mahtab
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   if q.slt_strike == 100 and slt_paid_families
     slt_gossip: The Overseer's still in his office. Thinner about the purse. He nods to everyone now. It's unnerving. I preferred him when he looked through us; you knew where you stood.
@@ -90,6 +96,7 @@ script:
 [npc slt_peddler]
 name = A glass peddler
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   slt_peddler: Anoush's glass, second quality: bubbles in it, but honest bubbles. Lenses, beads, bottles. The good lenses go to the Library for the old copyists. These are for people who only need to see roughly.
   if q.slt_glass == 100 and slt_glass_torn
@@ -98,6 +105,7 @@ script:
 [npc slt_widow]
 name = Grandmother Soheila
 sprite = char.elder_f
+face = face.folk.elder_f.2
 script:
   if q.slt_strike >= 20
     slt_widow: "Little Abbas." Say it again. ...No. But my knees went, when you said it. My knees knew something. I've a small coat in the chest that fits nobody in the family. I've been meaning to give it away for a week and I can't get it as far as the door.
@@ -107,6 +115,7 @@ script:
 [npc slt_raker]
 name = Hormoz the pan-raker
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   slt_raker: Evaporation pans. Brine in, sun on, salt out. I rake. It's the one job in Saltreach where the Calligarchy can't work out how to make you fill in a form: your hands are wet.
   if party brakka
@@ -115,6 +124,7 @@ script:
 [npc slt_gravedigger]
 name = Old Kambiz
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   slt_gravedigger: Five stones in that row. I cut four of 'em. The middle one in the back's gone to a white patch, and I'll tell you what I can't get past: I've a bill in my book for cutting FIVE. Paid. In my own hand.
   slt_gravedigger: So somebody died, and was mourned, and paid for. And now even their stone's been took. That's hard. That's being dead twice.
@@ -132,6 +142,7 @@ script:
 [npc slt_serrak]
 name = Vashti-of-the-Pans
 sprite = char.serrak
+face = face.folk.serrak.5
 script:
   slt_serrak: I buy salt. I sell glass. I do not go in the mine. Softskins dig where the ground has forgotten itself, and are surprised.
   if q.slt_strike >= 20
@@ -140,6 +151,7 @@ script:
 [npc slt_overseer]
 name = Overseer Jahangir
 sprite = char.noble_m
+face = face.folk.noble_m.3
 script:
   if q.slt_strike == 30
     slt_overseer: Tally-tags. Found in the Lower Galleries. Yes? And? Men drop things.
@@ -177,6 +189,7 @@ script:
 [npc slt_paymaster]
 name = Paymaster Shokouh
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.1
 script:
   if q.slt_strike >= 30
     slt_paymaster: I write what I am given. Eleven names with nothing against them but the Overseer's mark. I thought it odd. I made a small pencil query in the margin each ninth-day. Nobody reads the margins.
@@ -187,6 +200,7 @@ script:
 [npc slt_innkeeper]
 name = Golrokh of the Brine Cup
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   slt_innkeeper: The Brine Cup. The beer's flat, because of the salt in the air, and the beds are hard, because of the salt in everything. Twelve a night. Thirst is free.
   choice
@@ -202,6 +216,7 @@ script:
 [npc slt_drunk]
 name = Jamal, off shift
 sprite = char.villager_m
+face = face.folk.villager_m.4
 script:
   if q.slt_strike == 100
     slt_drunk: To Shapur! To Mehrdad! To Little Abbas! Don't know 'em. Never met 'em. Best mates I ever had. Rostam says we drink to them every ninth-day now and I say that's the first sensible rule this town's passed.
@@ -211,6 +226,7 @@ script:
 [npc slt_auditor]
 name = A quiet salt-buyer
 sprite = char.scholar
+face = face.folk.scholar.3
 script:
   if q.slt_strike == 30
     slt_auditor: You have the look of people about to tell me something. Do sit. I am, as you have doubtless guessed, not a salt-buyer. Farid, of the Calligarch's Audit. The Saltreach books balance too well. Books that balance too well are hiding a remainder.
@@ -238,6 +254,7 @@ script:
 [npc slt_storekeeper]
 name = Company Storekeeper
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   slt_storekeeper: Company Store. Prices fixed by the Works, posted on the wall, and audited. I couldn't cheat you if I wanted to. I've asked.
   shop slt_general
@@ -247,6 +264,7 @@ script:
 [npc slt_glassblower]
 name = Anoush
 sprite = char.smith
+face = face.folk.smith.7
 script:
   if q.slt_glass == 0
     slt_glassblower: Mind the pipe; it's hot at both ends. I grind reading-lenses for the Library. Old copyists' eyes go at fifty, and a copyist at fifty is just getting good. A pair of my lenses is another twenty years of someone's hand.
@@ -293,12 +311,14 @@ script:
 [npc slt_apprentice]
 name = Roshanak, apprentice
 sprite = char.child_f
+face = face.folk.child_f.0
 script:
   slt_apprentice: I'm allowed to blow beads. Not bottles yet. Mistress says a bottle is a bead that's learned patience. I've got a whole jar of impatient bottles.
 
 [npc slt_parisa]
 name = Parisa
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if slt_paid_families
     slt_parisa: The foreman gave me a tag. "Shapur." I said, who? And then I put it on. I don't know him. But the bed's got a dip on the far side, and the boy's got someone's nose, and I've been so ANGRY for a week with nobody to be angry at.
@@ -311,6 +331,7 @@ script:
 [npc slt_kid]
 name = Kaveh, her son
 sprite = char.child_m
+face = face.folk.child_m.4
 script:
   if slt_paid_families
     slt_kid: Mam wears a tag now. She says it's my father's. I said I haven't got one. She said, you have, we've only mislaid him. Can you mislay a person?
@@ -320,6 +341,7 @@ script:
 [npc slt_behrouz]
 name = Old Behrouz
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   if q.slt_strike == 100
     slt_behrouz: They've walled the left gallery. Good. In my day we'd have left a lamp burning on this side of the wall. I've told Rostam. He's done it. Somebody ought to be able to find their way back, if they find their way at all.

@@ -3,6 +3,7 @@
 [npc pdw_innkeeper]
 name = Mam Lull
 sprite = char.innkeeper
+face = face.folk.innkeeper.6
 script:
   if !pdw_lull_met
     set pdw_lull_met
@@ -33,6 +34,7 @@ script:
 [npc pdw_croon]
 name = Croon the Balladeer
 sprite = char.bard
+face = face.folk.bard.3
 script:
   pdw_croon: Croon sings for his supper, and when the supper is eel, Croon sings quite short.
   choice
@@ -54,6 +56,7 @@ script:
 [npc pdw_bask]
 name = Hesk Arrowood
 sprite = char.guard
+face = face.folk.guard.0
 script:
   pdw_bask: Hesk. Wayfarers' Lodge, Port Sable chapter, on a bounty for mire hydras and currently on a bounty for sitting down.
   choice
@@ -69,6 +72,7 @@ script:
 [npc pdw_dab]
 name = Dab
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   pdw_dab: Dab's Dry Goods. Mostly. Dab had to add the "Mostly". There was a complaint, and then there was a flood, and the complaint was upheld.
   choice
@@ -83,6 +87,7 @@ script:
 [npc pdw_dab_son]
 name = Little Dab
 sprite = char.child_m
+face = face.folk.child_m.3
 script:
   pdw_dab_son: Little Dab is doing the stock. Da says count everything twice. Little Dab counts it once and says the number twice. It comes out the same.
   pdw_dab_son: We have forty hooks for customers' coats. Da says a shop should have a hook for everybody in the town. Little Dab asked why forty. Da said "because that's everybody" and then he went and sat in the back.
@@ -90,6 +95,7 @@ script:
 [npc pdw_hook]
 name = Hook
 sprite = char.smith
+face = face.folk.smith.3
 script:
   pdw_hook: Hook. Edges, points, and anything you would swing. The other half of the shop is Scale's and the other half of the argument too.
   choice
@@ -106,6 +112,7 @@ script:
 [npc pdw_scale]
 name = Scale
 sprite = char.murkin_a
+face = face.folk.murkin_a.0
 script:
   pdw_scale: Scale. Coats, plate, and wards against weather. Hook will have told you his side. Hook's side has been to the bone-setter eleven times.
   choice
@@ -118,6 +125,7 @@ script:
 [npc pdw_clerk]
 name = Clerk Quillet
 sprite = char.murkin_b
+face = face.folk.murkin_b.1
 script:
   if !pdw_jump_done
     pdw_clerk: Eleven days! Quillet has four hundred licences, nine disputes and a wedding, and every one wants the Mayor's mark, and there is no Mayor, there is a Glub standing on a bank looking at vegetables!
@@ -131,6 +139,7 @@ script:
 [npc pdw_archivist]
 name = Old Mumble
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   pdw_archivist: Mumble keeps the boards. Every Mayor since the first Jump. See there: Brackwater the Leaper. Lady Ooze, who won by drowning her rivals, and it was allowed, because nobody had thought to forbid it.
   choice
@@ -154,6 +163,7 @@ script:
 [npc pdw_teacher]
 name = Miss Wade
 sprite = char.murkin_a
+face = face.folk.murkin_a.1
 script:
   pdw_teacher: Miss Wade keeps the Tadpole School. Letters, numbers, leaping, and manners, by which Miss Wade means: we do not say "I".
   choice
@@ -171,12 +181,14 @@ script:
 [npc pdw_tad_a]
 name = Squirt
 sprite = char.child_m
+face = face.folk.child_m.1
 script:
   pdw_tad_a: Squirt knows his numbers! One, two, three, four, lots, forty. Miss Wade says there are some in between. Squirt has not needed them yet.
 
 [npc pdw_tad_b]
 name = Minnow
 sprite = char.child_f
+face = face.folk.child_f.1
 script:
   pdw_tad_b: Minnow knows a song! A pedlar taught it Minnow's da, and a funny frog in a coat taught it the pedlar. It goes:
   pdw_tad_b: "Forty houses on the lily, / every one of them was silly! / One had a door that would not shut, / one had a goat, one had a... but-"
@@ -194,6 +206,7 @@ script:
 [npc pdw_tad_c]
 name = Bubble
 sprite = char.child_m
+face = face.folk.child_m.3
 script:
   if night
     pdw_tad_c: Bubble is kept in. Bubble followed a lantern last week, right to the end of the pier. It was not scary. It walked slow so Bubble could keep up. Bubble thinks it has had tadpoles.
@@ -203,6 +216,7 @@ script:
 [npc pdw_ode]
 name = Ode-to-Mud
 sprite = char.bard
+face = face.folk.bard.1
 script:
   if q.pdw_poem == 0
     * A Murkin in an ink-stained scarf is lying on his back in a drift of paper, one arm over his eyes.
@@ -262,6 +276,7 @@ script:
 [npc pdw_nettle]
 name = Nettle
 sprite = char.murkin_a
+face = face.folk.murkin_a.3
 script:
   pdw_nettle: Nettle smokes the eels Brolly herds. Brolly has the romance of it. Nettle has the smell.
   if q.pdw_heron >= 20 and !pdw_heron_killed
@@ -283,6 +298,7 @@ script:
 [npc pdw_gullet]
 name = Mother Gullet
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   pdw_gullet: Pies! Fly, eel, fly-and-eel, and the Mystery, which is fly. Gullet has fed this town for sixty years and buried none of it.
   if pdw_jump_done
@@ -307,6 +323,7 @@ script:
 [npc pdw_pie_eater]
 name = Gulp
 sprite = char.murkin_b
+face = face.folk.murkin_b.0
 script:
   pdw_pie_eater: Gulp is in training. The Pie-Eating is the day after Jump Day, and Jump Day has lasted eleven days, so Gulp has been in training for eleven days.
   if pdw_jump_done
@@ -317,6 +334,7 @@ script:
 [npc pdw_minder]
 name = Old Wick, the Lantern-Minder
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   if !pdw_wick_met
     set pdw_wick_met

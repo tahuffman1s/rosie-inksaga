@@ -10,7 +10,7 @@ cost = 4
 power = 120
 target = foe
 kind = dmg
-desc = A dart of flame. Small caret.
+desc = Moderate fire damage to one enemy.
 
 [spell ember2]
 name = Wildfire
@@ -21,7 +21,7 @@ cost = 11
 power = 105
 target = foes
 kind = dmg
-desc = Fire that runs along the whole line. Medium caret.
+desc = Moderate fire damage to all enemies.
 
 [spell ember3]
 name = Inferno
@@ -33,7 +33,7 @@ power = 330
 target = foe
 kind = dmg
 status = burn:50
-desc = The sentence that ends in ash. Large caret.
+desc = Huge fire damage to one enemy. High chance to burn.
 
 [spell rime1]
 name = Frostwrit
@@ -45,7 +45,7 @@ power = 115
 target = foe
 kind = dmg
 status = slow:20
-desc = A word in frost.
+desc = Moderate ice damage to one enemy. Can slow.
 
 [spell rime2]
 name = Hoarfall
@@ -56,7 +56,7 @@ cost = 12
 power = 105
 target = foes
 kind = dmg
-desc = Cold that settles on all of them.
+desc = Moderate ice damage to all enemies.
 
 [spell rime3]
 name = Deep Winter
@@ -68,7 +68,7 @@ power = 300
 target = foe
 kind = dmg
 status = stun:35
-desc = The ink freezes in the well.
+desc = Heavy ice damage to one enemy. Can stun.
 
 [spell storm1]
 name = Spark
@@ -79,7 +79,7 @@ cost = 5
 power = 130
 target = foe
 kind = dmg
-desc = Fast, bright, rude.
+desc = Strong lightning damage to one enemy.
 
 [spell storm2]
 name = Chain Lightning
@@ -90,7 +90,7 @@ cost = 13
 power = 115
 target = foes
 kind = dmg
-desc = It leaps from one to the next.
+desc = Moderate lightning damage to all enemies.
 
 [spell storm3]
 name = Thunderclause
@@ -101,7 +101,7 @@ cost = 27
 power = 350
 target = foe
 kind = dmg
-desc = A subordinate clause with a very loud verb.
+desc = Huge lightning damage to one enemy.
 
 [spell annotate]
 name = Annotate
@@ -113,7 +113,7 @@ power = 0
 target = foe
 kind = scan
 buff = def -20 4
-desc = Reads the foe: weaknesses, health; and lowers its guard.
+desc = Shows an enemy's health and weaknesses, and lowers its Defence.
 
 [spell dampen]
 name = Dampen
@@ -125,7 +125,7 @@ power = 0
 target = foes
 kind = debuff
 buff = res -30 4
-desc = Their resistance to magic thins.
+desc = Lowers Resistance of all enemies for 4 rounds.
 
 [spell meteor]
 name = Falling Star
@@ -136,7 +136,7 @@ cost = 40
 power = 260
 target = foes
 kind = dmg
-desc = Saffi has never done this outside a classroom.
+desc = Heavy fire damage to all enemies.
 
 [spell leaf1]
 name = Mend
@@ -147,7 +147,7 @@ cost = 4
 power = 120
 target = ally
 kind = heal
-desc = Closes a wound. Small circle.
+desc = Restores health to one ally.
 
 [spell leaf2]
 name = Bloom
@@ -158,7 +158,7 @@ cost = 12
 power = 110
 target = allies
 kind = heal
-desc = Heals the whole company. Medium circle.
+desc = Restores health to the whole party.
 
 [spell leaf3]
 name = Renew
@@ -169,7 +169,7 @@ cost = 22
 power = 420
 target = ally
 kind = heal
-desc = Makes one whole again. Large circle.
+desc = Restores a great deal of health to one ally.
 
 [spell dawn1]
 name = Glint
@@ -181,7 +181,7 @@ power = 115
 target = foe
 kind = dmg
 status = blind:25
-desc = A shard of morning.
+desc = Moderate light damage to one enemy. Can blind.
 
 [spell dawn2]
 name = Daybreak
@@ -192,7 +192,7 @@ cost = 13
 power = 110
 target = foes
 kind = dmg
-desc = Light over all of them.
+desc = Moderate light damage to all enemies.
 
 [spell dawn3]
 name = Sunlance
@@ -203,7 +203,7 @@ cost = 26
 power = 340
 target = foe
 kind = dmg
-desc = Noon, in a line.
+desc = Huge light damage to one enemy.
 
 [spell aimed_shot]
 name = Aimed Shot
@@ -215,7 +215,7 @@ power = 170
 target = foe
 kind = dmg
 phys = yes
-desc = One arrow, placed.
+desc = Strong physical damage to one enemy.
 
 [spell volley]
 name = Volley
@@ -227,7 +227,7 @@ power = 95
 target = foes
 kind = dmg
 phys = yes
-desc = An arrow for each.
+desc = Moderate physical damage to all enemies.
 
 [spell heartseeker]
 name = Heartseeker
@@ -239,7 +239,7 @@ power = 340
 target = foe
 kind = dmg
 phys = yes
-desc = The arrow that knows where it is going.
+desc = Huge physical damage to one enemy.
 
 [spell cleanse]
 name = Cleanse
@@ -251,7 +251,7 @@ power = 0
 target = ally
 kind = cure
 status = all
-desc = Takes away what ails one ally.
+desc = Cures all ailments on one ally.
 
 [spell purify]
 name = Purify
@@ -263,7 +263,7 @@ power = 0
 target = allies
 kind = cure
 status = all
-desc = Takes away what ails everyone.
+desc = Cures all ailments on the whole party.
 
 [spell regrow]
 name = Regrow
@@ -275,7 +275,7 @@ power = 0
 target = ally
 kind = status
 status = regen:100
-desc = Health returns a little every round.
+desc = Heals one ally a little each round.
 
 [spell rekindle]
 name = Rekindle
@@ -286,7 +286,7 @@ cost = 18
 power = 40
 target = ally
 kind = revive
-desc = Calls a fallen ally back.
+desc = Revives a fallen ally.
 
 [spell kindle]
 name = Kindle
@@ -297,7 +297,7 @@ cost = 2
 power = 100
 target = foe
 kind = dmg
-desc = The lamplighter's glyph. A caret: up, and down.
+desc = Moderate fire damage to one enemy.
 
 [spell mend]
 name = Mend
@@ -308,7 +308,7 @@ cost = 4
 power = 100
 target = ally
 kind = heal
-desc = Osric taught it for burnt fingers.
+desc = Restores health to one ally.
 
 [spell quick_cut]
 name = Quick Cut
@@ -321,7 +321,7 @@ target = foe
 kind = dmg
 phys = yes
 hits = 2
-desc = Two cuts with the quill-knife.
+desc = Hits one enemy twice.
 
 [spell stet]
 name = Stet
@@ -333,7 +333,7 @@ power = 0
 target = allies
 kind = buff
 buff = def 30 4
-desc = "Let it stand." The company holds firmer.
+desc = Raises Defence of the whole party for 4 rounds.
 
 [spell lantern]
 name = Lantern
@@ -345,7 +345,7 @@ power = 170
 target = foe
 kind = dmg
 status = blind:60
-desc = Light in the eyes.
+desc = Strong light damage to one enemy. High chance to blind.
 
 [spell illuminate]
 name = Illuminate
@@ -357,7 +357,7 @@ power = 0
 target = allies
 kind = buff
 buff = atk 25 4
-desc = Everyone strikes and scrives in a fairer hand.
+desc = Raises Attack of the whole party for 4 rounds.
 
 [spell strike_out]
 name = Strike Out
@@ -368,7 +368,7 @@ cost = 10
 power = 200
 target = foe
 kind = dmg
-desc = A line through the thing. Small figure of eight.
+desc = Strong blank damage to one enemy.
 
 [spell redact]
 name = Redact
@@ -379,7 +379,7 @@ cost = 22
 power = 150
 target = foes
 kind = dmg
-desc = Lines through all of them. Medium figure of eight.
+desc = Strong blank damage to all enemies.
 
 [spell rewrite]
 name = Rewrite
@@ -390,7 +390,7 @@ cost = 40
 power = 480
 target = foe
 kind = dmg
-desc = The sentence is taken back and written again, better.
+desc = Huge blank damage to one enemy.
 
 [spell shield_bash]
 name = Shield Bash
@@ -403,7 +403,7 @@ target = foe
 kind = dmg
 phys = yes
 status = stun:40
-desc = The armour does the work.
+desc = Moderate physical damage to one enemy. Can stun.
 
 [spell bulwark]
 name = Bulwark
@@ -415,7 +415,7 @@ power = 0
 target = self
 kind = buff
 buff = def 60 4
-desc = Corwin sets his feet.
+desc = Raises Defence of the user for 4 rounds.
 
 [spell hold_the_line]
 name = Hold the Line
@@ -427,7 +427,7 @@ power = 0
 target = allies
 kind = status
 status = protect:100
-desc = Blows land softer on everyone.
+desc = Reduces physical damage to the whole party.
 
 [spell taunt]
 name = Old Soldier's Insult
@@ -439,7 +439,7 @@ power = 0
 target = self
 kind = status
 status = taunt:100
-desc = They come for him and nobody else.
+desc = Enemies attack only the user.
 
 [spell cleave]
 name = Cleave
@@ -451,7 +451,7 @@ power = 100
 target = foes
 kind = dmg
 phys = yes
-desc = One swing for all of them.
+desc = Moderate physical damage to all enemies.
 
 [spell old_oath]
 name = Old Oath
@@ -463,7 +463,7 @@ power = 160
 target = self
 kind = heal
 status = regen:100
-desc = A promise remembered. Heals and steadies.
+desc = Restores a lot of health to the user. Keeps healing each round.
 
 [spell last_stand]
 name = Last Stand
@@ -475,7 +475,7 @@ power = 380
 target = foe
 kind = dmg
 phys = yes
-desc = I've had worse.
+desc = Huge physical damage to one enemy.
 
 [spell stonefist]
 name = Stonefist
@@ -487,7 +487,7 @@ power = 160
 target = foe
 kind = dmg
 phys = yes
-desc = A rebuttal.
+desc = Strong physical damage to one enemy.
 
 [spell rockslide]
 name = Rockslide
@@ -499,7 +499,7 @@ power = 115
 target = foes
 kind = dmg
 phys = yes
-desc = A longer rebuttal.
+desc = Moderate physical damage to all enemies.
 
 [spell verdict]
 name = Mountain's Verdict
@@ -512,7 +512,7 @@ target = foe
 kind = dmg
 phys = yes
 status = stun:30
-desc = Case closed.
+desc = Huge physical damage to one enemy. Can stun.
 
 [spell sunder]
 name = Sunder
@@ -525,7 +525,7 @@ target = foe
 kind = dmg
 phys = yes
 buff = def -35 4
-desc = Breaks armour.
+desc = Strong physical damage to one enemy. Lowers Defence for 4 rounds.
 
 [spell rune_edge]
 name = Rune of Edge
@@ -537,7 +537,7 @@ power = 0
 target = ally
 kind = buff
 buff = atk 45 4
-desc = Carved on a weapon: it bites deeper.
+desc = Raises Attack of one ally for 4 rounds.
 
 [spell rune_ward]
 name = Rune of Ward
@@ -549,7 +549,7 @@ power = 0
 target = allies
 kind = buff
 buff = def 35 4
-desc = Carved in the air: everyone hardens.
+desc = Raises Defence of the whole party for 4 rounds.
 
 [spell tinker]
 name = Tinker
@@ -561,7 +561,7 @@ power = 140
 target = ally
 kind = heal
 status = all
-desc = Fixes an ally with the right tool and enough shouting.
+desc = Restores a lot of health to one ally. Cures all ailments.
 
 [spell steal]
 name = Redistribute
@@ -572,7 +572,7 @@ cost = 2
 power = 0
 target = foe
 kind = steal
-desc = Nib relieves a foe of an unattended sparkle.
+desc = Steals an item from one enemy.
 
 [spell backstab]
 name = Backstab
@@ -584,7 +584,7 @@ power = 210
 target = foe
 kind = dmg
 phys = yes
-desc = From an unexpected lily.
+desc = Strong physical damage to one enemy.
 
 [spell mudsling]
 name = Mudsling
@@ -597,7 +597,7 @@ target = foes
 kind = dmg
 phys = yes
 status = blind:60
-desc = Mud in every eye.
+desc = Weak physical damage to all enemies. High chance to blind.
 
 [spell hop]
 name = Hop
@@ -609,7 +609,7 @@ power = 0
 target = self
 kind = status
 status = haste:100
-desc = Nib goes twice as often.
+desc = Speeds up the user.
 
 [spell big_hop]
 name = Everybody Hop
@@ -621,7 +621,7 @@ power = 0
 target = allies
 kind = status
 status = haste:100
-desc = Everyone goes faster.
+desc = Speeds up the whole party.
 
 [spell lullaby]
 name = Marsh Lullaby
@@ -633,7 +633,7 @@ power = 0
 target = foes
 kind = status
 status = sleep:55
-desc = A very silly, very sleepy song.
+desc = Can put all enemies to sleep.
 
 [spell pocket_sand]
 name = Pocket Sand
@@ -646,7 +646,7 @@ target = foe
 kind = dmg
 phys = yes
 status = slow:80
-desc = Slows a foe.
+desc = Weak physical damage to one enemy. High chance to slow.
 
 [spell jackpot]
 name = Jackpot
@@ -658,7 +658,7 @@ power = 300
 target = foe
 kind = dmg
 phys = yes
-desc = Luck, thrown hard. Stronger the luckier Nib is.
+desc = Heavy physical damage to one enemy. Stronger with more Luck.
 
 [spell dusk1]
 name = Hush
@@ -670,7 +670,7 @@ power = 125
 target = foe
 kind = dmg
 status = silence:30
-desc = A small dark.
+desc = Moderate dark damage to one enemy. Can silence.
 
 [spell dusk2]
 name = Nightfall
@@ -681,7 +681,7 @@ cost = 14
 power = 115
 target = foes
 kind = dmg
-desc = Evening comes for all of them.
+desc = Moderate dark damage to all enemies.
 
 [spell dusk3]
 name = Eclipse
@@ -692,7 +692,7 @@ cost = 28
 power = 360
 target = foe
 kind = dmg
-desc = The lamp of the moon, put out.
+desc = Huge dark damage to one enemy.
 
 [spell blank1]
 name = Fade
@@ -703,7 +703,7 @@ cost = 9
 power = 180
 target = foe
 kind = dmg
-desc = A little erasure. Mari dislikes this.
+desc = Strong blank damage to one enemy.
 
 [spell blank2]
 name = Unwrite
@@ -714,7 +714,7 @@ cost = 24
 power = 150
 target = foes
 kind = dmg
-desc = What Asterane learned too well.
+desc = Strong blank damage to all enemies.
 
 [spell blank3]
 name = Lacuna
@@ -726,7 +726,7 @@ power = 0
 target = foe
 kind = status
 status = doom:100
-desc = Leaves a hole where the foe will have been.
+desc = Defeats one enemy after three rounds.
 
 [spell slow_time]
 name = Slow Time
@@ -738,7 +738,7 @@ power = 0
 target = foes
 kind = status
 status = slow:75
-desc = Their moments stretch.
+desc = Slows all enemies.
 
 [spell hasten]
 name = Hasten
@@ -750,7 +750,7 @@ power = 0
 target = allies
 kind = status
 status = haste:100
-desc = The company's moments shorten.
+desc = Speeds up the whole party.
 
 [spell remember]
 name = Remember
@@ -761,7 +761,7 @@ cost = 16
 power = 60
 target = ally
 kind = revive
-desc = You are not gone while someone remembers you.
+desc = Revives a fallen ally.
 
 [spell still]
 name = Still
@@ -773,7 +773,7 @@ power = 0
 target = foe
 kind = status
 status = stun:85
-desc = One foe stops mid-word.
+desc = Stuns one enemy.
 
 [spell strike_through]
 name = Strike Through
@@ -786,7 +786,7 @@ target = foe
 kind = dmg
 phys = yes
 status = silence:60
-desc = A line through a name.
+desc = Strong physical damage to one enemy. High chance to silence.
 
 [spell dark_edge]
 name = Dark Edge
@@ -798,7 +798,7 @@ power = 170
 target = foe
 kind = drain
 phys = yes
-desc = Takes what it cuts.
+desc = Strong physical damage to one enemy. Heals the user.
 
 [spell sweep]
 name = Sweep
@@ -810,7 +810,7 @@ power = 110
 target = foes
 kind = dmg
 phys = yes
-desc = All of them, at the knee.
+desc = Moderate physical damage to all enemies.
 
 [spell iron_vow]
 name = Iron Vow
@@ -822,7 +822,7 @@ power = 0
 target = self
 kind = buff
 buff = def 70 4
-desc = She does not move.
+desc = Raises Defence of the user for 4 rounds.
 
 [spell name_cut]
 name = Name-Cut
@@ -834,7 +834,7 @@ power = 0
 target = foe
 kind = status
 status = doom:100
-desc = The foe has three rounds left to be anything.
+desc = Defeats one enemy after three rounds.
 
 [spell bite]
 name = Bite
@@ -844,7 +844,7 @@ power = 110
 target = foe
 kind = dmg
 phys = yes
-desc = 
+desc = Moderate physical damage to one enemy.
 
 [spell claw]
 name = Claw
@@ -855,7 +855,7 @@ target = foe
 kind = dmg
 phys = yes
 hits = 2
-desc = 
+desc = Hits one enemy twice.
 
 [spell slam]
 name = Slam
@@ -865,7 +865,7 @@ power = 150
 target = foe
 kind = dmg
 phys = yes
-desc = 
+desc = Strong physical damage to one enemy.
 
 [spell gore]
 name = Gore
@@ -875,7 +875,7 @@ power = 170
 target = foe
 kind = dmg
 phys = yes
-desc = 
+desc = Strong physical damage to one enemy.
 
 [spell sting]
 name = Sting
@@ -886,7 +886,7 @@ target = foe
 kind = dmg
 phys = yes
 status = poison:60
-desc = 
+desc = Moderate physical damage to one enemy. High chance to poison.
 
 [spell web]
 name = Web
@@ -897,7 +897,7 @@ target = foe
 kind = dmg
 phys = yes
 status = slow:80
-desc = 
+desc = Weak physical damage to one enemy. High chance to slow.
 
 [spell trample]
 name = Trample
@@ -907,7 +907,7 @@ power = 95
 target = foes
 kind = dmg
 phys = yes
-desc = 
+desc = Moderate physical damage to all enemies.
 
 [spell rend]
 name = Rend
@@ -918,7 +918,7 @@ target = foe
 kind = dmg
 phys = yes
 buff = def -25 3
-desc = 
+desc = Strong physical damage to one enemy. Lowers Defence for 3 rounds.
 
 [spell stun_blow]
 name = Stunning Blow
@@ -929,7 +929,7 @@ target = foe
 kind = dmg
 phys = yes
 status = stun:45
-desc = 
+desc = Moderate physical damage to one enemy. Can stun.
 
 [spell volley_m]
 name = Volley
@@ -939,7 +939,7 @@ power = 85
 target = foes
 kind = dmg
 phys = yes
-desc = 
+desc = Weak physical damage to all enemies.
 
 [spell crush]
 name = Crush
@@ -949,7 +949,7 @@ power = 210
 target = foe
 kind = dmg
 phys = yes
-desc = 
+desc = Strong physical damage to one enemy.
 
 [spell flurry]
 name = Flurry
@@ -960,7 +960,7 @@ target = foe
 kind = dmg
 phys = yes
 hits = 3
-desc = 
+desc = Hits one enemy three times.
 
 [spell sweep_m]
 name = Great Sweep
@@ -970,7 +970,7 @@ power = 125
 target = foes
 kind = dmg
 phys = yes
-desc = 
+desc = Moderate physical damage to all enemies.
 
 [spell devour]
 name = Devour
@@ -980,7 +980,7 @@ power = 260
 target = foe
 kind = dmg
 phys = yes
-desc = 
+desc = Heavy physical damage to one enemy.
 
 [spell ink_spit]
 name = Ink Spit
@@ -990,7 +990,7 @@ power = 90
 target = foe
 kind = dmg
 status = blind:60
-desc = 
+desc = Moderate dark damage to one enemy. High chance to blind.
 
 [spell ember_breath]
 name = Ember Breath
@@ -1000,7 +1000,7 @@ power = 110
 target = foes
 kind = dmg
 status = burn:30
-desc = 
+desc = Moderate fire damage to all enemies. Can burn.
 
 [spell frost_breath]
 name = Frost Breath
@@ -1010,7 +1010,7 @@ power = 110
 target = foes
 kind = dmg
 status = slow:30
-desc = 
+desc = Moderate ice damage to all enemies. Can slow.
 
 [spell quake]
 name = Quake
@@ -1019,7 +1019,7 @@ cost = 0
 power = 120
 target = foes
 kind = dmg
-desc = 
+desc = Moderate stone damage to all enemies.
 
 [spell thunder]
 name = Thunder
@@ -1028,7 +1028,7 @@ cost = 0
 power = 160
 target = foe
 kind = dmg
-desc = 
+desc = Strong lightning damage to one enemy.
 
 [spell shadow_bolt]
 name = Shadow Bolt
@@ -1037,7 +1037,7 @@ cost = 0
 power = 150
 target = foe
 kind = dmg
-desc = 
+desc = Strong dark damage to one enemy.
 
 [spell sun_ray]
 name = Sun Ray
@@ -1046,7 +1046,7 @@ cost = 0
 power = 150
 target = foe
 kind = dmg
-desc = 
+desc = Strong light damage to one enemy.
 
 [spell thorn_burst]
 name = Thorn Burst
@@ -1056,7 +1056,7 @@ power = 110
 target = foes
 kind = dmg
 status = poison:30
-desc = 
+desc = Moderate leaf damage to all enemies. Can poison.
 
 [spell fire_bolt]
 name = Fire Bolt
@@ -1065,7 +1065,7 @@ cost = 0
 power = 150
 target = foe
 kind = dmg
-desc = 
+desc = Strong fire damage to one enemy.
 
 [spell ice_shard]
 name = Ice Shard
@@ -1074,7 +1074,7 @@ cost = 0
 power = 150
 target = foe
 kind = dmg
-desc = 
+desc = Strong ice damage to one enemy.
 
 [spell erase]
 name = Erase
@@ -1083,7 +1083,7 @@ cost = 0
 power = 170
 target = foe
 kind = dmg
-desc = 
+desc = Strong blank damage to one enemy.
 
 [spell white_out]
 name = White Out
@@ -1092,7 +1092,7 @@ cost = 0
 power = 120
 target = foes
 kind = dmg
-desc = 
+desc = Moderate blank damage to all enemies.
 
 [spell forget]
 name = Forget
@@ -1102,7 +1102,7 @@ power = 80
 target = foe
 kind = dmg
 status = silence:70
-desc = 
+desc = Weak dark damage to one enemy. High chance to silence.
 
 [spell lull]
 name = Lull
@@ -1112,7 +1112,7 @@ power = 0
 target = foes
 kind = status
 status = sleep:45
-desc = 
+desc = Can put all enemies to sleep.
 
 [spell screech]
 name = Screech
@@ -1122,7 +1122,7 @@ power = 60
 target = foes
 kind = dmg
 status = silence:35
-desc = 
+desc = Weak lightning damage to all enemies. Can silence.
 
 [spell howl]
 name = Howl
@@ -1132,7 +1132,7 @@ power = 0
 target = self
 kind = buff
 buff = atk 40 4
-desc = 
+desc = Raises Attack of the user for 4 rounds.
 
 [spell harden]
 name = Harden
@@ -1142,7 +1142,7 @@ power = 0
 target = self
 kind = buff
 buff = def 60 4
-desc = 
+desc = Raises Defence of the user for 4 rounds.
 
 [spell heal_self]
 name = Knit
@@ -1151,7 +1151,7 @@ cost = 0
 power = 220
 target = self
 kind = heal
-desc = 
+desc = Restores a lot of health to the user.
 
 [spell heal_all_m]
 name = Chorus of Mending
@@ -1160,7 +1160,7 @@ cost = 0
 power = 120
 target = allies
 kind = heal
-desc = 
+desc = Restores health to the whole party.
 
 [spell drain_m]
 name = Drain
@@ -1169,7 +1169,7 @@ cost = 0
 power = 130
 target = foe
 kind = drain
-desc = 
+desc = Strong dark damage to one enemy. Heals the user.
 
 [spell doom_m]
 name = Strike the Name
@@ -1179,7 +1179,7 @@ power = 0
 target = foe
 kind = status
 status = doom:70
-desc = 
+desc = Defeats one enemy after three rounds.
 
 [spell poison_cloud]
 name = Miasma
@@ -1189,7 +1189,7 @@ power = 50
 target = foes
 kind = dmg
 status = poison:60
-desc = 
+desc = Weak leaf damage to all enemies. High chance to poison.
 
 [spell curse]
 name = Curse
@@ -1199,7 +1199,7 @@ power = 0
 target = foe
 kind = debuff
 buff = atk -30 4
-desc = 
+desc = Lowers Attack of one enemy for 4 rounds.
 
 [spell weaken]
 name = Unpick
@@ -1209,7 +1209,7 @@ power = 0
 target = foes
 kind = debuff
 buff = def -30 4
-desc = 
+desc = Lowers Defence of all enemies for 4 rounds.
 
 [spell tidal]
 name = Tidal Wave
@@ -1218,7 +1218,7 @@ cost = 0
 power = 170
 target = foes
 kind = dmg
-desc = 
+desc = Strong ice damage to all enemies.
 
 [spell meteor_m]
 name = Starfall
@@ -1227,7 +1227,7 @@ cost = 0
 power = 190
 target = foes
 kind = dmg
-desc = 
+desc = Strong fire damage to all enemies.
 
 [spell judgement]
 name = Judgement
@@ -1236,7 +1236,7 @@ cost = 0
 power = 220
 target = foes
 kind = dmg
-desc = 
+desc = Heavy light damage to all enemies.
 
 [spell oblivion]
 name = Oblivion
@@ -1245,7 +1245,7 @@ cost = 0
 power = 260
 target = foes
 kind = dmg
-desc = 
+desc = Heavy blank damage to all enemies.
 
 [spell haste_m]
 name = Quicken
@@ -1255,7 +1255,7 @@ power = 0
 target = self
 kind = status
 status = haste:100
-desc = 
+desc = Speeds up the user.
 
 [spell flee_m]
 name = Scurry Off
@@ -1264,4 +1264,4 @@ cost = 0
 power = 0
 target = self
 kind = flee
-desc = 
+desc = Escape from battle.

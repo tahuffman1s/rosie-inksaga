@@ -263,6 +263,7 @@ script:
 [npc fen_lampdesk]
 name = The Night Librarian
 sprite = char.ghost
+face = face.folk.ghost.5
 script:
   * A reading-desk with a lamp on it that is still, against all sense, alight. Behind it sits a tall pale woman with a ring of keys, sorting slips. She is four hundred and sixty if she is a day, and that was two thousand years ago.
   if q.mq06 >= 80
@@ -294,6 +295,7 @@ script:
 [npc fen_seventeen]
 name = Door-Keeper Seventeen
 sprite = char.knight
+face = face.folk.knight.0
 script:
   if fen_reserve_open
     fen_seventeen: THE RESERVE IS OPEN TO YOU, BORROWER. PLEASE DO NOT LICK YOUR FINGER TO TURN THE PAGES. THIS UNIT HAS BEEN ASKED TO SAY THAT. THIS UNIT DOES NOT KNOW WHY ANYONE WOULD.

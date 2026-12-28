@@ -1,7 +1,8 @@
 //! The battle screen: orders by tap, by list, or by a glyph drawn over the foe; then the
 //! round plays itself, one thing at a time.
 
-use super::{glyph_word, Dirty, Game, Input, Mode, PANEL, VIEW, W};
+use super::stage::Act;
+use super::{Dirty, Game, Input, Mode, PANEL, VIEW};
 use crate::battle::{Action, Battle, Outcome, Step};
 use crate::db::{Db, Target};
 use crate::gfx::{self, rect, Blit};
@@ -45,6 +46,9 @@ pub(crate) struct Fight {
     nolose: bool,
     /// Lightning was shown: the lamp may flare.
     flare: bool,
+    /// What is seen over the one it happens to, and since when.
+    fx: String,
+    since: u64,
 }
 
 impl Fight {
@@ -53,9 +57,9 @@ impl Fight {
         let b = Battle::with(db, save, mons, noflee, moon, seed, alone);
         let names: Vec<String> = b.foes.iter().map(|f| f.name.clone()).collect();
         let msg = match names.len() {
-            0 => "Nothing is here.".to_string(),
-            1 => format!("{} bars the way!", names[0]),
-            _ => format!("{} and {} more bar the way!", names[0], names.len() - 1),
+            0 => "No enemies.".to_string(),
+            1 => format!("{} attacks!", names[0]),
+            _ => format!("{} and {} more attack!", names[0], names.len() - 1),
         };
         let mut f = Fight {
             orders: vec![None; b.heroes.len()],
@@ -73,6 +77,8 @@ impl Fight {
             scripted,
             nolose,
             flare: false,
+            fx: String::new(),
+            since: 0,
             b,
         };
         f.cur = f.next_hero(0).unwrap_or(0);
@@ -106,7 +112,7 @@ impl Fight {
 
     fn give(&mut self, db: &Db, a: Action) {
         if !self.b.allowed(&a) {
-            self.msg = "That word has been struck from the page.".into();
+            self.msg = "The Editor has blocked that command.".into();
             self.sub = Sub::None;
             return;
         }
@@ -127,6 +133,7 @@ impl Fight {
             let (shown, max) = if hero { (&mut self.shown_h[i], self.b.heroes[i].max_hp()) } else { (&mut self.shown_f[i], self.b.foes[i].max_hp()) };
             *shown = (*shown - a).clamp(0, max);
         }
+        self.fx = s.fx.clone();
         if s.fx == "storm" {
             self.flare = true;
         }
@@ -199,7 +206,11 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             if !go {
                 g.dirty = if g.dirty == Dirty::Some { Dirty::None } else { g.dirty };
             }
-            if go && !f.advance() {
+            let told = go && f.advance();
+            if told {
+                f.since = g.now_ms;
+            }
+            if go && !told {
                 f.mark = None;
                 f.shown_h = f.b.heroes.iter().map(|h| h.hp).collect();
                 f.shown_f = f.b.foes.iter().map(|h| h.hp).collect();
@@ -218,7 +229,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                         finish(g, &mut f);
                         let (xp, gold, drops) = f.b.spoils(&db);
                         g.save.gold += gold;
-                        let mut lines = vec![format!("The field is yours. {xp} experience, {gold} gold.")];
+                        let mut lines = vec![format!("Victory! {xp} XP and {gold} gold.")];
                         for d in drops {
                             g.save.give(&d, 1);
                             lines.push(format!("Found: {}.", db.items.get(&d).map_or(d.clone(), |i| i.name.clone())));
@@ -248,7 +259,10 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                 }
             }
         }
-        Phase::Orders => orders_input(g, &mut f, input, hit),
+        Phase::Orders => {
+            orders_input(g, &mut f, input, hit);
+            f.since = g.now_ms;
+        }
     }
     if f.flare {
         g.flare = true;
@@ -266,7 +280,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
     let aim = |f: &mut Fight, spell: &str, fair: i32, near: Option<usize>| {
         let Some(sp) = db.spells.get(spell) else { return };
         if hero.mp < sp.cost {
-            f.msg = format!("{} has not the Ink for {} ({}).", hero.name, sp.name, sp.cost);
+            f.msg = format!("{} needs more Ink for {} ({}).", hero.name, sp.name, sp.cost);
             return;
         }
         let a = Action::Cast { spell: spell.to_string(), target: near.unwrap_or(0), fair };
@@ -290,7 +304,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                 }
             }
             let Some(r) = glyph::read(&s, &among) else {
-                f.msg = "The stroke means nothing. (Skills shows each glyph.)".into();
+                f.msg = "No spell has that glyph. Open Skills to see them.".into();
                 return;
             };
             // The foe the stroke was drawn over.
@@ -395,7 +409,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
                         // What others have been told to use this round is spoken for.
                         let taken = f.orders.iter().flatten().filter(|o| matches!(o, Action::Item { item: i, .. } if i == item)).count() as i32;
                         if taken >= *have {
-                            f.msg = "The last of those is spoken for this round.".into();
+                            f.msg = "The last one is already in use this round.".into();
                             f.sub = Sub::None;
                             return;
                         }
@@ -427,7 +441,7 @@ fn orders_input(g: &mut Game, f: &mut Fight, input: Input, hit: Option<u32>) {
 
 fn order_word(db: &Db, f: &Fight, a: &Action) -> String {
     match a {
-        Action::Attack { target } => format!("Strike {}", f.b.foes.get(*target).map_or("", |x| x.name.as_str())),
+        Action::Attack { target } => format!("Attack {}", f.b.foes.get(*target).map_or("", |x| x.name.as_str())),
         Action::Cast { spell, .. } => db.spells.get(spell).map_or(spell.clone(), |s| s.name.clone()),
         Action::Item { item, .. } => db.items.get(item).map_or(item.clone(), |s| s.name.clone()),
         Action::Guard => "Guard".into(),
@@ -455,9 +469,9 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     let theme = db.themes.get(&g.map.theme).or_else(|| db.themes.get("common"));
     let (sky, ground) = theme.map(|t| (t.sky.clone(), t.ground.clone())).unwrap_or_default();
     if let Some(s) = g.sprites.get(&sky).cloned() {
-        for ty in 0..6 {
+        for ty in 0..9 {
             for tx in 0..17 {
-                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit { pale: true, ..Default::default() });
+                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit::default());
             }
         }
     }
@@ -481,42 +495,54 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         // A shadow to stand on.
         g.canvas.fill_rect(rect(r.x + 8, r.y + r.h as i32 - 6, r.w as i32 - 16, 8), 170);
         let pale = foe.sprite.contains("ghost") || foe.id.starts_with("faded");
-        if !g.sprite(&foe.sprite, r.x, r.y, scale, Blit { pale, ..Default::default() }) {
-            g.canvas.fill_rounded(*r, 20.0, 0);
-            g.canvas.fill_rounded(rect(r.x + 4, r.y + 4, r.w as i32 - 8, r.h as i32 - 8), 16.0, 204);
-            g.canvas.fill_circle(r.x as f32 + r.w as f32 * 0.35, r.y as f32 + r.h as f32 * 0.4, 7.0, 0);
-            g.canvas.fill_circle(r.x as f32 + r.w as f32 * 0.65, r.y as f32 + r.h as f32 * 0.4, 7.0, 0);
-        }
+        let struck = matches!(f.mark, Some((false, m, Some(a))) if m == i && a > 0);
+        let act = Act::Foe { phase: i as u64 * 370, hurt: if struck { f.since } else { 0 } };
+        g.act(&foe.sprite, r.x, r.y, scale, Blit { pale, ..Default::default() }, act, VIEW);
         let label = rect(r.x - 30, r.y + r.h as i32 + 6, r.w as i32 + 60, 24);
+        let lw = g.text.width(&foe.name, &gfx::SMALL) as i32 + 16;
+        gfx::plate(&mut g.canvas, rect(r.x + (r.w as i32 - lw) / 2, label.y - 1, lw, 24), 255, 0);
         gfx::text_in(&mut g.canvas, &mut g.text, &foe.name, &gfx::SMALL, label, Align::Center, Some(1));
         if foe.scanned {
             gfx::bar(&mut g.canvas, rect(r.x, r.y + r.h as i32 + 32, r.w as i32, 10), f.shown_f[i], foe.max_hp(), 0);
         }
         if let Some((false, mi, amount)) = f.mark {
             if mi == i {
-                g.canvas.fill_rect(rect(r.x, r.y - 10, r.w as i32, 5), 0);
                 if let Some(a) = amount {
                     let s = if a >= 0 { format!("{a}") } else { format!("+{}", -a) };
-                    gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(r.x - 40, r.y - 54, r.w as i32 + 80, 44), Align::Center, Some(1));
+                    let w = g.text.width(&s, &gfx::HEAD) as i32 + 28;
+                    let b = rect(r.x + (r.w as i32 - w) / 2, r.y - 58, w, 46);
+                    gfx::plate(&mut g.canvas, b, 255, 3);
+                    gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(b.x, b.y + 2, w, 40), Align::Center, Some(1));
                 }
             }
         }
         g.hit(rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 60), 300 + i as u32);
+    }
+    // The blow, the flame, the frost, over whoever it fell on.
+    if let (Phase::Playing, Some((false, i, _)), Some(r)) = (&f.phase, f.mark, f.mark.and_then(|m| rects.get(m.1))) {
+        if !f.gone[i] {
+            let k = (r.w as i32 / 32).clamp(3, 7);
+            let name = match f.fx.as_str() {
+                "" => String::new(),
+                // A beast readies itself: nothing has struck it.
+                "tech" if f.mark.is_some_and(|m| m.2.is_none()) => String::new(),
+                "tech" => "fx.hit".to_string(),
+                x => format!("fx.{x}"),
+            };
+            g.act(&name, r.x + (r.w as i32 - 32 * k) / 2, r.y + (r.h as i32 - 32 * k) / 2, k, Blit::default(), Act::Burst { since: f.since }, VIEW);
+        }
     }
     // What is happening.
     let mr = rect(VIEW.x + 8, VIEW.y + VIEW.h as i32 - 118, VIEW.w as i32 - 16, 110);
     gfx::window(&mut g.canvas, mr);
     let hero = &f.b.heroes[f.cur.min(f.b.heroes.len().saturating_sub(1))];
     let msg = match (&f.phase, &f.sub) {
-        (Phase::Orders, Sub::PickFoe(_)) => "Which foe? Tap it.".to_string(),
-        (Phase::Orders, Sub::PickAlly(_)) => "For whom? Tap one of the company.".to_string(),
-        (Phase::Orders, _) if f.msg.is_empty() => format!("{}: tap a foe to strike, draw a glyph over it to scrive, or choose below.", hero.name),
+        (Phase::Orders, Sub::PickFoe(_)) => "Choose an enemy.".to_string(),
+        (Phase::Orders, Sub::PickAlly(_)) => "Choose an ally.".to_string(),
+        (Phase::Orders, _) if f.msg.is_empty() => format!("{}: tap an enemy to attack, draw a glyph on it to cast, or choose below.", hero.name),
         _ => f.msg.clone(),
     };
     gfx::text_in(&mut g.canvas, &mut g.text, &msg, &gfx::STORY, rect(mr.x + 20, mr.y + 16, mr.w as i32 - 40, 84), Align::Left, Some(2));
-    for (a, b) in g.ink.clone() {
-        g.canvas.line(a.0 as f32, a.1 as f32, b.0 as f32, b.1 as f32, 6.0, 0);
-    }
     // The company.
     gfx::window(&mut g.canvas, PANEL);
     let listing = matches!(f.sub, Sub::Skills(_) | Sub::Items(_)) && matches!(f.phase, Phase::Orders);
@@ -524,38 +550,37 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         paint_list(g, f);
         return;
     }
-    let (x, w) = (PANEL.x + 14, 560);
+    let (x, w) = (PANEL.x + 24, 566);
     for (i, h) in f.b.heroes.iter().enumerate() {
-        let ry = PANEL.y + 14 + i as i32 * 90;
+        let ry = PANEL.y + 24 + i as i32 * 95;
         let turn = matches!(f.phase, Phase::Orders) && i == f.cur;
-        if turn {
-            g.canvas.fill_rect(rect(x, ry, w, 84), 0);
-            g.canvas.fill_rect(rect(x + 3, ry + 3, w - 6, 78), 255);
+        let marked = f.mark.filter(|m| m.0 && m.1 == i);
+        if turn || marked.is_some() {
+            gfx::plate(&mut g.canvas, rect(x, ry, w, 84), 255, 0);
+            gfx::frame(&mut g.canvas, rect(x + 4, ry + 6, w - 8, 72), if turn { 3 } else { 1 }, 0);
         }
         let face = db.heroes.get(&h.id).map(|d| d.face.clone()).unwrap_or_default();
-        let fallen = f.shown_h[i] <= 0;
-        if !g.sprite(&face, x + 8, ry + 10, 2, Blit { pale: fallen, ..Default::default() }) {
-            g.canvas.fill_rect(rect(x + 8, ry + 10, 64, 64), 0);
-            g.canvas.fill_rect(rect(x + 11, ry + 13, 58, 58), 238);
-        }
-        gfx::text_in(&mut g.canvas, &mut g.text, &h.name, &gfx::NAME, rect(x + 82, ry + 4, 170, 30), Align::Left, Some(1));
-        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{}/{}", f.shown_h[i], h.max_hp()), &gfx::NUM, rect(x + 240, ry + 8, 110, 22), Align::Right, Some(1));
-        gfx::bar(&mut g.canvas, rect(x + 360, ry + 12, 186, 16), f.shown_h[i], h.max_hp(), 0);
-        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{}/{}", h.mp, h.max_mp()), &gfx::SMALL, rect(x + 240, ry + 34, 110, 20), Align::Right, Some(1));
-        gfx::bar(&mut g.canvas, rect(x + 360, ry + 38, 186, 10), h.mp, h.max_mp(), 119);
+        let hurt = if marked.is_some_and(|m| m.2.is_some_and(|a| a > 0)) { f.since } else { 0 };
+        g.portrait(&face, x + 16, ry + 10, 2, f.shown_h[i] <= 0, 0, hurt);
+        gfx::text_in(&mut g.canvas, &mut g.text, &h.name, &gfx::NAME, rect(x + 94, ry + 12, 160, 30), Align::Left, Some(1));
+        g.paint_bars(rect(x + 254, ry + 8, 300, 68), f.shown_h[i], h.max_hp(), h.mp, h.max_mp());
         // Its order, or what ails it.
-        let mut note = h.status.iter().map(|(s, _)| s.as_str()).collect::<Vec<_>>().join(", ");
-        if let Some(Some(o)) = f.orders.get(i) {
-            if matches!(f.phase, Phase::Orders) {
-                note = format!("> {}", order_word(&db, f, o));
+        let mut ails: Vec<String> = h.status.iter().map(|(s, _)| s.clone()).collect();
+        let mut note = String::new();
+        if let (Phase::Orders, Some(Some(o))) = (&f.phase, f.orders.get(i)) {
+            note = order_word(&db, f, o);
+            ails.clear();
+        }
+        for (k, a) in ails.iter().take(4).enumerate() {
+            let icon = format!("icon.st.{a}");
+            if g.sprites.has(&icon) {
+                g.sprite(&icon, x + 94 + k as i32 * 38, ry + 42, 2, Blit::default());
+            } else {
+                note.push_str(a);
+                note.push(' ');
             }
         }
-        gfx::text_in(&mut g.canvas, &mut g.text, &note, &gfx::SMALL, rect(x + 82, ry + 56, 460, 22), Align::Left, Some(1));
-        if let Some((true, mi, _)) = f.mark {
-            if mi == i {
-                g.canvas.fill_rect(rect(x, ry + 84, w, 4), 0);
-            }
-        }
+        gfx::text_in(&mut g.canvas, &mut g.text, &note, &gfx::SMALL, rect(x + 94, ry + 48, 158, 22), Align::Left, Some(1));
         g.hit(rect(x, ry, w, 86), 320 + i as u32);
     }
     let bx = PANEL.x + 596;
@@ -564,21 +589,20 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         // Run, Guard, Satchel, Strike, Skills: the order the Editor strikes them in.
         let gone = |id: u32| f.b.struck >= [4usize, 5, 3, 2, 1][(id - 340) as usize];
         if f.b.struck >= crate::battle::STRIKES.len() {
-            g.button(rect(bx, PANEL.y + 120, 204, 110), "Rewrite", 345, true, false);
+            g.icon_button(rect(bx, PANEL.y + 120, 194, 110), Some("icon.quill"), "Rewrite", 345, true, false);
         } else {
-            for (i, (label, id)) in [("Strike", 340u32), ("Skills", 341), ("Satchel", 342), ("Guard", 343), ("Run", 344)].into_iter().enumerate() {
+            for (i, (label, icon, id)) in [("Attack", "icon.sword", 340u32), ("Skills", "icon.quill", 341), ("Items", "icon.bag", 342), ("Guard", "icon.shield", 343), ("Run", "icon.boot", 344)].into_iter().enumerate() {
                 let dim = (id == 344 && f.b.noflee) || gone(id);
-                let r = rect(bx, PANEL.y + 14 + i as i32 * 73, 204, 64);
-                g.button(r, label, id, picking && id == 340 && matches!(f.sub, Sub::PickFoe(Action::Attack { .. })), dim);
+                let r = rect(bx + 2, PANEL.y + 28 + i as i32 * 75, 192, 68);
+                g.icon_button(r, Some(icon), label, id, picking && id == 340 && matches!(f.sub, Sub::PickFoe(Action::Attack { .. })), dim);
                 if gone(id) {
-                    g.canvas.fill_rect(rect(r.x + 30, r.y + 31, 144, 3), 0);
+                    g.canvas.fill_rect(rect(r.x + 20, r.y + 30, 152, 3), 0);
                 }
             }
         }
     } else {
-        gfx::text_in(&mut g.canvas, &mut g.text, "Tap, or press the page key, to read on.", &gfx::SMALL, rect(bx, PANEL.y + 150, 204, 80), Align::Center, None);
+        gfx::text_in(&mut g.canvas, &mut g.text, "Tap to continue", &gfx::SMALL, rect(bx, PANEL.y + 150, 204, 80), Align::Center, None);
     }
-    let _ = W;
 }
 
 fn paint_list(g: &mut Game, f: &Fight) {
@@ -590,8 +614,8 @@ fn paint_list(g: &mut Game, f: &Fight) {
                 .iter()
                 .filter_map(|(s, _)| db.spells.get(s))
                 .map(|s| {
-                    let how = if s.glyph.is_empty() { String::new() } else { format!("the {}{}", glyph_word(&s.glyph), ["", ", small", ", middling", ", large"][s.tier.clamp(0, 3) as usize]) };
-                    (s.name.clone(), format!("{} Ink", s.cost), format!("{}  {how}", s.desc), (!s.glyph.is_empty()).then(|| s.glyph.clone()), s.cost <= hero.mp)
+                    let how = if s.glyph.is_empty() { String::new() } else { ["", "Draw small. ", "Draw medium. ", "Draw large. "][s.tier.clamp(0, 3) as usize].to_string() };
+                    (s.name.clone(), format!("{} Ink", s.cost), format!("{how}{}", s.desc), (!s.glyph.is_empty()).then(|| s.glyph.clone()), s.cost <= hero.mp)
                 })
                 .collect(),
             *p,
@@ -602,26 +626,27 @@ fn paint_list(g: &mut Game, f: &Fight) {
     let pages = rows.len().div_ceil(5).max(1);
     let page = page.min(pages - 1);
     for (k, (name, right, desc, gl, ok)) in rows.iter().skip(page * 5).take(5).enumerate() {
-        let r = rect(PANEL.x + 14, PANEL.y + 12 + k as i32 * 62, 590, 58);
-        g.canvas.fill_rect(r, 0);
-        g.canvas.fill_rect(rect(r.x + 2, r.y + 2, r.w as i32 - 4, r.h as i32 - 4), 255);
+        let r = rect(PANEL.x + 26, PANEL.y + 28 + k as i32 * 74, 574, 68);
+        gfx::plate(&mut g.canvas, r, 255, 3);
         let mut tx = r.x + 14;
         if let Some(gl) = gl {
-            draw_glyph(g, gl, r.x + 12, r.y + 10, 36);
+            draw_glyph(g, gl, r.x + 14, r.y + 12, 36);
             tx = r.x + 62;
         }
-        let ink = if *ok { 0 } else { 136 };
-        gfx::text_in(&mut g.canvas, &mut g.text, name, &gfx::UI_B.color(ink), rect(tx, r.y + 4, 330, 26), Align::Left, Some(1));
-        gfx::text_in(&mut g.canvas, &mut g.text, right, &gfx::UI.color(ink), rect(r.x + 420, r.y + 4, 156, 26), Align::Right, Some(1));
-        gfx::text_in(&mut g.canvas, &mut g.text, desc, &gfx::SMALL, rect(tx, r.y + 31, r.w as i32 - (tx - r.x) - 10, 22), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, name, if *ok { &gfx::UI_B } else { &gfx::UI }, rect(tx, r.y + 6, 330, 26), Align::Left, Some(1));
+        let right = if *ok { right.clone() } else { format!("No Ink ({right})") };
+        gfx::text_in(&mut g.canvas, &mut g.text, &right, &gfx::UI, rect(r.x + 360, r.y + 6, 200, 26), Align::Right, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, desc, &gfx::SMALL, rect(tx, r.y + 34, r.w as i32 - (tx - r.x) - 10, 22), Align::Left, Some(1));
         g.hit(r, 350 + k as u32);
     }
     if rows.is_empty() {
-        gfx::text_in(&mut g.canvas, &mut g.text, "Nothing.", &gfx::STORY_I, rect(PANEL.x + 30, PANEL.y + 40, 500, 40), Align::Left, Some(1));
+        gfx::text_in(&mut g.canvas, &mut g.text, "None.", &gfx::STORY_I, rect(PANEL.x + 30, PANEL.y + 40, 500, 40), Align::Left, Some(1));
     }
-    let bx = PANEL.x + 618;
-    g.button(rect(bx, PANEL.y + 14, 182, 80), "Back", 362, false, false);
-    g.button(rect(bx, PANEL.y + 110, 182, 80), "Earlier", 360, false, page == 0);
-    g.button(rect(bx, PANEL.y + 206, 182, 80), "Later", 361, false, page + 1 >= pages);
-    gfx::text_in(&mut g.canvas, &mut g.text, &format!("{} of {pages}", page + 1), &gfx::SMALL, rect(bx, PANEL.y + 300, 182, 24), Align::Center, Some(1));
+    let bx = PANEL.x + 612;
+    g.button(rect(bx, PANEL.y + 28, 176, 76), "Back", 362, false, false);
+    if pages > 1 {
+        g.button(rect(bx, PANEL.y + 120, 82, 76), "<", 360, false, page == 0);
+        g.button(rect(bx + 94, PANEL.y + 120, 82, 76), ">", 361, false, page + 1 >= pages);
+        gfx::text_in(&mut g.canvas, &mut g.text, &format!("{} / {pages}", page + 1), &gfx::UI_B, rect(bx, PANEL.y + 208, 176, 26), Align::Center, Some(1));
+    }
 }

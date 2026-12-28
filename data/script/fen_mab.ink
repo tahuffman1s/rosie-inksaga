@@ -17,6 +17,7 @@ script:
 [npc mab_porter_gate]
 name = Brother Hasp, the Porter
 sprite = char.monk
+face = face.folk.monk.0
 script:
   if q.mq06 >= 30 and has pdw_lily_token
     mab_hasp: The lily-token. And a lamp on your belt, and the look of somebody who has been walking towards this gate for longer than they knew.
@@ -36,12 +37,14 @@ script:
 [npc mab_hasp]
 name = Brother Hasp
 sprite = char.monk
+face = face.folk.monk.0
 script:
   mab_hasp: Peace on your road.
 
 [npc mab_porter]
 name = Brother Hasp, the Porter
 sprite = char.monk
+face = face.folk.monk.0
 script:
   if q.mq06 == 40
     mab_porter: The Reading Hall is the long roof to the west. He is at the desk under the three altars. He will know you are there; do not cough to announce yourself, it annoys him.
@@ -238,6 +241,7 @@ script:
 [npc mab_reader]
 name = Brother Lector
 sprite = char.monk
+face = face.folk.monk.1
 script:
   * He does not look up from the lectern, and he does not stop.
   if q.mq06 >= 100
@@ -251,6 +255,7 @@ script:
 [npc mab_listener]
 name = Mother Ripple
 sprite = char.murkin_a
+face = face.folk.murkin_a.1
 script:
   mab_listener: Hush. That is Ripple's husband up there. That is Tolk, being read.
   mab_listener: He is at the part with the punt. Ripple told him the punt would sink. Sixty years she has been waiting for someone to say out loud, in a holy place, that Ripple told him.
@@ -261,6 +266,7 @@ script:
 [npc mab_emeric]
 name = Brother Emeric
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if q.fen_rubbings == 0
     mab_emeric: Emeric. I read ghost-text, which is to say I squint at walls. The people before wrote on everything, and when they were scraped away the writing went under the surface, like a bruise. Rub the place and it comes up.
@@ -290,6 +296,7 @@ script:
 [npc mab_hosteller]
 name = Brother Crumb, the Hosteller
 sprite = char.monk
+face = face.folk.monk.1
 script:
   mab_hosteller: The Guesthouse. Pilgrims come to hear their dead read; we give them a bed while they wait their turn. The loaf is free. The bed is free to mourners. Are you a mourner?
   choice
@@ -306,6 +313,7 @@ script:
 [npc mab_agnes]
 name = Agnes Harrow
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   if q.mab_harrow == 0
     * A woman of Caldermark, sixty, in a travelling cloak that has been slept in. A basket on the table, a loaf in it untouched. She stands when {wren} comes in, as if a name might be about to be called.
@@ -360,6 +368,7 @@ script:
 [npc mab_pilgrim]
 name = Yusuf al-Katib
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.4
 script:
   mab_pilgrim: Yusuf al-Katib, of Zahirat, dealer in paper. I supply the Abbey. Forty reams a year for the lists, the same order since my grandfather's time.
   mab_pilgrim: This year they asked for the same forty and have used nineteen. I came myself to ask if the quality had fallen off. The Sister said no. The Sister said people had stopped dying in the proper manner, and would I like some soup.
@@ -371,6 +380,7 @@ script:
 [npc mab_almoner]
 name = Sister Thrift, the Almoner
 sprite = char.priest
+face = face.folk.priest.6
 script:
   mab_almoner: The Almonry. What the Abbey can spare, at what the Abbey must charge. I am sorry about the prices. I say that as a formality; I set them.
   choice
@@ -383,6 +393,7 @@ script:
 [npc mab_vesper]
 name = Sister Vesper
 sprite = char.priest
+face = face.folk.priest.5
 script:
   if q.pdw_hat == 10
     mab_vesper: Vesper. I keep the lists for the Gloamfen and the southern roads. You have a paper in your hand and a question behind it. Give me the paper.
@@ -411,6 +422,7 @@ script:
 [npc mab_orrin]
 name = Novice Orrin
 sprite = char.child_m
+face = face.folk.child_m.2
 script:
   if q.mab_kind == 0
     mab_orrin: Please. You're from outside. You won't tell on me for telling.
@@ -440,6 +452,7 @@ script:
 [npc mab_inkle]
 name = Sister Inkle
 sprite = char.priest
+face = face.folk.priest.6
 script:
   if q.mab_kind == 10
     * A round, quick woman with gold leaf on her cuff, writing a fair copy. As {wren} comes near, her pen stops; waits; and goes on more softly than before.
@@ -473,6 +486,7 @@ script:
 [npc mab_tallow]
 name = Brother Tallow
 sprite = char.monk
+face = face.folk.monk.2
 script:
   if q.mab_candle == 0
     mab_tallow: Tallow. Candles. One for every Reading, cut to the length of the life. It's the one piece of arithmetic in the Order and they gave it to me, who can't count past a gross.
@@ -524,6 +538,7 @@ script:
 [npc mab_gardener]
 name = Sister Marrow
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   mab_gardener: Marrow. I grow what the Abbey eats, which is leeks, and what it looks at, which is the one bed of night-stock by the wall. It only opens after dark. The Abbot likes it. He says it is the only flower with the manners to be smelled and not seen.
   if night
@@ -534,6 +549,7 @@ script:
 [npc mab_novice]
 name = Novice Wim
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   mab_novice: I'm sweeping. I'm meant to be learning patience by sweeping. I'm learning sweeping.
   mab_novice: There's three graves in the south corner and I asked whose, and Brother Hasp said "the ones who wanted to hear the frogs", and I said that's not a name, and he said "No. It's better. It's a preference."
@@ -543,6 +559,7 @@ script:
 [npc mab_ringer]
 name = Brother Dolour
 sprite = char.monk
+face = face.folk.monk.1
 script:
   mab_ringer: EH? The BELL? There is no bell. There is a bell-ringer; that's me. They took the bell down in the Year 600 because it interrupted the Reading. They kept the post. I stand by the rope at the hours and think the bell.
   mab_ringer: I am stone deaf. It makes no difference. Everyone agrees I think it very punctually.
@@ -550,6 +567,7 @@ script:
 [npc mab_tace]
 name = Brother Tace
 sprite = char.monk
+face = face.folk.monk.1
 script:
   if newmoon
     * The silent brother looks up at the black sky where no moon is, and then, carefully, as one opens a door that has been shut all month, he speaks.
@@ -570,6 +588,7 @@ script:
 [npc mab_plop]
 name = Brother Plop
 sprite = char.murkin_b
+face = face.folk.murkin_b.4
 script:
   mab_plop: Brother Plop, the only Murkin in the Order. Plop reads the Murkin dead. The other brothers kept putting the "I" back in, to make it scan, and the widows complained.
   mab_plop: It is hard, being a Murkin monk. The Rule says keep silence at meals. Plop's people believe silence at meals means somebody has died. So Plop eats in a state of constant condolence.
@@ -584,6 +603,7 @@ script:
 [npc mab_cat]
 name = Ibid
 sprite = char.cat
+face = face.folk.cat.2
 move = wander
 script:
   * A grey cat with a fleck of gold leaf on one ear. It has the air of an animal that has been read to all its life and has reservations about the prose.
@@ -591,6 +611,7 @@ script:
 [npc mab_moonreader]
 name = A Reader at the Pool
 sprite = char.ghost
+face = face.folk.ghost.1
 script:
   * A monk is kneeling at the moon-pool with a book open on the water, reading the reflection by the reflection. The habit is of a cut nobody has worn for a thousand years. The brothers pass and do not see, or have agreed not to.
   "The Reader at the Pool": ...and the one with no line. Yes. I looked for you at the full, every month, and there was never anything to read. Do you know how restful that is? A whole sky of fine print, and one clean space.

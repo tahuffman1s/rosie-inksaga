@@ -158,6 +158,7 @@ script:
 [npc cdf_loader]
 name = Jory Pask
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   if !brakka_joined
     cdf_loader: I'm the loader. Tuppence a slab and my hearing. She carves 'em at night. I don't think she sleeps; I think she just gets quieter.
@@ -407,6 +408,7 @@ script:
 [npc grv_kettil]
 name = Kettil Farwalker, Hammer of Roads
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.4
 script:
   if q.mq03 < 40
     grv_kettil: Farwalker, Hammer of Roads. I am the one who thinks a road ought to go somewhere. It is a minority view at present.
@@ -433,6 +435,7 @@ script:
 [npc grv_skaldi]
 name = Skaldi Barrowlock, Hammer of Gates
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.3
 script:
   if plume_stone and moot_swayed
     grv_skaldi: You came back up. I had the granite cut for your memorial. I will have to find another use for it. A doorstop, perhaps. That is nearly a joke; do not tell anyone I made it.
@@ -447,6 +450,7 @@ script:
 [npc grv_ulf]
 name = Ulf Deepdelve, Hammer of Seams
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.5
 script:
   if plume_stone
     grv_ulf: My forty-and-more with the blank tags. They have asked to be sworn again, on new stone, with the lamplighter for witness. They say you are the one witness that cannot be scraped. Will you stand? ...Not today. When there is time. If there is time.
@@ -459,6 +463,7 @@ script:
 [npc grv_moot_clerk]
 name = Clerk of the Moot
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.3
 script:
   if has dph_petition
     * You set Grindle's slab on the clerk's desk. The desk considers its position. The clerk reads the bitten letters twice, once with each eye.
@@ -479,6 +484,7 @@ script:
 [npc grv_moot_usher]
 name = Usher of the Hammers
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.2
 script:
   if q.mq03 < 40
     grv_moot_usher: Weapons may be worn in the Moot. Words may be used as weapons in the Moot. Weapons may not be used as words. It is carved over the door; nobody reads it till afterwards.
@@ -492,6 +498,7 @@ script:
 [npc grv_hroda]
 name = Hroda Geldspar, Hammer of Tallies
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.2
 script:
   if q.mq03 < 40
     grv_hroda: The Tally-Hall is open for payments from the first bell to the ninth. It is not open for conversation at any bell. The Moot sits shortly; whatever you want, want it there.
@@ -541,6 +548,7 @@ script:
 [npc grv_hroda_seat]
 name = Hroda Geldspar, Hammer of Tallies
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.2
 script:
   if q.mq03 == 50
     grv_hroda_seat: I am in my seat. My hammer is in my hand. All that is wanting is a High Graver to call the vote, and he is sitting just there.
@@ -552,6 +560,7 @@ script:
 [npc grv_thrain]
 name = Thrain Echohall, Hammer of Lore
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   if q.mq03 < 40
     grv_thrain: Hush. I am listening to the hall. Say something in here and it comes back a little wiser. It is why I never leave. ...The Moot? Is it today? It is always today.
@@ -631,6 +640,7 @@ script:
 [npc grv_thrain_seat]
 name = Thrain Echohall, Hammer of Lore
 sprite = char.elder_m
+face = face.folk.elder_m.3
 script:
   if q.mq03 == 50
     grv_thrain_seat: I am awake. I wish that entered in the record; it is not always so at a vote.
@@ -642,6 +652,7 @@ script:
 [npc grv_bryndis]
 name = Bryndis Coalbraid, Hammer of Hearths
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.mq03 < 40
     grv_bryndis: If it's Moot business, the Moot sits shortly. If it's the boy, he's had his supper, whatever he tells you.
@@ -689,6 +700,7 @@ script:
 [npc grv_bryndis_seat]
 name = Bryndis Coalbraid, Hammer of Hearths
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if has grv_pebble and !grv_sway_heir
     * You hold out the pebble from the kobolds' hoard. The Hammer of Hearths goes very still in her stone seat.
@@ -709,6 +721,7 @@ script:
 [npc grv_seal_guard]
 name = Warden of the Seal
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.1
 script:
   if q.mq03 < 40
     grv_seal_guard: The Underway. Sealed by the Seven Hammers, wax and lead and a stone the size of a hog. Nobody goes down. Nothing comes up. So far both halves of that have held.

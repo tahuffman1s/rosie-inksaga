@@ -11,133 +11,133 @@ name = Travel Bread
 kind = use
 use = heal 25
 price = 8
-desc = Twice baked, once regretted. Keeps for a year, which is about how long it takes to chew.
+desc = Restores 25 health.
 
 [item tincture]
 name = Tincture
 kind = use
 use = heal 60
 price = 20
-desc = Willow bark steeped in lamp-spirit. Mends small hurts and tastes of a pharmacist's apology.
+desc = Restores 60 health.
 
 [item salve]
 name = Lamplighter's Salve
 kind = use
 use = heal 180
 price = 90
-desc = A green paste for burns, bites and bad decisions. Smells faintly of hot brass.
+desc = Restores 180 health.
 
 [item draught]
 name = Athenaeum Draught
 kind = use
 use = heal 500
 price = 400
-desc = Brewed by the Lamplit Order to a recipe nobody will let you read. Closes wounds like a book.
+desc = Restores 500 health.
 
 [item sovereign_remedy]
 name = Sovereign Remedy
 kind = use
 use = elixir
 price = 5000
-desc = Body and ink made wholly new. The label says only: for when the page is nearly torn.
+desc = Fully restores health and Ink.
 
 [item ink_vial]
 name = Ink Vial
 kind = use
 use = mp 30
 price = 60
-desc = A thimble of lumen from a town inkwell. Do not drink it. Everyone drinks it.
+desc = Restores 30 Ink.
 
 [item ink_flask]
 name = Ink Flask
 kind = use
 use = mp 90
 price = 250
-desc = Deep-drawn lumen, black enough to write a glyph on the air and have it stay.
+desc = Restores 90 Ink.
 
 [item well_water]
 name = Wellspring Water
 kind = use
 use = mp 999
 price = 1500
-desc = Drawn from a living inkwell at the dark of the moon. Fills a scrivener to the brim.
+desc = Restores all Ink.
 
 [item smelling_salts]
 name = Smelling Salts
 kind = use
 use = revive 25
 price = 150
-desc = Hartshorn and pepper under the nose. The fallen get up, mostly to complain.
+desc = Revives a fallen ally with 25% health.
 
 [item phoenix_quill]
 name = Phoenix Quill
 kind = use
 use = revive 100
 price = 1200
-desc = A feather that burns as it writes. Sign a fallen friend's name with it and they stand, whole.
+desc = Revives a fallen ally with full health.
 
 [item antidote]
 name = Antidote
 kind = use
 use = cure poison
 price = 15
-desc = Charcoal, milk-thistle and optimism. Cures poison.
+desc = Cures poison.
 
 [item eyewash]
 name = Eyewash
 kind = use
 use = cure blind
 price = 20
-desc = Rosewater for eyes full of ink, sand or mud. Cures blindness.
+desc = Cures blindness.
 
 [item lozenge]
 name = Honey Lozenge
 kind = use
 use = cure silence
 price = 20
-desc = Gives a scrivener back their voice. Cures silence, and the sulking that goes with it.
+desc = Cures silence.
 
 [item strong_tea]
 name = Strong Tea
 kind = use
 use = cure sleep
 price = 25
-desc = Brewed until the spoon stands up. Wakes the sleeping.
+desc = Wakes a sleeping ally.
 
 [item burn_balm]
 name = Burn Balm
 kind = use
 use = cure burn
 price = 20
-desc = Goose fat and comfrey. Cures burns; every lamplighter carries a tin.
+desc = Cures burns.
 
 [item panacea]
 name = Panacea
 kind = use
 use = cure all
 price = 120
-desc = A little of every remedy in one bottle. Cures any ailment that has a name.
+desc = Cures all ailments.
 
 [item camp_kit]
 name = Camp Kit
 kind = use
 use = tent
 price = 300
-desc = Canvas, a kettle and a storm lamp. A full night's rest wherever the ground is honest.
+desc = Camp outdoors: heals everyone and saves the game.
 
 [item honey_cake]
 name = Hollowmere Honey Cake
 kind = use
 use = heal 110
 price = 45
-desc = Dense, golden and loyal. The Forgetful Bear remembers these, if nothing else.
+desc = Restores 110 health.
 
 [item gilded_ink]
 name = Gilded Ink
 kind = use
 use = mp 250
 price = 900
-desc = Lumen with gold leaf ground into it, as illuminators use for capitals. It writes loudly.
+desc = Restores 250 Ink.
 
 # ----------------------------------------------------------------------
 # Thrown and broken things
@@ -148,77 +148,77 @@ name = Spark Stone
 kind = use
 use = cast storm1
 price = 40
-desc = A storm-struck pebble. Throw it and it remembers the lightning.
+desc = Battle item. Strong lightning damage to one enemy.
 
 [item fire_flask]
 name = Fire Flask
 kind = use
 use = cast ember2
 price = 150
-desc = Lamp oil and bad intentions under a rag stopper. Burns every foe.
+desc = Battle item. Moderate fire damage to all enemies.
 
 [item frost_flask]
 name = Frost Flask
 kind = use
 use = cast rime2
 price = 150
-desc = Meltwater from the Pale that would rather not have melted. Freezes every foe.
+desc = Battle item. Moderate ice damage to all enemies.
 
 [item smoke_bomb]
 name = Smoke Bomb
 kind = use
 use = cast flee_m
 price = 60
-desc = A Marginal's goodbye. The company leaves the fight, and the conversation.
+desc = Escape from battle.
 
 [item thunder_jar]
 name = Thunder Jar
 kind = use
 use = cast storm2
 price = 160
-desc = A Dvarrin pickling jar with a thunderclap sealed inside. Shake before opening, then run.
+desc = Battle item. Moderate lightning damage to all enemies.
 
 [item bramble_pod]
 name = Bramble Pod
 kind = use
 use = cast leaf2
 price = 160
-desc = A Thornwald seed-case in a hurry to become a hedge.
+desc = Battle item. Restores health to the whole party.
 
 [item sun_shard]
 name = Sun Shard
 kind = use
 use = cast dawn2
 price = 380
-desc = A splinter of Qasrethi mirror-glass that kept a noon inside it.
+desc = Battle item. Moderate light damage to all enemies.
 
 [item night_bottle]
 name = Night Bottle
 kind = use
 use = cast dusk2
 price = 170
-desc = Stoppered at a moonless midnight in the Gloamfen. Uncork it over your enemies.
+desc = Battle item. Moderate dark damage to all enemies.
 
 [item sleep_sand]
 name = Sleep Sand
 kind = use
 use = cast lullaby
 price = 110
-desc = Fine grey sand from the Singing Dunes. They sing lullabies, as it turns out.
+desc = Battle item. Can put all enemies to sleep.
 
 [item hourglass_dust]
 name = Hourglass Dust
 kind = use
 use = cast slow_time
 price = 130
-desc = Sand from a broken Asteranean glass. Their moments stretch; yours do not.
+desc = Battle item. Slows all enemies.
 
 [item quick_draft]
 name = Quickening Draft
 kind = use
 use = cast hasten
 price = 220
-desc = Pepper, ginger and something off a corsair's top shelf. Everyone goes faster.
+desc = Battle item. Speeds up the whole party.
 
 # ----------------------------------------------------------------------
 # Seeds: a permanent +1. Found, never sold.
@@ -229,56 +229,56 @@ name = Seed of Might
 kind = use
 use = stat atk 1
 price = 0
-desc = A black seed like a clenched fist. Eat it and your arm remembers being stronger. Attack +1 for good.
+desc = Permanently raises Attack by 1.
 
 [item seed_guard]
 name = Seed of Guard
 kind = use
 use = stat def 1
 price = 0
-desc = A seed in a shell like plate. Defence +1 for good.
+desc = Permanently raises Defence by 1.
 
 [item seed_wit]
 name = Seed of Wit
 kind = use
 use = stat mag 1
 price = 0
-desc = A seed shaped like a comma. It gives one pause. Magic +1 for good.
+desc = Permanently raises Magic by 1.
 
 [item seed_will]
 name = Seed of Will
 kind = use
 use = stat res 1
 price = 0
-desc = A seed that will not crack until it chooses to. Resistance +1 for good.
+desc = Permanently raises Resistance by 1.
 
 [item seed_haste]
 name = Seed of Haste
 kind = use
 use = stat spd 1
 price = 0
-desc = It tried to roll away while you read this. Speed +1 for good.
+desc = Permanently raises Speed by 1.
 
 [item seed_luck]
 name = Seed of Luck
 kind = use
 use = stat lck 1
 price = 0
-desc = A four-lobed seed. Nix is said to drop them on purpose. Luck +1 for good.
+desc = Permanently raises Luck by 1.
 
 [item seed_life]
 name = Seed of Life
 kind = use
 use = stat hp 1
 price = 0
-desc = Warm as a hen's egg. Vigour +1 for good.
+desc = Permanently raises maximum health by 5.
 
 [item seed_ink]
 name = Seed of Ink
 kind = use
 use = stat mp 1
 price = 0
-desc = It stains the fingers and will not wash out. Ink +1 for good.
+desc = Permanently raises maximum Ink by 3.
 
 # ----------------------------------------------------------------------
 # Swords
@@ -290,7 +290,7 @@ kind = weapon
 class = sword
 atk = 9
 price = 60
-desc = Issued to every Caldermark levy along with a helmet and a short speech.
+desc = Basic army sword.
 
 [item sword_2]
 name = Calder Arming Sword
@@ -298,7 +298,7 @@ kind = weapon
 class = sword
 atk = 15
 price = 260
-desc = Good plain Highcalder steel with the crown's eye stamped on the tang.
+desc = Steel sword from Highcalder.
 
 [item sword_3]
 name = Graven Broadsword
@@ -306,7 +306,7 @@ kind = weapon
 class = sword
 atk = 21
 price = 600
-desc = Dvarrin work. The maker's oath is cut into the fuller, and the maker meant it.
+desc = Well-made Dvarrin sword.
 
 [item sword_4]
 name = Qasrethi Shamshir
@@ -314,7 +314,7 @@ kind = weapon
 class = sword
 atk = 27
 price = 1100
-desc = Curved like a pen-stroke. Qasrethi duellists sign their names with these.
+desc = Curved Qasrethi duelling sword.
 
 [item sword_5]
 name = Tidewrit Cutlass
@@ -322,7 +322,7 @@ kind = weapon
 class = sword
 atk = 33
 price = 1760
-desc = A sea-folk blade, short for crowded decks and salted against rust.
+desc = Short sailor's blade.
 
 [item sword_6]
 name = Blotted Flag Sabre
@@ -330,7 +330,7 @@ kind = weapon
 class = sword
 atk = 39
 price = 2580
-desc = Carried by captains of the pirate league. The guard is a spilled drop, for Nix.
+desc = Sword of a pirate captain.
 
 [item sword_7]
 name = Asteranean Ghostblade
@@ -338,7 +338,7 @@ kind = weapon
 class = sword
 atk = 45
 price = 3570
-desc = Half here, half pressed through the page. It casts its shadow the wrong way.
+desc = A sword from the Verso.
 
 [item sword_8]
 name = Ashen Vigil-blade
@@ -346,7 +346,7 @@ kind = weapon
 class = sword
 atk = 51
 price = 4730
-desc = The monks of Morrow carry it on the night watch and read the dead by its light.
+desc = Carried by the monks of Morrow.
 
 [item sword_9]
 name = Lastlight Oathblade
@@ -354,7 +354,7 @@ kind = weapon
 class = sword
 atk = 57
 price = 6050
-desc = Forged in the final town from every sword that came north and did not go back.
+desc = Forged in Lastlight.
 
 [item sword_10]
 name = The First Stroke
@@ -362,7 +362,7 @@ kind = weapon
 class = sword
 atk = 63
 price = 7550
-desc = The downstroke Aumra made to begin the world, or a very good sword. Nobody has dared to check.
+desc = Said to be older than the world.
 
 # ----------------------------------------------------------------------
 # Knives: lighter, quicker, luckier
@@ -376,7 +376,7 @@ atk = 8
 spd = 1
 lck = 2
 price = 60
-desc = For trimming quills, peeling apples and settling small arguments.
+desc = Small everyday knife.
 
 [item knife_2]
 name = Calder Dirk
@@ -386,7 +386,7 @@ atk = 13
 spd = 2
 lck = 2
 price = 260
-desc = A long honest knife. Half of Caldermark eats supper with one.
+desc = Long knife from Caldermark.
 
 [item knife_3]
 name = Sylvar Thornknife
@@ -396,7 +396,7 @@ atk = 18
 spd = 2
 lck = 3
 price = 600
-desc = Grown, not forged, on a blackthorn the Thornwardens prune for the purpose.
+desc = Knife grown from blackthorn.
 
 [item knife_4]
 name = Qasrethi Reed-cutter
@@ -406,7 +406,7 @@ atk = 23
 spd = 3
 lck = 3
 price = 1100
-desc = A scribe's blade from Zahirat, honed to split a reed pen or a hair.
+desc = Sharp scribe's knife from Zahirat.
 
 [item knife_5]
 name = Murkin Frog-sticker
@@ -416,7 +416,7 @@ atk = 28
 spd = 3
 lck = 4
 price = 1760
-desc = The Murkin insist on the name. It is for fish. Mostly.
+desc = Murkin fishing knife.
 
 [item knife_6]
 name = Corsair's Marlinspike
@@ -426,7 +426,7 @@ atk = 33
 spd = 4
 lck = 4
 price = 2580
-desc = For splicing rope, opening oysters and ending mutinies.
+desc = Sailor's all-purpose knife.
 
 [item knife_7]
 name = Asteranean Erasing-knife
@@ -436,7 +436,7 @@ atk = 38
 spd = 4
 lck = 5
 price = 3570
-desc = The Second Writing scraped its own mistakes with these. Then its own names.
+desc = Asteranean scraping knife.
 
 [item knife_8]
 name = Ashen Paring Knife
@@ -446,7 +446,7 @@ atk = 43
 spd = 5
 lck = 5
 price = 4730
-desc = The monks use it to cut the dead from the lists, gently, one line at a time.
+desc = Used by the Ashen Monks.
 
 [item knife_9]
 name = Lastlight Stiletto
@@ -456,7 +456,7 @@ atk = 48
 spd = 5
 lck = 6
 price = 6050
-desc = Thin as a hairline serif. Made for the gaps in white plate.
+desc = Very thin blade for gaps in armour.
 
 [item knife_10]
 name = The Caesura
@@ -466,7 +466,7 @@ atk = 54
 spd = 6
 lck = 6
 price = 7550
-desc = A pause, made sharp. Whoever it touches loses their place.
+desc = The sharpest knife there is.
 
 # ----------------------------------------------------------------------
 # Staffs: for scriveners
@@ -480,7 +480,7 @@ mp = 2
 atk = 4
 mag = 7
 price = 60
-desc = Cut at midsummer by someone's grandmother. Points lumen in roughly the right direction.
+desc = Simple village staff.
 
 [item staff_2]
 name = Lamplit Rod
@@ -490,7 +490,7 @@ mp = 4
 atk = 6
 mag = 12
 price = 260
-desc = The Order's journeyman rod: brass ferrule, ink channel, examination marks.
+desc = Standard rod of the Lamplit Order.
 
 [item staff_3]
 name = Sylvar Rowan Staff
@@ -500,7 +500,7 @@ mp = 6
 atk = 8
 mag = 17
 price = 600
-desc = Living rowan with script grown under the bark. It buds in spring, wherever you are.
+desc = Staff of living rowan.
 
 [item staff_4]
 name = Qasrethi Calamus
@@ -510,7 +510,7 @@ mp = 8
 atk = 10
 mag = 22
 price = 1100
-desc = A reed pen as tall as its owner. The Calligarchy's magisters write law with these.
+desc = Giant reed pen used by Qasrethi mages.
 
 [item staff_5]
 name = Driftwood Crook
@@ -520,7 +520,7 @@ mp = 10
 atk = 12
 mag = 27
 price = 1760
-desc = Bleached by every tide of the Tidewrit Coast. Sea-witches whisper down the grain.
+desc = Driftwood staff of the coast.
 
 [item staff_6]
 name = Murkin Bulrush Staff
@@ -530,7 +530,7 @@ mp = 12
 atk = 14
 mag = 32
 price = 2580
-desc = A bulrush that has soaked in a fen inkwell for a hundred years and has opinions.
+desc = Old bulrush from the Gloamfen.
 
 [item staff_7]
 name = Asteranean Ruling-rod
@@ -540,7 +540,7 @@ mp = 14
 atk = 16
 mag = 37
 price = 3570
-desc = A scholar's straightedge from the Second Writing. Glyphs drawn along it come out true.
+desc = Asteranean scholar's rod.
 
 [item staff_8]
 name = Ashen Crozier
@@ -550,7 +550,7 @@ mp = 16
 atk = 18
 mag = 42
 price = 4730
-desc = Its crook is a closed eye. Morrow's abbots lean on it while they read you.
+desc = Staff of the abbots of Morrow.
 
 [item staff_9]
 name = Lastlight Lampstaff
@@ -560,7 +560,7 @@ mp = 18
 atk = 20
 mag = 47
 price = 6050
-desc = A lantern on a pole that has never been allowed to go out. Not once.
+desc = A lantern that never goes out.
 
 [item staff_10]
 name = The Gilded Vein
@@ -570,7 +570,7 @@ mp = 20
 atk = 22
 mag = 52
 price = 7550
-desc = A branch from the tree Ylfe illuminated first. The gold in the leaf has never tarnished.
+desc = Branch of the first tree.
 
 # ----------------------------------------------------------------------
 # Bows
@@ -583,7 +583,7 @@ class = bow
 atk = 8
 spd = 1
 price = 60
-desc = Ash and gut. Has fed more of Tamsin Vale than the mill.
+desc = Hunter's bow.
 
 [item bow_2]
 name = Calder Longbow
@@ -592,7 +592,7 @@ class = bow
 atk = 14
 spd = 2
 price = 260
-desc = Yew as tall as the archer. The crown requires practice on feast days.
+desc = Tall yew longbow.
 
 [item bow_3]
 name = Thornwarden Recurve
@@ -601,7 +601,7 @@ class = bow
 atk = 19
 spd = 2
 price = 600
-desc = Sylvar horn and sinew. Strung by reading the bow its own name.
+desc = Sylvar horn bow.
 
 [item bow_4]
 name = Qasrethi Horn Bow
@@ -610,7 +610,7 @@ class = bow
 atk = 24
 spd = 2
 price = 1100
-desc = Short, fierce and made to be shot from a galloping horse or a rolling dune.
+desc = Short bow for riders.
 
 [item bow_5]
 name = Whalebone Bow
@@ -619,7 +619,7 @@ class = bow
 atk = 30
 spd = 3
 price = 1760
-desc = Sea-folk carve them on long voyages. This one has a whole coastline on its belly.
+desc = Carved by the sea-folk.
 
 [item bow_6]
 name = Fenreed Greatbow
@@ -628,7 +628,7 @@ class = bow
 atk = 35
 spd = 3
 price = 2580
-desc = Murkin make, laminated from a hundred reeds. Looses with a noise like a heron leaving.
+desc = Murkin bow made of reeds.
 
 [item bow_7]
 name = Asteranean Ghoststring
@@ -637,7 +637,7 @@ class = bow
 atk = 40
 spd = 3
 price = 3570
-desc = The string is a line of ghost-text. Read it aloud and it draws itself.
+desc = A bow from the Verso.
 
 [item bow_8]
 name = Ashen Moonbow
@@ -646,7 +646,7 @@ class = bow
 atk = 46
 spd = 4
 price = 4730
-desc = Pale as the new moon. The monks loose it only at things already on the list.
+desc = Pale bow of the Ashen Monks.
 
 [item bow_9]
 name = Lastlight Farseer
@@ -655,7 +655,7 @@ class = bow
 atk = 51
 spd = 4
 price = 6050
-desc = Made for the wall-watch. Its archers swear it shoots a little way into tomorrow.
+desc = Bow of the Lastlight wall-watch.
 
 [item bow_10]
 name = The Flourish
@@ -664,7 +664,7 @@ class = bow
 atk = 57
 spd = 4
 price = 7550
-desc = Ylfe's last ornamental stroke on the world, bent double and strung.
+desc = Bow of the goddess Ylfe.
 
 # ----------------------------------------------------------------------
 # Mauls: heavier, slower
@@ -677,7 +677,7 @@ class = maul
 atk = 10
 spd = -1
 price = 60
-desc = For fence posts. Persuasive in other contexts.
+desc = Mallet for fence posts.
 
 [item maul_2]
 name = Calder Warhammer
@@ -686,7 +686,7 @@ class = maul
 atk = 17
 spd = -1
 price = 260
-desc = A knight's hammer with a beak for opening armour like a letter.
+desc = Knight's war hammer.
 
 [item maul_3]
 name = Graven Sledge
@@ -695,7 +695,7 @@ class = maul
 atk = 24
 spd = -1
 price = 600
-desc = A Dvarrin smith's second-best hammer, which is anyone else's best.
+desc = Heavy Dvarrin hammer.
 
 [item maul_4]
 name = Runed Forgehammer
@@ -704,7 +704,7 @@ class = maul
 atk = 31
 spd = -2
 price = 1100
-desc = Each face carries a rune of Thale. One says BIND. The other says OTHERWISE.
+desc = Hammer with a rune on each face.
 
 [item maul_5]
 name = Anchor Maul
@@ -713,7 +713,7 @@ class = maul
 atk = 38
 spd = -2
 price = 1760
-desc = A kedge anchor on a capstan bar. The sea-folk call it a negotiation.
+desc = A ship's anchor on a pole.
 
 [item maul_6]
 name = Murkin Pile-driver
@@ -722,7 +722,7 @@ class = maul
 atk = 45
 spd = -2
 price = 2580
-desc = Sinks the stilts of Puddlewick into the mud. Sinks most other things too.
+desc = Used to build Puddlewick.
 
 [item maul_7]
 name = Asteranean Embosser
@@ -731,7 +731,7 @@ class = maul
 atk = 52
 spd = -2
 price = 3570
-desc = It pressed seals into the Second Writing's great charters. It still presses.
+desc = Asteranean seal press.
 
 [item maul_8]
 name = Ashen Bell-hammer
@@ -740,7 +740,7 @@ class = maul
 atk = 59
 spd = -3
 price = 4730
-desc = Strikes the hour in the Monastery. Whatever it strikes has had its hour.
+desc = Bell hammer from the Monastery.
 
 [item maul_9]
 name = Lastlight Gavel
@@ -749,7 +749,7 @@ class = maul
 atk = 66
 spd = -3
 price = 6050
-desc = The final town keeps order with this. The matter is closed.
+desc = Hammer of Lastlight's guards.
 
 [item maul_10]
 name = The Full Stop
@@ -758,7 +758,7 @@ class = maul
 atk = 72
 spd = -3
 price = 7550
-desc = Thale ended the Third Writing's first sentence with it. Nothing argues with a full stop.
+desc = Hammer of the god Thale.
 
 # ----------------------------------------------------------------------
 # Heavy armour
@@ -771,7 +771,7 @@ class = heavy
 def = 8
 spd = -1
 price = 50
-desc = Riveted rings, somebody else's sweat. Heavy, honest, slow.
+desc = Old chain mail.
 
 [item heavy_2]
 name = Calder Half-plate
@@ -780,7 +780,7 @@ class = heavy
 def = 14
 spd = -1
 price = 210
-desc = Breast, back and tassets from the royal armoury, with the dents hammered out.
+desc = Plate from the royal armoury.
 
 [item heavy_3]
 name = Graven Scale
@@ -789,7 +789,7 @@ class = heavy
 def = 20
 spd = -1
 price = 500
-desc = Each scale is stamped with the tag of the Dvarrin who vouches for it.
+desc = Dvarrin scale armour.
 
 [item heavy_4]
 name = Qasrethi Brass Lamellar
@@ -798,7 +798,7 @@ class = heavy
 def = 26
 spd = -2
 price = 920
-desc = Laced plates like the lines of a page. Noon bounces off it.
+desc = Laced plate from Qasreth.
 
 [item heavy_5]
 name = Tidewrit Brigandine
@@ -807,7 +807,7 @@ class = heavy
 def = 32
 spd = -2
 price = 1470
-desc = Tarred canvas over steel. It floats, the sea-folk claim, for a while.
+desc = Steel covered in tarred canvas.
 
 [item heavy_6]
 name = Barnacle Plate
@@ -816,7 +816,7 @@ class = heavy
 def = 38
 spd = -2
 price = 2150
-desc = Grown on a wreck for thirty years, then prised off and buckled on.
+desc = Armour grown from coral.
 
 [item heavy_7]
 name = Asteranean Ghost-plate
@@ -825,7 +825,7 @@ class = heavy
 def = 44
 spd = -2
 price = 2980
-desc = Armour you can see through and blades cannot get through.
+desc = Clear plate from the Verso.
 
 [item heavy_8]
 name = Ashen Cuirass
@@ -834,7 +834,7 @@ class = heavy
 def = 50
 spd = -3
 price = 3940
-desc = Grey steel inscribed inside with the wearer's name, so Morrow need not ask.
+desc = Grey plate of the Ashen Monks.
 
 [item heavy_9]
 name = Lastlight Bulwark
@@ -843,7 +843,7 @@ class = heavy
 def = 56
 spd = -3
 price = 5050
-desc = Wall-plate from the town that will not leave. Neither will you.
+desc = Plate of Lastlight's guards.
 
 [item heavy_10]
 name = The Binding
@@ -852,7 +852,7 @@ class = heavy
 def = 62
 spd = -3
 price = 6290
-desc = Thale's own boards and spine. What is inside it stays together.
+desc = Armour of the god Thale.
 
 # ----------------------------------------------------------------------
 # Light armour
@@ -865,7 +865,7 @@ class = light
 def = 7
 spd = 1
 price = 50
-desc = Boiled, waxed and creased in all the right places by a previous owner.
+desc = Second-hand leather armour.
 
 [item light_2]
 name = Wayfarer's Coat
@@ -874,7 +874,7 @@ class = light
 def = 12
 spd = 1
 price = 210
-desc = The Lodge's road-coat: oiled wool, nine pockets, one of them secret.
+desc = Travelling coat with nine pockets.
 
 [item light_3]
 name = Sylvar Barkweave
@@ -883,7 +883,7 @@ class = light
 def = 17
 spd = 2
 price = 500
-desc = Supple as cloth, tough as oak. It is still, very slowly, growing.
+desc = Sylvar bark armour.
 
 [item light_4]
 name = Qasrethi Dune-silks
@@ -892,7 +892,7 @@ class = light
 def = 22
 spd = 2
 price = 920
-desc = Layered silk that turns a blade as it turns the sun.
+desc = Layered Qasrethi silk.
 
 [item light_5]
 name = Sharkskin Jack
@@ -901,7 +901,7 @@ class = light
 def = 27
 spd = 2
 price = 1470
-desc = Rough one way and smooth the other. Sea-folk stroke it for luck, carefully.
+desc = Sharkskin from the coast.
 
 [item light_6]
 name = Murkin Lily-mail
@@ -910,7 +910,7 @@ class = light
 def = 32
 spd = 3
 price = 2150
-desc = Lacquered lily pads on eel-leather. Smells of pond; sheds arrows.
+desc = Murkin armour of lily pads.
 
 [item light_7]
 name = Asteranean Shadecoat
@@ -919,7 +919,7 @@ class = light
 def = 37
 spd = 3
 price = 2980
-desc = Cut from the shadow of a ghost-text tower. Hard to see; harder to hit.
+desc = Shadow cloth from the Verso.
 
 [item light_8]
 name = Ashen Road-habit
@@ -928,7 +928,7 @@ class = light
 def = 42
 spd = 3
 price = 3940
-desc = What the monks wear to go out among the living. Quilted with old lists.
+desc = Quilted coat of the Ashen Monks.
 
 [item light_9]
 name = Lastlight Longcoat
@@ -937,7 +937,7 @@ class = light
 def = 47
 spd = 4
 price = 5050
-desc = White outside for the Pale, black inside so you can find it again.
+desc = White coat for the Pale.
 
 [item light_10]
 name = Nix's Motley
@@ -946,7 +946,7 @@ class = light
 def = 52
 spd = 4
 price = 6290
-desc = Patched from every flag that ever struck its colours. Trouble misses it by a hair.
+desc = Coat patched from old flags.
 
 # ----------------------------------------------------------------------
 # Robes
@@ -961,7 +961,7 @@ def = 5
 mag = 1
 res = 6
 price = 50
-desc = Undyed wool with ink on both cuffs. A village scrivener's whole wardrobe.
+desc = Plain wool robe.
 
 [item robe_2]
 name = Lamplit Gown
@@ -972,7 +972,7 @@ def = 8
 mag = 2
 res = 10
 price = 210
-desc = The Order's black gown. The sleeves hold a book each and a sandwich.
+desc = Black gown of the Lamplit Order.
 
 [item robe_3]
 name = Sylvar Leafgown
@@ -983,7 +983,7 @@ def = 12
 mag = 3
 res = 14
 price = 500
-desc = Stitched from this year's leaves; it turns gold in autumn and no one can stop it.
+desc = Sylvar robe of leaves.
 
 [item robe_4]
 name = Calligrapher's Robe
@@ -994,7 +994,7 @@ def = 15
 mag = 4
 res = 18
 price = 920
-desc = Zahirat silk, every hem a verse. Qasrethi scribes are buried in theirs.
+desc = Silk robe from Zahirat.
 
 [item robe_5]
 name = Pearl-diver's Mantle
@@ -1005,7 +1005,7 @@ def = 19
 mag = 5
 res = 22
 price = 1470
-desc = Sealskin sewn with seed pearls. Spells run off it like rain.
+desc = Sealskin robe with pearls.
 
 [item robe_6]
 name = Murkin Mist-shawl
@@ -1016,7 +1016,7 @@ def = 22
 mag = 6
 res = 26
 price = 2150
-desc = Woven on a fen loom from actual mist. Do not ask how they card it.
+desc = Robe woven from fen mist.
 
 [item robe_7]
 name = Asteranean Vellum Robe
@@ -1027,7 +1027,7 @@ def = 26
 mag = 7
 res = 30
 price = 2980
-desc = Written all over in a hand that keeps correcting itself as you watch.
+desc = A robe covered in moving text.
 
 [item robe_8]
 name = Ashen Shroud
@@ -1038,7 +1038,7 @@ def = 29
 mag = 8
 res = 34
 price = 3940
-desc = A monk's best robe is also their last one. Very calming to wear.
+desc = Fine robe of the Ashen Monks.
 
 [item robe_9]
 name = Lastlight Vestment
@@ -1049,7 +1049,7 @@ def = 33
 mag = 9
 res = 38
 price = 5050
-desc = Lined with lamp-black and the names of everyone the town has lost.
+desc = Robe of the lamp keepers of Lastlight.
 
 [item robe_10]
 name = Morrow's Reading-gown
@@ -1060,7 +1060,7 @@ def = 36
 mag = 10
 res = 42
 price = 6290
-desc = The Reader wore it to read the first death. It is still a little damp at the collar.
+desc = Robe of the god Morrow.
 
 # ----------------------------------------------------------------------
 # The company's own gear
@@ -1075,7 +1075,7 @@ mag = 3
 spd = 1
 lck = 1
 price = 0
-desc = A lamplighter's brass stylus, warm when held. It will not be sold, lost or left behind; it has tried none of these, and neither should you.
+desc = Wren's brass stylus, a gift from Osric. It can't be sold.
 
 [item stylus_2]
 name = Stylus, Kindled
@@ -1087,7 +1087,7 @@ mag = 12
 spd = 3
 lck = 3
 price = 0
-desc = The brass has split along a seam and something bright shows through. It has begun to write back.
+desc = The brass is cracked and something bright shows through.
 
 [item stylus_3]
 name = Stylus, Unsheathed
@@ -1099,7 +1099,7 @@ mag = 24
 spd = 5
 lck = 5
 price = 0
-desc = Most of the brass is gone. What is left is a nib of black light that the Verso leans towards.
+desc = Most of the brass has gone. The tip is black light.
 
 [item stylus_4]
 name = The First Pen
@@ -1111,7 +1111,7 @@ mag = 40
 spd = 7
 lck = 7
 price = 0
-desc = The nib that wrote the world, whole again in an Unwritten hand. It does not know what you will write. Nothing does.
+desc = The pen that wrote the world.
 
 [item notched_sword]
 name = Notched Sword
@@ -1119,7 +1119,7 @@ kind = weapon
 class = sword
 atk = 11
 price = 40
-desc = A knight-commander's blade, pawned twice and redeemed twice. Each notch is a promise kept.
+desc = Corwin's old sword.
 
 [item student_rod]
 name = Student's Rod
@@ -1129,7 +1129,7 @@ mp = 3
 atk = 5
 mag = 9
 price = 90
-desc = Athenaeum issue. Saffi has corrected the engraved motto in the margin, in ink.
+desc = Saffi's rod from the Athenaeum.
 
 [item warden_bow]
 name = Warden's Bow
@@ -1138,7 +1138,7 @@ class = bow
 atk = 19
 spd = 2
 price = 500
-desc = A Thornwarden's recurve. The script along its limbs is fading at the same pace as Elowen's.
+desc = Elowen's Thornwarden bow.
 
 [item counter_argument]
 name = Counter-argument
@@ -1147,7 +1147,7 @@ class = maul
 atk = 25
 spd = -1
 price = 600
-desc = Brakka's maul. She made it to win a debate with her uncle and has not lost one since.
+desc = Brakka's own maul.
 
 [item fishbone_knife]
 name = Fishbone Knife
@@ -1157,7 +1157,7 @@ atk = 25
 spd = 4
 lck = 5
 price = 1300
-desc = The spine of a pike that was, Nib maintains, this big. Redistributes sparkles at close range.
+desc = Nib's knife, made from a pike's spine.
 
 [item asteranean_stylus]
 name = Asteranean Stylus
@@ -1167,7 +1167,7 @@ mp = 16
 atk = 15
 mag = 38
 price = 3400
-desc = A princess-scribe's pen, two thousand years out of ink. It writes in remembered light.
+desc = Mari's pen, two thousand years old.
 
 [item name_cutter]
 name = Name-cutter
@@ -1176,7 +1176,7 @@ class = sword
 atk = 46
 status = silence:15
 price = 3600
-desc = Dame Isolde's long straight sword. It struck her own name from the rolls first, to see if it could.
+desc = Isolde's long sword.
 
 [item lamplighters_coat]
 name = Lamplighter's Coat
@@ -1185,7 +1185,7 @@ class = light
 def = 6
 spd = 1
 price = 30
-desc = Osric's old coat, taken in at the shoulders. Scorch marks on the cuffs, toffees in the pocket.
+desc = Osric's old coat.
 
 [item rusted_mail]
 name = Rusted Mail
@@ -1194,7 +1194,7 @@ class = heavy
 def = 9
 spd = -1
 price = 40
-desc = The royal eye is still on the breast if you know where to look. Corwin does not look.
+desc = Corwin's old royal armour.
 
 [item student_robe]
 name = Student's Robe
@@ -1205,7 +1205,7 @@ def = 7
 mag = 1
 res = 8
 price = 80
-desc = Regulation black, ink-proof, with the Athenaeum crest and a library fine in the pocket.
+desc = Saffi's black student robe.
 
 [item leafmail]
 name = Leafmail
@@ -1214,7 +1214,7 @@ class = light
 def = 17
 spd = 2
 price = 450
-desc = Thornwarden scale of lacquered holly. It rustles when danger is near, and when it is windy.
+desc = Elowen's armour of holly leaves.
 
 [item smiths_apron]
 name = Smith's Apron
@@ -1223,7 +1223,7 @@ class = heavy
 def = 21
 spd = -1
 price = 450
-desc = Wyrm-leather with steel plates riveted on wherever a spark once got through.
+desc = Brakka's steel-plated apron.
 
 [item lily_vest]
 name = Lily Vest
@@ -1233,7 +1233,7 @@ def = 25
 spd = 3
 lck = 2
 price = 1100
-desc = Nib's best waistcoat, lacquered lily over eel-skin. The buttons are other people's.
+desc = Nib's best waistcoat.
 
 [item ghost_silk]
 name = Ghost Silk
@@ -1244,7 +1244,7 @@ def = 26
 mag = 7
 res = 31
 price = 3000
-desc = Court dress of Asterane. You can read the wall through it, and the wall through that.
+desc = Mari's dress from Asterane.
 
 [item struck_plate]
 name = Struck Plate
@@ -1253,7 +1253,7 @@ class = heavy
 def = 45
 spd = -2
 price = 3200
-desc = Dark plate with the crest struck through in one clean line. She did it herself.
+desc = Isolde's dark plate armour.
 
 # ----------------------------------------------------------------------
 # Charms
@@ -1264,126 +1264,126 @@ name = Ring of Might
 kind = charm
 atk = 6
 price = 700
-desc = An iron band from a Lodge arm-wrestling table. Attack +6.
+desc = A charm that improves your stats.
 
 [item ring_guard]
 name = Ring of Guard
 kind = charm
 def = 6
 price = 700
-desc = A ring cut from a shield rim. Defence +6.
+desc = A charm that improves your stats.
 
 [item ring_wit]
 name = Ring of Wit
 kind = charm
 mag = 6
 price = 700
-desc = An inkstone set in silver. It makes the wearer think of the right word in time. Magic +6.
+desc = A charm that improves your stats.
 
 [item ring_will]
 name = Ring of Will
 kind = charm
 res = 6
 price = 700
-desc = Plain lead. It has been told to move and has declined. Resistance +6.
+desc = A charm that improves your stats.
 
 [item boots_swift]
 name = Swift Boots
 kind = charm
 spd = 5
 price = 900
-desc = Post-rider's boots with a feather stitched into each heel. Speed +5.
+desc = A charm that improves your stats.
 
 [item lucky_coin]
 name = Lucky Coin
 kind = charm
 lck = 8
 price = 600
-desc = Both sides show a spilled drop. Nix's own coinage, or a very confident forgery. Luck +8.
+desc = A charm that improves your stats.
 
 [item ember_ward]
 name = Ember Ward
 kind = charm
 resist = ember
 price = 800
-desc = A sliver of hearthstone on a cord. Turns ember magic.
+desc = Reduces fire damage.
 
 [item rime_ward]
 name = Rime Ward
 kind = charm
 resist = rime
 price = 800
-desc = A sealskin mitten too small for anyone. Turns rime magic.
+desc = Reduces ice damage.
 
 [item storm_ward]
 name = Storm Ward
 kind = charm
 resist = storm
 price = 800
-desc = A copper nail from a lightning-struck steeple. Turns storm magic.
+desc = Reduces lightning damage.
 
 [item stone_ward]
 name = Stone Ward
 kind = charm
 resist = stone
 price = 800
-desc = A river pebble with a hole through it. Turns stone magic.
+desc = Reduces stone damage.
 
 [item leaf_ward]
 name = Leaf Ward
 kind = charm
 resist = leaf
 price = 800
-desc = A pressed four-leaf clover in a locket. Turns leaf magic.
+desc = Reduces leaf damage.
 
 [item dawn_ward]
 name = Dawn Ward
 kind = charm
 resist = dawn
 price = 800
-desc = A disc of smoked glass. Turns dawn magic.
+desc = Reduces light damage.
 
 [item dusk_ward]
 name = Dusk Ward
 kind = charm
 resist = dusk
 price = 800
-desc = A stub of candle that has never been lit. Turns dusk magic.
+desc = Reduces dark damage.
 
 [item blank_ward]
 name = Blank Ward
 kind = charm
 resist = blank
 price = 2500
-desc = Your own name on a slip of vellum, sewn shut in oilcloth. Turns blank magic.
+desc = Reduces blank damage.
 
 [item wakeful_pin]
 name = Wakeful Pin
 kind = charm
 resist = sleep
 price = 400
-desc = Worn point inwards. The wearer cannot be put to sleep.
+desc = Prevents sleep.
 
 [item clear_lens]
 name = Clear Lens
 kind = charm
 resist = blind
 price = 400
-desc = A monocle that will not smear. The wearer cannot be blinded.
+desc = Prevents blindness.
 
 [item iron_tongue]
 name = Iron Tongue
 kind = charm
 resist = silence
 price = 400
-desc = A bell clapper on a chain. The wearer cannot be silenced, as the neighbours will confirm.
+desc = Prevents silence.
 
 [item venom_stone]
 name = Venom Stone
 kind = charm
 resist = poison
 price = 400
-desc = A bezoar from a quillboar's gut. The wearer cannot be poisoned.
+desc = Prevents poison.
 
 [item bookmark_ribbon]
 name = Bookmark Ribbon
@@ -1391,7 +1391,7 @@ kind = charm
 spd = 2
 resist = slow stun
 price = 900
-desc = Red silk. You always know your place: the wearer cannot be slowed or stunned.
+desc = Prevents slow and stun.
 
 [item stet_seal]
 name = Stet Seal
@@ -1399,7 +1399,7 @@ kind = charm
 res = 4
 resist = doom
 price = 3000
-desc = A proofreader's stamp: LET IT STAND. The wearer cannot be doomed.
+desc = Prevents doom.
 
 [item scribes_thimble]
 name = Scribe's Thimble
@@ -1407,14 +1407,14 @@ kind = charm
 def = 5
 res = 5
 price = 1200
-desc = Silver, dented by ten thousand needle-pushes through vellum. Defence +5, Resistance +5.
+desc = A charm that improves your stats.
 
 [item heart_of_oak]
 name = Heart of Oak
 kind = charm
 hp = 60
 price = 1400
-desc = A knot from the Hollow King's roots, warm as a hand. Vigour +60.
+desc = A charm that improves your stats.
 
 [item black_pearl]
 name = Black Pearl
@@ -1422,7 +1422,7 @@ kind = charm
 mp = 40
 mag = 5
 price = 2200
-desc = It grew round a drop of kraken ink. Ink +40, Magic +5.
+desc = A charm that improves your stats.
 
 [item moon_locket]
 name = Moon Locket
@@ -1430,7 +1430,7 @@ kind = charm
 mag = 8
 resist = dusk
 price = 1800
-desc = Shows the real moon's face, whatever the weather. Magic +8; turns dusk magic.
+desc = Reduces dark damage.
 
 [item saints_candle]
 name = Saint's Candle
@@ -1439,7 +1439,7 @@ hp = 40
 res = 6
 resist = dawn
 price = 1800
-desc = From Aumra's Rest. It has burned down to the same height for sixty years. Vigour +40, Resistance +6; turns dawn magic.
+desc = Reduces light damage.
 
 [item marginal_glove]
 name = Marginal's Glove
@@ -1447,7 +1447,7 @@ kind = charm
 spd = 3
 lck = 10
 price = 1500
-desc = One glove, fingerless, anonymous. Speed +3, Luck +10.
+desc = A charm that improves your stats.
 
 [item wyrm_scale]
 name = Wyrm Scale
@@ -1455,7 +1455,7 @@ kind = charm
 def = 10
 resist = ember stone
 price = 2600
-desc = A scale of the Wyrm of Brannoch, the size of a dinner plate. Defence +10; turns ember and stone magic.
+desc = Reduces fire and stone damage.
 
 [item jesters_bell]
 name = Jester's Bell
@@ -1463,7 +1463,7 @@ kind = charm
 spd = 6
 lck = 6
 price = 2400
-desc = Off a black-and-white cap. It rings a moment before anything happens. Speed +6, Luck +6.
+desc = A charm that improves your stats.
 
 [item monocle_of_errata]
 name = Monocle of Errata
@@ -1472,7 +1472,7 @@ mag = 10
 lck = 6
 resist = blind silence
 price = 2800
-desc = Shows the mistake in everything. Magic +10, Luck +6; the wearer cannot be blinded or silenced.
+desc = Prevents blindness and silence.
 
 [item giants_knuckle]
 name = Giant's Knuckle
@@ -1480,7 +1480,7 @@ kind = charm
 hp = 80
 atk = 14
 price = 4000
-desc = A knucklebone of the First Writing, worn as a pauldron. Attack +14, Vigour +80.
+desc = A charm that improves your stats.
 
 [item palimpsest_ring]
 name = Palimpsest Ring
@@ -1494,7 +1494,7 @@ res = 5
 spd = 3
 lck = 5
 price = 4000
-desc = Three inscriptions, one over another; only the last can be read. A little of everything.
+desc = A charm that improves your stats.
 
 # ----------------------------------------------------------------------
 # Loot: only to sell
@@ -1504,346 +1504,346 @@ desc = Three inscriptions, one over another; only the last can be read. A little
 name = Old Coin
 kind = loot
 price = 30
-desc = Struck for a king nobody can name any more. The silver is still good.
+desc = An old silver coin.
 
 [item gemstone]
 name = Gemstone
 kind = loot
 price = 200
-desc = Rough-cut and bright. A jeweller will be pleased to rob you fairly for it.
+desc = A rough gemstone.
 
 [item silver_ingot]
 name = Silver Ingot
 kind = loot
 price = 500
-desc = A finger of Dvarrin silver with the Graven Guild's assay mark.
+desc = A bar of Dvarrin silver.
 
 [item gold_ingot]
 name = Gold Ingot
 kind = loot
 price = 1500
-desc = Heavy as a guilty conscience and much easier to spend.
+desc = A bar of gold.
 
 [item rat_tail]
 name = Rat Tail
 kind = loot
 price = 4
-desc = The miller pays a bounty on these and has never once asked for a receipt.
+desc = The miller pays for these.
 
 [item quill_bristle]
 name = Quill Bristle
 kind = loot
 price = 8
-desc = A quillboar's quill, already ink-tipped. Scribes pay for the convenience.
+desc = A quillboar's quill.
 
 [item ink_gland]
 name = Ink Gland
 kind = loot
 price = 14
-desc = Squishy, black and best carried downwind. Inkmakers boil them.
+desc = Inkmakers buy these.
 
 [item crow_feather]
 name = Crow Feather
 kind = loot
 price = 6
-desc = Glossy black. Cuts into a cheap pen with an attitude.
+desc = A glossy black feather.
 
 [item hound_tooth]
 name = Hound Tooth
 kind = loot
 price = 12
-desc = Stained black to the root. Hunters string them on cords.
+desc = A black-stained tooth.
 
 [item vellum_scrap]
 name = Vellum Scrap
 kind = loot
 price = 10
-desc = A palm of good skin with half a sentence on it. Binders buy it by the pound.
+desc = A scrap of good vellum.
 
 [item wolf_pelt]
 name = Scripted Pelt
 kind = loot
 price = 24
-desc = A margin wolf's hide. The writing along the flank is nearly a word.
+desc = The hide of a margin wolf.
 
 [item moth_dust]
 name = Moth Dust
 kind = loot
 price = 16
-desc = A pinch of faintly glowing powder. Illuminators mix it into gold ink.
+desc = Glowing powder used in gold ink.
 
 [item stolen_purse]
 name = Stolen Purse
 kind = loot
 price = 40
-desc = Somebody's, once. There is no name in it, which makes it yours.
+desc = A purse with no owner's name.
 
 [item straw_button]
 name = Button Eye
 kind = loot
 price = 14
-desc = A black coat-button with a little straw still threaded through. It watches.
+desc = A button from a scarecrow's coat.
 
 [item wax_seal]
 name = Wax Seal
 kind = loot
 price = 22
-desc = Red wax with a crest bitten into it. Collectors want the ones that still snarl.
+desc = A red wax seal.
 
 [item barrow_bone]
 name = Barrow Bone
 kind = loot
 price = 26
-desc = A king's finger-bone, probably. Apothecaries do not ask whose.
+desc = An old finger bone.
 
 [item grave_gilt]
 name = Grave Gilt
 kind = loot
 price = 90
-desc = Gold leaf off a dead king's shield. Spend it somewhere well lit.
+desc = Gold leaf from a barrow shield.
 
 [item faded_badge]
 name = Faded Badge
 kind = loot
 price = 28
-desc = A soldier's badge with the device worn smooth. You nearly recognise it.
+desc = A worn soldier's badge.
 
 [item pumice_shard]
 name = Pumice Shard
 kind = loot
 price = 30
-desc = A chip from a Redactor's scraping-knife. It rubs out pencil, and worse.
+desc = A chip from a Redactor's knife.
 
 [item blank_mask]
 name = Blank Mask
 kind = loot
 price = 120
-desc = White porcelain, no eyeholes. The Lodge pays a bounty and burns them.
+desc = A white mask with no eyeholes.
 
 [item thorn_spur]
 name = Thorn Spur
 kind = loot
 price = 24
-desc = A thorn as long as a finger, hard as horn. Sylvar fletchers tip arrows with them.
+desc = A long, hard thorn.
 
 [item hollow_acorn]
 name = Hollow Acorn
 kind = loot
 price = 20
-desc = Light as a blown egg. Something took what was inside and left the shell.
+desc = An empty acorn shell.
 
 [item wisp_wick]
 name = Wisp Wick
 kind = loot
 price = 34
-desc = The cold little cinder a wisp leaves. Lamplighters swear by them.
+desc = A cold cinder left by a wisp.
 
 [item stag_antler]
 name = Flowering Antler
 kind = loot
 price = 60
-desc = A tine of briar-stag antler, still in blossom. Sylvar wear them at weddings.
+desc = A piece of flowering antler.
 
 [item empty_jar]
 name = Empty Jar
 kind = loot
 price = 36
-desc = A stoppered clay jar with nothing in it. You are fairly sure.
+desc = A clay jar with a stopper.
 
 [item troll_moss]
 name = Troll Moss
 kind = loot
 price = 32
-desc = Thick, damp and oddly warm. Herbalists pack wounds with it.
+desc = Moss used to dress wounds.
 
 [item bear_claw]
 name = Bear Claw
 kind = loot
 price = 44
-desc = From a bear that has forgotten it is missing one.
+desc = A large bear claw.
 
 [item slag_chunk]
 name = Slag Chunk
 kind = loot
 price = 22
-desc = Glassy forge-waste with a seam of something worth smelting again.
+desc = Forge waste with some metal in it.
 
 [item kobold_candle]
 name = Kobold Candle
 kind = loot
 price = 18
-desc = A stub of tallow with a chin-strap. Still warm.
+desc = A candle worn by kobolds.
 
 [item ember_coal]
 name = Ember Coal
 kind = loot
 price = 30
-desc = A coal that will not go out. Smiths carry them between forges in a tin.
+desc = A coal that never goes out.
 
 [item rune_chip]
 name = Rune Chip
 kind = loot
 price = 55
-desc = A flake of stone with half a rune of Thale on it. Runecutters study them.
+desc = A stone with half a rune on it.
 
 [item wyrmling_scale]
 name = Wyrmling Scale
 kind = loot
 price = 70
-desc = Stone-grey and hand-sized. Armourers rivet them on to aprons.
+desc = A hand-sized grey scale.
 
 [item elder_pebble]
 name = Elder Pebble
 kind = loot
 price = 110
-desc = A piece of a standing stone nobody raised. It is slightly heavier at night.
+desc = A piece of a standing stone.
 
 [item scorpion_tail]
 name = Scorpion Tail
 kind = loot
 price = 26
-desc = Handle by the other end. Apothecaries milk them for antidote.
+desc = Used to make antidote.
 
 [item scarab_shell]
 name = Scarab Shell
 kind = loot
 price = 34
-desc = Blue-green and jewel-bright. Tomb-robbers pass them off as gems to tourists.
+desc = A blue-green beetle shell.
 
 [item glass_scale]
 name = Glass Scale
 kind = loot
 price = 40
-desc = Clear as a lens, with a thread of light caught in it.
+desc = A clear scale.
 
 [item sand_glass]
 name = Singing Sand
 kind = loot
 price = 36
-desc = A pouch of sand that hums one note when the wind changes.
+desc = A pouch of humming sand.
 
 [item censer_ash]
 name = Censer Ash
 kind = loot
 price = 48
-desc = White ash from a Redactor's censer. Bleaches cloth, and memory, a little.
+desc = White ash that bleaches cloth.
 
 [item mirror_shard]
 name = Mirror Shard
 kind = loot
 price = 65
-desc = Tomb-bronze polished for a thousand years. It shows you slightly younger.
+desc = A piece of polished bronze.
 
 [item sea_glass]
 name = Sea Glass
 kind = loot
 price = 40
-desc = Bottle-green and frosted by the tide. Gullsworth children trade them as money.
+desc = Smooth green glass from the beach.
 
 [item harpy_plume]
 name = Harpy Plume
 kind = loot
 price = 46
-desc = A gull feather the length of an arm. Smells of chips and malice.
+desc = A very long feather.
 
 [item leech_jar]
 name = Jar of Leeches
 kind = loot
 price = 38
-desc = Lively. Physicians in Port Sable still pay for these, to everyone's dismay.
+desc = A jar of live leeches.
 
 [item pearl]
 name = Pearl
 kind = loot
 price = 260
-desc = Merrow-grown, moon-coloured. The sea-folk write contracts on the big ones.
+desc = A large Merrow pearl.
 
 [item kraken_ink]
 name = Kraken Ink
 kind = loot
 price = 320
-desc = The blackest ink there is. One bottle writes a library; scribes fight for it.
+desc = The blackest ink there is.
 
 [item serpent_fin]
 name = Serpent Fin
 kind = loot
 price = 120
-desc = A spine of sea-serpent fin, tall as a mast pennant. Captains nail them up for luck.
+desc = A spine from a sea serpent.
 
 [item heron_feather]
 name = Heron Feather
 kind = loot
 price = 44
-desc = A grey plume a yard long. Makes a pen for people with large opinions.
+desc = A long grey feather.
 
 [item toad_helm]
 name = Toad Helm
 kind = loot
 price = 70
-desc = A tiny dented helmet. Honourably won; the toad would want you to say so.
+desc = A tiny dented helmet.
 
 [item unshed_tear]
 name = Unshed Tear
 kind = loot
 price = 90
-desc = A bead of clear glass that a Regret left behind. Cold, and it never dries.
+desc = A cold bead of clear glass.
 
 [item ghost_thread]
 name = Ghost Thread
 kind = loot
 price = 100
-desc = A filament of Asteranean ghost-text. Tailors on the Verso weave it; tailors here cannot see it.
+desc = Thread used by tailors on the Verso.
 
 [item brass_cog]
 name = Asteranean Cog
 kind = loot
 price = 85
-desc = Two thousand years old and still turning, very slowly, against your palm.
+desc = An old cog that still turns.
 
 [item white_tooth]
 name = White Tooth
 kind = loot
 price = 95
-desc = A tooth from something that is otherwise not there. Hold it over a dark cloth to find it.
+desc = A tooth that is hard to see.
 
 [item illegible_word]
 name = Illegible Word
 kind = loot
 price = 105
-desc = A word you cannot read, pinned like a moth. The Unsent Archive buys them back.
+desc = A word nobody can read.
 
 [item loose_asterisk]
 name = Loose Asterisk
 kind = loot
 price = 115
-desc = It refers to something. You would have to look at the bottom of the page.
+desc = It refers to something, somewhere.
 
 [item gilt_feather]
 name = Gilt Feather
 kind = loot
 price = 240
-desc = A feather drawn in gold leaf, shed from a margin. It has no back.
+desc = A feather made of gold leaf.
 
 [item frozen_syllable]
 name = Frozen Syllable
 kind = loot
 price = 125
-desc = A sliver of ice with a sound shut inside. It melts into a single spoken vowel.
+desc = A piece of ice with a sound inside.
 
 [item ashen_bead]
 name = Ashen Bead
 kind = loot
 price = 130
-desc = One bead of a monk's counting-string. Each bead was a name; this one has forgotten whose.
+desc = A bead from a monk's string.
 
 [item red_pencil]
 name = Red Pencil
 kind = loot
 price = 400
-desc = A proof-reader's pencil. It itches to correct you. Scholars pay well and regret it.
+desc = A proofreader's pencil.
 
 [item dotted_hide]
 name = Dotted Hide
 kind = loot
 price = 300
-desc = The pelt of an unwritten beast: an outline, with instructions to cut along it.
+desc = The hide of an unfinished beast.

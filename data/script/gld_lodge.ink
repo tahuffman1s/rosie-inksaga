@@ -5,6 +5,7 @@
 [npc gld_hetty]
 name = Hetty Marl
 sprite = char.innkeeper
+face = face.folk.innkeeper.6
 script:
   if !gld_met_hetty
     set gld_met_hetty
@@ -83,6 +84,7 @@ stage 20 = The matter of the Old Sow is settled. Tell Hetty Marl how.
 [npc gld_pell]
 name = Old Pell
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if tom_named
     gld_pell: Tom Cartwright! Snored like a saw-pit. Owed me four pence and a boot-lace. How does a man forget a man who owes him four pence? I'm ashamed of the pair of us.
@@ -103,6 +105,7 @@ script:
 [npc gld_jory]
 name = Jory Stubbs
 sprite = char.villager_m
+face = face.folk.villager_m.3
 move = wander
 script:
   if gld_barrow_done
@@ -119,6 +122,7 @@ script:
 [npc gld_bram]
 name = Bram Oakhand
 sprite = char.knight
+face = face.folk.knight.1
 script:
   if !gld_met_bram
     set gld_met_bram
@@ -204,6 +208,7 @@ stage 20 = Voss is dead and his job is done. Take his token and his letter back 
 [npc gld_kit]
 name = Kit Larkin
 sprite = char.villager_f
+face = face.folk.villager_f.1
 move = wander
 script:
   if hesper_erased
@@ -220,6 +225,7 @@ script:
 [npc gld_sib]
 name = Quartermaster Sib
 sprite = char.merchant
+face = face.folk.merchant.4
 script:
   if !gld_member
     gld_sib: Stores are for hooks. You've no hook. I can sell you a look at the stores, which is free, and worth it.
@@ -235,6 +241,7 @@ script:
 [npc gld_maud_lodge]
 name = Maud
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.gld_t10 >= 100
     gld_maud_lodge: Violets for the wall, dear, same as every week. Don't look at me like that in here. In here I'm an old woman with a basket. I'm an old woman with a basket everywhere; that's rather the point.
@@ -273,6 +280,7 @@ script:
 [npc gld_tamsel]
 name = Tamsel Rowanwake
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.6
 script:
   if !gld_met_tamsel
     set gld_met_tamsel
@@ -359,6 +367,7 @@ script:
 [npc gld_dunmore]
 name = Dunmore the Trapper
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   if jars_smashed
     gld_dunmore: Found my way home! Walked straight there. Wife looked at me and said "eleven days, Dunmore" and I said the paths moved and she said they did not move to the alehouse. They did, though.
@@ -369,6 +378,7 @@ script:
 [npc gld_ysolt]
 name = Ysolt Fernhallow
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.0
 move = wander
 script:
   if elowen_joined and !gld_ysolt_elowen
@@ -384,6 +394,7 @@ script:
 [npc gld_hulda]
 name = Hulda Keelstone
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.2
 script:
   if !gld_met_hulda
     set gld_met_hulda
@@ -454,6 +465,7 @@ stage 20 = Notice served; estate rendered. Report to Hulda Keelstone at the Grav
 [npc gld_grettir]
 name = Odd Grettir
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.2
 script:
   if q.gld_l05 >= 100
     gld_grettir: "Brightseam v. A Troll." I heard. A creditor troll! Do you know what this does to my slag-crab case? If a troll can hold a lien, a crab can hold a tenancy. I shall have to refile everything. HA! Wonderful.
@@ -466,6 +478,7 @@ script:
 [npc gld_marta_slate]
 name = Brenna Chalkhand
 sprite = char.dvarrin_f
+face = face.folk.dvarrin_f.4
 move = wander
 script:
   if moot_swayed
@@ -479,6 +492,7 @@ script:
 [npc gld_farid]
 name = Farid al-Qalam
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.2
 script:
   if !gld_met_farid
     set gld_met_farid
@@ -547,6 +561,7 @@ stage 20 = The forger is shredded. Tell Farid al-Qalam what it was.
 [npc gld_ssethi]
 name = Ssethi Nine-Dunes
 sprite = char.serrak
+face = face.folk.serrak.4
 script:
   if saffi_revealed and !gld_ssethi_saffi
     set gld_ssethi_saffi
@@ -560,6 +575,7 @@ script:
 [npc gld_copyist]
 name = Little Hamid
 sprite = char.child_m
+face = face.folk.child_m.3
 move = wander
 script:
   if library_burned
@@ -572,6 +588,7 @@ script:
 [npc gld_josune]
 name = "Captain" Josune Brack
 sprite = char.sailor
+face = face.folk.sailor.6
 script:
   if !gld_met_josune
     set gld_met_josune
@@ -653,6 +670,7 @@ stage 20 = The "wrecker" is Tobiah Crane, a blind old wayfarer trying to be a li
 [npc gld_oyster]
 name = Oyster Crabb
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   if plume_tides
     gld_oyster: The Admiral lost her figurehead to a lamplighter. It's all over the quay. She's telling it herself, and making herself sound worse than you did. That's how you know she liked you.
@@ -665,6 +683,7 @@ script:
 [npc gld_netta]
 name = Netta Shoal
 sprite = char.villager_f
+face = face.folk.villager_f.4
 move = wander
 script:
   if dele_dead
@@ -680,6 +699,7 @@ script:
 [npc gld_mudge]
 name = Mudge
 sprite = char.murkin_a
+face = face.folk.murkin_a.4
 script:
   if !gld_met_mudge
     set gld_met_mudge
@@ -751,6 +771,7 @@ stage 20 = Eight heads, and a grey Murkin cut out of the last. Bring the count t
 [npc gld_plip]
 name = Plip
 sprite = char.murkin_b
+face = face.folk.murkin_b.4
 move = wander
 script:
   if gld_dabbet_home
@@ -764,6 +785,7 @@ script:
 [npc gld_sedge]
 name = Auntie Sedge
 sprite = char.murkin_a
+face = face.folk.murkin_a.0
 script:
   if knows_asterane
     gld_sedge: You have the look of one who has been told a thing too big to carry in the mouth. Sedge will not ask. Sit. Have a fly. No? More for Sedge.
@@ -776,6 +798,7 @@ script:
 [npc gld_annic]
 name = Annic Varr
 sprite = char.guard
+face = face.folk.guard.4
 script:
   if !gld_met_annic
     set gld_met_annic
@@ -845,6 +868,7 @@ stage 20 = You have the twelve blank notices of Sorrel's End. Bring them to Anni
 [npc gld_garrick]
 name = Garrick Thole
 sprite = char.knight
+face = face.folk.knight.1
 script:
   if tom_c6
     gld_garrick: That pack on the peg. I've hung my cloak next to it nine winters. You know I've never once thought "whose is that"? I thought it. Just now. First time. It's like finding a room in your own house.
@@ -857,6 +881,7 @@ script:
 [npc gld_wynn]
 name = Wynn
 sprite = char.child_f
+face = face.folk.child_f.3
 move = wander
 script:
   if mari_joined and !gld_wynn_mari

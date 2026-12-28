@@ -13,6 +13,7 @@ script:
 [npc fal_hob]
 name = Hob Gutteridge
 sprite = char.innkeeper
+face = face.folk.innkeeper.2
 script:
   if q.fal_candle == 30 and has fal_second_candle
     fal_hob: What's in the ... Aumra's eye. That's a crowning candle. You can't burn that. That's a year in the Keep cells just for looking at it.
@@ -42,6 +43,7 @@ script:
 [npc fal_sutler]
 name = Sutler Venn
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   fal_sutler: I carried down what I could carry, and I'm selling it, and before you look at me like that: I'm selling it CHEAP, and the money's going in Hob's hat for bread. A person can be a merchant and still be a person. It's just more work.
   shop fal_sutler_shop
@@ -49,6 +51,7 @@ script:
 [npc fal_maud_cellar]
 name = Maud
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if q.fal_nephews == 0
     fal_maud_cellar: There you are. Sit. No, don't, there's nowhere. Lean.
@@ -89,6 +92,7 @@ stage 10 = Maud sent three "nephews" into the Under-Calder to chalk the way to t
 [npc fal_nephew_a]
 name = Dob
 sprite = char.thief
+face = face.folk.thief.2
 script:
   if q.fal_nephews == 10 and !fal_nephew_1
     set fal_nephew_1
@@ -100,6 +104,7 @@ script:
 [npc fal_nephew_b]
 name = Sprat
 sprite = char.thief
+face = face.folk.thief.3
 script:
   if q.fal_nephews == 10 and !fal_nephew_2
     fal_nephew_b: Don't come round that side. That's the side with the hole in it. One of the white hounds. I never saw it; you can't, they've no ... there's nothing to see, only the outline.
@@ -120,6 +125,7 @@ script:
 [npc fal_nephew_c]
 name = Kit
 sprite = char.faded
+face = face.folk.faded.0
 script:
   if q.fal_nephews == 10 and !fal_nephew_3
     * A lanky boy sits against the sewer wall with a stick of chalk in his fingers. He is grey to the roots of his hair. On the brick beside him is half a red arrow.
@@ -139,6 +145,7 @@ script:
 [npc fal_tess]
 name = Tess
 sprite = char.child_f
+face = face.folk.child_f.4
 script:
   if q.fal_cat == 0
     fal_tess: Have you seen a cat? She's black with one white foot and she's called Comma because she's little and she makes you stop. She went back. I said don't and she went back to the house.
@@ -170,6 +177,7 @@ script:
 [npc fal_gran]
 name = Gran Marlow
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   fal_gran: Seventy years and never a night out of the Wards, and now it's a tavern cellar with a Queen in it. I've said to Tess: remember this, because nobody will believe you.
   if q.fal_cat == 100 and fal_tess_told
@@ -180,6 +188,7 @@ script:
 [npc fal_ringer]
 name = Hal the ringer
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.fal_bell == 0
     fal_ringer: I'm the Low Wards' ringer. Curfew, fire, and feast-days. I've rung them home every dusk for thirty years, and tonight I ran, and left the rope hanging.
@@ -215,6 +224,7 @@ script:
 [npc fal_quiet_man]
 name = The quiet man
 sprite = char.faded
+face = face.folk.faded.3
 script:
   if fal_jem_named
     fal_quiet_man: Jem. They tell me it's Jem. It fits about the shoulders. I'll wear it in.
@@ -224,6 +234,7 @@ script:
 [npc fal_wounded_guard]
 name = Guardsman Tam
 sprite = char.guard
+face = face.folk.guard.0
 script:
   fal_wounded_guard: I looked in a door. It was standing open and I thought, there might be somebody. It was white inside. Not painted. Not anything.
   fal_wounded_guard: It's not that it was horrible. That's what I can't get across. It was restful. I very nearly went in for a sit-down.
@@ -231,6 +242,7 @@ script:
 [npc fal_scholar_cellar]
 name = Magister Oonagh
 sprite = char.mage
+face = face.folk.mage.4
 script:
   fal_scholar_cellar: I was on the bottom step of the hall with my lamp and my book. I told you I would be. I heard all of it.
   fal_scholar_cellar: She did not sell us. I want that understood by somebody. She was shown a page with her child alive on it, by the one pupil she ever loved like a son. I do not know one of us who would have closed that book. I only hope I'd have had the grace to be ashamed as she was.
@@ -435,6 +447,7 @@ script:
 [npc fal_maud_green]
 name = Maud
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   fal_maud_green: Sixty-three out, by the Queen's count. Sixty-four by mine; I count the baby. There were eleven thousand in that city this morning.
   fal_maud_green: Don't do the sum. I've done it. It doesn't come out any better for being done twice.
@@ -442,6 +455,7 @@ script:
 [npc fal_captain]
 name = Captain Ferrers
 sprite = char.knight
+face = face.folk.knight.2
 script:
   if q.mq07 < 100
     fal_captain: I've nine of the Keep guard, four with weapons, one with a kitchen ladle he will not put down. We'll get Her Majesty to Brindleford. After that, you tell me. I'm a soldier. I was trained to fight things with edges.
@@ -451,12 +465,14 @@ script:
 [npc fal_refugee_a]
 name = Wool-factor
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   fal_refugee_a: I came up from Brindleford to see the Fading stopped. Now I'm to walk home to Brindleford with a Queen. I shall never get anyone at the Fair to believe a word of it.
 
 [npc fal_refugee_b]
 name = Baker Tully
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   fal_refugee_b: I'd four hundred plume loaves in the oven. I keep thinking, they'll be burning. They won't be burning. There's no oven. It's a strange thing to be relieved about.
   if !fal_tully_bread
@@ -467,6 +483,7 @@ script:
 [npc fal_green_keeper]
 name = Old Nan Pettifer
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   fal_green_keeper: I keep the green. Have done since my mother. We were always told: mow round the well, never draw from it, and if anybody comes up out of it, be civil.
   if crown_taken

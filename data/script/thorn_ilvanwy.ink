@@ -118,6 +118,7 @@ script:
 [npc ilv_corriel]
 name = Corriel, Clerk of Leaves
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if q.ilv_ink == 10
     ilv_corriel: You have the look of someone deciding whether to tell me something.
@@ -146,6 +147,7 @@ script:
 [npc ilv_hall_warden]
 name = Hall-Warden Brask
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.2
 script:
   ilv_hall_warden: I stand at the Reeve's left hand. I have stood here ninety years. It is written on my arm, here: "took the Hall-watch". Below that it becomes difficult to read, and I do not care to try in company.
   if party corwin
@@ -155,6 +157,7 @@ script:
 [npc ilv_petitioner]
 name = Petitioner Alder
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.2
 script:
   if plume_leaf
     ilv_petitioner: My case was heard. A boundary between two boughs. The Reeve gave it against me, which I mind, and remembered doing so the next morning, which I find I do not mind at all.
@@ -164,6 +167,7 @@ script:
 [npc ilv_elder_thorn]
 name = Elder Thorn
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   if jars_smashed
     ilv_elder_thorn: I was at the Glade in the summer. I let the woman take my wife's last winter. It came back to me three days ago, standing at the well, all at once, like a bough coming down.
@@ -181,6 +185,7 @@ script:
 [npc ilv_sorrel]
 name = Warden Sorrel
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.3
 script:
   if plume_leaf
     ilv_sorrel: The stair is open to Mosswater again, by the Reeve's word. I have been told to smile at humans. I am practising. This is it.
@@ -197,6 +202,7 @@ script:
 [npc ilv_ithil]
 name = Ithil, Moth-Ward
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.4
 script:
   if q.msw_moths == 100
     if msw_moths_pim
@@ -226,6 +232,7 @@ script:
 [npc ilv_runner]
 name = Lodge-Runner Pip
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   ilv_runner: Wayfarers' Lodge! West bough, by the landing, under the sign of the boot! Work for bows and blades, honest pay, no questions about your arm!
   ilv_runner: I'm the only human boy in Ilvanwy. I came up with a pedlar and got shut in when the wood closed. The Sylvar keep telling me how fast I'm growing. I've been here six weeks!
@@ -233,6 +240,7 @@ script:
 [npc ilv_quill]
 name = Quill
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.0
 script:
   if plume_leaf
     ilv_quill: Acorn-bread, heather mead, smoked chestnut. And prices. I have the prices again; my daughter wrote them on a board. A fine human invention, the board.
@@ -249,6 +257,7 @@ script:
 [npc ilv_pell]
 name = Master Pell
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if plume_leaf
     ilv_pell: The stair is open and I am free to go, and do you know, I've taken a lease on this corner. Somebody has to sell these people notebooks. I have sold four hundred notebooks. I am going to be the richest man in Brindleford and I am never going back there.
@@ -262,6 +271,7 @@ script:
 [npc ilv_sisters]
 name = Senna and Sive
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.0
 script:
   if jars_smashed
     "Senna": It is settled. I am the elder. Sive went to the Glade in the summer to forget a quarrel, and it has come back, and the quarrel was about this very thing.
@@ -275,6 +285,7 @@ script:
 [npc ilv_singer]
 name = Bridge-Singer Lir
 sprite = char.bard
+face = face.folk.bard.0
 script:
   if q.ilv_verse == 100
     ilv_singer: "Nine for the name that the leaves will keep." There. Did you hear the bridge hum? It has not done that since midsummer. A bridge of woven root likes to be sung over; it reminds it what shape to hold.
@@ -289,6 +300,7 @@ script:
 [npc ilv_miri]
 name = Miri
 sprite = char.child_f
+face = face.folk.child_f.2
 script:
   if q.msw_drawing >= 20
     ilv_miri: I have copied her drawing onto my arm, in ink. The vines, and the frog. My father says that ink is not script and will wash off. I said that I would then draw it again. He had no answer.
@@ -318,6 +330,7 @@ script:
 [npc ilv_bracken]
 name = Bracken
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.0
 script:
   * A Sylvar man is standing at the edge of a patch of white platform, a door-key in his hand, with the patient look of someone waiting for a house to come back from an errand.
   ilv_bracken: I live here. It says so on my arm: "raised my bower on the south-east bough, between Ashbough and the choir." I have come home to it every evening for two hundred years.
@@ -333,6 +346,7 @@ script:
 [npc ilv_caer]
 name = Caer Ashbough
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.0
 script:
   if !elowen_joined
     ilv_caer: You are the ones my daughter brought up the stair. She does not bring people home. She brought a wounded owl, once, in her eightieth year. I hope you are less trouble than the owl.
@@ -357,6 +371,7 @@ script:
 [npc ilv_maelis_home]
 name = Maelis Ashbough
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.1
 script:
   ilv_maelis_home: Lamplighter. Sit, if you can find a chair that Caer has not turned into spoons.
   ilv_maelis_home: I have it all back. Every morning of the year I watched her fade, each one separately. I count them over like a miser. I had no idea I should be so glad of such a hoard.
@@ -370,6 +385,7 @@ script:
 [npc ilv_ysane]
 name = Choir-Mistress Ysane
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.0
 script:
   if q.ilv_verse == 100
     if ilv_verse_wenna
@@ -415,6 +431,7 @@ script:
 [npc ilv_wenna]
 name = Wenna
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.3
 script:
   if q.ilv_verse == 100
     if ilv_verse_wenna
@@ -449,6 +466,7 @@ script:
 [npc ilv_crow]
 name = A Crow
 sprite = char.crow
+face = face.folk.crow.0
 script:
   * The crow has a bright thing in its beak: a single silver letter, torn from some sign. It looks at you sidelong, swallows the letter, and says, quite distinctly, "Aur."
 
@@ -459,6 +477,7 @@ script:
 [npc ilv_faelar]
 name = Warden-Captain Faelar
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.3
 script:
   if q.mq02 < 40
     ilv_faelar: Warden-Captain Faelar. If you have business with the wardens it will wait on the Reeve's audience. Everything does.
@@ -532,6 +551,7 @@ script:
 [npc ilv_tamsel]
 name = Warden Tamsel
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.4
 script:
   if q.thw_patrol == 100
     if thw_tamsel_chose
@@ -572,6 +592,7 @@ script:
 [npc ilv_ash]
 name = Ash, Warden-Novice
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.1
 script:
   ilv_ash: I have loosed forty arrows at that post this morning and hit it twice. Last year I could split a hazel-nut at sixty paces. The stance is on my arm, here: "learned the long draw". I can read that I learned it. I cannot read *how*.
   if party elowen
@@ -589,6 +610,7 @@ script:
 [npc ilv_fennel]
 name = Fennel
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.4
 script:
   ilv_fennel: This is the moth garden. Night-phlox, honeywort, pale stock. Everything here opens at dusk and smells of what you most wanted when you were small. For me it is my mother's bread. I can still smell it. I can no longer see her face. I have decided to be grateful for the bread.
   if party brakka
@@ -597,6 +619,7 @@ script:
 [npc ilv_rowan]
 name = Elder Rowan
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   * An old Sylvar woman sits with her sleeve rolled to the shoulder, reading aloud to nobody in a steady voice: "...in my three hundred and sixth year the frost took the south orchard, and I was glad in secret, for I had never liked plums..."
   ilv_rowan: Do not mind me. I am reading it while it is there to read. I begin at the shoulder and I go down, and each day I stop a little sooner. A scribe comes and sits just out of sight and thinks that I do not hear her pen.
@@ -606,6 +629,7 @@ script:
 [npc ilv_linnet]
 name = Linnet
 sprite = char.scholar
+face = face.folk.scholar.5
 script:
   if q.ilv_ink == 100
     if ilv_ink_official
@@ -651,6 +675,7 @@ script:
 [npc ilv_orrin]
 name = Old Orrin
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   if q.ilv_arm == 100
     if ilv_arm_truth
@@ -737,6 +762,7 @@ script:
 [npc ilv_innkeeper]
 name = Bramwen
 sprite = char.innkeeper
+face = face.folk.innkeeper.7
 script:
   ilv_innkeeper: The Hanging Rest. The beds are slung from the bough, so if the wind gets up you will be rocked, and if you are human you will be sick. I have a bucket. I have learned to have a bucket.
   choice
@@ -756,6 +782,7 @@ script:
 [npc ilv_korrik]
 name = Korrik Tallystone
 sprite = char.dvarrin_m
+face = face.folk.dvarrin_m.4
 script:
   ilv_korrik: Korrik Tallystone, Graven Guild, hinges and fittings. I came for payment on nine hundred bronze hinges. The Sylvar who ordered them shows me his arm, where the order was written, and there's nothing on it. He's not cheating me. He's *sorry*. He just doesn't know he bought them.
   ilv_korrik: How do you dun a man for a debt that's gone off his own skin? I've got my tag for it. He ought to have his line. That's two records. Ink runs, they say at home. Well, so does skin, it turns out.
@@ -770,6 +797,7 @@ script:
 [npc ilv_old_warden]
 name = Old Warden Gorse
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   ilv_old_warden: I was at the Root once. Not down it; only wardens' captains and Reeves go down. I stood guard at the mouth while Aelin went to be read. She came up three days later with white in her hair and said the King had called her "sapling".
   ilv_old_warden: They say he is dead. The oak is dead, right enough; it has not put out a leaf since before Asterane. But a thing that old does not stop only because it has died. Mind your manners down there.
@@ -779,6 +807,7 @@ script:
 [npc ilv_hazel]
 name = Hazel
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.2
 script:
   ilv_hazel: Bows, and what goes with them. Every stave is cut from a branch that agreed to it, and strung by reading the bow its own name. I still have the names. I keep them on tags now, like a Dvarrin. Do not tell the Dvarrin.
   if party elowen
@@ -794,6 +823,7 @@ script:
 [npc ilv_yarrow]
 name = Yarrow
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.4
 script:
   if jars_smashed
     ilv_yarrow: I am selling a great deal of willow-bark and sleeping-draught. People are remembering, and remembering aches. It is an honest ache and I give an honest remedy: it will dull the edge. It will not take the blade away. I tell them so. That was the difference between me and her.
@@ -811,6 +841,7 @@ script:
 [npc ilv_guard_a]
 name = Hall-Guard
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.1
 script:
   if q.mq02 == 20
     ilv_guard_a: The Reeve is at her remembering. Go in. Walk up the carpet and she will see you.
@@ -820,5 +851,6 @@ script:
 [npc ilv_guard_b]
 name = Hall-Guard
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.1
 script:
   ilv_guard_b: I am to challenge all who come. "Who climbs to the Reeve?" Then you say your name, and I say "Be read and enter." I confess I am not sure what to say to you. "Be looked at and enter", perhaps.

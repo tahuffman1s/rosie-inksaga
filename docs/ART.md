@@ -32,8 +32,8 @@ and iterate** until a stranger could say what each thing is.
 
 The game runs on a 9.7" e-ink panel, 825x1200, 150 dpi, sixteen greys. Sprites
 are drawn at whole-number scales (tiles and people x3, monsters x4, faces x4), so
-every pixel is a crisp square. When something moves the panel shows it for a
-moment in pure black and white, greys as a dot pattern. Therefore:
+every pixel is a crisp square. The panel shows everything in pure black and
+white, greys as a dot pattern (`inkshot`'s `dots` writes that picture). Therefore:
 
 1. **Outline everything that matters in black (`0`-`2`).** People, monsters,
    objects, doors. A shape must read in pure black and white.
@@ -57,7 +57,7 @@ moment in pure black and white, greys as a dot pattern. Therefore:
 | Map tile | `tile.<theme>.<what>` | 16x16 | ground-like tiles are opaque; objects are see-through around the object (they are drawn over the theme's ground) |
 | Wall top | `tile.<theme>.wall.top` | 16x16 | optional: used for a wall tile that has the same wall below it (the roof of the wall); the plain name is the front face |
 | Person on the map | `char.<id>.d` `.u` `.l` | 16x16 | facing down, up, left (right is mirrored). Generic people need only `.d`. See-through background. Fill the tile: head about 8 px, body 7 |
-| Portrait | `face.<id>` | 32x32 | head and shoulders, opaque light background (`e`), black frame not needed |
+| Portrait | `face.<id>` | 32x32 | head and shoulders, opaque light background (`e`), black frame not needed. Its moving frames are `.blink` and `.talk`, made by `tools/art/crowd.py` |
 | Monster | `mon.<id>` | 32x32, 48x48 or 64x64 | front view, see below. See-through background |
 | Icon | `icon.<name>` | 16x16 | see-through background, black outline |
 | Effect | `fx.<name>` | 32x32 | see-through background |

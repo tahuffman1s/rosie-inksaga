@@ -14,6 +14,7 @@ script:
 [npc hcl_gate_serjeant]
 name = Gate-Serjeant Brock
 sprite = char.guard
+face = face.folk.guard.1
 script:
   hcl_gate_serjeant: Hold there. Nothing's come up the west road in six weeks; the Brindle bridge is shut by the Chancellor's order. So either you swam, or you've a token.
   choice
@@ -28,6 +29,7 @@ script:
 [npc hcl_gate_guard]
 name = Gate-Serjeant Brock
 sprite = char.guard
+face = face.folk.guard.1
 script:
   if aldric_dead
     hcl_gate_guard: Gate's open and it stays open, as long as there's anyone left to walk through it.
@@ -242,6 +244,7 @@ script:
 [npc hcl_owl]
 name = Marginalia the Owl
 sprite = char.crow
+face = face.folk.crow.0
 script:
   if plume_leaf or plume_stone or plume_dawn
     * The owl takes one look at your coat and walks sideways to the far end of the curtain-rail.
@@ -251,6 +254,7 @@ script:
 [npc hcl_porter]
 name = Brother Quillon
 sprite = char.monk
+face = face.folk.monk.2
 script:
   if q.mq01 < 100
     hcl_porter: I am the porter now. Safiya's duty has been "commuted", the Archmagister says. I asked to what. She said "to consequences". Go up; you are expected.
@@ -262,6 +266,7 @@ script:
 [npc hcl_ath_fresher]
 name = Perkin
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   if saffi_joined
     hcl_ath_fresher: Saffi's gone travelling? With a knight? She told me fieldwork was "what people do who can't find the index".
@@ -271,6 +276,7 @@ script:
 [npc hcl_ath_copyist]
 name = Sister Emmeline
 sprite = char.monk
+face = face.folk.monk.7
 script:
   hcl_ath_copyist: I copy the registers of Caldermark. Births, deeds, wills. Forty years. I can tell you the hand of every clerk in the kingdom.
   hcl_ath_copyist: This spring I find lines in my own hand that I do not remember copying, and they are blank. I ruled them. I numbered them. I must have had something to put there.
@@ -285,6 +291,7 @@ script:
 [npc hcl_keep_halberd]
 name = Halberdier
 sprite = char.guard
+face = face.folk.guard.2
 script:
   hcl_keep_halberd: The Keep's closed to petitioners. Chancellor's order. If you've business with the court, bring a name the Chamberlain knows.
   if q.mq01 == 50
@@ -293,6 +300,7 @@ script:
 [npc hcl_keep_guard]
 name = Keep Guard
 sprite = char.knight
+face = face.folk.knight.1
 script:
   if aldric_dead
     hcl_keep_guard: The candle's out. We stand the watch anyway. You don't stop because the reason's gone.
@@ -304,12 +312,14 @@ script:
 [npc hcl_hall_guard]
 name = Door-warden
 sprite = char.knight
+face = face.folk.knight.2
 script:
   hcl_hall_guard: The Candle Court sits behind this door, and nobody passes it unannounced. Speak to the Chamberlain.
 
 [npc hcl_chamberlain]
 name = Chamberlain Odo
 sprite = char.noble_m
+face = face.folk.noble_m.2
 script:
   if q.mq01 < 60
     hcl_chamberlain: The King is not receiving. The King has not been receiving since Candlemas. I have a list of people who are waiting, and the list has people on it who have died of age.
@@ -541,6 +551,7 @@ script:
 [npc hcl_throne_knight]
 name = Knight of the Candle
 sprite = char.knight
+face = face.folk.knight.0
 script:
   if aldric_dead
     hcl_throne_knight: I stood here when it went out. I saw the smoke go straight up. There was no draught. I want that known. There was no draught.
@@ -552,6 +563,7 @@ script:
 [npc hcl_pryce_clerk]
 name = Under-clerk Sprote
 sprite = char.scholar
+face = face.folk.scholar.1
 script:
   if q.hcl_posy == 10 and has hcl_maud_posy
     run hcl_posy_clerk
@@ -564,6 +576,7 @@ script:
 [npc hcl_courtier]
 name = Lord Varley
 sprite = char.noble_m
+face = face.folk.noble_m.4
 script:
   if aldric_dead
     hcl_courtier: I have been three reigns at this court and I have never before not known whom to flatter.
@@ -575,6 +588,7 @@ script:
 [npc hcl_petitioner]
 name = Goodman Thrale
 sprite = char.farmer
+face = face.folk.farmer.1
 script:
   if pryce_exposed
     hcl_petitioner: Three weeks I waited on the Chancellor. Princess saw me in an afternoon. My boundary's still wrong, mind, but she LOOKED at it.

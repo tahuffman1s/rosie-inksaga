@@ -20,7 +20,7 @@ panel is good at. The design leans on it:
 | Accelerometer | **The Verso.** At a thin place, turn the reader upside down and the party passes through the page; the game is then played with the reader held the other way up, the world in negative |
 | Page keys | Page forward: next line of dialogue, confirm, repeat last battle orders. Page back: cancel, open the journal. The story is read like a book |
 | Sixteen greys, crisp pixels | 16x16 pixel art at x3 and x4, a serif face for the story |
-| A slow panel | The world is shown a **page** (17x15 tiles) at a time and turns like a page at its edge; only what moves is redrawn; battles are still pictures |
+| A slow panel | The world is shown a **page** (17x15 tiles) at a time and turns like a page at its edge; only what moves is redrawn |
 | Front light | The lamp: dims in dark places and when a scene goes dark, leaps for a moment with lightning (a setting turns it off; the reader's own level is put back on leaving) |
 | Clock | Day and night follow the real clock (inns shift it); the **real moon** swells Dusk and Leaf magic when full and Dawn when new |
 | Battery, sleep | Saved at every door; at a tenth of the battery the game says "the lamp is low" once and saves; sleep and wake resume |
@@ -38,16 +38,27 @@ src/state.rs    what a save file holds
 src/battle.rs   the rules of a fight (pure: no drawing)
 src/glyph.rs    reading a drawn stroke as a glyph
 src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a Canvas
-src/panel.rs    what moves, as Tusche's dots; which tiles changed
+src/game/stage.rs  what moves in the picture, and how
+src/game/map.rs    the maps in the menu
+src/panel.rs    the picture on its way to the panel, as Tusche's dots
 src/main.rs     the RosieApp that feeds the game from the device
 ```
 
-On the panel: still screens (dialogue, menus, a battle between its steps) go through
-the SDK's refresh planner. What moves (a step on the map, ink under the finger) goes
-through Tusche's presenter on Rosie's display (`tusche-rosie`): only the changed 48 px
-tiles, at once, direct where the panel can and in the quick mode where it cannot,
-their greys as dots of Tusche's pattern fixed to the screen; when the picture has stood
-still for a second those tiles are sent once more in their greys.
+On the panel: one presenter of Tusche's (`panel::Show`) has the whole screen for as long as
+the game runs, paced as Inkboy's QUICK 60: looked at sixty times a second while something
+moves, every 25 px tile that changed sent at that look, direct where the panel can. The
+picture is black and white dots and **never greys**: a tile that goes from greys to the
+quick modes and back leaves black squares and shadows. The panel is cleaned with a flash
+when the place changes, when a battle begins, and after every ten whole screens. The SDK's
+own refresh planner shows only the first picture and the one after sleep.
+`tests/content.rs` walks a village on Tusche's simulated panel and compares the two.
+
+What moves (`src/game/stage.rs`): `Game::paint` draws what stands still and puts the rest on
+the stage as actors; `Game::animate` draws again only the actors that look different now.
+People breathe and walk pixel by pixel, water ripples, the wind goes through grass and
+trees, fires flicker, foes breathe and recoil; all from the one sprite each has. Portraits
+have drawn frames: `<face>.blink` and `<face>.talk`. After 90 seconds without a touch
+everything stands still, so that the panel may rest.
 
 The game proper never touches the device: `Game::input` and `Game::paint` are
 plain functions, so the simulator, the tests and a bot that plays the whole main
@@ -70,7 +81,7 @@ Rules that keep it sound:
 | tiles-out | `data/sprites/tiles_out.spr`, `data/db/themes_out.db` | `common` and outdoor themes |
 | tiles-in | `data/sprites/tiles_in.spr`, `data/db/themes_in.db` | indoor and dungeon themes |
 | people | `data/sprites/chars.spr` | map sprites of everyone |
-| faces | `data/sprites/faces.spr`, `icons.spr` | portraits, icons, effects |
+| faces | `data/sprites/faces.spr`, `crowd.spr`, `icons.spr` | portraits (the principals; everyone else and all moving frames), icons, effects |
 | monsters a/b/c | `data/sprites/mon_a.spr` .. | BESTIARY.md's sprites |
 | region writers | `data/maps/<region>*.map`, `data/script/<region>*.ink`, `data/world/<region>.db` | towns, interiors, dungeons, people, quests, places |
 

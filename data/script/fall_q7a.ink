@@ -35,6 +35,7 @@ items = tincture salve draught ink_vial ink_flask antidote smelling_salts phoeni
 [npc fal_courier]
 name = Royal Courier
 sprite = char.knight
+face = face.folk.knight.1
 script:
   fal_courier: The coach is on the high road beside Highcalder. I'm to wait for you, and I've been told not to be patient about it.
 
@@ -88,6 +89,7 @@ script:
 [npc fal_coachman]
 name = Coachman Gedge
 sprite = char.farmer
+face = face.folk.farmer.3
 script:
   if q.mq07 >= 20
     fal_coachman: Six horses, four countries, one courier who sings. I'm not moving this coach again until somebody dies or gets crowned.
@@ -120,6 +122,7 @@ script:
 [npc fal_gate_guard]
 name = Keep Guard
 sprite = char.guard
+face = face.folk.guard.1
 script:
   fal_gate_guard: Gate's open, by the King's grace. First time in my service. He said, "Let them come and look, Dunstan, I shan't be a spectacle much longer."
   fal_gate_guard: Go up if you're going. Wipe your feet. He notices.
@@ -127,6 +130,7 @@ script:
 [npc fal_maud]
 name = Maud
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if q.fal_candle >= 10
     fal_maud: Carrying something for Odile, are you? No, don't tell me. A flower-seller hears quite enough without being told things.
@@ -145,6 +149,7 @@ script:
 [npc fal_flag_child]
 name = Robin and Wat
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   fal_flag_child: I'm the Plume of Tides and he's the Plume of Stone and he has to stand still because stone STAYS. That's the game.
@@ -155,6 +160,7 @@ script:
 [npc fal_crier]
 name = Town Crier
 sprite = char.bard
+face = face.folk.bard.1
 script:
   fal_crier: OYEZ! By grace of Aldric, Ninth of the Name, called the Candle King: the Five Plumes of the First Pen return this week to Highcalder!
   fal_crier: The Lamplit Order will ward them in the Athenaeum vault, that no hand of malice may ... may ...
@@ -165,6 +171,7 @@ script:
 [npc fal_bard]
 name = Lute-player
 sprite = char.bard
+face = face.folk.bard.0
 script:
   fal_bard: "Five to write and one to mend, crown the hand that holds the pen."
   fal_bard: Everybody knows the first verse. I've been all week trying to find the second. My gran sang one. I can hear the tune of it and there's nothing on the tune. Like a line of washing with no clothes.
@@ -176,6 +183,7 @@ script:
 [npc fal_old_soldier]
 name = Serjeant Marrable
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   if party corwin
     fal_old_soldier: Commander Hale. Sir. I'd salute but the shoulder's gone and you'd tell me not to.
@@ -189,6 +197,7 @@ script:
 [npc fal_student]
 name = Lamplit Student
 sprite = char.scholar
+face = face.folk.scholar.2
 script:
   fal_student: The Archmagister hasn't slept since the letter went out. She's warding the vault herself. Every glyph, by hand. She sent the senior magisters home.
   fal_student: I offered to hold the lamp. She said, "No, dear, I'd rather not be watched." Isn't that odd? She's the finest hand in the Order. You'd think she'd want it seen.
@@ -198,6 +207,7 @@ script:
 [npc fal_candle_monk]
 name = Brother Ansel
 sprite = char.monk
+face = face.folk.monk.3
 script:
   fal_candle_monk: I am sent from the Moon Abbey to keep the candle-watch. When a king of Caldermark is failing, one of us sits by and reads the wick.
   fal_candle_monk: It is a thumbnail high. He asked me this morning whether it hurt, going out. I said the candle has never complained.
@@ -206,6 +216,7 @@ script:
 [npc fal_noble]
 name = Lady Farrow
 sprite = char.noble_f
+face = face.folk.noble_f.2
 script:
   fal_noble: One doesn't like to say so in Candle Week, but the Princess has been running the kingdom since the spring, and running it well, and half the court has not forgiven her for either.
   if pryce_exposed
@@ -214,6 +225,7 @@ script:
 [npc fal_lamplighter]
 name = Lamplighter Coll
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   fal_lamplighter: That's a lamplighter's coat. Country cut. Where from?
   choice
@@ -227,12 +239,14 @@ script:
 [npc fal_dog]
 name = A dog in a ribbon
 sprite = char.dog
+face = face.folk.dog.1
 script:
   * Somebody has tied a violet ribbon round its neck. It bears this with the dignity of a magistrate.
 
 [npc fal_baker]
 name = Baker Tully
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   fal_baker: Plume loaves! Feather-shaped. They come out looking like fish, so we tell the coast folk they're for Tides and everyone's content.
   choice
@@ -246,6 +260,7 @@ script:
 [npc fal_sweep]
 name = Crossing-sweeper
 sprite = char.child_f
+face = face.folk.child_f.2
 script:
   fal_sweep: I sweep from the pump to the corner. That's my bit. Old Mother Garrity had the corner to the arch, only there isn't an arch. There's a wall.
   fal_sweep: I said, where's the arch gone, and Mam said what arch. I'm not stupid. I've swept up to it every day since I was six. You can't sweep up to a wall and call it an arch for two years by mistake.
@@ -260,6 +275,7 @@ script:
 [npc fal_innkeeper]
 name = Mistress Kettleby
 sprite = char.innkeeper
+face = face.folk.innkeeper.4
 script:
   fal_innkeeper: The Thumb of Wax. And before you say anything: my grandfather named it, in a year when the King had a candle a yard high, and it was FUNNY then.
   choice
@@ -274,6 +290,7 @@ script:
 [npc fal_patron_a]
 name = Wool-factor
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   fal_patron_a: I came up from Brindleford for the warding. They say that once the five are sealed in one vault the Fading stops. Stands to reason. You put the pen away, nobody can rub out.
   fal_patron_a: ... That is how it works? You'd know. You look like you'd know. Don't tell me if it isn't.
@@ -281,6 +298,7 @@ script:
 [npc fal_patron_b]
 name = Qasrethi envoy
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
 script:
   if library_burned
     fal_patron_b: I am here for the Calligarch, to witness. We lost the lower stacks this year. One would like to see something kept.
@@ -291,6 +309,7 @@ script:
 [npc fal_patron_c]
 name = Old Annis
 sprite = char.elder_f
+face = face.folk.elder_f.3
 script:
   fal_patron_c: I was at his crowning. Forty-one years. They lit the candle and it stood as tall as he did, and he looked at it and said, loud enough for the back, "Well. That's told me."
   fal_patron_c: You don't get that now. Kings that'll make a joke at their own candle.
@@ -298,6 +317,7 @@ script:
 [npc fal_odile]
 name = Odile Wickham
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   if q.fal_candle == 0
     fal_odile: Shut the door. Is it shut? Push it. It sticks.
@@ -328,6 +348,7 @@ script:
 [npc fal_apprentice]
 name = Apprentice Bram
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   fal_apprentice: She's been funny all week. She poured something at night with the shutters closed and now there's a box I'm not to dust.
   fal_apprentice: I dusted it. It's heavy. Don't say.
@@ -381,6 +402,7 @@ script:
 [npc fal_physician]
 name = Physician Royal
 sprite = char.scholar
+face = face.folk.scholar.0
 script:
   fal_physician: There is nothing wrong with him that I can treat. I have said so in Latin, at length, for the court's comfort.
   fal_physician: He is simply being read to the end. One does not prescribe for a last page.
@@ -388,6 +410,7 @@ script:
 [npc fal_steward]
 name = Steward Penhallow
 sprite = char.noble_m
+face = face.folk.noble_m.0
 script:
   fal_steward: Her Highness has not left this room in three days except to govern. She governs from the stair. The council has learned to stand on the landing.
   if pryce_exposed

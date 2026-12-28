@@ -3,6 +3,7 @@
 [npc gld_ottoline]
 name = Magister Ottoline Quillfeather
 sprite = char.scholar
+face = face.folk.scholar.4
 script:
   if !gld_met_ottoline
     set gld_met_ottoline
@@ -341,6 +342,7 @@ stage 20 = The Spill is ended. Tell Magister Ottoline, and see the thirtieth col
 [npc gld_benedick]
 name = Proctor Benedick Ash
 sprite = char.mage
+face = face.folk.mage.2
 script:
   if q.gld_o04 == 10 and has gld_rubbing_blank
     gld_benedick: A moment. Quietly; she hears like a bat. ... You have a rubbing of the eight. She will have told you to burn it.
@@ -405,6 +407,7 @@ script:
 [npc gld_pim]
 name = Pim
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   if q.gld_o06 == 10
     gld_pim: It's Pim. Just Pim. I've looked. I looked in my collar, where Mother sews it. There's a Pim and then some thread that isn't spelling anything.
@@ -450,6 +453,7 @@ script:
 [npc gld_stationer]
 name = Mistress Vellacott
 sprite = char.merchant
+face = face.folk.merchant.7
 script:
   if hesper_erased
     gld_stationer: Ink's dear this week. I'm not profiteering; the wells are low, and what comes up has to be coaxed. I talk to it. Don't tell the Registrar.
@@ -460,6 +464,7 @@ script:
 [npc gld_tutor]
 name = Magister Emeritus Cobb
 sprite = char.elder_m
+face = face.folk.elder_m.5
 script:
   if gld_spill_done
     gld_tutor: Thirty headings. I never thought I'd see it. I rather hoped I wouldn't. But I've been wrong about most things since about 1150, and it has not killed me yet.

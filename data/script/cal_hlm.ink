@@ -5,14 +5,14 @@ name = The Blank Morning
 kind = main
 region = Tamsin Vale
 level = 1
-stage 10 = You have overslept. Osric has gone ahead to trim the lamps on the green, east along the lane. Find him.
+stage 10 = Find Osric. He is trimming the lamps on the green, east along the lane.
 stage 20 = Osric is short of oil. Fetch a can from Marta's store, next door to home.
-stage 30 = Fill and light the three lamps on the green: stand before each one. Kindle is a caret: one stroke up, one stroke down.
+stage 30 = Light the three lamps on the green. Stand in front of each one.
 stage 40 = All three lamps burn. Tell Osric.
-stage 50 = A quillboar is in the miller's garden, beside the mill on the south lane. Chase it out before Edda does something she'll regret.
+stage 50 = A quillboar is in the miller's garden, beside the mill on the south lane. Chase it out.
 stage 60 = Edda wants a bucket of water from the well on the green, for the trampled beans.
-stage 70 = The well has turned white. Tobin Reed's cottage is a white square of ground, and nobody knows who you mean. Tell Osric.
-stage 80 = Osric has gone home and said to follow at once, and to speak of Tobin to no one.
+stage 70 = The well has turned white. Tobin Reed's cottage has vanished, and nobody remembers him. Tell Osric.
+stage 80 = Osric has gone home. Follow him, and don't talk to anyone about Tobin.
 stage 90 = Nobody in Hollowmere remembers Osric Vane. Take his letter and leave by the mill road, east, for Highcalder.
 
 [quest hlm_sow]
@@ -36,23 +36,22 @@ stage 10 = A dog called Button sits at a white square of ground beside the well 
 [script start]
 script:
   title "Inksaga" "The Palimpsest Crown"
-  * Before anything there was the Blank: white, silent, without edges.
-  * Six came out of it carrying one pen. They wrote a world, and found it crude, and scraped it clean.
-  * They wrote a second, and were afraid of it, and scraped that too.
-  * What is scraped from a page is not gone. It is only pressed through to the other side.
-  * This is the third writing. It was done carefully, with death written in from the first line, so that nothing in it need ever be scraped again.
-  * It is the spring of the year 1199. In the north there are white places on the map where villages used to be. Nobody can say which villages.
-  * In the Tamsin Vale, in a village called Hollowmere, a lamplighter's apprentice is asleep, and late.
+  * Long ago, six gods found a pen and used it to write the world.
+  * They did not like the first world, so they erased it. They were afraid of the second, and erased that too.
+  * But erased things are not gone. They are still there, on the other side of the page.
+  * This is the third world. For a long time nobody tried to erase it.
+  * Now it is the spring of 1199. In the north, whole villages have vanished and left only white ground. Nobody can remember their names.
+  * In the south, in a village called Hollowmere, a lamplighter's apprentice has overslept.
   name wren
   set chapter 0
   warp hlm_home A
   title "Quire Nought" "The Blank Morning"
-  * Light through the shutters. Far too much of it.
-  * The other bed is made. The kettle is warm, not hot. On the table: half a loaf, a rind of cheese, and a note weighted down with a wick-trimmer.
-  "The note": {wren}. I have gone to see to the green. I knocked twice and sang once. You sleep like a millstone. Eat something, then come and be useful. O.
-  "The note": P.S. Do not eat ALL of it.
-  * You are {wren}: nineteen, a foundling, apprentice to Osric Vane, lamplighter of Hollowmere. The quill-knife on your belt is for trimming wicks. Nothing has ever happened to you.
-  * (Tap where you want to walk. Tap a person to speak. The page keys turn the talk: forward for more, back for the journal.)
+  * It is late. The sun is already up.
+  * Osric's bed is empty and the kettle is still warm. There is bread, cheese and a note on the table.
+  "The note": {wren}, I've gone to see to the lamps on the green. I knocked twice. Eat something, then come and help. Osric.
+  "The note": P.S. Don't eat ALL of it.
+  * You are {wren}, nineteen years old. Osric Vane, the lamplighter of Hollowmere, found you as a baby and raised you. You are his apprentice.
+  * (Tap where you want to walk. Tap a person to talk. The page keys work too: forward to continue, back for the menu.)
   quest mq00 10
   save
 
@@ -125,7 +124,7 @@ script:
       hlm_osric: She always is. That's how she gets you.
   hlm_osric: Right. You know the work. Fill the font, pinch the wick, and wake it with Kindle.
   hlm_osric: We test every one by daylight. A lamp that won't light at noon won't light at dusk, and dusk is when somebody's grandmother is walking home.
-  * (Kindle is the lamplighter's glyph: a caret, like a little roof. One stroke up, one stroke down. Here you need only stand before a lamp. In a fight, you will draw it on the page with your finger, over whatever you want lit.)
+  * (Your first spell is Kindle. In a fight, draw its glyph over an enemy with your finger: one stroke up, one stroke down, like a roof. For the lamps, just stand in front of them.)
   take hlm_lamp_oil
   quest mq00 30
 
@@ -451,6 +450,7 @@ script:
 [npc hlm_acolyte]
 name = Redactor
 sprite = char.redactor
+face = face.folk.redactor.0
 script:
   * A white mask with nothing on it. It does not look at you. It does not need to.
 
@@ -489,6 +489,7 @@ script:
 [npc hlm_marta]
 name = Marta Lowe
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   if q.mq00 == 20 and hlm_got_oil
     hlm_marta: Go on, he'll be standing on that green tapping his foot. And tell him: THIS midsummer.
@@ -512,12 +513,14 @@ script:
 [npc hlm_cat]
 name = Marta's Cat
 sprite = char.cat
+face = face.folk.cat.3
 script:
   * The cat regards you as it regards all customers: as a draught.
 
 [npc hlm_miller]
 name = Edda Millward
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   if q.hlm_sow == 20
     hlm_miller: Dead? The Old Sow? And the litter gone east over the water?
@@ -556,6 +559,7 @@ script:
 [npc hlm_miller_man]
 name = Wat Millward
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if osric_taken
     hlm_miller_man: There's a white place on the green this morning. Reeve says it's lime. I've handled lime all my life. Lime doesn't sit like that.
@@ -566,6 +570,7 @@ script:
 [npc hlm_garrick]
 name = Old Garrick
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if osric_taken
     hlm_garrick: I was telling the lad about the big oak on the green. Planted before the Reeves kept count.
@@ -576,6 +581,7 @@ script:
 [npc hlm_pip]
 name = Pip
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   if hlm_button_ask == 1 and !hlm_button_home
@@ -596,6 +602,7 @@ script:
 [npc hlm_ames]
 name = Goody Ames
 sprite = char.elder_f
+face = face.folk.elder_f.3
 script:
   if osric_taken
     hlm_ames: You look peaky, dear. You've the round to do all by yourself, that's what it is. You want an apprentice. Every lamplighter's had one. ...Haven't they?
@@ -607,6 +614,7 @@ script:
 [npc hlm_reeve]
 name = Reeve Aldous Thackeray
 sprite = char.elder_m
+face = face.folk.elder_m.1
 script:
   if osric_taken
     hlm_reeve: {wren}. Good. You're a sensible young person. Look at this patch and tell me what I'm looking at.
@@ -626,6 +634,7 @@ script:
 [npc hlm_fenner_field]
 name = Tam Fenner
 sprite = char.farmer
+face = face.folk.farmer.1
 script:
   if osric_taken
     hlm_fenner_field: Three lamps on the green and none lit last night. First time I can call to mind. Not blaming you, {wren}. One pair of hands.
@@ -638,6 +647,7 @@ script:
 [npc hlm_jess]
 name = Jessamy Fenner
 sprite = char.villager_f
+face = face.folk.villager_f.2
 script:
   if osric_taken
     hlm_jess: You'll be going away, then. I can see it. Who'll do the lamps? No, never mind, we'll manage, we managed before... before...
@@ -651,6 +661,7 @@ script:
 [npc hlm_wynn]
 name = Wynn
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   if osric_taken
     hlm_wynn: I drew the green for Mam. She says I've put a tree in that isn't there. I said it IS there, it's in the drawing.
@@ -660,6 +671,7 @@ script:
 [npc hlm_pell]
 name = Widow Pell
 sprite = char.elder_f
+face = face.folk.elder_f.3
 script:
   if osric_taken
     hlm_pell: I set two cups out this morning. I've been a widow eleven years and I set two cups. One for me, and one for whoever it is brings my lamp-oil up of a Thursday and stops for a gossip.
@@ -672,12 +684,14 @@ script:
 [npc hlm_cat_pell]
 name = Mouser
 sprite = char.cat
+face = face.folk.cat.0
 script:
   * A tabby asleep in the one patch of sun. It opens an eye, files you under "not food", and closes it.
 
 [npc hlm_clerk]
 name = Dunstan Wick
 sprite = char.scholar
+face = face.folk.scholar.3
 script:
   if osric_taken
     hlm_clerk: The parish roll is short this morning. Not torn. Short. Two lines where the vellum's gone white, clean as the day it was scraped.
@@ -689,6 +703,7 @@ script:
 [npc hlm_gaffer]
 name = Gaffer Tull
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if osric_taken
     hlm_gaffer: Dreamed of fire in the lane last night. A whole hedge of it, and a man saying no. Woke up crying, and I couldn't have told you who for.
@@ -698,6 +713,7 @@ script:
 [npc hlm_hen]
 name = A Hen
 sprite = char.chicken
+face = face.folk.chicken.0
 move = wander
 script:
   * The hen that bit Osric. It shows no remorse.
@@ -707,6 +723,7 @@ script:
 [npc hlm_button]
 name = Button
 sprite = char.dog
+face = face.folk.dog.3
 script:
   if !osric_taken
     if q.mq00 >= 70
@@ -774,12 +791,14 @@ script:
 [npc hlm_button_store]
 name = Button
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * Button lies inside Marta's door with his nose on the step, watching the lane. The cat watches Button. It is a kind of peace.
 
 [npc hlm_button_pip]
 name = Button
 sprite = char.dog
+face = face.folk.dog.3
 script:
   * Button is being taught to shake hands by someone who keeps forgetting which hand. He bears it. Now and then he looks toward the well.
 

@@ -4,6 +4,7 @@
 [npc tmr_clerk]
 name = Tariq, Clerk of Customs
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
 script:
   if has_writ and !tmr_clerk_met
     set tmr_clerk_met
@@ -29,6 +30,7 @@ script:
 [npc tmr_guard]
 name = Dominion Spearman
 sprite = char.qasrethi_guard
+face = face.folk.qasrethi_guard.3
 script:
   if q.mq04 == 70 or q.mq04 == 75
     tmr_guard: Smoke in the south-east since yesterday. Too big for a caravan. I've sent a rider. I've a bad feeling and no form to put it on.
@@ -41,6 +43,7 @@ script:
 [npc tmr_ostler]
 name = Yasmin the ostler
 sprite = char.farmer
+face = face.folk.farmer.7
 script:
   if q.tmr_wells == 100
     tmr_ostler: Forty mules watered and gone. The yard's quiet. I miss the noise and I don't miss the smell, and that's my whole report.
@@ -50,6 +53,7 @@ script:
 [npc tmr_waterboy]
 name = Navid
 sprite = char.child_m
+face = face.folk.child_m.2
 move = wander
 script:
   if tmr_wells_truth
@@ -60,6 +64,7 @@ script:
 [npc tmr_washer]
 name = Mahsa
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   if tmr_wells_truth
     tmr_washer: She stood up at the pool and read out the true levels, three years of them. You could have heard a date drop. Then old Samira said, "Well, I knew that, the washing's been taking twice as long," and everybody laughed, and that was the panic.
@@ -71,6 +76,7 @@ script:
 [npc tmr_serrak]
 name = Kessh, water-finder
 sprite = char.serrak
+face = face.folk.serrak.4
 script:
   if tmr_wells_truth
     tmr_serrak: The water walked east. Under the palms. I said so, when asked. Nobody asked before. Softskins write to water. They do not listen for it.
@@ -85,6 +91,7 @@ script:
 [npc tmr_dog]
 name = A yellow dog
 sprite = char.dog
+face = face.folk.dog.2
 script:
   * The dog lies with its nose an inch from a square of ground that is not sand, nor anything: white, flat, with a frayed edge. A palm should stand here; the row has a gap like a missing tooth.
   * It does not look at you. Its tail moves once, the way a tail moves for someone it is still expecting.
@@ -94,6 +101,7 @@ script:
 [npc tmr_samira]
 name = Samira the date-grower
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if tmr_wells_truth
     tmr_samira: They're digging at the end of my rows and I've told them: one root cut and I take the spade to the digger. But it's damp there. I felt it. Forty-one palms will drink this summer.
@@ -123,6 +131,7 @@ script:
 [npc tmr_idris]
 name = Idris Bey, caravan-master
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if q.tmr_wells == 0
     tmr_idris: Forty mules. Eleven tons of paper and salt for Zahirat. And I sit. Do you know why I sit? Because a woman with a brass dipper says the allotment for a caravan of forty "cannot at present be released".
@@ -153,12 +162,14 @@ script:
 [npc tmr_mule]
 name = A mule
 sprite = char.horse
+face = face.folk.horse.1
 script:
   * The mule looks at you, then at the pool, then at you. It has plainly worked out the arithmetic of the dippers and does not care for the answer.
 
 [npc tmr_drover]
 name = Bijan the drover
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if q.mq04 >= 80 and library_burned
     tmr_drover: We were carrying paper to the Library. Eleven tons, blank. Got there to find they needed every sheet. Never had a load so wanted. Never wanted less to be right about one.
@@ -170,6 +181,7 @@ script:
 [npc tmr_girl]
 name = Laleh-jan
 sprite = char.child_f
+face = face.folk.child_f.0
 script:
   tmr_girl: I know a secret about the pool. If you look in it at noon you can see the sky, but if you look at night there's a different sky. It's got more towers.
   if party saffi
@@ -179,6 +191,7 @@ script:
 [npc tmr_innkeeper]
 name = Zeynab of the Third Cup
 sprite = char.innkeeper
+face = face.folk.innkeeper.6
 script:
   if library_burned
     tmr_innkeeper: Every caravan through here this month has been carrying books. Out of cellars, out of chests. People sending home what they borrowed. I never knew there was so much reading in the desert. Ten for the night.
@@ -199,6 +212,7 @@ script:
 [npc tmr_scholar]
 name = Bahram
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   if q.tmr_overdue == 0
     tmr_scholar: You are going to Zahirat. Everyone who sits at that table is going to Zahirat. I have watched them for forty years and never once had the courage to ask.
@@ -240,6 +254,7 @@ script:
 [npc tmr_merchant]
 name = Gorgin, a paper-factor
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   if library_burned
     tmr_merchant: I sell blank paper. I have never had such a year, and I would give every dirham of it back. You don't want to get rich that way. It gets into the bread.
@@ -249,6 +264,7 @@ script:
 [npc tmr_storekeeper]
 name = Farouk
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   tmr_storekeeper: Farouk's. Exact change only. I do not give change; change is how errors get in. If you have a ten and the price is eight, you will find you also need a lozenge.
   if party brakka
@@ -258,6 +274,7 @@ script:
 [npc tmr_priest]
 name = Brother Jalal
 sprite = char.monk
+face = face.folk.monk.1
 script:
   if library_burned
     tmr_priest: I light a lamp for the Library each dusk. Someone asked me what use a lamp is to a thing already burned. I said: it's not for the Library. It's for the people who have to walk past where it was.
@@ -273,6 +290,7 @@ script:
 [npc tmr_rafiq]
 name = Rafiq the guide
 sprite = char.qasrethi_m
+face = face.folk.qasrethi_m.1
 script:
   if tmr_wells_truth
     tmr_rafiq: I'm staying on a season. Idris can find another guide. I was born here. If Tamar's going to dig for its life, I'd like to have held a spade.
@@ -322,6 +340,7 @@ script:
 [npc tmr_halima]
 name = Water-Warden Halima
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.2
 script:
   if q.tmr_wells == 20
     tmr_halima: You have been down the old well. Yes. I see it on you. People come up from that well looking as if they had forgotten a word.

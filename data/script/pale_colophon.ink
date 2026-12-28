@@ -91,6 +91,7 @@ script:
 [npc col_bede]
 name = Brother Bede
 sprite = char.monk
+face = face.folk.monk.1
 script:
   col_bede: Sit. We are reading you. Can you hear it? Down the mountain. Four hundred scribes if they came, forty monks if they did not, saying your names in rota. It does not stop. That is why you are still a company.
   choice
@@ -108,6 +109,7 @@ script:
 [npc col_tam]
 name = Tam Ash
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   col_tam: Uncle Wilmot said charge cost. So it's cost. I'd like it known I argued.
   col_tam: The mule's called Postscript. She won't go higher than this. She's got more sense than the rest of us put together and I've told her so.
@@ -121,6 +123,7 @@ script:
 [npc col_greta]
 name = Hammer Greta Coalbrow
 sprite = char.dvarrin_guard
+face = face.folk.dvarrin_guard.7
 script:
   col_greta: Four hundred and twelve steps cut, dressed and lettered between here and the foot. I'd have done the lot, but the stone gets vague above this camp. Chisel goes in and there's nothing behind it.
   col_greta: Listen. I voted against coming. I was one of the three. I'm telling you so you'll know it's a convert talking: I've never cut a truer line than the one on those stairs.
@@ -130,6 +133,7 @@ script:
 [npc col_ithiel]
 name = Warden Ithiel
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.2
 script:
   col_ithiel: There are no trees above the first hundred paces. So we planted one. A rowan, in a pot, by the tent. It is our tree-line. We are holding it.
   col_ithiel: Do not laugh. Everything anyone has ever defended began as something small in a pot.
@@ -137,6 +141,7 @@ script:
 [npc col_stonewife]
 name = Mother Garrow
 sprite = char.elder_f
+face = face.folk.elder_f.0
 script:
   col_stonewife: I'm nobody. I'm from Lastlight. I followed the army up with a kettle because I couldn't sit at home.
   col_stonewife: I had four sons. I think. I've four hooks by the door and four bowls. I can't see their faces, but I know how much porridge to make. That's a kind of remembering, isn't it? The hands do it.
@@ -146,6 +151,7 @@ script:
 [npc col_runner]
 name = Orrin Six-Dogs
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   col_runner: Six dogs and a sledge, as far up as dogs'll go. They don't mind the white. It's the quiet they don't like.
   choice
@@ -254,6 +260,7 @@ script:
 [npc col_vesper]
 name = Sister Vesper
 sprite = char.monk
+face = face.folk.monk.5
 script:
   col_vesper: I said I would be as high as an old woman could be carried. This is it. Four Dvarrin and a chair. They sang the whole way. I now know eleven verses about a goat.
   choice
@@ -271,6 +278,7 @@ script:
 [npc col_tam2]
 name = Tam Ash
 sprite = char.merchant
+face = face.folk.merchant.3
 script:
   col_tam2: Postscript wouldn't come. I carried it all up myself. Two trips. I want that in the saga: "and a grocer's nephew, twice".
   choice
@@ -281,6 +289,7 @@ script:
 [npc col_jory]
 name = Jory Half-a-Crown
 sprite = char.pirate
+face = face.folk.pirate.1
 script:
   col_jory: We hauled a longboat to the top camp. Don't ask. The Admiral says if the world goes white we'll want something to row in. I said row in WHAT. She said "that's the spirit".
   col_jory: If you see Nix up there, tell him the Blotted Flag paid in full. Tell him we want a receipt.
@@ -288,6 +297,7 @@ script:
 [npc col_layla]
 name = Scribe-Sergeant Layla
 sprite = char.qasrethi_f
+face = face.folk.qasrethi_f.5
 script:
   col_layla: We are on the nine-hundredth reading of the roll. My scribes have blisters. One has lost his voice and is mouthing it. The Calligarch's instruction was "until they come down". She did not specify a limit. She never does.
   if party saffi
@@ -297,6 +307,7 @@ script:
 [npc col_runner2]
 name = A Lastlight Picket
 sprite = char.guard
+face = face.folk.guard.0
 script:
   col_runner2: Captain Brask's compliments, and the shoulder's held. She says to tell you she's still counting.
   choice

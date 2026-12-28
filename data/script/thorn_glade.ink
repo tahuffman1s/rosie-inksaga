@@ -29,6 +29,7 @@ stage 10 = When Mother Lacuna fled, one small jar rolled out of her shawl: her o
 [npc thw_yew]
 name = Elder Yew
 sprite = char.elder_m
+face = face.folk.elder_m.0
 script:
   if q.thw_hers == 10
     * Elder Yew takes the little jar and holds it up to the light, turning it, as a man might candle an egg.
@@ -96,6 +97,7 @@ script:
 [npc thw_mourner]
 name = A Mourner
 sprite = char.sylvar_m
+face = face.folk.sylvar_m.2
 script:
   * A Sylvar man kneels at the edge of a patch of white ground between two stones. He has flowers in his hand and nowhere to put them.
   thw_mourner: There was a stone here. I am certain. I have come to it every year at leaf-fall for a century; my knees know the way. And I have the grief. Here. Whole.
@@ -125,6 +127,7 @@ script:
 [npc thw_dilly]
 name = Dilly
 sprite = char.child_f
+face = face.folk.child_f.1
 script:
   if thw_hers_opened
     thw_dilly: Tam. Orla. Pip. Little Wat. Big Wat. Sedge-Anne. I'm up to thirty-four. Elder Yew says I needn't do them all in a day. I said Mother Hannah did them all in one run with me under her arm, so.
@@ -145,6 +148,7 @@ script:
 [npc thw_patient_dara]
 name = Dara
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.1
 script:
   if jars_smashed
     thw_patient_dara: Her name was Elian. She lived four days. That was two hundred years ago, and I gave it to the healer in the spring, because I was tired, only because I was tired.
@@ -156,6 +160,7 @@ script:
 [npc thw_patient_ivo]
 name = Ivo
 sprite = char.guard
+face = face.folk.guard.0
 script:
   if jars_smashed
     thw_patient_ivo: Greywatch. I was on the north wall when the grey came over it. I watched my sergeant forget how to hold a spear, and then forget what a spear was, and then I ran. I ran until there were trees.
@@ -174,6 +179,7 @@ script:
 [npc thw_patient_hesk]
 name = Hesk
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.0
 script:
   if jars_smashed
     thw_patient_hesk: I was of the first patrol the captain sent to bring these people home. I sat down to ask the healer one question, and she gave me tea. I have been on this bench two months. *Two months*, with my bow under the bench.
@@ -187,6 +193,7 @@ script:
 [npc thw_patient_lune]
 name = Mistress Lune
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if jars_smashed
     thw_patient_lune: You're the one that broke the jars.
@@ -213,6 +220,7 @@ script:
 [npc thw_briar_nest]
 name = The Thorn-Nook
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.2
 script:
   * The briars here have grown into a bower, roofed and walled. Inside, in the green dark, three shapes hang upright in the thorns like sleepers in hammocks: Thornwardens, their brooches dull, their faces peaceful, roots grown in at wrist and ankle.
   * Something moves behind them. It is crowned with thorns, and it has been keeping them, as a spider keeps flies, or as a gardener keeps cuttings.

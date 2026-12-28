@@ -44,6 +44,7 @@ script:
 [npc brf_sergeant]
 name = Sergeant Mabel Oxley
 sprite = char.guard
+face = face.folk.guard.4
 script:
   if corwin_joined
     if party corwin
@@ -74,6 +75,7 @@ script:
 [npc brf_tollman]
 name = Dob the Tollman
 sprite = char.villager_m
+face = face.folk.villager_m.5
 script:
   if pryce_exposed
     brf_tollman: Six weeks with no tolls. Then it all comes over at once and I've a blister from the tally-stick. There's no pleasing a tollman.
@@ -85,6 +87,7 @@ script:
 [npc brf_pinch]
 name = Clerk Pinch
 sprite = char.scholar
+face = face.folk.scholar.1
 script:
   if pryce_exposed
     brf_pinch: I have the closing order here. I've read it forty times. It says "by the King's command" and the King never saw it. A seal is only wax, you know. People forget that. I'd forgotten it.
@@ -97,6 +100,7 @@ script:
 [npc brf_hobb]
 name = Hobb Tanner
 sprite = char.innkeeper
+face = face.folk.innkeeper.3
 script:
   brf_hobb: The Speckled Hen. Mind the step. Everyone minds the step; it's had more attention than my wife.
   choice
@@ -133,6 +137,7 @@ script:
 [npc brf_cook]
 name = Bess Tanner
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   if corwin_joined
     brf_cook: He's gone, then. I used to send his supper out whether he ordered or no. Somebody see he eats. Knights forget; it's all the armour, they can't feel their stomachs.
@@ -149,6 +154,7 @@ script:
 [npc brf_bully]
 name = Toll Bully
 sprite = char.thief
+face = face.folk.thief.2
 script:
   run brf_corwin_scene
 
@@ -225,6 +231,7 @@ script:
 [npc brf_drinker]
 name = Jem Ruddock
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   if corwin_joined
     brf_drinker: Quiet in here without him. He never said much, but he said it at the right moments. Like a good clock.
@@ -234,6 +241,7 @@ script:
 [npc brf_bard]
 name = Lissom the Piper
 sprite = char.bard
+face = face.folk.bard.2
 script:
   brf_bard: I've a ballad called "The Nine Bells of Harrow's Ford". Fine tune. Came to me whole, one night on the north road, words and all.
   brf_bard: Only there's no such place as Harrow's Ford. I've asked. So I sing it as a fancy, and people cry at the fourth verse and couldn't tell you why.
@@ -244,6 +252,7 @@ script:
 [npc brf_maid]
 name = Tilly
 sprite = char.villager_f
+face = face.folk.villager_f.0
 move = wander
 script:
   if corwin_joined
@@ -254,6 +263,7 @@ script:
 [npc brf_lodger]
 name = Master Ambry
 sprite = char.merchant
+face = face.folk.merchant.1
 script:
   if pryce_exposed
     brf_lodger: Bridge open at last. My wool will reach Port Sable by midsummer, smelling only slightly of six weeks in a Brindleford barn.
@@ -265,6 +275,7 @@ script:
 [npc brf_nell]
 name = Nell Tanner
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   brf_nell: Tanner's Sundries. My brother keeps the inn and I keep everything else. If we haven't got it you didn't need it.
   if q.mq01 <= 40 and !brf_nell_tip
@@ -275,12 +286,14 @@ script:
 [npc brf_shopper]
 name = Goodwife Harrow
 sprite = char.villager_f
+face = face.folk.villager_f.4
 script:
   brf_shopper: Harrow's my married name. My husband's people came from the north, from... he never did say where. He'd start to, and stop, and look as if he'd walked into a room and forgotten why.
 
 [npc brf_smith]
 name = Aldith Brand
 sprite = char.smith
+face = face.folk.smith.5
 script:
   brf_smith: Swords, knives, mail. All my own work, bar the rust on Ser Corwin's, which is his.
   if party corwin
@@ -291,12 +304,14 @@ script:
 [npc brf_prentice]
 name = Col
 sprite = char.child_m
+face = face.folk.child_m.0
 script:
   brf_prentice: I'm on the bellows. Mistress says in seven years I can hit something.
 
 [npc brf_cheesewife]
 name = Mother Curd
 sprite = char.villager_f
+face = face.folk.villager_f.3
 script:
   if pryce_exposed
     brf_cheesewife: Six weeks of cheese went over that bridge in one morning. Highcalder won't know what's hit it.
@@ -313,6 +328,7 @@ script:
 [npc brf_pedlar]
 name = Jack Farthing
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   brf_pedlar: Lozenges for the throat, tea for the nerves, a coin that's lucky and I can prove it: I've had it eleven years and I'm not dead.
   shop brf_pedlar
@@ -320,6 +336,7 @@ script:
 [npc brf_crier]
 name = The Crier
 sprite = char.villager_m
+face = face.folk.villager_m.3
 script:
   if aldric_dead
     brf_crier: Oyez. The King is dead. I'm to cry "long live the Queen" and nobody's told me where she is. Oyez anyway.
@@ -332,6 +349,7 @@ script:
 [npc brf_tout]
 name = Hal Greenwood
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   brf_tout: Wayfarers' Lodge, friend. That door behind me. Bounties posted weekly, paid on the nail, no questions about what you were doing before.
   brf_tout: Boars, bandits, things out of the barrows. The Lodge doesn't care who you are. It cares what you bring back.
@@ -339,6 +357,7 @@ script:
 [npc brf_washer]
 name = Peg Suds
 sprite = char.villager_f
+face = face.folk.villager_f.1
 script:
   if corwin_joined
     brf_washer: I've washed that knight's one shirt every Monday for nine years. He paid in mended buckets. I've more buckets than I've water.
@@ -348,6 +367,7 @@ script:
 [npc brf_child]
 name = Robin
 sprite = char.child_m
+face = face.folk.child_m.1
 move = wander
 script:
   brf_child: Old Tom Nobody walks the High Road and if you meet him he asks you his name and if you don't know it he takes YOURS.
@@ -356,6 +376,7 @@ script:
 [npc brf_dog]
 name = A Dog
 sprite = char.dog
+face = face.folk.dog.1
 move = wander
 script:
   * A drover's dog, off duty. It herds you two steps to the left, out of habit, and is satisfied.
@@ -363,6 +384,7 @@ script:
 [npc brf_angler]
 name = Old Wybert
 sprite = char.elder_m
+face = face.folk.elder_m.1
 script:
   brf_angler: Fishing? I'm not fishing. I'm waiting, with a rod. Forty years I've sat on this bank and the fish and I have an understanding.
   brf_angler: Something came down the river from the north last week. White, like a sheet off a line. It went under the bridge and it didn't come out the other side. I've not told the sergeant. She's enough on.
@@ -370,6 +392,7 @@ script:
 [npc brf_carter]
 name = Ned Carter
 sprite = char.villager_m
+face = face.folk.villager_m.1
 script:
   if q.mq00 == 100 and !pryce_exposed
     brf_carter: You're from up the Vale? Hollowmere? I cart flour from the mill there. Good people. There's a lamplighter, clever old... no. It's a young one. I was thinking of somewhere else.
@@ -379,6 +402,7 @@ script:
 [npc brf_mossman]
 name = Edrin of Mosswater
 sprite = char.merchant
+face = face.folk.merchant.2
 script:
   brf_mossman: I trade with the Sylvar at Mosswater, under the forest eaves, north and west of here. Or I did. The forest's closed. That's all the wardens will say: "closed".
   brf_mossman: I've known one of them thirty years. Last month she greeted me twice in one afternoon, the second time as if I'd just arrived. And she looked at her own arm as if someone else had written on it.
@@ -388,6 +412,7 @@ script:
 [npc brf_pilgrim]
 name = Brother Osgar
 sprite = char.monk
+face = face.folk.monk.3
 script:
   brf_pilgrim: I am walking to Saint Aumra's Rest, on its hill beyond Highcalder, to sing the Lauds of the Hand. It has five verses. I have sung it all my life.
   brf_pilgrim: On the road this spring I found I was leaving a breath after the third. A full breath, as if for a verse. There is nothing there to sing. But the breath is the right length.
@@ -395,6 +420,7 @@ script:
 [npc brf_fairgoer]
 name = Drover Hask
 sprite = char.farmer
+face = face.folk.farmer.2
 script:
   if pryce_exposed
     brf_fairgoer: Home tomorrow. My wife'll have let my side of the bed.
@@ -404,6 +430,7 @@ script:
 [npc brf_piper]
 name = Wenna
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   brf_piper: I'm selling ribbons. Red for luck, blue for true, white for... Mam says don't sell the white this year. People don't like white this year.
 
@@ -412,6 +439,7 @@ script:
 [npc brf_auctioneer]
 name = Master Gavell
 sprite = char.noble_m
+face = face.folk.noble_m.4
 script:
   if q.brf_sixth == 10 or q.brf_sixth == 20
     brf_auctioneer: Thorn of Netherby? Lot six. Five Red Devon heifers. I have it in the book.
@@ -428,6 +456,7 @@ script:
 [npc brf_aggie]
 name = Aggie Thorn
 sprite = char.farmer
+face = face.folk.farmer.6
 script:
   if q.brf_sixth == 100
     if brf_sixth_truth
@@ -473,6 +502,7 @@ script:
 [npc brf_drover]
 name = Long Dickon
 sprite = char.villager_m
+face = face.folk.villager_m.0
 script:
   if q.brf_sixth == 10 or q.brf_sixth == 20
     brf_drover: Five. I walked behind them two days. Five tails. I'd know.
@@ -485,6 +515,7 @@ script:
 [npc brf_coper]
 name = Sly Jocelyn
 sprite = char.thief
+face = face.folk.thief.3
 script:
   brf_coper: Finest horseflesh in Caldermark, and the reason they're cheap is the bridge, not the horses, whatever anyone's told you.
   brf_coper: That grey? Sound in wind and limb. That cough is a mannerism.
@@ -492,6 +523,7 @@ script:
 [npc brf_horse]
 name = A Horse
 sprite = char.horse
+face = face.folk.horse.0
 script:
   * The horse coughs, in what may be a mannerism.
 
@@ -514,6 +546,7 @@ script:
 [npc brf_marren]
 name = Widow Marren
 sprite = char.elder_f
+face = face.folk.elder_f.4
 script:
   if q.brf_rings == 100
     if brf_rings_end == 3
@@ -575,6 +608,7 @@ script:
 [npc brf_silas]
 name = Silas Quill
 sprite = char.merchant
+face = face.folk.merchant.0
 script:
   if brf_garnet_to_quill and q.brf_rings == 30
     * You put the garnet on the counter. He looks at it, and at you, and seems to be doing a sum he doesn't like the answer to.
@@ -622,6 +656,7 @@ script:
 [npc brf_verity]
 name = Sister Verity
 sprite = char.priest
+face = face.folk.priest.7
 script:
   if aldric_dead
     brf_verity: I am reading the King's name every hour. Aldric, ninth of that name. If enough of us say it, it stays said. That is all a chapel is for.
@@ -641,6 +676,7 @@ script:
 [npc brf_mourner]
 name = An Old Man
 sprite = char.elder_m
+face = face.folk.elder_m.2
 script:
   brf_mourner: I come and sit. I lost my wife... or I'm going to. I've the grief already and I can't find what it's for. So I sit, in case it comes to me.
 

@@ -296,6 +296,7 @@ script:
 [npc thw_maelis]
 name = Maelis Ashbough
 sprite = char.sylvar_f
+face = face.folk.sylvar_f.1
 script:
   if jars_smashed
     thw_maelis: I asked her to take it. You should know that. I sat in this chair and I asked.
@@ -320,6 +321,7 @@ script:
 [npc thw_patient_bed]
 name = Sleeping Warden
 sprite = char.sylvar_warden
+face = face.folk.sylvar_warden.0
 script:
   if jars_smashed
     * The bed is made, hard and square, the way a soldier makes one. A warden's leaf-brooch has been left on the pillow, and a note: "Gone back to my post. I remember why I left it. I am going anyway."
@@ -553,6 +555,7 @@ script:
 [npc thw_hollow_king]
 name = The Hollow King
 sprite = char.ghost
+face = face.folk.ghost.3
 script:
   if thw_king_done
     * The dead oak dreams on. Somewhere far above, a single green bud has opened on a branch that has been bare for two thousand years.

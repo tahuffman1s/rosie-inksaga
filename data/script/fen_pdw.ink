@@ -379,6 +379,7 @@ script:
 [npc pdw_mogg]
 name = Odds-and-Evens Mogg
 sprite = char.murkin_b
+face = face.folk.murkin_b.2
 script:
   if !pdw_jump_done
     pdw_mogg: Mogg makes the book for the Jump. Mogg has been making it for eleven days. The odds on Glub are so short you could not get a flea under them.
@@ -397,6 +398,7 @@ script:
 [npc pdw_plinth]
 name = Dame Plinth
 sprite = char.murkin_a
+face = face.folk.murkin_a.1
 script:
   if !pdw_jump_done
     pdw_plinth: A hundred and two, and on the roll of jumpers. Plinth entered so the Ninth would not have to stand out there alone with all those lilies. One does not leave a frog alone with a thing like that.
@@ -413,6 +415,7 @@ script:
 [npc pdw_tadwick]
 name = Tadwick
 sprite = char.child_m
+face = face.folk.child_m.2
 script:
   if !pdw_jump_done
     pdw_tadwick: Tadwick is going to be Mayor! Tadwick has a plan! First law: no school. Second law: Tadwick's sister has to be nice. Third law: Tadwick has not thought of a third law.
@@ -427,6 +430,7 @@ script:
 [npc pdw_pip]
 name = Pip
 sprite = char.child_f
+face = face.folk.child_f.1
 move = wander
 script:
   if night
@@ -440,6 +444,7 @@ script:
 [npc pdw_greeter]
 name = Fisher Lob
 sprite = char.murkin_a
+face = face.folk.murkin_a.3
 script:
   if !pdw_lob_met
     set pdw_lob_met
@@ -465,6 +470,7 @@ script:
 [npc pdw_pike]
 name = Josune Pike
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   if !pdw_jump_done
     pdw_pike: Pike, of Brindleford. Dry goods, wet goods and news. I've sixty yards of sailcloth sold to the eel-smokers and I can't be paid, because the bill wants countersigning by a Mayor, and for eleven days this town hasn't had one. It has had bunting.
@@ -478,6 +484,7 @@ script:
 [npc pdw_lumen]
 name = Brother Lumen
 sprite = char.monk
+face = face.folk.monk.2
 script:
   if q.mq06 < 40
     pdw_lumen: Brother Lumen, of the Moon Abbey. I came for eels. One morning's errand. The eel-licence wanted a Mayor's hand on it, and here I have been ever since, in a state of holy patience, eating pie.
@@ -491,6 +498,7 @@ script:
 [npc pdw_fennick]
 name = Fennick
 sprite = char.murkin_b
+face = face.folk.murkin_b.3
 script:
   if q.pdw_dice == 0
     pdw_fennick: Psst. Big-folk. Fennick has a cup, two bones and a philosophy. The game is Blot. Fifty gold a throw. Your spots against Fennick's, high takes the pot, and a pair of ones is a Blot, which is Nix laughing, and takes everything.
@@ -529,6 +537,7 @@ script:
 [npc pdw_sump]
 name = Granny Sump
 sprite = char.elder_f
+face = face.folk.elder_f.1
 script:
   if q.pdw_dice == 20
     pdw_sump: You will be the one with Nix's share. Sump minds the well. A hundred, dropped in, and say "for the Blot, who started it". Or do not. Sump is old, she cannot chase you.
@@ -574,6 +583,7 @@ script:
 [npc pdw_dredge]
 name = Dredge the Rope-Mender
 sprite = char.murkin_a
+face = face.folk.murkin_a.4
 script:
   * He is splicing rope with a pair of bone needles. There are two stools at his bench, and two mugs, and his hands keep passing the finished rope to his left, where nobody takes it, so that it has piled up on the planks.
   pdw_dredge: Dredge mends rope. Mooring, netting, bell and best. "A rope is like a friend, they say: / it holds until it... frays away." Dredge did not write that. Dredge does not know who did. It is carved on the bench.
@@ -590,6 +600,7 @@ script:
 [npc pdw_frog]
 name = A Frog
 sprite = char.frog
+face = face.folk.frog.2
 move = wander
 script:
   * It is a frog. An ordinary one, the size of a fist. It looks at {wren} with the calm of a creature that has never once been asked its opinion and holds several.
@@ -602,6 +613,7 @@ script:
 [npc pdw_sedge]
 name = Old Sedge
 sprite = char.murkin_b
+face = face.folk.murkin_b.1
 script:
   if q.mq06 >= 40
     pdw_sedge: Over and back, over and back. The lilies have got used to you. They do not get used to many.
@@ -625,6 +637,7 @@ script:
 [npc pdw_brolly]
 name = Brolly the Eel-Herd
 sprite = char.murkin_a
+face = face.folk.murkin_a.2
 script:
   if q.pdw_heron == 0
     pdw_brolly: Brolly herds eels. Do not laugh. You herd them with a lantern and a great deal of swearing. "The eel goes left, the eel goes right, / the eel goes... where it likes, all night."
@@ -666,6 +679,7 @@ script:
 [npc pdw_bulwarp]
 name = Ser Bulwarp of the Reed Lance
 sprite = char.frog
+face = face.folk.frog.0
 script:
   if q.pdw_toad == 0
     * A toad the size of a wheelbarrow stands square across the pier in a helmet made from a kettle, holding a bulrush at the salute. Moss has grown on his north side.
@@ -716,6 +730,7 @@ script:
 [npc pdw_bulwarp_free]
 name = Ser Bulwarp, Retired
 sprite = char.frog
+face = face.folk.frog.1
 script:
   pdw_bulwarp_free: I guard this corner now. There is nothing in it. I chose it for that. Nobody wishes to pass, and so I have failed no one all day.
   if pdw_jump_done
@@ -726,6 +741,7 @@ script:
 [npc pdw_wisp]
 name = A Lantern Cousin
 sprite = char.ghost
+face = face.folk.ghost.6
 script:
   * A light the size of a held candle stands at the end of the planks, just over the water. Close to, there is a shape in it: small, grey, crouched the way a Murkin crouches to be polite. Its mouth is moving. Nothing comes out.
   if has pdw_hat_names
@@ -759,6 +775,7 @@ script:
 [npc pdw_moth]
 name = Mothwing Quill
 sprite = char.murkin_b
+face = face.folk.murkin_b.4
 script:
   pdw_moth: The Moth Market, open dusk to dawn, closed if you ask where anything came from. "What the day-stalls will not sell, / Quill has got, and... priced as well."
   if party nib

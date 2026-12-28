@@ -36,7 +36,7 @@ most one raw section (`script:` or `grid:`), and it comes last.
 [npc brf_innkeeper]
 name = Hobb Tanner
 sprite = char.innkeeper        # a char.* sprite name without the .d/.u/.l
-face = face.hesper             # optional portrait; most people have none
+face = face.hesper             # their portrait; without the line, run tools/art/assign_faces.py
 move = wander                  # optional: strolls a step now and then over open ground near where they stand. Default: stands
 script:
   brf_innkeeper: Welcome to the Speckled Hen. Mind the step. Everyone minds the step.

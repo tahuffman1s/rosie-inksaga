@@ -144,6 +144,7 @@ script:
 [npc col_e1_widow]
 name = The Woman from Mosswater
 sprite = char.villager_f
+face = face.folk.villager_f.0
 script:
   col_e1_widow: You were at the monastery. You told me there were lamps.
   col_e1_widow: There are. He's got a room over a cobbler's. He doesn't know me yet, not every time. But he knows he's glad when I come, and he's started keeping the good chair free.
@@ -257,6 +258,7 @@ script:
 [npc col_e2_tobin]
 name = Tobin Reed
 sprite = char.elder_m
+face = face.folk.elder_m.4
 script:
   "Tobin Reed": Sixty-one years I've drawn this well. Sweet as ever. Have a cup; it's free to strangers.
   "Tobin Reed": White? The water? Never. What a thing to ask an old man. It's never been anything but clear. Nothing here's ever been anything but what it is.
@@ -265,6 +267,7 @@ script:
 [npc col_e2_marta]
 name = Marta
 sprite = char.merchant
+face = face.folk.merchant.5
 script:
   "Marta": Oil? I've a shelf of it and it never moves. Nobody's bought a wick off me in... do you know, I don't think anyone ever has. The lamps just come on. They always have. I couldn't tell you why I stock the stuff.
   "Marta": I bake a seed-cake on Fridays for somebody. I've no idea who. It goes stale on the counter and I give it to the miller's pig. Every Friday. You'd think I'd learn.
@@ -290,6 +293,7 @@ script:
 [npc col_e2_child]
 name = A Village Child
 sprite = char.child_f
+face = face.folk.child_f.3
 script:
   "A child": We're playing Kings. Everybody wins. You can play if you want. You just stand there and then you've won.
   "A child": It's a bit boring. Don't tell. I made up a game last week where somebody had to lose and Mam said that wasn't a nice game and where did I get such an idea. I don't know where. It just came.
@@ -297,6 +301,7 @@ script:
 [npc col_e2_dog]
 name = A Dog
 sprite = char.dog
+face = face.folk.dog.1
 script:
   * A brown dog on the lamp-house step. It lifts its head when you come near. It looks at you. It is the only thing in Hollowmere that has.
   * It gets up. It comes over. It sniffs your coat, on the left side, where something folded and warm is still against your ribs.
@@ -305,6 +310,7 @@ script:
 [npc col_e2_singer]
 name = A Murkin Pedlar
 sprite = char.murkin_a
+face = face.folk.murkin_a.0
 script:
   "A Murkin pedlar": Lily-cakes! Honest weight! This one is a licensed trader of the Lower Lilies and has never stolen so much as a glance.
   "A Murkin pedlar": A song? About the village? There is no song about the village. Why would there be? It is just houses. Forty of them. Nobody sings about a thing that is simply there.
@@ -323,6 +329,7 @@ script:
 [npc col_e2_liesel]
 name = Liesel Vael
 sprite = char.child_f
+face = face.folk.child_f.2
 script:
   "Liesel": Hello! I'm Liesel and I'm nine and this is my bridge. You can cross for a penny. I'm not allowed to charge really.
   "Liesel": It's my name-day soon. I asked for a brother or a sister. I don't mind which. Only someone to be older than. Papa says such things can't be had by asking.
@@ -535,6 +542,7 @@ script:
 [npc col_e3_liesel]
 name = Liesel Vael
 sprite = char.child_f
+face = face.folk.child_f.2
 script:
   "Liesel": You're them! You're my name-day present! You're LATE. You're twelve years late and you're older than me, which is NOT what I asked for.
   "Liesel": Papa says I have to be polite because you saved the world. I said I asked for someone to be older THAN. He said these things can't be had exactly as ordered. I said he should have read the order.
