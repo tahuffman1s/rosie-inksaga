@@ -5,8 +5,8 @@ name = The Roll of Greywatch
 kind = side
 region = Caldermark
 level = 10
-stage 10 = The Serjeant read out the garrison's names every night, and the men only Faded when he stopped. The roll of names should be in the guard-room chest, on the second floor. Princess Rosalind at Calder Keep or the Prior of Saint Aumra's Rest, east of Highcalder, could use it. Only one of them can have it.
-stage 20 = You have the Muster Roll of Greywatch, with ninety-one names. Princess Rosalind at Calder Keep could put them on new badges. The Prior of Saint Aumra's Rest, on the hill east of Highcalder, could have them read aloud every day. Give it to one of them.
+stage 10 = The Serjeant read out the garrison's names every night, and the men only Faded when he stopped. The roll of names should be in the guard-room chest, on the second floor. Princess Rosalind at Calder Keep or the Prior of Saint Aumra's Rest, south-east of Highcalder, could use it. Only one of them can have it.
+stage 20 = You have the Muster Roll of Greywatch, with ninety-one names. Princess Rosalind at Calder Keep could put them on new badges. The Prior of Saint Aumra's Rest, on the hill south-east of Highcalder, could have them read aloud every day. Give it to one of them.
 
 [npc gry_wat]
 name = Wat
@@ -14,11 +14,18 @@ sprite = char.child_m
 face = face.folk.child_m.1
 script:
   if q.mq01 >= 80
+    if q.gry_names == 10 and has gry_roll
+      quest gry_names 20
     if q.gry_names == 100
       gry_wat: They told me what you did with the roll. I know all ninety-one names by heart now. I say them every night until I fall asleep.
     else
       gry_wat: You came out! Nobody ever comes out. Is he gone, the one who laughs? I can't hear him any more.
     gry_wat: I'm staying here. Somebody has to guard the place. And I've got my drum.
+  elif q.gry_names >= 10 and has gry_roll
+    * Wat reads down the roll with his finger. He stops at "Jon".
+    gry_wat: That's him. That's everybody. Take it to somebody who'll do something with it. They won't listen to me.
+    if q.gry_names == 10
+      quest gry_names 20
   elif q.gry_names >= 10
     gry_wat: It's in the guard-room, on the second floor. Look for a chest with a watch-tower on the lid. The lock never worked, so you don't need a key.
     gry_wat: If you see a soldier with a red scarf, that's my brother. Please don't hurt him if you can help it. Say "Jon" first. He might know his name.
@@ -121,6 +128,8 @@ script:
 
 [script gry_top]
 script:
+  if q.gry_names == 10 and has gry_roll
+    quest gry_names 20
   if !gry_dele_beaten
     * The commander's room, at the top of Greywatch. A tall window looks north. There is snow on the far hills. Beyond the snow, the land is blank white.
     * Mister Dele sits on the commander's desk with his feet up. He is going down a list of names with his huge quill.

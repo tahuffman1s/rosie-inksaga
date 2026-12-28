@@ -166,7 +166,7 @@ script:
     corwin: Say hello to the lady, lamplighter. Again.
   choice
     "Thank you, Reeve. I'm glad to be here."
-      ilv_aelin: What good manners. Corriel, has this child had anything to eat?
+      ilv_aelin: What good manners. Corriel, has our guest had anything to eat?
     "We've met. It went well. You liked my face."
       ilv_aelin: Did I? Well, I still do. Corriel, you might have told me.
       ilv_corriel: Yes, Reeve.
@@ -185,7 +185,7 @@ script:
     ilv_faelar: It does not. But thank you for telling me.
   thw_elowen: Half the city has been to her. They all say the same thing: "She took away what hurt." They come back happy. Some of them come back and do not know their own houses.
   thw_elowen: My mother went at midsummer. She did not come back at all.
-  ilv_aelin: Elowen, child. Is your mother unwell? You should have told me.
+  ilv_aelin: Elowen, my dear. Is your mother unwell? You should have told me.
   thw_elowen: I did tell you, Reeve. It does not matter.
   ilv_faelar: The road to the Glade used to go straight from our south stair. Since the healer came, no warden can find it. The only way now is through the Moving Paths, and they do not let everyone pass. Mostly they let in people who are hurt.
   ilv_faelar: I have sent three patrols to bring our people home. Two came back and had forgotten why they went. The third has not come back.
@@ -311,7 +311,7 @@ script:
         thw_maelis: Yes, I did. You are right to say it. I will not leave her again.
   elif jars_kept
     thw_maelis: Good day! Have you come for the healer? She has gone out, I think. I am sure she will be back soon.
-    thw_maelis: That tall girl who was with you, the serious one with the bow. Does she get enough to eat?
+    thw_maelis: That tall archer who was with you, the serious one. Does she get enough to eat?
     if party elowen
       elowen: I do. Good day to you, mistress.
       * Elowen does not say anything else until you are outside.
@@ -345,7 +345,7 @@ script:
   thw_lacuna_home: Oh, don't look at me like that, duck. She *asked* me to. They all ask. I only take the memories that hurt. Look at her! When did you last see a Sylvar smile?
   thw_elowen: That is not my mother smiling. She does not even know who she is.
   thw_lacuna_home: Well, that's a hard thing to say in front of her. Do you know what she wanted me to take? I'll tell you, since you're family. She couldn't bear to *watch you fade*.
-  thw_lacuna_home: A whole year of it, a line a day off her own girl's arm. So I took that year away. But I can't take it without taking you too, lovey. It's all joined together. I told her that, and she said: take it.
+  thw_lacuna_home: A whole year of it, a line a day off her own daughter's arm. So I took that year away. But I can't take it without taking you too, lovey. It's all joined together. I told her that, and she said: take it.
   if party corwin
     corwin: I've known army surgeons like you. Always cheerful, and a bucket of legs behind the tent.
     thw_lacuna_home: And did the men live, Ser? I expect they did. I expect they hated the surgeon, and lived another forty years.
@@ -618,7 +618,7 @@ script:
     "The Hollow King": WARDEN. MY GLADE IS QUIET. IT IS TOO QUIET. PERHAPS IT WAS KIND TO LEAVE THEM SO, AND PERHAPS IT WAS NOT. I CANNOT TELL.
   thw_elowen: King Aur, may I ask one question? The writing on my arm. Will it come back?
   "The Hollow King": NO.
-  "The Hollow King": WHAT IS LOST IS LOST. BUT LOOK AT YOUR ARM, CHILD. LOOK AT THE LAST LINE.
+  "The Hollow King": WHAT IS LOST IS LOST. BUT LOOK AT YOUR ARM, WARDEN. LOOK AT THE LAST LINE.
   * Elowen unlaces her sleeve. From wrist to elbow her arm is still bare. But at the elbow, below the last faint line, there is a new one. It is short and very black.
   thw_elowen: That was not there this morning. It is from today. It says... "went down to the Root with one who could not be read."
   thw_elowen: My arm is writing again. Slowly. When I am near you, it writes again.
@@ -633,7 +633,7 @@ script:
       thw_elowen: It is very bad bread. I will stay anyway.
     "We need your bow. Come."
       thw_elowen: You need my bow? Very well. I will come and carry it for you.
-  if party corwin
+  if party corwin and !plume_stone and !plume_dawn
     corwin: That's the first Plume. Hesper named three that we can reach. Well done, lamplighter. Now for the next one.
   if party saffi
     saffi: It's a wing feather. From the left wing, I'm fairly sure. Can I hold it? I won't hold it. I'm going to hold it.

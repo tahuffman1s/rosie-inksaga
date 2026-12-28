@@ -9,7 +9,7 @@ level = 3
 stage 10 = Follow the mill road east to Brindleford, the first town on the way to Highcalder.
 stage 20 = The Brindle bridge is shut by order. Speak to the toll-sergeant standing on it.
 stage 30 = The sergeant will open the bridge if a knight vouches for you. The only knight in Brindleford is Ser Corwin Hale. He is in the Speckled Hen.
-stage 40 = Ser Corwin has joined you. Cross the bridge and follow the High Road east to Highcalder. (The Barrowdowns, north of the road, are a shorter way, but there are monsters in the old graves.)
+stage 40 = Ser Corwin has joined you. Cross the bridge and follow the High Road east to Highcalder. (There is said to be another way, under the hills: the Barrowdowns, north-west of Brindleford. There are monsters in the old graves.)
 stage 50 = Highcalder. Take Osric's letter to the Athenaeum, in the north-west of the city. Give it to the Archmagister herself.
 stage 60 = Archmagister Lune wants you to warn the court. Calder Keep stands on King's Hill, through the north arch of the city.
 stage 70 = The Chancellor has sent you to inspect Greywatch Keep, in the north above Highcalder. It has stopped answering letters.
@@ -41,7 +41,7 @@ script:
     * You reach Brindleford. There is a market square, a cattle fair, and a stone bridge over the river Brindle.
     * The bridge is blocked. A sergeant stands guard in the middle of it.
     quest mq01 20
-  elif corwin_joined and !intro_law_seen and !aldric_dead
+  elif corwin_joined and !intro_law_seen and !aldric_dead and day
     run intro_law
 
 [npc brf_sergeant]
@@ -49,16 +49,16 @@ name = Sergeant Mabel Oxley
 sprite = char.guard
 face = face.folk.guard.4
 script:
-  if corwin_joined
+  if pryce_exposed
+    brf_sergeant: I heard the news. The order to shut my bridge came from the Chancellor, and he was a traitor. I turned honest people back for six weeks because of him.
+    brf_sergeant: The bridge is open to everyone now. I won't shut it again.
+  elif corwin_joined
     if party corwin
       brf_sergeant: Ser Corwin! You're out of the inn. And on your feet.
       corwin: I'm vouching for the lamplighter, Mabel. A knight's word for a traveller. It's the old law.
       brf_sergeant: I know the law, ser. You taught it to me. You can both cross.
     else
       brf_sergeant: Ser Corwin gave his word for you, and that's good enough. Go on over.
-    if pryce_exposed
-      brf_sergeant: I heard the news. The order to shut my bridge came from the Chancellor, and he was a traitor. I turned honest people back for six weeks because of him.
-      brf_sergeant: The bridge is open to everyone now. I won't shut it again.
   elif q.mq01 <= 20
     brf_sergeant: The bridge is shut. Orders from Highcalder. Nobody goes east without a writ. That's a paper with a royal seal.
     choice
@@ -186,7 +186,7 @@ script:
   "First bully": Shut up, old man.
   choice
     "Take your hand off his sword."
-      "Second bully": And who's this? A lamplighter! Go and light a lamp, kid.
+      "Second bully": And who's this? A lamplighter! Go home and light a lamp.
       brf_corwin: Now that was rude. Help me up, lamplighter. No, the other arm. That one's bad. ...They're both bad. Help me up anyway.
       "First bully": Sit down, old man.
       brf_corwin: I've had worse. I've had worse this week.
@@ -712,12 +712,12 @@ script:
     brf_verity: Some names must be missing. I have not told anyone. I do not know how to say it.
     choice
       "They're being erased. Somebody is doing it."
-        brf_verity: Who would do that to the dead? Their names are all we have left of them. If you find out who it is, child, please stop them.
+        brf_verity: Who would do that to the dead? Their names are all we have left of them. If you find out who it is, please stop them.
       "A blessing for the road, Sister?"
         brf_verity: May the gods keep your name safe. Go carefully.
         heal
       "I'm sorry."
-        brf_verity: So am I. Thank you, child.
+        brf_verity: So am I. Thank you.
 
 [npc brf_mourner]
 name = An Old Man

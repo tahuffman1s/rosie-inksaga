@@ -141,7 +141,7 @@ script:
     msw_orla: I buy from the Sylvar and sell to Highcalder. Now I've nothing to sell. Would you like to buy a table? It's a very good table.
     if party saffi
       saffi: You could sell other things. One: local honey. Two: river clay. Three...
-      msw_orla: Three, I could sit here and be lectured by a schoolgirl. Go on, I'm not busy.
+      msw_orla: Three, I could sit here and be lectured by a scholar. Go on, I'm not busy.
 
 [npc msw_jory]
 name = Jory
@@ -353,7 +353,7 @@ script:
     msw_kestrel: It's in the north-east corner, past the shrine. It's a Forgetful Bear, so it won't remember being chased off before.
     end
   msw_kestrel: I'm Kestrel, of the Wayfarers' Lodge. I'm the only member in Mosswater. They sent me to keep the Greenway safe for traders, and then the Greenway closed.
-  msw_kestrel: Some advice, if you're going into the forest. You should be level 10 to 12 before you do. If you're not, go back to the High Road and fight there for a while first.
+  msw_kestrel: If you're going into the forest, tell me something first. Do the wolves on the High Road still give you trouble? They do? Then go and practise on wolves. The things in there eat wolves.
   msw_kestrel: If you want work, there's a bear. It's a big one. It raids the hives because it can't remember that it's eaten. The Lodge pays two hundred and sixty gold.
   choice
     "I'll deal with the bear."
@@ -552,7 +552,7 @@ script:
         * She sits very still. Then she says a very bad word.
         msw_marsh: Three hundred gold! For four winters! And he had it taken out of my head while I SLEPT!
         msw_marsh: ... It was for Jenny. I remember now. He didn't want to take it, and I made him. I never meant to ask for half of it back. I'd have told him, but he never let me finish.
-        msw_marsh: I'm going down to that shop. First I'm going to shout at him, and then I'm going to forgive him half. Here, child. This is for bringing me my memory back.
+        msw_marsh: I'm going down to that shop. First I'm going to shout at him, and then I'm going to forgive him half. Here, dear. This is for bringing me my memory back.
         take thw_jar_debt
         add thw_jars_returned 1
         quest msw_debt 100

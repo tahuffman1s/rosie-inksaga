@@ -671,8 +671,8 @@ face = face.folk.villager_f.2
 script:
   if osric_taken
     hlm_jess: You're going away, aren't you? Who'll do the lamps? No, never mind. We'll manage. We managed before... before...
-    hlm_jess: Here, take this with you. Don't argue, {wren}.
     if !hlm_jess_gift
+      hlm_jess: Here, take this with you. Don't argue, {wren}.
       give tincture 2
       set hlm_jess_gift
   else

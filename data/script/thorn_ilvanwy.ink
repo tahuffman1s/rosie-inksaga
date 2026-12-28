@@ -99,9 +99,9 @@ script:
       ilv_aelin: Is it? Then I am glad. You have a kind face. Have we met?
       choice
         "Once or twice. It was nice each time."
-          ilv_aelin: Then I look forward to the next time. Corriel, give this child something for the road.
+          ilv_aelin: Then I look forward to the next time. Corriel, give our guest something for the road.
         "Three times, Reeve. This makes four."
-          ilv_aelin: Four! I am sure I enjoyed them all. Thank you for being patient with me. Corriel, give this child something for the road.
+          ilv_aelin: Four! I am sure I enjoyed them all. Thank you for being patient with me. Corriel, give our guest something for the road.
       give sovereign_remedy 2
       rep wardens 5
     else
@@ -111,7 +111,7 @@ script:
     ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us.
     choice
       "Thank you, Reeve."
-        ilv_aelin: What good manners. Corriel, has this child had anything to eat?
+        ilv_aelin: What good manners. Corriel, has our guest had anything to eat?
       "Reeve, what do you remember of the Hollow King?"
         ilv_aelin: Aur? He is very old and very rude. He called me "sapling" in front of everyone on the day I became Reeve. I was four hundred! I remember that perfectly. Isn't it strange, what stays?
 
@@ -120,7 +120,7 @@ name = Corriel, Clerk of Leaves
 sprite = char.scholar
 face = face.folk.scholar.2
 script:
-  if q.ilv_ink == 10
+  if q.ilv_ink == 10 and !ilv_ink_official
     ilv_corriel: You look as if you want to tell me something.
     choice
       "Linnet the scribe is copying arms onto bark-paper. She says it's against the law."
@@ -366,7 +366,7 @@ script:
     ilv_caer: You have the one I made when you were a hundred and forty. It is too small, and you were too proud to tell me. I measured your glove while you slept. Take this one.
     give thw_ashbough_ring
     elowen: ... It fits. You measured my glove.
-    ilv_caer: I cannot mend your arm, child. The ring is heart-oak. Do not get it wet.
+    ilv_caer: I cannot mend your arm, Elowen. The ring is heart-oak. Do not get it wet.
 
 [npc ilv_maelis_home]
 name = Maelis Ashbough
@@ -530,8 +530,12 @@ script:
     else
       ilv_faelar: Bren woke this morning. She asked if it was still autumn. Three of my wardens are home, thanks to you.
     end
-  ilv_faelar: You came. Good. Take these. It is not much. The Moving Paths are south-west of here. Most of the creatures there are not evil, but they no longer know who is a friend.
+  if q.mq02 >= 70
+    ilv_faelar: I know the way to the Root again. It came back to me on the stair, with my hands full. I dropped the soup.
+  else
+    ilv_faelar: You came. Good. The Moving Paths are south-west of here. Most of the creatures there are not evil, but they no longer know who is a friend.
   if !ilv_faelar_gift
+    ilv_faelar: Take these. It is not much.
     set ilv_faelar_gift
     give draught 3
     give antidote 2
@@ -684,7 +688,7 @@ script:
       ilv_orrin: I had two great days: my oath, and my Liriel. It was a good life. I feel sure there were three, though. Never mind. I am old, and I must have counted wrong.
     end
   if q.ilv_arm == 20
-    ilv_orrin: You found them. I can see it in your face. Sit down and tell me what they say, young one. I am ready.
+    ilv_orrin: You found them. I can see it in your face. Sit down and tell me what they say. I am ready.
     * You tell him about the first one, under the warden bough. It was the day he swore to be a warden. He was two hundred and twelve, and so proud that he cut the letters crooked.
     ilv_orrin: Yes. Yes! My hand shook. Faelar's grandfather said, "Steady, Orrin."
     * You tell him about the second one, behind the roof of the Bough-Hall: "Liriel said yes."
@@ -701,7 +705,7 @@ script:
         give ring_guard
       "Leave out the third. Tell him there were only two, and a gentle life."
         * You tell him there were only two. It is a lie, and he believes you.
-        ilv_orrin: Only two? I had thought... well. Two good days. Many people have fewer. Thank you, child. Take this ring for your trouble. I cannot remember where I got it.
+        ilv_orrin: Only two? I had thought... well. Two good days. Many people have fewer. Thank you. Take this ring for your trouble. I cannot remember where I got it.
         give ring_guard
     xp 500
     rep wardens 3
@@ -718,9 +722,11 @@ script:
     "I'll find them."
       ilv_orrin: Bless you! Tell me everything, whatever it is. I do not remember what they say.
       quest ilv_arm 10
+      run ilv_rub_check
     "You carved up a heart-oak? At your age?"
       ilv_orrin: I was much younger, and I enjoyed it very much. Will you look for them?
       quest ilv_arm 10
+      run ilv_rub_check
     "Perhaps later."
       ilv_orrin: Later. Yes. But do not wait too long. I am old.
 
