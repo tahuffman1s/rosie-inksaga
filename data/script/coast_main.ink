@@ -996,7 +996,7 @@ script:
         nib: No. Thank you, lamp-person. Not this time.
       "You're going to be sorry you did that."
         isl_dele_deck: Oh, I'm never sorry. I never have been.
-    nib: Nobody else remembers. So Nib made it a song. It is a very silly song, so that people will sing it. That is how Nib keeps forty houses.
+    nib: Nobody else remembers. So Nib made it a song. It is a very silly song, so that people will sing it. And they do.
     isl_dele_deck: A SONG! I erased that village, and you've had people singing about it all over the world? That's... frog, that's rather good. It's nearly a pity to stop you.
     nib: I had a mother. I'm almost sure.
     * Nib has never said "I" before. He has taken out a tiny knife, no longer than a fishbone. He is holding it wrong. He has only ever used it on locks.

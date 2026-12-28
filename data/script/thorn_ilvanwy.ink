@@ -306,7 +306,7 @@ script:
     ilv_miri: I copied Tansy's drawing onto my arm in ink. The vines, and the frog too. My father says it will wash off. I told him that I will just draw it again.
     end
   if q.msw_drawing == 10
-    * The Sylvar girl takes the drawing and looks at it for a long time. It shows a tall girl and a short one among the vines.
+    * The Sylvar girl takes the drawing and turns it to the light. It shows a tall girl and a short one among the vines.
     ilv_miri: This is me. I know my own arm. And this short one is holding my hand. I am smiling. Who is she?
     choice
       "Her name's Tansy. You hunted frogs together every market day last summer."

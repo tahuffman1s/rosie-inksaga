@@ -217,7 +217,7 @@ script:
   if has thw_jar_ferry
     if q.msw_ferry < 20
       quest msw_ferry 20
-    * Nell Sedge looks at the jar in your hands for a long time. Then she reads the label and puts her hand to her mouth.
+    * Nell Sedge looks at the jar in your hands. Then she reads the label and puts her hand to her mouth.
     msw_nell: "The day of the ferry." Yes. That would be it.
     msw_nell: Our Wat was on the ferry that day. He was eleven. The spring flood turned it over. Hob got four people out and went back for a fifth, but it wasn't Wat. He didn't know. He's never forgiven himself.
     msw_nell: And now he doesn't remember. He whistles. Last week he asked me why we keep a child's boots by the door.
@@ -540,7 +540,7 @@ script:
     if msw_debt_sold
       msw_marsh: Bryn Alder brought me a basket of eggs this morning. He was bright red and wouldn't say why. Poor man. He's never been the same since Jenny died. I wish I could do something for him.
     else
-      msw_marsh: He owes me a hundred and fifty now, and he'll pay it at a crown a week. And on Sundays he comes to dinner. I'm glad to have my friend back.
+      msw_marsh: He owes me a hundred and fifty now, and he'll pay it at a crown a week. And on Sundays he comes to dinner. He eats like a horse.
     end
   if has thw_jar_debt
     if q.msw_debt == 0

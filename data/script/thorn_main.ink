@@ -71,7 +71,7 @@ script:
     * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
     "A voice in the leaves": The Thornwald is closed. Go home, humans.
     * You look for the archer, but you see only trees.
-    * (You cannot take the Greenway yet. You need a letter or a pass that the Sylvar will accept.)
+    * You need a letter or a pass that the Sylvar will accept.
     end
   * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
   "A voice in the leaves": That is the border. Stay on your side of it.

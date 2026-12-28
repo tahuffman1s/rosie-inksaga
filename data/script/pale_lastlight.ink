@@ -441,7 +441,7 @@ script:
       lst_rosalind: Vesper says you've read your own page. She wouldn't tell me what was on it. She said it was yours.
       lst_rosalind: She's right, so I won't ask. But if it makes you want to walk up that mountain alone, don't. That is an order.
     else
-      lst_rosalind: So Sallow is finished? Good. He stood by my father's sickbed and pretended to help. I know a queen should be merciful, but I'm glad he's gone.
+      lst_rosalind: So Sallow is finished? Good. He stood by my father's sickbed and pretended to help. He asked me if I was sleeping.
   elif q.mq09 < 90
     lst_rosalind: Next is the glacier, and the thing that lives in it. After that the way to the mountain is open, and we have to march. I've been afraid of that for a month.
   elif q.mq09 < 100
@@ -780,7 +780,7 @@ script:
   "The letter": Tell them we were here. That is all. You need not be sad. Only tell them, and do not forget the plum cheese.
   set lst_letter_read
   if party mari
-    mari: We did that too, at the end, in Asterane. We wrote small letters and gave them to anyone who was leaving. I am glad one of these arrived.
+    mari: We did that too, at the end, in Asterane. We wrote small letters and gave them to anyone who was leaving. I never heard that one arrived.
   * There is a woman from Farrowdean in this town. She is usually near the Dvarrin fires.
 
 [npc lst_tolley]
@@ -870,7 +870,7 @@ script:
       lst_henna: Go to the second league of the White Road. Look for a coil of white braid in a waystone. Mind your fingers, it's sharp.
   elif lst_lamp_bright
     lst_henna: Eighty yards now. I've measured it. Pip can go as far as the old kennel, and his mother can still see him.
-    lst_henna: I still look for Josse at dusk. Then I remember he's gone where you said, with the lamps, and that man Vane looks after them. I'm glad.
+    lst_henna: I still look for Josse at dusk. Then I remember he's gone where you said, with the lamps, and that man Vane looks after them. I hope he wipes his feet.
   else
     lst_henna: Still forty yards. And Josse is still there every night, warming his hands. I know he isn't really my husband any more. I like to sit with him anyway.
 
@@ -976,7 +976,7 @@ script:
         quest lst_mask 20
       "You're a Redactor. The captain should know."
         lst_edda: Yes. I understand. I'd have said the same about you, a month ago.
-        * Captain Brask comes with two of the watch. She looks at the girl for a long time, and then at the mask. She has her taken to the gatehouse with a blanket round her.
+        * Captain Brask comes with two of the watch. She looks at the girl, and then at the mask. She has her taken to the gatehouse with a blanket round her.
         lst_capt: Nobody's going to hurt her. We're not Redactors. But she stays locked up.
         set lst_edda_gone
         gold 600

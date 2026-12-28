@@ -197,13 +197,13 @@ script:
   pdw_tad_b: "Forty houses on the lily, / every one of them was silly! / One had a door that would not shut, / one had a goat, one had a... but-"
   pdw_tad_b: Then you clap, and then there is a bell. DONG. Minnow likes the bell best.
   if party nib
-    * Nib stands very still. A small frog is singing the song about his village. She has two things wrong, but she sings it with all her heart.
+    * Nib stands very still. A small frog is singing the song about his village. She has two things wrong, and she sings it very loudly.
     nib: ...It's "one had a goose". Not a goat. Goose, then "loose", then you clap.
     pdw_tad_b: Goose! That is BETTER! Does the funny frog know more?
     nib: Thirty-nine verses more. Sit down. Nib is going to teach you the one about the house with the bell. And you must teach it to everybody you ever meet. That is an order, from a friend of the Mayor.
     if !pdw_song_taught
       set pdw_song_taught
-      * It takes a while, and nobody hurries him. By the end three tadpoles and a schoolmistress know all the houses of the Lower Lilies by name. They think it is only a silly song. That is what he wants.
+      * It takes a while, and nobody hurries him. By the end three tadpoles and a schoolmistress know all the houses of the Lower Lilies by name. They think it is only a silly song.
       xp 300
 
 [npc pdw_tad_c]

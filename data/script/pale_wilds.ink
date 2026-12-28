@@ -133,7 +133,7 @@ script:
 
 [script pal_fs_clause]
 script:
-  * This is the second cavern. The ice is clear here, and there are whole words in it. You do not know the alphabet, but somehow you can read them.
+  * This is the second cavern. The ice is clear here, and there are whole words in it. You do not know the alphabet, but you can read them.
   "The ice": IT WAS NOT THAT WE
   "The ice": IF THERE HAD BEEN ANOTHER
   "The ice": WE ONLY WANTED IT TO BE
@@ -190,7 +190,7 @@ script:
   if party nib
     nib: Reeds. Just reeds. No houses, no bell, and no frog. Nobody to sing the song. Nib does not like this picture. Nib would like a different picture.
   if party mari
-    mari: My mother, with the Crown in her hands, and no daughter to give it to. So she uses it herself, and Asterane goes on for ever and never changes. ... I see. That is what I stopped.
+    mari: My mother, with the Crown in her hands, and no daughter to give it to. So she uses it herself, and Asterane goes on for ever and never changes. ... She looks well.
   if party isolde
     isolde: I've seen this already. I chose it. You can't scare me with that.
   * Then it is your turn. You look into the eye.

@@ -250,7 +250,7 @@ script:
   elif q.tmr_overdue == 100 and library_burned
     tmr_scholar: I read it to the copyists, all of it, the week before the fire. They made three copies. One of those was out on loan when the Library burned, so it is safe.
   elif q.tmr_overdue == 100
-    tmr_scholar: I read it to them. It took four afternoons. They laughed at the joke on page ninety. A whole room of them! I have never been so happy.
+    tmr_scholar: I read it to them. It took four afternoons. They laughed at the joke on page ninety. A whole room of them! They made me read it twice.
   else
     tmr_scholar: Is it safe? Keep it dry. I know there is no rain here. Keep it dry anyway.
 
@@ -362,7 +362,7 @@ script:
         xp 350
         rep calligarchy 3
         quest tmr_wells 100
-        * Nobody leaves. They have known for months that something was wrong, and they are glad to be told what it is.
+        * Nobody leaves. Somebody goes to fetch spades.
       "Keep your secret. But ask the Serrak where the water went." if tmr_serrak_met
         tmr_halima: Ask the... The Dominion does not ask. It sends surveyors. (A long breath.) And they have found nothing in three years, while he sat by the pool and knew. Very well. Quietly. Tonight.
         tmr_halima: I shall give Idris his water and say the well is "cleared". If the Serrak finds water, I can write that the level has risen, and it will be true. You are asking me to lie for one more week. I can do that.

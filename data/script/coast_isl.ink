@@ -375,7 +375,7 @@ face = face.folk.elder_f.1
 script:
   if isl_debt_paid
     isl_aunt_sixes: She's paid. I felt it. I was asleep, and my dice jumped off the shelf and came up two ones. That's the first honest throw I've had from that pair in twenty years.
-    isl_aunt_sixes: Nix never wanted the bell itself, dearie. He wanted her to give it up of her own free will. She's been holding on tight since she was nineteen. She'll be a better Admiral now.
+    isl_aunt_sixes: Nix never wanted the bell itself, dearie. He wanted her to give it up of her own free will. She's been holding on tight since she was nineteen.
   elif q.isl_q_debt >= 10
     isl_aunt_sixes: The Daughter went down off the Maw. The currents carry wrecks from there north, into the caves under Merrowdeep. Ask the Merrow. Ask the old one who throws shells, by the west pools. Then take whatever you find to the Admiral.
   else
@@ -665,7 +665,7 @@ script:
   isl_castaway: I listened for a year before I wrote a line. Then another year. One morning I picked up the pen and did not want it any more. I have not written a word since. I have forgotten how to read, too.
   choice
     "Do you regret it?"
-      isl_castaway: No. I burned the notebooks to keep warm, the third winter. They were still empty. I sing with the Merrow now, a little flat. When I die, they will leave a rest in the song for me. I am happy with that.
+      isl_castaway: No. I burned the notebooks to keep warm, the third winter. They were still empty. I sing with the Merrow now, a little flat. When I die, they will leave a rest in the song for me.
     "The Athenaeum thinks you drowned."
       isl_castaway: Good. Tell them nothing. If you tell them, they will send someone else with notebooks.
     "People are being erased up there. Does that happen here?"

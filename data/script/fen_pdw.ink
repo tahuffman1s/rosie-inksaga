@@ -342,7 +342,7 @@ script:
           * Nib says nothing until they are away from the bank.
           nib: Twenty-nine lights will come to the pier tonight, and there will be no supper for them. You meant well. But Nib would rather know the truth.
         if party elowen
-          elowen: You gave him an ending, and it was not the true one. I hope he never finds out, {wren}. My people were told kind lies too. It did us great harm.
+          elowen: You gave him an ending, and it was not the true one. I hope he never finds out, {wren}. My people were told kind lies too.
     "Not yet. I need a moment."
       pdw_glub: Take your time. Glub has waited nine years.
 
@@ -780,7 +780,7 @@ script:
     if party elowen
       elowen: This is not the ghost of someone who died. This is someone who has been erased, and part of them is still here.
     if party corwin
-      corwin: Same as Greywatch. But these ones are smaller. That makes it worse.
+      corwin: Same as Greywatch. But these ones are smaller.
 
 [npc pdw_moth]
 name = Mothwing Quill
@@ -816,7 +816,7 @@ script:
     set pdw_rub_heron_done
     xp 150
   if party elowen
-    elowen: So one of them, at least, saw that something was wrong. She must have been lonely.
+    elowen: So one of them, at least, saw that something was wrong.
 
 [script pdw_heron_nest]
 script:

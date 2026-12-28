@@ -44,7 +44,7 @@ script:
   if won
     set gld_giant_done
     fx shake
-    * The giant sits down, and the stones of the cairn settle around it again. It looks at you for a long time. You are still standing.
+    * The giant sits down, and the stones of the cairn settle around it again. It looks at you. You are still standing.
     "The First Giant": HM. YOU ARE SMALL, BUT YOU ARE STRONG. THE GODS LEARNED SOMETHING AFTER ME. I AM GLAD TO KNOW IT.
     "The First Giant": I WILL SLEEP NOW. NOBODY ORDERED ME TO. I WANT TO. TAKE THE THINGS THE DVARRIN LEFT HERE. TAKE THIS STONE TOO. IT IS A PIECE OF ME.
     give gld_giants_knuckle

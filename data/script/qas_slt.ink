@@ -178,7 +178,7 @@ script:
       "Did you never wonder who they were?"
         slt_overseer: Why would I? They were just names on a list. ...I hear how that sounds.
   elif slt_paid_families
-    slt_overseer: I went down to the left gallery myself, before they walled it. I stood at the white patch with a lamp. I wanted to see where those men had gone. There was nothing there at all. I have never been so frightened.
+    slt_overseer: I went down to the left gallery myself, before they walled it. I stood at the white patch with a lamp. I wanted to see where those men had gone. There was nothing there at all. I ran. I left the lamp.
   elif q.slt_strike == 100
     * The Overseer's desk is bare. A paper seal of the Calligarch's Audit is pasted across the drawers.
   elif q.slt_strike >= 10
@@ -247,7 +247,7 @@ script:
       "Nothing. Wrong table."
         slt_auditor: As you like. I am here until the ninth, if you change your mind.
   elif q.slt_strike == 100 and slt_paid_families
-    slt_auditor: I hear the Overseer has paid out eleven purses. So I have nobody to arrest. I don't mind. The families have their money, and that is better.
+    slt_auditor: I hear the Overseer has paid out eleven purses. So I have nobody to arrest. I don't mind. The families have their money.
   else
     slt_auditor: Salt. I am here to buy salt. I am choosing which salt. Don't let me keep you.
 

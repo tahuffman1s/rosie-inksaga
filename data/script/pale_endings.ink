@@ -204,7 +204,7 @@ script:
   col_editor: It is very good. I can find nothing wrong with it.
   col_editor: And it is so quiet.
   * Then he is gone too. In this world nobody was ever erased, so nobody was ever locked up under the page.
-  * You come to the last line. It is your own. You look for a place in the world to put the lamplighter. You hold the pen over the page for a long time.
+  * You come to the last line. It is your own. You look for a place in the world to put the lamplighter. A drop of ink gathers on the pen.
   * There is no place. Nobody was lost, so Vael never tried to write a child. Nobody left a baby in the oil cupboard. This world has no reason to have you in it.
   * And you cannot write yourself in, because you have no True Name to write.
   * You lift the pen.

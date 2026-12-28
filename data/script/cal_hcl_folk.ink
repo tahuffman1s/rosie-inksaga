@@ -334,7 +334,7 @@ script:
           hcl_librarian: That book is two years overdue.
           hcl_librarian: ...Is she doing well?
           hcl_librarian: Then she can keep it for now. I shall write it down as a long loan. If anyone complains, they can talk to me.
-          hcl_librarian: You did the right thing. That is what books are for. Here, take this. I used it when I was a student.
+          hcl_librarian: Here, take this. I used it when I was a student.
           gold 120
           give clear_lens
           rep lamplit 4
@@ -653,7 +653,7 @@ script:
       "Then pay me for lighting it, Warden. It's in the charter."
         hcl_holt: Four lamps at thirty gold each. There. You're right, that's the rule.
         gold 120
-        hcl_holt: ...Thank you. I've been ashamed of that street for a year. I'm glad you did it.
+        hcl_holt: ...Thank you. I've been walking round by the canal for a year, so as not to see it.
         rep lamplit 1
         set hcl_darkrow_end 1
         quest hcl_darkrow 100
@@ -683,7 +683,6 @@ script:
   choice
     "Write his name in."
       * You take the Hall's pen and write OSRIC VANE in the last gap. The ink dries black and stays there.
-      * It will not bring him back. But the next clerk who opens this page will read his name.
       if !hcl_ledger_done
         set hcl_ledger_done
         xp 60
@@ -837,7 +836,7 @@ script:
     hcl_ansel: Welcome. You have lost someone, I think. I am sorry.
     choice
       "Please say a name for me. Osric Vane."
-        hcl_ansel: Osric Vane. Osric Vane. Osric Vane. There. I did not know him, but now I know his name. That will help.
+        hcl_ansel: Osric Vane. Osric Vane. Osric Vane. There. I did not know him, but now I know his name.
         heal
       "Do the gods hear?"
         hcl_ansel: Not often. Sometimes I think they are ashamed of something. Please do not tell anyone I said that.
@@ -976,7 +975,7 @@ script:
   if hcl_bk_best == 2
     hcl_tamsin_ma: She's reading about bookwyrms now, with her finger under the words. Her father couldn't even read his own name. Whatever you told them at the big library, thank you.
   elif hcl_bk_best == 1
-    hcl_tamsin_ma: I know the book was theirs. She practises her letters in the ashes now, with a stick. We'll manage. We always do.
+    hcl_tamsin_ma: I know the book was theirs. She practises her letters in the ashes now, with a stick. Mind, you're standing on the Q.
   elif q.hcl_overdue == 10
     hcl_tamsin_ma: The library book. I knew they'd send someone. My husband borrowed it for Posy before he went to work on the barges. He never came back. I couldn't bear to return it.
     hcl_tamsin_ma: It's Posy's book, so ask her. She can decide.
@@ -1022,7 +1021,7 @@ sprite = char.elder_f
 face = face.folk.elder_f.1
 script:
   if party corwin and !hcl_kerr_met
-    * The old woman looks up from her mending. She looks at Corwin for a long time.
+    * The old woman looks up from her mending. She puts the needle down and looks at Corwin.
     hcl_goody_kerr: I know you, ser, don't I? You sat at that table once. You ate a lot of my pastry.
     corwin: Mistress Kerr. I... yes. I came with... I was a friend of your...
     hcl_goody_kerr: Your what, ser?
@@ -1125,7 +1124,7 @@ script:
         hcl_jory: Ink, I think. Spilt magic ink. It turns into nasty things if it's left in the dark. It doesn't like a lit lamp, though.
         quest hcl_darkrow 10
       "It's not my round."
-        hcl_jory: No. It's nobody's. That's the trouble.
+        hcl_jory: No. It's nobody's.
 
 [script hcl_dark1]
 script:

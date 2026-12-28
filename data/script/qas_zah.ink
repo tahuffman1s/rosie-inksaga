@@ -57,7 +57,7 @@ script:
     zah_bookmaker: Thank you. Khalid's record stands, and nobody was hurt. If you want to earn more like that, you know my stall.
   elif q.zah_arena == 100
     zah_bookmaker: Forty years! Do you know how much money an unbeaten champion makes for me? And you've gone and beaten him.
-    zah_bookmaker: ...He bought me a drink afterwards. I'd never seen him sit down before. He looked happy.
+    zah_bookmaker: ...He bought me a drink afterwards. I'd never seen him sit down before.
   elif q.zah_arena == 20
     if !zah_bribe_offered
       set zah_bribe_offered
@@ -322,7 +322,7 @@ script:
       "Sit with her a while."
         * You sit down. After a while she puts one paw on your knee. On the shelf next to you, half a title slowly comes back.
     if party elowen
-      elowen: She is looking after them. If someone looks at a thing every day, it is harder to forget.
+      elowen: She is looking after them. Do not move her.
     if party saffi
       saffi: It's not the cat. Is it the cat? It can't be the cat. ...I think it's because she LOOKS at them. The white takes things that nobody looks at!
     if q.zah_cat == 10
@@ -419,7 +419,7 @@ script:
         quest zah_requisition 20
       "If the Library burns, whose fault will it be?"
         zah_clerk_req: ...That is not in the rules.
-        zah_clerk_req: (He looks at the form for a long time. Then he looks at the empty window beside him.) No. But you are right.
+        zah_clerk_req: (He looks at the form. Then he looks at the empty window beside him.) No. But you are right.
         * He seals it. Then he seals it again in the space for Window Three.
         zah_clerk_req: I didn't see anything. I'm good at that.
         rep calligarchy 2
@@ -753,7 +753,7 @@ script:
         zah_khalid: That was close. No, it wasn't. I'm being kind. But you didn't hold back, and I thank you for that. Try again when you can. I'll be here.
     "(Take the bookmaker's gold: slip in the third exchange.)" if zah_bribe_offered
       * You fight two good exchanges. In the third you slip on the sand, just as you were told to. Khalid taps your shoulder with his sword. The crowd roars, and the clerk writes it down.
-      * Khalid does not raise his arms. He stands looking down at you. He looks sad.
+      * Khalid does not raise his arms. He stands looking down at you.
       zah_khalid: (quietly) How much did they pay you? No, don't tell me. I hope it was a lot.
       zah_khalid: Forty-one years, then. Get up. Bow to them. They've paid.
       gold 500
@@ -835,7 +835,7 @@ sprite = char.qasrethi_f
 face = face.folk.qasrethi_f.4
 script:
   if q.mq04 >= 80
-    zah_mourner: He still doesn't know her name. But yesterday he stood by her little bed for a long time, with his hand on the rail. I didn't say anything. I don't know if he's getting better. But he stood there.
+    zah_mourner: He still doesn't know her name. But yesterday he stood by her little bed with his hand on the rail, till the soup was cold. I didn't say anything. I don't know if he's getting better. But he stood there.
   else
     zah_mourner: That's my husband on the west bench. Our little girl died of a fever this winter. He couldn't sleep, so I asked the physician to help him. I ASKED.
     zah_mourner: Now I've lost them both, and one of them sits there smiling at me. Don't let that priest near anyone you love.
@@ -857,7 +857,7 @@ script:
       "What does that mean?"
         zah_shirin: It means I can't tell you your future. Nobody can. I would be frightened. You don't look frightened.
       "I get that a lot."
-        zah_shirin: Do you? And you just sit there! Child, everyone else in this bazaar has a life that is already written. You are the only one who can choose.
+        zah_shirin: Do you? And you just sit there! Child, everyone else in this bazaar has a life that is already written. In your place I would go and buy a hat.
       "Keep it to yourself."
         zah_shirin: Who would I tell? They would take away my licence.
     zah_shirin: You don't have to pay. I didn't read anything. Take this, and please don't come back. You make my cards go quiet.
@@ -965,7 +965,7 @@ script:
         * "Ten thousand scrolls, and one I could not read: the way she turned a page. Let scholars heed. Laila, who shelved the stars in Stack Nineteen, was all the Library I have ever seen."
         zah_poet: ...Laila.
         zah_poet: I don't know anyone called Laila. (He puts his hand on his chest.) But there are two cups on my table. I put out two cups every morning, and I never asked myself why.
-        zah_poet: I don't remember her. I'm crying, and I don't know who for. It hurts so much. But I'm glad you told me.
+        zah_poet: I don't remember her. I'm crying, and I don't know who for. Read it again, please. Slowly.
         zah_poet: Seven verses. I'll say them all here at this fountain every evening, with the fourth one. Somebody should know her name, even if I don't.
         if party elowen
           elowen: That was well done. It hurt him, but he had a right to know. If I ever forget someone, please tell me too.

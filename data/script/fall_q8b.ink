@@ -24,7 +24,7 @@ script:
     vrs_ysolwe: I was your teacher. Ysolwe Rowanshade, Thornwarden. I was erased the winter the skin-script began to fade. That is why you forgot me.
     elowen: There is a year I cannot remember. I have my first bow, and then I have my warden's oath, and nothing between. I thought it was my own fault.
     vrs_ysolwe: It was stolen from you. Now, stand so. Elbow DOWN. There.
-    * Elowen holds her arm exactly as she is told. She stands like that for a long time.
+    * Elowen holds her arm exactly as she is told. She is still standing like that when you leave.
     xp 400
   else
     vrs_ysolwe: I sit with the oak. It was erased in a moment, in front of a whole village. It was a great shock for a tree.
@@ -281,7 +281,7 @@ script:
   elif q.vrs_roll_q == 10
     vrs_sabel: There's a soldier at the Well-foot. The child and the quiet man are in the Long House. Don't push them.
   else
-    vrs_sabel: Six hundred and fifteen. I've started a second book. I'm glad they're safe with us, but I wish there weren't so many.
+    vrs_sabel: Six hundred and fifteen. I've started a second book. I had to rule it myself.
 
 [quest vrs_roll_q]
 name = The Roll of Lamptown
@@ -321,7 +321,7 @@ script:
         "Small girl": ... Dot.
         * She puts a big black dot at the end of the picture. Perhaps Dot is her name.
       "The clerk would like to know what to call you. You don't have to say."
-        * She thinks about this for a long time. Then she takes your hand, turns it over, and makes a small black mark on your palm with the burnt stick.
+        * She thinks about this. Then she takes your hand, turns it over, and makes a small black mark on your palm with the burnt stick.
         * It is a dot. She points to it, and then to herself.
     set vrs_roll_2
   else

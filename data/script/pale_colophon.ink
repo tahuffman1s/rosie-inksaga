@@ -461,7 +461,7 @@ script:
       col_vael: I know. I have tried for nine years to erase you, and I did not even know who you were.
     "(Hold out the ribbon.)" if has col_ribbon
       * You hold out the ribbon. It was blue once. It is tied round a pebble in a scholar's knot.
-      * He looks at it for a long time. His hand comes down, with the pen still in it.
+      * He does not take it. His hand comes down, with the pen still in it.
       col_vael: I left that at the cairn. I had forgotten.
       col_vael: She tied it herself that morning. It was crooked, so I tied it again. She was furious. I still remember that. I wrote it on my arm.
       set col_ribbon_shown
@@ -522,7 +522,7 @@ script:
   * Something comes up through the page, from the other side, like ink through thin paper. It is very tall and wears a robe. Its face is a blank circle. It rises into the Crown.
   if met_oblivar
     "Oblivar": Little blank. We spoke in the Margin. I told you he would write a kind world, and that it would cry too, and that I would be so tired.
-    "Oblivar": I was wrong about one thing. You stopped him before he could write it. So I shall not have to read it. I am glad of that.
+    "Oblivar": I was wrong about one thing. You stopped him before he could write it. So I shall not have to read it.
   else
     "The Editor": You do not know me. I am the sixth god, the one who would not sign. I read every world the others wrote. I am the only one who did.
     "The Editor": He heard my voice under the archive floor. He thought it was his own.

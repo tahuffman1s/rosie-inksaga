@@ -836,7 +836,7 @@ script:
       * The oldest has one mark left on it. It is an inky thumbprint, where a wayfarer pressed the corner flat.
       quest gld_l09 20
   elif q.gld_l09 == 20
-    * Annic lays the blank notices out on the table and looks at them for a long time.
+    * Annic lays the blank notices out on the table, one beside another, and straightens the corners.
     gld_annic: Twelve jobs. Nobody will ever know what they were. A lost goat, maybe, or a wolf. And somebody took each one, and went.
     gld_annic: I'm pinning them up. All twelve, under mine. If anyone asks, they're bounties that are still open.
     choice
@@ -876,7 +876,7 @@ script:
     gld_garrick: I tried to count the fires on the south road last night. There were too many to count! I haven't felt this good in years.
   else
     gld_garrick: I'm one of the four who are left. Don't learn the other names yet. I don't mean to be unkind. Annic learned nineteen.
-    gld_garrick: You want to know what it's like out in the white? I can't tell you. There's nothing there to tell about. That's what's so bad.
+    gld_garrick: You want to know what it's like out in the white? I can't tell you. There's nothing there to tell about.
 
 [npc gld_wynn]
 name = Wynn

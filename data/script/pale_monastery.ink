@@ -264,7 +264,7 @@ script:
   if party mari
     mari: I know what it is about. I was there. They are sorry for Asterane.
     * She puts her hand flat on the third block. The frost under it clears for a moment.
-    mari: I have waited two thousand years to hear that. I am glad they started.
+    mari: I have waited two thousand years to hear that. ... Their handwriting was always poor.
   asm_gloss: What do I DO with this? I could publish it. It is the greatest discovery there has ever been. Or I could give it to the Abbot, to be read aloud at evening prayers, once, and never written down.
   choice
     "Publish it. People should know the gods tried."

@@ -122,7 +122,7 @@ script:
   * Corwin stands very still.
   cmp_corwin: That was Vael. He threatened the twelve, so she gave him her word to serve him. Then she struck out her own name. That way nobody could ever trace them through her. She did it to keep them safe.
   cmp_corwin: Mistress. I was in command at Greywatch that night. I gave the order to fall back. I'm the one who left you there.
-  * The old woman looks at him for a long time. A pot boils over behind her, and she lets it.
+  * A pot boils over behind the old woman, and she lets it.
   cmp_wenna: Are you. Well. I used to think about what I'd say to that man if he ever came. ... I think you've said worse to yourself already.
   cmp_wenna: Sit down, you big rusty thing. You had four hundred men to bring home. She had twelve of us. All of them needed somebody. Have some soup. It's salted.
   cmp_wenna: And take this. It's the strap from her shield. It snapped when she put me down, and I've kept it in the flour bin for nine years. I didn't know whose it was. Now I do.

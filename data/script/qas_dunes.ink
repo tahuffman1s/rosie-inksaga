@@ -131,7 +131,7 @@ script:
   elif q.qas_wind == 20
     qas_izzra: You have read it. I hear it in your step. Tell me.
     * You tell her. One night the lights went out over the northern cities, one tower at a time. Five walked on the sky. There was a sixth, and his hand was empty.
-    qas_izzra: (She says nothing for a long time.)
+    qas_izzra: (She rubs a pinch of sand between her fingers until it is gone.)
     qas_izzra: So. That is what it says. I thought it would be a flood, or a wedding. It is the oldest thing we have. We watched a whole people be erased. We were so afraid that we wrote it where only the old were allowed to read it.
     choice
       "Who were the five? Who was the sixth?"
@@ -219,4 +219,4 @@ script:
     set qas_tomb2_seen
     xp 200
     if party saffi
-      saffi: He knew what he had done wrong. He wrote it down, and then he hid it down here where nobody would see. ...That is just like my family. I hid for two years too, so I can't be angry with him.
+      saffi: He knew what he had done wrong. He wrote it down, and then he hid it down here where nobody would see. ...That is just like my family.

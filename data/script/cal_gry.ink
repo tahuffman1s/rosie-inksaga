@@ -139,7 +139,7 @@ script:
       gry_isolde: To protect people. I will not say more. Go back to your fences, Corwin. Please.
     else
       gry_isolde: So this is the one they could not erase. You are shorter than I expected.
-      gry_isolde: You have no knight with you. I knew one who would have come up those stairs, once. I am glad he stayed at home.
+      gry_isolde: You have no knight with you. I knew one who would have come up those stairs, once.
     gry_dele: Oh, don't STOP, Dame Isolde! I was enjoying that. More, more!
     gry_isolde: Dele. The garrison is done. We are finished here. Do not play with them.
     gry_dele: "Do not play." She always says that. Off you go, then! Give the Lord Redactor my love, and tell him I found his gap for him.
