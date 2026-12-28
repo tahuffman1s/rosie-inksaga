@@ -29,10 +29,13 @@ pub mod folk;
 mod intro;
 mod jobs;
 pub mod lock;
+mod made;
 pub mod pocket;
 mod paper;
 #[cfg(test)]
 mod tests_jobs;
+#[cfg(test)]
+mod tests_perf;
 pub mod sky;
 mod map;
 mod menu;
@@ -44,11 +47,12 @@ use crate::script::{Block, Stmt, Vars, Vm};
 use crate::state::{moon_phase, Save};
 use crate::world::{self, Ent, Map, PAGE_H, PAGE_W};
 use rosie_app::rosie_platform::Rect;
-use diorama::{Cam, Cell, Diorama, Prop, Run, Shape, Stands, Trim};
+use diorama::{Cam, Cell, Land, Prop, Run, Shape, Stands, Trim};
 use turn::Way;
 use stage::{Act, Actor, On, Stage};
 use rosie_app::rosie_ui::canvas::Canvas;
-use rosie_app::rosie_ui::text::{Align, Text};
+use crate::letters::Text;
+use rosie_app::rosie_ui::text::Align;
 use std::collections::VecDeque;
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -172,7 +176,12 @@ pub struct Game {
     /// the map by its number. Where from, since when, and how long it takes.
     slides: std::collections::HashMap<Option<usize>, ((i32, i32), u64, u64)>,
     strolled: u64,
-    cuts: std::collections::HashMap<(usize, usize), (Rc<Sprite>, Rc<Sprite>, Rc<Sprite>)>,
+    /// Sprites made of others.
+    pub(crate) made: std::cell::RefCell<made::Made>,
+    /// The worlds as they were made, without what a tale has changed in them.
+    worlds: std::collections::HashMap<String, Map>,
+    /// What stands on the page that is shown, and which page and hour that is.
+    land: (String, Land),
     /// Thousandths of a second of the game's time that are not a second yet.
     part: u64,
     /// When this place was entered, and when the gold was last another sum.
@@ -517,7 +526,9 @@ impl Game {
             asleep: false,
             slides: std::collections::HashMap::new(),
             strolled: 0,
-            cuts: Default::default(),
+            made: Default::default(),
+            worlds: Default::default(),
+            land: Default::default(),
             part: 0,
             arrived: 0,
             purse: (-1, 0),
@@ -745,7 +756,9 @@ impl Game {
     // ------------------------------------------------------------ maps
 
     fn load_map(&mut self, id: &str) -> bool {
-        let Some(mut m) = world::build(&self.db, id) else { return false };
+        // (A world takes long to make, and one goes back to it from every town.)
+        let made = if self.db.worlds.contains_key(id) { if self.worlds.contains_key(id) { self.worlds.get(id).cloned() } else { world::build(&self.db, id).inspect(|m| drop(self.worlds.insert(id.to_string(), m.clone()))) } } else { world::build(&self.db, id) };
+        let Some(mut m) = made else { return false };
         for (map, x, y, ch) in &self.save.tiles {
             if map == id {
                 m.set(*x, *y, *ch);
@@ -849,6 +862,10 @@ impl Game {
                     _ => false,
                 }
         })
+    }
+    /// All places where such a thing stands.
+    fn solids(&self) -> std::collections::HashSet<(i32, i32)> {
+        self.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_)) && self.ent_live(e)).map(|e| (e.x, e.y)).collect()
     }
     fn can_walk(&self, x: i32, y: i32) -> bool {
         let ch = self.map.tile(x, y);
@@ -1470,6 +1487,15 @@ impl Game {
 
     fn walk_to(&mut self, tx: i32, ty: i32) {
         let me = (self.save.x, self.save.y);
+        // Who and what stands in the way, asked once and not for every tile that is tried.
+        let solid = self.solids();
+        let sail = self.map.kind == "world" && self.save.var("has_ship") != 0;
+        let can_walk = |x: i32, y: i32| {
+            let ch = self.map.tile(x, y);
+            self.map.inside(x, y) && (crate::db::walkable(ch) || (sail && ch == '~')) && !solid.contains(&(x, y))
+        };
+        let block = |x: i32, y: i32| !can_walk(x, y);
+        let mut ways = world::Ways::new(&self.map, me, &block);
         self.goal = None;
         self.onward = None;
         let target_solid = self.solid_ent(tx, ty) || self.ent_at(tx, ty).is_some_and(|e| matches!(e.kind, EntKind::Rub { .. }) && self.save.var(&self.flag_of(e, 'r')) != 0);
@@ -1490,8 +1516,8 @@ impl Game {
                     best = Some((n, 0));
                     break;
                 }
-                if self.can_walk(n.0, n.1) {
-                    if let Some(p) = world::path(&self.map, me, n, &|x, y| !self.can_walk(x, y), 4000) {
+                if can_walk(n.0, n.1) {
+                    if let Some(p) = ways.to(n, 4000) {
                         if best.is_none_or(|(_, l)| p.len() < l) {
                             best = Some((n, p.len()));
                         }
@@ -1515,7 +1541,7 @@ impl Game {
             }
             return;
         }
-        let dest = if self.can_walk(dest.0, dest.1) {
+        let dest = if can_walk(dest.0, dest.1) {
             dest
         } else {
             // Tapped a lamp, a well, a wall: walk up to it. Of the tiles beside it the
@@ -1523,10 +1549,10 @@ impl Game {
             let mut best: Option<((i32, i32), usize)> = None;
             for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
                 let n = (dest.0 + dx, dest.1 + dy);
-                if !self.can_walk(n.0, n.1) {
+                if !can_walk(n.0, n.1) {
                     continue;
                 }
-                let len = if n == me { Some(0) } else { world::path(&self.map, me, n, &|x, y| !self.can_walk(x, y), 4000).map(|p| p.len()) };
+                let len = if n == me { Some(0) } else { ways.to(n, 4000).map(|p| p.len()) };
                 let Some(mut len) = len else { continue };
                 if self.map.ents.iter().any(|e| (e.x, e.y) == n && matches!(e.kind, EntKind::Trigger { .. }) && self.ent_live(e)) {
                     len /= 4;
@@ -1545,7 +1571,7 @@ impl Game {
                 None => return,
             }
         };
-        match world::path(&self.map, me, dest, &|x, y| !self.can_walk(x, y), 6000) {
+        match ways.to(dest, 6000) {
             Some(p) => {
                 self.path = p.into();
                 // A tap on the page's edge means: and on to the next page.
@@ -1919,7 +1945,7 @@ impl Game {
             if self.wants_ink() && self.ink_area().contains(a.0, a.1) {
                 // Straight onto the picture: nothing else of it changes.
                 self.ink.push((a, b));
-                self.draw_ink();
+                self.draw_last_ink(8);
             }
             return;
         }
@@ -2347,22 +2373,28 @@ impl Game {
     /// Have `draw` paint something within `r`, and make an actor of it. What it leaves as it
     /// was at the corners is see-through.
     pub(crate) fn act_drawn(&mut self, r: Rect, act: Act, draw: impl FnOnce(&mut Game)) {
-        let was = self.canvas.pixels.clone();
+        // (What is drawn may reach out of it a little.)
+        let all = rect(r.x - 24, r.y - 24, r.w as i32 + 48, r.h as i32 + 48).intersect(&rect(0, 0, W, H));
+        #[cfg(test)]
+        let whole = self.canvas.pixels.clone();
+        let was = gfx::part(&self.canvas, all);
         draw(self);
-        let spr = self.grab(r, Some(&was));
-        self.canvas.pixels = was;
+        let spr = self.grab(r, Some((&was, all)));
+        gfx::put_back(&mut self.canvas, &was, all);
+        #[cfg(test)]
+        assert!(whole == self.canvas.pixels, "something was drawn far outside of {r:?}");
         self.stage.cast.push(Actor::new(spr, r.x, r.y, 1, act, rect(0, 0, W, H)));
     }
 
     /// A part of the picture as a sprite.
-    fn grab(&self, r: Rect, was: Option<&[u8]>) -> Rc<Sprite> {
+    fn grab(&self, r: Rect, was: Option<(&[u8], Rect)>) -> Rc<Sprite> {
         let (w, h) = (r.w as i32, r.h as i32);
         let mut px = Vec::with_capacity((w * h) as usize);
         for y in 0..h {
             for x in 0..w {
                 let i = ((r.y + y) * W + r.x + x) as usize;
                 let corner = (x < 6 || x >= w - 6) && (y < 6 || y >= h - 6);
-                px.push(if corner && was.is_some_and(|b| b[i] == self.canvas.pixels[i]) { gfx::CLEAR } else { self.canvas.pixels[i] / 17 });
+                px.push(if corner && was.is_some_and(|(b, at)| b[((r.y + y - at.y) * at.w as i32 + r.x + x - at.x) as usize] == self.canvas.pixels[i]) { gfx::CLEAR } else { self.canvas.pixels[i] / 17 });
             }
         }
         Rc::new(Sprite { w, h, px })
@@ -2461,9 +2493,18 @@ impl Game {
     }
 
     fn draw_ink(&mut self) {
+        self.draw_last_ink(usize::MAX);
+    }
+
+    /// The last so many pieces of the stroke. (Those before them are on the picture already;
+    /// to draw all of a long one again for every bit of it leaves the finger behind.)
+    fn draw_last_ink(&mut self, n: usize) {
         let grey = if self.map.verso && self.in_field() { 255 } else { 0 };
-        for (a, b) in &self.ink {
+        let from = self.ink.len().saturating_sub(n);
+        for (a, b) in &self.ink[from..] {
             self.canvas.line(a.0 as f32, a.1 as f32, b.0 as f32, b.1 as f32, 6.0, grey);
+            let (x, y) = (a.0.min(b.0) - 6, a.1.min(b.1) - 6);
+            self.stage.damaged(rect(x, y, (a.0 - b.0).abs() + 12, (a.1 - b.1).abs() + 12));
         }
     }
 
@@ -2509,12 +2550,13 @@ impl Game {
         self.stage.press(&mut self.canvas, None);
         let rest = self.stage.cast.split_off(self.stage.in_view);
         self.stage.cast.clear();
-        if self.map.dark > 0 {
-            self.paint_view();
-            self.stage.reopen(&self.canvas, self.view());
-        } else {
-            self.cast_view();
+        if self.map.dark > 0 && self.map.w > 0 && !self.blind {
+            // Where the lamp was and where it is; all else is black, and stays so.
+            if let Some(r) = self.look() {
+                self.stage.relay(r, self.map.verso);
+            }
         }
+        self.cast_view();
         self.stage.in_view = self.stage.cast.len();
         self.stage.cast.extend(rest);
         let awake = self.awake();
@@ -2524,19 +2566,21 @@ impl Game {
 
     fn tile_sprite(&self, ch: char, x: i32, y: i32) -> Option<Rc<Sprite>> {
         let theme = if self.map.kind == "world" { "world" } else { self.map.theme.as_str() };
-        let names = self.db.themes.get(theme).and_then(|t| t.tiles.get(&ch)).or_else(|| self.db.themes.get("common").and_then(|t| t.tiles.get(&ch)))?;
-        if names.is_empty() {
+        let kinds = self.made.borrow_mut().kinds(theme, &self.sprites, ch, || {
+            let names = self.db.themes.get(theme).and_then(|t| t.tiles.get(&ch)).or_else(|| self.db.themes.get("common").and_then(|t| t.tiles.get(&ch)))?;
+            let top = |n: &str| self.sprites.get(&format!("{n}.top")).cloned();
+            Some(Rc::new(names.iter().map(|n| (self.sprites.get(n).cloned(), top(n).or_else(|| top(&names[0])))).collect()))
+        })?;
+        if kinds.is_empty() {
             return None;
         }
-        let name = &names[(hash(x, y) % names.len() as u32) as usize];
+        let (own, top) = &kinds[(hash(x, y) % kinds.len() as u32) as usize];
         // The top of a wall, where more of the same wall is below it.
         let below = self.map.tile(x, y + 1);
-        if matches!(ch, '#' | 'r' | '^') && (below == ch || (ch == '#' && matches!(below, 'v' | '+' | 'd'))) {
-            if let Some(s) = self.sprites.get(&format!("{name}.top")).or_else(|| self.sprites.get(&format!("{}.top", names[0]))) {
-                return Some(s.clone());
-            }
+        if matches!(ch, '#' | 'r' | '^') && (below == ch || (ch == '#' && matches!(below, 'v' | '+' | 'd'))) && top.is_some() {
+            return top.clone();
         }
-        self.sprites.get(name).cloned()
+        own.clone()
     }
 
     fn sprite_of(&self, name: &str) -> Option<Rc<Sprite>> {
@@ -2570,7 +2614,7 @@ impl Game {
         let (across, along) = (run(1, 0) + run(-1, 0), run(0, 1) + run(0, -1));
         match ch {
             '=' | ':' | '_' => {
-                let Some(grain) = self.tile_sprite(ch, x, y).and_then(|s| turn::grain(&s)) else { return Way::South };
+                let Some(grain) = self.tile_sprite(ch, x, y).and_then(|s| self.made.borrow_mut().grain(&s)) else { return Way::South };
                 // A floor lies as it is laid, but for a passage.
                 if across == along || (ch == '_' && across.min(along) > 1) {
                     Way::South
@@ -2607,7 +2651,7 @@ impl Game {
                     _ => Way::South,
                 }
             }
-            '.' | ',' | '"' | '*' | '%' => match self.tile_sprite(ch, x, y).and_then(|s| turn::grain(&s)) {
+            '.' | ',' | '"' | '*' | '%' => match self.tile_sprite(ch, x, y).and_then(|s| self.made.borrow_mut().grain(&s)) {
                 Some(_) => Way::South,
                 None => turn::WAYS[(hash(x * 3 + 1, y * 5) % 4) as usize],
             },
@@ -2619,10 +2663,8 @@ impl Game {
     /// The sprite of a tile, turned the way it faces.
     fn turned(&self, ch: char, x: i32, y: i32) -> Option<Rc<Sprite>> {
         let s = self.tile_sprite(ch, x, y)?;
-        Some(match self.way(ch, x, y) {
-            Way::South => s,
-            way => Rc::new(turn::turned(&s, ch, way)),
-        })
+        let way = self.way(ch, x, y);
+        Some(self.made.borrow_mut().turned(&s, ch, way))
     }
 
     /// Trees and rocks do not grow in rows: how far from its place, and how much larger.
@@ -2752,7 +2794,7 @@ impl Game {
         };
         // In the evening there is light behind the windows.
         let glow = ch == 'v' && self.evening();
-        let face = |c: char| if c == 'v' && glow { lit_window(&face(c)) } else { face(c) };
+        let face = |c: char| if c == 'v' && glow { self.made.borrow_mut().lit(&face(c)) } else { face(c) };
         let block = |h: f32, top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32| Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim: Trim { glow, ..Default::default() } });
         let flat_roofs = self.map.theme == "desert_city";
         // One row of a roof, `up` rows from its back.
@@ -2858,7 +2900,7 @@ impl Game {
                 if w || e || !(n || s) {
                     // Only the half that goes on.
                     let half = (n || s) && w != e;
-                    let part = if half { Rc::new(Sprite { w: 16, h: 16, px: spr.px.iter().enumerate().map(|(i, p)| if (i % 16 < 7 && e) || (i % 16 > 8 && w) { gfx::CLEAR } else { *p }).collect() }) } else { spr };
+                    let part = if half { self.made.borrow_mut().half(&spr, e, || Rc::new(Sprite { w: 16, h: 16, px: spr.px.iter().enumerate().map(|(i, p)| if (i % 16 < 7 && e) || (i % 16 > 8 && w) { gfx::CLEAR } else { *p }).collect() })) } else { spr.clone() };
                     c.stands = Some(Stands { spr: part, size: 1.0, at: (0.0, 0.0), up: 0.0 });
                 }
                 c
@@ -2872,7 +2914,8 @@ impl Game {
                     let moves = self.tile_act(ch, x, y).is_some() && self.on_page(x, y);
                     let size = if self.map.kind == "world" { size * if ch == '^' { 1.15 } else { 0.9 } } else { size };
                     let (off, more) = self.grown(ch, x, y);
-                    let stands = (!moves).then(|| Stands { spr: cut_out(&own(ch), &ground), size: size * more, at: off, up: 0.0 });
+                    let own = own(ch);
+                    let stands = (!moves).then(|| Stands { spr: self.made.borrow_mut().cut(&own, &ground), size: size * more, at: off, up: 0.0 });
                     Cell { stands, ..flat(ground.clone(), 0.0) }
                 }
             },
@@ -2928,16 +2971,25 @@ impl Game {
     }
 
     /// Have the diorama of where the party is: made when the page, the map or (in the
-    /// dark) the place of the lamp is another.
-    fn look(&mut self) {
+    /// dark) the place of the lamp is another. What of the view is another then?
+    fn look(&mut self) -> Option<Rect> {
         let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
         let key = format!("{} {:?} {:?} {} {} {:?}", self.map.id, self.page, lamp, self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather());
         if key == self.dio_key {
-            return;
+            return None;
         }
-        let d = Diorama::render(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, &self.sky(), |x, y| self.cell(x, y));
+        // What stands there is looked up once, and not again when only the light changes.
+        let place = format!("{} {:?} {} {} {}", self.map.id, self.page, self.save.tiles.len(), self.save.settings.folded, self.evening());
+        if place != self.land.0 || self.dio_key.is_empty() {
+            let land = Land::new(if self.save.settings.folded { TALL.h } else { VIEW.h } as i32, self.camera(), self.page.0 * PAGE_W, self.page.1 * PAGE_H, |x, y| self.cell(x, y), &mut |s, n| self.made.borrow_mut().soft(s, n));
+            self.land = (place, land);
+        }
+        // Into the room of the last one, unless somebody still looks at that.
+        let mut d = Rc::try_unwrap(std::mem::take(&mut self.stage.dio)).unwrap_or_default();
+        let changed = d.draw(&self.land.1, &self.sky());
         self.stage.dio = Rc::new(d);
         self.dio_key = key;
+        Some(changed)
     }
 
     /// A small room is seen from nearer.
@@ -2953,11 +3005,7 @@ impl Game {
     /// A thing without the ground behind it, made once: a picture made anew is another
     /// picture to the stage, which then draws it again at every step.
     fn cut(&mut self, spr: &Rc<Sprite>, ground: &Rc<Sprite>) -> Rc<Sprite> {
-        if self.cuts.len() > 300 {
-            self.cuts.clear();
-        }
-        // (The two are kept with it, so that nothing else can come to lie where they are.)
-        self.cuts.entry((Rc::as_ptr(spr) as usize, Rc::as_ptr(ground) as usize)).or_insert_with(|| (cut_out(spr, ground), spr.clone(), ground.clone())).0.clone()
+        self.made.borrow_mut().cut(spr, ground)
     }
 
     /// How a tile of this kind moves, if it does.
@@ -3195,18 +3243,15 @@ impl Game {
         draw(&mut c, &mut self.text, &self.sprites);
         let ink = |x: i32, y: i32| x >= 0 && y >= 0 && x < w && y < h && c.pixels[(y * w + x) as usize] != 136;
         let mut px = vec![gfx::CLEAR; (w * h) as usize];
-        for y in 0..h {
-            for x in 0..w {
-                let o = (y * w + x) as usize;
-                if ink(x, y) {
-                    px[o] = c.pixels[o] / 17;
-                    continue;
-                }
-                let edge = (-3..=3).any(|dy: i32| (-3..=3).any(|dx: i32| dx * dx + dy * dy <= 10 && ink(x + dx, y + dy)));
-                if edge {
-                    px[o] = 15;
-                }
+        // Three dots round every dot of ink; and the ink on that.
+        for (x, y) in (0..h).flat_map(|y| (0..w).map(move |x| (x, y))).filter(|(x, y)| ink(*x, *y)) {
+            for (dy, far) in [(-3, 1), (-2, 2), (-1, 3), (0, 3), (1, 3), (2, 2), (3, 1)].into_iter().filter(|(dy, _)| (0..h).contains(&(y + dy))) {
+                let row = (y + dy) * w;
+                px[(row + (x - far).max(0)) as usize..=(row + (x + far).min(w - 1)) as usize].fill(15);
             }
+        }
+        for (p, v) in px.iter_mut().zip(&c.pixels).filter(|(_, v)| **v != 136) {
+            *p = v / 17;
         }
         let s = Rc::new(Sprite { w, h, px });
         if self.signs.len() > 40 {
@@ -3690,6 +3735,11 @@ impl Game {
         if self.upside_down {
             out.reverse();
         }
+    }
+    /// Where something was drawn since this was asked last (whether or not it looks
+    /// different): the rest of the picture need not be looked at.
+    pub fn drawn_on(&self) -> Vec<Rect> {
+        self.stage.damage.take()
     }
     /// A touch on the panel, as a place in the picture.
     pub fn from_panel(&self, x: i32, y: i32) -> (i32, i32) {

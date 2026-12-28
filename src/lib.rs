@@ -8,6 +8,7 @@ pub mod check;
 pub mod data;
 pub mod db;
 pub mod gfx;
+pub mod letters;
 pub mod glyph;
 pub mod symbol;
 pub mod guide;

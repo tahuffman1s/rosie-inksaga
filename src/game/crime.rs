@@ -965,6 +965,7 @@ impl Game {
             self.map.set(x, y, ch);
             // (As many tiles are changed as before: the picture has to be told.)
             self.dio_key.clear();
+            self.land.0.clear();
             self.touch(Dirty::Screen);
         }
     }

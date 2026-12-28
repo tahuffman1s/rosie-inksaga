@@ -40,22 +40,24 @@ pub struct Show {
     /// The screen in dots.
     pub dots: Vec<u8>,
     presenter: Presenter,
-    /// The game's picture (greys) as last looked at, and room for the next.
+    /// The game's picture (greys) as last looked at, and whether that was upside down.
     seen: Vec<u8>,
-    next: Vec<u8>,
+    over: bool,
 }
 
 impl Default for Show {
     fn default() -> Show {
         let all = (W * H) as usize;
         let presenter = Presenter::new(tusche::Rect::new(0, 0, W as u32, H as u32), TILE, pace(false), Options { whole_after_full: true, ..Options::default() });
-        Show { dots: vec![255; all], presenter, seen: vec![255; all], next: vec![255; all] }
+        Show { dots: vec![255; all], presenter, seen: vec![255; all], over: false }
     }
 }
 
 impl Show {
     /// All of the picture in dots, which is then shown by other means (with a flash).
     pub fn whole(&mut self, game: &Game) {
+        game.drawn_on();
+        self.over = game.upside_down;
         game.frame_into(&mut self.seen);
         self.dot_all();
         self.shown();
@@ -67,15 +69,58 @@ impl Show {
         self.presenter.redrawn(&tusche::Frame { pixels: &self.dots, width: W as usize, height: H as usize });
     }
 
-    /// Take the game's picture as it is now: the tiles of it that changed are marked.
+    /// Take the game's picture as it is now: the tiles of it that changed are marked. Only
+    /// where the game has drawn is it looked at: this is asked sixty times a second.
     pub fn look(&mut self, game: &Game) {
-        game.frame_into(&mut self.next);
-        let changed = changed_tiles(&self.seen, &self.next, W as usize, screen(), TILE as i32);
-        std::mem::swap(&mut self.seen, &mut self.next);
-        for r in &changed {
-            self.presenter.mark_rect(tusche::Rect::new(r.x, r.y, r.w, r.h));
+        let mut on = game.drawn_on();
+        if self.over != game.upside_down {
+            self.over = game.upside_down;
+            on = vec![screen()];
         }
-        self.presenter.looked(changed.len());
+        let (w, all, tile) = (W as usize, (W * H) as usize, TILE as i32);
+        let cols = (W / tile) as usize;
+        let mut look = vec![false; if on.is_empty() { 0 } else { cols * (H / tile) as usize }];
+        for r in on {
+            let r = r.intersect(&screen());
+            if r.is_empty() {
+                continue;
+            }
+            let r = if self.over { Rect::new(W - r.right(), H - r.bottom(), r.w, r.h) } else { r };
+            for ty in r.y / tile..=(r.bottom() - 1) / tile {
+                let row = ty as usize * cols;
+                look[row + (r.x / tile) as usize..=row + ((r.right() - 1) / tile) as usize].fill(true);
+            }
+        }
+        let mut changed = 0;
+        for i in (0..look.len()).filter(|i| look[*i]) {
+            let (x, y) = ((i % cols) * TILE as usize, (i / cols) * TILE as usize);
+            let mut differs = false;
+            for o in (y..y + TILE as usize).map(|y| y * w + x) {
+                let old = &mut self.seen[o..o + TILE as usize];
+                if self.over {
+                    for (a, b) in old.iter_mut().zip(game.canvas.pixels[all - o - TILE as usize..all - o].iter().rev()) {
+                        differs |= a != b;
+                        *a = *b;
+                    }
+                } else {
+                    let new = &game.canvas.pixels[o..o + TILE as usize];
+                    if old != new {
+                        differs = true;
+                        old.copy_from_slice(new);
+                    }
+                }
+            }
+            if differs {
+                changed += 1;
+                self.presenter.mark_rect(tusche::Rect::new(x as i32, y as i32, TILE, TILE));
+            }
+        }
+        self.presenter.looked(changed);
+    }
+
+    /// For tests: is what was looked at all of the game's picture?
+    pub fn has_all_of(&self, game: &Game) -> bool {
+        self.seen == game.frame()
     }
 
     /// Give the panel what is due, in its quickest way.
@@ -107,9 +152,14 @@ impl Show {
     }
 }
 
-fn pattern() -> &'static tusche::Pattern {
-    static P: OnceLock<tusche::Pattern> = OnceLock::new();
-    P.get_or_init(tusche::Pattern::bayer4)
+/// From which grey on a dot is white, by its place in the pattern (which is four dots wide
+/// and high): the picture has a million dots, and each asks this.
+fn levels() -> &'static [[u8; 4]; 4] {
+    static P: OnceLock<[[u8; 4]; 4]> = OnceLock::new();
+    P.get_or_init(|| {
+        let p = tusche::Pattern::bayer4();
+        std::array::from_fn(|y| std::array::from_fn(|x| (0..=255).find(|v| p.dot(tone(*v), x, y) == 255).unwrap_or(255)))
+    })
 }
 
 /// The tiles of `area` (squares of `tile` pixels) in which `new` differs from `old`.
@@ -146,11 +196,23 @@ fn tone(v: u8) -> u8 {
 /// black and white dots of the pattern, which stays where it is on the screen.
 pub fn copy_part(dst: &mut [u8], src: &[u8], width: usize, r: Rect, dots: bool) {
     let height = src.len() / width.max(1);
-    let p = pattern();
+    let (xa, xb) = (r.x.max(0) as usize, (r.right().max(0) as usize).min(width));
+    if xa >= xb {
+        return;
+    }
     for y in r.y.max(0) as usize..(r.bottom().max(0) as usize).min(height) {
-        for x in r.x.max(0) as usize..(r.right().max(0) as usize).min(width) {
-            let v = src[y * width + x];
-            dst[y * width + x] = if dots { p.dot(tone(v), x, y) } else { v };
+        let at = y * width + xa..y * width + xb;
+        let (dst, src) = (&mut dst[at.clone()], &src[at]);
+        if !dots {
+            dst.copy_from_slice(src);
+            continue;
+        }
+        let level = levels()[y % 4];
+        let level: [u8; 4] = std::array::from_fn(|i| level[(xa + i) % 4]);
+        for (d, s) in dst.chunks_mut(4).zip(src.chunks(4)) {
+            for ((d, s), l) in d.iter_mut().zip(s).zip(level) {
+                *d = if *s >= l { 255 } else { 0 };
+            }
         }
     }
 }
@@ -168,6 +230,25 @@ mod tests {
         let area = Rect::new(0, 0, 96, 96);
         assert_eq!(changed_tiles(&old, &new, w, area, 48), vec![Rect::new(48, 48, 48, 48)]);
         assert!(changed_tiles(&old, &old, w, area, 48).is_empty());
+    }
+
+    #[test]
+    fn the_dots_are_those_of_the_pattern() {
+        let p = tusche::Pattern::bayer4();
+        let src: Vec<u8> = (0..=255).cycle().take(256 * 8).collect();
+        let mut dst = vec![9; src.len()];
+        copy_part(&mut dst, &src, 256, Rect::new(0, 0, 256, 8), true);
+        for (i, d) in dst.iter().enumerate() {
+            assert_eq!(*d, p.dot(tone(src[i]), i % 256, i / 256), "{i}");
+        }
+        for shift in 0..4 {
+            // The same grey at each place of the pattern.
+            for v in 0..=255 {
+                let mut out = [0; 8];
+                copy_part(&mut out, &[v; 8], 8, Rect::new(shift, 0, 8, 1), true);
+                (shift as usize..8).for_each(|x| assert_eq!(out[x], p.dot(tone(v), x, 0)));
+            }
+        }
     }
 
     #[test]

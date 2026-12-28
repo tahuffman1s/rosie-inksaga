@@ -23,6 +23,8 @@ const LOOK_MS: u64 = 16;
 const IDLE_MS: u64 = 90;
 /// After so long without a touch nothing moves by itself, and the panel may sleep.
 const ASLEEP_MS: u64 = 90_000;
+/// How often the battery is asked.
+const BATTERY: Duration = Duration::from_secs(20);
 /// So many whole screens (menus, pages of the map) without a flash, then one with.
 const SCREENS: u32 = 10;
 
@@ -54,6 +56,9 @@ struct App {
     started: Instant,
     /// The time the clock shows, in tens of minutes.
     minute: i64,
+    /// When the battery was asked last. (It is a file of the kernel's, and slow: not at every
+    /// look, sixty times a second.)
+    asked: Option<Instant>,
     /// The low battery has been said once.
     warned: bool,
     /// The lamp is flaring (lightning) until then.
@@ -67,8 +72,14 @@ impl App {
         let p = cx.platform_mut();
         self.game.now_unix = p.clock.unix();
         self.game.utc_offset = p.clock.utc_offset();
-        let battery = p.battery.as_ref().and_then(|b| b.state());
-        self.game.battery = battery.map(|b| b.percent);
+        let battery = if self.asked.is_none_or(|t| t.elapsed() > BATTERY) {
+            self.asked = Some(Instant::now());
+            let b = p.battery.as_ref().and_then(|b| b.state());
+            self.game.battery = b.map(|b| b.percent);
+            b
+        } else {
+            None
+        };
         // The lamp is low: write the tale down while there is light to write by.
         match battery {
             Some(b) if b.percent <= 10 && !b.charging && !self.warned => {
@@ -389,9 +400,9 @@ impl RosieApp for App {
 }
 
 fn main() {
-    let files = data::embedded();
-    let (db, errs) = Db::load(&files);
-    let (sprites, serrs) = Sprites::load(&files);
+    let files = data::in_binary();
+    let (db, errs) = Db::load(files);
+    let (sprites, serrs) = Sprites::load(files);
     for e in errs.iter().chain(&serrs).filter(|e| !e.starts_with("warning")) {
         eprintln!("inksaga: {e}");
     }
@@ -415,6 +426,7 @@ fn main() {
         touched: 0,
         started: now,
         minute: 0,
+        asked: None,
         warned: false,
         flare_until: None,
         sim_ms: 0,

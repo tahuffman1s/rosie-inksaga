@@ -683,7 +683,7 @@ fn parse_map(b: &Block, errs: &mut Vec<String>) -> MapDef {
         // Blank rows inside a grid are rows of void; those before and after it are nothing.
         let first_row = rows.iter().position(|(_, r)| !r.is_empty()).unwrap_or(0);
         let last_row = rows.iter().rposition(|(_, r)| !r.is_empty()).map_or(0, |i| i + 1);
-        let rows: Vec<&(usize, String)> = rows[first_row..last_row.max(first_row)].iter().collect();
+        let rows: Vec<&(usize, &str)> = rows[first_row..last_row.max(first_row)].iter().collect();
         let w = rows.iter().map(|(_, r)| r.chars().count()).max().unwrap_or(0);
         let first = rows.first().map_or(0, |(_, r)| r.chars().count());
         for (n, row) in rows {
@@ -747,10 +747,10 @@ impl Db {
 
     /// Read everything. The second value lists what is wrong with the files themselves
     /// (cross-references are [`crate::check`]'s).
-    pub fn load(files: &[(String, String)]) -> (Db, Vec<String>) {
+    pub fn load<S: AsRef<str>>(files: &[(S, S)]) -> (Db, Vec<String>) {
         let mut db = Db::default();
         let mut errs = Vec::new();
-        for (path, text) in files {
+        for (path, text) in files.iter().map(|(p, t)| (p.as_ref(), t.as_ref())) {
             if path.ends_with(".spr") {
                 continue;
             }
@@ -963,7 +963,7 @@ impl Db {
                 for (k, v) in &b.props {
                     if let Some(n) = k.strip_prefix("stage ") {
                         match n.trim().parse() {
-                            Ok(n) => q.stages.push((n, v.clone())),
+                            Ok(n) => q.stages.push((n, v.to_string())),
                             Err(_) => errs.push(format!("{at}: {k}: the stage must be a number")),
                         }
                     }
@@ -1134,7 +1134,7 @@ impl Db {
                 let mut w = WorldDef { id: id.clone(), name: b.str("name", &b.id), verso: b.get("side") == Some("verso"), seed: b.int("seed", 1) as u32, like: b.get("like").map(|s| s.to_string()), ..Default::default() };
                 for (k, v) in &b.props {
                     if let Some(c) = k.strip_prefix("enc ").and_then(|c| c.chars().next()) {
-                        w.enc.insert(c, v.clone());
+                        w.enc.insert(c, v.to_string());
                     }
                 }
                 if let Some(rows) = b.raw_named("grid") {
@@ -1153,7 +1153,7 @@ impl Db {
             "theme" => {
                 let mut t = Theme { id: id.clone(), sky: b.str("sky", ""), ground: b.str("ground_bg", ""), ..Default::default() };
                 for (k, v) in &b.props {
-                    if matches!(k.as_str(), "sky" | "ground_bg") {
+                    if matches!(*k, "sky" | "ground_bg") {
                         continue;
                     }
                     match TILE_NAMES.iter().find(|(_, n)| n == k) {

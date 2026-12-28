@@ -8,7 +8,8 @@
 
 use rosie_app::rosie_platform::Rect;
 use rosie_app::rosie_ui::canvas::Canvas;
-use rosie_app::rosie_ui::text::{Align, Text};
+use crate::letters::Text;
+use rosie_app::rosie_ui::text::Align;
 use rosie_app::rosie_ui::theme::{Family, TextStyle};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -29,10 +30,10 @@ pub struct Sprites {
 }
 
 impl Sprites {
-    pub fn load(files: &[(String, String)]) -> (Sprites, Vec<String>) {
+    pub fn load<S: AsRef<str>>(files: &[(S, S)]) -> (Sprites, Vec<String>) {
         let mut s = Sprites::default();
         let mut errs = Vec::new();
-        for (path, text) in files.iter().filter(|(p, _)| p.ends_with(".spr")) {
+        for (path, text) in files.iter().map(|(p, t)| (p.as_ref(), t.as_ref())).filter(|(p, _)| p.ends_with(".spr")) {
             s.parse(path, text, &mut errs);
         }
         (s, errs)
@@ -70,6 +71,15 @@ impl Sprites {
                 errs.push(format!("{file}:{n}: pixels before a `@ name w h` line"));
                 continue;
             };
+            // As nearly every row is: right.
+            if l.len() == spr.w as usize && l.bytes().all(|c| matches!(c, b'.' | b'0'..=b'9' | b'a'..=b'f' | b'A'..=b'F')) {
+                spr.px.extend(l.bytes().map(|c| match c {
+                    b'.' => CLEAR,
+                    b'0'..=b'9' => c - b'0',
+                    _ => (c | 0x20) - b'a' + 10,
+                }));
+                continue;
+            }
             if l.chars().count() != spr.w as usize {
                 errs.push(format!("{file}:{n}: {name}: this row is {} wide, not {}", l.chars().count(), spr.w));
                 spr.px.extend(std::iter::repeat(CLEAR).take(spr.w as usize));
@@ -180,28 +190,20 @@ pub fn rect(x: i32, y: i32, w: i32, h: i32) -> Rect {
     Rect::new(x, y, w.max(0) as u32, h.max(0) as u32)
 }
 
-/// Letters in black or white with nothing between: the picture is shown in dots, and the
-/// soft edges of letters would be dots too. Returns the height drawn.
-fn letters(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, r: Rect, align: Align, lines: Option<usize>) -> i32 {
-    // Accents and tails may reach out of the lines a little.
-    let area = rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 12).intersect(&rect(0, 0, c.width as i32, c.height as i32));
-    let w = c.width as usize;
-    let rows = || (area.y.max(0)..area.bottom()).map(move |y| y as usize * w + area.x as usize);
-    let was: Vec<u8> = rows().flat_map(|o| c.pixels[o..o + area.w as usize].to_vec()).collect();
-    let h = t.draw(c, s, style, r, align, lines) as i32;
-    let ink = style.color as i32;
-    let mut i = 0;
-    for o in rows() {
-        for p in &mut c.pixels[o..o + area.w as usize] {
-            let old = was[i];
-            i += 1;
-            if *p != old {
-                // Thin strokes are kept: a little less than half of a dot is a dot.
-                *p = if (*p as i32 - old as i32).abs() * 9 >= (ink - old as i32).abs() * 4 { style.color } else { old };
-            }
-        }
+/// The dots of `r`, which is within the picture; and the same put back.
+pub fn part(c: &Canvas, r: Rect) -> Vec<u8> {
+    let mut out = Vec::with_capacity((r.w * r.h) as usize);
+    for y in r.y..r.bottom() {
+        let o = y as usize * c.width as usize;
+        out.extend_from_slice(&c.pixels[o + r.x as usize..o + r.right() as usize]);
     }
-    h
+    out
+}
+pub fn put_back(c: &mut Canvas, was: &[u8], r: Rect) {
+    for (y, row) in (r.y..r.bottom()).zip(was.chunks_exact((r.w as usize).max(1))) {
+        let o = y as usize * c.width as usize;
+        c.pixels[o + r.x as usize..o + r.right() as usize].copy_from_slice(row);
+    }
 }
 
 /// A frame of `t` dots around `r`, inside it.
@@ -328,7 +330,7 @@ pub fn button(c: &mut Canvas, t: &mut Text, r: Rect, icon: Option<&Sprite>, labe
     if let Some(i) = icon.filter(|_| !on) {
         blit(c, i, at.0, at.1, 2, Blit::default());
     }
-    letters(c, t, label, &style, rect(x + iw, r.y + (h - th as i32) / 2, tw as i32 + 8, th as i32 + 4), Align::Left, Some(1));
+    t.letters(c, label, &style, rect(x + iw, r.y + (h - th as i32) / 2, tw as i32 + 8, th as i32 + 4), Align::Left, Some(1));
     if dim {
         // Worn away: every other dot.
         for y in r.y..r.bottom() {
@@ -364,10 +366,10 @@ pub fn bar(c: &mut Canvas, r: Rect, num: i32, den: i32, grey: u8) {
 }
 
 pub fn text(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, x: i32, y: i32, w: i32) -> i32 {
-    letters(c, t, s, style, rect(x, y, w, 2000), Align::Left, None)
+    t.letters(c, s, style, rect(x, y, w, 2000), Align::Left, None)
 }
 pub fn text_in(c: &mut Canvas, t: &mut Text, s: &str, style: &TextStyle, r: Rect, align: Align, lines: Option<usize>) -> i32 {
-    letters(c, t, s, style, r, align, lines)
+    t.letters(c, s, style, r, align, lines)
 }
 
 /// What the story is told in.

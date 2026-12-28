@@ -445,6 +445,12 @@ pub struct Stage {
     pressed: Option<Rect>,
     /// The map as it is drawn, for the actors that stand in it.
     pub dio: Rc<Diorama>,
+    /// What stands still was painted anew here: the next look brings it to the picture.
+    stale: Vec<Rect>,
+    /// The picture is what lies under the actors, and none of them is on it yet.
+    clean: bool,
+    /// Where the picture was drawn on since somebody asked.
+    pub damage: std::cell::RefCell<Vec<Rect>>,
 }
 
 impl Stage {
@@ -455,19 +461,38 @@ impl Stage {
         self.lid = None;
         self.pressed = None;
         self.in_view = 0;
+        self.stale.clear();
+        self.clean = false;
+    }
+
+    /// Something was drawn within `r`.
+    pub fn damaged(&self, r: Rect) {
+        self.damage.borrow_mut().push(r);
     }
 
     /// What stands still is painted: keep it, and bring the actors on.
     pub fn open(&mut self, c: &mut Canvas, now: u64, awake: bool) {
         self.under.clone_from(&c.pixels);
+        self.clean = true;
         self.drawn.clear();
+        // (All of it at once, and not one piece for every actor.)
+        self.stale = vec![rect(0, 0, c.width as i32, c.height as i32)];
+        *self.damage.borrow_mut() = vec![rect(0, 0, c.width as i32, c.height as i32)];
         self.act(c, now, awake);
     }
 
-    /// A part of what stands still was painted again (without its actors).
-    pub fn reopen(&mut self, c: &Canvas, r: Rect) {
-        copy(&mut self.under, &c.pixels, c.width as usize, r);
-        self.drawn.iter_mut().filter(|d| d.as_ref().is_some_and(|d| !d.area().intersect(&r).is_empty())).for_each(|d| *d = None);
+    /// The map is drawn anew in `r` (of the view): lay it under the actors.
+    pub fn relay(&mut self, r: Rect, invert: bool) {
+        let w = super::W as usize;
+        for y in r.y..r.bottom() {
+            let from = (y * VW + r.x) as usize;
+            let to = (VIEW.y + y) as usize * w + (VIEW.x + r.x) as usize;
+            let row = &self.dio.px[from..from + r.w as usize];
+            for (a, b) in self.under[to..to + row.len()].iter_mut().zip(row) {
+                *a = if invert { 255 - b } else { *b };
+            }
+        }
+        self.stale.push(Rect::new(VIEW.x + r.x, VIEW.y + r.y, r.w, r.h));
     }
 
     /// The finger is on `r`, or (`None`) is off it again. Did that change the picture?
@@ -477,6 +502,7 @@ impl Stage {
         }
         for r in self.pressed.iter().chain(r.iter()) {
             c.invert_rect(*r);
+            self.damage.borrow_mut().push(*r);
         }
         self.pressed = r;
         true
@@ -497,7 +523,13 @@ impl Stage {
             return false;
         }
         let next: Vec<Option<Drawn>> = self.cast.iter().map(|a| a.at(now, awake)).collect();
-        let mut dirty: Vec<Rect> = Vec::new();
+        let mut dirty: Vec<Rect> = std::mem::take(&mut self.stale);
+        if let Some(r) = dirty.first().copied() {
+            // Who stands behind a tree is drawn otherwise as a whole, also where the ground
+            // is as it was.
+            let behind = |d: &Drawn| matches!(d.on, On::Upright { ghost: true, .. }) && !d.area().intersect(&r).is_empty();
+            dirty.extend(self.drawn.iter().chain(&next).flatten().filter(|d| behind(d)).map(|d| d.area()));
+        }
         for i in 0..next.len().max(self.drawn.len()) {
             let (old, new) = (self.drawn.get(i).and_then(|d| d.as_ref()), next.get(i).and_then(|d| d.as_ref()));
             if old == new {
@@ -510,9 +542,13 @@ impl Stage {
             }
         }
         dirty.retain(|r| !r.is_empty());
+        let mut dirty = apart(dirty);
         let w = c.width as usize;
+        let clean = std::mem::take(&mut self.clean);
         for r in &dirty {
-            copy(&mut c.pixels, &self.under, w, *r);
+            if !clean {
+                copy(&mut c.pixels, &self.under, w, *r);
+            }
             for d in next.iter().flatten() {
                 let part = d.area().intersect(r);
                 if !part.is_empty() {
@@ -524,8 +560,47 @@ impl Stage {
             }
         }
         self.drawn = next;
-        !dirty.is_empty()
+        let any = !dirty.is_empty();
+        self.damage.borrow_mut().append(&mut dirty);
+        any
     }
+}
+
+/// The same places without any two that lie over each other: where many actors stand
+/// close, each dot is drawn once and not once for every one of them.
+fn apart(all: Vec<Rect>) -> Vec<Rect> {
+    if all.len() < 2 {
+        return all;
+    }
+    if let Some(r) = all.iter().find(|r| all.iter().all(|o| r.union(o) == **r)) {
+        return vec![*r];
+    }
+    let mut ys: Vec<i32> = all.iter().flat_map(|r| [r.y, r.bottom()]).collect();
+    ys.sort_unstable();
+    ys.dedup();
+    let mut by_x = all;
+    by_x.sort_unstable_by_key(|r| r.x);
+    let mut out: Vec<Rect> = Vec::new();
+    // The runs of the band above, which grow downwards as long as they are the same.
+    let (mut last, mut now) = (0..0, Vec::<(i32, i32)>::new());
+    for y in ys.windows(2) {
+        now.clear();
+        for r in by_x.iter().filter(|r| r.y < y[1] && r.bottom() > y[0]) {
+            match now.last_mut() {
+                Some(l) if r.x <= l.1 => l.1 = l.1.max(r.right()),
+                _ => now.push((r.x, r.right())),
+            }
+        }
+        let above = &mut out[last.clone()];
+        if above.len() == now.len() && above.iter().zip(&now).all(|(r, n)| r.bottom() == y[0] && (r.x, r.right()) == *n) {
+            above.iter_mut().for_each(|r| r.h += (y[1] - y[0]) as u32);
+            continue;
+        }
+        let from = out.len();
+        out.extend(now.iter().map(|n| rect(n.0, y[0], n.1 - n.0, y[1] - y[0])));
+        last = from..out.len();
+    }
+    out
 }
 
 /// Copy `r` of a whole picture `w` wide into another.
@@ -591,21 +666,24 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
     match d.on {
         On::Screen => {}
         On::Ground(id) => {
+            // Which grey each pixel of the tile has in this pose.
+            let posed: [u8; 256] = std::array::from_fn(|t| {
+                let p = from(t as i32 % 16, t as i32 / 16).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
+                match &d.other {
+                    Some(g) if p == CLEAR => g.px[t % g.px.len()],
+                    _ => p,
+                }
+            });
+            let n = part.w as usize;
             for y in part.y..part.bottom() {
-                for x in part.x..part.right() {
-                    let o = ((y - VIEW.y) * VW + x - VIEW.x) as usize;
-                    if dio.owner.get(o) != Some(&id) {
-                        continue;
-                    }
-                    let t = dio.tex[o] as i32;
-                    let p = from(t % 16, t / 16).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
-                    let p = match &d.other {
-                        Some(g) if p == CLEAR => g.px[t as usize % g.px.len()],
-                        _ => p,
-                    };
-                    if p != CLEAR {
-                        let v = (p as u32 * 17 * dio.light[o] as u32 / 255) as u8;
-                        c.pixels[y as usize * cw + x as usize] = if d.how.invert { 255 - v } else { v };
+                let o = ((y - VIEW.y) * VW + part.x - VIEW.x) as usize;
+                let to = y as usize * cw + part.x as usize;
+                let (Some(owner), Some(tex), Some(light)) = (dio.owner.get(o..o + n), dio.tex.get(o..o + n), dio.light.get(o..o + n)) else { continue };
+                for (((at, own), t), l) in c.pixels[to..to + n].iter_mut().zip(owner).zip(tex).zip(light) {
+                    let p = posed[*t as usize];
+                    if *own == id && p != CLEAR {
+                        let v = (p as u32 * 17 * *l as u32 / 255) as u8;
+                        *at = if d.how.invert { 255 - v } else { v };
                     }
                 }
             }
@@ -616,18 +694,40 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
             let head = ((d.y + dh * 2 / 5 - VIEW.y) * VW + d.x + dw / 2 - VIEW.x) as usize;
             let ghost = ghost && dio.depth.get(head).is_some_and(|z| *z > depth);
             let (cx, foot, rx, ry) = (d.x + dw / 2 + dw / 14, d.y + dh - 1, dw * 2 / 5, (dw / 9).max(2));
+            // The pixel of the sprite each column of dots shows; and the greys of a row of it.
+            let col = |x: i32| ((x - d.x) * w).div_euclid(dw);
+            let first = col(part.x);
+            let cols: Vec<u8> = (part.x..part.right()).map(|x| (col(x) - first) as u8).collect();
+            let mut line = vec![CLEAR; *cols.last().unwrap_or(&0) as usize + 1];
+            let (mut of, mut none) = (i32::MIN, true);
             for y in part.y..part.bottom() {
-                for x in part.x..part.right() {
-                    let o = ((y - VIEW.y) * VW + x - VIEW.x) as usize;
-                    let hidden = dio.depth.get(o).is_some_and(|z| *z > depth);
-                    let (sx, sy) = (((x - d.x) * w).div_euclid(dw), ((y - d.y) * h).div_euclid(dh));
-                    let p = from(sx, sy).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
-                    let at = y as usize * cw + x as usize;
+                let sy = ((y - d.y) * h).div_euclid(dh);
+                if sy != of {
+                    of = sy;
+                    for (i, p) in line.iter_mut().enumerate() {
+                        *p = from(first + i as i32, sy).map_or(CLEAR, |(sx, sy)| d.spr.px[(sy * w + sx) as usize]);
+                    }
+                    none = line.iter().all(|p| *p == CLEAR);
+                }
+                let b = ((y - foot) * rx) as i64;
+                let within = ((rx * ry) as i64).pow(2) - b * b;
+                let shaded = shadow && within > 0;
+                if none && !shaded {
+                    continue;
+                }
+                let (from, to) = (((y - VIEW.y) * VW + part.x - VIEW.x) as usize, y as usize * cw + part.x as usize);
+                for (i, sx) in cols.iter().enumerate() {
+                    let p = line[*sx as usize];
+                    if p == CLEAR && !shaded {
+                        continue;
+                    }
+                    let hidden = dio.depth.get(from + i).is_some_and(|z| *z > depth);
+                    let at = &mut c.pixels[to + i];
+                    let x = part.x + i as i32;
                     if p == CLEAR {
-                        let (a, b) = (((x - cx) * ry) as i64, ((y - foot) * rx) as i64);
-                        if shadow && !hidden && a * a + b * b < ((rx * ry) as i64).pow(2) {
-                            let v = c.pixels[at];
-                            c.pixels[at] = if d.how.invert { 255 - (255 - v) / 2 } else { v / 2 };
+                        let a = ((x - cx) * ry) as i64;
+                        if !hidden && a * a < within {
+                            *at = if d.how.invert { 255 - (255 - *at) / 2 } else { *at / 2 };
                         }
                         continue;
                     }
@@ -635,7 +735,7 @@ fn draw(c: &mut Canvas, d: &Drawn, part: Rect, dio: &Diorama) {
                     if hidden && !(ghost && (x + y) % 2 == 0) {
                         continue;
                     }
-                    c.pixels[at] = d.how.grey(p);
+                    *at = d.how.grey(p);
                 }
             }
             return;
@@ -732,6 +832,24 @@ mod tests {
         assert!(!st.act(&mut c, 4000, true));
         assert!(st.press(&mut c, None));
         assert_eq!(c.pixels, was);
+    }
+
+    /// Places cut up so that none lies over another are the same places.
+    #[test]
+    fn places_apart_are_the_same_places() {
+        let mut n = 7u32;
+        let mut any = |m: u32| {
+            n = n.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            ((n >> 16) % m) as i32
+        };
+        for _ in 0..300 {
+            let all: Vec<Rect> = (0..2 + any(12)).map(|_| rect(any(40), any(40), 1 + any(20), 1 + any(20))).collect();
+            let count = |v: &[Rect], x: i32, y: i32| v.iter().filter(|r| r.contains(x, y)).count();
+            let out = apart(all.clone());
+            for (x, y) in (0..60).flat_map(|y| (0..60).map(move |x| (x, y))) {
+                assert_eq!(count(&all, x, y).min(1), count(&out, x, y), "{x},{y} of {all:?}: {out:?}");
+            }
+        }
     }
 
     #[test]

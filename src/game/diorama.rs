@@ -75,11 +75,34 @@ impl Cam {
         ((x - self.x) * self.zoom + VW as f32 / 2.0, (y - self.y) * self.zoom + VH as f32 / 2.0, s * self.zoom)
     }
 
+    /// The same for all of a row of the page: what is alike in it is worked out once.
+    fn strip(&self, v: f32) -> Strip {
+        let s = EYE / (EYE + PAGE_H as f32 - v);
+        Strip { cam: *self, s, y: VH as f32 - FRONT - self.deep * EYE * (1.0 - s) }
+    }
+
     /// Where a picture `size` tiles across that stands at a place is, in the view.
     pub fn standing(&self, u: f32, v: f32, size: f32) -> Rect {
         let (x, y, s) = self.project(u, v, 0.0);
         let w = (ACROSS * s * size).round().max(1.0);
         Rect::new((x - w / 2.0).round() as i32, (y - w).round() as i32 + 1, w as u32, w as u32)
+    }
+}
+
+struct Strip {
+    cam: Cam,
+    s: f32,
+    y: f32,
+}
+
+impl Strip {
+    fn x(&self, u: f32) -> f32 {
+        let x = VW as f32 / 2.0 + (u - PAGE_W as f32 / 2.0) * ACROSS * self.s;
+        (x - self.cam.x) * self.cam.zoom + VW as f32 / 2.0
+    }
+    fn y(&self, h: f32) -> f32 {
+        let y = self.y - h * ACROSS * self.s;
+        (y - self.cam.y) * self.cam.zoom + VH as f32 / 2.0
     }
 }
 
@@ -149,12 +172,8 @@ impl Cell {
     }
 
     /// Out of focus.
-    fn blur(&mut self, n: i32, known: &mut HashMap<*const Sprite, (Rc<Sprite>, Rc<Sprite>)>) {
-        let mut soft = |s: &mut Rc<Sprite>| {
-            // The first of the pair is kept so that its address stays its own.
-            let out = known.entry(Rc::as_ptr(s)).or_insert_with(|| (s.clone(), Rc::new(turn::soft(s, n)))).1.clone();
-            *s = out;
-        };
+    fn blur(&mut self, n: i32, soften: &mut dyn FnMut(&Rc<Sprite>, i32) -> Rc<Sprite>) {
+        let mut soft = |s: &mut Rc<Sprite>| *s = soften(s, n);
         match &mut self.shape {
             Shape::Flat { top, under, .. } => {
                 soft(top);
@@ -210,6 +229,60 @@ pub struct Diorama {
     pub light: Vec<u8>,
     /// Where the dots of a flat tile are.
     pub area: HashMap<u32, Rect>,
+    /// What was drawn on (of the view), and the grey of the rest.
+    pub used: Rect,
+    blank: u8,
+    fog: u8,
+    inks: Inks,
+    /// The dots of the tiles of the row that is drawn, until it is done.
+    spans: Vec<Rect>,
+    /// Room for a row of a sprite.
+    greys: Vec<u8>,
+    runs: Vec<(usize, usize)>,
+}
+
+/// What stands on a page and round it, as far as one sees: it is looked up once, and drawn
+/// again when only the light is another.
+#[derive(Default)]
+pub struct Land {
+    high: i32,
+    cam: Cam,
+    ox: i32,
+    oy: i32,
+    last: i32,
+    rows: Vec<Vec<Cell>>,
+}
+
+impl Land {
+    /// `cell` says what is on a tile of the map; `soften` makes a sprite that is out of focus
+    /// by so many pixels.
+    pub fn new(high: i32, cam: Cam, ox: i32, oy: i32, mut cell: impl FnMut(i32, i32) -> Cell, soften: &mut dyn FnMut(&Rc<Sprite>, i32) -> Rc<Sprite>) -> Land {
+        // Rows before the page, down to the lower edge.
+        let last = (PAGE_H..PAGE_H + 14).find(|v| cam.project(0.0, *v as f32, 0.0).1 >= high as f32).unwrap_or(PAGE_H);
+        let mut l = Land { high, cam, ox, oy, last, rows: Vec::new() };
+        for v in -BEYOND..=last {
+            let k = l.reach(v);
+            l.rows.push((-k..PAGE_W + k).map(|u| cell(ox + u, oy + v)).collect());
+        }
+        // What is far beyond the page is out of focus.
+        for (n, from, to) in [(4, 0, BEYOND - 9), (2, BEYOND - 9, BEYOND - 2)] {
+            l.rows[from as usize..to as usize].iter_mut().flatten().for_each(|c| c.blur(n, soften));
+        }
+        l
+    }
+
+    /// Where the tiles lie: elsewhere when they were looked up anew (for the tests).
+    #[cfg(test)]
+    pub fn rows_at(&self) -> *const Vec<Cell> {
+        self.rows.as_ptr()
+    }
+
+    /// What is seen of a row of tiles: so many beyond the page on each side, more the
+    /// farther it is.
+    fn reach(&self, v: i32) -> i32 {
+        let s = self.cam.project(0.0, v as f32, 0.0).2.min(1.0);
+        ((PAGE_W as f32 / s - PAGE_W as f32) / 2.0).ceil() as i32 + 1
+    }
 }
 
 /// A tile as a number that is not 0.
@@ -242,18 +315,49 @@ pub fn lit(sky: &Sky, u: f32, v: f32) -> f32 {
 
 /// What the sixteen greys become where it is so bright, shaded and misty: worked out once
 /// for a whole strip, since the reader is slow at it.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 struct Ink {
     grey: [u8; 16],
     light: u8,
 }
 
-fn ink(shade: i32, l: f32, mist: f32, fog: u8) -> Ink {
-    let grey = std::array::from_fn(|p| {
-        let v = (p as i32 * 17 * shade / 256) as f32;
-        ((v + (fog as f32 - v) * mist) * l) as u8
-    });
-    Ink { grey, light: (l * (1.0 - mist) * shade as f32 / 256.0 * 255.0) as u8 }
+fn grey(p: usize, shade: i32, l: f32, mist: f32, fog: u8) -> u8 {
+    let v = (p as i32 * 17 * shade / 256) as f32;
+    ((v + (fog as f32 - v) * mist) * l) as u8
+}
+fn light(shade: i32, l: f32, mist: f32) -> u8 {
+    (l * (1.0 - mist) * shade as f32 / 256.0 * 255.0) as u8
+}
+
+/// The last ones that were worked out: a row has the same few over and over.
+struct Inks(Vec<((i32, u32, u32), Ink)>);
+
+impl Default for Inks {
+    fn default() -> Inks {
+        // (No strip has this shade.)
+        Inks(vec![((-1, 0, 0), Ink::default()); 64])
+    }
+}
+
+impl Inks {
+    fn get(&mut self, shade: i32, l: f32, mist: f32, fog: u8) -> Ink {
+        let key = (shade, l.to_bits(), mist.to_bits());
+        let h = (key.0 as u32).wrapping_mul(0x9E37_79B1) ^ key.1.wrapping_mul(0x85EB_CA77) ^ key.2.wrapping_mul(0xC2B2_AE3D);
+        let at = &mut self.0[(h >> 26) as usize];
+        if at.0 != key {
+            *at = (key, Ink { grey: std::array::from_fn(|p| grey(p, shade, l, mist, fog)), light: light(shade, l, mist) });
+        }
+        at.1
+    }
+}
+
+/// One of the greys only, for a strip over which the light changes.
+#[derive(Clone, Copy, Default)]
+struct Part {
+    l: f32,
+    light: u8,
+    known: u16,
+    grey: [u8; 16],
 }
 
 struct Span<'a> {
@@ -265,55 +369,121 @@ struct Span<'a> {
     depth: u16,
     /// Of 256.
     shade: i32,
+    /// Which of its row it is of.
+    cell: usize,
 }
 
 impl Diorama {
     /// Draw the page whose first tile is `ox`, `oy`. `cell` says what is on a tile of the
     /// map; `fog` is what lies beyond the page fades into (white outside, black inside).
-    pub fn render(high: i32, cam: Cam, ox: i32, oy: i32, sky: &Sky, mut cell: impl FnMut(i32, i32) -> Cell) -> Diorama {
+    pub fn render(high: i32, cam: Cam, ox: i32, oy: i32, sky: &Sky, cell: impl FnMut(i32, i32) -> Cell) -> Diorama {
+        let mut known: HashMap<(*const Sprite, i32), (Rc<Sprite>, Rc<Sprite>)> = HashMap::new();
+        // The first of the pair is kept so that its address stays its own.
+        let land = Land::new(high, cam, ox, oy, cell, &mut |s, n| known.entry((Rc::as_ptr(s), n)).or_insert_with(|| (s.clone(), Rc::new(turn::soft(s, n)))).1.clone());
+        let mut d = Diorama::default();
+        d.draw(&land, sky);
+        d
+    }
+
+    /// Nothing is drawn yet. What the last picture did not touch need not be wiped.
+    fn wipe(&mut self, high: i32, blank: u8) {
         let n = (VW * high) as usize;
-        // Rows before the page, down to the lower edge.
-        let last = (PAGE_H..PAGE_H + 14).find(|v| cam.project(0.0, *v as f32, 0.0).1 >= high as f32).unwrap_or(PAGE_H);
+        if self.px.len() != n || self.blank != blank {
+            self.px.clear();
+            self.px.resize(n, blank);
+            for (v, x) in [(&mut self.tex, 0), (&mut self.light, 255)] {
+                v.clear();
+                v.resize(n, x);
+            }
+            self.owner.clear();
+            self.owner.resize(n, 0);
+            self.depth.clear();
+            self.depth.resize(n, 0);
+        } else {
+            let u = self.used;
+            for y in u.y..u.bottom() {
+                let at = (y * VW + u.x) as usize..(y * VW + u.right()) as usize;
+                self.px[at.clone()].fill(blank);
+                self.owner[at.clone()].fill(0);
+                self.tex[at.clone()].fill(0);
+                self.depth[at.clone()].fill(0);
+                self.light[at].fill(255);
+            }
+        }
+        (self.high, self.blank) = (high, blank);
+        self.used = Rect::new(0, 0, 0, 0);
+        self.area.clear();
+    }
+
+    /// Draw it in this light, in the place of what is there. Returns the part of the view
+    /// that may look different now.
+    pub fn draw(&mut self, land: &Land, sky: &Sky) -> Rect {
+        let (was, len, blank) = (self.used, self.px.len(), self.blank);
+        self.paint(land, sky);
+        if self.px.len() != len || self.blank != blank {
+            return Rect::new(0, 0, VW as u32, self.high as u32);
+        }
+        match (was.is_empty(), self.used.is_empty()) {
+            (true, _) => self.used,
+            (_, true) => was,
+            _ => was.union(&self.used),
+        }
+    }
+
+    fn paint(&mut self, land: &Land, sky: &Sky) {
+        let Land { high, cam, ox, oy, last, ref rows } = *land;
         let fog = sky.fog;
+        self.wipe(high, (fog as f32 * sky.ambient) as u8);
+        if self.fog != fog {
+            self.inks = Inks::default();
+        }
+        (self.cam, self.fog) = (cam, fog);
+        let d = self;
         let project = |u: f32, v: f32, h: f32| cam.project(u, v, h);
-        let mut d = Diorama { high, cam, px: vec![fog; n], owner: vec![0; n], tex: vec![0; n], depth: vec![0; n], light: vec![255; n], area: HashMap::new() };
-        d.px.fill((fog as f32 * sky.ambient) as u8);
         // The mist over the page is thickest at its back.
         let fade = |u: f32, v: f32| (fade(u, v) + sky.haze * (1.0 - v.max(0.0) / PAGE_H as f32 * 0.8)).min(0.96);
-        // What is seen of a row of tiles: more of it the farther it is.
-        let reach = |v: i32| {
-            let s = project(0.0, v as f32, 0.0).2.min(1.0);
-            ((PAGE_W as f32 / s - PAGE_W as f32) / 2.0).ceil() as i32 + 1
-        };
+        let reach = |v: i32| land.reach(v);
+        let mut lights: Vec<Light> = Vec::with_capacity(sky.lights.len());
         if sky.open {
             d.far_hills(sky, ox, oy, project(0.0, -BEYOND as f32, 0.0).1 as i32 + 14);
-        }
-        let mut rows: Vec<Vec<Cell>> = Vec::new();
-        for v in -BEYOND..=last {
-            let k = reach(v);
-            rows.push((-k..PAGE_W + k).map(|u| cell(ox + u, oy + v)).collect());
-        }
-        // What is far beyond the page is out of focus.
-        for (n, from, to) in [(4, 0, BEYOND - 9), (2, BEYOND - 9, BEYOND - 2)] {
-            let mut known = HashMap::new();
-            rows[from as usize..to as usize].iter_mut().flatten().for_each(|c| c.blur(n, &mut known));
         }
         for v in -BEYOND..=last {
             let row = &rows[(v + BEYOND) as usize];
             let k = reach(v);
+            // The lights that reach this row; and where there is no other, what they reach
+            // of it.
+            lights.clear();
+            lights.extend(sky.lights.iter().filter(|l| v as f32 - l.v < l.r && l.v - (v + 1) as f32 <= l.r).cloned());
+            let mut from = 0;
+            let mut to = row.len();
+            if sky.ambient <= 0.0 {
+                if lights.is_empty() {
+                    continue;
+                }
+                let lo = lights.iter().map(|l| l.u - l.r).fold(f32::MAX, f32::min).floor() as i32 - 2;
+                let hi = lights.iter().map(|l| l.u + l.r).fold(f32::MIN, f32::max).ceil() as i32 + 2;
+                from = (lo + k).clamp(0, to as i32) as usize;
+                to = (hi + k).clamp(from as i32, to as i32) as usize;
+            }
+            let near = Sky { ambient: sky.ambient, lights: std::mem::take(&mut lights), ..Default::default() };
+            d.spans.clear();
+            d.spans.resize(row.len(), Rect::new(0, 0, 0, 0));
+            let (behind_k, before_k) = (if v > -BEYOND { reach(v - 1) } else { 0 }, reach(v + 1));
             // How light it is at the corners of the tiles.
-            let mut lum = vec![1.0; row.len() + 1];
+            let mut lum = vec![if sky.ambient < 1.0 { 0.0 } else { 1.0 }; row.len() + 1];
+            let edge = |v: f32| cam.strip(v);
             for j in 0..16 {
                 let (v0, v1) = (v as f32 + j as f32 / 16.0, v as f32 + (j + 1) as f32 / 16.0);
                 let depth = depth_at(v0);
+                let (s0, s1) = (edge(v0), edge(v1));
                 if j % 2 == 0 && sky.ambient < 1.0 {
-                    for (i, l) in lum.iter_mut().enumerate() {
-                        *l = lit(sky, (i as i32 - k) as f32, v0);
+                    for (i, l) in lum.iter_mut().enumerate().take(to + 1).skip(from) {
+                        *l = lit(&near, (i as i32 - k) as f32, v0);
                     }
                 }
-                for (i, c) in row.iter().enumerate() {
+                for (i, c) in row.iter().enumerate().take(to).skip(from) {
                     let u = i as i32 - k;
-                    let (a, b) = (project(u as f32, v0, 0.0).0, project(u as f32 + 1.0, v0, 0.0).0);
+                    let (a, b) = (s0.x(u as f32), s0.x(u as f32 + 1.0));
                     if b < 0.0 || a >= VW as f32 {
                         continue;
                     }
@@ -324,24 +494,24 @@ impl Diorama {
                     let mist = fade(u as f32 + 0.5, v0);
                     let own = id(ox + u, oy + v);
                     let mut span = |spr: &Sprite, under: Option<&Sprite>, tr: i32, y0: f32, y1: f32, shade: i32| {
-                        d.span(a, b, y0, y1, &Span { spr, under, row: tr, owner: own, depth, shade }, (lum[i], lum[i + 1]), mist, fog);
+                        d.span(a, b, y0, y1, &Span { spr, under, row: tr, owner: own, depth, shade, cell: i }, (lum[i], lum[i + 1]), mist, fog);
                     };
                     match &c.shape {
                         Shape::Void => {}
                         Shape::Flat { top, under, h } => {
                             // The foot of whatever is behind keeps the light away.
-                            let behind = if v > -BEYOND { rows[(v + BEYOND - 1) as usize].get((u + reach(v - 1)) as usize).map_or(0.0, |c| front_of(&c.shape)) } else { 0.0 };
+                            let behind = if v > -BEYOND { rows[(v + BEYOND - 1) as usize].get((u + behind_k) as usize).map_or(0.0, |c| front_of(&c.shape)) } else { 0.0 };
                             let shade = if behind > h + 0.1 && j < 5 { 176 + j * 14 } else { 256 };
-                            span(top, under.as_deref(), j, project(0.0, v0, *h).1, project(0.0, v1, *h).1, shade);
+                            span(top, under.as_deref(), j, s0.y(*h), s1.y(*h), shade);
                         }
                         Shape::Block { back, ridge, front, top, face_at, ground, trim, .. } => {
                             if j < *face_at {
                                 let high = |f: f32| height(*back, *ridge, *front, f);
                                 let (h0, h1) = (high(j as f32 / *face_at as f32), high((j + 1) as f32 / *face_at as f32));
                                 // A slope that turns away from the light is darker.
-                                span(top, None, j, project(0.0, v0, h0).1, project(0.0, v1, h1).1, if h1 > h0 + 0.001 { 180 } else { 256 });
-                                let (y0, y1) = (project(0.0, v0, h0).1, project(0.0, v1, h1).1);
-                                let ink = ink(256, l, mist, fog);
+                                span(top, None, j, s0.y(h0), s1.y(h1), if h1 > h0 + 0.001 { 180 } else { 256 });
+                                let (y0, y1) = (s0.y(h0), s1.y(h1));
+                                let ink = d.inks.get(256, l, mist, fog);
                                 let mut line = |a: f32, b: f32, p: u8| d.line(a, b, y0, y1, p, &ink, own, depth);
                                 let w = b - a;
                                 // The ridge, the eaves, and the boards at the ends.
@@ -363,13 +533,13 @@ impl Diorama {
                                     line(b - w * 0.07, b, 1);
                                 }
                             } else {
-                                span(ground, None, j, project(0.0, v0, 0.0).1, project(0.0, v1, 0.0).1, if j < face_at + 4 { 190 } else { 256 });
+                                span(ground, None, j, s0.y(0.0), s1.y(0.0), if j < face_at + 4 { 190 } else { 256 });
                             }
                         }
                     }
                 }
                 // The sides of blocks that look towards the middle, and the faces.
-                for (i, c) in row.iter().enumerate() {
+                for (i, c) in row.iter().enumerate().take(to).skip(from) {
                     let u = i as i32 - k;
                     let Shape::Block { back, ridge, front, face, face_at, trim, .. } = &c.shape else { continue };
                     let l = (lum[i] + lum[i + 1]) / 2.0;
@@ -390,9 +560,9 @@ impl Diorama {
                         });
                         if nh < h - 0.05 {
                             let edge = u as f32 + if left { 1.0 } else { 0.0 };
-                            let (e0, e1) = (project(edge, v0, 0.0).0, project(edge, v1, 0.0).0);
+                            let (e0, e1) = (s0.x(edge), s1.x(edge));
                             let (a, b) = (e0.min(e1), e0.max(e1) + 1.0);
-                            let (y0, y1) = (project(0.0, v0, h).1, project(0.0, v0, nh).1);
+                            let (y0, y1) = (s0.y(h), s0.y(nh));
                             d.wall(a, b, y0, y1, (face, Some(if left { 15 - j } else { j })), own, depth, 150, l, mist, fog);
                         }
                     }
@@ -401,21 +571,22 @@ impl Diorama {
                         let low = if *face_at < 16 {
                             0.0
                         } else {
-                            rows.get((v + BEYOND + 1) as usize).and_then(|r| r.get((u + reach(v + 1)) as usize)).map_or(0.0, |c| back_of(&c.shape))
+                            rows.get((v + BEYOND + 1) as usize).and_then(|r| r.get((u + before_k) as usize)).map_or(0.0, |c| back_of(&c.shape))
                         };
                         if low < front - 0.02 {
-                            let (a, b) = (project(u as f32, v1, 0.0).0, project(u as f32 + 1.0, v1, 0.0).0);
-                            let (y0, y1) = (project(0.0, v1, *front).1, project(0.0, v1, low).1);
+                            let (a, b) = (s1.x(u as f32), s1.x(u as f32 + 1.0));
+                            let (y0, y1) = (s1.y(*front), s1.y(low));
                             d.wall(a, b, y0, y1, (face, None), own, depth, 256, if trim.glow { 1.0 } else { l }, mist, fog);
                         }
                     }
                 }
-                for (i, c) in row.iter().enumerate() {
+                for (i, c) in row.iter().enumerate().take(to).skip(from) {
                     let Some(run) = c.run.as_ref().filter(|r| (r.from..r.to).contains(&j)) else { continue };
                     let u = (i as i32 - k) as f32 + 0.5;
                     let l = (lum[i] + lum[i + 1]) / 2.0;
                     if l > 0.0 {
-                        d.run(run, u, v0, v1, j, id(ox + i as i32 - k, oy + v), &ink(225, l, fade(u, v0), fog));
+                        let ink = d.inks.get(225, l, fade(u, v0), fog);
+                        d.run(run, u, v0, v1, j, id(ox + i as i32 - k, oy + v), &ink);
                     }
                 }
             }
@@ -423,30 +594,39 @@ impl Diorama {
             // between us and the page.
             if v != PAGE_H {
                 // From the sides to the middle, where we look from.
-                let mut order: Vec<usize> = (0..row.len()).filter(|i| row[*i].stands.is_some() || row[*i].prop.is_some()).collect();
+                let mut order: Vec<usize> = (from..to).filter(|i| row[*i].stands.is_some() || row[*i].prop.is_some()).collect();
                 order.sort_by_key(|i| -(2 * (*i as i32 - k) + 1 - PAGE_W).abs());
                 for i in order {
                     let c = &row[i];
                     let u = (i as i32 - k) as f32 + 0.5;
                     if let Some(p) = &c.prop {
-                        let l = lit(sky, u, v as f32 + 0.5);
+                        let l = lit(&near, u, v as f32 + 0.5);
                         if l > 0.0 {
-                            d.prop(p, u - 0.5, v as f32, id(ox + i as i32 - k, oy + v), l, fade(u, v as f32), fog);
+                            d.prop(p, u - 0.5, v as f32, id(ox + i as i32 - k, oy + v), (l, i), fade(u, v as f32), fog);
                         }
                     }
                     let Some(st) = &c.stands else { continue };
-                    let l = lit(sky, u, v as f32 + 0.5);
+                    let l = lit(&near, u, v as f32 + 0.5);
                     if l > 0.0 {
                         d.stand(st, u, v as f32 + 0.86, id(ox + i as i32 - k, oy + v), l, fade(u, v as f32), fog);
                     }
                 }
             }
+            for (i, r) in d.spans.iter().enumerate().filter(|(_, r)| !r.is_empty()) {
+                d.area.insert(id(ox + i as i32 - k, oy + v), Rect::new(VIEW.x + r.x, VIEW.y + r.y, r.w, r.h));
+            }
+            lights = near.lights;
         }
-        d
+    }
+
+    /// These dots are not as they were wiped any more.
+    fn touch(&mut self, r: Rect) {
+        self.used = if self.used.is_empty() { r } else { self.used.union(&r) };
     }
 
     /// Hills on the horizon, down to the row where the land begins.
     fn far_hills(&mut self, sky: &Sky, ox: i32, oy: i32, land: i32) {
+        self.touch(Rect::new(0, 0, VW as u32, self.high as u32));
         let k = (ox * 7 + oy * 13) as f32;
         let tone = |g: i32| (g as f32 * sky.fog as f32 / 255.0 * sky.ambient) as u8;
         if let Some(phase) = sky.moon {
@@ -484,13 +664,22 @@ impl Diorama {
         }
     }
 
-    fn put(&mut self, x: i32, y: i32, p: u8, ink: &Ink, owner: u32, tex: u8, depth: u16) {
+    /// The dots from `x` to `x + n` of a row: greys, owners, pixels, depths, light.
+    #[allow(clippy::type_complexity)]
+    fn row(&mut self, y: i32, x: i32, n: usize) -> (&mut [u8], &mut [u32], &mut [u8], &mut [u16], &mut [u8]) {
         let o = (y * VW + x) as usize;
-        self.px[o] = ink.grey[p as usize & 15];
-        self.owner[o] = owner;
-        self.tex[o] = tex;
-        self.depth[o] = depth;
-        self.light[o] = ink.light;
+        let at = o..o + n;
+        (&mut self.px[at.clone()], &mut self.owner[at.clone()], &mut self.tex[at.clone()], &mut self.depth[at.clone()], &mut self.light[at])
+    }
+
+    /// Row `y` between `xa` and `xb` once more, below itself.
+    fn again(&mut self, y: i32, xa: i32, xb: i32) {
+        let (from, to) = ((y * VW + xa) as usize..(y * VW + xb) as usize, ((y + 1) * VW + xa) as usize);
+        self.px.copy_within(from.clone(), to);
+        self.owner.copy_within(from.clone(), to);
+        self.tex.copy_within(from.clone(), to);
+        self.depth.copy_within(from.clone(), to);
+        self.light.copy_within(from, to);
     }
 
     /// A strip of a surface: one row of a sprite, from `a` to `b`, `y0` to `y1`.
@@ -501,55 +690,155 @@ impl Diorama {
         if ya >= yb || xa >= xb {
             return;
         }
-        // The light changes over the tile, in eight steps.
-        let inks: [Ink; 8] = if (l.0 - l.1).abs() < 0.02 { [ink(s.shade, l.0, mist, fog); 8] } else { std::array::from_fn(|i| ink(s.shade, l.0 + (l.1 - l.0) * (i as f32 + 0.5) / 8.0, mist, fog)) };
-        let row = s.row * s.spr.h / 16;
+        let ty = s.row * s.spr.h / 16;
+        let w = s.spr.w as usize;
         let step = s.spr.w as f32 / (b - a);
-        for x in xa..xb {
-            let tx = (((x as f32 + 0.5 - a) * step) as i32).clamp(0, s.spr.w - 1);
-            let ty = row;
-            let i = (ty * s.spr.w + tx) as usize;
-            let p = match (s.spr.px[i], s.under) {
-                (CLEAR, Some(g)) => g.px[i % g.px.len()],
-                (p, _) => p,
-            };
-            if p == CLEAR {
-                continue;
-            }
-            let ink = &inks[(((x as f32 + 0.5 - a) / (b - a) * 8.0) as usize).min(7)];
-            for y in ya..yb {
-                self.put(x, y, p, ink, s.owner, (ty * 16 + tx) as u8, s.depth);
+        // The pixels of the row, with the ground where one sees through it.
+        let mut line = [CLEAR; 160];
+        let line = &mut line[..w];
+        let o = ty as usize * w;
+        line.copy_from_slice(&s.spr.px[o..o + w]);
+        if let Some(g) = s.under {
+            for (i, p) in line.iter_mut().enumerate().filter(|(_, p)| **p == CLEAR) {
+                *p = g.px[(o + i) % g.px.len()];
             }
         }
-        let r = Rect::new(VIEW.x + xa, VIEW.y + ya, (xb - xa) as u32, (yb - ya) as u32);
-        self.area.entry(s.owner).and_modify(|o| *o = o.union(&r)).or_insert(r);
+        let holes = line.contains(&CLEAR);
+        let tex = (ty * 16) as u8;
+        let n = (xb - xa) as usize;
+        let last = s.spr.w - 1;
+        if (l.0 - l.1).abs() < 0.02 {
+            // The same light all over it.
+            let ink = self.inks.get(s.shade, l.0, mist, fog);
+            if holes {
+                for y in ya..yb {
+                    let (px, owner, texs, depth, lights) = self.row(y, xa, n);
+                    for i in 0..n {
+                        let tx = ((((xa + i as i32) as f32 + 0.5 - a) * step) as i32).clamp(0, last);
+                        let p = line[tx as usize];
+                        if p != CLEAR {
+                            (px[i], owner[i], texs[i], depth[i], lights[i]) = (ink.grey[p as usize & 15], s.owner, tex.wrapping_add(tx as u8), s.depth, ink.light);
+                        }
+                    }
+                }
+            } else {
+                line.iter_mut().for_each(|p| *p = ink.grey[*p as usize & 15]);
+                let (px, owner, texs, depth, lights) = self.row(ya, xa, n);
+                for (i, (p, t)) in px.iter_mut().zip(texs).enumerate() {
+                    let tx = ((((xa + i as i32) as f32 + 0.5 - a) * step) as i32).clamp(0, last);
+                    *p = line[tx as usize];
+                    *t = tex.wrapping_add(tx as u8);
+                }
+                owner.fill(s.owner);
+                depth.fill(s.depth);
+                lights.fill(ink.light);
+            }
+        } else {
+            // The light changes over the tile, in eight steps.
+            let mut parts = [Part::default(); 8];
+            for (i, p) in parts.iter_mut().enumerate() {
+                p.l = l.0 + (l.1 - l.0) * (i as f32 + 0.5) / 8.0;
+                p.light = light(s.shade, p.l, mist);
+            }
+            for y in ya..if holes { yb } else { ya + 1 } {
+                let (px, owner, texs, depth, lights) = self.row(y, xa, n);
+                for i in 0..n {
+                    let t = (xa + i as i32) as f32 + 0.5 - a;
+                    let tx = ((t * step) as i32).clamp(0, last);
+                    let p = line[tx as usize];
+                    if p == CLEAR {
+                        continue;
+                    }
+                    let p = p as usize & 15;
+                    let part = &mut parts[((t / (b - a) * 8.0) as usize).min(7)];
+                    if part.known & 1 << p == 0 {
+                        part.known |= 1 << p;
+                        part.grey[p] = grey(p, s.shade, part.l, mist, fog);
+                    }
+                    (px[i], owner[i], texs[i], depth[i], lights[i]) = (part.grey[p], s.owner, tex.wrapping_add(tx as u8), s.depth, part.light);
+                }
+            }
+        }
+        if !holes {
+            (ya..yb - 1).for_each(|y| self.again(y, xa, xb));
+        }
+        let r = Rect::new(xa, ya, n as u32, (yb - ya) as u32);
+        self.touch(r);
+        let all = &mut self.spans[s.cell];
+        *all = if all.is_empty() { r } else { all.union(&r) };
     }
 
     /// An upright piece: the whole sprite, or (a side) one column of it.
     #[allow(clippy::too_many_arguments)]
     fn wall(&mut self, a: f32, b: f32, y0: f32, y1: f32, of: (&Sprite, Option<i32>), owner: u32, depth: u16, shade: i32, l: f32, mist: f32, fog: u8) {
         let (spr, col) = of;
-        let ink = ink(shade, l, mist, fog);
         let (ya, yb) = ((y0.round() as i32).max(0), (y1.round() as i32).min(self.high));
+        let (xa, xb) = ((a.round() as i32).max(0), (b.round() as i32).min(VW));
+        if ya >= yb || xa >= xb {
+            return;
+        }
+        let ink = self.inks.get(shade, l, mist, fog);
+        let n = (xb - xa) as usize;
+        self.touch(Rect::new(xa, ya, n as u32, (yb - ya) as u32));
+        // The row of the sprite above, if it had no holes.
+        let mut above = -1;
         for y in ya..yb {
             let ty = (((y as f32 + 0.5 - y0) / (y1 - y0) * spr.h as f32) as i32).clamp(0, spr.h - 1);
-            for x in (a.round() as i32).max(0)..(b.round() as i32).min(VW) {
-                let tx = col.unwrap_or_else(|| (((x as f32 + 0.5 - a) / (b - a) * spr.w as f32) as i32).clamp(0, spr.w - 1));
-                let p = spr.px[(ty * spr.w + tx) as usize];
+            if ty == above {
+                self.again(y - 1, xa, xb);
+                continue;
+            }
+            let line = &spr.px[(ty * spr.w) as usize..((ty + 1) * spr.w) as usize];
+            if let Some(col) = col {
+                let p = line[col as usize];
                 if p != CLEAR {
-                    self.put(x, y, p, &ink, owner, 0, depth);
+                    self.fill(y, xa, n, p, &ink, owner, depth);
+                }
+                above = -1;
+                continue;
+            }
+            above = if line.contains(&CLEAR) { -1 } else { ty };
+            let (px, owners, texs, depths, lights) = self.row(y, xa, n);
+            for i in 0..n {
+                let x = xa + i as i32;
+                let tx = (((x as f32 + 0.5 - a) / (b - a) * spr.w as f32) as i32).clamp(0, spr.w - 1);
+                let p = line[tx as usize];
+                if p != CLEAR {
+                    (px[i], owners[i], texs[i], depths[i], lights[i]) = (ink.grey[p as usize & 15], owner, 0, depth, ink.light);
                 }
             }
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    fn fill(&mut self, y: i32, x: i32, n: usize, p: u8, ink: &Ink, owner: u32, depth: u16) {
+        let (px, owners, texs, depths, lights) = self.row(y, x, n);
+        px.fill(ink.grey[p as usize & 15]);
+        owners.fill(owner);
+        texs.fill(0);
+        depths.fill(depth);
+        lights.fill(ink.light);
+    }
+
     /// A plain strip.
     #[allow(clippy::too_many_arguments)]
     fn line(&mut self, a: f32, b: f32, y0: f32, y1: f32, p: u8, ink: &Ink, owner: u32, depth: u16) {
-        for y in (y0.round() as i32).max(0)..(y1.round() as i32).min(self.high) {
-            for x in (a.round() as i32).max(0)..(b.round() as i32).min(VW) {
-                self.put(x, y, p, ink, owner, 0, depth);
-            }
+        let (ya, yb) = ((y0.round() as i32).max(0), (y1.round() as i32).min(self.high));
+        let (xa, xb) = ((a.round() as i32).max(0), (b.round() as i32).min(VW));
+        if ya >= yb || xa >= xb {
+            return;
+        }
+        self.touch(Rect::new(xa, ya, (xb - xa) as u32, (yb - ya) as u32));
+        for y in ya..yb {
+            self.fill(y, xa, (xb - xa) as usize, p, ink, owner, depth);
+        }
+    }
+
+    /// The shadow of something: darker, whatever is there.
+    fn shadow(&mut self, y: i32, xa: i32, xb: i32) {
+        let at = (y * VW + xa) as usize..(y * VW + xb) as usize;
+        for v in self.px[at.clone()].iter_mut().chain(&mut self.light[at]) {
+            *v = (*v as i32 * 150 / 256) as u8;
         }
     }
 
@@ -573,7 +862,7 @@ impl Diorama {
 
     /// A piece of furniture, from the tile's corner `u`, `v`.
     #[allow(clippy::too_many_arguments)]
-    fn prop(&mut self, p: &Prop, u: f32, v: f32, owner: u32, l: f32, mist: f32, fog: u8) {
+    fn prop(&mut self, p: &Prop, u: f32, v: f32, owner: u32, (l, cell): (f32, usize), mist: f32, fog: u8) {
         let cam = self.cam;
         let (x0, x1, z0, z1) = (u + p.x0, u + p.x1, v + p.v0, v + p.v1);
         let n = (((p.v1 - p.v0) * 16.0).round() as i32).max(1);
@@ -581,12 +870,10 @@ impl Diorama {
         // The shadow at its foot.
         let (a, b) = (cam.project(x0, z1, 0.0).0, cam.project(x1, z1, 0.0).0);
         let (y0, y1) = (cam.project(x0, z1, 0.0).1, cam.project(x0, z1 + 0.12, 0.0).1);
-        for y in (y0 as i32).max(0)..(y1 as i32).min(self.high) {
-            for x in (a as i32).max(0)..(b as i32 + 3).min(VW) {
-                let o = (y * VW + x) as usize;
-                self.px[o] = (self.px[o] as i32 * 150 / 256) as u8;
-                self.light[o] = (self.light[o] as i32 * 150 / 256) as u8;
-            }
+        let (ya, yb, xa, xb) = ((y0 as i32).max(0), (y1 as i32).min(self.high), (a as i32).max(0), (b as i32 + 3).min(VW));
+        if ya < yb && xa < xb {
+            self.touch(Rect::new(xa, ya, (xb - xa) as u32, (yb - ya) as u32));
+            (ya..yb).for_each(|y| self.shadow(y, xa, xb));
         }
         let seen = if left { Way::East } else { Way::West };
         for i in 0..n {
@@ -598,7 +885,7 @@ impl Diorama {
             let (of, shade) = if p.way == seen { (&*p.front, 230) } else { (&*p.side, 185) };
             self.wall(e0.min(e1), e0.max(e1) + 1.0, cam.project(0.0, z(i), p.high).1, cam.project(0.0, z(i + 1), 0.0).1, (of, Some(col(of.w))), owner, depth_at(z(i)), shade, l, mist, fog);
             let (y0, y1) = (cam.project(0.0, z(i), p.high).1, cam.project(0.0, z(i + 1), p.high).1);
-            self.span(a, b, y0, y1, &Span { spr: &p.top, under: None, row: i * 16 / n, owner, depth: depth_at(z(i)), shade: 256 }, (l, l), mist, fog);
+            self.span(a, b, y0, y1, &Span { spr: &p.top, under: None, row: i * 16 / n, owner, depth: depth_at(z(i)), shade: 256, cell }, (l, l), mist, fog);
         }
         let of = if p.way == Way::South { &p.front } else { &p.side };
         self.wall(a, b, cam.project(0.0, z1, p.high).1, cam.project(0.0, z1, 0.0).1, (of, None), owner, depth_at(z1), 256, l, mist, fog);
@@ -613,26 +900,61 @@ impl Diorama {
         let (w, h) = (r.w as i32, r.h as i32);
         let (cx, foot) = (r.x + w / 2, r.y + h);
         let (rx, ry) = (w * 9 / 20, (w / 9).max(2));
+        let (xa, xb) = ((cx - rx).max(0), (cx + rx + rx / 3).min(VW));
         for y in (foot - ry * 2).max(0)..(foot + ry).min(self.high) {
-            for x in (cx - rx).max(0)..(cx + rx + rx / 3).min(VW) {
-                let (dx, dy) = ((x - cx - rx / 8) as f32 / rx as f32, (y - foot + ry / 2) as f32 / ry as f32);
-                if dx * dx + dy * dy < 1.0 {
-                    let o = (y * VW + x) as usize;
-                    self.px[o] = (self.px[o] as i32 * 150 / 256) as u8;
-                    self.light[o] = (self.light[o] as i32 * 150 / 256) as u8;
-                }
+            let dy = (y - foot + ry / 2) as f32 / ry as f32;
+            let within = |x: i32| {
+                let dx = (x - cx - rx / 8) as f32 / rx as f32;
+                dx * dx + dy * dy < 1.0
+            };
+            // One run of dots, from its first to its last.
+            if let Some(from) = (xa..xb).find(|x| within(*x)) {
+                let to = (from..xb).rev().find(|x| within(*x)).unwrap_or(from) + 1;
+                self.touch(Rect::new(from, y, (to - from) as u32, 1));
+                self.shadow(y, from, to);
             }
         }
-        let ink = ink(256, l, mist, fog);
-        for y in r.y.max(0)..foot.min(self.high) {
-            for x in r.x.max(0)..(r.x + w).min(VW) {
-                let (tx, ty) = ((x - r.x) * st.spr.w / w, (y - r.y) * st.spr.h / h);
-                let p = st.spr.px[(ty * st.spr.w + tx) as usize];
-                if p != CLEAR {
-                    self.put(x, y, p, &ink, owner, 0, depth_at(v));
+        let ink = self.inks.get(256, l, mist, fog);
+        let (ya, yb, xa, xb) = (r.y.max(0), foot.min(self.high), r.x.max(0), (r.x + w).min(VW));
+        if ya >= yb || xa >= xb {
+            return;
+        }
+        self.touch(Rect::new(xa, ya, (xb - xa) as u32, (yb - ya) as u32));
+        let depth = depth_at(v);
+        // Each row of the sprite is several rows of dots: it is made once, as the greys it
+        // has and the runs in which there is something.
+        let n = (xb - xa) as usize;
+        let (mut greys, mut runs) = (std::mem::take(&mut self.greys), std::mem::take(&mut self.runs));
+        greys.resize(n, 0);
+        let mut made = -1;
+        for y in ya..yb {
+            let ty = (y - r.y) * st.spr.h / h;
+            if ty != made {
+                made = ty;
+                runs.clear();
+                let line = &st.spr.px[(ty * st.spr.w) as usize..((ty + 1) * st.spr.w) as usize];
+                let mut from = None;
+                for (i, g) in greys.iter_mut().enumerate() {
+                    let p = line[((xa + i as i32 - r.x) * st.spr.w / w) as usize];
+                    if p != CLEAR {
+                        *g = ink.grey[p as usize & 15];
+                        from.get_or_insert(i);
+                    } else if let Some(f) = from.take() {
+                        runs.push((f, i));
+                    }
                 }
+                runs.extend(from.map(|f| (f, n)));
+            }
+            let (px, owners, texs, depths, lights) = self.row(y, xa, n);
+            for &(f, t) in &runs {
+                px[f..t].copy_from_slice(&greys[f..t]);
+                owners[f..t].fill(owner);
+                texs[f..t].fill(0);
+                depths[f..t].fill(depth);
+                lights[f..t].fill(ink.light);
             }
         }
+        (self.greys, self.runs) = (greys, runs);
     }
 }
 

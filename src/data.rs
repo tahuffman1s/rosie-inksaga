@@ -17,22 +17,22 @@ mod embedded {
 }
 
 #[derive(Clone, Debug)]
-pub struct Block {
+pub struct Block<'a> {
     pub kind: String,
     pub id: String,
-    pub props: Vec<(String, String)>,
+    pub props: Vec<(&'a str, &'a str)>,
     /// The raw section: its name and its lines (line number, text with its indent).
-    pub raw: Option<(String, Vec<(usize, String)>)>,
-    pub file: String,
+    pub raw: Option<(&'a str, Vec<(usize, &'a str)>)>,
+    pub file: &'a str,
     pub line: usize,
 }
 
-impl Block {
+impl Block<'_> {
     pub fn get(&self, key: &str) -> Option<&str> {
-        self.props.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
+        self.props.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
     }
-    pub fn all<'a>(&'a self, key: &'a str) -> impl Iterator<Item = &'a str> + 'a {
-        self.props.iter().filter(move |(k, _)| k == key).map(|(_, v)| v.as_str())
+    pub fn all<'b>(&'b self, key: &'b str) -> impl Iterator<Item = &'b str> + 'b {
+        self.props.iter().filter(move |(k, _)| *k == key).map(|(_, v)| *v)
     }
     pub fn str(&self, key: &str, default: &str) -> String {
         self.get(key).unwrap_or(default).to_string()
@@ -46,8 +46,8 @@ impl Block {
     pub fn at(&self) -> String {
         format!("{}:{} [{} {}]", self.file, self.line, self.kind, self.id)
     }
-    pub fn raw_named(&self, name: &str) -> Option<&[(usize, String)]> {
-        self.raw.as_ref().filter(|(n, _)| n == name).map(|(_, l)| l.as_slice())
+    pub fn raw_named(&self, name: &str) -> Option<&[(usize, &str)]> {
+        self.raw.as_ref().filter(|(n, _)| *n == name).map(|(_, l)| l.as_slice())
     }
 }
 
@@ -63,13 +63,13 @@ fn header(line: &str) -> Option<(String, String)> {
 }
 
 /// The blocks of one file. Problems go to `errs` ("file:line: what").
-pub fn parse_blocks(file: &str, text: &str, errs: &mut Vec<String>) -> Vec<Block> {
+pub fn parse_blocks<'a>(file: &'a str, text: &'a str, errs: &mut Vec<String>) -> Vec<Block<'a>> {
     let mut out: Vec<Block> = Vec::new();
     let mut in_raw = false;
     for (i, line) in text.lines().enumerate() {
         let n = i + 1;
         if let Some((kind, id)) = header(line) {
-            out.push(Block { kind, id, props: Vec::new(), raw: None, file: file.to_string(), line: n });
+            out.push(Block { kind, id, props: Vec::new(), raw: None, file, line: n });
             in_raw = false;
             continue;
         }
@@ -81,7 +81,7 @@ pub fn parse_blocks(file: &str, text: &str, errs: &mut Vec<String>) -> Vec<Block
         };
         if in_raw {
             if let Some((_, lines)) = &mut b.raw {
-                lines.push((n, line.trim_end().to_string()));
+                lines.push((n, line.trim_end()));
             }
             continue;
         }
@@ -90,12 +90,12 @@ pub fn parse_blocks(file: &str, text: &str, errs: &mut Vec<String>) -> Vec<Block
             continue;
         }
         if let Some(name) = t.strip_suffix(':').filter(|s| !s.is_empty() && s.chars().all(|c| c.is_ascii_lowercase())) {
-            b.raw = Some((name.to_string(), Vec::new()));
+            b.raw = Some((name, Vec::new()));
             in_raw = true;
             continue;
         }
         match t.split_once('=') {
-            Some((k, v)) => b.props.push((k.trim().to_string(), v.trim().to_string())),
+            Some((k, v)) => b.props.push((k.trim(), v.trim())),
             None => errs.push(format!("{file}:{n}: expected `key = value`, got {t:?}")),
         }
     }
@@ -105,6 +105,11 @@ pub fn parse_blocks(file: &str, text: &str, errs: &mut Vec<String>) -> Vec<Block
 /// Every data file as (path below data/, text).
 pub fn embedded() -> Vec<(String, String)> {
     embedded::FILES.iter().map(|(p, t)| (p.to_string(), t.to_string())).collect()
+}
+
+/// The same as they lie in the binary, without a copy of them.
+pub fn in_binary() -> &'static [(&'static str, &'static str)] {
+    embedded::FILES
 }
 
 /// The same from a folder on disk (the checker, tests of content in progress).
