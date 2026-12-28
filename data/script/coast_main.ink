@@ -144,7 +144,7 @@ script:
 script:
   scene cross crew_nib 31,8 27,6
   * Somebody small bumps into {wren}, croaks "sorry" and hurries on.
-  scene walk crew_nib 21,8
+  scene walk crew_nib 21,6
   * {wren} reaches for the Stylus. It is gone!
   choice
     "Stop! Thief!"
@@ -153,8 +153,8 @@ script:
       * The small figure waves one webbed hand and does not slow down.
     "..."
       * {wren} is already running.
-  scene hero 23,8
-  scene face hero 21,8
+  scene hero 22,6
+  scene face hero 21,6
   scene face crew_nib 21,9
   * By the statue, the thief stops to see what he has won. He is a Murkin, a frog person, in a waistcoat of stitched lily pads. He shakes the quill-knife out of its oilcloth and looks at it.
   * An eye opens on the knife and looks back at him.
@@ -177,7 +177,7 @@ script:
     brakka: HA! He threw it back! A thief with manners. Can we keep him?
   if party saffi
     saffi: That is the worst excuse I have ever heard. I rather like him.
-  scene face crew_nib 23,8
+  scene face crew_nib 23,6
   * Then the frog stops talking. He is staring past {wren}, down the square.
   scene cross psb_watch_grey_a 25,14 25,9
   scene cross psb_watch_grey_b 25,14 26,8
@@ -186,7 +186,6 @@ script:
   if party elowen
     elowen: Redactors. Mister Dele's servants. They used to hide, and now they walk about in daylight.
   "Nib": Oh, mud and lilies. The white-faces. They are looking for a frog. Nib knows which frog.
-  scene walk crew_nib 22,8
   * He hides behind {wren}'s legs.
   "Nib": There is a man all in black and white, called Mister Dele. He says "dele" to a thing, and then the thing is gone. Nib took something out of his pocket once. He has been hunting Nib ever since.
   choice
@@ -1057,6 +1056,8 @@ name = Mister Dele
 sprite = char.dele
 face = face.dele
 script:
+  scene hero 8,5
+  scene face hero 8,3
   * At the bow is the figurehead, a woman with a blotted face. One long grey feather hangs from her on a tarred cord. It is the Plume of Tides.
   * Mister Dele is writing in the air with a quill as long as a boat-hook.
   isl_dele_deck: Insert lamplighter here. And there you are! I do love it when people do as they're told.

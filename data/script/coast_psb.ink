@@ -1030,9 +1030,9 @@ script:
           scene shake
           * The bell of Saint Aumra's rings once, loud and clear, out over the drowned streets and all through the town.
           "The Drowned Verger": Ah. That's how it should sound. Tell Edith I got the bell. Tell her not to wait.
-          * The ghost is gone. His empty gown floats on the water. {wren} is still holding the rope, with his knot in it.
           set psb_bell_rung
           set psb_verger_done
+          * The ghost is gone. His empty gown floats on the water. {wren} is still holding the rope, with his knot in it.
           give psb_chapel_bell_rope
           xp 1100
           quest psb_q_bell 20

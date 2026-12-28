@@ -680,9 +680,8 @@ script:
   if qas_trial_honour
     scene cross qas_ssevrik 19,22 22,22
     qas_ssevrik: Hss. Three of my people are at the east gate with salt-sleds. Sand kills fire better than water. And you took nothing from us, so we will help. (He whistles twice.)
-    scene cross zah_watch_fire_sled 19,21 25,20
-    scene leave zah_watch_fire_sled
-    * The Serrak pull their sleds full of sand straight in.
+    scene cross zah_watch_fire_sled 18,22 22,21
+    * The Serrak pull sleds full of sand. They are going straight in.
     add qas_fire 1
   if q.zah_arena == 100 and !zah_arena_thrown
     scene cross zah_khalid 33,22 27,22
@@ -714,7 +713,7 @@ script:
       scene hero 12,12
       * It takes you several goes to lift the shelf, and your eyebrows are gone.
       scene leave zah_watch_copyist_a
-      scene leave zah_watch_copyist_b
+      scene hide zah_watch_copyist_b
       * The copyists run straight to the bucket line to help.
       set qas_copyists_saved
       xp 200
@@ -872,21 +871,58 @@ script:
 [script zah_dome_falls]
 script:
   set zah_dome_down
-  tile zah_city 23,16 z
-  tile zah_city 24,16 %
+  tile zah_city 19,15 z
+  tile zah_city 20,15 %
+  tile zah_city 21,15 z
+  tile zah_city 22,15 z
+  tile zah_city 23,15 z
+  tile zah_city 24,15 z
+  tile zah_city 25,15 %
+  tile zah_city 26,15 z
+  tile zah_city 27,15 z
+  tile zah_city 28,15 z
+  tile zah_city 29,15 z
+  tile zah_city 30,15 z
+  tile zah_city 31,15 %
+  tile zah_city 19,16 z
+  tile zah_city 20,16 z
+  tile zah_city 21,16 z
+  tile zah_city 22,16 %
+  tile zah_city 23,16 %
+  tile zah_city 24,16 z
   tile zah_city 25,16 z
   tile zah_city 26,16 z
   tile zah_city 27,16 %
-  tile zah_city 22,17 %
+  tile zah_city 28,16 z
+  tile zah_city 29,16 z
+  tile zah_city 30,16 %
+  tile zah_city 31,16 z
+  tile zah_city 19,17 %
+  tile zah_city 20,17 z
+  tile zah_city 21,17 z
+  tile zah_city 22,17 z
   tile zah_city 23,17 z
-  tile zah_city 24,17 z
-  tile zah_city 25,17 z
+  tile zah_city 24,17 %
+  tile zah_city 25,17 %
   tile zah_city 26,17 z
   tile zah_city 27,17 z
   tile zah_city 28,17 z
+  tile zah_city 29,17 z
+  tile zah_city 30,17 %
+  tile zah_city 31,17 z
+  tile zah_city 19,18 z
+  tile zah_city 20,18 z
+  tile zah_city 21,18 %
+  tile zah_city 22,18 z
+  tile zah_city 23,18 z
   tile zah_city 24,18 z
   tile zah_city 25,18 z
   tile zah_city 26,18 z
+  tile zah_city 27,18 z
+  tile zah_city 28,18 %
+  tile zah_city 29,18 z
+  tile zah_city 30,18 z
+  tile zah_city 31,18 z
 
 # ================================================================ the Tomb
 
@@ -1141,8 +1177,8 @@ script:
   give sovereign_remedy 2
   * The Calligarch turns north. She sends the litter home empty, and walks.
   scene leave qas_watch_guard
+  scene hide zah_hashim
   scene leave zah_nasrin
-  scene leave zah_hashim
   scene hide zah_watch_fire_guard
   quest mq04 100
   run plume_check

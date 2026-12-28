@@ -281,8 +281,8 @@ group = 1 dune_scorpion dune_scorpion
 # ---------------------------------------------------------------- what stands on their floors
 
 [more qas_dunes_camp]
-at 7,0 = show fx.smoke 3.5 on ^ if q.mq04 >= 70 and q.mq04 < 80 and qas_smoke_seen
-at 9,0 = show fx.smoke 3 on ^ if q.mq04 >= 70 and q.mq04 < 80 and qas_smoke_seen
+at 7,0 = show fx.smoke 3.5 on ^ if q.mq04 < 80 and qas_smoke_seen
+at 9,0 = show fx.smoke 3 on ^ if q.mq04 < 80 and qas_smoke_seen
 
 [more qas_stacks_4]
 at 18,12 = show tile.show.censer 1.2 on . if q.mq04 < 40
@@ -296,11 +296,11 @@ at 31,28 = npc qas_exile_guard if q.mq04 < 65
 at 30,26 = npc qas_exile_guard if q.mq04 < 65
 
 [more qas_tomb_1]
-at 5,25 = show tile.show.bronze 2 on . if !qas_r1
+at 5,25 = show tile.show.bronze 1.1 on . if !qas_r1
 at 6,24 = show tile.home.mirror 1.6 on #
 
 [more qas_tomb_2]
-at 24,6 = show tile.show.plates 2 on . if !qas_r2
+at 24,6 = show tile.show.plates 1.1 on . if !qas_r2
 at 24,8 = show tile.show.plates 2 on . if !qas_r2
 
 [more qas_tomb_3]
