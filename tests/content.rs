@@ -242,3 +242,57 @@ fn everyone_has_a_face_that_moves() {
         assert!(sprites.has(&format!("{}.blink", n.face)) || sprites.has(&format!("{}.talk", n.face)) || n.face == "face.oblivar", "{} does not move", n.face);
     }
 }
+
+/// The arrow of the main quest: at every stage of every main quest something is known to
+/// move it on, and a way there is known from where the game begins.
+#[test]
+fn the_guide_knows_where_the_main_quests_go() {
+    let (db, _, _) = load();
+    let g = inksaga::guide::Guide::new(&db);
+    let mut lost = Vec::new();
+    for q in db.quests.values().filter(|q| q.kind == "main") {
+        for (stage, _) in &q.stages {
+            let next = g.next(&q.id, *stage);
+            let goals: Vec<&str> = next.iter().map(|m| m.map.as_str()).collect();
+            if goals.is_empty() || (!goals.contains(&"hlm_village") && g.way_to("hlm_village", &goals).is_none()) {
+                lost.push(format!("{} {stage}", q.id));
+            }
+        }
+    }
+    // The burning hall of the Library: the scene that begins the stage puts the party there.
+    lost.retain(|l| l != "mq04 75");
+    assert!(lost.is_empty(), "no way known: {lost:?}");
+}
+
+/// Three saves that leave each other alone; and a spoilt one is read from the one before.
+#[test]
+fn three_saves_and_a_spare() {
+    let (db, sprites, _) = load();
+    let dir = tempfile::tempdir().unwrap();
+    let mut g = Game::new(db.clone(), sprites.clone(), Some(dir.path().to_path_buf()));
+    for (slot, gold) in [(0, 10), (2, 30)] {
+        g.slot = slot;
+        g.new_game();
+        g.debug_go("hlm_village", "K");
+        g.save.gold = gold;
+        g.write_save();
+        g.save.gold += 1;
+        g.write_save();
+    }
+    std::fs::write(dir.path().join("save.toml"), "spoilt").unwrap();
+    let mut g = Game::new(db, sprites, Some(dir.path().to_path_buf()));
+    g.slot = 2;
+    assert!(g.load_save());
+    assert_eq!(g.save.gold, 31);
+    g.slot = 0;
+    assert!(g.load_save());
+    assert_eq!(g.save.gold, 10);
+    g.slot = 1;
+    assert!(!g.load_save());
+}
+
+#[test]
+fn the_clock_tells_am_and_pm() {
+    use inksaga::game::clock;
+    assert_eq!([clock(0, 5, false), clock(11, 59, false), clock(12, 0, false), clock(18, 41, false), clock(18, 41, true)], ["12:05 AM", "11:59 AM", "12:00 PM", "6:41 PM", "18:41"]);
+}

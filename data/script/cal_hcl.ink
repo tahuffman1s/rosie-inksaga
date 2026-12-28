@@ -132,7 +132,7 @@ script:
       hcl_hesper: A pen. The gods had only one. We call it the First Pen.
     "Then they can't. Can they?"
       hcl_hesper: I wish I could say no. I am not sure.
-  hcl_hesper: When the world was finished, the gods broke the First Pen, so that nobody could use it to erase things. They gave away its five feathers. We call them the Plumes. Dawn went to Qasreth. Stone went to the Dvarrin, the mountain folk. Leaf went to the Sylvar, the forest folk. Tides went to the sea-folk, and Dusk to the monks of Morrow.
+  hcl_hesper: The gods broke the First Pen, so nobody could use it to erase things. They gave away its five feathers, the Plumes. Dawn went to Qasreth, Stone to the Dvarrin of the mountains, Leaf to the Sylvar of the forest, Tides to the sea-folk, and Dusk to the monks of Morrow.
   hcl_hesper: You know the rhyme. Every child does. "Five to write and one to mend..."
   hcl_saffi: "...crown the hand that holds the pen." It's a skipping song. We had different words at home.
   hcl_hesper: It is also the last line left of a very old book. This school burned that book eight hundred years ago. I would like to know why.
@@ -189,7 +189,7 @@ script:
     hcl_hesper: The King wants them kept safe. The vault below the Stacks is ready. ...You look tired, {wren}. So am I. It is nearly over.
   elif plume_leaf and plume_stone and plume_dawn
     hcl_hesper: Leaf, Stone and Dawn. You have three. Osric would be so proud of you.
-    hcl_hesper: There are two left, and now I know where they are. The Plume of Tides went to the Merrow, the sea-folk, and they lost it. Follow the coast road east to Port Sable and ask about the pirates' flag. The Plume of Dusk is with the Ashen Monks at the Moon Abbey, in the Gloamfen, south and west of here. They will not hide it, but you will have to earn it.
+    hcl_hesper: Two are left. The Plume of Tides went to the Merrow, the sea-folk, and they lost it. Follow the coast road east to Port Sable and ask about the pirates' flag. The Plume of Dusk is at the Moon Abbey in the Gloamfen, south-west of here. The monks will make you earn it.
     if !plume_tides and !plume_dusk
       hcl_hesper: You can take them in either order.
   elif plume_leaf or plume_stone or plume_dawn

@@ -910,7 +910,7 @@ script:
   if party saffi
     saffi: No. It isn't, is it? Wait. Wait! "Let the one who comes read aloud what I could not." It was on the DOOR! We have to READ them!
     * She picks up the nearest scroll. Her hands are shaking. She breaks the seal and reads it all. Then she reads it aloud.
-    saffi: "To the Calligarch, from Roshan, a widow of the oasis of Tamar. My husband is dead, and the Warden has taken away his share of the east well. I have four children and a row of date palms. I ask for one dipper of water a day, until the eldest is grown. I can pay in dates."
+    saffi: "To the Calligarch, from Roshan, a widow of Tamar. My husband is dead, and the Warden has taken his share of the east well. I have four children and a row of date palms. I ask for one dipper of water a day, until the eldest is grown. I can pay in dates."
     saffi: ...Nobody answered her. She must have waited and waited, and then she... (She wipes her face with her sleeve.) Right.
     saffi: Granted. One dipper. No, TWO. And she can keep her dates. Signed, Safiya al-Zahir, of the blood, for the Calligarch. I'm writing it on the back. There. It's eleven hundred years late and I'm SORRY.
     * The scroll in her hands lies still. It is only paper now. All the other scrolls turn a little toward her.

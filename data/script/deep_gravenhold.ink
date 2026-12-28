@@ -261,7 +261,7 @@ script:
     grv_ivar: You had your hand on the white stone. I saw your lips move. Tell me the truth. Is it there?
     * You tell him that the whole oath is there, with forty names under it. His is the thirty-first.
     grv_ivar: Thirty-first. Yes! I stood next to a man who had hiccups. I had forgotten the hiccups. It is THERE. I was telling the truth.
-    grv_ivar: But nobody else can read it. I can do two things. I can stand here for nine days without an oath, where everyone can see, and then swear it again with you as my witness. Or Oddny the tagsmith makes me new tags tonight, in secret, and nobody will know they were ever blank. She says that is no lie, if the oath is true.
+    grv_ivar: But nobody else can read it. I can stand here for nine days without an oath, where everyone can see, and then swear it again with you as my witness. Or Oddny the tagsmith makes me new tags tonight, in secret. She says that is no lie, if the oath is true.
     choice
       "Stand here for the nine days. I'll be your witness."
         grv_ivar: I was hoping you would say the other thing. But you are right. I don't want to hide it.

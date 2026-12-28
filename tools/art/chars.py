@@ -81,7 +81,18 @@ GEO = {
 }
 
 
-def person(f="d", build="human", skin="d", hair=("short", "3"), outfit=("tunic", "7", "b"),
+# What the last person drawn from the front was made of: their other sides are drawn from
+# the same recipe (see `turned`).
+LAST = {"kw": None, "hats": []}
+
+
+def person(f="d", **kw):
+    if f == "d":
+        LAST["kw"], LAST["hats"] = kw, []
+    return body(f, **kw)
+
+
+def body(f="d", build="human", skin="d", hair=("short", "3"), outfit=("tunic", "7", "b"),
            legs="4", shoes="2", cloak=None, beard=None, ears=False, eyes="1", belt="2",
            hy=None, sleeves=None, hands=None):
     """Draws a person, not yet outlined. f: 'd' front, 'u' back, 'l' profile."""
@@ -357,6 +368,8 @@ def person(f="d", build="human", skin="d", hair=("short", "3"), outfit=("tunic",
 # ------------------------------------------------------------------ hats
 
 def hat(c, f, kind, a="5", b="c"):
+    if f == "d":
+        LAST["hats"].append((kind, a, b))
     hx0, hx1, hy0, hy1 = c.geo[:4]
     if kind == "cap":                       # soft cap with a small peak
         c.h(hx0 + 1, hx1 - 1, hy0 - 1, a)
@@ -619,9 +632,55 @@ def merrow(skin="b", fin="5"):
 # ------------------------------------------------------------------ registry
 
 OUT = []
+# These have their other sides drawn by hand.
+TURNED = {f"char.{n}" for n in ("wren", "corwin", "saffi", "elowen", "brakka", "nib", "mari", "isolde", "serrak", "merrow", "glub", "murkin_a", "murkin_b")}
+
+
+def turned(name, c, post, line):
+    """The side and the back of a person whose front `c` is about to be added: the recipe
+    drawn that way round, and of what was placed by hand only what belongs there: things
+    on the head, bands right round the body, and what is held (which changes sides)."""
+    def bare(f):
+        n = body(f, **LAST["kw"])
+        for h in LAST["hats"]:
+            hat(n, f if f != "d" else "D", *h)
+        return n
+    front = bare("d")
+    hy0 = c.geo[2]
+    by0 = c.geo[6]
+    for f in "ul":
+        n = bare(f)
+        for y in range(N):
+            diff = [x for x in range(N) if c.g[y][x] != front.g[y][x]]
+            band = len([x for x in diff if 3 <= x <= 12]) >= 7 and y >= by0
+            for x in diff:
+                held = x <= 2 or x >= 13
+                if y <= hy0 + 1 or band:
+                    if f == "l" and band and not 5 <= x <= 10:
+                        continue
+                    if c.g[y][x] is not None or y < hy0:
+                        n.p(x, y, c.g[y][x])
+                elif held and c.g[y][x] is not None:
+                    n.p(15 - x, y, c.g[y][x])
+        n.outline(line)
+        if post:
+            t = C()
+            post(t)
+            for y in range(N):
+                for x in range(N):
+                    if t.g[y][x] is not None and (x <= 3 or x >= 12):
+                        n.p(15 - x, y, t.g[y][x])
+        if name in ("char.faded.d", "char.tom.d"):
+            post(n)
+        if name == "char.oblivar.d" and f == "u":
+            n.recolor(lambda v: "1" if v == "f" else v)   # the blank is his face only
+        OUT.append((name[:-1] + f, n))
 
 
 def add(name, c, post=None, line="0"):
+    if name.endswith(".d") and LAST["kw"] is not None and hasattr(c, "geo") and name[:-2] not in TURNED:
+        turned(name, c, post, line)
+    LAST["kw"] = None
     c.outline(line)
     if post:
         post(c)
@@ -1582,6 +1641,99 @@ animal("char.crow.d", [
     "......a..a......",
     "................",
 ])
+
+
+# ---- the other sides of those who are not people
+
+def back_of(name, skin, face):
+    """From behind: mirrored, and the face (x0, y0, x1, y1) skin."""
+    c = dict(OUT)[f"char.{name}.d"]
+    n = C()
+    for y in range(N):
+        for x in range(N):
+            n.g[y][x] = c.g[y][15 - x]
+    x0, y0, x1, y1 = face
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if n.g[y][x] not in (None, "0"):
+                n.g[y][x] = skin
+    OUT.append((f"char.{name}.u", n))
+
+
+back_of("dog", "b", (4, 6, 11, 9))
+back_of("cat", "3", (5, 8, 10, 9))
+back_of("serrak", "6", (4, 2, 11, 6))
+back_of("merrow", "b", (5, 3, 10, 7))
+
+for who, kw, extra in (("glub", dict(skin="7", belly="e", fat=True), "hat"), ("murkin_a", dict(skin="8", belly="e"), "scarf"),
+                       ("murkin_b", dict(skin="5", belly="c"), "fish")):
+    for f in "ul":
+        c = murkin(f, **kw)
+        dx = 0 if f == "u" else -2
+        if extra == "hat":
+            c.r(6 + dx, 1, 9 + dx, 3, "2"); c.h(5 + dx, 10 + dx, 4, "2"); c.h(6 + dx, 9 + dx, 3, "c")
+        elif extra == "scarf":
+            c.h(5, 10, 12, "5")
+        else:
+            c.r(1, 9, 2, 10, "a")
+        add(f"char.{who}.{f}", c, (lambda c: (c.v(2, 12, 14, "1"), c.p(0, 9, "0"))) if extra == "fish" else None)
+
+c = C()                                      # serrak from the side: a long snout
+c.r(6, 7, 10, 14, "e"); c.v(10, 8, 14, "b"); c.h(5, 11, 14, "e"); c.h(6, 10, 7, "4"); c.h(6, 10, 10, "4")
+c.r(6, 2, 10, 6, "6"); c.r(1, 4, 6, 5, "6"); c.h(2, 7, 6, "c"); c.p(6, 3, "f"); c.p(5, 3, "6"); c.p(6, 3, "0")
+c.p(1, 4, "3"); c.h(8, 9, 1, "a"); c.p(10, 2, "a"); c.p(11, 4, "a")
+for x, y in ((11, 13), (12, 13), (13, 12), (14, 11)):
+    c.p(x, y, "6")
+c.r(7, 9, 8, 10, "c"); c.p(6, 11, "6")
+add("char.serrak.l", c, lambda c: (c.v(3, 8, 14, "1"), c.p(3, 7, "c")))
+
+c = body("l", skin="b", hair=("none", "0"), outfit=("dress", "7", "7"), sleeves="b", hands="b")
+c.h(6, 9, 1, "5"); c.h(7, 9, 0, "5"); c.v(9, 3, 5, "5"); c.v(10, 2, 4, "5"); c.p(10, 3, "d")
+c.r(1, 11, 14, 14, None); c.r(5, 11, 10, 12, "7"); c.r(6, 13, 10, 13, "7"); c.h(6, 13, 14, "5")
+c.p(8, 14, None); c.p(13, 13, "5"); c.p(6, 11, "d"); c.p(8, 12, "d"); c.h(5, 9, 8, "f")
+add("char.merrow.l", c)
+
+animal("char.dog.l", [
+    "................", "................", "................", "................",
+    "...bbbb.........",
+    "..bb1b55......b.",
+    ".fbbbb55.....bb.",
+    "1ffbbb5bbbbbbb..",
+    "ffffbb5bbbbbbbb.",
+    "..ffbbbbbbbbbb9.",
+    "....bbbbbbbbbb9.",
+    "....bffffbbbbb9.",
+    "....bb.bb..bb.9.",
+    "....bb.bb..bb.9.",
+    "....ff.ff..ff.f.",
+    "................"])
+animal("char.cat.l", [
+    "................", "................", "................", "................", "................",
+    "...3..3......33.",
+    "..33..33......3.",
+    "..333333......3.",
+    "..f33333.....33.",
+    ".c333333333333..",
+    "..cc33333333333.",
+    "...333333333333.",
+    "....33333333333.",
+    "....33.33..3333.",
+    "....ff.ff..ffff.",
+    "................"])
+animal("char.chicken.l", [
+    "................", "................", "................", "................", "................",
+    "....5.5.........",
+    "....555.........",
+    "....ffff........",
+    "...6f1ff.....f..",
+    "..66ffff....ff..",
+    "....5fffffffff..",
+    "....fffffccfff..",
+    "....ffffcffff...",
+    ".....ffffffff...",
+    "......6..6......",
+    "................"])
+OUT.append(("char.horse.l", dict(OUT)["char.horse.d"]))
 
 
 # ================================================================== WRITE

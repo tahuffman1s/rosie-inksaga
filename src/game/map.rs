@@ -57,7 +57,19 @@ fn quests(g: &mut Game, y: i32) {
     }
     g.icon("icon.crown", 48, y, 2, Act::Bob { phase: 200, every: 900 });
     gfx::text_in(&mut g.canvas, &mut g.text, &name, &gfx::UI_B, rect(92, y + 4, W - 140, 28), Align::Left, Some(1));
-    gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::UI, rect(50, y + 38, W - 100, lines as i32 * 27), Align::Left, Some(lines));
+    let h = gfx::text_in(&mut g.canvas, &mut g.text, &text, &gfx::UI, rect(50, y + 38, W - 100, lines as i32 * 27), Align::Left, Some(lines));
+    // The star, in words.
+    if let Some(l) = g.lead().filter(|_| g.save.settings.guide) {
+        let go = if l.here {
+            "It is on this map.".to_string()
+        } else if l.edge {
+            format!("Next: {}. Leave by the edge of this map.", l.name)
+        } else {
+            format!("Next: {}.", l.name)
+        };
+        g.sprite("icon.star", 48, y + 44 + h, 2, Blit::default());
+        gfx::text_in(&mut g.canvas, &mut g.text, &go, &gfx::UI_B, rect(92, y + 48 + h, W - 140, 28), Align::Left, Some(1));
+    }
 }
 
 fn edge(g: &mut Game, r: Rect) {
@@ -134,6 +146,11 @@ fn plan(g: &mut Game) -> i32 {
         badge(g, r.x + x * c + c / 2, r.y + y * c + c / 2, k + 1);
     }
     pointer(g, r.x + g.save.x * c + c / 2, r.y + g.save.y * c + 2);
+    if g.save.settings.guide {
+        if let Some((x, y)) = g.lead().and_then(|l| l.at) {
+            star(g, r.x + x * c + c / 2, r.y + y * c + c / 2);
+        }
+    }
     let mut y = r.bottom() + 18;
     for (k, (name, _, _)) in ways.iter().enumerate() {
         let x = 50 + (k as i32 % 3) * 245;
@@ -144,6 +161,11 @@ fn plan(g: &mut Game) -> i32 {
         }
     }
     y
+}
+
+/// Where the main quest goes on.
+fn star(g: &mut Game, x: i32, y: i32) {
+    g.act("icon.star", x - 24, y - 26, 3, Blit::default(), Act::Bob { phase: 200, every: 450 }, rect(0, 0, W, H));
 }
 
 fn badge(g: &mut Game, x: i32, y: i32, n: usize) {
@@ -251,6 +273,12 @@ fn chart(g: &mut Game, m: &Menu) -> i32 {
     }
     if let Some((x, y)) = at {
         pointer(g, r.x + x * s, r.y + y * s - 14);
+    }
+    if g.save.settings.guide {
+        let lead = g.lead().and_then(|l| l.place).and_then(|p| db.places.get(&p)).filter(|p| p.world == world_id).map(world::place_at);
+        if let Some((x, y)) = lead.filter(|p| Some(*p) != at) {
+            star(g, r.x + x * s, r.y + y * s);
+        }
     }
     let _: &Map = wm;
     r.bottom() + 6

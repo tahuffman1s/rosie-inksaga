@@ -426,7 +426,7 @@ face = face.folk.child_m.2
 script:
   if q.mab_kind == 0
     mab_orrin: Please. You're from outside. You won't tell anyone I told you?
-    mab_orrin: I shelve the lives after they've been read. I'm not meant to read them, but I looked at one. Old Tolk the puntman's. In the book he owed his brother money when he died, and they weren't speaking. But in the Reading they'd made up again at the end. There was a bit with a dog.
+    mab_orrin: I shelve the lives after they've been read. I looked at one. Old Tolk the puntman's. In the book, he and his brother weren't speaking when he died. But in the Reading they'd made up again at the end. There was a bit with a dog.
     mab_orrin: Somebody is changing the lives of the dead. That's the worst thing you can do here. Will you find out who? I daren't. I'm eleven.
     quest mab_kind 10
   elif q.mab_kind == 10

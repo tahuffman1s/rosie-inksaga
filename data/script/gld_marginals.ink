@@ -422,7 +422,7 @@ script:
   gld_maud_den: Sit down here by me, dear. That's it. Nobody looks at us down here.
   gld_maud_den: I've been forty years on the corner of the Lanternmarket. The whole city walks past a flower-seller, and nobody lowers their voice. I knew who the bailiff was coming for before he did.
   gld_maud_den: It started small. A Mrs Garrow was going to be put out of her house on a Tuesday. On the Monday the bailiff bought flowers for his wife, and I took the list out of his pocket. Without it he couldn't find the house. She still lives there.
-  gld_maud_den: Then I found a boy who was good with locks and getting into trouble, and I gave him better work. Then there were two. Then there was a den. Then someone in Zahirat wrote to ask how it's done. Now I've a man in the Calligarch's laundry, and I still have to be at the stall by six.
+  gld_maud_den: Then I found a boy who was good with locks, and I gave him better work. Then there were two. Then there was a den. Then someone in Zahirat asked how it's done. Now I've a man in the Calligarch's laundry, and I still have to be at the stall by six.
   choice
     "Why 'the Footnote'?"
       gld_maud_den: Because nobody reads the footnotes, dear. The big print says "the King's Peace". The little print at the bottom says "*except in the Low Wards". Somebody has to look after the people in the little print.

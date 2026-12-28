@@ -5,8 +5,8 @@ name = The Roll of Greywatch
 kind = side
 region = Caldermark
 level = 10
-stage 10 = The Serjeant read the names of the garrison aloud every night. Wat the drummer-boy says the men only Faded when he stopped. The roll of names should be in the guard-room chest, on the second floor of the keep. There are two people who could use it. Princess Rosalind, at Calder Keep, could put the names on new badges. The Prior of Saint Aumra's Rest, east of Highcalder, could have them read aloud every day. You can only give it to one.
-stage 20 = You have the Muster Roll of Greywatch, with ninety-one names. Give it to Princess Rosalind at Calder Keep, who could put the names on new badges. Or give it to the Prior of Saint Aumra's Rest, on the hill east of Highcalder, who could have them read aloud every day. You can only give it to one.
+stage 10 = The Serjeant read out the garrison's names every night, and the men only Faded when he stopped. The roll of names should be in the guard-room chest, on the second floor. Princess Rosalind at Calder Keep or the Prior of Saint Aumra's Rest, east of Highcalder, could use it. Only one of them can have it.
+stage 20 = You have the Muster Roll of Greywatch, with ninety-one names. Princess Rosalind at Calder Keep could put them on new badges. The Prior of Saint Aumra's Rest, on the hill east of Highcalder, could have them read aloud every day. Give it to one of them.
 
 [npc gry_wat]
 name = Wat

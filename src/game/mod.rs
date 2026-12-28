@@ -67,6 +67,9 @@ pub(crate) enum Mode {
     Namer { hero: String, name: String },
     GameOver,
     Ending { n: i32, page: usize },
+    /// The three saves: to go on with one, or (`new`) to begin where one is. `ask`: the
+    /// one that would be lost, tapped once.
+    Slots { new: bool, ask: Option<usize> },
 }
 
 pub struct Game {
@@ -125,6 +128,28 @@ pub struct Game {
     bars: std::collections::HashMap<String, (i32, i32, u64)>,
     /// A quest has moved on since the quests were last looked at.
     news: bool,
+    /// Which of the three saves is played.
+    pub slot: usize,
+    /// Which way the people of the map look (as `Save::dir`), where not to the front.
+    facing: std::collections::HashMap<usize, u8>,
+    guide: Rc<crate::guide::Guide>,
+    /// What the guide said last, and what it was asked.
+    lead: Option<(String, Option<Lead>)>,
+}
+
+/// Where the main quest goes on.
+#[derive(Clone, Debug, Default)]
+pub struct Lead {
+    /// The tile of this map to go to.
+    pub at: Option<(i32, i32)>,
+    /// It is the one who is wanted, and not the way there.
+    pub here: bool,
+    /// Go off the edge of the map.
+    pub edge: bool,
+    /// The place on the world map, and its name.
+    pub place: Option<String>,
+    /// The name of the map where it goes on.
+    pub name: String,
 }
 
 pub(crate) struct Env<'a> {
@@ -186,6 +211,39 @@ impl Vars for Env<'_> {
                 }
             }
         }
+    }
+}
+
+/// How many games can be kept.
+pub const SLOTS: usize = 3;
+
+/// The time of day as the player wants it told.
+pub fn clock(hour: i32, minute: i32, h24: bool) -> String {
+    if h24 {
+        format!("{hour}:{minute:02}")
+    } else {
+        format!("{}:{minute:02} {}", (hour + 11) % 12 + 1, if hour < 12 { "AM" } else { "PM" })
+    }
+}
+
+/// Which way one looks who looks that way (as `Save::dir`).
+fn facing(dx: i32, dy: i32) -> u8 {
+    if dx.abs() > dy.abs() {
+        if dx < 0 { 2 } else { 3 }
+    } else if dy < 0 {
+        1
+    } else {
+        0
+    }
+}
+
+/// The sprite of that side, and whether it is mirrored.
+fn side_of(dir: u8) -> (&'static str, bool) {
+    match dir {
+        1 => ("u", false),
+        2 => ("l", false),
+        3 => ("l", true),
+        _ => ("d", false),
     }
 }
 
@@ -275,7 +333,13 @@ impl Game {
             talks: 0,
             bars: std::collections::HashMap::new(),
             news: false,
+            slot: 0,
+            facing: std::collections::HashMap::new(),
+            guide: Rc::default(),
+            lead: None,
         };
+        g.guide = Rc::new(crate::guide::Guide::new(&g.db));
+        g.slot = g.last_slot().unwrap_or(0);
         g.paint();
         g
     }
@@ -352,6 +416,7 @@ impl Game {
             Mode::Namer { .. } => "namer",
             Mode::GameOver => "gameover",
             Mode::Ending { .. } => "ending",
+            Mode::Slots { .. } => "slots",
         }
     }
     /// What is being said or asked, for tests and the bot.
@@ -373,7 +438,19 @@ impl Game {
     // ------------------------------------------------------------ saving
 
     fn save_path(&self) -> Option<PathBuf> {
-        self.save_dir.as_ref().map(|d| d.join("save.toml"))
+        self.slot_path(self.slot)
+    }
+    fn slot_path(&self, slot: usize) -> Option<PathBuf> {
+        self.save_dir.as_ref().map(|d| d.join(["save.toml", "save2.toml", "save3.toml"][slot % SLOTS]))
+    }
+    /// The save written last.
+    fn last_slot(&self) -> Option<usize> {
+        (0..SLOTS).filter_map(|i| Some((std::fs::metadata(self.slot_path(i)?).ok()?.modified().ok()?, i))).max().map(|(_, i)| i)
+    }
+    /// What is in a save; if it cannot be read, in the one before it (`.bak`).
+    fn read_slot(&self, slot: usize) -> Option<Save> {
+        let p = self.slot_path(slot)?;
+        [p.clone(), p.with_extension("bak")].iter().find_map(|p| Save::from_text(&std::fs::read_to_string(p).ok()?))
     }
     pub fn has_save(&self) -> bool {
         self.save_path().is_some_and(|p| p.exists())
@@ -388,12 +465,14 @@ impl Game {
                 let _ = std::fs::create_dir_all(dir);
             }
             if std::fs::write(&tmp, self.save.to_text()).is_ok() {
+                // The one before is kept, should this one ever be spoilt.
+                let _ = std::fs::rename(&p, p.with_extension("bak"));
                 let _ = std::fs::rename(&tmp, &p);
             }
         }
     }
     pub fn load_save(&mut self) -> bool {
-        let Some(s) = self.save_path().and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| Save::from_text(&t)) else { return false };
+        let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
         self.vm = None;
         self.pending.clear();
@@ -410,7 +489,7 @@ impl Game {
     }
 
     pub fn new_game(&mut self) {
-        self.save = Save::default();
+        self.save = Save { kind: crate::state::SAVE_KIND, ..Save::default() };
         self.save.rng = (self.now_unix as u64) | 1;
         self.rand.set(self.save.rng.wrapping_mul(31) | 1);
         let db = self.db.clone();
@@ -435,6 +514,7 @@ impl Game {
         self.map = m;
         self.homes.clear();
         self.slides.clear();
+        self.facing.clear();
         self.save.map = id.to_string();
         true
     }
@@ -1151,6 +1231,7 @@ impl Game {
                 self.map.ents[i].x = nx;
                 self.map.ents[i].y = ny;
                 self.slides.insert(Some(i), ((x, y), self.now_ms, 620));
+                self.facing.insert(i, facing(dx, dy));
                 // On the page that is shown, it is seen.
                 if nx.div_euclid(PAGE_W) == self.page.0 && ny.div_euclid(PAGE_H) == self.page.1 {
                     self.touch(Dirty::Quick);
@@ -1287,6 +1368,10 @@ impl Game {
         self.touch(Dirty::Some);
         match &e.kind {
             EntKind::Npc(id) => {
+                // They turn to whoever speaks to them.
+                if let Some(i) = self.map.ents.iter().position(|o| (o.x, o.y, o.sym) == (e.x, e.y, e.sym)) {
+                    self.facing.insert(i, facing(self.save.x - x, self.save.y - y));
+                }
                 if let Some(s) = db.npcs.get(id).and_then(|n| n.script.clone()) {
                     self.run(s);
                 } else {
@@ -1379,11 +1464,47 @@ impl Game {
             _ => None,
         };
         match &mut self.mode {
+            Mode::Slots { new, ask } => {
+                let (new, ask) = (*new, *ask);
+                match hit {
+                    Some(id @ 1..=3) => {
+                        let i = id as usize - 1;
+                        let used = self.read_slot(i).is_some();
+                        if new && used && ask != Some(i) {
+                            self.mode = Mode::Slots { new, ask: Some(i) };
+                            self.touch(Dirty::Some);
+                        } else if new {
+                            self.slot = i;
+                            self.new_game();
+                        } else if used {
+                            self.slot = i;
+                            self.load_save();
+                        }
+                    }
+                    Some(9) => {
+                        self.mode = Mode::Title;
+                        self.touch(Dirty::Screen);
+                    }
+                    _ if input == Input::Back => {
+                        self.mode = Mode::Title;
+                        self.touch(Dirty::Screen);
+                    }
+                    _ => {}
+                }
+            }
             Mode::Title => match (input, hit) {
                 (_, Some(1)) | (Input::Forward, _) if self.has_save() => {
                     self.load_save();
                 }
+                (_, Some(2)) if self.last_slot().is_some() => {
+                    self.mode = Mode::Slots { new: true, ask: None };
+                    self.touch(Dirty::Screen);
+                }
                 (_, Some(2)) => self.new_game(),
+                (_, Some(4)) => {
+                    self.mode = Mode::Slots { new: false, ask: None };
+                    self.touch(Dirty::Screen);
+                }
                 (Input::Forward, _) => self.new_game(),
                 (_, Some(3)) => self.quit = true,
                 _ => {}
@@ -1721,6 +1842,52 @@ impl Game {
         self.stage.press(&mut self.canvas, r);
     }
 
+    fn in_view_lead(&self) -> bool {
+        self.save.settings.guide && self.vm.is_none()
+    }
+
+    /// Where the main quest goes on from here, as far as the scripts tell.
+    pub(crate) fn lead(&mut self) -> Option<Lead> {
+        let db = self.db.clone();
+        let (q, stage) = db.quests.values().filter(|q| q.kind == "main").map(|q| (q, self.save.var(&format!("q.{}", q.id)))).find(|(_, s)| *s > 0 && *s < 100)?;
+        // Asked at every step; worked out when something has changed.
+        let key = format!("{}:{}:{stage}:{}:{}", self.map.id, q.id, self.save.vars.len(), self.save.items.len());
+        if let Some((k, l)) = &self.lead {
+            if *k == key {
+                return l.clone();
+            }
+        }
+        let l = self.find_lead(&db, &q.id, stage);
+        self.lead = Some((key, l.clone()));
+        l
+    }
+
+    fn find_lead(&self, db: &Db, q: &str, stage: i32) -> Option<Lead> {
+        let marks = self.guide.next(q, stage);
+        let name_of = |id: &str| db.maps.get(id).map(|m| m.name.clone()).or_else(|| id.rsplit_once('_').and_then(|(d, _)| db.dungeons.get(d)).map(|d| d.name.clone())).or_else(|| db.worlds.get(id).map(|w| w.name.clone())).unwrap_or_default();
+        let near = |sym: char, live: bool| {
+            let me = (self.save.x, self.save.y);
+            self.map.ents.iter().filter(|e| e.sym == sym && (!live || self.ent_live(e))).filter(|e| !matches!(&e.kind, EntKind::Trigger { once: true, .. } if self.save.var(self.flag_of(e, 't').trim_end_matches(|c: char| c.is_ascii_digit())) != 0)).map(|e| (e.x, e.y)).min_by_key(|p| (p.0 - me.0).abs() + (p.1 - me.1).abs())
+        };
+        // Here?
+        if let Some(at) = marks.iter().filter(|m| m.map == self.map.id).filter_map(|m| m.sym).find_map(|s| near(s, true)) {
+            return Some(Lead { at: Some(at), here: true, name: self.map.name.clone(), ..Default::default() });
+        }
+        let goals: Vec<&str> = marks.iter().map(|m| m.map.as_str()).filter(|m| *m != self.map.id).collect();
+        let (hop, maps) = self.guide.way_to(&self.map.id, &goals)?;
+        let mut l = Lead { name: name_of(maps.last()?), ..Default::default() };
+        // The place on the world whose map is the first of those on the way there.
+        l.place = maps.iter().rev().find_map(|m| db.places.values().find(|p| p.map == *m)).map(|p| p.id.clone());
+        match hop {
+            crate::guide::Hop::Sym(s) => l.at = near(s, true).or_else(|| near(s, false)),
+            crate::guide::Hop::Edge => l.edge = true,
+            crate::guide::Hop::Place(p) => {
+                l.at = db.places.get(&p).filter(|p| p.world == self.map.id).map(world::place_at);
+            }
+        }
+        Some(l)
+    }
+
     fn draw_ink(&mut self) {
         let grey = if self.map.verso && self.in_field() { 255 } else { 0 };
         for (a, b) in &self.ink {
@@ -1898,7 +2065,9 @@ impl Game {
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
                     let (from, since, takes) = self.slides.get(&Some(i)).copied().unwrap_or(((e.x, e.y), 0, 0));
                     let act = Act::Person { phase, from: at(from.0, from.1), since, takes };
-                    if !self.act(&format!("{spr}.d"), px, py, 3, Blit { pale, invert, ..Default::default() }, act, VIEW) {
+                    let (side, mirror) = side_of(self.facing.get(&i).copied().unwrap_or(0));
+                    let how = Blit { pale, invert, mirror, ..Default::default() };
+                    if !self.act(&format!("{spr}.{side}"), px, py, 3, how, act, VIEW) && !self.act(&format!("{spr}.d"), px, py, 3, Blit { mirror: false, ..how }, act, VIEW) {
                         self.act("char.villager_m.d", px, py, 3, plain, act, VIEW);
                     }
                 }
@@ -1929,16 +2098,31 @@ impl Game {
         let lead = self.save.party.first().cloned().unwrap_or_else(|| "wren".into());
         let on_water = self.map.tile(me.0, me.1) == '~';
         let base = if on_water { "char.ship".to_string() } else { self.db.heroes.get(&lead).map_or("char.wren".into(), |h| h.sprite.clone()) };
-        let (suffix, mirror) = match self.save.dir {
-            1 => ("u", false),
-            2 => ("l", false),
-            3 => ("l", true),
-            _ => ("d", false),
-        };
+        let (suffix, mirror) = side_of(self.save.dir);
         let (from, since, takes) = self.slides.get(&None).copied().unwrap_or((me, 0, 0));
         let act = Act::Person { phase: self.save.steps as u64, from: at(from.0, from.1), since, takes };
         if !self.act(&format!("{base}.{suffix}"), px, py, 3, Blit { mirror, invert, ..Default::default() }, act, VIEW) {
             self.act(&format!("{base}.d"), px, py, 3, plain, act, VIEW);
+        }
+        // Where the main quest goes on.
+        if self.in_view_lead() {
+            let lead = self.lead().filter(|l| l.at != Some(me));
+            if let Some((x, y)) = lead.and_then(|l| l.at) {
+                let (dx, dy) = (x.div_euclid(PAGE_W) - self.page.0, y.div_euclid(PAGE_H) - self.page.1);
+                let mid = |a: i32, len: u32| a + len as i32 / 2 - 24;
+                let (icon, px, py, scale) = match (dx, dy) {
+                    (0, 0) => {
+                        let (px, py) = at(x, y);
+                        ("icon.arrow.d", px + 8, (py - 34).max(VIEW.y + 2), 2)
+                    }
+                    // On another page of the map: at the edge that leads there.
+                    (1.., _) => ("icon.arrow.r", VIEW.x + VIEW.w as i32 - 52, mid(VIEW.y, VIEW.h), 3),
+                    (..=-1, _) => ("icon.arrow.l", VIEW.x + 4, mid(VIEW.y, VIEW.h), 3),
+                    (_, 1..) => ("icon.arrow.d", mid(VIEW.x, VIEW.w), VIEW.y + VIEW.h as i32 - 52, 3),
+                    _ => ("icon.arrow.u", mid(VIEW.x, VIEW.w), VIEW.y + 6, 3),
+                };
+                self.act(icon, px, py, scale, Blit::default(), Act::Bob { phase: 0, every: 420 }, VIEW);
+            }
         }
     }
 
@@ -1952,11 +2136,11 @@ impl Game {
         self.icon("icon.flag", 8, 1, 2, Act::Flag);
         gfx::text_in(&mut self.canvas, &mut self.text, &name, &gfx::UI_B, rect(46, 5, 430, 30), Align::Left, Some(1));
         self.sprite(&format!("icon.moon.{moon}"), W - 40, 1, 2, Blit::default());
-        gfx::text_in(&mut self.canvas, &mut self.text, &format!("{hour}:{minute:02}"), &gfx::UI_B, rect(W - 130, 5, 84, 30), Align::Right, Some(1));
+        gfx::text_in(&mut self.canvas, &mut self.text, &clock(hour, minute, self.save.settings.clock24), &gfx::UI_B, rect(W - 164, 5, 118, 30), Align::Right, Some(1));
         let gold = self.save.gold.to_string();
         let w = self.text.width(&gold, &gfx::UI_B) as i32;
-        gfx::text_in(&mut self.canvas, &mut self.text, &gold, &gfx::UI_B, rect(W - 150 - w, 5, w + 10, 30), Align::Left, Some(1));
-        self.icon("icon.coin", W - 190 - w, 1, 2, Act::Coin);
+        gfx::text_in(&mut self.canvas, &mut self.text, &gold, &gfx::UI_B, rect(W - 184 - w, 5, w + 10, 30), Align::Left, Some(1));
+        self.icon("icon.coin", W - 224 - w, 1, 2, Act::Coin);
     }
 
     /// Health and Ink, each with its picture: two bars in `r`.
@@ -2096,6 +2280,7 @@ impl Game {
         let mode = std::mem::replace(&mut self.mode, Mode::Field);
         match &mode {
             Mode::Title => self.paint_title(),
+            Mode::Slots { new, ask } => self.paint_slots(*new, *ask),
             Mode::Field => {
                 self.paint_view();
                 self.stage.in_view = self.stage.cast.len();
@@ -2193,10 +2378,42 @@ impl Game {
             self.act(&format!("char.{id}.d"), x, y, 5, Blit::default(), act, rect(0, 0, W, H));
         }
         let has = self.has_save();
-        self.icon_button(rect(212, 720, 400, 92), Some("icon.book"), "Continue", 1, false, !has);
-        self.icon_button(rect(212, 832, 400, 92), Some("icon.quill"), "New game", 2, false, false);
-        self.icon_button(rect(212, 944, 400, 92), Some("icon.x"), "Quit", 3, false, false);
+        for (i, (icon, label, id, dim)) in [("icon.book", "Continue", 1, !has), ("icon.page", "Load game", 4, !has), ("icon.quill", "New game", 2, false), ("icon.x", "Quit", 3, false)].into_iter().enumerate() {
+            self.icon_button(rect(212, 700 + i as i32 * 92, 400, 80), Some(icon), label, id, false, dim);
+        }
         gfx::text_in(&mut self.canvas, &mut self.text, "Tap to walk and talk. Draw a glyph to cast a spell.", &gfx::SMALL, rect(40, 1090, W - 80, 30), Align::Center, Some(1));
+    }
+
+    fn paint_slots(&mut self, new: bool, ask: Option<usize>) {
+        self.page_edge();
+        gfx::text_in(&mut self.canvas, &mut self.text, if new { "Choose a slot for the new game" } else { "Load game" }, &gfx::HEAD, rect(60, 110, W - 120, 44), Align::Center, Some(1));
+        gfx::rule(&mut self.canvas, 120, 176, W - 240);
+        let db = self.db.clone();
+        for i in 0..SLOTS {
+            let r = rect(70, 220 + i as i32 * 230, W - 140, 210);
+            let save = self.read_slot(i);
+            gfx::plate(&mut self.canvas, r, 255, 4);
+            gfx::text_in(&mut self.canvas, &mut self.text, &format!("Slot {}", i + 1), &gfx::SMALL, rect(r.x + 24, r.y + 14, 200, 22), Align::Left, Some(1));
+            if new || save.is_some() {
+                self.hit(r, i as u32 + 1);
+            }
+            let Some(s) = save else {
+                gfx::text_in(&mut self.canvas, &mut self.text, "Empty", &gfx::STORY_I, rect(r.x, r.y + 84, r.w as i32, 40), Align::Center, Some(1));
+                continue;
+            };
+            let lead = s.heroes.first().cloned().unwrap_or_default();
+            let place = db.maps.get(&s.map).map(|m| m.name.clone()).or_else(|| s.map.rsplit_once('_').and_then(|(d, _)| db.dungeons.get(d)).map(|d| d.name.clone())).or_else(|| db.worlds.get(&s.map).map(|w| w.name.clone())).unwrap_or_default();
+            gfx::text_in(&mut self.canvas, &mut self.text, &format!("{}, level {}", lead.name, lead.level), &gfx::HEAD, rect(r.x + 24, r.y + 40, 420, 40), Align::Left, Some(1));
+            gfx::text_in(&mut self.canvas, &mut self.text, &format!("{place}.  {} h {} min.", s.play_s / 3600, s.play_s / 60 % 60), &gfx::UI, rect(r.x + 24, r.y + 86, r.w as i32 - 48, 28), Align::Left, Some(1));
+            for (k, id) in s.party.iter().enumerate() {
+                let face = db.heroes.get(id).map(|h| h.face.clone()).unwrap_or_default();
+                self.portrait(&face, r.x + 26 + k as i32 * 78, r.y + 126, 2, false, 0, 0);
+            }
+            if ask == Some(i) {
+                gfx::text_in(&mut self.canvas, &mut self.text, "Tap again to erase this save and start a new game here.", &gfx::UI_B, rect(r.x + 350, r.y + 118, r.w as i32 - 370, 84), Align::Left, Some(3));
+            }
+        }
+        self.icon_button(rect(262, 960, 300, 84), Some("icon.arrow.l"), "Back", 9, false, false);
     }
 
     fn paint_namer(&mut self, name: &str) {

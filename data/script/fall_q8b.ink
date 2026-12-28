@@ -253,7 +253,7 @@ face = face.folk.scholar.5
 script:
   if q.vrs_roll_q == 0
     vrs_sabel: Name? ... No, wait. You didn't come here the usual way. You're Osric's lamplighter! I have your name already. He put it on the Roll the first day, with "not here yet, thank goodness" beside it.
-    vrs_sabel: I've six hundred and twelve on the Roll. Three people are missing from it, and I can't leave my desk. There's a soldier at the Well-foot who can't find his name. There's a child in the Long House who won't say hers. And there's a man in the Long House who has a name and won't give it.
+    vrs_sabel: I've six hundred and twelve on the Roll. Three are missing, and I can't leave my desk. A soldier at the Well-foot can't find his name. A child in the Long House won't say hers. And a man in the Long House has a name and won't give it.
     choice
       "I'll ask them."
         quest vrs_roll_q 10

@@ -51,6 +51,8 @@ pub enum Act {
     Face { phase: u64, talks: u64, hurt: u64 },
     /// A monster in battle: breathes; recoils when hurt at that moment.
     Foe { phase: u64, hurt: u64 },
+    /// One who strikes at that moment: a lunge towards the other side (`up`: a hero's).
+    Fighter { phase: u64, hurt: u64, strikes: u64, up: bool },
     /// An effect that is seen for a moment.
     Burst { since: u64 },
     /// An icon that calls for a look: up and down, or to and fro.
@@ -72,6 +74,7 @@ pub const BAR_MS: u64 = 550;
 pub const POP_MS: u64 = 260;
 
 pub const HURT_MS: u64 = 420;
+pub const LUNGE_MS: u64 = 360;
 pub const BURST_MS: u64 = 620;
 
 #[derive(Clone)]
@@ -223,6 +226,18 @@ impl Actor {
                     pose = Pose::Breath(self.spr.h * 2 / 3);
                 }
             }
+            Act::Fighter { phase, hurt, strikes, up } => {
+                let t = now.saturating_sub(strikes);
+                if strikes > 0 && t < LUNGE_MS {
+                    // Drawn back, then at them, then home.
+                    let far = [-1, 3, 5, 4, 2, 1][(t * 6 / LUNGE_MS) as usize] * s;
+                    y += if up { -far } else { far };
+                } else if recoil(hurt, &mut x) {
+                    how.shade = now.saturating_sub(hurt) < 110;
+                } else if breath(phase, 1300 + self.spr.h as u64 * 12) {
+                    pose = Pose::Breath(self.spr.h * 2 / 3);
+                }
+            }
             Act::Burst { since } => {
                 let t = now.saturating_sub(since);
                 if t >= BURST_MS {
@@ -242,6 +257,7 @@ impl Actor {
         match self.act {
             Act::Person { since, takes, .. } => now < since + takes,
             Act::Face { hurt, .. } | Act::Foe { hurt, .. } => hurt > 0 && now < hurt + HURT_MS,
+            Act::Fighter { hurt, strikes, .. } => (hurt > 0 && now < hurt + HURT_MS) || (strikes > 0 && now < strikes + LUNGE_MS),
             Act::Burst { since } => now < since + BURST_MS,
             Act::Bar { from, to, since } => from != to && now < since + BAR_MS,
             Act::Pop { since } => now < since + POP_MS,

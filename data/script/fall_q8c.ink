@@ -375,8 +375,8 @@ face = face.folk.ghost.3
 script:
   if q.ast_apology_q == 0
     ast_varro: I am Varro, Strategos of the Third Legion. I was standing here when the city was erased, so I stay here. A soldier holds his post.
-    ast_varro: In the last council I said we should give up the Crown and beg the gods for mercy. The Princess-Scribe was fourteen. She stood up and said the gods were afraid of us and would show no mercy. I called her a child in front of everyone. That night she took the Crown and was gone.
-    ast_varro: She was right. I wrote a letter to tell her I was sorry, but I was afraid to send it. It will be in the Archive to the west, with all the other letters that were never sent. I cannot go. The letters there attack the people who wrote them. Will you bring it to me?
+    ast_varro: In the last council I said we should give up the Crown and beg the gods for mercy. The Princess-Scribe was fourteen. She said the gods were afraid of us and would show no mercy. I called her a child in front of everyone. That night she took the Crown and was gone.
+    ast_varro: She was right. I wrote to tell her I was sorry, but I was afraid to send it. The letter will be in the Archive to the west, with all the others that were never sent. I cannot go. The letters there attack the people who wrote them. Will you bring it to me?
     quest ast_apology_q 10
   elif q.ast_apology_q == 10 and has vrs_letter_varro
     ast_varro: That is my writing. You found it. ... I have fought giants, and I was less afraid of them than of this letter.

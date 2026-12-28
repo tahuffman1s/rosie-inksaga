@@ -37,11 +37,13 @@ pub(crate) struct Menu {
     /// not the map of the place the party is in.
     pub(super) world: OnceCell<Option<Map>>,
     pub(super) wide: Option<bool>,
+    /// Which of [`KINDS`] of items is shown.
+    kind: usize,
 }
 
 impl Menu {
     pub fn at(tab: Tab) -> Menu {
-        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None }
+        Menu { tab, hero: 0, page: 0, view: View::Main, note: String::new(), world: OnceCell::new(), wide: None, kind: 0 }
     }
 }
 
@@ -96,6 +98,44 @@ fn fits(g: &Game, hero: usize, slot: usize) -> Vec<String> {
         })
         .cloned()
         .collect()
+}
+
+/// What the items can be sorted out by.
+const KINDS: [&str; 5] = ["All", "Use", "Gear", "Quest", "Loot"];
+const BAG_ROWS: usize = 8;
+
+fn kind_of(it: &crate::db::Item) -> usize {
+    match it.kind.as_str() {
+        "use" => 1,
+        "weapon" | "armor" | "charm" => 2,
+        "key" | "tome" => 3,
+        _ => 4,
+    }
+}
+
+/// The items carried, of one kind or (0) of all: like with like, and the best last.
+fn bag(g: &Game, kind: usize) -> Vec<(String, i32)> {
+    let mut v: Vec<(&crate::db::Item, i32)> = g.save.items.iter().filter_map(|(id, n)| Some((g.db.items.get(id)?, *n))).filter(|(it, _)| kind == 0 || kind_of(it) == kind).collect();
+    v.sort_by(|(a, _), (b, _)| (kind_of(a), &a.kind, &a.class, a.price, &a.name).cmp(&(kind_of(b), &b.kind, &b.class, b.price, &b.name)));
+    v.into_iter().map(|(it, n)| (it.id.clone(), n)).collect()
+}
+
+/// What putting `it` on would change for a hero: `atk +4 spd -1`.
+fn change(g: &Game, h: &crate::state::Hero, it: &crate::db::Item, slot: Option<usize>) -> String {
+    let worn = match (it.kind.as_str(), slot) {
+        ("weapon", _) => h.weapon.clone(),
+        ("armor", _) => h.armor.clone(),
+        (_, Some(s @ 2..=3)) => Some(h.charms[s - 2].clone()),
+        // A charm goes where there is room.
+        _ => h.charms.iter().find(|c| c.is_empty()).or(h.charms.first()).cloned(),
+    };
+    let old = worn.and_then(|w| g.db.items.get(&w)).map_or([0; 8], |i| i.stats);
+    let d: Vec<String> = STATS.iter().enumerate().filter(|(i, _)| it.stats[*i] != old[*i]).map(|(i, k)| format!("{k} {:+}", it.stats[i] - old[i])).collect();
+    if d.is_empty() {
+        "no change".into()
+    } else {
+        d.join(" ")
+    }
 }
 
 fn stat_line(it: &crate::db::Item) -> String {
@@ -252,6 +292,10 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             }
         }
         (_, Some(id)) if id == 480 || id == 481 => m.wide = Some(id == 481),
+        (_, Some(id)) if (490..495).contains(&id) => {
+            m.kind = (id - 490) as usize;
+            m.page = 0;
+        }
         (_, Some(id)) if (450..460).contains(&id) => {
             let k = m.page * ROWS + (id - 450) as usize;
             match (m.tab, m.view.clone()) {
@@ -300,8 +344,9 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
                     }
                 }
                 (Tab::Items, _) => {
-                    let items: Vec<String> = g.save.items.keys().cloned().collect();
-                    if let Some(id) = items.get(k) {
+                    let k = m.page * BAG_ROWS + (id - 450) as usize;
+                    let items = bag(g, m.kind);
+                    if let Some((id, _)) = items.get(k) {
                         if let Some(it) = db.items.get(id) {
                             m.note = it.desc.clone();
                             match &it.use_ {
@@ -331,6 +376,9 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
             g.upside_down = g.map.verso && g.save.settings.turn_reader;
             g.touch(Dirty::Full);
         }
+        (_, Some(507)) => g.save.settings.foes = (g.save.settings.foes + 1) % 3,
+        (_, Some(508)) => g.save.settings.clock24 = !g.save.settings.clock24,
+        (_, Some(509)) => g.save.settings.guide = !g.save.settings.guide,
         (_, Some(506)) => g.save.settings.motion = !g.save.settings.motion,
         (_, Some(503)) => g.save.settings.living_lamp = !g.save.settings.living_lamp,
         (_, Some(504)) => g.save.settings.auto_text = !g.save.settings.auto_text,
@@ -479,9 +527,13 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 let sub = if stats.is_empty() { label.to_string() } else { format!("{label}  {stats}") };
                 row_in(g, r, 420 + i as u32, &Row { icon, title: what, right: "", sub: &sub, on: false }, 1);
             }
-            g.icon_button(rect(36, y + 330, 373, 72), Some("icon.quill"), "Spells and skills", 424, false, false);
+            // The leader always walks with the party: nothing to choose.
+            let leads = h.id == "wren";
+            g.icon_button(rect(36, y + 330, if leads { 753 } else { 373 }, 72), Some("icon.quill"), "Spells and skills", 424, false, false);
             let walks = g.save.party.contains(&h.id);
-            g.icon_button(rect(416, y + 330, 373, 72), Some("icon.boot"), if walks { "Move to reserve" } else { "Add to party" }, 425, false, false);
+            if !leads {
+                g.icon_button(rect(416, y + 330, 373, 72), Some("icon.boot"), if walks { "Move to reserve" } else { "Add to party" }, 425, false, false);
+            }
             if heroes.len() <= 5 {
                 gfx::text_in(&mut g.canvas, &mut g.text, def.map_or("", |d| d.desc.as_str()), &gfx::STORY_I, rect(50, y + 420, W - 100, 90), Align::Left, Some(2));
             }
@@ -497,7 +549,7 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             for (k, id) in items.iter().skip(page * ROWS).take(ROWS - 1).enumerate() {
                 if let Some(it) = db.items.get(id) {
                     let n = g.save.count(id);
-                    list_row(g, k + 1, 450 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("x{n}"), sub: &format!("{}   {}", stat_line(it), it.desc), on: false });
+                    list_row(g, k + 1, 450 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("x{n}"), sub: &format!("Change: {}\n{}", g.save.heroes.get(m.hero).map_or(String::new(), |h| change(g, h, it, Some(*slot))), it.desc), on: false });
                 }
             }
             if items.is_empty() {
@@ -528,17 +580,21 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
             pager(g, page, pages);
         }
         (Tab::Items, _) => {
-            let items: Vec<(String, i32)> = g.save.items.iter().map(|(k, v)| (k.clone(), *v)).collect();
-            let pages = items.len().div_ceil(ROWS).max(1);
+            for (i, label) in KINDS.into_iter().enumerate() {
+                g.button(rect(41 + i as i32 * 150, 146, 144, 54), label, 490 + i as u32, i == m.kind, false);
+            }
+            let items = bag(g, m.kind);
+            let pages = items.len().div_ceil(BAG_ROWS).max(1);
             let page = m.page.min(pages - 1);
-            for (k, (id, n)) in items.iter().skip(page * ROWS).take(ROWS).enumerate() {
+            for (k, (id, n)) in items.iter().skip(page * BAG_ROWS).take(BAG_ROWS).enumerate() {
                 if let Some(it) = db.items.get(id) {
                     let sub = if matches!(it.kind.as_str(), "weapon" | "armor" | "charm") { format!("{}   {}", stat_line(it), it.desc) } else { it.desc.clone() };
-                    list_row(g, k, 450 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("x{n}"), sub: &sub, on: false });
+                    let r = row_rect(k);
+                    row_in(g, rect(r.x, r.y + 62, r.w as i32, r.h as i32), 450 + k as u32, &Row { icon: &icon_of(it), title: &it.name, right: &format!("x{n}"), sub: &sub, on: false }, 2);
                 }
             }
             if items.is_empty() {
-                gfx::text_in(&mut g.canvas, &mut g.text, "No items yet.", &gfx::STORY_I, rect(50, 180, W - 100, 40), Align::Left, Some(1));
+                gfx::text_in(&mut g.canvas, &mut g.text, if m.kind == 0 { "No items yet." } else { "None of these." }, &gfx::STORY_I, rect(50, 230, W - 100, 40), Align::Left, Some(1));
             }
             g.icon("icon.coin", 380, H - 108, 2, Act::Coin);
             gfx::text_in(&mut g.canvas, &mut g.text, &g.save.gold.to_string(), &gfx::UI_B, rect(422, H - 104, 150, 30), Align::Left, Some(1));
@@ -576,18 +632,21 @@ pub(crate) fn paint(g: &mut Game, m: &Menu) {
                 (501, "icon.boot", "Walking speed", ["Slow", "Normal", "Fast"][(s.stride.clamp(1, 3) - 1) as usize], ""),
                 (506, "icon.eye", "Animation", yes(s.motion), "People, water, grass and faces move. Off saves battery."),
                 (504, "icon.sword", "Auto battle text", yes(s.auto_text), "Off: tap for each line."),
+                (507, "icon.skull", "Difficulty", ["Easy", "Normal", "Hard"][s.foes.clamp(0, 2) as usize], "How strong monsters are. Change it at any time."),
+                (509, "icon.star", "Quest arrow", yes(s.guide), "Shows where the main quest goes next."),
+                (508, "icon.sun", "Clock", if s.clock24 { "24 hours" } else { "AM / PM" }, ""),
                 (503, "icon.lamp", "Dim light in caves", yes(s.living_lamp), "The front light follows the game."),
                 (502, "icon.page", "Flip reader on the Verso", yes(s.turn_reader), "Play upside down on the other side of the world."),
                 (505, "icon.x", "Save and quit to title", "", ""),
             ];
             for (k, (id, icon, label, value, sub)) in rows.iter().enumerate() {
-                let r = rect(60, 160 + k as i32 * 98, W - 120, 88);
+                let r = rect(60, 148 + k as i32 * 76, W - 120, 72);
                 row_in(g, r, *id, &Row { icon, title: label, right: value, sub, on: false }, 1);
             }
             let t = g.save.play_s;
-            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 862, W - 120, 30), Align::Center, Some(1));
-            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. Draw a glyph over it to cast; bigger glyphs cast stronger spells. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 906, W - 140, 80), Align::Center, None);
-            note(g, 1000);
+            gfx::text_in(&mut g.canvas, &mut g.text, &format!("Time played {} h {} min.  {} steps.", t / 3600, t / 60 % 60, g.save.steps), &gfx::UI, rect(60, 916, W - 120, 30), Align::Center, Some(1));
+            gfx::text_in(&mut g.canvas, &mut g.text, "Slash across an enemy to attack. Draw a glyph over it to cast; bigger glyphs cast stronger spells. Scribble on a wall to look for hidden writing.", &gfx::SMALL, rect(70, 950, W - 140, 70), Align::Center, None);
+            note(g, 1020);
         }
     }
 }
@@ -672,10 +731,13 @@ pub(crate) fn paint_shop(g: &mut Game, s: &ShopUi) {
             let price = if s.sell { it.price / 2 } else { it.price };
             let who: Vec<String> = if matches!(it.kind.as_str(), "weapon" | "armor") { g.save.heroes.iter().filter(|h| db.heroes.get(&h.id).is_some_and(|d| d.classes.contains(&it.class))).map(|h| h.name.clone()).collect() } else { Vec::new() };
             let mut sub = stat_line(it);
-            if !who.is_empty() {
+            if !who.is_empty() && !s.sell {
+                // Better or worse than what each of them has now.
+                sub = who.iter().filter_map(|n| g.save.heroes.iter().find(|h| h.name == *n)).map(|h| format!("{}: {}", h.name, change(g, h, it, None))).collect::<Vec<_>>().join(".  ");
+            } else if !who.is_empty() {
                 sub = format!("{sub}   for {}", who.join(", "));
             }
-            let sub = if sub.is_empty() { it.desc.clone() } else { format!("{sub}   {}", it.desc) };
+            let sub = if sub.is_empty() { it.desc.clone() } else if who.is_empty() || s.sell { format!("{sub}   {}", it.desc) } else { sub };
             let short = if !s.sell && g.save.gold < it.price { "Too dear: " } else { "" };
             list_row(g, k, 610 + k as u32, Row { icon: &icon_of(it), title: &it.name, right: &format!("{short}{price} gold, have {have}"), sub: &sub, on: false });
         }

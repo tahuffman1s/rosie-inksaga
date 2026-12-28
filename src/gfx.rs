@@ -56,7 +56,7 @@ impl Sprites {
                 finish(&mut cur, &mut self.map, errs);
                 let w: Vec<&str> = head.split_whitespace().collect();
                 match (w.first(), w.get(1).and_then(|x| x.parse::<i32>().ok()), w.get(2).and_then(|x| x.parse::<i32>().ok())) {
-                    (Some(name), Some(sw), Some(sh)) if sw > 0 && sh > 0 && sw <= 128 && sh <= 128 => {
+                    (Some(name), Some(sw), Some(sh)) if sw > 0 && sh > 0 && sw <= 160 && sh <= 160 => {
                         cur = Some((name.to_string(), Sprite { w: sw, h: sh, px: Vec::with_capacity((sw * sh) as usize) }, n));
                     }
                     _ => errs.push(format!("{file}:{n}: expected `@ name width height`")),

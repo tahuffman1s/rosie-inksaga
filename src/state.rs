@@ -39,6 +39,19 @@ pub struct Settings {
     /// People, water, grass and faces move by themselves.
     #[serde(default = "yes")]
     pub motion: bool,
+    /// Times are told as 18:41 and not as 6:41 PM.
+    #[serde(default)]
+    pub clock24: bool,
+    /// How hard foes are: 0 easy, 1 normal, 2 hard.
+    #[serde(default = "normal")]
+    pub foes: i32,
+    /// An arrow shows where the main quest goes on.
+    #[serde(default = "yes")]
+    pub guide: bool,
+}
+
+fn normal() -> i32 {
+    1
 }
 
 fn yes() -> bool {
@@ -47,12 +60,18 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true }
+        Settings { stride: 2, turn_reader: true, living_lamp: true, auto_text: true, motion: true, clock24: false, foes: 1, guide: true }
     }
 }
 
+/// The kind of save file written now. 2: the walking speeds are slow, normal, fast (before,
+/// 1 was the usual one).
+pub const SAVE_KIND: u32 = 2;
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Save {
+    #[serde(default)]
+    pub kind: u32,
     pub vars: BTreeMap<String, i32>,
     /// Everyone who has joined, in the order they did.
     pub heroes: Vec<Hero>,
@@ -265,7 +284,12 @@ impl Save {
         toml::to_string(self).unwrap_or_default()
     }
     pub fn from_text(s: &str) -> Option<Save> {
-        toml::from_str(s).ok()
+        let mut s: Save = toml::from_str(s).ok()?;
+        if s.kind < 2 && s.settings.stride == 1 {
+            s.settings.stride = 2;
+        }
+        s.kind = SAVE_KIND;
+        Some(s)
     }
 }
 
@@ -286,6 +310,15 @@ mod tests {
         // 2026-12-24 was a full moon (about 01:28 UTC); 2026-12-09 a new moon.
         assert_eq!(moon_phase(1_798_075_680), 4);
         assert_eq!(moon_phase(1_796_800_000), 0);
+    }
+
+    #[test]
+    fn an_old_save_walks_as_it_did() {
+        let mut s = Save::default();
+        s.settings.stride = 1;
+        assert_eq!(Save::from_text(&s.to_text()).unwrap().settings.stride, 2);
+        s.kind = SAVE_KIND;
+        assert_eq!(Save::from_text(&s.to_text()).unwrap().settings.stride, 1);
     }
 
     #[test]

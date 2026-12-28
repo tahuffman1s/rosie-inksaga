@@ -13,7 +13,7 @@ name = A Thumb of Wax
 kind = side
 region = Caldermark
 level = 6
-stage 20 = You have a copy of the King's candle, made a finger shorter than the real one. A clerk from the Keep ordered it in secret. Under-clerk Sprote in the Long Hall will pay for it. Princess Rosalind would want to see it. Or you could ask Father Ansel, at the temple on King's Hill, what to do with it.
+stage 20 = You have a copy of the King's candle, a finger shorter than the real one. Under-clerk Sprote in the Long Hall will pay for it. Princess Rosalind would want to see it. Or ask Father Ansel, at the temple on King's Hill, what to do with it.
 
 [quest hcl_darkrow]
 name = The Dark Row
@@ -1073,7 +1073,7 @@ script:
     hcl_odalys: Four hundred years. We kept the name for four hundred years, so that his letter would find us.
     take bar_letter
     * She breaks the seal. The writing inside is pale and ghostly, but she can read it.
-    "The letter": Odalys. The King has called us to fight on the Downs, and I do not think we can win. If I am not back by lambing, the ewe with the black ear is yours, and so is everything else. I love you. I should have told you before. Wait for me a little. Not too long.
+    "The letter": Odalys. The King has called us to fight on the Downs, and I do not think we can win. If I am not back by lambing, everything I have is yours. I love you. I should have told you before. Wait for me a little. Not too long.
     hcl_odalys: "Not too long." Oh, you silly man. We waited four hundred years.
     hcl_odalys: This ring was hers. It has always gone to the eldest girl, with the name. I want you to have it. You brought us his letter.
     give ring_will

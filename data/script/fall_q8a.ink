@@ -127,7 +127,7 @@ script:
         vrs_tobin: No. Well, I did ask. Goody Ames listened to my stories for forty years. I thought she might remember.
       "They know something is missing. They don't know what."
         vrs_tobin: Aye. I know that feeling. There are names I can't remember myself.
-    vrs_tobin: I've a job for you, if you're going that way. The old Moot Oak came down here the same night as Osric. It's on the green in Lamptown, and it hasn't grown a leaf since. A Sylvar girl looks after it. I think it wants water from home, and this is as near as we've got.
+    vrs_tobin: I've a job for you, if you're going that way. The old Moot Oak came down here the same night as Osric. It's on the green in Lamptown, and it hasn't grown a leaf since. I think it wants water from home, and this is as near as we've got.
     give vrs_upward_water
     quest vrs_tobin_q 10
     vrs_tobin: Don't tip the cup. The water will go up your sleeve.

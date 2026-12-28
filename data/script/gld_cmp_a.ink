@@ -359,7 +359,7 @@ name = The Longest Arm
 kind = companion
 region = Thornwald
 level = 15
-stage 10 = The writing on Elowen's skin is fading. The next lines to go are about a human trapper, Alder Fenn, who died a hundred and fifty years ago. She wants to visit his grave before she forgets him. It is on the third level of Harrow Holt, on the southern edge of the Thornwald. Take Elowen there and rub the stone.
+stage 10 = The writing on Elowen's skin is fading. Next to go are the lines about Alder Fenn, a trapper who died a hundred and fifty years ago. She wants to see his grave before she forgets him. It is on the third level of Harrow Holt, on the southern edge of the Thornwald. Take her there and rub the stone.
 stage 20 = Fenn left her a tin of string and a note she had never seen. Speak to Elowen in any Lodge hall.
 
 [npc cmp_elowen]

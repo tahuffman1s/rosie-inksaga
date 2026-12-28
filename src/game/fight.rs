@@ -49,6 +49,8 @@ pub(crate) struct Fight {
     /// What is seen over the one it happens to, and since when.
     fx: String,
     since: u64,
+    /// Who strikes the blow that is told.
+    by: Option<(bool, usize)>,
 }
 
 impl Fight {
@@ -79,6 +81,7 @@ impl Fight {
             flare: false,
             fx: String::new(),
             since: 0,
+            by: None,
             b,
         };
         f.cur = f.next_hero(0).unwrap_or(0);
@@ -134,6 +137,8 @@ impl Fight {
             *shown = (*shown - a).clamp(0, max);
         }
         self.fx = s.fx.clone();
+        // A spell's first line is about the one who casts it.
+        self.by = s.by.or(s.who.filter(|_| s.amount.is_none() && !matches!(s.fx.as_str(), "" | "miss" | "fall" | "heal" | "buff" | "debuff" | "scan")));
         if s.fx == "storm" {
             self.flare = true;
         }
@@ -151,11 +156,11 @@ impl Fight {
         let total: i32 = sizes.iter().sum();
         let n = sizes.len().max(1) as i32;
         let tall = sizes.iter().copied().max().unwrap_or(32);
-        let scale = [6, 5, 4, 3, 2].into_iter().find(|s| total * s + (n - 1) * 16 <= 780 && tall * s <= 400).unwrap_or(2);
+        let scale = [6, 5, 4, 3, 2].into_iter().find(|s| total * s + (n - 1) * 16 <= 780 && tall * s <= 384).unwrap_or(2);
         let gap = ((800 - total * scale) / (n + 1)).clamp(8, 90);
         let width = total * scale + gap * (n - 1);
         let mut x = VIEW.x + (VIEW.w as i32 - width) / 2;
-        let base = VIEW.y + 520;
+        let base = VIEW.y + FOOT;
         sizes
             .iter()
             .map(|s| {
@@ -165,6 +170,50 @@ impl Fight {
             })
             .collect()
     }
+}
+
+/// Where the foes stand, and where the party does (down from the top of the view).
+const FOOT: i32 = 448;
+const RANK: i32 = 522;
+
+/// Where a battle on this map is fought (`tools/art/scenes.py`).
+fn scene_of(theme: &str, kind: &str, tile: char) -> &'static str {
+    if kind == "world" {
+        return match tile {
+            '~' => "sea",
+            '_' | '+' => "desert",
+            '-' => "marsh",
+            'q' => "snow",
+            'd' | '%' => "pale",
+            _ => "plains",
+        };
+    }
+    match theme {
+        "village" | "city" => "town",
+        "port" => "harbour",
+        "sylvar" | "forest" => "forest",
+        "marsh" => "marsh",
+        "snow" => "snow",
+        "pale" => "pale",
+        "desert_city" | "dunes" => "desert",
+        "ship" => "sea",
+        "cave" | "seacave" | "sewer" => "cave",
+        "mine" => "mine",
+        "ruin" | "tomb" => "crypt",
+        "hall" | "keep" | "abbey" | "dvarrin" => "hall",
+        "library" => "library",
+        "house" | "tent" => "room",
+        "forge" => "forge",
+        "ice" => "ice",
+        "asterane" | "colophon" => "asterane",
+        _ => "plains",
+    }
+}
+
+/// Where the heroes stand: x of each, 64 dots wide.
+fn rank_x(n: usize, i: usize) -> i32 {
+    let step = 150.min(700 / n.max(1) as i32);
+    VIEW.x + (VIEW.w as i32 - step * n as i32) / 2 + step * i as i32 + (step - 64) / 2
 }
 
 fn battle_items(g: &Game) -> Vec<(String, i32)> {
@@ -450,6 +499,17 @@ fn order_word(db: &Db, f: &Fight, a: &Action) -> String {
     }
 }
 
+/// What a blow took, or (less than nothing) what was given back, over who it happened to.
+fn number(g: &mut Game, x: i32, y: i32, amount: i32, since: u64) {
+    let s = if amount >= 0 { format!("{amount}") } else { format!("+{}", -amount) };
+    let w = g.text.width(&s, &gfx::HEAD) as i32 + 28;
+    let b = rect(x - w / 2, y.max(VIEW.y + 4), w, 46);
+    g.act_drawn(b, Act::Pop { since }, |g| {
+        gfx::plate(&mut g.canvas, b, 255, 3);
+        gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(b.x, b.y + 2, w, 40), Align::Center, Some(1));
+    });
+}
+
 /// A glyph's shape, small, for the list of skills.
 fn draw_glyph(g: &mut Game, name: &str, x: i32, y: i32, size: i32) {
     let pts = glyph::drawn(name, x, y, size);
@@ -466,25 +526,13 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
     g.paint_status();
     // The field: far things above, the ground below.
     g.canvas.fill_rect(VIEW, 255);
-    let theme = db.themes.get(&g.map.theme).or_else(|| db.themes.get("common"));
-    let (sky, ground) = theme.map(|t| (t.sky.clone(), t.ground.clone())).unwrap_or_default();
-    if let Some(s) = g.sprites.get(&sky).cloned() {
-        for ty in 0..9 {
-            for tx in 0..17 {
-                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit::default());
-            }
-        }
+    let scene = scene_of(&g.map.theme, &g.map.kind, g.map.tile(g.save.x, g.save.y));
+    if let Some(s) = g.sprites.get(&format!("scene.{scene}")).cloned() {
+        gfx::blit(&mut g.canvas, &s, VIEW.x, VIEW.y, 6, Blit::default());
     }
-    if let Some(s) = g.sprites.get(&ground).cloned() {
-        for ty in 9..12 {
-            for tx in 0..17 {
-                gfx::blit(&mut g.canvas, &s, VIEW.x + tx * 48, VIEW.y + ty * 48, 3, Blit::default());
-            }
-        }
-    } else {
-        g.canvas.fill_rect(rect(VIEW.x, VIEW.y + 432, VIEW.w as i32, 144), 221);
+    if g.map.verso {
+        g.canvas.invert_rect(rect(VIEW.x, VIEW.y, VIEW.w as i32, 312));
     }
-    g.canvas.fill_rect(rect(VIEW.x, VIEW.y + 430, VIEW.w as i32, 2), 0);
     let rects = f.foe_rects(g);
     for (i, r) in rects.iter().enumerate() {
         let foe = &f.b.foes[i];
@@ -496,7 +544,8 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         g.canvas.fill_rect(rect(r.x + 8, r.y + r.h as i32 - 6, r.w as i32 - 16, 8), 170);
         let pale = foe.sprite.contains("ghost") || foe.id.starts_with("faded");
         let struck = matches!(f.mark, Some((false, m, Some(a))) if m == i && a > 0);
-        let act = Act::Foe { phase: i as u64 * 370, hurt: if struck { f.since } else { 0 } };
+        let strikes = if matches!(f.phase, Phase::Playing) && f.by == Some((false, i)) { f.since } else { 0 };
+        let act = Act::Fighter { phase: i as u64 * 370, hurt: if struck { f.since } else { 0 }, strikes, up: false };
         g.act(&foe.sprite, r.x, r.y, scale, Blit { pale, ..Default::default() }, act, VIEW);
         let label = rect(r.x - 30, r.y + r.h as i32 + 6, r.w as i32 + 60, 24);
         let lw = g.text.width(&foe.name, &gfx::SMALL) as i32 + 16;
@@ -508,13 +557,7 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         if let Some((false, mi, amount)) = f.mark {
             if mi == i {
                 if let Some(a) = amount {
-                    let s = if a >= 0 { format!("{a}") } else { format!("+{}", -a) };
-                    let w = g.text.width(&s, &gfx::HEAD) as i32 + 28;
-                    let b = rect(r.x + (r.w as i32 - w) / 2, r.y - 58, w, 46);
-                    g.act_drawn(b, Act::Pop { since: f.since }, |g| {
-                        gfx::plate(&mut g.canvas, b, 255, 3);
-                        gfx::text_in(&mut g.canvas, &mut g.text, &s, &gfx::HEAD, rect(b.x, b.y + 2, w, 40), Align::Center, Some(1));
-                    });
+                    number(g, r.x + r.w as i32 / 2, r.y - 58, a, f.since);
                 }
             }
         }
@@ -523,17 +566,37 @@ pub(crate) fn paint(g: &mut Game, f: &Fight) {
         }
         g.hit(rect(r.x - 6, r.y - 6, r.w as i32 + 12, r.h as i32 + 60), 300 + i as u32);
     }
+    // The party, seen from behind.
+    for (i, h) in f.b.heroes.iter().enumerate() {
+        let (x, y) = (rank_x(f.b.heroes.len(), i), VIEW.y + RANK);
+        let sprite = db.heroes.get(&h.id).map_or("char.wren".to_string(), |d| d.sprite.clone());
+        let fallen = f.shown_h[i] <= 0;
+        g.canvas.fill_rect(rect(x + 6, y + 60, 52, 6), 102);
+        let hit = matches!(f.mark, Some((true, m, Some(a))) if m == i && a > 0);
+        let playing = matches!(f.phase, Phase::Playing);
+        let act = if fallen { Act::Still } else { Act::Fighter { phase: 200 + i as u64 * 310, hurt: if hit && playing { f.since } else { 0 }, strikes: if playing && f.by == Some((true, i)) { f.since } else { 0 }, up: true } };
+        g.act(&format!("{sprite}.u"), x, y, 4, Blit { pale: fallen, ..Default::default() }, act, VIEW);
+        if matches!(f.phase, Phase::Orders) && i == f.cur {
+            g.icon("icon.arrow.d", x + 16, y - 36, 2, Act::Bob { phase: 0, every: 420 });
+        }
+        if let (true, Some((true, m, Some(a)))) = (playing, f.mark) {
+            if m == i {
+                number(g, x + 32, y - 44, a, f.since);
+            }
+        }
+    }
     // The blow, the flame, the frost, over whoever it fell on.
-    if let (Phase::Playing, Some((false, i, _)), Some(r)) = (&f.phase, f.mark, f.mark.and_then(|m| rects.get(m.1))) {
-        if !f.gone[i] {
+    if let (Phase::Playing, Some((hero, i, _))) = (&f.phase, f.mark) {
+        let name = match f.fx.as_str() {
+            "" => String::new(),
+            // A beast readies itself: nothing has struck it.
+            "tech" if f.mark.is_some_and(|m| m.2.is_none()) => String::new(),
+            "tech" => "fx.hit".to_string(),
+            x => format!("fx.{x}"),
+        };
+        let r = if hero { Some(rect(rank_x(f.b.heroes.len(), i), VIEW.y + RANK, 64, 64)) } else { rects.get(i).copied().filter(|_| !f.gone[i]) };
+        if let Some(r) = r {
             let k = (r.w as i32 / 32).clamp(3, 7);
-            let name = match f.fx.as_str() {
-                "" => String::new(),
-                // A beast readies itself: nothing has struck it.
-                "tech" if f.mark.is_some_and(|m| m.2.is_none()) => String::new(),
-                "tech" => "fx.hit".to_string(),
-                x => format!("fx.{x}"),
-            };
             g.act(&name, r.x + (r.w as i32 - 32 * k) / 2, r.y + (r.h as i32 - 32 * k) / 2, k, Blit::default(), Act::Burst { since: f.since }, VIEW);
         }
     }

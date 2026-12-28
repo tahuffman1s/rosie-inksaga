@@ -518,12 +518,12 @@ script:
   "The second hand": Ferrun. There is a baby in my oil cupboard. It was not there at dusk, and the door was shut. With it are a blanket tied in a scholar's knot and a quill-knife. The knife is the splinter of the First Pen from the Athenaeum. But I saw that in its case this morning.
   "The second hand": I have looked for the child's True Name. There is an empty space in the shape of a person, and no name. I do not know whose child it is, or where it is from. I think I should be asking when it is from.
   "The second hand": I am giving up my post. I am going to go and light lamps in some quiet village, and bring this child up like any other. I have been holding it for an hour, Ferrun. And it simply is. Yours in haste and some alarm, Osric.
-  "The second hand": Seven years later. Vaughn Vael has left court, and they say he took the splinter with him. But I have had it all this time, since before he took it. And I know his knot. So I know whose child this is. The child is seven, cannot whistle, and calls me "Os". Tell nobody. Least of all him. It would break his heart.
+  "The second hand": Seven years later. Vaughn Vael has left court. They say he took the splinter, but I had it before then. And I know his knot, so I know whose child this is. The child is seven, cannot whistle, and calls me "Os". Tell nobody. Least of all him. It would break his heart.
   * The third writing is in ash and very shaky. An old blind man wrote it by feel.
-  "The third hand": I write this here because it fits in no other list. This child is not dead, not erased, and was never born. Someone with no True Name is not tied to one place or time. There was room in a cupboard in Hollowmere, so that is where the child came to be. I held this page the night Osric's letter came. It was warm. I have kept it safe for nineteen years, and it has never gone cold. Ferrun.
+  "The third hand": I write this here because it fits in no other list. This child is not dead, not erased, and was never born. Someone with no True Name is not tied to one place or time. I held this page the night Osric's letter came. It was warm, and in nineteen years it has never gone cold. Ferrun.
   * That is all. The rest of the page is empty.
   fx blank
-  * So now you know. You were Liesel Vael's name-day gift. She asked for a brother or sister. Three nights after she was erased, her father wrote you, with a piece of the pen that wrote the world. He left you at a lamplighter's door. You arrived seven years too early, and Osric found you and kept you.
+  * So now you know. You were Liesel Vael's name-day gift. She asked for a brother or sister. After she was erased, her father wrote you, with a piece of the pen that wrote the world. You arrived at a lamplighter's door, seven years too early, and Osric kept you.
   * The gods never wrote you. You are here anyway.
   choice
     "(Fold the page and put it inside your coat.)"

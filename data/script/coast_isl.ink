@@ -5,7 +5,7 @@ name = What Marisol Owes
 kind = side
 region = Sable Isles
 level = 24
-stage 10 = Twenty years ago Marisol Vance asked the god Nix to make her Admiral. In return she promised "whatever I love best on the day I win", and never paid. What she loved best was her first ship, the Blot's Daughter, which sank off the Maw. Aunt Sixes says the currents carry wrecks from the Maw north, into the caves under Merrowdeep. Find something from the Daughter and take it to the Admiral.
+stage 10 = Twenty years ago Marisol Vance promised the god Nix what she loved best, and never paid. It was her first ship, the Blot's Daughter, which sank off the Maw. Aunt Sixes says the currents carry wrecks north, into the caves under Merrowdeep. Find something from the Daughter and take it to the Admiral.
 
 [quest isl_q_ring]
 name = The Ring
@@ -520,7 +520,7 @@ face = face.folk.merrow.3
 script:
   isl_merrow_bather: Sit. Put your feet in. You people from above are always in such a hurry.
   if party elowen
-    isl_merrow_bather: Not this one. This one takes her time. Tree-daughter, the marks on your arm are going. We lose people too. A voice goes out of the song, and we cannot remember whose it was. So we leave a silence where it was. We call it a rest. A rest is still part of the music. Tell your people.
+    isl_merrow_bather: Tree-daughter, the marks on your arm are going. We lose people too. A voice goes out of the song, and we cannot remember whose it was. So we leave a silence where it was. A silence is still part of the music. Tell your people.
     elowen: A rest is still part of the music. Thank you, grandmother. I will tell them.
 
 [npc isl_merrow_child]
@@ -622,7 +622,7 @@ sprite = char.merrow
 face = face.folk.merrow.7
 script:
   isl_merrow_dicer: Do you want to see? Three cowrie shells. Mouth up, or mouth down. We do not bet on it. We ask the water a question, and this is how it answers. My grandmother's grandmother played it on this rock.
-  isl_merrow_dicer: Then a dry man came with three dice. He said it was the same game, but with a prize. She put down the grey feather, because it was the nearest thing. He threw six, six, six, and laughed, and took it away. She waited two days for him to come back. She thought it was still his turn.
+  isl_merrow_dicer: Then a man came with three dice. He said it was the same game, but with a prize. She put down the grey feather, because it was nearest. He threw three sixes, laughed, and took it away. She waited two days. She thought it was still his turn.
   choice
     "Do your people want the feather back?"
       isl_merrow_dicer: No. You people never believe that. He cheated, but she played, and she lost. We keep our word.

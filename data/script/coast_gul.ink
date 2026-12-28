@@ -239,7 +239,7 @@ script:
   if has_ship
     gul_fisher_wyn: That's a real sea-going ship you have. Listen: if you see a patch of white water, flat, with no birds over it, go round. Don't sail in to look. A ship from Port Sable did. It came back, but some of the crew had gone thin and pale.
   else
-    gul_fisher_wyn: The hag doesn't frighten me as much as the white water does. There are flat patches out past the bar where the waves just stop. I put a fishing line down in one. The hook and the lead were gone when I pulled it up, and the line hadn't been cut. The rest of it just wasn't there.
+    gul_fisher_wyn: The white water frightens me more than the hag does. There are flat patches past the bar where the waves just stop. I put a fishing line down in one. When I pulled it up, the end was gone. It hadn't been cut. It just wasn't there.
 
 # ------------------------------------------------------------------ the Net & Needle
 

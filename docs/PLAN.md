@@ -40,6 +40,7 @@ src/glyph.rs    reading a drawn stroke as a glyph
 src/game.rs     the game: field, dialogue, battle, menus; takes Input, paints a Canvas
 src/game/stage.rs  what moves in the picture, and how
 src/game/map.rs    the maps in the menu
+src/guide.rs    where a quest goes on, read out of the scripts
 src/panel.rs    the picture on its way to the panel, as Tusche's dots
 src/main.rs     the RosieApp that feeds the game from the device
 ```
@@ -61,6 +62,19 @@ have drawn frames: `<face>.blink` and `<face>.talk`. In the menus a
 bar goes to its new length, damage springs up, a button goes in under the finger, and the
 icons that want a look bob; words stand still. After 90 seconds without a touch
 everything stands still, so that the panel may rest.
+
+People have three sides (`char.<id>.d` `.u` `.l`): the side and the back are made in
+`tools/art/chars.py` from the recipe of the front. Battles are fought before a scene
+(`tools/art/scenes.py`, chosen by `scene_of` in `src/game/fight.rs`), the party in front with
+their backs to us; whoever strikes lunges.
+
+The quest arrow (`src/guide.rs`) needs nothing from the content: whichever person, trigger
+or rubbing has a script that sets the main quest's next stage is where to go, and the shortest
+way there leads through doors, stairs, places and scripted warps. A test checks that every
+stage of every main quest has such a next step.
+
+There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
+as `.bak`. `Save::kind` tells old files from new.
 
 The game proper never touches the device: `Game::input` and `Game::paint` are
 plain functions, so the simulator, the tests and a bot that plays the whole main

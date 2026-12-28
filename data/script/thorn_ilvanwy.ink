@@ -399,7 +399,7 @@ script:
     ilv_ysane: That is the healer's writing on the label. So this is Wenna's jar. Let me tell you what is in it before you take it to her.
     ilv_ysane: At midsummer Wenna sang the ninth verse in front of the whole city for the first time. She is sixty, which is very young. She forgot the words, just for a moment. Then she found them again and finished. Nobody minded except Wenna.
     ilv_ysane: But she minded so much that she walked to the Glade and had the memory of that night taken out. The verse was part of that memory. She was its only keeper, so when she lost it, everyone who ever sang it lost it too.
-    ilv_ysane: If you give it back to her alone, she gets the verse, and she gets the worst night of her life with it. And now she will know that the song was lost because of her. Give the jar to me instead. I will open it with the whole choir around her, and we will all share it.
+    ilv_ysane: If you give it back to her alone, she gets the verse and the worst night of her life with it. And she will know that the song was lost because of her. Give the jar to me instead. I will open it with the whole choir around her, and we will all share it.
     choice
       "Share it. Nobody should carry that alone."
         take thw_jar_verse
@@ -536,7 +536,7 @@ script:
     give draught 3
     give antidote 2
     give smelling_salts
-  ilv_faelar: Now, I have something to ask. Last autumn I sent out four wardens. Only Tamsel came back, there, by the rack. He was half mad with fear and could not say where the others were. Then he went to the healer, twice. Now he is calm, and he still cannot say, and he does not mind.
+  ilv_faelar: Now, I have something to ask. Last autumn I sent out four wardens. Only Tamsel came back, half mad with fear, and he could not say where the others were. Then he went to the healer, twice. Now he is calm. He still cannot say, and he does not mind.
   ilv_faelar: If the healer has his memory, I want it back. There are three wardens missing. You do not have to search for it. But if you see it, please bring it to me.
   choice
     "If it's there, I'll bring it."

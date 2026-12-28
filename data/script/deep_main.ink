@@ -421,7 +421,7 @@ script:
       "Tell me about Thrain of Lore."
         grv_kettil: Echohall is over three hundred years old and everything bores him, except riddles. He will ask you three. Get two right and he is yours. If you lose, insult him a little and he will let you try again.
       "Tell me about Bryndis of Hearths."
-        grv_kettil: Coalbraid's son went to work in the Company's mines, and a roof fell on him in the Seventh Gallery six years ago. They never found his word-pebble. Every Dvarrin has one, with their first word on it. That is why she votes to shut the surface out. I never had the heart to argue with her.
+        grv_kettil: Coalbraid's son worked in the Company's mines. Six years ago a roof fell on him in the Seventh Gallery. They never found his word-pebble. Every Dvarrin has one, with their first word on it. That is why she votes to shut out the surface.
         grv_kettil: The kobolds in those mines carry off anything that shines. They live on the second level, the miners say. I would look there.
       "And if I can't sway them?"
         grv_kettil: Then you can tell Dorrin to his face that you are going down anyway. Brakka will break the seal, and I will lose the only friend I have in this hall. It would work. But please don't.

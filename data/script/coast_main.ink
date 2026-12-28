@@ -7,7 +7,7 @@ region = Tidewrit Coast
 level = 18
 stage 10 = Port Sable, the free city. The Plume of Tides was given to the sea-folk. Ask what became of it at the Harbourmoot, the big hall at the top of the town.
 stage 20 = The Merrow lost the Plume at dice three hundred years ago. It now hangs on the flagship of the Admiral of the Blotted Flag. Leave the Harbourmoot and find out how to see the Admiral.
-stage 30 = Nib has joined the party. To see the Admiral you need a ship and your name on the quay roll. At the Blotted Flag tavern, at the foot of the Long Stair, win Captain Fenn's sloop at cards or win Captain Brannigan's in a duel. Or clear Lantern Rock lighthouse (over the causeway south-east of the city) for the Harbourmistress.
+stage 30 = Nib has joined the party. To see the Admiral you need a ship and your name on the quay roll. At the Blotted Flag, win Captain Fenn's sloop at cards or Captain Brannigan's in a duel. Or clear Lantern Rock lighthouse, over the causeway south-east of the city, for the Harbourmistress.
 stage 40 = You have a ship. Walk into the sea from any shore to board her. Sail south to Corsair's Rest. The Admiral holds court at the Wrecker's Teeth, at the south end of that island.
 stage 50 = A captain must be "sung in" before seeing the Admiral. Learn a verse of the Tide-Song from the Merrow of Merrowdeep, a sea-cave on an islet east of Lantern Rock, and sing it at the gate.
 stage 55 = The Merrow cannot sing the Tide-Song without its lowest note, and the Hollow Siren has swallowed it. Go down into the Undersong beneath Merrowdeep and bring back the Low Voice.
@@ -656,7 +656,7 @@ script:
         isl_tide_singer: That is us. Every Merrow born here is one note in the song. When one dies, the others slowly close the gap. You are hearing everyone who is home.
     isl_tide_singer: I would give you a verse, but I cannot. Listen to the song. Listen for the lowest note.
     * {wren} listens. It takes a while to hear what is wrong. The deepest note, the one that should be under all the others, is missing.
-    isl_tide_singer: A year ago one of our choir went down into the Undersong to sing alone. We never do that. She came back changed, with a mouth that swallows sound. She swallowed the Low Voice out of our bass where he stood, and went down again. Now we call her the Hollow Siren. We do not say her old name.
+    isl_tide_singer: A year ago one of our choir went down into the Undersong to sing alone. We never do that. She came back with a mouth that swallows sound. She swallowed the Low Voice where he stood, and went down again. Now we call her the Hollow Siren.
     isl_tide_singer: We cannot sing the Tide-Song without its low note. It would be false, and a false verse would drown you. Bring the Low Voice up, lamp-hand. Then you will have your verse.
     if party corwin
       corwin: There's always a cellar. Every time. I've started bringing a spare lamp.

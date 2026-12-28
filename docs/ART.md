@@ -56,10 +56,11 @@ white, greys as a dot pattern (`inkshot`'s `dots` writes that picture). Therefor
 |---|---|---|---|
 | Map tile | `tile.<theme>.<what>` | 16x16 | ground-like tiles are opaque; objects are see-through around the object (they are drawn over the theme's ground) |
 | Wall top | `tile.<theme>.wall.top` | 16x16 | optional: used for a wall tile that has the same wall below it (the roof of the wall); the plain name is the front face |
-| Person on the map | `char.<id>.d` `.u` `.l` | 16x16 | facing down, up, left (right is mirrored). Generic people need only `.d`. See-through background. Fill the tile: head about 8 px, body 7 |
+| Person on the map | `char.<id>.d` `.u` `.l` | 16x16 | facing down, up, left (right is mirrored). `tools/art/chars.py` makes `.u` and `.l` from the recipe of `.d`; animals may have only `.d`. See-through background. Fill the tile: head about 8 px, body 7 |
 | Portrait | `face.<id>` | 32x32 | head and shoulders, opaque light background (`e`), black frame not needed. Its moving frames are `.blink` and `.talk`, made by `tools/art/crowd.py` |
 | Monster | `mon.<id>` | 32x32, 48x48 or 64x64 | front view, see below. See-through background |
 | Icon | `icon.<name>` | 16x16 | see-through background, black outline |
+| Battle scene | `scene.<name>` | 136x100 | opaque; the horizon at row 52, light and calm in the middle; `tools/art/scenes.py` |
 | Effect | `fx.<name>` | 32x32 | see-through background |
 
 **Monsters face the viewer** (front or three-quarter view, like the enemy side of a

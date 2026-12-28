@@ -5,7 +5,7 @@ name = Unsent
 kind = side
 region = Caldermark
 level = 7
-stage 10 = A ghost in the Barrowdowns gave you a letter he never sent: "To my Odalys, in the Wards, if I am not back by lambing." It is four hundred years old. The Low Wards of Highcalder are through the city's west arch. (You could also sell it to Mistress Folio, at the bookstall in the Lanternmarket.)
+stage 10 = A ghost in the Barrowdowns gave you a letter he never sent, to "my Odalys, in the Wards". It is four hundred years old. The Low Wards of Highcalder are through the city's west arch. (Mistress Folio, at the bookstall in the Lanternmarket, would buy it.)
 
 [quest cal_verse]
 name = The Fourth Verse

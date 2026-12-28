@@ -436,7 +436,7 @@ sprite = char.corwin
 face = face.corwin
 script:
   col_e3_corwin: My second company's back. All of them. They're pale as milk, and they still argue about whose turn it is to stand guard. I read out the roll this morning, and they answered. I've waited ten years for that.
-  col_e3_corwin: The village on the Greywatch road is back too. They know what I did. Last week their headman came up to me in the market. He said: "You were the last to leave. I watched you." Then he bought me a drink. I told him I don't drink now, and I told him why. So he drank it for me.
+  col_e3_corwin: The village on the Greywatch road is back too. They know what I did. Last week their headman came up to me in the market. He said: "You were the last to leave. I watched you." Then he bought me a drink. I told him why I don't drink now, so he drank it for me.
   col_e3_corwin: I'm Knight-Commander again. I've got two garrisons now, a living one and a ghost one. Don't thank me. Thank the armour. ... I'm happy, Wren. I'd forgotten what it was like.
 
 [npc col_e3_isolde]
