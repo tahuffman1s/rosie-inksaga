@@ -14,6 +14,7 @@
 //! `scene stand NPC 12,4`: there at once, also who is not on this map. `scene meet NPC`: at once a
 //! few steps before the leader (in dungeons, whose maps nobody has drawn). `scene back`: everybody
 //! (`scene back NPC`: this one) is again where the map has them. `scene sleep NPC`: with shut eyes, until `rise`.
+//! `scene blank MAP 4,5 3x2`: these tiles are white already; nobody saw it happen.
 //! `scene put tile.home.candle 5,4`: this picture stands there; `scene take 5,4`: it is gone.
 
 use super::stage::{Act, Actor};
@@ -114,6 +115,7 @@ pub fn fits(w: &[&str]) -> bool {
         ["leave" | "hide" | "fall" | "rise", _] => true,
         ["water", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some_and(|s| s.0 > 0 && s.1 > 0),
         ["lamps", "on" | "off"] => true,
+        ["blank", _, at, size] => pair(at, ',').is_some() && pair(size, 'x').is_some(),
         ["put" | "stand", _, at] | ["take", at] => pair(at, ',').is_some(),
         ["meet" | "sleep", _] | ["back"] | ["back", _] => true,
         ["wait", n] => n.parse::<i32>().is_ok_and(|n| (1..=30).contains(&n)),
@@ -187,6 +189,16 @@ impl Game {
                 self.map.ents.retain(|e| (e.sym as u32) < GUEST || (e.sym as u32) >= GUEST + 64 || !matches!(&e.kind, EntKind::Npc(n) if n == id));
                 self.map.ents.push(Ent { sym, x: from.0, y: from.1, kind: EntKind::Npc(id.to_string()), cond: None, nth: 0 });
                 self.send_to(self.map.ents.len() - 1, to, false);
+            }
+            ["blank", map, at, size] => {
+                let (Some((x, y)), Some((w, h))) = (pair(at, ','), pair(size, 'x')) else { return };
+                for (x, y) in (0..w * h).map(|i| (x + i % w, y + i / w)) {
+                    self.save.tiles.push((map.to_string(), x, y, '%'));
+                    if *map == self.map.id {
+                        self.map.set(x, y, '%');
+                    }
+                }
+                self.touch(Dirty::Some);
             }
             ["stand", id, at] => {
                 let Some(to) = pair(at, ',') else { return };

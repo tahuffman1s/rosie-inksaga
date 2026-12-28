@@ -7,6 +7,26 @@ script:
   # Barrowdowns comes up inside (hcl_wards_enter).
   if !corwin_joined and !hcl_got_in
     end
+  # The white patches of the city: four to begin with (one is in the Wards), eleven when
+  # Pryce has gone, and whole streets when it has fallen.
+  if !hcl_white_1
+    set hcl_white_1
+    scene blank hcl_city 30,6 1x1
+    scene blank hcl_city 13,15 1x1
+    scene blank hcl_city 44,15 1x1
+  if pryce_exposed and !hcl_white_2
+    set hcl_white_2
+    scene blank hcl_city 21,3 1x1
+    scene blank hcl_city 7,15 1x1
+    scene blank hcl_city 29,25 1x1
+    scene blank hcl_city 41,23 1x1
+    scene blank hcl_hill 12,13 1x1
+    scene blank hcl_hill 10,24 1x1
+    scene blank hcl_wards 28,10 1x1
+  if aldric_dead and q.mq07 >= 100 and !hcl_white_3
+    set hcl_white_3
+    scene blank hcl_city 1,15 17x2
+    scene blank hcl_city 34,15 16x2
   if q.mq01 >= 10 and q.mq01 < 50
     if corwin_joined
       * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side.
@@ -20,8 +40,8 @@ script:
     quest mq01 50
   elif aldric_dead and q.mq07 >= 100 and !hcl_came_back
     set hcl_came_back
-    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody walks on that side.
-    * On the other side there is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
+    * The south gate of Highcalder stands open. Whole streets behind it are white, and nobody walks there.
+    * There is smoke from a few chimneys. People have been coming back at night by the water-gate, one family at a time.
   elif saffi_joined and !intro_purse_seen and !aldric_dead and day
     run intro_purse
 

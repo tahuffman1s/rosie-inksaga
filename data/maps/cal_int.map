@@ -469,6 +469,7 @@ B = warp hcl_city I on +
 5 = npc hcl_inn_gossip
 6 = npc hcl_inn_minstrel
 7 = npc hcl_inn_sailor
+8 = npc hcl_inn_student on q
 grid:
 #################
 #################
@@ -476,7 +477,7 @@ grid:
 ##uu.kk.h.kk.uu##
 ##.2...........##
 ##cccc1........##
-##.......mq.qmq##
+##.......mq.8mq##
 ##.......3...4.##
 ##..qmq........##
 ##...5..7......##

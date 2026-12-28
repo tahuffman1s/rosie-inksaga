@@ -321,3 +321,23 @@ fn put_meet_sleep_and_back() {
         }
     }
 }
+
+/// The white patches that people count are there, and nobody is cut off by them.
+#[test]
+fn the_city_goes_white() {
+    let white = |g: &Game| g.save.tiles.iter().filter(|t| t.0.starts_with("hcl_") && t.3 == '%').count();
+    for (vars, n) in [(vec![("q.mq01", 60)], 3), (vec![("q.mq01", 90), ("pryce_exposed", 1)], 10), (vec![("q.mq01", 100), ("pryce_exposed", 1), ("aldric_dead", 1), ("q.mq07", 100)], 76)] {
+        let vars: Vec<(&str, i32)> = [vec![("corwin_joined", 1), ("intro_purse_seen", 1)], vars].concat();
+        let mut g = at("hcl_city", "A", &vars);
+        assert_eq!(white(&g), n);
+        for map in ["hcl_city", "hcl_hill", "hcl_wards"] {
+            g.load_map(map);
+            let from = g.map.spot("A").unwrap();
+            for e in g.map.ents.iter().filter(|e| matches!(e.kind, EntKind::Warp { .. }) && (e.x, e.y) != from && g.ent_live(e)) {
+                assert!(world::path(&g.map, from, (e.x, e.y), &|x, y| (x, y) != (e.x, e.y) && !g.can_walk(x, y), 9000).is_some(), "{map}: {:?} {},{}", e.kind, e.x, e.y);
+            }
+        }
+        g.debug_go("hcl_city", "A");
+        assert_eq!(white(&g), n, "once is enough");
+    }
+}

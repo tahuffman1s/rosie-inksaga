@@ -435,7 +435,7 @@ script:
     "A room."
       inn 25
     "Does anyone play cards?"
-      hcl_orla: There's a student by the window who plays Blot when he should be reading.
+      hcl_orla: There's a student over there who plays Blot when he should be reading.
       cards student
     "What's the talk?"
       if aldric_dead
@@ -981,7 +981,7 @@ name = Wards Cat
 sprite = char.cat
 face = face.folk.cat.1
 script:
-  * A one-eared tomcat sits on a wall. Part of the wall has turned white. The cat keeps away from that part.
+  * A one-eared tomcat. It keeps an eye on the white patch.
 
 [npc hcl_w_wellwife]
 name = Mother Dunk

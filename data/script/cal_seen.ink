@@ -70,7 +70,7 @@ script:
 [npc brf_wat]
 name = Wat the Drover
 sprite = char.farmer
-face = face.folk.farmer.4
+face = face.folk.farmer.1
 script:
   if intro_blot_seen
     brf_wat: Sit down. It's only pennies.
@@ -169,3 +169,15 @@ name = A Man with a Crab-pot
 sprite = char.sailor
 script:
   * He has a crab-pot. There is a crab missing.
+
+[npc hcl_inn_student]
+name = A Tired Student
+sprite = char.scholar
+face = face.folk.scholar.3
+script:
+  hcl_inn_student: I have an exam at nine. Do you play Blot?
+  choice
+    "Deal."
+      cards student
+    "Go to bed."
+      hcl_inn_student: I'm not allowed. The top floor's shut to us.

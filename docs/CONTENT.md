@@ -162,6 +162,7 @@ Factions: `crown lamplit lodge marginals wardens graven calligarchy flag monks`.
 | `scene fall NPC`, `scene rise NPC`, `scene face NPC 12,4` | goes down and lies there; gets up; turns to look there (`hero` too) |
 | `scene stand NPC 12,4`, `scene meet NPC` | there at once, also who is not on this map; at once a few steps before the leader (for dungeons, whose maps nobody has drawn) |
 | `scene back`, `scene back NPC` | everybody (or this one) is again where the map has them |
+| `scene blank MAP 4,5 3x2` | these tiles are white already: nobody saw it happen |
 | `scene sleep NPC` | with shut eyes, until `scene rise NPC`. A `[npc]` with `move = asleep` sleeps until a scene wakes them |
 | `scene put tile.home.candle 5,4`, `scene take 5,4` | this picture (any sprite, or `lantern`) stands there until the map is entered again; it is gone (also a `thing` of the map) |
 | `scene shake`, `scene wait 6` | the view jolts; so many beats of 140 ms pass |
