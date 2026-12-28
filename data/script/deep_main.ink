@@ -61,7 +61,7 @@ script:
     if party corwin
       corwin: I came here once with the old King's embassy. They gave us a hall, a cask of beer and a list of things we weren't to lean on. Good hosts.
     if party elowen
-      elowen: No leaves, no wind, no moon. I could not live here. But I can see that they love it.
+      elowen: No leaves, no wind, no moon. How do they know when to sleep?
     * A guard in a grey coat trots down the street. He sees who is leading you, sighs, and slows to a walk.
     "Wicket-Warden": Runesmith Ironvow. You are outside. Our record says you are outside.
     if party brakka
@@ -69,7 +69,7 @@ script:
       "Wicket-Warden": ...No. It does not mention the wicket.
       brakka: Then the wicket can be opened, and my friends may come and go by it. They're an embassy. You don't want to make an embassy leave through the mines.
     else
-      * Brakka has hurried up from the camp to join you. She did not want to miss this.
+      * Brakka has hurried up from the camp. She is out of breath.
       cdf_brakka: Then the record's wrong, Hafr. And the Moot only shut the GATE. The law doesn't mention the wicket, the small door next to it. My friends will come and go by the wicket.
     "Wicket-Warden": All right. I will have the wicket unbarred. And I will write down that you argued with me.
     set grv_gate_open
@@ -269,7 +269,7 @@ script:
   cdf_brakka: Uncle, you can't keep out FORGETTING with a wall! What'll you do, carve "we are still here" on the inside of the door?
   grv_dorrin: If I have to. Stone stays.
   cdf_brakka: Stone stays. And who'll be left to read it?
-  * Nobody answers. The hall is quiet.
+  * The clerk's chisel stops.
   grv_dorrin: ...The embassy may ask its question. Farwalker will put it to the Moot for you.
   "Kettil Farwalker": I propose that the embassy of Caldermark may go down the Underway to the Forge, and that nobody seals the gate or the stair while they are below.
   grv_dorrin: You need four Hammers, and you have one. Barrowlock, Deepdelve and I are three against. That leaves Tallies, Lore and Hearths, who have not voted on anything for a month.
@@ -283,7 +283,7 @@ script:
   if party saffi
     saffi: An unpaid debt, a bored old man and a grieving woman. We can do this. But somebody else should talk to the grieving woman. I always say the wrong thing.
   if party elowen
-    elowen: They are afraid, so they want to shut the door. My people did the same.
+    elowen: My people shut their wood as well. It came in anyway.
   "Kettil Farwalker": Lamplighter. Come and talk to me when the hall clears. I am the only vote you have, and I would like some more.
   set grv_moot_met
   quest mq03 40
@@ -322,7 +322,7 @@ script:
   "Clerk of the Moot": ...Does the Hammer of Hearths mean "for"?
   "Bryndis Coalbraid": I mean what I said. Carve it the way I said it.
   "Clerk of the Moot": Four for. High Graver, your vote.
-  * Dorrin Flintlaw looks at his niece for a long moment. Then he strikes once, very hard.
+  * Dorrin Flintlaw looks at his niece. He turns his hammer round in his hand. Then he strikes once, very hard.
   grv_dorrin: Against. That is four to three. The embassy has won.
   grv_dorrin: My own plan must wait until the embassy comes back, or does not. The seal comes off the Underway within the hour. Carve it.
   if party brakka
@@ -335,7 +335,7 @@ script:
   grv_dorrin: Lamplighter. I voted against you, and I would do it again. There are nine thousand people under this roof. If I make a mistake, they pay for it.
   choice
     "You're not wrong to be afraid."
-      grv_dorrin: I am not afraid. I am responsible for them. ...I admit it feels much the same.
+      grv_dorrin: Afraid? I have nine thousand people to feed. ...Yes. Well. The clerk can leave that out.
     "You only lost by one. They nearly agreed with you."
       grv_dorrin: Nearly is no use to me. Go on, before I ask for a second count.
     "Let us go down and find out if you're wrong."
@@ -371,9 +371,9 @@ script:
   grv_dorrin: ...Lamplighter. The guard on the Underway door goes off watch at the next bell. The guard who takes over will be late. I will see to that. I am not helping you. Go away.
   * A little later, at the Underway door, Brakka brings her hammer down on the seal of the Seven Hammers. It breaks. The noise rings through the whole hold.
   if party corwin
-    corwin: She's just thrown away everything she had here. That took courage.
+    corwin: Somebody find her a drink.
   if party elowen
-    elowen: She can never call this her home again, and she did it to open a door for us. I will not forget it.
+    elowen: Where will she sleep now?
   set grv_moot_defied
   rep graven -10
   quest mq03 60
@@ -396,13 +396,13 @@ script:
       give silver_ingot
     if party brakka
       brakka: Uncle. I asked you who'd be left to read it. I've been thinking. We will. That's our job.
-      grv_dorrin: ...You were a loud child. You argued with your porridge. I am glad you kept it up.
+      grv_dorrin: ...You were a loud child. You argued with your porridge.
     xp 400
   else
     if moot_swayed
-      grv_dorrin: The masons have started a new row on the Wall, over the white part. At the top it says: THESE THINGS WERE SO. Under it go the names of everyone who can no longer read their tags. It is not a law. But it is true, and we want it there.
+      grv_dorrin: The masons have started a new row on the Wall, over the white part. At the top it says: THESE THINGS WERE SO. Under it go the names of everyone who can no longer read their tags. It is not a law. The clerk has complained about that twice.
     else
-      grv_dorrin: The Moot meets tomorrow, and the day after, and we will still be arguing. Go and do your work, lamplighter. Somebody should.
+      grv_dorrin: The Moot meets tomorrow, and the day after, and we will still be arguing. Go and do your work, lamplighter.
 
 # ---- the four Hammers who sit in the hall
 
@@ -443,7 +443,7 @@ script:
   elif plume_stone
     grv_skaldi: You broke a seal that I set with my own hands. I am angry about it. But you were right to go.
   elif q.mq03 >= 60 and moot_swayed
-    grv_skaldi: I voted against you and I lost. So the door is open, and I will make sure it stays open. That is what a vote is for.
+    grv_skaldi: I voted against you and I lost. So the door is open, and I will make sure it stays open.
   else
     grv_skaldi: Barrowlock, Hammer of Gates. Don't try to change my mind. I have guarded this gate for sixty years. Bad things come in through gates, so I want it shut.
     grv_skaldi: She has thrown twelve slabs at my gate. I had each one brought in and stacked. It is good stone, and her lettering is very fine.
@@ -480,7 +480,7 @@ script:
   elif grv_moot_defied
     grv_moot_clerk: "And I'm going with them. Carve that too." I did. My hand was shaking, and I cut it deeper than any other line on the slab.
   else
-    grv_moot_clerk: Four to three. I have carved closer votes than that. But I never carved one I was so glad to finish.
+    grv_moot_clerk: Four to three. I have carved closer votes than that. My wrist still hurts.
 
 [npc grv_moot_usher]
 name = Usher of the Hammers
@@ -533,7 +533,7 @@ script:
             grv_hroda: That is old Vigdis Marrowcut's mark. She has been dead for thirty years. It is on six stones in the hold and not in any book. ...What did it say above the mark?
             * You tell her: PAID IN FULL, THE CINDERFOOT COMPANY, THREE HUNDRED MARKS, FOR THE PUMPING OF THE FOURTH LEVEL. WITNESS THIS STONE.
             grv_hroda: Then they did pay, and I knew it. Then the stone went white and I forgot. For a month I have been asking honest people for money they did not owe.
-            grv_hroda: So that is what the Fading does. It made a liar of me, and I never noticed. And you can still read what it took. I have been trying to keep out the one person who can help.
+            grv_hroda: It made a liar of me. Me! And you can still read what it took. I was going to leave you standing outside the gate.
             grv_hroda: Clerk! Cut a new stone. "Paid in full. Witnessed by the lamplighter." You have my vote. Don't thank me. The sums are right now, that is all.
             set grv_sway_debt
             rep graven 5
@@ -554,9 +554,9 @@ script:
   if q.mq03 == 50
     grv_hroda_seat: I am in my seat with my hammer in my hand. We are only waiting for the High Graver to call the vote. He is sitting just there.
   elif plume_stone
-    grv_hroda_seat: I have started a new ledger. On the left I write what the hold still has. On the right I should write what we have lost, but nobody can remember it, so that page is blank.
+    grv_hroda_seat: I have started a new ledger. On the left I write what the hold still has. On the right I should write what we have lost. I have asked on every street, and nobody can tell me.
   else
-    grv_hroda_seat: Your vote cost the hold nothing, and it may save us all. That is a very good bargain. Don't tell anyone I said so.
+    grv_hroda_seat: Your vote cost the hold nothing. That is a very good bargain.
 
 [npc grv_thrain]
 name = Thrain Echohall, Hammer of Lore
@@ -621,10 +621,10 @@ script:
       set grv_riddle_third
   if grv_riddle_score >= 2
     if grv_riddle_third
-      grv_thrain: I asked to be entertained, and you told me the truth instead. Someone lived here with me, and I have forgotten them.
-      grv_thrain: You have my vote. Go down and find out who is doing this. And if you learn whose cup that is... tell me. Even if it is sad. I would rather know.
+      grv_thrain: So somebody sat on that stool. Somebody drank out of that cup, and I can't even tell you if they took honey.
+      grv_thrain: You have my vote. Go down and find out who is doing this. And if you learn whose cup that is... tell me.
     else
-      grv_thrain: Two out of three. That will do. You missed the last one, and I am almost glad. I don't think I wanted to hear the answer today. You have my vote.
+      grv_thrain: Two out of three. That will do. You missed the last one. Never mind. You have my vote.
     set grv_sway_riddle
     xp 300
     run grv_sway_count
@@ -646,7 +646,7 @@ script:
   if q.mq03 == 50
     grv_thrain_seat: I am awake. Clerk, write that down. I am not always awake for a vote.
   elif plume_stone
-    grv_thrain_seat: I moved the second stool next to the fire, and I talk to it. Don't look at me like that. I don't know who sat there, but I like to think they can hear.
+    grv_thrain_seat: I moved the second stool next to the fire, and I talk to it. Don't look at me like that.
   else
     grv_thrain_seat: Go down, go down. And listen on the fourth stair. The Underway has an echo that answers in a voice that isn't yours. I always thought it was a trick of the stone. Now I am not so sure.
 
@@ -664,7 +664,7 @@ script:
     grv_bryndis: Where... No. Don't tell me where. I know. I've known for six years that it was down there somewhere.
     * She turns it to the lamp. There is one word on it. It was cut on the day a child first said it.
     grv_bryndis: "MORE." Hah. He was ten months old and he wanted more porridge. His father laughed so much that he dropped the chisel. He cut it deep, so it would last.
-    grv_bryndis: Aske went to work in the Company's mines because he wanted to see more than one mountain. He wanted to know humans, and weather. Then a roof fell on him. I've voted to shut things ever since, so that nobody else would be lost that way.
+    grv_bryndis: Aske went to work in the Company's mines because he wanted to see more than one mountain. He wanted to know humans, and weather. Then a roof fell on him. I've voted to shut things ever since.
     if party brakka
       brakka: Bryndis. He was the best miner on the Seventh. He might have been High Graver one day. I never told you that. I should've.
       grv_bryndis: You did, girl. You carved "COALBRAID HELD THIS ROOF" on the prop where they found him. I've seen it. I should have thanked you.
@@ -672,10 +672,10 @@ script:
       "He sounds like someone I'd have liked."
         grv_bryndis: He'd have liked you too. He liked anybody who was going somewhere.
       "It's still a good word."
-        grv_bryndis: So it is. I'd forgotten that for a while.
+        grv_bryndis: It's about porridge. But yes.
       "Will you vote, Hammer?"
         grv_bryndis: You don't waste time. He was like that too. Yes, I'll vote.
-    grv_bryndis: You have my vote. I'm not doing it for your Plume or your princess. I'm doing it for my boy. You can tell the Moot so.
+    grv_bryndis: You have my vote. Tell Dorrin. And leave me with this for a minute, would you?
     take grv_pebble
     set grv_sway_heir
     xp 300
@@ -685,9 +685,9 @@ script:
   else
     if !grv_heir_known
       set grv_heir_known
-      grv_bryndis: You're the embassy. Sit down. I know what you've come to ask. I'm not against you. I just haven't cared much about anything for six years.
+      grv_bryndis: You're the embassy. Sit down. I know what you've come to ask. I'm not against you. There's barley left, if you want it.
       grv_bryndis: My son Aske died in the Company's Seventh Gallery. That's his boy by the hearth, on his stool. We brought his body home. But we never found his word-pebble, and a Dvarrin can't be properly buried without it. It has the first word he ever said.
-      grv_bryndis: So I can't let him go. And until I can, I vote for shut doors. I know it makes no sense.
+      grv_bryndis: So there's a stone down there with no word on it. And I vote for shut doors. I know it makes no sense.
     else
       grv_bryndis: It's a pebble the size of a thumb, somewhere in four levels of rock, with kobolds all round it. I know that's a lot to ask. That's why I've never asked.
     choice
@@ -748,12 +748,12 @@ script:
   else
     dph_isolde_forge: The lamplighter. You travel with Hale. Where is he?
     * You tell her that he is at the camp, up above.
-    dph_isolde_forge: Then he will come when it matters. He always did. He only ran away once, and he has paid for that long enough.
+    dph_isolde_forge: Then he will come. He is slow on stairs.
   dph_isolde_forge: You want the Plume. I have orders to bring it back. The Wyrm is asleep on top of it, behind that door. It is left over from the first world, older than the gods' own work. I can't take the Plume from it alone. Neither can you.
   dph_isolde_forge: So let us have a truce. Until we have dealt with the beast, I don't fight you and you don't fight me. After that, we settle who gets the feather.
   choice
     "You could just leave him. Leave Vael."
-      dph_isolde_forge: I erased my own name. There is no one left to leave. Don't be kind to me, lamplighter. It is no use.
+      dph_isolde_forge: And go where? I erased my own name. There isn't a door I could knock on.
     "A truce with one of the Redactors. Osric would have something to say."
       dph_isolde_forge: The lamplighter of Hollowmere. He held off Dele in the lane, with a glyph I had not seen in twenty years. I didn't hear what he said. I only saw his lamp fall.
     "Truce. Try anything and it ends."
@@ -874,8 +874,8 @@ script:
     dph_isolde_forge: ...You always did hit harder after you had said sorry.
     "Corwin": I haven't said sorry.
     dph_isolde_forge: You have been saying sorry for nine years. All of Brindleford could hear it.
-    * He takes the shield away and holds out a hand. She looks at it for a long time. She does not take it, and gets up by herself.
-    dph_isolde_forge: Keep the feather. Vael will get it from you in the end. He says he has read how this goes. But he won't get it from me, and not today. I am glad. Don't tell him I said that.
+    * He takes the shield away and holds out a hand. She looks at it. Then she gets up by herself.
+    dph_isolde_forge: Keep the feather. Vael will get it from you in the end. He says he has read how this goes. But he won't get it from me, and not today.
   else
     * Corwin's shield is knocked away and he falls on his back. The point of the name-cutting sword rests on the crest over his heart.
     "Corwin": Go on, then. You'd be doing me a favour. Nobody would have to remember Greywatch.
@@ -895,7 +895,7 @@ script:
     brakka: Hold still, all of you. I'm not leaving this floor unsigned.
     * She takes a chisel from her belt and cuts a line of runes into the foot of the block, quick and deep. It is the names of the party, every one, and the date.
     brakka: Ink runs. Stone stays. If you want to be remembered, get carved.
-    * Your name is there with the rest. Nobody has ever written it down before. Now it is in granite, under a dragon.
+    * Your name is there with the rest. Nobody has ever written it down before.
   if party saffi
     saffi: I said this was a terrible idea, and I was right. It also worked. I'd like somebody to remember both.
   quest mq03 100

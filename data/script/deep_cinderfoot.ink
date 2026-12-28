@@ -170,7 +170,7 @@ script:
     cdf_mourner: "Jonas Ansel, miner, husband of Ada." I say it every morning. I still don't remember him. But now I know who I'm crying for.
     cdf_mourner: The dog knew all that time. I've brought it home. It sleeps on an old coat of his. I never knew why I'd kept that coat.
   elif q.cdf_plot >= 100
-    cdf_mourner: I've planted pinks there. I don't know why I chose pinks. It just felt right. I feel a bit better for it.
+    cdf_mourner: I've planted pinks there. I don't know why I chose pinks. The dog has dug up two of them already.
   elif q.cdf_plot == 20
     cdf_mourner: You look as if you want to tell me something. People have been looking at me like that all month.
     choice
@@ -863,7 +863,6 @@ script:
   set dph_white_seen
   * The gallery goes on ahead, with its props and rails, and then it stops. There is no rockfall and no wall. There is only white. This is the Blank, where the Fading has erased everything.
   * It is as flat as paper. The cart-rails run up to it and end. Nine lamp-hooks hang on the last prop, with nine lamps still burning on them. There is nobody here.
-  * You never met the people who worked here. But you can see that nine of them are gone. Nobody else in Cinderfoot can see that.
   if party brakka
     brakka: That's not a rockfall. I know rockfalls. They leave rubble. There's nothing here. There's nothing to hit.
   if party corwin

@@ -115,7 +115,7 @@ sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.4
 script:
   if plume_stone and moot_swayed
-    grv_deepener: I wanted the Gate walled up. Then I went and read the new row on the Wall, and my brother's name is on it. I didn't know I had a brother. I don't want to hide behind a door any more.
+    grv_deepener: I wanted the Gate walled up. Then I went and read the new row on the Wall, and my brother's name is on it. I didn't know I had a brother.
   elif q.mq03 >= 60
     grv_deepener: So they have let you go down the Underway. Well, if you wake the Wyrm, don't blame me.
   else
@@ -329,7 +329,7 @@ face = face.folk.smith.5
 script:
   if q.grv_anvil >= 100
     if grv_anvil_truth
-      grv_hild: I made a new anvil for the white square. I carved SIGRUN HILDSDOTTIR on the foot, nice and deep. I still do not remember her. But she was my daughter, and I have decided to love her anyway.
+      grv_hild: I made a new anvil for the white square. I carved SIGRUN HILDSDOTTIR on the foot, nice and deep. I still do not remember her. I go over at the noon bell and tell her what we broke.
     else
       grv_hild: We have a thousand anvils again. Runa's stands on the square. You said it belonged to a master whose name is lost. I light a lamp there every evening. I don't quite know why.
   elif q.grv_anvil == 20
@@ -347,7 +347,7 @@ script:
         xp 400
         quest grv_anvil 100
       "It was an anvil. A master's. The name's too far gone to read."
-        * That is a lie. You could read the name clearly. Hild looks at you for a long moment.
+        * That is a lie. You could read the name clearly. Hild is still looking at you.
         grv_hild: A master's. Well. So something did stand there. I am not going soft in the head.
         grv_hild: Runa shall have an anvil on that square, and we shall be the Thousand again. Here, this is for your help. You look sad, but I won't ask why.
         gold 300
@@ -549,7 +549,7 @@ script:
   elif q.grv_measure >= 10
     grv_inn_witness: I made his mugs, all sixty of them, this month. Are you the one who will decide? ...Then I will tell you. Nobody has asked me before.
     grv_inn_witness: He told me to make them the same size outside, but a thumb thicker inside. "To make them strong," he said. They are strong. They also hold a swallow less. He knew that, and so did I. The law had gone white, so nobody could stop us.
-    grv_inn_witness: I am ashamed of it. The law was hardly gone, and we were already cheating.
+    grv_inn_witness: The law was hardly gone, and we were already cheating.
     set grv_heard_witness
     run grv_measure_heard
   else
@@ -864,4 +864,4 @@ script:
     "What's below?"
       dph_oathless_camp: One more stair, and then the iron door. A woman in dark armour went down three days ago, alone. She bought a draught from us. The crest on her armour had been scratched out. We did not ask why.
     "Take care of each other."
-      dph_oathless_camp: We do. We are all we have now.
+      dph_oathless_camp: We do.
