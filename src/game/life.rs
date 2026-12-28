@@ -298,7 +298,7 @@ impl Game {
 
     /// What shows on someone's face when they are spoken to. Not always.
     pub(crate) fn welcome(&mut self, i: usize) {
-        if self.blind || self.auto_win || self.rand_free(100) >= 55 {
+        if self.blind || self.auto_win || self.heart_welcome(i) || self.rand_free(100) >= 55 {
             return;
         }
         let what = if self.sleeps(i) { "alert" } else if self.is_any(i, &["child".into(), "dog".into(), "cat".into()]) { "heart" } else { ["alert", "question", "dots", "note"][self.rand_free(4) as usize] };

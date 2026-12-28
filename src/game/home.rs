@@ -349,7 +349,6 @@ impl Game {
     /// A place for somebody in the house the party is in, if that is their home: free, in
     /// nobody's way, best on a chair. The same for a few hours; None: it is another map, or
     /// there is no room.
-    #[allow(dead_code)]
     pub(crate) fn spouse_spot(&self) -> Option<(i32, i32)> {
         if self.home()?.map != self.map.id {
             return None;
@@ -511,6 +510,8 @@ impl Game {
                 put(self, EntKind::Npc(format!("home_{h}")), at);
             }
         }
+        // And the one they are married to, on what seat is left.
+        self.heart_map();
     }
 
     /// Would one get everywhere where one has to: from the door to all that is of use, and to

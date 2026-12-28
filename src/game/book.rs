@@ -8,9 +8,9 @@ use crate::db::{Db, Monster};
 use crate::gfx::{self, rect, Blit};
 use rosie_app::rosie_ui::text::Align;
 
-pub(crate) const PAGES: [(&str, &str); 6] = [("Quests", "icon.quest"), ("Monsters", "icon.skull"), ("Fish", "icon.fish"), ("Story", "icon.book"), ("Jobs", "icon.page"), ("Skills", "icon.star")];
-/// Where the button of each stands: two rows of three.
-pub(crate) const PLACES: [(i32, i32); 6] = [(0, 0), (0, 1), (1, 1), (2, 0), (1, 0), (2, 1)];
+pub(crate) const PAGES: [(&str, &str); 7] = [("Quests", "icon.quest"), ("Monsters", "icon.skull"), ("Fish", "icon.fish"), ("Story", "icon.book"), ("Jobs", "icon.page"), ("Skills", "icon.star"), ("People", "icon.heart")];
+/// Where the button of each stands: four, and three under them.
+pub(crate) const PLACES: [(i32, i32); 7] = [(0, 0), (0, 1), (1, 1), (2, 0), (1, 0), (2, 1), (3, 0)];
 
 /// So many beaten, and one knows what hurts them and what they carry.
 const KNOWN: i32 = 3;

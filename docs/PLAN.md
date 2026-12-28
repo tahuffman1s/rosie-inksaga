@@ -51,6 +51,7 @@ src/symbol.rs      the symbol of each spell, and how well it was traced; src/gam
 src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
 src/game/home.rs   houses of one's own: furniture, who is at home, post; src/game/home_store.rs the chests
+src/game/heart.rs  friendship, love, marriage (data/db/hearts.db, data/script/heart_*.ink)
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -140,6 +141,16 @@ the map as tiles (so an anvil is an anvil to `craft_here`), and `home_sprite`, `
 `home_wall` say how it looks. `Game::may_stand` never lets anybody be walled in. Each chest has a
 number and a content of its own; one that is taken up full is in `Homes::packed`. `Game::home()` is
 the house they slept in last, `Game::spouse_spot()` a free place in it.
+**Friends and marriage** (`src/game/heart.rs`): `Save::hearts` holds how well the hero knows each of eight
+people, `Save::spouse` whom they married (an npc). It grows by at most `DAILY` a day, so that nobody is
+won in an afternoon, and gifts stop counting after `GIFTS`. In the evening those the hero knows stand
+somewhere else (`Game::heart_at`, an extra entity of the map that is only live then). `spouse_place` says
+where the spouse lives. Whoever is close can neither be attacked nor killed (`heart_safe` in
+`Game::sheet_of`). A wedding is a visit to a map with guests on it (`heart <id> feast`).
+
+What is put on a map by code has a symbol no map can have, and each part of the game its own
+range: secrets E000, board and strongbox E800, guards E810, jobs E900, `[more]` EA00, houses
+EC00 and ED00, hearts EE00. (Who clears a range that is another's takes their doors away.)
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

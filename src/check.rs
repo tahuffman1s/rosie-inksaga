@@ -85,6 +85,10 @@ impl Ctx<'_> {
                 if !FACTIONS.iter().any(|(id, _)| *id == f) {
                     self.err(at, format!("condition: no faction {f:?}"));
                 }
+            } else if let Some(v) = n.strip_prefix("heart.") {
+                if !crate::game::heart::is_var(self.db, v) {
+                    self.err(at, format!("condition: no {n:?}"));
+                }
             } else if !BUILTIN_VARS.contains(&n.as_str()) && !n.starts_with("c.") {
                 self.read.entry(n).or_insert_with(|| at.to_string());
             }
@@ -685,12 +689,15 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             }
         }
     }
+    for (at, what) in crate::game::heart::faults(db) {
+        cx.err(&at, what);
+    }
     for (at, what) in crate::work::faults(db).into_iter().chain(db.lore.faults(db, sprites)) {
         cx.err(&at, what);
     }
     // What is defined and never used; what is read and never set.
     for id in db.npcs.keys() {
-        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !script_speaker(db, id) {
+        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !script_speaker(db, id) {
             cx.warn(&at_of("npc", id), "stands on no map and speaks in no script".into());
         }
     }
@@ -700,7 +707,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }

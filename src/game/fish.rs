@@ -218,7 +218,7 @@ pub(crate) fn input(g: &mut Game, input: Input, hit: Option<u32>) {
         (Phase::Hooked { .. }, Input::Back, _) => {}
         (_, _, Some(722)) | (_, Input::Back, _) => {
             g.touch(Dirty::Some);
-            g.write_save();
+            g.step_script_if_running();
             return;
         }
         _ => {}

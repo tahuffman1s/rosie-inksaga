@@ -396,6 +396,8 @@ pub struct Db {
     pub secrets: BTreeMap<String, Secret>,
     pub fish: BTreeMap<String, Fish>,
     pub gamblers: BTreeMap<String, Gambler>,
+    /// Who can be courted.
+    pub hearts: BTreeMap<String, Rc<crate::game::heart::HeartDef>>,
     /// What people do while a hand is in their pocket, and what their strongboxes hold.
     pub habits: Vec<crate::game::pocket::Habit>,
     pub coffers: Vec<crate::game::lock::Stock>,
@@ -1080,6 +1082,9 @@ impl Db {
             }
             "more" => self.more.push(b.clone()),
             "piece" | "house" | "letter" | "page" => self.lore.read(b, errs),
+            "heart" => {
+                self.hearts.insert(id, Rc::new(crate::game::heart::HeartDef::read(b, errs)));
+            }
             "habit" => self.habits.push(crate::game::pocket::Habit::read(b)),
             "coffer" => self.coffers.push(crate::game::lock::Stock::read(b)),
             "shop" => {
