@@ -50,6 +50,7 @@ src/game/life.rs   idle people: what they do and say in passing, and what one ov
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
 src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
+src/game/home.rs   houses of one's own: furniture, who is at home, post; src/game/home_store.rs the chests
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts
@@ -133,6 +134,12 @@ town follows from the day and is not saved; `Save::jobs` is what was taken on (f
 `Save::board` what was done and which part of a quarrel was read. Work in `data/db/work_*.db`.
 `Save::follow` may be `job:2`. A wanted beast is `famed:margin_wolf:7:Old Split-Ear` as a monster's
 id.
+
+**Houses** (`src/game/home.rs`): what stands in a house is `Save::home`; `Game::home_lay` puts it on
+the map as tiles (so an anvil is an anvil to `craft_here`), and `home_sprite`, `home_way` and
+`home_wall` say how it looks. `Game::may_stand` never lets anybody be walled in. Each chest has a
+number and a content of its own; one that is taken up full is in `Homes::packed`. `Game::home()` is
+the house they slept in last, `Game::spouse_spot()` a free place in it.
 
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.

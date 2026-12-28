@@ -157,7 +157,7 @@ impl Ctx<'_> {
                     }
                 }
                 Stmt::Pick(_) => {}
-                Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) => {}
+                Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_) => {}
                 Stmt::Cards(s) => {
                     if !self.db.gamblers.contains_key(&s) {
                         self.err(at, format!("no gambler {s:?}"));
@@ -345,7 +345,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
     }
     for i in db.items.values() {
         let at = at_of("item", &i.id);
-        if !["use", "weapon", "armor", "charm", "key", "tome", "loot"].contains(&i.kind.as_str()) {
+        if !["use", "weapon", "armor", "charm", "key", "tome", "loot", "home"].contains(&i.kind.as_str()) {
             cx.err(&at, format!("kind = {}: one of use weapon armor charm key tome loot", i.kind));
         }
         if let Some((verb, arg)) = &i.use_ {
@@ -591,7 +591,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             }
         }
         for e in &m.ents {
-            if !in_grid.contains(&e.sym) {
+            if !in_grid.contains(&e.sym) && (e.sym as u32) < db::MORE {
                 cx.err(&at, format!("`{} = ...` is given, but the grid has no {:?}", e.sym, e.sym));
             }
         }
@@ -685,12 +685,12 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             }
         }
     }
-    for (at, what) in crate::work::faults(db) {
+    for (at, what) in crate::work::faults(db).into_iter().chain(db.lore.faults(db, sprites)) {
         cx.err(&at, what);
     }
     // What is defined and never used; what is read and never set.
     for id in db.npcs.keys() {
-        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !script_speaker(db, id) {
+        if !cx.used_npcs.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !script_speaker(db, id) {
             cx.warn(&at_of("npc", id), "stands on no map and speaks in no script".into());
         }
     }
@@ -700,13 +700,13 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) && !id.starts_with("law_") {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }
     let read = std::mem::take(&mut cx.read);
     for (name, at) in read {
-        if !cx.written.contains(&name) && !name.starts_with("law_") {
+        if !cx.written.contains(&name) && !name.starts_with("law_") && !name.starts_with("home_") {
             cx.warn(&at, format!("reads {name:?}, which no script ever sets (a slip of the pen?)"));
         }
     }

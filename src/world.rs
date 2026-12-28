@@ -168,6 +168,11 @@ pub fn from_def(def: &MapDef) -> Map {
             }
         }
     }
+    for (sym, x, y) in &def.more {
+        if let Some(e) = def.ents.iter().find(|e| e.sym == *sym) {
+            m.ents.push(Ent { sym: *sym, x: *x, y: *y, kind: e.kind.clone(), cond: e.cond.clone(), nth: 0 });
+        }
+    }
     m
 }
 

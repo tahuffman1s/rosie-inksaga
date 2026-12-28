@@ -66,6 +66,8 @@ pub enum Stmt {
     Ending(i32),
     /// A device effect: flash, shake, dark, light, blank, page.
     Fx(String),
+    /// Something about a house of one's own (`game::home`).
+    Home(String),
     /// Change a tile of a map for good: map, the symbol or "x,y", the new tile character.
     Tile { map: String, at: String, ch: char },
     /// A chapter card.
@@ -406,6 +408,7 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "trace" => Stmt::Trace(id(0, "a spell")?),
         "pick" => Stmt::Pick(int(0, Some(1))?),
         "board" => Stmt::Board(id(0, "what")?),
+        "home" => Stmt::Home(id(0, "what")?),
         "inn" => Stmt::Inn(int(0, None)?),
         "warp" => {
             max(2)?;

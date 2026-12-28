@@ -301,8 +301,13 @@ pub struct MapDef {
     pub enter: Option<String>,
     pub ents: Vec<EntDef>,
     pub grid: Vec<Vec<char>>,
+    /// Things that `[more <map>]` puts there: their symbols (from [`MORE`] on), and where.
+    pub more: Vec<(char, i32, i32)>,
     pub at: String,
 }
+
+/// The first symbol of things added to a map by a `[more]` block.
+pub const MORE: u32 = 0xEA00;
 
 #[derive(Clone, Debug, Default)]
 pub struct DungeonDef {
@@ -399,6 +404,9 @@ pub struct Db {
     pub recipes: BTreeMap<String, Recipe>,
     stock: Vec<Stock>,
     pub works: BTreeMap<String, crate::work::Work>,
+    /// Houses, what can stand in them, and who writes.
+    pub lore: crate::game::home::Lore,
+    more: Vec<Block>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -721,6 +729,42 @@ impl Db {
         }
     }
 
+    /// Put what `[more <map>]` adds on its map: `at 29,26 = warp ...` (things), and
+    /// `tiles 27,24 = rrrr` (tiles, from there to the right).
+    fn add_more(&mut self, errs: &mut Vec<String>) {
+        for b in std::mem::take(&mut self.more) {
+            let at = b.at();
+            let Some(m) = self.maps.get_mut(&b.id) else {
+                errs.push(format!("{at}: no map {:?}", b.id));
+                continue;
+            };
+            for (k, v) in &b.props {
+                let spot = k.split_once(' ').and_then(|(w, xy)| Some((w, xy.split_once(',')?))).and_then(|(w, (x, y))| Some((w, x.trim().parse::<i32>().ok()?, y.trim().parse::<i32>().ok()?)));
+                let Some((what, x, y)) = spot.filter(|s| s.2 >= 0 && m.grid.get(s.2 as usize).is_some_and(|r| (0..r.len() as i32).contains(&s.1))) else {
+                    errs.push(format!("{at}: {k}: `at x,y` or `tiles x,y`, on the map"));
+                    continue;
+                };
+                if what == "tiles" {
+                    for (i, c) in v.chars().enumerate() {
+                        if let Some(t) = m.grid[y as usize].get_mut(x as usize + i) {
+                            *t = c;
+                        }
+                    }
+                    continue;
+                }
+                let sym = char::from_u32(MORE + m.more.len() as u32).unwrap_or('?');
+                match parse_ent(sym, v) {
+                    Ok(e) => {
+                        m.grid[y as usize][x as usize] = e.under.unwrap_or(m.floor);
+                        m.more.push((sym, x, y));
+                        m.ents.push(e);
+                    }
+                    Err(e) => errs.push(format!("{at}: {k} = {v}: {e}")),
+                }
+            }
+        }
+    }
+
     /// Put every `[stock]` where it belongs.
     fn fill_shelves(&mut self, errs: &mut Vec<String>) {
         for s in std::mem::take(&mut self.stock) {
@@ -758,6 +802,7 @@ impl Db {
                 db.add(&b, &mut errs);
             }
         }
+        db.add_more(&mut errs);
         db.draw_symbols();
         crate::game::lock::cut_keys(&mut db);
         db.fill_shelves(&mut errs);
@@ -1033,6 +1078,8 @@ impl Db {
             "gambler" => {
                 self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });
             }
+            "more" => self.more.push(b.clone()),
+            "piece" | "house" | "letter" | "page" => self.lore.read(b, errs),
             "habit" => self.habits.push(crate::game::pocket::Habit::read(b)),
             "coffer" => self.coffers.push(crate::game::lock::Stock::read(b)),
             "shop" => {

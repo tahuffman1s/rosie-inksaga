@@ -85,7 +85,7 @@ pub(crate) fn plural(s: &str) -> String {
 /// What can be made by hand (`cook`, `smith`) by one who is so good at it.
 pub(crate) fn makes(db: &Db, how: &str, skill: i32) -> Vec<String> {
     let craft = if how == "cook" { "cooking" } else { "smithing" };
-    let mut out: Vec<String> = db.recipes.values().filter(|r| r.craft == craft && r.skill <= skill && db.items.contains_key(&r.make)).map(|r| r.make.clone()).collect();
+    let mut out: Vec<String> = db.recipes.values().filter(|r| r.craft == craft && r.skill <= skill && db.items.get(&r.make).is_some_and(|i| i.kind != "home")).map(|r| r.make.clone()).collect();
     out.sort();
     out.dedup();
     out
@@ -154,7 +154,7 @@ fn worth(l: i32) -> f32 {
 
 /// Tiles that are free, and where something may stand without being in anybody's way: all
 /// that could be walked to still can be. The first in the order of `rank` (smaller first).
-fn free_spot(m: &Map, from: (i32, i32), not: &[(i32, i32)], rank: &dyn Fn(i32, i32) -> Option<i64>) -> Option<(i32, i32)> {
+pub(super) fn free_spot(m: &Map, from: (i32, i32), not: &[(i32, i32)], rank: &dyn Fn(i32, i32) -> Option<i64>) -> Option<(i32, i32)> {
     // (Who stands there only for a while does not count, but is left room as well.)
     let solid: HashSet<(i32, i32)> = m.ents.iter().filter(|e| e.cond.is_none() && matches!(e.kind, EntKind::Npc(_) | EntKind::Chest { .. } | EntKind::Sign(_) | EntKind::Thing(_))).map(|e| (e.x, e.y)).chain(not.iter().copied()).collect();
     let flood = |more: Option<(i32, i32)>| -> HashSet<(i32, i32)> {
@@ -188,7 +188,7 @@ fn free_spot(m: &Map, from: (i32, i32), not: &[(i32, i32)], rank: &dyn Fn(i32, i
 }
 
 /// Where one comes into a town.
-fn way_in(db: &Db, m: &Map) -> Option<(i32, i32)> {
+pub(super) fn way_in(db: &Db, m: &Map) -> Option<(i32, i32)> {
     let beside = |e: &Ent| [(e.x, e.y + 1), (e.x, e.y - 1), (e.x + 1, e.y), (e.x - 1, e.y), (e.x, e.y)].into_iter().find(|p| crate::db::walkable(m.tile(p.0, p.1)));
     let ways = |town: bool| m.ents.iter().filter(move |e| matches!(&e.kind, EntKind::Warp { map, .. } if !town || db.maps.get(map).is_some_and(|m| m.kind != "interior"))).find_map(beside);
     let p = db.places.values().find(|p| p.map == m.id).and_then(|p| m.spot(&p.entry));

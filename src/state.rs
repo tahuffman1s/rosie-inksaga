@@ -203,6 +203,9 @@ pub struct Save {
     /// Moving quietly.
     #[serde(default)]
     pub sneak: bool,
+    /// The houses that are theirs, and what is in the chests.
+    #[serde(default)]
+    pub home: crate::game::home::Homes,
     /// The endings seen, in this game and those before it.
     #[serde(default)]
     pub endings: BTreeSet<i32>,
@@ -409,6 +412,8 @@ impl Save {
     pub fn begin_again(&self, db: &Db) -> Save {
         let keeps = |id: &String| db.items.get(id).is_some_and(|i| !matches!(i.kind.as_str(), "key"));
         Save {
+            vars: self.home.keep(),
+            home: self.home.clone(),
             kind: SAVE_KIND,
             old_friends: self.heroes.iter().cloned().chain(self.old_friends.iter().cloned()).collect(),
             items: self.items.iter().filter(|(id, _)| keeps(id)).map(|(k, v)| (k.clone(), *v)).collect(),

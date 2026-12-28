@@ -75,7 +75,7 @@ fn row_rect(k: usize) -> Rect {
 /// The picture of an item.
 pub(super) fn icon_of(it: &crate::db::Item) -> String {
     if !it.icon.is_empty() {
-        return if it.icon.starts_with("icon.") { it.icon.clone() } else { format!("icon.{}", it.icon) };
+        return if it.icon.starts_with("icon.") || it.icon.starts_with("tile.") { it.icon.clone() } else { format!("icon.{}", it.icon) };
     }
     let name = match (it.kind.as_str(), it.class.as_str()) {
         ("weapon" | "armor", c) if !c.is_empty() => c,

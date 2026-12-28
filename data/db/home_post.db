@@ -1,0 +1,265 @@
+# Who sells what for the house, what can be made, who writes, and what is in the books
+# (src/game/home.rs; the furniture itself is in home.db).
+
+[shop home_shop_tib]
+name = Tib Cole, Joiner
+items = home_stool home_chair home_table_plain home_table_round home_bed_plain home_bed_quilt home_chest home_dresser home_wheel home_horse home_barrel home_curtain home_rug_rag home_cups home_fish_board home_candle home_geranium home_paper_lime home_floor_rush
+
+[shop home_shop_garrod]
+name = Garrod and Daughter
+items = home_chair home_armchair home_table_round home_desk home_bed_four home_chest_oak home_wardrobe home_bookcase home_dresser home_rack home_clock home_bath home_hearth home_trophy_board home_basket home_rug_stripe
+
+[shop home_shop_minna]
+name = Paper, Paint and Floors
+items = home_paper_lime home_paper_stripe home_paper_rose home_paper_oak home_floor_oak home_floor_slate home_floor_check home_curtain home_picture_hill home_picture_king home_mirror
+
+[shop home_shop_teague]
+name = Out of the Three Sisters
+items = home_bed_berth home_chest_sea home_lamp_ship home_picture_ship home_barrel home_fish_board home_stool home_table_plain home_map home_swords home_floor_oak
+
+[shop home_shop_cyrus]
+name = Carpets of Tamar
+items = home_rug_tamar home_rug_stripe home_cushion home_bed_low home_lamp_brass home_table_tea home_orange home_paper_tile home_floor_mosaic home_chest
+
+[stock home_hollowmere]
+shops = hlm_store
+items = home_geranium home_candle home_rug_rag
+
+[stock home_mountain]
+shops = grv_general cdf_general
+items = home_stove home_anvil home_chest_oak home_lamp_stand home_floor_slate
+
+[stock home_forest]
+shops = msw_sylvar_stall ilv_simples
+items = home_lamp_fly home_harp home_paper_leaf home_drawers home_fern
+
+[stock home_fen]
+shops = pdw_general
+items = home_lily home_basket home_rug_rag home_lamp_fly home_bath
+
+[stock home_north]
+shops = lst_general
+items = home_bed_fur home_rug_fur home_stove home_lamp_stand home_curtain
+
+[stock home_maps]
+shops = hcl_maps
+items = home_map home_globe
+
+[stock home_tinker]
+shops = hcl_tinker
+items = home_candle home_lamp_stand home_mirror
+
+[stock home_pawned]
+shops = brf_pawn
+items = home_armour home_picture_king
+
+[stock home_lodge]
+shops = gld_shop_lodge_a gld_shop_lodge_b gld_shop_lodge_c gld_shop_lodge_d
+items = home_trophy_board
+
+# ---------------------------------------------------------------- made at the anvil
+
+[recipe home_candle]
+craft = smithing
+make = home_candle
+need = iron_ingot:1
+skill = 2
+
+[recipe home_lamp_stand]
+craft = smithing
+make = home_lamp_stand
+need = iron_ingot:2 ember_coal:1
+skill = 7
+
+[recipe home_chest_oak]
+craft = smithing
+make = home_chest_oak
+need = home_chest:1 iron_ingot:2
+skill = 9
+
+[recipe home_swords]
+craft = smithing
+make = home_swords
+need = iron_ingot:1 steel_ingot:1
+skill = 12
+
+[recipe home_stove]
+craft = smithing
+make = home_stove
+need = iron_ingot:5 steel_ingot:1
+skill = 18
+
+[recipe home_anvil]
+craft = smithing
+make = home_anvil
+need = steel_ingot:4
+skill = 24
+
+# ---------------------------------------------------------------- post
+
+[letter len_1]
+from = home_len
+when = home_own_brf
+script:
+  To the cottage. It is Len here. My daughter is writing this down for me. The boys are well. I am not allowed to say more about the boys.
+  Did the tile-maker come? Tell him he said Tuesday.
+
+[letter len_2]
+from = home_len
+when = home_own_brf and home_many
+gives = honey_cake 2
+script:
+  Len again. Hask was through here with his cows, and he says he looked in at the window and you have furniture up to the ceiling.
+  Berta would have liked that. She always said I didn't own enough. Two cakes from my daughter. One got sat on.
+
+[letter wax_1]
+from = home_wax
+when = home_own_hcl
+gives = ink_vial 2
+script:
+  Dear occupant. I left a cheese on the top shelf of the back room. I have been thinking about it since Thursday.
+  If you have found it, I am sorry. If you haven't found it, it will find you. Please accept two vials of ink. H. Wax.
+
+[letter ebba_1]
+from = home_ebba
+when = home_own_psb
+script:
+  My niece's girl writes this. The ground floor is very low down. People's dogs look in at me.
+  Is he still there, the gull? He likes the skin of a mackerel. Don't tell him it was me who said so.
+
+[letter firuzeh_1]
+from = home_firuzeh
+when = home_own_zah
+gives = dates 3
+script:
+  You haven't painted the door! Navid walked past to look, and then Cyra walked past to see if Navid had. All four of us met in front of your house.
+  We had lunch together afterwards. It was nearly pleasant. These are for you.
+
+[letter ottmar_1]
+from = home_ottmar
+when = home_own_lst
+script:
+  From the key office. I counted the windows last night, and I got the same number as my book. That is the first time since I took the job.
+  I counted again to be sure, and then I had a drink.
+
+[letter robin]
+from = brf_child
+when = home_own_brf
+gives = home_drawing
+script:
+  I drew you. It is you with your sword. My sister says arms are not that long, but she has never seen you fight.
+  I pushed it under the door because I can't reach the knocker. Robin.
+
+[letter aggie]
+from = brf_aggie
+when = q.brf_sixth == 100
+gives = butter 3
+script:
+  I heard you've got a house now. So here's butter. The heifers are well.
+  I still count them every night. It comes out right every time, and I count again.
+
+[letter marren]
+from = brf_marren
+when = q.brf_rings == 100
+gives = travel_bread 3
+script:
+  Master Quill came round on Sunday and stayed for soup. He talked about the weather. He has talked about the weather for three Sundays now.
+  I'm wearing the ring. He looked at it and looked at the weather. I baked too much again, so this is for you.
+
+[letter pip]
+from = hlm_pip
+when = q.hlm_button == 100 and hlm_button_home == 2
+script:
+  Button can shake hands now! He does it with the left. He also eats socks. Mam says two is a pair and it has to stop.
+  He sits by the well a bit in the mornings. Then he comes home by himself.
+
+[letter miller]
+from = hlm_miller
+when = q.hlm_sow == 100
+gives = flour 3
+script:
+  First beans in six years! I stood and looked at them until it got dark.
+  This is flour, not beans. We ate the beans.
+
+[letter maud]
+from = hcl_maud
+when = q.hcl_posy == 100
+gives = home_lily
+script:
+  A house needs flowers, dear, so here is one. In the language of flowers a bog lily means "I had one left over".
+  If anybody asks you whether I write letters, I don't. Maud.
+
+[letter tam]
+from = hcl_tam
+when = q.hcl_candle == 100
+gives = home_candle
+script:
+  Mistress Wicke let me make a whole candle by myself, with nobody standing behind me. This is the second one. The first one leaned.
+
+[letter quarto]
+from = hcl_librarian
+when = q.hcl_overdue == 100
+gives = vellum_scrap 2
+script:
+  To the new householder. The Athenaeum has learned that you own a bookcase, or soon will.
+  Should any book in it carry a small blue stamp, you may return it on a Wednesday, and I shall not ask. M. Quarto.
+
+[letter barnaby]
+from = psb_cook_barnaby
+when = q.psb_q_stew == 100
+gives = salt 3
+script:
+  You have a kitchen! Then you have no excuse. Eels first, whelks last, and never the lid. NEVER the lid.
+  Salt enclosed. It's better than yours. I've never seen yours, but it is. Barnaby.
+
+[letter tansy]
+from = msw_tansy
+when = q.msw_drawing == 100
+gives = apple 4
+script:
+  Miri came to the market. She laughed at the joke about the ferryman, and I told her she had laughed at it before.
+  She said, "Then it must be a good one." Apples from both of us. She picked the red ones.
+
+[letter opposite]
+from = The House Opposite
+when = home_is_anvil
+script:
+  Dear neighbour. We do not mind the hammering. We quite like the hammering. We mind the hammering at five in the morning.
+  Yours, the house opposite. The baby can say "clang" now. It was going to be "Mama".
+
+[letter wrong]
+from = Somebody's Aunt
+script:
+  Dearest Ludo, I hope the rash is better. Your uncle says to put lard on it, but he says that about everything.
+  You never write. Is this still your address? If it isn't, whoever you are, please put a coat on. It's going to turn cold.
+
+[letter opposite_cat]
+from = The House Opposite
+when = home_is_cat
+script:
+  Is it a grey cat? Then it was on our table on Sunday, and it was on the chicken. We are not angry. We only want to know its name, so that we can shout it.
+
+[letter hello]
+from = The Night Watch
+when = home_here
+script:
+  Your door was open at two in the morning. We shut it. Before we shut it, we looked at your things. Very nice. Please buy a better lock.
+
+# ---------------------------------------------------------------- the bookcase
+
+[page books]
+script:
+  "Forty Soups", with a brown ring on the cover. Somebody has crossed out thirty-one of them.
+  "A Short History of Caldermark", in nine volumes. You have the fourth. It is about hedges.
+  A book about bees. A bee is pressed flat at page sixty, beside the word "harmless".
+  "Letters to My Son at Sea". He sent them all back with the spelling corrected.
+  A ledger. In spring of some year, somebody bought eleven geese. In summer they bought a dog. In autumn they sold nothing.
+  "The Duke's Second Chance", a novel. The last page is missing. Someone has written an ending in pencil, and in that one they both drown.
+  "Knots". It was tied shut when you bought it.
+  A child's copybook. "I must not throw stones at Harald." Forty times. The last line says "Harald started it."
+  "On Weather". The author was struck by lightning, and says so in the preface.
+  A phrasebook for Qasreth. "Where is the inn?" "That is not my camel." "I would like to speak to your father."
+  "Good Manners for All Occasions". It falls open at the page about funerals and soup.
+  A hymnal of Saint Aumra. There is a list of debts inside the cover, and one of the saints owes four shillings.
+  "How to Win at Blot", by a man who signs himself Tarry. It costs more than most people lose.
+  "Ships I Have Been On". It gets shorter and shorter, and it stops after "The Hope".

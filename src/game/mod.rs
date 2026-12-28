@@ -5,6 +5,10 @@ pub mod blot;
 mod book;
 pub mod diorama;
 mod fish;
+pub mod home;
+mod home_store;
+#[cfg(test)]
+mod tests_home;
 pub mod life;
 pub mod look;
 mod trace;
@@ -103,6 +107,7 @@ pub(crate) enum Mode {
     Pocket(Box<pocket::Pocket>),
     Craft(Box<craft::Craft>),
     Board(Box<jobs::Board>),
+    Home(Box<home::Ui>),
     /// A symbol is traced with somebody looking on.
     Trace(Box<intro::Practice>),
     /// What happened before, when a save is opened.
@@ -622,6 +627,7 @@ impl Game {
             Mode::Pocket(_) => "pocket",
             Mode::Craft(_) => "craft",
             Mode::Board(_) => "board",
+            Mode::Home(_) => "home",
             Mode::Trace(_) => "trace",
             Mode::Recap => "recap",
             Mode::Card { .. } => "card",
@@ -767,6 +773,7 @@ impl Game {
         self.law_map();
         self.tidy_jobs();
         self.job_things();
+        self.home_map();
         true
     }
 
@@ -1137,7 +1144,7 @@ impl Game {
                 }
             };
             // What was gathered on the way is told before the next thing is shown.
-            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_)));
+            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_) | Stmt::Home(_)));
             if shows && !self.notes.is_empty() {
                 if let Some(s) = stmt {
                     self.pending.push_front(s);
@@ -1269,6 +1276,12 @@ impl Game {
                 }
                 Stmt::Board(what) => {
                     self.board(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Home(what) => {
+                    self.home_do(&what);
                     if !self.in_field() {
                         return;
                     }
@@ -1870,6 +1883,7 @@ impl Game {
             EntKind::Sign(text) => self.say("", text),
             EntKind::Thing(what) if what == "coffer" => self.open_coffer(),
             EntKind::Thing(what) if what == "evidence" => self.law("evidence"),
+            EntKind::Thing(what) if what.starts_with("home") => self.home_touch(&what.clone(), x, y),
             EntKind::Thing(what) => self.touch_thing(&what.clone(), x, y),
             EntKind::Rub { script } => {
                 if self.save.var(&self.flag_of(&e, 'r')) != 0 {
@@ -2148,6 +2162,7 @@ impl Game {
             Mode::Pocket(_) => pocket::input(self, input, hit),
             Mode::Craft(_) => craft::input(self, input, hit),
             Mode::Board(_) => jobs::input(self, input, hit),
+            Mode::Home(_) => home::input(self, input, hit),
             Mode::Trace(_) => intro::input(self, input, hit),
             Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
@@ -2206,6 +2221,7 @@ impl Game {
                             self.craft(what);
                         }
                     }
+                    Some(19) => self.home_do("arrange"),
                     Some(16) => {
                         self.save.settings.folded = !self.save.settings.folded;
                         self.touch(Dirty::Screen);
@@ -2523,6 +2539,9 @@ impl Game {
     }
 
     fn tile_sprite(&self, ch: char, x: i32, y: i32) -> Option<Rc<Sprite>> {
+        if let Some(s) = self.home_sprite(ch, x, y) {
+            return Some(s);
+        }
         let theme = if self.map.kind == "world" { "world" } else { self.map.theme.as_str() };
         let names = self.db.themes.get(theme).and_then(|t| t.tiles.get(&ch)).or_else(|| self.db.themes.get("common").and_then(|t| t.tiles.get(&ch)))?;
         if names.is_empty() {
@@ -2564,6 +2583,9 @@ impl Game {
     /// Which way a tile faces: furniture away from its wall, stairs to where one steps
     /// off, boards across the way one walks; and what has no front, any way.
     fn way(&self, ch: char, x: i32, y: i32) -> Way {
+        if let Some(w) = self.home_way(ch, x, y) {
+            return w;
+        }
         let at = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy);
         let wall = |c: char| matches!(c, '#' | 'v' | '^' | ' ' | '+');
         let run = |dx: i32, dy: i32| (1..12).take_while(|k| at(dx * k, dy * k) == ch).count();
@@ -2750,6 +2772,7 @@ impl Game {
             let n = names('r').and_then(|n| n.first());
             n.and_then(|n| self.sprite_of(&format!("{n}.slope")).or_else(|| self.sprite_of(&format!("{n}.top"))).or_else(|| self.sprite_of(n))).unwrap_or_else(blank)
         };
+        let face = |c: char| self.home_wall(c, x, y, face(c));
         // In the evening there is light behind the windows.
         let glow = ch == 'v' && self.evening();
         let face = |c: char| if c == 'v' && glow { lit_window(&face(c)) } else { face(c) };
@@ -3461,6 +3484,7 @@ impl Game {
             Mode::Pocket(m) => pocket::paint(self, m),
             Mode::Craft(m) => craft::paint(self, m),
             Mode::Board(m) => jobs::paint(self, m),
+            Mode::Home(m) => home::paint(self, m),
             Mode::Trace(p) => {
                 self.paint_view();
                 intro::paint(self, p);
@@ -3480,6 +3504,7 @@ impl Game {
                 self.paint_tab();
                 if self.vm.is_none() && !self.blackout && !self.blind {
                     self.paint_corner();
+                    self.home_corner();
                 }
             }
             Mode::Say { name, face, pages, page } => {
