@@ -27,7 +27,7 @@ script:
       "You were following an order."
         corwin: Aye. That's what was wrong. If I'd run away, I could say I was scared. I didn't run. I just obeyed.
       "Would you do it again?"
-        corwin: That's what frightens me, lamplighter. Someone I trust will hand me another order, and I'll obey it again without thinking.
+        corwin: I'd like to say no, lamplighter. I'd have liked to say no then.
       "Keep walking. It wants you to stand still."
         corwin: Aye. You're right. Come on, then. I've had worse.
   * The water is back, black and knee-deep, and the shelves are covered in slime. But the way down is open.
@@ -44,16 +44,16 @@ script:
   "The old librarian": A book needs a last page, your honour. I don't think it is right to leave it out.
   "The magistrate": Madam, you are four hundred and sixty. You might live for ever.
   "The old librarian": I might. But nobody asked me if I want to.
-  * The crowd laughs, kindly. They are very happy. Even so, something about it makes {wren} uneasy.
+  * The crowd laughs, kindly. The gravedigger is still holding the trowel. He turns it over and looks at the back.
   fx light
   if party elowen
-    elowen: They crossed out their own grief. Mother Lacuna took grief away from my people too, and called it medicine. I want to despise these people. But I think they were only tired of being sad.
+    elowen: They crossed out their own grief. Mother Lacuna took grief away from my people too, and called it medicine. She did not put up a plaque.
   if party saffi
     * Saffi still sees something. She is in a room she knows, with blue tiles and a fountain. Forty tutors stand in a row with their heads bowed. She asks a question, and they all agree with it.
     * Then she says something wrong on purpose. They agree with that too. They tell her how well she put it.
     "A tutor, bowing": The Lady Safiya is correct. The Lady Safiya is always correct.
     saffi: No. No, I got that WRONG, I got it wrong on purpose, somebody tell me...
-    * Nobody will. It is a palace, and she is a princess. In the vision she is seventy years old. Nobody has ever told her she was wrong, and she still doesn't know if she is clever.
+    * Nobody does. In the vision she is seventy years old, and the tutors are still bowing.
     saffi: ...It isn't real. I know it isn't real, because I ran away from there.
     saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was sixteen. How would I know?
     choice
@@ -88,17 +88,17 @@ script:
   if party nib
     nib: And the one like the tide was Nix. "It was easy." Nib has prayed to that voice, mostly for cards. Nib is going to have a word with him.
   if party corwin
-    corwin: Five of them for it, and one asking what these people had done wrong. That one was right. But I'd have obeyed the five. I did, once.
+    corwin: Five for it, and one asking why. I've sat at that table. I was one of the five.
   if party elowen
     * Elowen still sees something. She is in the Weeping Glade with her people. They are speaking the names of those who have been forgotten, as they always do. She waits for hers.
     * It does not come. They finish the list. They look straight through her. A warden she trained herself says, to nobody: "That is all of them, I think."
     elowen: I am here. Faelar. I am standing here.
     * In the vision there is no writing on her left arm at all.
     elowen: ...
-    elowen: I am not afraid of dying. I am afraid of this. They will forget me, and they will not even know that somebody is missing.
+    elowen: They did not even stop at the place where my name should be.
     choice
       "I'd know. I can't forget you. I never forget anyone."
-        elowen: No. You cannot, can you? I used to feel sorry for you because of it. Now I am very glad.
+        elowen: No. You cannot, can you? Say it, then. My name. Once is enough.
       "Then we'll write you down somewhere it can't be rubbed out."
         elowen: Brakka has offered twice to carve my name in stone. I told her that is not our way. I think I will say yes.
       "It hasn't happened. And it doesn't have to."
@@ -119,7 +119,7 @@ script:
   "The girl at the desk": It is finished, but it's no use. It only works with the First Pen, and the gods have that. Tell the Council to go home and be with their families.
   "A chamberlain": And you, Highness?
   "The girl at the desk": I am going to hide it. They will erase the city, but they cannot erase what they cannot read. One day someone will come whom they cannot read either. I am writing that person a letter. Please go, I have very little time.
-  * She looks up, straight at {wren}. Perhaps it is only chance.
+  * She looks up, straight at {wren}.
   fx light
   * "Five to write and one to mend, crown the hand that holds the pen." Every child in Caldermark knows that skipping rhyme. It is about this Crown.
   if party saffi
@@ -130,7 +130,7 @@ script:
     brakka: No. No, I KNOW what they said. That one's my grandmother's debt, paid off. That one's my journeyman's oath. I can FEEL the letters...
     * She can't. In the vision a young Dvarrin walks past, whistling, and smooths over the last line on the Wall. He does not know that it was ever writing.
     brakka: Ink runs. Stone stays. I've said it ten thousand times. I've shouted it at YOU.
-    brakka: It isn't true, is it? Stone only stays while there's somebody left to read it. I've known that since I served Uncle the writ. I've been shouting ever since so I wouldn't have to think about it.
+    brakka: It isn't true, is it? It stays as long as there's somebody left to read it. I've known that since I served Uncle the writ. Why d'you think I shout?
     choice
       "Then we make sure somebody's left to read it."
         brakka: Aye. Aye! That's the job. Keep the readers alive. Why didn't I say that at the Moot? I'd have had four Hammers on my side.
@@ -166,7 +166,7 @@ script:
     * He stops, and starts the verse again. In the vision he is a grey old frog, and he has forgotten parts of the song. Each time he forgets a house, a light on the far bank goes out. He makes things up to fill the gaps, but it doesn't help.
     nib: No. Nib knows them. Nib knows all of them. There's the one with the goose, and the one with the bell, and the... and the...
     * There is one small light left on the bank.
-    nib: That's what Nib is scared of. Nobody else remembers those houses. Only Nib. And Nib is a silly thieving frog who forgets things. One day he'll forget a house, and nobody will ever know it was there.
+    nib: Nobody else remembers those houses. Only Nib. And Nib forgot where he put his spoon this morning.
     choice
       "Then teach it to me. All forty. I can't forget."
         nib: ...You can't, can you? Oh. Oh, that is good. Sit down with Nib tonight. Bring bread. It has a great many verses, and some of them are rude.
@@ -187,7 +187,7 @@ script:
       * {wren} sees it again: the white ground where a cottage was, and a well as pale as milk. Then it fades. The Library has taken note of it.
     "Nothing. I'd keep all of it, even the worst."
       set fen_regret 3
-      * The Library waits to see if this is a lie. It isn't. Nobody has ever given it that answer before.
+      * The Library waits to see if this is a lie. It isn't.
   "Ghost-text": THANK YOU. GO ON TO THE LAST PAGE. SOMETHING IS WAITING THERE. WE MADE IT OUT OF ALL YOUR REGRETS. WE ARE SORRY. THAT IS WHAT THIS PLACE DOES.
 
 [script fen_boss]
@@ -247,7 +247,7 @@ script:
   set fen_reading_passed
   xp 3000
   if party corwin
-    corwin: It's at peace now. ...Well done, {wren}.
+    corwin: Leave the pen where it is. ...Come on, {wren}.
   if party nib
     nib: Nib remembers the verse again! The twelfth house. It's the one with the door that would not shut, and a goose in it. Nib has all forty.
   if party saffi
@@ -290,7 +290,7 @@ script:
         fen_lampdesk: It is made of everything we crossed out. We took fear out of our names, and grief, and whatever else we did not like. We never asked where it went. It all came down here, under my floor.
         fen_lampdesk: It is weak against morning light. Your people call that kind of magic Dawn. Don't try to put it to sleep or to silence it. That does not work.
       "I'll go on."
-        fen_lampdesk: Then be kind to it. But don't hold back.
+        fen_lampdesk: Then don't hold back. It would not thank you.
 
 [npc fen_seventeen]
 name = Door-Keeper Seventeen

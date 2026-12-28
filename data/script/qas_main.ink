@@ -58,11 +58,11 @@ script:
         "A hood? In this heat?"
           saffi: I burn easily. I've lived in the north too long.
         "Whatever it is, it can wait."
-          saffi: (quiet) It's waited two years. I don't think it can wait much longer.
+          saffi: It's waited two years.
       if party corwin
         corwin: I've known men who owed money in a town. They walked in just like that.
         saffi: I don't owe anyone money.
-        corwin: No. I think it's something worse.
+        corwin: I never said you did.
     else
       "Saffi": I'm coming in with you. I'll walk at the back, with my hood up. Don't ask why.
     zah_captain: Halt! We count everyone who comes in. Why are you here? One word, please. The box on the form is small.
@@ -122,7 +122,7 @@ script:
     zah_hashim: Lady Safiya, in the hall, in boots! It took me a year to teach that child to curtsey. Now she has forgotten it all.
     zah_hashim: I am glad to see her. Please don't tell anyone I said so.
   elif q.mq04 >= 80 and library_saved
-    zah_hashim: I carried buckets at the fire. I have worked in this palace for forty years, and that was the most useful thing I ever did.
+    zah_hashim: I carried buckets at the fire, in a ceremonial robe. I have kept the robe.
   elif q.mq04 >= 80 and library_burned
     zah_hashim: I know the right ceremony for a funeral, and for a famine. There isn't one for this. I will have to write it.
   else
@@ -166,7 +166,7 @@ script:
     if party saffi
       zah_nasrin: Safiya. Take a lamp. Take two. You always forgot your lamp.
       saffi: I'm a fire mage, Aunt. I don't need a lamp.
-      zah_nasrin: (she almost smiles) Take two.
+      zah_nasrin: Take two.
   elif q.mq04 == 40
     run zah_censer_scene
   elif q.mq04 >= 50 and q.mq04 < 70
@@ -243,16 +243,16 @@ script:
     if party saffi
       saffi: I'm not the heir. I'm only her niece.
   if party elowen
-    elowen: You hid your name from us. I am not angry. I think it was brave.
+    elowen: You hid your name from us. Is Safiya the right one to use?
   if party brakka
     brakka: HA! A runaway! I KNEW she argued too well for a commoner. Uncle would hate her. I mean that kindly.
   choice
     "You could have told us."
       if party saffi
-        saffi: At the Athenaeum I was just a poor girl from the south who was good at fire. Nobody bowed. Nobody let me win. Once I got a problem WRONG and a lecturer told me so. I was so happy.
-        saffi: I was going to tell you. I just wanted to be that girl a bit longer.
+        saffi: At the Athenaeum I was just a poor girl from the south who was good at fire. Nobody bowed. Nobody let me win. Once I got a problem WRONG and a lecturer told me so, in front of everyone! I bought them all cake.
+        saffi: I was going to tell you. I was.
       else
-        "Saffi": At the Athenaeum nobody bowed to me. Once I got a problem wrong and a lecturer told me so. I wanted it to stay like that a bit longer.
+        "Saffi": At the Athenaeum nobody bowed to me. Once I got a problem wrong and a lecturer told me so. I bought everyone cake.
     "So that's why you talk like that."
       if party saffi
         saffi: I talk like this because I studied! ...Mostly.
@@ -273,12 +273,12 @@ script:
   zah_sallow: She is so upset. She has your eyes, Eminence. I could give her something to calm her.
   if party corwin
     corwin: You'll give her nothing, priest. Keep your hands where I can see them.
-  zah_nasrin: (she says nothing for a long time)
+  zah_nasrin: (she squares the edges of the papers in front of her)
   zah_nasrin: The order is signed. A Calligarch does not take back an order. But it says "the infected stacks", and it does not say which ones those are. I wrote it that way on purpose.
   zah_nasrin: You have seven days, Safiya. Go below, and take your lamplighter. If something else is causing this, bring it up here and put it on my desk. I will look at it.
   zah_sallow: Of course. Let the child look. But I would not go below the third floor, my dears. It is much worse there.
   if party saffi
-    saffi: (whispering, as you turn to go) She looks tired. I don't think she's slept since I left.
+    saffi: (whispering, as you turn to go) She hasn't eaten. There's a full plate under that table.
   * The stair to the Blank Stacks is in the south-west corner of the Great Library.
   quest mq04 30
 
@@ -296,11 +296,11 @@ script:
     * It is cool and dim in here, and very quiet. Hundreds of people are reading. The shelves go all the way up into the dome.
     * It smells of dust, lamp oil and old glue. It smells like the back room of the lamp-house at Hollowmere, where Osric hid his books.
     if party saffi
-      saffi: (her voice shakes) It's called the City of Ten Thousand Scrolls, but there are four hundred thousand books in here. I got my reader's ticket when I was five. I had my own LADDER.
+      saffi: It's called the City of Ten Thousand Scrolls, but there are four hundred thousand books in here. I got my reader's ticket when I was five. I had my own LADDER.
     if party brakka
       brakka: (whispering loudly) It's all ink! One damp winter and you'd lose the lot. ...But it's a fine sight. Don't tell the Moot I said so.
     if party elowen
-      elowen: All this paper was trees once. I thought I would hate it here. I don't.
+      elowen: All this paper was trees once. (She puts her hand flat on a shelf.) This was a cedar.
 
 [npc zah_yusra]
 name = Keeper Yusra
@@ -326,12 +326,12 @@ script:
   elif q.mq04 < 30
     zah_yusra: Reader's tickets and returned books are at the round desk. If you have lost someone or something, you may talk to me.
     zah_yusra: I'm sorry. Stack Fourteen went white last night. Natural history, from rivers to rust. This morning I picked up a book I have read thirty times. I could not remember what it was about.
-    zah_yusra: That is the worst part. I look at the white pages and I don't feel that anything is missing. I have to read the catalogue to know what we lost.
+    zah_yusra: I look at the white pages and I don't feel that anything is missing. I have to read the catalogue to know what we lost.
   elif q.mq04 == 30
     if party saffi
       zah_yusra: Little Safiya. I knew your walk as soon as you came in. You still stamp your heels.
       saffi: Keeper. I still have a book out. "Elementary Combustions." I've been meaning to...
-      zah_yusra: It is two years overdue, and you have scorched it. I looked it up the night they told me you were dead. It was easier to be angry about a book.
+      zah_yusra: It is two years overdue, and you have scorched it. I looked it up the night they told me you were dead. I wrote out the fine.
     zah_yusra: The Calligarch gave you leave? Good. Take the south-west stair. Parviz will let you by. There are four floors. Below the second, there are bookwyrms, and men in white with censers. They work for the physician. They won't say what they are doing.
     zah_yusra: The physician's men have already put torches and oil in the east court. If there is ever a fire here, orders won't put it out. People will. Remember that.
     if !qas_knows_cistern
@@ -342,7 +342,7 @@ script:
   elif q.mq04 >= 50 and q.mq04 < 70
     zah_yusra: She has stayed the order. That means it is on hold. It is not cancelled. And the oil is still in the east court. I asked them to move it. They say my request is "pending".
   elif q.mq04 >= 80 and library_saved
-    zah_yusra: We lost the east reading room and nine bays of the upper gallery. But I remember every title we lost. I am almost happy about that.
+    zah_yusra: We lost the east reading room and nine bays of the upper gallery. But I remember every title we lost. Ask me one.
     zah_yusra: The copyists are already at work. People are sending back borrowed books from all over the country. Some are very late, but I have cancelled all the fines.
   elif q.mq04 >= 80 and library_burned
     zah_yusra: This is the catalogue. I had it in my arms when I ran out. It lists four hundred thousand books. We have perhaps a tenth of them left.
@@ -385,7 +385,7 @@ script:
     saffi: Aunt. You read that order. You read every line, I KNOW you did.
     zah_nasrin: I read it twice. He did not trick me, Safiya. I was afraid for the Library, and he said he could fix it. So I signed.
     zah_nasrin: Other Calligarchs signed bad orders because they did not read them. I have no such excuse.
-    saffi: (after a moment) ...Thank you for saying so. Mother would have liked to hear that.
+    saffi: ...Thank you for saying so. Mother would have liked to hear that.
     zah_nasrin: Your mother used to write notes in my books, in pencil. They were usually about my mistakes. I was always angry with her for it. I never rubbed one out.
   else
     zah_nasrin: I read that order twice. He did not trick me. I was afraid for the Library, and he said he could fix it. So I signed.
@@ -455,8 +455,8 @@ script:
   qas_hesht: Softskins walk all over the writing. They take the glass for their windows. Your Calligarch's grandfather took forty cartloads of our history to build a bath-house.
   if party saffi
     saffi: That was my great-grandfather. The bath-house leaks, if that helps.
-    qas_hesht: (the Elder looks at her for a long time) ...You are of that family. And you tell me so, here.
-    saffi: I'm done with hiding it.
+    qas_hesht: (the Elder's eyes close, and open) ...You are of that family. And you tell me so, here.
+    saffi: You'd have smelled it.
   if party brakka
     brakka: You write your history in SAND? And it blows about? How can you trust it? ...But you can still read it. Hm. I'll have to think about that.
   qas_hesht: There is a trial. Our young ones take it when they are twelve. It is called the Unkept Track. You must walk three dunes.
@@ -501,7 +501,7 @@ script:
         set qas_cairn_done
         set qas_took
         if party elowen
-          elowen: I would know. That is all I will say.
+          elowen: I would know.
         if party corwin
           corwin: (he looks at the glass, and then at you, and says nothing)
 
@@ -561,7 +561,7 @@ script:
       "It was one stone."
         qas_hesht: Zhirr said the same thing. I promised you a guide, so you may have one. Do not ask my people for anything more.
   else
-    qas_hesht: And you took nothing. The cairn is whole. You are the first softskins to pass it with empty hands. We will remember that.
+    qas_hesht: And you took nothing. The cairn is whole. You are the first softskins to pass it with empty hands.
     set qas_trial_honour
     rep calligarchy 2
   qas_hesht: Ssevrik. You read the dunes well, and you talk too much. Go with them.
@@ -623,7 +623,7 @@ script:
     saffi: Three! BUCKETS!
   else
     "Saffi": (from the edge of the fountain, hood off, shaking) I am Safiya al-Zahir, of the blood, and I am giving you a counter-order NOW! I'll put it in writing afterwards! BUCKETS!
-  * For a moment nobody moves. Then the Registrar takes off his robe, dips it in the fountain and runs at the doors. Now everybody is moving.
+  * The Registrar looks at his paper, then at her. He takes off his robe, dips it in the fountain and runs at the doors. Now everybody is moving.
   set qas_fire 1
   if party corwin
     corwin: Two lines! Full buckets up the left, empty ones down the right! You there, PUT THE LEDGER DOWN and take a bucket! Move!
@@ -737,31 +737,31 @@ script:
     * It takes the rest of the day, and it is not enough. There were too few people and too little time. A little before sunset, the dome falls in.
     * A few thousand books are saved. They lie in heaps on the wet stones of the square. Keeper Yusra stands over them with the catalogue in her arms.
     if qas_sallow_spared
-      * You pulled a man out of that fire. You would do it again. But you keep thinking about the minutes it took.
+      * Your arms ache. The man was heavier than he looked, and it took a long time to get him to the steps.
     * Ash falls on Zahirat all night. For a moment you can read a word on every flake.
   * Toward evening, a woman comes down from the palace, alone and on foot. Her sleeves are pinned back, and her arms are black with soot. It is the Calligarch.
   if library_saved
-    zah_nasrin: I carried water from the palace cistern, by the back stair. Nobody recognised me. Someone told me I was holding the bucket wrong. I was glad to be there.
+    zah_nasrin: I carried water from the palace cistern, by the back stair. Nobody recognised me. Someone told me I was holding the bucket wrong.
   else
     zah_nasrin: I came down to carry water, but I came too late. I was writing the paper to cancel the order. I wanted the words to be right. (She looks at the place where the dome was.) They were right.
   run qas_saffi_forward
   if party saffi
     saffi: Aunt.
-    zah_nasrin: Wait. Let me say this now, before I lose my courage.
+    zah_nasrin: Wait. I want to say this without notes.
     zah_nasrin: I read that order, and I signed it. You came home and shouted at me in my own hall, and you were right. I gave you seven days. I should have cancelled it at once.
     if library_saved
       zah_nasrin: And you saved the Library anyway. You gave an order from a fountain! It was against every rule we have. I will have it written down exactly as it happened, with the word "buckets".
-      saffi: (nearly crying) I had three things to say. "Buckets" wasn't even the real third one! The real one was going to be very good...
+      saffi: I had three things to say. "Buckets" wasn't even the real third one! The real one was going to be very good...
     else
-      zah_nasrin: And now it is gone. I can't give it back to you. I can only tell you that it was my fault.
-      saffi: (very quietly) I had a ladder in there when I was five. I know it's a stupid thing to think of now. I had my own ladder.
+      zah_nasrin: And now it is gone. That was me.
+      saffi: I had a ladder in there when I was five. I know it's a stupid thing to think of now. I had my own ladder.
       zah_nasrin: (she puts a sooty hand on her niece's head) It is not stupid. I had it made for you.
   else
     zah_nasrin: Safiya. I read that order, and I signed it, and you were right. Let everyone here remember that I said so.
   zah_nasrin: The Tomb of the First Calligarch opens to his blood. I am afraid of what he left there. Safiya is not. She may open the door. And the Plume behind it is yours, lamplighter. You have my word and my seal.
   if party corwin
-    corwin: Ma'am. I once obeyed a bad order, and you signed one. The day after is the hardest. You get up and you carry the next bucket. That's all you can do.
-    zah_nasrin: ...You are the knight of Greywatch. I read the reports, and I thought badly of you. I was wrong.
+    corwin: Ma'am. I once obeyed a bad order, and you signed one. Eat something. I didn't, for two days, and it was no use to anybody.
+    zah_nasrin: ...You are the knight of Greywatch. I read the reports, and I thought badly of you. Is there bread?
   rep calligarchy 10
   xp 900
   heal
@@ -941,7 +941,7 @@ script:
   * Forty Inkguard stand in front of the Tomb with an empty litter. The Chamberlain is holding a parasol and looks unhappy. In front of them all stands the Calligarch of Qasreth, with dust on her robe.
   qas_ssevrik_tomb: She walked the last mile. I told her the litter would sink in the sand. It would not. I wanted to see if she would walk.
   zah_nasrin: I could not sit in that hall and wait for news.
-  * She sees the Plume. In its light she looks old and tired, and she does not try to hide it.
+  * She sees the Plume. In its light every line on her face shows.
   zah_nasrin: So that is the Plume. ...What was in there, Safiya? What did he leave?
   if party saffi
     saffi: His letters. Ten thousand and thirty-nine petitions that he never answered. I promised that you'd read them. They're coming up the stair this week.
@@ -957,7 +957,6 @@ script:
     zah_nasrin: You tried to save our Library. I can't send you an army, because we need everyone to rebuild. But you have my word, and water from our wells, and any help I can give. I have it here in writing. It is one line, and I read it first.
   zah_nasrin: And you, niece. Your ladder is in a room at the palace. The seat beside mine has been empty for two years. I will not order you to come home. I am asking you.
   if party saffi
-    saffi: (she takes a long breath)
     saffi: Three things. One: I love you. I've never said it before, and the Plume is making me say it now. Two: I'm not coming home.
     saffi: Not yet. There's a man with a knife who is cutting pages out of the world. I'm good at fire, and my friends need me.
     saffi: Three: keep my seat. I'll want it afterwards.

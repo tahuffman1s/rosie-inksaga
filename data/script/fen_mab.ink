@@ -92,9 +92,9 @@ script:
       mab_ferrun: I'm not being cruel. If I told you now, you would think of nothing else, and you have work to do. You will hear it when the time is right.
     "Warm?"
       mab_ferrun: Ink stays warm for an hour after it is written. Every other sheet I have held was cold and full. Yours was warm and empty. Somebody had tried with all their strength to write on it, and the ink would not hold.
-      mab_ferrun: I have thought about that sheet every day for nineteen years. I only ever get to see how lives end. That was the one time I saw one begin.
+      mab_ferrun: I have thought about that sheet every day for nineteen years.
     "They say I have no name in the Margin."
-      mab_ferrun: They say it as if you had lost something. Everyone else's life is already written down somewhere. Yours isn't. You can still decide all of it yourself. Don't let anyone pity you for that.
+      mab_ferrun: They say it as if you had lost something. Everyone else's life is already written down somewhere. I have read ten thousand of them. Half of those people would have swapped with you.
   mab_ferrun: Now, let me tell you what we do here.
   mab_ferrun: When a person dies, their story comes to us: a line in the lists, and a book on the shelf. We read the book aloud once, from start to finish, so that somebody has heard it. Then we shelve it. We don't judge anyone.
   mab_ferrun: For nine years the lists have had gaps. A line comes with nothing on it, and no book follows. These people have not died, child. Something else has happened to them, and we don't know what to do with the blank lines.
@@ -104,7 +104,7 @@ script:
     mab_ferrun: A hundred and eleven. One of them died of a fever the week before. We read him. He was very proud of his horse. I'm glad, Ser Corwin, that I can tell you about one of them.
   if party elowen
     elowen: Abbot. If someone who is fading came to you while they were still here... if they asked to be read early, so that somebody had heard it...
-    mab_ferrun: I cannot read the living, Elowen Ashbough. But I can tell you this. Your book is not on my shelves, and there is no blank line for you. I checked this morning. Whatever is happening to you, it is not over, and it can still change.
+    mab_ferrun: I cannot read the living, Elowen Ashbough. But I can tell you this. Your book is not on my shelves, and there is no blank line for you. I checked this morning. Then I made Vesper check.
   mab_ferrun: Now, the Plume. You will have seen the grey pen on my desk. We write the lists with it. It has written the last line of everyone in the south for eleven centuries. At night Sister Vesper rinses it and puts it back in the inkwell.
   mab_ferrun: Last winter a man in a blank mask stood where you are standing. He looked straight at it, and asked me politely where we kept the Plume. He never thought we would simply use it. That is all that has kept it safe.
   choice
@@ -140,8 +140,8 @@ script:
     "How do I find the Library?"
       mab_ferrun: Go back to Puddlewick by the lilies, then a day south across the flats. Look for a white stair going down into black water.
     "What is the Unfinished?"
-      mab_ferrun: It usually looks like a knight, drawn in outline, with pieces missing. It will be a little like each of you: the way you stand, or something you wish you had not said. It isn't wicked. It is made of regrets, and it has been alone for a very long time.
-      mab_ferrun: Don't hold back when you fight it. It wants to be ended.
+      mab_ferrun: It usually looks like a knight, drawn in outline, with pieces missing. It will be a little like each of you: the way you stand, or something you wish you had not said. It isn't wicked. It is made of regrets.
+      mab_ferrun: Don't hold back when you fight it.
     "Why does Asterane matter?"
       mab_ferrun: Because our world is the third one the gods wrote on this page. Asterane was the second. You should know who destroyed it, and why. The walls of the Library will show you.
     "Sister Inkle has been rewriting the lists." if q.mab_kind == 20
@@ -162,7 +162,7 @@ script:
     "You knew. The Order has always known."
       mab_ferrun: Yes. I told you nobody could have done anything about it. Now perhaps you can.
   mab_ferrun: That is the first half of the truth. The Ashen Monks have kept it secret since the Year 90. The gods we pray to looked at a happy people and erased them.
-  mab_ferrun: Morrow helped them. She is the goddess I serve. Since then she has read every one of us to the very end, with great care. I think it is her way of saying sorry. I serve her anyway.
+  mab_ferrun: Morrow helped them. She is the goddess I serve. Since then she has read every one of us to the very end, with great care. I have asked her about it. I serve her anyway.
   set knows_asterane
   if party elowen
     elowen: Then the Fading is not a sickness. The gods have erased people before, and now someone has learned how to do it from them.
@@ -178,7 +178,7 @@ script:
     mab_ferrun: Nix too, little brother.
     nib: Huh. Nib always said the world was a joke Nix told. Nib does not think it is funny now.
   if party corwin
-    corwin: They were asked to do something they knew was wrong, and five of the six did it. I once did the same, so I shouldn't judge them. I do anyway.
+    corwin: Five out of six did as they were told. I'd like to meet the sixth.
   mab_ferrun: Now. Hold out your hand.
   * He takes the feather out of the inkwell, wipes the nib on his sleeve, and lays it in {wren}'s palm. It weighs almost nothing. It is slightly warm.
   give plume_dusk_item
@@ -219,7 +219,7 @@ script:
     "Sister Inkle has been rewriting the lists." if q.mab_kind == 20
       run mab_kind_report
     "What happens to the Abbey now?"
-      mab_ferrun: We go on reading for as long as there is anyone left to read. If the blank comes here, it will find us working.
+      mab_ferrun: We go on reading for as long as there is anyone left to read. It's a cooper this week. Two volumes.
     "Is there anything you can tell me about myself?"
       mab_ferrun: You take sugar when it is offered and feel you shouldn't. You count the lamps in any town you enter. I'm guessing. I can hear you doing it.
       mab_ferrun: Nothing else. Ask me again at the end. I would like to be there when you find out.
@@ -231,7 +231,7 @@ script:
   mab_ferrun: Ah. So Orrin found her out. He has good eyes. I shall give him better work to do.
   mab_ferrun: I have known for six years. The Hall of Lists is quiet, and I can hear her pen. It stops where something sad happened. Then it waits, and goes on more softly. That is when she changes it.
   mab_ferrun: I let it be, because I wanted to see whether she would tell me. She has not. So she will work in the kitchens for a year and copy nothing. And you may tell her I liked the dog.
-  * Ferrun does not seem angry, only sad.
+  * Ferrun feels along the desk for his cup. It is empty. He puts it down again.
   set mab_kind_told
   rep monks 4
   gold 300
@@ -250,7 +250,7 @@ script:
     mab_reader: "...he never did learn to swim. He stood on the bank each summer and held his brother's shirt, and was quite happy with that. In his fortieth year the brother..."
   else
     mab_reader: "...the second child was called Wynn, and she was the one who laughed. He carried her on his shoulders to the fair at Brindleford. He had no money to buy her anything, but she remembered that day all her life..."
-  * He goes on. It is the life of an ordinary person, and he reads it as carefully as a king's.
+  * He turns the page and goes on.
 
 [npc mab_listener]
 name = Mother Ripple
@@ -373,7 +373,7 @@ script:
   mab_pilgrim: I'm Yusuf al-Katib, a paper merchant from Zahirat. I supply the Abbey. They have bought forty reams a year for the lists since my grandfather's time.
   mab_pilgrim: This year they bought forty and used only nineteen. I came to ask if the paper was bad. The Sister said no. She said people have stopped dying in the proper way. Then she offered me soup.
   if library_burned
-    mab_pilgrim: Did you hear that the Great Library burned? I sold them half that paper. It helps to sit here for a while, with people who keep every page.
+    mab_pilgrim: Did you hear that the Great Library burned? I sold them half that paper. I have been sitting here since breakfast.
   elif library_saved
     mab_pilgrim: They say a foreigner with a lamp helped put out the fire in the Great Library. I sold them half that paper. If you ever meet that person, please thank them for me.
 
@@ -402,7 +402,7 @@ script:
     mab_vesper: A blank line does not mean that someone died. Tell him that clearly. The dead are sent to us to be read. These people have not been sent to us.
     if party nib
       nib: Sister. Is there a page for a place called the Lower Lilies? South water. Forty houses and a bell.
-      * Vesper looks at him for a long moment. Then she goes to the far shelf, brings back a ledger and opens it. It is a whole page of numbered lines, forty-one of them, all blank.
+      * Vesper puts down her pen. Then she goes to the far shelf, brings back a ledger and opens it. It is a whole page of numbered lines, forty-one of them, all blank.
       mab_vesper: I ruled that page myself. I remember wondering why. Forty-one.
       nib: Forty-one is right. Forty houses, and Nib. They ruled a line for Nib.
       mab_vesper: Then I know whose line that one is. You are plainly not dead, so I can't write on it. But I will keep the page open at your line, until the others can be written next to you.
@@ -533,7 +533,7 @@ script:
   elif mab_candle_given
     mab_tallow: The wisp-wax burns well, cold and steady. But the reader says that when he uses it he keeps losing his place and ending up on a blank line. I've told him it's his eyes.
   else
-    mab_tallow: Back to beeswax and squinting. I put a short candle by the pool each night, for the Puddlewick people. They can't have a Reading, but they can have a light.
+    mab_tallow: Back to beeswax and squinting. I put a short candle by the pool each night, for the Puddlewick people.
 
 [npc mab_gardener]
 name = Sister Marrow
@@ -595,7 +595,7 @@ script:
   if party nib
     nib: A frog in a habit. Does it itch?
     mab_plop: Very much. Brother Plop knows you, Nib of the south water. Plop read a puntman from Lower Lilies once, long ago, before it was erased. There were forty houses in his life, and every one had a name.
-    nib: You READ one? Out loud? Then somebody else has heard it. Then it really happened.
+    nib: You READ one? Out loud? Then somebody else has heard it.
     mab_plop: It is on the shelf. Third bay, under L. Nobody remembers shelving it but Plop, and Plop does not know why. Plop will read it to you, any evening you come. All of it.
   if q.mq06 >= 100
     mab_plop: So the gods erased the people of Asterane. Plop's people always said Nix dropped the world and Morrow is sorry about it. It seems they were nearly right.
