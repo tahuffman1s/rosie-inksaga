@@ -1,0 +1,755 @@
+# The notice boards of Hollowmere, Brindleford, Highcalder and the abbey (docs/CONTENT.md, Work).
+
+# ------------------------------------------------------------ Hollowmere
+
+[work hlm_ladder1]
+who = hlm_fenner_field
+kind = word
+tale = ladder 1
+note = Whoever has my ladder can bring it back, no questions asked. It has eleven rungs and I know every one of them.
+
+[work hlm_ladder2]
+who = hlm_miller_man
+kind = word
+tale = ladder 2
+note = Tam. I've had your ladder since harvest. You lent it to me. You were standing on it at the time.
+
+[work hlm_ladder3]
+who = hlm_fenner_field
+kind = word
+tale = ladder 3
+note = Wat. That was the SHORT ladder.
+
+[work hlm_ladder4]
+who = hlm_jess
+kind = word
+tale = ladder 4
+note = There is only one ladder. It's behind our henhouse, Tam, where you put it. Sorry about this, everybody.
+
+[work hlm_ladder5]
+who = hlm_fenner_field
+kind = lost
+tale = ladder 5
+thing = Tam Fenner's hammer
+title = Tam Fenner's hammer
+note = I went and got the ladder. Now I can't find my hammer. I had it in my hand when I read Jess's note. It has a blue rag round the handle.
+found = A hammer, with a blue rag round the handle. It was lying in the grass.
+done = That's her! Where was it? No, don't tell me. Jess is listening.
+
+[work hlm_rats]
+who = hlm_miller hlm_miller_man
+kind = hunt
+what = mill_rat
+need = 4 5
+title = Rats at the mill
+note = The rats have come up out of the lane again and they are into the barley. The cat sat and watched. {n} fewer would do. Ask at the mill for your money. Not the cat.
+ask = Are you going out past the green? The rats have moved into the hedges. {n} fewer and I'd sleep better. I'll pay you.
+done = I haven't heard one scratch all morning. Here. That's from the good jar.
+
+[work hlm_quills]
+who = hlm_marta
+kind = bring
+what = quill_bristle
+need = 3 4
+title = Bristles for Marta
+note = I need {n} {whats} for brushes. Off a quillboar, please, and not off your own broom like last time. You know who you are, Tam Fenner. Paid on the counter.
+ask = I'm out of brushes, {wren}. If you meet a quillboar, bring me {n} bristles off it. I'd do it myself, but they don't like me.
+done = Lovely and stiff, these. Mind your fingers. Here's your money.
+
+[work hlm_pell_cup]
+who = hlm_pell
+kind = lost
+thing = Widow Pell's thimble
+title = Widow Pell's thimble
+note = I have lost my thimble. I had it on when I went out to look at the weather. It is silver and has a dent where I sat on it. I am in most days.
+found = A silver thimble, with a dent in it.
+done = Oh, you dear. I've been sewing with a walnut shell. It's been terrible.
+
+[work hlm_pip_boots]
+who = hlm_pip
+kind = lost
+thing = one of Pip's boots
+title = Pip's other boot
+sign = PIP
+note = I LOST MY BOOT. it is the left one. I threw it at a crow and the crow is fine. Mam doesnt know yet so be QUICK
+found = A small left boot. There is a feather in it.
+done = You found it! Did the crow have it? I bet the crow had it. Here, this was all my saving. Don't tell Mam.
+
+[work hlm_wynn_feather]
+who = hlm_wynn
+kind = bring
+what = crow_feather
+need = 2 3
+title = Feathers for Wynn
+sign = Wynn (I am 7)
+note = I need {n} crow fethers for my hat. Mam said no because of the lice. Gaffer said yes. I have mony from the tooth.
+done = They're so BLACK. Look, I'm a crow. I'm a crow! Mam's coming. Take the money and go.
+
+[work hlm_reeve_letter]
+who = hlm_reeve
+kind = letter
+to = hlm_miller
+title = A letter to the mill
+look = ledger
+sign = A. Thackeray, Reeve
+note = Wanted: someone to take a letter to Edda Millward. It concerns the smell from the mill pond. I would take it myself, but last time she handed me a bucket.
+read = It's about the pond, isn't it? Does he think I can't smell it? Tell him the bucket's still here. And here's something for your trouble.
+
+[work hlm_garrick_tull]
+who = hlm_garrick
+kind = letter
+to = hlm_gaffer
+title = Garrick's move
+note = I can't get up the hill with my hip. Somebody tell Gaffer Tull in the Moot House it's black bishop takes his horse. We've been at this game since the frost.
+read = Takes my horse! The old goat. No, wait. No, he's right. Tell him I'm thinking. Here, he said I was to pay the runner if I lost a piece.
+
+[work hlm_ames_cheer]
+who = hlm_ames
+kind = cheer
+to = hlm_gaffer
+title = Gaffer Tull's face
+note = Will somebody go and cheer up Gaffer Tull? He's sat in the Moot House with a face like a wet week. DON'T mention his knees. He used to be proud of his marrows.
+hello = What do you want? I'm not in the mood. I had the dream again.
+say = "Is it true about the marrow of the year 1170?" | Is it TRUE? It took four men and a door to carry it! We had soup till Candle Week. Come back tomorrow and I'll show you the mark it left on the wall.
+say = "How are your knees?" | My knees! Everybody asks after my knees! Go away.
+say = "It'll be spring soon." | Will it? And then what?
+done = I heard him laughing from the green. He's asked for seeds. In this weather! Thank you, dear. Here, take it. I sold a hen.
+
+[work hlm_tull_hound]
+who = hlm_garrick hlm_gaffer
+kind = hunt
+what = inkhound
+need = 2 2
+title = Two black dogs
+note = There's two black dogs on the west road at night and they leave ink where they walk. They're nobody's dogs. They looked in at my window.
+ask = You're good with a lantern. There's black dogs about at night, dripping ink. I've counted two. See them off, would you?
+done = Slept right through. First time since they came. Take this and don't argue.
+
+[work hlm_perch]
+who = hlm_jess hlm_ames
+kind = fish
+what = fish_perch fish_trout
+need = 2 3
+title = Fish for Hollowmere
+note = {n} {whats} from the stream wanted for a pie. Tam went. He came home with a cold.
+ask = You don't fish, do you? I want {n} {whats} for a pie. Tam's been out twice and all he caught was a cold.
+done = Look at the size of that one. I'll keep you a slice. No, I'll keep you the money, it's safer.
+
+[work hlm_clerk_scraps]
+who = hlm_clerk
+kind = bring
+what = vellum_scrap
+need = 2 3
+title = Scraps for the roll
+note = The village roll has a hole in it where the mice got in. {n} {whats} to patch it, please. Not used ones. There was a recipe on the last one and it is now law.
+done = Clean on both sides. Good. We can stop having to serve leeks on the Reeve's name-day.
+
+[work hlm_sprite]
+who = hlm_miller_man
+kind = bounty
+what = quillboar
+named = Old Gatepost
+title = Old Gatepost
+sign = the Moot
+note = One boar, very large. Went through the Fenners' gate, then through the new gate. Carries part of both.
+found = It is asleep in a hollow it has dug for itself. There is a hinge stuck on one of its tusks.
+done = That's the hinge off the second gate! We'll hang it in the Moot House. Here's what we all put in.
+
+[work hlm_word_lamps]
+who = hlm_ames
+kind = word
+note = To whoever left the lantern on my step on Thursday. Thank you. I was down to one candle. I have made too many buns, so come round.
+
+[work hlm_word_moot]
+who = hlm_reeve
+kind = word
+sign = A. Thackeray, Reeve
+note = MOOT on Tuesday at dusk. Matters: 1. The bridge. 2. Whose goat. 3. Buns (Goody Ames).
+
+[work hlm_word_drum]
+who = hlm_clerk
+kind = word
+look = ledger
+note = Found in the Moot House after the last meeting: one glove, one tooth, half a bun. The tooth has been claimed.
+
+# ------------------------------------------------------------ Brindleford
+
+[work brf_cheese1]
+who = brf_auctioneer
+kind = word
+tale = cheese 1
+sign = T. Gavell, Auctioneer
+note = To the owner of the cheese beside the auction ring. A heifer fainted this morning. Kindly move it.
+
+[work brf_cheese2]
+who = brf_cheesewife
+kind = word
+tale = cheese 2
+note = That heifer was LYING DOWN. Cows do that. My cheese was there first.
+
+[work brf_cheese3]
+who = brf_auctioneer
+kind = word
+tale = cheese 3
+sign = T. Gavell, Auctioneer
+note = Madam, I have sold cattle for thirty years. I know a faint when I see one. Would you at least put a cloth over it?
+
+[work brf_cheese4]
+who = brf_sergeant
+kind = word
+tale = cheese 4
+sign = Sgt. M. Oxley
+note = I have paced it out. The cheese stays twelve steps from the ring. The next note on this board with the word cheese in it costs sixpence.
+
+[work brf_cheese5]
+who = brf_cheesewife
+kind = word
+tale = cheese 5
+note = Twelve steps it is. Master Gavell bought a whole wheel, by the way. He came after dark with a scarf over his face. Here's my sixpence.
+
+[work brf_wolves]
+who = brf_drover brf_fairgoer brf_aggie
+kind = hunt
+what = margin_wolf
+need = 3 4
+title = Wolves on the drove road
+note = Wolves on the drove road, with writing down their sides. I can't read, so I don't know what they want. {n} dead ones would help. The drovers have put money in a hat.
+ask = You carry a weapon. There's wolves by the drove road, and I've cattle to walk home. Kill {n} of them and I'll see you right.
+done = I walked it this morning and never heard a howl. Here's the hat. I took my own penny back out, I'll be honest with you.
+
+[work brf_bandits]
+who = brf_carter brf_sergeant brf_hobb
+kind = hunt
+what = road_bandit bandit_archer
+need = 3 4
+rep = crown 1
+title = Robbers on the road
+note = Three carts robbed this week and one of them was only carrying turnips. They took the turnips. {n} of these men off the road, and I pay in coin.
+done = A cart came in at noon with everything still on it. The carter was so surprised he forgot to charge. This is yours.
+
+[work brf_buttons]
+who = brf_piper brf_washer
+kind = bring
+what = straw_button
+need = 2 3
+title = Button eyes
+note = I want {n} button eyes, the sort you get off a scarecrow that has gone wrong. They're good buttons. It's only the look on them.
+done = That one's winking at me. I'll sew it on the back. There you go, count it.
+
+[work brf_moth]
+who = brf_cook brf_maid
+kind = bring
+what = moth_dust
+need = 2 3
+title = Moth dust for the Hen
+note = {n} pinches of moth dust, please. You rub it on the lamp glass and it's twice as bright. Then we can see what we're eating. Hobb says that's a mistake.
+ask = If you kill a lantern moth, will you save me the dust? {n} pinches. I want to do the lamps in the taproom.
+done = Oh, that's clean stuff. I'll do the kitchen first. Then I'll know what's been living behind the stove.
+
+[work brf_hobb_spoon]
+who = brf_hobb
+kind = lost
+thing = the big spoon of the Speckled Hen
+title = The big spoon
+note = The big soup spoon has gone from the Hen. It was last seen in the hands of a drover who said he could balance it on his nose. He could. Then he went outside.
+found = A soup spoon as long as your arm, standing upright in the mud.
+done = Not a dent in it! We've been serving with a boot. A clean boot. Well, here's your money.
+
+[work brf_robin_dare]
+who = brf_child
+kind = lost
+thing = Robin's wooden sword
+title = Robin's sword
+sign = ROBIN THE TERRIBLE
+note = I hid my sword from Wenna and I hid it TOO GOOD. it is made of wood but dont let that fool you. REWARD
+found = A wooden sword. There are notches in it, one for each beetle.
+done = Ha! Now I can find Wenna. You didn't see me. Take the reward and go that way.
+
+[work brf_marren_letter]
+who = brf_marren
+kind = letter
+to = brf_silas
+title = A penny for Master Quill
+note = I am a penny short this week and too ashamed to go in myself. Will someone take a note next door to Master Quill? It's only four steps, but they are long ones.
+read = She writes me a note? She lives next door. You can hear her kettle from here. Tell her... no, don't. I'll go round. This is for you.
+
+[work brf_far_letter]
+who = brf_lodger brf_hobb brf_nell
+kind = letter
+to = far
+title = A letter to {town}
+note = I've a letter for {to}, in {town}, and the post won't take it since the bridge business. It isn't heavy. You get paid at the other end, it says so on the front.
+read = * {to} looks at the front, then the back, then the front again. "It says here I'm to pay you."
+
+[work brf_wybert_trout]
+who = brf_angler
+kind = fish
+what = fish_trout fish_perch
+need = 2 3
+title = Wybert's bet
+note = I told Ned Carter I'd have {n} {whats} by sundown. Then my line broke. This is between me and whoever reads this. I'm on the bank. Come quietly.
+ask = Quick, is Ned looking? I bet him I'd catch {n} {whats} today. I've caught a glove. If you get any, slip them to me.
+done = Shh. Under the coat. ...Ned! NED! Look what I've had out of the river! ...Here's your share of the bet.
+
+[work brf_col_cheer]
+who = brf_smith
+kind = cheer
+to = brf_prentice
+title = A sulking prentice
+note = My bellows boy is sulking because I said seven years till he gets the hammer. I can't get a steady fire out of a sulking boy. Somebody else have a word. He likes hearing about swords.
+hello = She says seven YEARS. I'll be nineteen. I'll be dead.
+say = "Without good bellows, there's no good sword." | Is that true? So when somebody has one of her swords, it's half mine? ...A third? I'll take a third.
+say = "Seven years isn't long." | It is when you're twelve!
+say = "You could try the hammer when she's out." | I did. Look at my thumb.
+done = He's pumping like a mad thing. I can hardly keep up. Whatever you told him, don't tell him any more. Here.
+
+[work brf_verity_dust]
+who = brf_verity
+kind = bring
+what = vellum_scrap
+need = 3 4
+title = Vellum for the chapel
+note = We are writing the names on the old graves down again, and there are more names than I have vellum. {n} {whats} would do for the south side.
+done = Thank you. That will take us as far as the yew tree. I start at first light, and I read them aloud as I go.
+
+[work brf_bounty_toll]
+who = brf_sergeant
+kind = bounty
+what = toll_bully
+named = Tuppence Harl
+with = road_bandit
+rep = crown 2
+title = Tuppence Harl
+sign = Sgt. M. Oxley
+note = Wears a tollman's hat. Isn't one. Charges tuppence to stop hitting you. I want the hat back, it's Crown property.
+found = A man in a tollman's hat gets up from a fire. "Tuppence," he says. Then he looks at your weapon. "All right, a penny."
+done = The hat's in good order. I can't say the same for the head. Well done. Sign here. Oh, never mind, just take it.
+
+[work brf_bounty_wolf]
+who = brf_aggie brf_drover
+kind = bounty
+what = margin_wolf
+named = Old Split-Ear
+title = Old Split-Ear
+note = She's had nine sheep and a dog. She waits until you've counted them, and then she takes one.
+found = A huge grey wolf lies by a pile of bones. One of her ears is split down to the skull. She has already seen you.
+done = Is that her ear? It's bigger than my hand. Nine sheep. ...I'll sleep in the field tonight, just because I can. Here.
+
+[work brf_word_horse]
+who = brf_coper
+kind = word
+sign = Honest Jocelyn
+note = HORSE FOR SALE. Nearly new. One owner, he's not coming back for it. Goes left very well.
+
+[work brf_word_horse2]
+who = brf_carter
+kind = word
+note = To anyone who bought a horse from Jocelyn. We meet on Fridays behind the smithy. Bring the horse if it will come.
+
+[work brf_word_pinch]
+who = brf_pinch
+kind = word
+look = ledger
+note = I have been asked to say that the toll was closed in error. I have also been asked to say who made the error. It was not me. I only stamped it. I stamped it very hard.
+
+# ------------------------------------------------------------ Highcalder: the city
+
+[work hcl_stew1]
+who = hcl_ath_fresher hcl_student_a
+kind = word
+tale = stew 1
+sign = Perkin, student
+look = ledger
+note = I study natural history. I found a thing in my stew at the Inkwell Arms and I should like to know what it is. I have kept it.
+
+[work hcl_stew2]
+who = hcl_orla
+kind = word
+tale = stew 2
+note = It is a turnip.
+
+[work hcl_stew3]
+who = hcl_ath_fresher hcl_student_a
+kind = word
+tale = stew 3
+look = ledger
+sign = Perkin, student
+note = With respect to Dame Orla, it has a knee.
+
+[work hcl_stew4]
+who = hcl_potboy
+kind = word
+tale = stew 4
+note = PLEASE sir it is my chess horse. it fell in when I was stirring. I looked everywhere. can I have it back. Wilkin
+
+[work hcl_stew5]
+who = hcl_orla
+kind = word
+tale = stew 5
+note = Free stew on Thursday for everybody who enjoyed this. Perkin pays full price.
+
+[work hcl_moths]
+who = hcl_lamper_a hcl_lamper_b hcl_holt
+kind = hunt
+what = lantern_moth
+need = 3 4
+rep = crown 1
+title = Moths on the lamps
+note = Lantern moths. They come in from the fields, sit on the lamp glass, and the whole street goes brown. {n} fewer by the end of the week. The Hall pays, slowly but it pays.
+done = Post forty stayed lit all night. I stood and watched it. That's how dull this job is when it goes well. Here you are.
+
+[work hcl_vellum]
+who = hcl_stall_books hcl_librarian hcl_ath_copyist
+kind = bring
+what = vellum_scrap
+need = 3 4
+title = Vellum for old books
+note = Wanted, {n} {whats}, dry and clean, for mending the backs of old books. If there is writing on them, I will want to know whose.
+ask = You go to unpleasant places, don't you? The bats there wear perfectly good vellum. Bring me {n} pieces and I will pay you properly.
+done = Good, dry, no teeth marks. You have no idea what some people bring me.
+
+[work hcl_pelt]
+who = hcl_goodwife hcl_marlow
+kind = bring
+what = wolf_pelt
+need = 1 2
+title = A warm pelt
+note = I'll buy {n} {whats} for the winter. I don't mind that they have writing on. My husband can read the back while I get to sleep.
+done = Feel that! "And the third part of the field to go to..." Oh, it stops there. Well, he'll be cross. Here's your money.
+
+[work hcl_gudgeon_fish]
+who = hcl_stall_fish
+kind = bring
+what = hound_tooth
+need = 2 3
+title = Teeth for Gudgeon
+note = {n} {whats} wanted for fish hooks. The iron ones rust. Don't ask me why a dog's tooth catches a pike. The pike won't say either.
+done = Curved just right. I'll give you the first fish. ...No? You'd rather have money. Fair enough.
+
+[work hcl_nim_cat]
+who = hcl_urchin
+kind = lost
+thing = Nim's lucky nail
+title = Nim's lucky nail
+sign = Nim
+note = lost, one NAIL. it is lucky. I found it the day I didnt get run over. if you find it you can have one secret or some money. secrets are better
+found = A bent nail with a bit of red wool tied round it. It must be somebody's.
+done = My nail! Do you want the secret? ...Money? Everybody always wants the money.
+
+[work hcl_tolly_letter]
+who = hcl_inn_sailor hcl_inn_gossip
+kind = letter
+to = far
+title = A letter to {town}
+note = I have a letter here for {to} of {town}. I have been carrying it for a month and I keep reading it, which isn't right. Take it off me.
+read = * {to} opens it. "Somebody has read this," they say. "There's gravy on it." But they pay you.
+
+[work hcl_maud_letter]
+who = hcl_beggar
+kind = letter
+to = hcl_bard
+title = A word for the Jongleur
+note = Written for me by a student. I sit by the wall and I hear that bard all day. Someone tell him his third string is flat. Kindly.
+read = Flat? My third string? Who says so? ...Blind Peter. Hm. Listen. ...Oh, curse him, he's right. Here, he gave me that note for nothing, I can't give YOU nothing.
+
+[work hcl_lowen_cheer]
+who = hcl_orla
+kind = cheer
+to = hcl_inn_minstrel
+title = A sad harper
+note = My harper has played the same slow tune since Monday and the customers are crying in their soup. Go and talk to him. He's vain about his hands. Say nothing about the missing verse.
+hello = I can only play this one now. I don't know why. My fingers go to it.
+say = "Nobody in Highcalder has quicker hands." | Well. That's true. There was a jig I used to... wait, listen to this. ...HA! Still there! Somebody move that table!
+say = "Did you find the missing verse?" | No. No, I didn't. Thank you for asking. (He starts the slow tune again.)
+say = "Have you tried the stew?" | Yes. Why do you think I'm sad?
+done = He broke two stools and sold forty pints. Take this before I change my mind about the stools.
+
+[work hcl_bandits]
+who = hcl_watchman hcl_gate_guard hcl_inn_caravan
+kind = hunt
+what = road_bandit bandit_archer toll_bully
+need = 3 5
+rep = crown 1
+title = The High Road
+note = The High Road is open again, and so are the robbers. {n} of their kind, please. I have eleven white patches to walk round at night and I can't do the road as well.
+done = Somebody came through the gate today and complained about the mud. Only the mud! I could have hugged them. Here's the pay.
+
+[work hcl_bounty_crow]
+who = hcl_stall_tinker hcl_marlow hcl_wicke
+kind = bounty
+what = bandit_archer
+named = Mistress Magpie
+with = road_bandit
+title = Mistress Magpie
+note = Robs carts between here and the abbey. Only takes what shines. Left me the cart and one spoon.
+found = A camp under a leaning oak. Spoons hang from every branch, and they ring when the wind blows. A woman is counting them. She stops.
+done = These are all spoons! MY spoons! I had thirty-one. ...There are ninety here. Oh dear. I'm going to be writing notes all week. Take this.
+
+[work hcl_bounty_scare]
+who = hcl_watchman hcl_gate_guard
+kind = bounty
+what = scarecrow
+named = Farmer Nobody
+rep = crown 2
+title = Farmer Nobody
+note = It stood in a field at Overby for ten years. Now it stands in other people's. Nobody has seen it walk.
+found = A scarecrow stands with its back to you. You look down at the path for a moment. When you look up, it is facing you.
+done = Straw. That's all it was? I made my men walk past it in pairs. We won't put that in the report. Here.
+
+[work hcl_word_folio]
+who = hcl_stall_books
+kind = word
+note = To the student who asked for "any cheap book". I have thought about it, and no.
+
+[work hcl_word_ambrose]
+who = hcl_student_b
+kind = word
+note = Ambrose. You were right about the ember symbol. You go round it the other way. I'm sorry about your eyebrows. They'll grow.
+
+[work hcl_word_bart]
+who = hcl_gardener
+kind = word
+note = Whoever has been leaving flowers by the statue with no name. They were nice ones. I've put them in water.
+
+# ------------------------------------------------------------ Highcalder: King's Hill, the wards
+
+[work hcl_tib1]
+who = hcl_squire
+kind = lost
+tale = tib 1
+sign = Squire Tib
+thing = a practice sword
+title = Tib's practice sword
+note = LOST one practice sword. It went over the wall. The wall is fine. Please find it before Dame Brenna counts them, she counts them on Fridays
+found = A blunt practice sword, stuck point first in a flower bed.
+done = You're a true knight. I mean it. I'll tell everyone, except for the part about the wall.
+
+[work hcl_tib2]
+who = hcl_royal_gardener
+kind = word
+tale = tib 2
+note = There is a hole in my lilies in the shape of a sword. I am not angry. I would only like whoever it was to come and look at it.
+
+[work hcl_tib3]
+who = hcl_squire
+kind = word
+tale = tib 3
+sign = Squire Tib
+note = I came and looked at it. I'm sorry. I dug the other bed like you said. I like the spade better than the sword but please dont tell Dame Brenna
+
+[work hcl_tib4]
+who = hcl_knight_drill
+kind = word
+tale = tib 4
+note = Squire Tib has Fridays off, for gardening. The post sends its thanks.
+
+[work hcl_hill_letter]
+who = hcl_lady_stroll hcl_butler
+kind = letter
+to = hcl_petitioner hcl_old_soldier hcl_ansel
+title = Something from the Hill
+note = One has written to {to}, down the street. One cannot simply walk over. People would see one walking. You may keep the change.
+read = From up there? To me? ...It's an invitation. To tea. I've only the one hat. Well! Here, that's for you, they've sent money for a hat.
+
+[work hcl_thrale_stone]
+who = hcl_petitioner
+kind = hunt
+what = scarecrow
+need = 2 2
+title = Thrale's field
+note = My neighbour ploughed up my turnips and stood his scarecrows in my field. Then they started moving about by themselves. {n} of them. He says they are not his any more.
+done = Both of them? Ha! He was hiding behind his cart, you know. Here. I can pay in turnips too, if you like. No? All right.
+
+[work hcl_rook_badge]
+who = hcl_old_soldier hcl_ansel
+kind = bring
+what = stolen_purse
+need = 1 2
+title = What the thieves took
+note = Some thief cut my purse on the Hill steps. They all look the same when they're cut, so bring me {n} off any robber you meet, and I'll find whose they are.
+done = Not mine. I know whose this is, though. I'll see they get it. This is what I'd have paid to get my own back.
+
+[work hcl_doll_buckets1]
+who = hcl_w_wellwife
+kind = word
+tale = bucket 1
+note = The bucket on my well has been hung on the left. It goes on the RIGHT. It has gone on the right since before the Keep was built.
+
+[work hcl_doll_buckets2]
+who = hcl_w_docker
+kind = word
+tale = bucket 2
+note = I'm left-handed. So's my mother. So was HER mother.
+
+[work hcl_doll_buckets3]
+who = hcl_w_wellwife
+kind = word
+tale = bucket 3
+note = I knew her mother. She used the right hook like anybody and grumbled about it nicely.
+
+[work hcl_doll_buckets4]
+who = hcl_w_ratcatcher hcl_washer_a
+kind = word
+tale = bucket 4
+note = I've put up a second bucket. Now nobody has anything to complain about. Give it a week.
+
+[work hcl_sim_silver]
+who = hcl_w_ratcatcher hcl_washer_a
+kind = hunt
+what = silverfish_swarm
+need = 3 4
+title = Silverfish
+note = Silverfish, whole swarms of them, coming in along the canal. I do rats. I don't do these. I've got nothing small enough to hit them with. {n} swarms.
+done = Gone? All of them? How did you hit them? ...Right. I'll tell people it was me, if that's all right with you. Here's all of the money.
+
+[work hcl_jenny_ribbon]
+who = hcl_w_girl
+kind = lost
+thing = Jenny Wren's skipping rope
+title = Jenny Wren's rope
+sign = Jenny Wren (the FIRST one)
+note = My skiping rope is gone. it has a knot in the middle. I think it was a big boy. or I left it. Finders get paid from my dowry
+found = A skipping rope with a knot in the middle, wound round a post.
+done = I left it. Don't tell the big boy, I shouted at him. Mam says a dowry's just a tin, so here.
+
+[work hcl_jory_cheer]
+who = hcl_washer_b
+kind = cheer
+to = hcl_goody_kerr
+title = Goody Kerr's Sunday
+note = Goody Kerr's visitor didn't come this Sunday and she's been sat with two plates since. Look in on her, would you? She likes to feed people. Don't ask who the visitor is.
+hello = Oh. It's you, dear. I thought it might be... no. Come in, come in. There's too much supper.
+say = "I haven't eaten since yesterday." | Haven't EATEN? Sit! No, there. That's the good chair. She'll come next Sunday. She said she would. Have some more bread.
+say = "Who were you waiting for?" | I don't know, dear. Isn't that silly? (She looks at the second plate.)
+say = "You could eat it tomorrow." | Yes. I suppose I could.
+done = She came round to the wash-house with a pie! I'd have paid you double for the pie. This is what I've got, though.
+
+[work hcl_kerr_dust]
+who = hcl_goody_kerr hcl_tamsin_ma hcl_jory
+kind = bring
+what = moth_dust
+need = 2 2
+title = Dust for the lamps
+note = They light our street now, but there's no lamp on the stair. {n} pinches of moth dust in a jar will do it, my gran always said. It keeps for a year.
+done = Look at that. You can see all the way up. ...I should have swept.
+
+# ------------------------------------------------------------ Saint Aumra's Rest
+
+[work cal_cordial1]
+who = cal_hosteller
+kind = word
+tale = cordial 1
+note = Brothers. There were nineteen bottles of the cordial on Monday, and there are seventeen today. It is for the roof. I say no more.
+
+[work cal_cordial2]
+who = cal_infirmarian
+kind = word
+tale = cordial 2
+note = One bottle went to the infirmary. For a patient.
+
+[work cal_cordial3]
+who = cal_hosteller
+kind = word
+tale = cordial 3
+note = The patient is grey and does not drink. I asked him. It took all afternoon.
+
+[work cal_cordial4]
+who = cal_infirmarian
+kind = word
+tale = cordial 4
+note = It was me. I had a cough. The second bottle was for the cough as well. I have been up on the roof since dawn with a hammer.
+
+[work cal_abbey_wisps]
+who = cal_sexton cal_novice cal_gatekeeper
+kind = hunt
+what = vellum_bat
+need = 4 5
+title = Bats in the bell-tower
+note = Bats from the fields have got among our hymn sheets, and they look so like them that Brother Cantor opened one in the middle of Lauds. {n} fewer, if you can.
+done = The Lauds went very well today. Nothing flew. The Prior asked me to give you this.
+
+[work cal_simples_spurs]
+who = cal_herbalist cal_infirmarian
+kind = bring
+what = thorn_spur
+need = 2 3
+title = Thorns for Brother Simples
+note = {n} {whats} from a hedge sprite. Boiled in wine they are good for the joints. We have a great many joints here, and most of them are over sixty.
+done = Fresh ones! I'll put them on now. If you hear singing later, that's the wine, not the thorns.
+
+[work cal_novice_letter]
+who = cal_novice cal_pilgrim
+kind = letter
+to = far
+title = A letter to {town}
+note = I am writing to {to} of {town}. I don't know if they'll remember me. I'd still like it to get there. The Prior gave me the money for a carrier.
+read = * {to} reads it by the light, and then sits down to read it again. You are paid out of the envelope.
+
+[work cal_cantor_word]
+who = cal_cantor
+kind = word
+note = Would the brother who stamps his foot in the four empty beats please stop. Or stamp in time.
+
+# ------------------------------------------------------------ anyone in Caldermark
+
+[work cal_any_hounds]
+who = folk
+where = hlm brf hcl cal
+kind = hunt
+what = inkhound
+need = 3 4
+title = Dripping dogs
+note = Something black has been sitting on my doorstep at night, and in the morning the step is all ink. There's a pack of them out in the fields. {n} fewer would be a start.
+ask = Do you see my hands? That's ink. I've scrubbed that step three times. It's those black hounds. Would you go out and see to {n} of them?
+done = My step's been clean for days. I sat on it, to be sure. Here you are.
+
+[work cal_any_grubs]
+who = learned folk
+where = brf hcl cal
+kind = hunt
+what = bookwyrm_larva
+need = 2 3
+title = Things in the books
+note = I opened the family almanac and something had eaten March. They crawl in from the fields. Fat white things. {n} dead, please, before it gets to my birthday.
+done = We've got April to December safe, then. I can live without March. Here's what I promised.
+
+[work cal_any_purse]
+who = folk noble
+where = brf hcl
+kind = bring
+what = stolen_purse
+need = 1 2
+title = A cut purse
+note = Robbed by the milestone in broad daylight. It's not the money, it's the purse. My sister sewed it. If you take {n} off those villains, I'll look through them.
+ask = Have you met any of those robbers on the road? They've got my purse. If you bring me {n} that they've cut, I'll know it when I see it.
+done = Let me see... no... YES. Look, that's meant to be a duck. My sister can't sew. Thank you.
+
+[work cal_any_teeth]
+who = elder smith
+where = hlm brf hcl
+kind = bring
+what = hound_tooth
+need = 2 4
+title = Black teeth
+note = Buying {many}, up to {n}. For combs. They never break, and they don't bite once they're out. Mostly.
+done = That's a comb and a half. What? Yes, I've been bitten. Just the once.
+
+[work cal_any_letter]
+who = folk noble holy
+where = hlm brf hcl cal
+kind = letter
+title = A note for {to}
+note = Would somebody hand a letter to {to}? We aren't speaking, or I'd do it myself. It's not long. It's mostly the word "sorry".
+ask = Do you know {to}? Would you give them this? I'd go myself, but we aren't speaking just now.
+read = * {to} reads the letter, laughs once, and folds it up small. "About time," they say, and they give you what it says on the back.
+
+[work cal_any_button]
+who = folk
+where = hlm brf hcl
+kind = lost
+thing = a brass key
+title = A brass key
+note = Lost, a brass key. I've had to climb in at my own window for two days, and the neighbours have started to wave. Fair reward.
+ask = You've got good eyes. I dropped my door key somewhere in the street, and I've been climbing in at the window. If you see it, I'd be grateful.
+found = A brass door key. It has been trodden on a few times.
+done = Oh, thank the gods. I'd got stuck halfway this morning. Here, that's for you.

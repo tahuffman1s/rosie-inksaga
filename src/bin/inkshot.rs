@@ -8,6 +8,7 @@
 //! glyph NAME X Y SIZE     a glyph drawn at a place
 //! go MAP SPOT | fight MON.. | run SCRIPT | join HERO | set VAR N | give ITEM N | level N | menu N
 //! skip [N]                read on through dialogue (first answer of every choice), at most N boxes
+//! days N                  so many days later; board: read the notice board; job WORK: take it on
 //! sky HOUR [WEATHER]      the time of day, and rain, snow or fog
 //! wait MS                 let the time go on, a look at a time
 //! shot FILE.pgm           write the picture
@@ -67,6 +68,9 @@ fn main() {
             Some("beat") => {
                 g.save.beaten.insert(w[1].into(), n(2));
             }
+            Some("days") => g.save.clock_shift += n(1) * 1440,
+            Some("board") => g.debug_board(),
+            Some("job") => g.debug_job(w[1]),
             Some("cards") => g.debug_cards(w[1]),
             Some("look") => g.debug_look_of(inksaga::game::look::Look { skin: n(1) as u8, face: n(2) as u8, eyes: n(3) as u8, extra: n(4) as u8, hair: n(5) as u8, tone: n(6) as u8, wear: n(7) as u8, cloth: n(8) as u8 }),
             Some("maker") => g.debug_maker(),

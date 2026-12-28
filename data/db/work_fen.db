@@ -1,0 +1,293 @@
+# The notice boards of the Gloamfen. (Murkin say their own names, and never "I".)
+
+# ------------------------------------------------------------ Puddlewick
+
+[work pdw_vote1]
+who = pdw_tadwick
+kind = word
+tale = vote 1
+note = VOTE TADWICK FOR MAYORR. First law: no school.
+
+[work pdw_vote2]
+who = pdw_teacher
+kind = word
+tale = vote 2
+note = Tadwick has spelled "Mayor" with two R's. Tadwick will stay after class.
+
+[work pdw_vote3]
+who = pdw_tadwick
+kind = word
+tale = vote 3
+note = VOTE TADWICK FOR MAYOR. First law: some school.
+
+[work pdw_vote4]
+who = pdw_clerk
+kind = word
+tale = vote 4
+note = A Mayor is not voted for. A Mayor is JUMPED for. Quillet has now explained this to Tadwick, who is jumping in the hall. Please come and fetch Tadwick.
+
+[work pdw_vote5]
+who = pdw_tadwick
+kind = word
+tale = vote 5
+note = Tadwick jumped one lily and a half. It is the best ever for Tadwick's age. Mam measured it. Vote Mam.
+
+[work pdw_hook1]
+who = pdw_scale
+kind = word
+tale = scale 1
+note = Scale is not speaking to Hook. If Hook reads this, the kettle is on.
+
+[work pdw_hook2]
+who = pdw_hook
+kind = word
+tale = scale 2
+note = Hook read it. Hook has turned the kettle off. Hook said hit first and Hook was RIGHT, ask the heron.
+
+[work pdw_hook3]
+who = pdw_scale
+kind = word
+tale = scale 3
+note = Scale asked the heron. The heron hit first. That is Scale's shield Hook is standing behind in the story, but Hook leaves out that part.
+
+[work pdw_hook4]
+who = pdw_hook
+kind = word
+tale = scale 4
+note = It is a very good shield. Hook has put the kettle on.
+
+[work pdw_herons]
+who = pdw_greeter pdw_nettle pdw_dredge
+kind = hunt
+what = giant_heron
+need = 2 2
+title = Herons
+note = Two herons on the north flats. They stand on one leg and do not move, and everybody thinks they are posts. Lob's cousin tied a boat to one. Please see to them.
+done = Gone? Are those the real posts, then? Lob will go and push them, to be sure. Here, coins. Only a little wet.
+
+[work pdw_wisps]
+who = pdw_innkeeper pdw_dab pdw_mogg
+kind = hunt
+what = bog_wisp
+need = 4 4
+title = Wisps on the path
+note = The wisps lead guests off the path. Four guests this month. They came out of the bog by the back door with no shoes, and would not pay for the room. {n} fewer wisps, please.
+ask = Did a light try to lead you off the path? That was a wisp. They are bad for trade. Put out {n} of them, and there is money in it.
+done = A guest came by the FRONT door last night. With shoes. Everybody stood up. Here is your money.
+
+[work pdw_wicks]
+who = pdw_minder pdw_plinth
+kind = bring
+what = wisp_wick
+need = 2 2
+title = Wicks for the minder
+note = Wick needs {n} wicks from the wisps. Yes, Wick is called Wick. Everybody has made the joke. The lanterns do not care, they only want to be lit.
+done = Good wicks. Wick lights one with... yes. Go on. Say it. Everybody says it. Here is your money.
+
+[work pdw_leeches]
+who = pdw_gullet pdw_brolly
+kind = bring
+what = leech_jar
+need = 1 2
+title = A jar for the pot
+note = {n} jars of leeches, wanted for cooking. Big-folk will say "ugh". Big-folk eat cheese. Somebody has explained to Gullet how cheese is made.
+done = Oh, fat ones. Stay for supper? ...You have gone a funny colour. It is the same colour as cheese. Take the money, then.
+
+[work pdw_mumble_helm]
+who = pdw_archivist pdw_croon
+kind = hunt
+what = toad_knight
+need = 1 2
+title = A matter of honour
+note = {n} toad knights have camped on the dry bank, and they challenge everybody who goes by. Mumble went by. Mumble said "good morning", and that was the wrong answer.
+done = Mumble walked past the place today and said "good morning" to nobody at all. It was lovely. This is for you.
+
+[work pdw_squirt_lost]
+who = pdw_tad_a
+kind = lost
+thing = Squirt's snail
+title = Squirt's racing snail
+note = Squirts snail got away. it is VERY FAST. it has a red dot. it left on Tuseday so it could be anywhere by now
+found = A snail with a red dot on its shell. It has gone about as far as you'd think.
+done = Thunder! You came back! He is not even out of breath! Here are lots of coins. Squirt counted. It is lots.
+
+[work pdw_bubble_word]
+who = pdw_tad_c
+kind = word
+note = Bubble is allowed out until the bell. Bubble wants everybody to know this.
+
+[work pdw_gulp_cheer]
+who = pdw_gullet
+kind = cheer
+to = pdw_pie_eater
+title = A champion off his food
+note = Gulp has stopped eating. He is the champion, and the contest is nearly here! He sits and looks at the pie. Someone must talk to him. Do NOT talk about winning. He is sick of winning.
+hello = Gulp has eaten forty pies in eleven days. Gulp looked at the pie this morning, and the pie looked back.
+say = "What was the first pie you ever ate?" | The first... Eel and onion. Gulp's gran made it, in a tin with a bent side. Gulp got the corner bit. ...It was the BEST bit. (He pulls the pie nearer.) Is there a corner?
+say = "You'll win again this year!" | Yes. That is what Gulp is afraid of.
+say = "Just one more bite." | (Gulp turns his chair round to face the wall.)
+done = He ate it slowly! He said it was NICE! In six years he has never said what it tasted like. Gullet sat down. Here, here, take it.
+
+[work pdw_ode_letter]
+who = pdw_ode pdw_croon
+kind = letter
+to = pdw_moth pdw_dredge pdw_sump pdw_minder
+title = A verse for {to}
+note = Please carry this poem to {to}. It is a birthday poem. It may not be their birthday. Ode has written to everybody, one a day, so that nobody is missed.
+read = It is not until spring. But it is a good poem! It has a duck in it. Here, that is for bringing it.
+
+[work pdw_far_letter]
+who = pdw_pike pdw_dab pdw_greeter pdw_mogg
+kind = letter
+to = far
+title = A letter to {town}
+note = For {to}, of {town}. It got wet, and then it was dried, and then it got wet. The words are nearly all in the same place. Handle it like a pancake.
+read = * {to} peels the letter open. "Dear somebody," it says, and then something about eels. They read it twice, and pay you.
+
+[work pdw_bounty]
+who = pdw_greeter pdw_brolly pdw_hook
+kind = bounty
+what = giant_heron
+named = Long Aunt Misery
+title = Long Aunt Misery
+note = Tall as two houses. Ate a boat. Not the people in it. It put them down very carefully on a rock and ate the BOAT.
+found = What you took for two dead trees are her legs. A long way up, a head turns sideways to look at your boots.
+done = Did she try to eat your boots? She likes wood and leather. Brolly's cousin still has no door. Here, everybody has put something in.
+
+# ------------------------------------------------------------ the Moon Abbey
+
+[work mab_cough1]
+who = mab_porter
+kind = word
+tale = cough 1
+sign = Br. Hasp
+note = Somebody coughed during the Reading on Monday. We were in the middle of a baker. He had to be started again.
+
+[work mab_cough2]
+who = mab_ringer
+kind = word
+tale = cough 2
+sign = Br. Dolour
+note = I HEARD NOTHING
+
+[work mab_cough3]
+who = mab_porter
+kind = word
+tale = cough 3
+sign = Br. Hasp
+note = Thank you, Brother Dolour. It has been pointed out to me that somebody also laughed. That was at the baker, and is allowed.
+
+[work mab_cough4]
+who = mab_novice
+kind = word
+tale = cough 4
+note = it was me who coughed. it was a fly. I have said sorry to the baker
+
+[work mab_lurkers]
+who = mab_porter mab_plop mab_gardener
+kind = hunt
+what = marsh_lurker
+need = 2 3
+title = Lurkers by the causeway
+note = {n} marsh lurkers have settled under the causeway. Pilgrims come here to hear about death, and it seems wrong that they should meet it on the way in.
+done = Six pilgrims came today, and all of them had dry feet. The Hosteller has run out of soup. That is your doing, and here is something for it.
+
+[work mab_threads]
+who = mab_vesper mab_inkle mab_almoner
+kind = bring
+what = ghost_thread
+need = 1 2
+title = Thread for the bindings
+note = We sew the lives together with plain thread, and it goes in forty years. {n} {whats} would hold for good. Ask the ghost first, if there is time to.
+done = It weighs nothing at all. This will do for a midwife, a thatcher, and two brothers who sold eels. Thank you. Please take this.
+
+[work mab_tallow_wick]
+who = mab_tallow mab_hosteller
+kind = bring
+what = wisp_wick
+need = 2 2
+title = Wicks for the candles
+note = I have the wax, and nothing to put in it. {n} {whats}, please. The brothers are reading by one candle, and whoever sits at the end has to guess.
+done = At last. Brother Lector read "he was a good man" yesterday, and it was "he was a goose man". We only found out from his widow. Here you are.
+
+[work mab_wim_lost]
+who = mab_novice
+kind = lost
+thing = Novice Wim's jar
+title = Novice Wim's frog jar
+note = I have lost a jar. There MAY be a frog in it. Please do not tell Brother Hasp, he is right behind me
+found = A jar with holes in the lid. A small frog looks out at you.
+done = Oh, he's fine! Look, he's cross. Quick, under the table. Here's my money. Good evening, Brother Hasp.
+
+[work mab_letter]
+who = mab_agnes mab_pilgrim mab_almoner
+kind = letter
+to = far
+title = A letter to {town}
+note = A letter to {to} in {town}. We read a life last week that had their name in it, on a good page. I thought they would like to know which page.
+read = * {to} reads it and is quiet for a while. "I remember that day," they say. "I didn't think he did." They pay you.
+
+[work mab_dolour_cheer]
+who = mab_gardener mab_reader
+kind = cheer
+to = mab_ringer
+title = The bell-ringer
+note = Brother Dolour has stood by that rope for thirty years with no bell on the end of it. Today he asked me if it matters. I didn't know what to say. He is a bit deaf, so keep it short.
+hello = EH? I'm by the rope. I'm ALWAYS by the rope. Nobody'd know if I wasn't.
+say = "I set my day by you!" | You what? By ME? You see me go by, and you know it's noon? ...HA! So I'm the BELL! Did you hear that, Hasp? I'M THE BELL!
+say = "Why not take a day off?" | EH? A SHAVE OFF?
+say = "Maybe they'll hang a new bell." | They said that in the Year 1160.
+done = He walks past the kitchen at noon now, saying "BONG". The cook dropped a pan. It's the best thing that has happened here in years. Take this, please.
+
+# ------------------------------------------------------------ anyone in the fen
+
+[work fen_any_hunt]
+who = murkin innkeeper merchant elder bard
+where = pdw
+kind = hunt
+what = leech_swarm bog_mother faded_murkin
+need = 2 3
+title = Trouble on the flats
+note = {n} {whats} by the crooked jetty. Nobody can get to the good mud. There IS good mud, big-folk. It is a whole different thing.
+ask = Is the big-folk busy? There are {many} by the crooked jetty. Move {n} of them along, please. Hard.
+done = The good mud is open again! Everybody is in it. Go and look, it is a fine sight. Here, for you, wipe it first.
+
+[work fen_any_hunt2]
+who = holy guard qasrethi learned
+where = mab
+kind = hunt
+what = will_o_lantern regret toad_knight
+need = 2 3
+title = What walks near the walls
+note = {n} {whats} have been seen from the south wall. The brothers have taken a vow not to be frightened. The guests have not, and they are asking for their money back.
+ask = Could I trouble you? There are {many} out past the south wall. If {n} of them were gone, I believe the guests would unpack.
+done = I looked out this morning, and saw nothing but reeds. I had forgotten how dull they are. This is from the guest box.
+
+[work fen_any_fish]
+who = murkin elder innkeeper merchant
+where = pdw
+kind = fish
+need = 2 3
+title = Fish for supper
+note = {n} {whats}, please. Yes, a frog is asking you to fish. This frog has a bad back, and it is raining, and the fish laugh.
+ask = Can big-folk fish? {n} {whats} would be a supper. This back is no good for bending.
+done = Oh, good and slimy. Did they laugh at you as well? Take this. Come at supper time, there is always a bowl.
+
+[work fen_any_letter]
+who = murkin elder merchant innkeeper
+where = pdw
+kind = letter
+title = A word for {to}
+note = Tell {to} that the answer is yes. It has been a week since the question, and there was a lot to think about. It is all in the letter. But the answer is yes.
+read = * {to} reads it, and jumps straight up in the air and into the water. A wet hand comes up again and gives you some coins.
+
+[work fen_any_lost]
+who = murkin merchant elder innkeeper
+where = pdw
+kind = lost
+thing = a left boot
+title = One boot, left
+note = One boot, sucked off by the mud. The mud gave back somebody else's. It does not fit. If you see the right one, it is the left one.
+ask = Look at these feet. This is not that foot's boot. The mud took the real one. If it comes up somewhere, will you say?
+found = A left boot stands in the mud. It is full to the top.
+done = That is it! That is the one! Now there are three. This frog will start a shop. Here you are.

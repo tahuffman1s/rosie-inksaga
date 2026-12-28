@@ -119,6 +119,12 @@ The view has no strip of its own for the name, the hour and the gold: they are s
 (`Game::sign`). The panel folds away (`Settings::folded`); the page then stays where it is, and
 the land before it is seen (`TALL`).
 
+**Notice boards** (`src/game/jobs.rs`, `src/game/paper.rs`, `src/work.rs`): which notes hang in a
+town follows from the day and is not saved; `Save::jobs` is what was taken on (five at most),
+`Save::board` what was done and which part of a quarrel was read. Work in `data/db/work_*.db`.
+`Save::follow` may be `job:2`. A wanted beast is `famed:margin_wolf:7:Old Split-Ear` as a monster's
+id. `jobs::makes` returns nothing until there are recipes: then dishes and blades are asked for.
+
 There are three saves (`save.toml`, `save2.toml`, `save3.toml`), each with the one before it
 as `.bak`. `Save::kind` tells old files from new.
 

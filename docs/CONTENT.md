@@ -227,6 +227,34 @@ script:
 
 A `[secret id]` (`map at when gives quest text`) lies on a map, unseen until its `when` is true.
 
+### Work (the notice boards)
+
+```text
+[work brf_wolves]
+who = brf_drover brf_aggie      # who may write it: ids, or groups (then anyone with a name of their own)
+where = brf hcl                 # optional: maps, regions. Without it: wherever they live
+kind = hunt                     # hunt bring fish cook smith letter lost cheer bounty; word: only a note
+what = margin_wolf              # monsters, or items; without it: something that fits the place
+need = 3 4                      # from so many to so many
+when = q.mq01 >= 20             # optional
+rep = crown 1                   # optional: standing, on top of the pay
+title = Wolves on the drove road    # in the book
+note = {n} {whats} on the drove road. ...
+ask = ...                       # optional: the same asked face to face, now and then
+done = ...                      # said when it is done
+```
+
+A town (`kind = town`) has a board by itself, in a place the game finds (`Game::board_spot`), with
+three to five notes a day by people who live there. Pay follows from level and prices. In the
+words: `{n}` a number, `{what}` `{whats}` `{many}` the thing (one, as many as asked for, several), `{to}` and
+`{town}` whom a letter is for, `{thing}`, `{named}`. A hunt or a part must be of the zone of the world the
+town lies in. Further lines by kind: `letter`: `to =` ids, or `far` (another town that was
+found), or nothing (anyone here), and `read =` what they say (`* ` before it: narration).
+`lost`: `thing =`, `found =`. `cheer`: `to =`, `hello =`, and three `say = "What you say." | What
+they answer.`, the first of which helps. `bounty`: `named =`, `found =`, `with =` more monsters.
+`tale = ladder 2` is part 2 of a thing that goes on from note to note, a part a day of reading.
+`look =` sheet torn ledger card child seal, `sign =` how they sign.
+
 ### Scripts on their own
 
 ```text

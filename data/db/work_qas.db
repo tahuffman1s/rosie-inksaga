@@ -1,0 +1,457 @@
+# The notice boards of Qasreth.
+
+# ------------------------------------------------------------ Tamar
+
+[work tmr_turnip1]
+who = tmr_drover
+kind = word
+tale = turnip 1
+note = I bought a rope at Farouk's. It cost eight. I had a ten. I now have a rope and a turnip. Does anybody want a turnip?
+
+[work tmr_turnip2]
+who = tmr_washer
+kind = word
+tale = turnip 2
+note = I'll take the turnip. I have a comb from Farouk's, for the same reason. It has no teeth on one side.
+
+[work tmr_turnip3]
+who = tmr_ostler
+kind = word
+tale = turnip 3
+note = I could use half a comb, for the mules. I have a mousetrap, from Farouk's.
+
+[work tmr_turnip4]
+who = tmr_storekeeper
+kind = word
+tale = turnip 4
+note = The prices are on the door. They have always been on the door.
+
+[work tmr_turnip5]
+who = tmr_drover
+kind = word
+tale = turnip 5
+note = I have now swapped my way back to a rope. It's a better rope. I'm going in tomorrow with a twelve.
+
+[work tmr_scarabs]
+who = tmr_samira tmr_waterboy tmr_ostler
+kind = hunt
+what = tomb_scarab
+need = 4 5
+title = Beetles in the date grove
+note = Tomb scarabs, in my dates. They roll them away one at a time and stack them somewhere. I would like to know where. Kill {n}, and if you see a very large heap of dates, it is mine.
+ask = You're going out on the sand? Those scarabs are rolling off my dates. Every night there's a row less. {n} of them, and I'd be so glad.
+done = I counted the dates this morning and got the same number twice. You don't know what that's like. Sit. No? Then take this.
+
+[work tmr_raiders]
+who = tmr_guard tmr_rafiq tmr_idris
+kind = hunt
+what = jackal_raider
+need = 3 4
+rep = calligarchy 1
+title = Masks on the caravan road
+note = Raiders in jackal masks on the caravan road. They bark, too. One of them isn't very good at it, but that doesn't help when he has a sword. {n} dealt with, please.
+done = We came through without hearing one bark. Rafiq says he misses the bad one. Here is your pay.
+
+[work tmr_glass]
+who = tmr_priest tmr_merchant
+kind = bring
+what = glass_scale
+need = 1 2
+title = Scales like windows
+note = The little window in the shrine is broken. {n} {whats} from a glass serpent would fit the hole. A drover threw a ball through it. He says it was a prayer.
+done = Hold it up. There, now it throws a green light on the floor. The drover came in to look. He took off his hat, so perhaps it was a prayer after all.
+
+[work tmr_navid_spade]
+who = tmr_waterboy
+kind = lost
+thing = Navid's spoon
+title = Navid's spade
+sign = Navid
+note = My SPADE is lost and we are not done digging!! It looks like a spoon because it is a spoon. Whoever finds it gets a job and also money
+found = A bent spoon, standing in a very small hole.
+done = My spade! You can have the next hole. I'll hold the string. Oh, and here's the money, Samira gave it to me so I'd stop shouting.
+
+[work tmr_tariq_letter]
+who = tmr_clerk
+kind = letter
+to = tmr_halima
+title = Form for the Warden
+note = The enclosed form requires the signature of the Water-Warden. She lives forty steps from my desk. I am not permitted to leave my desk. The form is a request to leave my desk.
+read = He wants to leave his desk? For how long? "Until I have stretched my legs." Granted. Tell him the pool is lovely at sunset. Here, the bearer's fee is on line nine.
+
+[work tmr_gorgin_cheer]
+who = tmr_innkeeper
+kind = cheer
+to = tmr_drover
+title = A bored drover
+note = Bijan the drover has won the same six coins nine times and lost them nine times, and today he put his head on my table and would not lift it. I need the table. He likes riddles, and he can't stand talk about the weather.
+hello = Nine days. I've played stones with everyone. I've played stones with the mule. The mule cheats.
+say = "What has a mouth and never drinks?" | A mouth and never... a jar? No. A... don't tell me! A RIVER! ...No, a river does drink, doesn't it? In a way. Go away. No, stay. Go away, I have to ask Rafiq.
+say = "Hot today." | (He puts his head back on the table.)
+say = "Another game of stones?" | I'll give you my six coins to never say that word again.
+done = He has asked the whole room about a river. They're shouting at each other. And they're all buying tea! Take this, please.
+
+[work tmr_well_pearl]
+who = tmr_serrak
+kind = bring
+what = scorpion_tail
+need = 2 2
+title = Two tails for Kessh
+note = Clerk writes this. Kessh says: bring {n} scorpion tails. The tail points at water when it is dry. The clerk does not believe this. Kessh does not mind.
+done = Good tails. Watch. ...See? It points at the pool. Yes, everything points at the pool from here. Kessh will take it further away. This is your money.
+
+# ------------------------------------------------------------ Saltreach
+
+[work slt_carpet1]
+who = slt_gossip
+kind = word
+tale = carpet 1
+note = Somebody has hung a carpet out of the window on the north side, to beat it. It's a very good carpet. I only mention it.
+
+[work slt_carpet2]
+who = slt_raker
+kind = word
+tale = carpet 2
+note = That's mine, Mahtab. My sister sent it. It has a camel on it.
+
+[work slt_carpet3]
+who = slt_gossip
+kind = word
+tale = carpet 3
+note = Two camels. I went and had a look. A pan-raker with two camels.
+
+[work slt_carpet4]
+who = slt_raker
+kind = word
+tale = carpet 4
+note = It's one camel, folded. Come in and have tea on it, for pity's sake.
+
+[work slt_carpet5]
+who = slt_gossip
+kind = word
+tale = carpet 5
+note = It is one camel. The tea was very good. He takes three sugars. I only mention it.
+
+[work slt_scorpions]
+who = slt_foreman slt_striker slt_carter
+kind = hunt
+what = dune_scorpion
+need = 3 3
+title = Scorpions on the pans
+note = Scorpions as long as a bench have come in to sleep on the salt because it's warm. Davud sat on one. He thought it WAS a bench. {n} of them, and quickly, he's telling everybody.
+done = That's all three. Davud has a cushion now. He says it's for his back. Here's your pay.
+
+[work slt_devils]
+who = slt_raker slt_waterwoman
+kind = hunt
+what = dust_devil
+need = 4 4
+title = Dust in the brine
+note = I rake it white and then a dust devil goes over it and it's brown. I've raked the same pan four days running. {n} of the things and I could rake a new one.
+ask = See that pan? I've raked it four days in a row. There's dust devils out there, and they like it when I'm nearly finished. Would you see to {n} of them?
+done = White! Look how white! I mean, good white. Salt white. You know what I mean. Thank you.
+
+[work slt_sand]
+who = slt_apprentice slt_glassblower
+kind = bring
+what = sand_glass
+need = 2 2
+title = Singing sand
+note = {n} measures of the sand that hums. I've blown forty bottles that went wrong, and I want to make one that goes wrong and SINGS.
+done = Listen to it! It's humming already. Mistress says no. She said it before I asked. I'll do it when she's at lunch. Here!
+
+[work slt_arman_tag]
+who = slt_boy
+kind = lost
+thing = Arman's practice tag
+title = Arman's tag
+sign = Arman
+note = I made a tag for when I am a cutter and it fell off. it says ARMAN on it but the N is backwards. Please put it on the board so they know I am safe
+found = A wooden tag on a string. It says ARMAN. The N is backwards.
+done = That's it! Now I'll hang it up. ...There. Now I'm safe. Now YOU make one. No? Here's your money, then.
+
+[work slt_soheila_cheer]
+who = slt_parisa slt_innkeeper
+kind = cheer
+to = slt_behrouz
+title = Behrouz and his lamp
+note = Old Behrouz has kept his lamp lit all night again. He won't sleep because of that room he found when he was young. Get him talking about anything else. He was a dancer once, if you can believe it.
+hello = Smooth walls. I can still feel them. Do you ever feel a wall that you're not touching?
+say = "Is it true that you used to dance?" | Who told you that? ...Did they tell you about the wedding at Tamar? On the TABLE? Move that stool. No, further. My knees won't do it, but I'll show you the hands.
+say = "What was written on the walls?" | Don't. Don't ask me that at night.
+say = "You should sleep." | I know I should.
+done = There was stamping in there past midnight! Stamping! And then I heard him snoring. Here, this is from all of us on this side of the street.
+
+[work slt_far_letter]
+who = slt_peddler slt_widow slt_striker
+kind = letter
+to = far
+title = A letter to {town}
+note = For {to} of {town}. I can't write, so I drew it. That's me, that's the goat, and that's the wall falling down. They'll understand.
+read = * {to} looks at the drawing for a long time. "The goat is all right, then," they say, and pay you.
+
+# ------------------------------------------------------------ Zahirat
+
+[work zah_pen1]
+who = zah_clerk_seals
+kind = word
+tale = pen 1
+note = The pen at Window One was on a chain. There is now only a chain.
+
+[work zah_pen2]
+who = zah_clerk_req
+kind = word
+tale = pen 2
+note = Window Two has a pen. Window Two has always had a pen. Kindly stop looking at it.
+
+[work zah_pen3]
+who = zah_clerk_seals
+kind = word
+tale = pen 3
+note = There are teeth marks on that pen. I know my own teeth.
+
+[work zah_pen4]
+who = zah_clerk_req
+kind = word
+tale = pen 4
+note = The pen goes back under protest. Please fill in Form Eleven to confirm that you have received a pen.
+
+[work zah_pen5]
+who = zah_clerk_seals
+kind = word
+tale = pen 5
+note = I cannot fill in Form Eleven. The pen is dry.
+
+[work zah_wyrms]
+who = zah_yusra zah_parviz zah_copyist
+kind = hunt
+what = bookwyrm paper_golem
+need = 2 2
+rep = calligarchy 1
+title = Readers in the wrong sense
+note = The things that got out of the stacks have not gone far. {n} {whats} are living in the dunes on what they carried off. One of them has our only copy of a book on bees.
+done = The bee book! Chapter four has gone. It was about the sting. Still, thank you. This comes out of the repairs fund, and I have a receipt for you.
+
+[work zah_exiles]
+who = zah_captain zah_palace_guard zah_merchant_guest
+kind = hunt
+what = serrak_exile jackal_raider
+need = 3 3
+rep = calligarchy 1
+title = The south road
+note = The south road is not safe. {n} {whats} have been taking a toll there without a licence. The toll I could forgive.
+done = The road is quiet, and nobody has applied for the licence. Sign here, and here. Your money is at my own window, so you need not queue.
+
+[work zah_ink]
+who = zah_inkseller zah_scrivener zah_apprentice
+kind = bring
+what = ink_gland
+need = 2 2
+title = Glands for good ink
+note = {n} {whats}, for a deep black. Bring them in a jar with a lid. The last person used a hat, and we still see him in the street.
+done = With a lid! You are a professional. Give me your hand. No, don't, I've got ink on mine. Here is your pay.
+
+[work zah_shards]
+who = zah_curio zah_shirin
+kind = bring
+what = mirror_shard
+need = 1 1
+title = A piece of a mirror
+note = Wanted, one shard from a mirror guardian. A customer saw himself in it once and says he looked well. He would like to look at it again. He is not rich, but he is keen.
+done = I looked. Only quickly. I DID look well. I may not sell it. Here is your money, and please don't tell him.
+
+[work zah_goli_goat]
+who = zah_petitioner
+kind = letter
+to = zah_auditor
+title = About a goat
+note = I have written down everything about the goat, from the start. It is nine pages. Will someone with young legs carry it up to Auditor Golnar? The goat was called Rosewater. It is on page one.
+read = Nine pages. About a goat. ...(She turns over page three.) ...They taxed it as a HORSE? Tell her I will see to this one myself. And here, the state pays its messengers.
+
+[work zah_khalid_cheer]
+who = zah_spectator zah_arena_healer
+kind = cheer
+to = zah_old_fighter
+title = Rustam One-Ear
+note = Rustam sits at the Folded Page and tells people he lost nineteen times. Somebody remind him what he was good at. If you bring up the ear he will tell you to go away.
+hello = Nineteen times. Did they tell you? Some men have lost once. That's just luck.
+say = "Who else got into the ring with him nineteen times?" | Who else... (He thinks about it.) Nobody. The next one's Bahador, and he did it four times and went into management. NINETEEN! Homa! Bring this one a drink, on me!
+say = "What happened to the ear?" | You can go away now.
+say = "Perhaps you'll win the next one." | I'm sixty-one.
+done = He came by this morning and showed the new boys how to fall. He's very good at falling. It's a real skill. This is for you.
+
+[work zah_kian_bucket]
+who = zah_child
+kind = lost
+thing = bucket number two thousand and six
+title = Bucket number 2006
+sign = Kian
+note = LOST! my bucket from the fire! it has 2006 on the bottom, a real clerk wrote it. I only put it down to show somebody how I carried it
+found = A small bucket. There is a number on the bottom, in very neat handwriting: 2006.
+done = That's it! That's the number! I'm going to keep it for ever and never put water in it. Here!
+
+[work zah_nasim_salt]
+who = zah_poet_servant zah_laleh
+kind = bring
+what = vellum_scrap
+need = 3 4
+title = Paper for a poet
+note = The master writes on the walls when he has no paper, and I am the one who washes the walls. {n} {whats}, please. As big as you can.
+done = Thank you. I had just started on the kitchen, and there was half a sonnet over the stove. It wasn't bad. Here you are.
+
+[work zah_far_letter]
+who = zah_merchant_guest zah_queuer2 zah_porter zah_reader
+kind = letter
+to = far
+title = A letter to {town}
+note = To be taken to {to} in {town}. It has all the stamps that a letter needs, and I have added two more to be safe. Please do not fold it. It is not allowed.
+read = * {to} counts eleven stamps on it. The letter itself is one line long. They read the line and nod, and they pay you.
+
+[work zah_bounty]
+who = zah_captain zah_arena_master zah_bookmaker
+kind = bounty
+what = jackal_raider
+named = The Quiet Jackal
+with = jackal_raider
+rep = calligarchy 2
+title = The Quiet Jackal
+note = The others bark. This one doesn't. By the time you notice that it's quiet, your camel has gone.
+found = Two people in masks are sitting by a camel. One of them barks at you. The other gets up and says nothing at all.
+done = So that's the face. I've seen that face. He sold me a camel in the spring! ...It was MY camel. Here. Take it. I need to sit down.
+
+[work zah_tahmineh_word]
+who = zah_courtier
+kind = word
+note = To whoever sent me a poem without signing it. It doesn't scan. I have read it eleven times to be sure. Do send another.
+
+[work zah_bibi_word]
+who = zah_teaseller
+kind = word
+note = I have poured you a glass. Yes, YOU, reading this. It's getting cold.
+
+# ------------------------------------------------------------ the camp at the Singing Dunes
+
+[work qas_board1]
+who = qas_dunescholar
+kind = word
+tale = dunes 1
+sign = Dr Mahyar, the Athenaeum
+note = I have given the Serrak a notice board. Now everybody can write down what they need! I shall watch with interest.
+
+[work qas_board2]
+who = qas_ssevrik
+kind = word
+tale = dunes 2
+note = Mahyar asked me to write. We do not write. This says so.
+
+[work qas_board3]
+who = qas_firekeeper
+kind = word
+tale = dunes 3
+note = It is good wood. If nobody wants it by the cold nights, I will ask again.
+
+[work qas_board4]
+who = qas_dunescholar
+kind = word
+tale = dunes 4
+sign = Dr Mahyar, the Athenaeum
+note = PLEASE do not burn the board. Thank you to whoever hung the pots on it. I suppose that is also a use.
+
+[work qas_wraiths]
+who = qas_sentinel qas_ssevrik qas_exile
+kind = hunt
+what = sand_wraith
+need = 2 2
+title = Two on the windward side
+note = {n} sand wraiths on the windward side. They walk on the fresh sand before it is read. Izzra found a footprint in the middle of a sentence. She was not calm.
+done = The sand lay clean this morning. Izzra read all of it. It says there will be wind. This is yours. Two sun-stones and some softskin coins.
+
+[work qas_mirror]
+who = qas_tentkeeper qas_trader
+kind = bring
+what = sand_glass
+need = 2 2
+title = Sand for a guest bed
+note = {n} measures of the singing kind. For a guest bed. The softskins sleep eleven hours on plain sand. I want to see what they do on this.
+done = Good. It hums when you sit on it. Lie down. ...No? You are the third who said no. Eight gold is what a night costs, and this is more.
+
+[work qas_ikki]
+who = qas_hatchling
+kind = lost
+thing = Ikki's counting stone
+title = Ikki's stone
+sign = a mark like a claw
+note = Mahyar writes this for me. I had a stone with a hole. I looked at the sun through it and then there was no stone. I am not allowed to say I am sad. I am not sad. Find it.
+found = A smooth stone with a hole in it. It is warm on one side.
+done = It is my stone. I was not sad. (The tail is going from side to side very fast.) Take this.
+
+[work qas_mahyar_letter]
+who = qas_dunescholar
+kind = letter
+to = far
+title = A letter to {town}
+note = To {to} in {town}. I have written up my four years here in full. Would someone take it? Sorry about the weight. And the sand. There is sand in all of it.
+read = * {to} opens the parcel. About a cupful of sand runs out on the floor. "It gets good on page nine," says a note on the front. They pay you.
+
+# ------------------------------------------------------------ anyone in Qasreth
+
+[work qas_any_devils]
+who = qasrethi folk elder merchant
+where = tmr slt
+kind = hunt
+what = dust_devil tomb_scarab glass_serpent
+need = 3 3
+title = Pests outside the walls
+note = {n} {whats} have been at the back wall since the new moon. I threw a shoe. They have the shoe now. I'd like them gone. I'd like the shoe as well, but I'm not a fool.
+ask = Are you any good with that weapon? There's {many} behind my wall. Please, {n} of them. I've run out of shoes to throw.
+done = Gone? And no shoe? ...No. I thought not. Here is your money, friend.
+
+[work qas_any_wraith]
+who = qasrethi folk elder merchant guard
+where = zah
+kind = hunt
+what = sand_wraith scroll_mimic ink_elemental
+need = 2 3
+title = Things on the city road
+note = {n} {whats} on the road, between the third marker and the well. My cousin was chased by them as far as the gate, and he owes me money, so I need him to stop being afraid to come out.
+ask = Did you come by the road? Then you've seen the {many}. Would you clear {n} of them away? My cousin won't leave his house, and he owes me money.
+done = He came out! He's paid me half. Here is your part, and I'd hurry, before he comes to borrow it back.
+
+[work qas_any_scrap]
+who = learned qasrethi merchant
+where = tmr slt zah
+kind = bring
+what = vellum_scrap
+need = 2 4
+title = Scraps for the copyists
+note = The Library is still short of paper. {n} {whats}, whatever size. They pay me and I pay you, and nobody asks for a form if we're quick.
+done = That will make a whole chapter, if it's a short one. Quick, take the money, somebody is coming with a form.
+
+[work qas_any_fish]
+who = qasrethi folk innkeeper elder
+where = tmr slt zah
+kind = fish
+need = 2 2
+title = A supper of fish
+note = I've eaten lentils for thirty days. {n} {whats} from the water, any size. I will not haggle. That is how tired I am of lentils.
+ask = Do you fish? I've had lentils for a month. {n} {whats}, and I'll pay what you ask. Well, nearly.
+done = Oh, look at them. I'm not even going to salt it. ...I'll salt it a bit. Here, take this, and bless your hands.
+
+[work qas_any_letter]
+who = qasrethi folk elder merchant learned
+where = tmr slt zah
+kind = letter
+title = A letter for {to}
+note = For {to}, by hand. It's an answer to a question they asked me at a wedding two years ago. I have thought of a good one.
+read = * {to} reads it and stands there, trying to remember the question. Then they start to laugh. You are paid.
+
+[work qas_any_ring]
+who = qasrethi folk elder merchant
+where = tmr slt zah
+kind = lost
+thing = a copper bracelet
+title = A copper bracelet
+note = My bracelet came off while I was waving at somebody. It wasn't even who I thought it was. Copper, with a dent. I would like it back.
+ask = My bracelet flew off my arm. I was waving. I've looked everywhere it could have gone, and now I'm looking where it couldn't. Would you help?
+found = A copper bracelet, with a dent in it.
+done = You found it! I've tied a string to it now. Look, I can wave as much as I like. This is for you.

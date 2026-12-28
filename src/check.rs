@@ -661,6 +661,9 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
             }
         }
     }
+    for (at, what) in crate::work::faults(db) {
+        cx.err(&at, what);
+    }
     // What is defined and never used; what is read and never set.
     for id in db.npcs.keys() {
         if !cx.used_npcs.contains(id) && !script_speaker(db, id) {

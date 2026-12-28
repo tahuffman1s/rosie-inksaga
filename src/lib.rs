@@ -13,6 +13,7 @@ pub mod symbol;
 pub mod guide;
 pub mod script;
 pub mod state;
+pub mod work;
 pub mod world;
 pub mod game;
 pub mod solve;

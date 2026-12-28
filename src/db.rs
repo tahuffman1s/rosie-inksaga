@@ -360,6 +360,7 @@ pub struct Db {
     pub secrets: BTreeMap<String, Secret>,
     pub fish: BTreeMap<String, Fish>,
     pub gamblers: BTreeMap<String, Gambler>,
+    pub works: BTreeMap<String, crate::work::Work>,
     /// Where each block was defined (for messages).
     pub origin: BTreeMap<String, String>,
 }
@@ -481,7 +482,15 @@ impl Made for Item {
 
 impl Made for Monster {
     /// `folk:char.guard:12:tank:Captain Hild`: a person as a foe (sprite, level, role, name).
-    fn make(_: &BTreeMap<String, Monster>, id: &str) -> Option<Monster> {
+    /// `famed:margin_wolf:7:Old Split-Ear`: one of its kind that has made a name for itself.
+    fn make(book: &BTreeMap<String, Monster>, id: &str) -> Option<Monster> {
+        if let Some(f) = id.strip_prefix("famed:") {
+            let mut w = f.splitn(3, ':');
+            let (base, level, name) = (book.get(w.next()?)?, w.next()?.parse::<i32>().ok()?, w.next()?);
+            let mut stats = monster_stats(level, "elite", false);
+            stats[0] = stats[0] * 3 / 2;
+            return Some(Monster { id: id.to_string(), name: name.to_string(), level, stats, ..base.clone() });
+        }
         let mut w = id.strip_prefix("folk:")?.splitn(4, ':');
         let (sprite, level, role, name) = (w.next()?, w.next()?.parse::<i32>().ok()?, w.next()?, w.next()?);
         let skills = match role {
@@ -939,6 +948,9 @@ impl Db {
                 let use_ = b.get("heal").map(|n| ("heal".to_string(), n.to_string()));
                 self.items.insert(format!("fish_{id}"), Item { id: format!("fish_{id}"), name: f.name.clone(), kind: if use_.is_some() { "use" } else { "loot" }.into(), price: b.int("price", 10), use_, icon: "icon.fish".into(), desc: b.str("desc", ""), ..Default::default() });
                 self.fish.insert(id, f);
+            }
+            "work" => {
+                self.works.insert(id, crate::work::Work::parse(b, errs));
             }
             "gambler" => {
                 self.gamblers.insert(id.clone(), Gambler { id, name: b.str("name", &b.id), face: b.str("face", ""), max: b.int("max", 50), bluff: b.int("bluff", 20), tell: b.int("tell", 60), hello: b.str("hello", ""), good: b.str("good", ""), bad: b.str("bad", ""), win: b.str("win", ""), lose: b.str("lose", "") });

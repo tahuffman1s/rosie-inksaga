@@ -31,7 +31,7 @@ pub(crate) struct Fishing {
 }
 
 /// The waters of a country (`waters =` of a fish).
-fn water_of(theme: &str) -> &'static str {
+pub(crate) fn water_of(theme: &str) -> &'static str {
     match theme {
         "port" | "coastfield" => "sea",
         "marsh" => "marsh",
