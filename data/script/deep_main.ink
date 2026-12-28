@@ -121,7 +121,7 @@ script:
   cdf_brakka: They can shut the gate on me. They can shut it on twelve slabs. But they're not allowed to shut it on an embassy. If they try, I'll take them to court for that too, and I'll enjoy it.
   if party saffi
     saffi: You want to use us to get yourself inside.
-    cdf_brakka: Yes, girl, I do. You're quick. Do you carve?
+    cdf_brakka: Yes, scholar, I do. You're quick. Do you carve?
     saffi: I write.
     cdf_brakka: We'll fix that.
   cdf_brakka: You want the Plume of Stone. It's under the Wyrm, in the Forge, at the bottom of the Underway. My uncle means to wall up the Underway for good, as soon as the Moot meets again. So you'd better hurry. Lucky you met me.
@@ -612,7 +612,7 @@ script:
     "A lie."
       grv_thrain: The liar at least would miss a lie. No. ...I had hoped it was that.
     "An echo."
-      grv_thrain: I have lived with echoes all my life, child. I would know a riddle about one. No.
+      grv_thrain: I have lived with echoes all my life. I would know a riddle about one. No.
     "A name that has been erased."
       * The old Dvarrin opens his eyes. They are very pale. Your answer echoes round the hall three times.
       grv_thrain: ...Yes. And the one who would mourn is the one who can't be made to forget. That is you.
@@ -667,7 +667,7 @@ script:
     grv_bryndis: Aske went to work in the Company's mines because he wanted to see more than one mountain. He wanted to know humans, and weather. Then a roof fell on him. I've voted to shut things ever since.
     if party brakka
       brakka: Bryndis. He was the best miner on the Seventh. He might have been High Graver one day. I never told you that. I should've.
-      grv_bryndis: You did, girl. You carved "COALBRAID HELD THIS ROOF" on the prop where they found him. I've seen it. I should have thanked you.
+      grv_bryndis: You did, Brakka. You carved "COALBRAID HELD THIS ROOF" on the prop where they found him. I've seen it. I should have thanked you.
     choice
       "He sounds like someone I'd have liked."
         grv_bryndis: He'd have liked you too. He liked anybody who was going somewhere.
@@ -790,7 +790,7 @@ script:
         corwin: It was my speech.
         dph_isolde_rest: ...It was a good speech.
         corwin: Why, Isolde? I can see why you followed him. He talks well. But why erase your name?
-        dph_isolde_rest: I had a mother in Brindleford, and my brother's children, and you. Anyone who wanted to hurt me could hurt them. So I took my name away. Now nobody knows they were mine.
+        dph_isolde_rest: I had a mother in the Low Wards, and my brother's children, and you. Anyone who wanted to hurt me could hurt them. So I took my name away. Now nobody knows they were mine.
         corwin: But they don't know you either.
         dph_isolde_rest: No. That is how I know it worked.
         set dph_isolde_heard

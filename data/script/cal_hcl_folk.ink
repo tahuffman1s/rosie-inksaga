@@ -480,7 +480,7 @@ script:
   if library_saved
     hcl_inn_caravan: The Library is safe! I heard it at Tamar, and I bought everyone there a drink. Thank you, from all of Qasreth.
   elif saffi_revealed
-    hcl_inn_caravan: That little scholar is the Calligarch's NIECE? I brought her here from Zahirat four years ago! She corrected the spelling on all my papers!
+    hcl_inn_caravan: That little scholar is the Calligarch's NIECE? I brought her here from Zahirat two years ago! She corrected the spelling on all my papers!
   else
     hcl_inn_caravan: I have forty camels in the city stable, and your city prices are terrible.
     hcl_inn_caravan: There is trouble in the Great Library at Zahirat. The books are going blank on the shelves. The Calligarch has hired a doctor to stop it. He has a soft voice and very clean hands. I did not like him.

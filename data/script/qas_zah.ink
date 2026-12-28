@@ -263,7 +263,7 @@ name = Parviz, under-librarian
 sprite = char.villager_m
 face = face.folk.villager_m.1
 script:
-  if q.zah_cat == 20
+  if q.zah_cat == 20 and !library_burned
     zah_parviz: You found her? She's alive? And she won't... wait. Say that again. The books she sleeps on still have their ink?
     zah_parviz: She sleeps on Agricultural Returns. Nobody has opened those books in two hundred years. But she sits on them and looks at them, every day.
     zah_parviz: That's it! The white only takes books that nobody looks at! Keeper! KEEPER! We don't need a physician, we need READERS! Somebody has to look at every shelf, every day!
@@ -335,7 +335,14 @@ name = Mirza, cistern-keeper
 sprite = char.elder_m
 face = face.folk.elder_m.0
 script:
-  if q.zah_requisition == 20
+  if q.zah_requisition == 20 and library_burned
+    zah_mirza: Approved. (He reads the seal twice.) Eleven years. It came through after all.
+    * He looks up at the ceiling. There is sky in it.
+    zah_mirza: I will keep it. They will build another Library one day, and it will need a cistern. This time I will have the paper first.
+    gold 200
+    xp 250
+    quest zah_requisition 100
+  elif q.zah_requisition == 20
     zah_mirza: Approved? APPROVED? (He reads the seal twice.) Eleven years! My wife said I would die with that form in my hand.
     zah_mirza: The foundry made the wheel nine years ago. They were only waiting for the paper. I will have it fitted by tonight, if I have to carry it up the stair in my teeth!
     set qas_cistern_fixed
@@ -508,7 +515,7 @@ name = Shirazi the caravan-factor
 sprite = char.merchant
 face = face.folk.merchant.2
 script:
-  if q.tmr_wells == 100 and tmr_wells_truth
+  if q.tmr_wells == 100 and tmr_wells_truth and !tmr_wells_quiet
     zah_queuer2: Have you heard about Tamar? The spring is failing, and the Warden stood up and SAID so. Nobody ran away. They started digging, and the Serrak are showing them where. I've sent my caravans there twice since. I like to trade with honest people.
   elif q.mq04 >= 80 and library_burned
     zah_queuer2: I want to give forty camel-loads of paper for the rebuilding. They don't have a form for gifts. I am waiting while they make one.
@@ -570,7 +577,7 @@ script:
       elif q.mq04 < 70
         zah_innkeeper: They say the niece is back, with a lamplighter and a crowd of foreigners, and that she went down into the stacks. Nobody has seen the physician lately. I'm glad, but I still lock my door at night.
       elif library_saved
-        zah_innkeeper: They talk about the girl on the fountain. I was there! I'm going to tell that story for the rest of my life.
+        zah_innkeeper: They talk about Lady Safiya on the fountain. I was there! I'm going to tell that story for the rest of my life.
       else
         zah_innkeeper: Not much, since the fire. The city is very quiet.
     "Nothing."
@@ -857,7 +864,7 @@ script:
       "What does that mean?"
         zah_shirin: It means I can't tell you your future. Nobody can. I would be frightened. You don't look frightened.
       "I get that a lot."
-        zah_shirin: Do you? And you just sit there! Child, everyone else in this bazaar has a life that is already written. In your place I would go and buy a hat.
+        zah_shirin: Do you? And you just sit there! Everyone else in this bazaar has a life that is already written. In your place I would go and buy a hat.
       "Keep it to yourself."
         zah_shirin: Who would I tell? They would take away my licence.
     zah_shirin: You don't have to pay. I didn't read anything. Take this, and please don't come back. You make my cards go quiet.
@@ -882,7 +889,7 @@ script:
         give zah_form_9b
         quest zah_forms 10
       "Three seals? That sounds easy."
-        zah_marjan: (she laughs until she has to sit down) Oh, child. I needed that. Here. Start at Window One of the Bureau.
+        zah_marjan: (she laughs until she has to sit down) Oh, my dear. I needed that. Here. Start at Window One of the Bureau.
         give zah_form_9b
         quest zah_forms 10
       "I'm sorry. Not now."

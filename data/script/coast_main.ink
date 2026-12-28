@@ -294,6 +294,7 @@ script:
             end
           "(Put it away.) Never mind. Deal."
             psb_captain_fenn: Yes. Good. Dealing. With my own cards. These ones here. Ha ha.
+      "(Keep it in your coat.)"
   psb_captain_fenn: You bet four hundred gold, and I bet my sloop. Best of three hands. You can hold, draw a card, or raise and hope I believe you. Shall we?
   choice
     "Four hundred. Deal." if gold >= 400

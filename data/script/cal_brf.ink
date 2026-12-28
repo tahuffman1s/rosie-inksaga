@@ -228,6 +228,35 @@ script:
   brf_corwin: Nine years ago I was commander at Greywatch Keep. We met forty of them on the north road. Grey robes, blank masks. They walked through a village called Harrow's Ford. When they were done, the village was gone.
   brf_corwin: My orders were to fall back, not fight, and write nothing down. So I fell back. When I got home, none of my men remembered that there had been a village.
   brf_corwin: Only I did. So I gave up my command and came here to drink until I forgot it too. It hasn't worked.
+  if q.mq01 >= 50
+    run brf_corwin_late
+  else
+    run brf_corwin_vouch
+  * Ser Corwin Hale picks up his old sword and buckles it on.
+  set corwin_joined
+  give brf_bridge_token
+  rep crown 2
+  if q.mq01 < 40
+    quest mq01 40
+  brf_corwin: Two things. I don't start conversations. If I look as if I'm chewing on something, ask me.
+  brf_corwin: And if you ever have more friends than you can feed, leave me at an inn for a while. I'm good at inns.
+  * He goes out of the door ahead of you, slowly, with his shield arm first.
+
+# Who came into Highcalder by the old kings' road and never needed him at the bridge.
+[script brf_corwin_late]
+script:
+  choice
+    "The King wants somebody to look at Greywatch."
+      brf_corwin: Aldric does? He should have asked nine years ago.
+    "They told me you know the road to Greywatch."
+      brf_corwin: I know every stone of it. I've counted them in my sleep.
+    "Come with me. You're no use to anyone here."
+      brf_corwin: Ha. That's true enough.
+  brf_corwin: I'll walk with you. Highcalder, and Greywatch too, if it comes to that. You have my word. It used to be worth something.
+  brf_corwin: Don't thank me. I want to know who gives the orders these days.
+
+[script brf_corwin_vouch]
+script:
   choice
     "I need a knight to vouch for me at the bridge."
       brf_corwin: Do you? And where are you going in such a hurry?
@@ -238,15 +267,6 @@ script:
   brf_corwin: Highcalder is three days east by the High Road. The road isn't safe now. And if the masks have come this far, somebody at court must know about it.
   brf_corwin: I'll vouch for you at the bridge. And I'll walk you to Highcalder. You have my word. It used to be worth something.
   brf_corwin: Don't thank me. I want to know who gives the orders these days.
-  * Ser Corwin Hale picks up his old sword and buckles it on.
-  set corwin_joined
-  give brf_bridge_token
-  rep crown 2
-  if q.mq01 < 40
-    quest mq01 40
-  brf_corwin: Two things. I don't start conversations. If I look as if I'm chewing on something, ask me.
-  brf_corwin: And if you ever have more friends than you can feed, leave me at an inn for a while. I'm good at inns.
-  * He goes out of the door ahead of you, slowly, with his shield arm first.
 
 [npc brf_drinker]
 name = Jem Ruddock

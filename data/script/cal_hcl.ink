@@ -385,6 +385,8 @@ script:
     run hcl_candle_rosalind
   elif q.gry_names < 100 and has gry_roll
     run gry_roll_rosalind
+  elif q.mq01 == 70 and !corwin_joined
+    hcl_rosalind: Fetch Ser Corwin first. He is at the Speckled Hen in Brindleford. The road to Greywatch is not on any map we have left, and he has walked it.
   elif q.mq01 == 70
     hcl_rosalind: Pryce was very quick to suggest Greywatch, wasn't he? I do not trust him.
     hcl_rosalind: Look at everything there, and bring me proof. The council will not listen to me without it. They think I am too young.
@@ -461,6 +463,8 @@ script:
   hcl_pryce: The witness wants answers, Highness. Greywatch is the place to find them.
   * The King rubs his eyes and looks at the candle.
   hcl_aldric: I cannot call up the army without proof. Edmund is right about that. But Rosalind is right too. Something is wrong up there.
+  if !corwin_joined
+    hcl_aldric: Take Corwin Hale with you. He commanded there, and nobody knows that road better. They tell me he drinks at an inn in Brindleford now. The Speckled Hen.
   hcl_aldric: Go to Greywatch. Look around, then come back and tell me what you found. I will believe you, whatever is in that folder. You have my word.
   hcl_rosalind: Then they will have supplies from the Keep, and money from my own purse. Chamberlain, see to it.
   gold 150

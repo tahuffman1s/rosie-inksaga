@@ -48,7 +48,7 @@ map = gry_gate
 entry = A
 icon = keep
 road = highcalder
-if = q.mq01 >= 70
+if = q.mq01 >= 70 and corwin_joined
 
 [place aumras_rest]
 name = Saint Aumra's Rest

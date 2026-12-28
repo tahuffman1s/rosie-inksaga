@@ -55,7 +55,7 @@ script:
     saffi: No. No, I got that WRONG, I got it wrong on purpose, somebody tell me...
     * Nobody does. In the vision she is seventy years old, and the tutors are still bowing.
     saffi: ...It isn't real. I know it isn't real, because I ran away from there.
-    saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was eighteen. How would I know?
+    saffi: But I don't actually know if I'm any good. Nobody told me I was wrong until I was twenty. How would I know?
     choice
       "You've made plenty of mistakes since. I was there."
         saffi: That is the nicest thing anyone has ever said to me. Stop it, or I shall cry.
