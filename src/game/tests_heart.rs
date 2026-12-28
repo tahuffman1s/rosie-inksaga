@@ -659,4 +659,14 @@ fn the_spouse_moves_in() {
     assert_eq!(at.iter().collect::<std::collections::BTreeSet<_>>().len(), at.len(), "nobody on top of somebody: {at:?}");
     g.load_map(&old);
     assert_eq!(here(&g), 0, "not in two places");
+    // Nor at night, when the others of the town go to bed.
+    g.forced = Some((23, crate::game::sky::Weather::Clear));
+    g.debug_go("home_brf", "A");
+    g.load_map("home_brf");
+    assert_eq!(here(&g), 1);
+    let ids: Vec<String> = g.db.maps.keys().filter(|m| m.starts_with("brf_")).cloned().collect();
+    for m in ids {
+        g.load_map(&m);
+        assert_eq!(here(&g), 0, "in {m} as well");
+    }
 }

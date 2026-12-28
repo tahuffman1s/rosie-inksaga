@@ -41,7 +41,7 @@ pub const SHADE: &str = "paper_shade";
 /// So much closer two people come in a day, whatever they do.
 const DAILY: i32 = 7;
 /// Marks what is put on a map for them.
-const SYM: char = '\u{EE00}';
+pub(crate) const SYM: char = '\u{EE00}';
 
 /// The scripts everybody has.
 pub const SCRIPTS: [&str; 24] = ["t1", "t2", "t3", "t4", "t5", "1", "2", "3", "4", "5", "5f", "ask", "just", "d1", "d2", "propose", "asks", "wed", "m1", "m2", "m3", "want", "eve", "part"];

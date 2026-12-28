@@ -45,6 +45,9 @@ mod paper;
 #[cfg(test)]
 mod tests_jobs;
 pub mod sky;
+mod night;
+#[cfg(test)]
+mod tests_night;
 mod map;
 mod menu;
 pub mod stage;
@@ -223,6 +226,8 @@ pub struct Game {
     said: (String, Option<String>, String),
     /// What the law knows, and what it is doing about it.
     pub(crate) crimes: crime::Crimes,
+    /// Who is asleep, and where (night.rs).
+    pub(crate) night: night::Night,
     /// The buttons at the corner of the view, as they were painted.
     corner: (bool, bool, Option<&'static str>),
 }
@@ -554,6 +559,7 @@ impl Game {
             signs: std::collections::HashMap::new(),
             said: Default::default(),
             corner: (false, false, None),
+            night: Default::default(),
         };
         g.guide = Rc::new(crate::guide::Guide::new(&g.db));
         g.slot = g.last_slot().unwrap_or(0);
@@ -710,6 +716,7 @@ impl Game {
     pub fn load_save(&mut self) -> bool {
         let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
+        self.new_nights();
         self.keep_hours();
         self.catch_up(true);
         self.dress();
@@ -743,6 +750,7 @@ impl Game {
 
     fn begin(&mut self, save: Save) {
         self.save = save;
+        self.new_nights();
         self.dress();
         self.vm = None;
         self.pending.clear();
@@ -787,6 +795,7 @@ impl Game {
         self.job_things();
         self.home_map();
         self.heart_map();
+        self.night_map();
         true
     }
 
@@ -847,7 +856,8 @@ impl Game {
             return false;
         }
         match &e.kind {
-            EntKind::Npc(id) => !self.gone(id) && self.heart_here(e),
+            // (Whom the heart has put somewhere is there, whatever the hour.)
+            EntKind::Npc(id) => !self.gone(id) && self.heart_here(e) && (e.sym == heart::SYM || !self.away(e)),
             EntKind::Secret(id) => self.save.var(&format!("secret.{id}")) == 0,
             _ => true,
         }
@@ -1632,7 +1642,7 @@ impl Game {
         let me = (self.save.x, self.save.y);
         for i in 0..self.map.ents.len() {
             let EntKind::Npc(id) = &self.map.ents[i].kind else { continue };
-            if !db.npcs.get(id).is_some_and(|n| n.wander) || self.is_down(i) || self.save.rand(100) >= 22 {
+            if !db.npcs.get(id).is_some_and(|n| n.wander) || self.is_down(i) || self.settled(i) || self.save.rand(100) >= 22 {
                 continue;
             }
             let (x, y) = (self.map.ents[i].x, self.map.ents[i].y);
@@ -1684,6 +1694,7 @@ impl Game {
         let page = (nx.div_euclid(PAGE_W), ny.div_euclid(PAGE_H));
         if page != self.page {
             self.page = page;
+            self.night_over_page();
             self.slides.clear();
             self.hush();
             self.mark_page();
@@ -1874,12 +1885,17 @@ impl Game {
                     }
                     if let Some(i) = me {
                         self.welcome(i);
-                        if self.heart_talk(i) {
+                        // (Nobody but their own spouse gets a whole talk out of a sleeper.)
+                        if (!self.abed(i) || self.save.spouse.as_ref() == Some(id)) && self.heart_talk(i) {
                             return;
                         }
                     }
-                    let work = self.jobs_talk(id);
-                    let busy = !work.is_empty();
+                    let late = me.map_or(0, |i| self.night_talk(i, id));
+                    if late == 2 {
+                        return;
+                    }
+                    let work = if late == 1 && !self.has_job(id) { Vec::new() } else { self.jobs_talk(id) };
+                    let busy = late == 1 || !work.is_empty();
                     self.pending.extend(work);
                     if let Some(text) = me.and_then(|i| self.greeting(i)).filter(|_| !busy) {
                         self.pending.push_back(Stmt::Say { who: id.clone(), text });
@@ -2467,6 +2483,7 @@ impl Game {
                 return l.clone();
             }
         }
+        self.call_out();
         let l = self.find_lead(&db, &q, stage);
         self.lead = Some((key, l.clone()));
         l
@@ -2479,6 +2496,8 @@ impl Game {
             None => Vec::new(),
         };
         let marks = if q.starts_with("job:") { work.iter().collect() } else { self.guide.next(q, stage) };
+        let tonight = self.tonight(&marks);
+        let marks: Vec<&crate::guide::Mark> = tonight.iter().collect();
         let name_of = |id: &str| db.maps.get(id).map(|m| m.name.clone()).or_else(|| id.rsplit_once('_').and_then(|(d, _)| db.dungeons.get(d)).map(|d| d.name.clone())).or_else(|| db.worlds.get(id).map(|w| w.name.clone())).unwrap_or_default();
         let near = |sym: char, live: bool| {
             let me = (self.save.x, self.save.y);
@@ -2699,6 +2718,7 @@ impl Game {
             _ => return None,
         };
         let s = self.tile_sprite(ch, x, y).filter(|s| turn::boxy(s))?;
+        let s = if ch == 'b' { self.tucked(x, y, &s) } else { s };
         let way = self.way(ch, x, y);
         let plain = |p: u8| Rc::new(Sprite { w: 16, h: 16, px: (0..256).map(|i| if i % 16 == 0 || i % 16 == 15 || i / 16 == 0 || i / 16 == 15 { p.saturating_sub(4) } else { p }).collect() });
         let same = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy) == ch;
@@ -2783,7 +2803,7 @@ impl Game {
         let ch = self.tile_beyond(x, y);
         let blank = || Rc::new(Sprite { w: 16, h: 16, px: vec![0; 256] });
         let ground = self.turned('.', x, y).unwrap_or_else(blank);
-        let own = |ch: char| self.turned(ch, x, y).unwrap_or_else(|| ground.clone());
+        let own = |ch: char| self.turned(ch, x, y).map(|s| if ch == 'b' { self.tucked(x, y, &s) } else { s }).unwrap_or_else(|| ground.clone());
         let flat = |top: Rc<Sprite>, h: f32| Cell::of(Shape::Flat { under: top.px.contains(&gfx::CLEAR).then(|| ground.clone()), top, h });
         let at = |dx: i32, dy: i32| self.tile_beyond(x + dx, y + dy);
         let (north, south) = (at(0, -1), at(0, 1));
@@ -2801,7 +2821,7 @@ impl Game {
         };
         let face = |c: char| self.home_wall(c, x, y, face(c));
         // In the evening there is light behind the windows.
-        let glow = ch == 'v' && self.evening();
+        let glow = ch == 'v' && self.evening() && self.window_lit(x, y);
         let face = |c: char| if c == 'v' && glow { lit_window(&face(c)) } else { face(c) };
         let block = |h: f32, top: Rc<Sprite>, face: Rc<Sprite>, face_at: i32| Cell::of(Shape::Block { back: h, ridge: (0.0, 0.0), front: h, top, face, face_at, ground: ground.clone(), trim: Trim { glow, ..Default::default() } });
         let flat_roofs = self.map.theme == "desert_city";
@@ -2981,7 +3001,7 @@ impl Game {
     /// dark) the place of the lamp is another.
     fn look(&mut self) {
         let lamp = if self.map.dark > 0 { (self.save.x, self.save.y) } else { (0, 0) };
-        let key = format!("{} {:?} {:?} {} {} {:?}", self.map.id, self.page, lamp, self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather());
+        let key = format!("{} {:?} {:?} {} {} {} {:?}", self.map.id, self.page, lamp, self.night_key(), self.save.tiles.len() + self.save.settings.folded as usize * 100_000 + (self.save.glow > 0) as usize * 1_000_000, self.ambient(), self.weather());
         if key == self.dio_key {
             return;
         }
@@ -3113,6 +3133,7 @@ impl Game {
                 }
             };
             match &e.kind {
+                EntKind::Npc(_) if self.lies(i) => {}
                 EntKind::Npc(id) => {
                     let spr = self.db.npcs.get(id).map_or("char.villager_m".to_string(), |n| n.sprite.clone());
                     let pale = spr.ends_with("ghost") || spr.ends_with("faded");
@@ -3122,10 +3143,10 @@ impl Game {
                     let turned = self.sprite_of(&format!("{spr}.{side}"));
                     let mirror = mirror && turned.is_some();
                     if let Some(s) = turned.or_else(|| self.sprite_of(&format!("{spr}.d"))).or_else(|| self.sprite_of("char.villager_m.d")) {
-                        let s = if self.is_down(i) { crime::kneeling(&s) } else { s };
+                        let (s, act) = if self.is_down(i) { (crime::kneeling(&s), act) } else { self.dozing(i, &format!("{spr}.{side}"), &s, act) };
                         self.stand(s, at(e.x, e.y), PERSON, Blit { pale, mirror, ..how }, act, true);
                         // Who looks our way can look aside.
-                        if side == "d" {
+                        if side == "d" && !self.abed(i) {
                             let aside = self.sprite_of(&format!("{spr}.l"));
                             if let Some(a) = self.stage.cast.last_mut() {
                                 a.blink = aside;
