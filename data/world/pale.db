@@ -79,85 +79,85 @@ items = draught sovereign_remedy ink_flask well_water phoenix_quill panacea camp
 name = Wick of Ash
 kind = key
 price = 0
-desc = Braided by the monks from the ash of read lists. It burns white and will not blow out.
+desc = The monks made it from the ash of old lists of names. It burns white and will not blow out.
 
 [item pal_word_i]
 name = Frozen Word: "I"
 kind = key
 price = 0
-desc = One letter in a block of ice the size of a loaf. It is very cold and slightly embarrassed.
+desc = One word in a block of ice the size of a loaf. It is very cold.
 
 [item pal_word_am]
 name = Frozen Word: "am"
 kind = key
 price = 0
-desc = Two letters in ice. Whoever began this sentence got this far before stopping.
+desc = One word, two letters long, in a block of ice. Whoever began this sentence stopped here.
 
 [item pal_word_sorry]
 name = Frozen Word: "sorry"
 kind = key
 price = 0
-desc = Five letters in old blue ice. The hand is not human. There are five other hands' thumbprints in the frost.
+desc = One word, five letters long, in old blue ice. No human wrote it. There are five other thumbprints in the frost.
 
 [item lst_letter_amity]
 name = Letter for Sister Amity
 kind = key
 price = 0
-desc = The return address is a white rectangle. The hand is a young man's.
+desc = A letter for Sister Amity. The sender's name is gone. It looks like a young man's writing.
 
 [item lst_letter_hroda]
 name = Letter for H. Vann
 kind = key
 price = 0
-desc = Thick, with something flat and metal inside. From nobody, at nowhere.
+desc = A letter for Hroda Vann. There is something flat and metal inside. The sender's name is gone.
 
 [item lst_letter_whoever]
 name = Letter "To Whoever Remembers"
 kind = key
 price = 0
-desc = No name on the front. Dorcas Penn has carried it in her apron for six years.
+desc = Nobody knows who it is for. Dorcas Penn has carried it in her apron for six years.
 
 [item lst_collar]
 name = A Dog's Collar
 kind = key
 price = 0
-desc = Old leather. The brass tag has been polished so often the name is nearly gone: MERIT.
+desc = An old leather collar. The name on the brass tag is almost worn away: MERIT.
 
 [item col_token_spoon]
 name = Berta's Spoon
 kind = key
 price = 0
-desc = A horn spoon worn thin on one side. "For the cairn. Everybody that ever sat at my table used it."
+desc = A horn spoon, worn thin on one side. "For the cairn. Everybody that ever sat at my table used it."
 
 [item col_token_wick]
 name = Henna's Lamp-end
 kind = key
 price = 0
-desc = An inch of spent wick from the Lamp of Lastlight. It smells of every night it got through.
+desc = A short piece of used wick from the Lamp of Lastlight.
 
 [item col_token_stake]
 name = Ines's Survey Stake
 kind = key
 price = 0
-desc = Notched for a boundary that is not there any more. "Put it where the map stops."
+desc = It marked a border that is not there any more. "Put it where the map stops."
 
 [item col_token_tag]
 name = A Blank Beard-tag
 kind = key
 price = 0
-desc = Stamped metal with nothing on it. A Dvarrin oath whose law was erased. Somebody still kept it.
+desc = A metal tag with nothing on it. There was a Dvarrin oath here, but it was erased. Somebody kept the tag.
 
 [item col_ribbon]
 name = A Child's Hair-ribbon
 kind = key
 price = 0
-desc = Blue once. Tied round a stone at the cairn on Colophon, in a careful scholar's knot.
+desc = It was blue once. It was tied round a stone at the cairn on Colophon, in a scholar's knot.
 
 [item asm_page]
 name = The Warm Page
 kind = key
 price = 0
-desc = Your page from the true list. No name at the head of it. Still warm, as if someone had only just lifted the pen.
+desc = Your page from the monks' true list. There is no name at the top. It is still warm.
 
 [item asm_ash_lamp]
 name = Lamp of Ash
@@ -165,14 +165,14 @@ kind = charm
 res = 12
 resist = blank
 price = 0
-desc = A monk's lantern with a wick of read lists. The white stays a little further off.
+desc = A monk's lantern. Its wick is made from old lists of names. The white stays a little further away from it.
 
 [item lst_merit_whistle]
 name = Garrick's Whistle
 kind = charm
 spd = 6
 price = 0
-desc = Bone, two notes. Something that was nearly nothing came back for it once.
+desc = A bone whistle with two notes. Garrick used it to call his dog.
 
 [item pal_gloss]
 name = Gloss's Lexicon of Stopped Words
@@ -180,7 +180,7 @@ kind = charm
 mag = 10
 res = 6
 price = 0
-desc = Every sentence in it ends early. Reading it teaches a mage where to put the weight.
+desc = Every sentence in it stops too early. Mages can learn from it.
 
 # ----------------------------------------------------------- encounters
 
@@ -251,22 +251,22 @@ name = Lastlight
 kind = main
 region = The Pale
 level = 38
-stage 10 = Lastlight, the last town before the white. Someone is holding it together at the Long Hearth, the great hall on the north street.
-stage 20 = Cross the White Road, east of Lastlight, to the Ashen Monastery. The monks keep the true list of the erased; nobody can march on Colophon blind.
-stage 30 = The Ashen Monastery. Find Abbot Ferrun in the Hall of Recital.
-stage 40 = Brother Sallow is in the undercroft, bleaching the true list a name at a time. The stair is in the low building west of the graves. Stop him.
-stage 50 = Sallow is done. The true list lies beyond: read what the monks have kept.
-stage 60 = You know where you came from. Ferrun is in the Hall of Recital above. One thing still bars the foot of Mount Colophon.
-stage 70 = The Frozen Sentence, north-east of the monastery: a glacier of unfinished words. The White Thing lairs at its heart, across the only way to the mountain.
-stage 90 = The White Thing is gone and the way to Colophon is open. Go back to Lastlight. The company is gathering at its fire, west of the south gate, for one night before the mountain.
+stage 10 = Go to Lastlight, the last town before the white. Find out who is in charge at the Long Hearth, the great hall on the north street.
+stage 20 = Cross the White Road, east of Lastlight, to the Ashen Monastery. The monks keep the true list of everyone who was erased. You need it before you march on Colophon.
+stage 30 = You have reached the Ashen Monastery. Find Abbot Ferrun in the Hall of Recital.
+stage 40 = Brother Sallow is in the undercroft, erasing the true list one name at a time. The stair is in the low building west of the graves. Stop him.
+stage 50 = Sallow is beaten. The true list is in the room beyond him. Read it.
+stage 60 = You know where you came from. Talk to Ferrun in the Hall of Recital above. One thing still blocks the way to Mount Colophon.
+stage 70 = Go to the Frozen Sentence, a glacier north-east of the monastery. The White Thing lives at its heart, and it blocks the only way to the mountain.
+stage 90 = The White Thing is dead and the way to Colophon is open. Go back to Lastlight. Your friends are at the camp-fire west of the south gate, for one last night before the mountain.
 [quest mq10]
 name = Colophon
 kind = main
 region = Mount Colophon
 level = 45
-stage 10 = Mount Colophon stands north of the White Road, where the map ends. Climb it.
-stage 20 = The first camp. The mountain is replaying every place you have been, in white. Keep climbing.
-stage 30 = The second camp, under the summit. Rest. Say what needs saying. The Last Page is above.
-stage 40 = The Last Page. Vael is waiting at the top of it, crowned, with the pen in his hand.
-stage 50 = Vael has put down the pen. The Crown has not come down. Face what is rising into it.
-stage 60 = The Crown fits only you. Go up to it and choose: let it stand, write it again, or let both sides be read.
+stage 10 = Climb Mount Colophon. It stands north of the White Road, where the map ends.
+stage 20 = You have reached the first camp. The mountain is showing you every place you have been, all in white. Keep climbing.
+stage 30 = You have reached the second camp, just under the summit. Rest, and talk to people. The Last Page is above.
+stage 40 = Climb to the Last Page. Vael is there. He is wearing the Crown and holding the pen.
+stage 50 = Vael is beaten, but the Crown is still in the air. Something is rising into it. Fight it.
+stage 60 = The Crown fits only you. Go up to it and choose: let the world stand, write it again, or let both sides be read.

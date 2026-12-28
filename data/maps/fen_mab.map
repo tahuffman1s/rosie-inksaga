@@ -19,13 +19,13 @@ F = npc mab_gardener
 G = npc mab_novice
 I = npc mab_ringer
 J = npc mab_tace
-K = sign "THE MOON-POOL. The Reader's lamp is looked at here, not in the sky. It is rude to stare at someone who is reading."
+K = sign "THE MOON-POOL. Look at the moon here in the water, not in the sky. She is reading, and it is rude to stare."
 M = chest seed_will if fullmoon
 N = chest draught 2
-O = sign "THE MOON ABBEY OF MORROW. Speak softly. Somebody is being read."
+O = sign "THE MOON ABBEY OF MORROW. Please speak softly. We are reading."
 R = rub mab_rub_wall
 S = npc mab_plop
-T = sign "Three graves. The Order shelves its dead; these three asked to be put where they could hear the frogs."
+T = sign "Three graves. The monks keep their dead as books on a shelf, but these three asked to be buried here, where they could hear the frogs."
 U = npc mab_cat
 V = trigger mab_pool_scene on *
 W = npc mab_moonreader if fullmoon and night
@@ -67,10 +67,10 @@ theme = abbey
 kind = interior
 A = warp mab_abbey B on +
 B = npc mab_ferrun
-C = sign "A grey feather stands in the inkwell on the Abbot's desk, the way a pen does that is used every day. The ink on its tip is wet. Nobody has hidden it. Nobody has so much as put it in a drawer."
+C = sign "A grey feather pen stands in the inkwell on the Abbot's desk. The ink on its tip is wet. Somebody uses it every day. Nobody has tried to hide it."
 D = npc mab_reader
 E = npc mab_listener
-F = sign "The lectern holds a life, open at the last page. A monk reads it aloud to the empty benches, once, at walking pace. Then it is shelved, and the next is fetched."
+F = sign "The lectern holds the book of someone's life, open at the last page. A monk reads it aloud once to the empty benches. Then it is shelved, and the next is fetched."
 G = npc mab_emeric
 H = chest phoenix_quill
 grid:
@@ -124,8 +124,8 @@ A = warp mab_abbey D on +
 B = npc mab_vesper
 C = npc mab_inkle
 D = npc mab_orrin
-E = sign "THE LISTS OF THE DEAD, Gloamfen and the southern roads. Every name is one line. Here and there a line is blank: not scraped, not blotted. A line's worth of clean paper with a name's worth of nothing on it."
-F = sign "Shelf mark: LIVES READ, years 1100 to 1199. The years since 1190 take up less room than they should."
+E = sign "THE LISTS OF THE DEAD, Gloamfen and the southern roads. Every name is one line. Here and there a line is blank. Nothing has been rubbed out. There is just clean paper."
+F = sign "Shelf mark: LIVES READ, years 1100 to 1199. There are far fewer books after 1190."
 G = rub mab_rub_lists
 grid:
 #################
@@ -150,7 +150,7 @@ theme = abbey
 kind = interior
 A = warp mab_abbey E on +
 B = npc mab_tallow
-C = sign "Candles, racked by length: one for each Reading. The short ones are for children. There are a great many short ones this year, and nobody was read by their light."
+C = sign "Candles, sorted by length, one for each Reading. The short ones are for children. There are a great many short ones left this year."
 D = chest burn_balm 2
 grid:
 #################

@@ -9,7 +9,7 @@ encounters = -
 level = 21
 enter = isl_rest_enter
 A = mark
-B = sign "THE LONG DROP. Beds, rum, and a short walk to both. NO DUELLING INDOORS (the furniture has feelings)."
+B = sign "THE LONG DROP. Beds and rum. NO DUELLING INDOORS."
 C = npc isl_dockmaster
 D = npc isl_angler
 E = npc isl_bounty_board
@@ -242,7 +242,7 @@ Q = npc isl_merrow_guard
 R = rub isl_rub_pool
 S = npc isl_castaway
 T = npc isl_merrow_coralsmith
-U = sign "A pillar worn smooth at the height of a hand. No writing. The Merrow touch it as they pass and hum one note, and the note is its name."
+U = sign "A stone pillar, worn smooth at the height of a hand. There is no writing on it. The Merrow touch it as they pass and hum one note. That note is its name."
 X = chest seed_ink 1
 Z = warp isl_undersong_1 < on d
 grid:

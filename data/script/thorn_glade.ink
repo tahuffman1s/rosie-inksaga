@@ -4,7 +4,7 @@
 name = Jar: "Mine"
 kind = key
 price = 0
-desc = A small jar, warm from being carried next to someone for years. The label is worn nearly smooth: "Mine. Do not open. Do not open. Do not"
+desc = A small jar. Someone has carried it next to them for years. The worn label says: "Mine. Do not open. Do not open. Do not"
 
 [item thw_shawl_pin]
 name = Midwife's Pin
@@ -13,14 +13,14 @@ res = 6
 hp = 30
 resist = dusk
 price = 0
-desc = A plain brass shawl-pin, found in the earth by a new stone in the Weeping Glade. Resistance +6, HP +30, and it turns dusk magic.
+desc = A plain brass shawl-pin, found by a new stone in the Weeping Glade. Resistance +6, HP +30, and it turns dusk magic.
 
 [quest thw_hers]
 name = Mine. Do Not Open.
 kind = side
 region = The Thornwald
 level = 16
-stage 10 = When Mother Lacuna fled, one small jar rolled out of her shawl: her own. Elder Yew, who keeps the stones in the Weeping Glade, has laid to rest a great many griefs. Ask him what is to be done with this one.
+stage 10 = When Mother Lacuna fled, she dropped a small jar from her shawl. It holds her own memory. Elder Yew keeps the stones in the Weeping Glade. Ask him what to do with it.
 
 # ----------------------------------------------------------------------
 # The keeper and the mourner
@@ -32,24 +32,24 @@ sprite = char.elder_m
 face = face.folk.elder_m.0
 script:
   if q.thw_hers == 10
-    * Elder Yew takes the little jar and holds it up to the light, turning it, as a man might candle an egg.
-    thw_yew: Hers. Yes. I thought she must have one. Nobody takes up that trade who has not first tried it on herself.
+    * Elder Yew takes the little jar and holds it up to the light.
+    thw_yew: This is hers. Yes. I thought she must have one. I think she took her own sorrow away first.
     if thw_larder_rub_done
-      thw_yew: Hannah Lace, you say it was. Midwife, of Thorne by the Pale. Sixty-one children. I have never heard of Thorne. That tells me what became of it.
+      thw_yew: You say her name was Hannah Lace, a midwife from Thorne by the Pale. She delivered sixty-one children. I have never heard of Thorne. It must have been erased.
     else
-      thw_yew: I do not know what name she had before "Mother". There will have been one. There was a person there once, before there was a hole.
-    thw_yew: You may do one of two things with a grief nobody will claim. You may bury it, here, under a stone, and I will say over it whatever name we have, each evening, with the others. That is what the Glade is for. It will lie quiet.
-    thw_yew: Or you may open it, and let it go where it belongs. But she is far away, and has spent years growing round the place where this was. It will not find her. It will find whoever is nearest that it knows.
-    * He does not look across the grass to where a small girl in an apron is lining up empty jars by size. He is very careful not to.
+      thw_yew: I do not know what her name was before she was called "Mother". She must have had one.
+    thw_yew: There are two things you can do with this. You can bury it here, under a stone. Then I will say her name each evening with the others, and it will rest.
+    thw_yew: Or you can open it and let the memory go free. But she is far away, and it will not find her. It will go to the nearest person it knows.
+    * A small girl in an apron is lining up empty jars across the grass. Yew looks worried, and does not look at her.
     choice
-      "Bury it. Let her have one stone, and one person to say her name."
-        * Yew digs the place himself, with a trowel worn bright, between two stones so old that their names are only dents. He sets the jar in the earth with the stopper upward, "in case", and firms the turf with his palm.
+      "Bury it. Give her a stone, and say her name."
+        * Yew digs a hole between two very old stones. He sets the jar in it with the stopper upward and presses the grass down with his hand.
         if thw_larder_rub_done
-          thw_yew: Hannah Lace. Midwife. Sixty-one. She caught every one. There. It is said. I shall say it tomorrow.
+          thw_yew: Hannah Lace, midwife. She delivered sixty-one children. There, it is said. I shall say it again tomorrow.
         else
-          thw_yew: A woman who could not carry it. There. It is said. It is not much of a name, but I have said worse over better.
-        * When he stands, there is something in the turned earth that was not in the jar: a plain brass pin, such as fastens a shawl.
-        thw_yew: That is the Glade's doing, not mine. It gives back, sometimes. Take it. I think it is thanks, from whoever she was.
+          thw_yew: A woman who could not bear her sorrow. There, it is said. I wish I knew her name.
+        * When he stands up, there is something in the earth that was not in the jar. It is a plain brass shawl-pin.
+        thw_yew: I did not put that there. The Glade gives something back, sometimes. Take it. I think she is thanking you.
         take thw_jar_hers
         add thw_jars_returned 1
         set thw_hers_buried
@@ -57,14 +57,14 @@ script:
         xp 700
         quest thw_hers 100
       "Open it. The child should know where she came from."
-        * Yew nods slowly, and hands you back the jar, and goes and stands behind the girl with one hand ready, as you would behind someone on a ladder.
-        * You draw the stopper. The light does not rise. It goes low across the grass like ground-mist, straight to the child in the apron, and is gone into her.
-        * Dilly puts down the jar she was holding. She puts it down very carefully.
-        thw_dilly: It was white. Everything went white, from the top of the street, house and house and house. And Mother Hannah had me in her apron and she was running. She kept saying the names. All of them, in order, the way she caught us. She got to sixty and she had no breath, and I said the last one for her. I said "Dilly". I was two.
-        thw_dilly: She used to cry at night. Then a gentleman came and she stopped. And whenever *I* cried she would say "come to Mother" and then I wasn't crying and I didn't know why I'd started.
+        * Yew nods slowly and hands the jar back to you. He goes and stands behind the girl, ready to catch her.
+        * You pull out the stopper. The light runs low across the grass, straight to the child in the apron. It goes into her.
+        * Dilly puts down the jar she was holding, very carefully.
+        thw_dilly: It was white. Everything went white, one house after another. Mother Hannah was running, and she had me in her apron. She said all our names, in order. She got to sixty and had no breath left. So I said the last one. I said "Dilly". I was two.
+        thw_dilly: She used to cry at night. Then a gentleman came, and she stopped. And whenever I cried she said "come to Mother". Then I wasn't crying, and I didn't know why I'd started.
         thw_dilly: I'm going to cry now. I think it's going to be a lot. Is that all right?
-        thw_yew: It is the best place in the world for it, child. That is what it was built for. Come and sit by the stones. I shall teach you how it is done; there is an art to it.
-        * Elder Yew looks back at you over the girl's head. It is not quite thanks. It is the look of a man who has been handed a heavy thing and finds that he wanted it.
+        thw_yew: Yes, child. That is what this place is for. Come and sit by the stones with me.
+        * Elder Yew looks back at you over the girl's head and nods. He will look after her.
         take thw_jar_hers
         add thw_jars_returned 1
         set thw_hers_opened
@@ -73,48 +73,48 @@ script:
         xp 900
         quest thw_hers 100
       "I'll keep it a while yet."
-        thw_yew: Do. But not long. A grief in a pocket is a poor traveller; it gets into everything.
+        thw_yew: Very well. But do not wait too long. It is not good to carry a sorrow like that around.
     end
   if q.thw_hers == 100
     if thw_hers_opened
-      thw_yew: Dilly has sixty-one stones to set. I told her that one stone would serve for a village. She said, "They weren't a village. They were Tam and Orla and Pip and." So: sixty-one. I am cutting them small.
+      thw_yew: Dilly wants sixty-one stones. I told her one would do for the whole village. She said no, they were Tam and Orla and Pip and all the others. So I am cutting sixty-one small ones.
     else
-      thw_yew: Hannah's stone has moss on it already. The Glade is quick with the ones that came late.
+      thw_yew: There is moss on Hannah's stone already. That is a good sign here.
     end
   if jars_smashed
-    thw_yew: Listen to it. A whole glade of people who have remembered what they came here to forget. It is the worst sound I know. I have missed it more than I can say.
-    thw_yew: I have work, now. A year of mourning, all come due in a week. I shall need more stones.
+    thw_yew: Listen. They have all remembered what they came here to forget. It is a terrible sound, but it is right. This is what the Glade is for.
+    thw_yew: I have a lot of work now. I shall need more stones.
   elif jars_kept
-    thw_yew: She is gone and they are still smiling. So. You left the jars. I will not say that you were wrong. I have kept these stones for five hundred years, and I have wished, at one grave or another, that I could put it down.
-    thw_yew: But I shall tell you what I see from here. They sit by a mourning pool, and do not know why they came, and cannot leave, because the reason for leaving is in a jar too. That is not peace. That is a waiting-room.
+    thw_yew: She is gone, and they are still smiling. So you left the jars. I will not say you were wrong. I have kept these stones for five hundred years, and sometimes I have wished I could forget too.
+    thw_yew: But look at them. They sit by the pool and do not know why they came, so they do not know when to leave. I do not think that is peace.
   else
-    thw_yew: I am the keeper of the stones. Nine hundred and four names. I say them over, each evening, beginning at the gate. It takes until the moon is up.
-    thw_yew: The healer has offered three times to take them from me. "All that sorrow, duck, at your age." I said that I would sooner give her my hands. She laughed, and patted my arm, and I counted my names afterward, twice.
+    thw_yew: I keep the stones here. There are nine hundred and four names. I say them all every evening, starting at the gate. It takes until the moon is up.
+    thw_yew: The healer has offered three times to take them away from me. "All that sorrow, duck, at your age." I said no. She laughed and patted my arm. Afterward I counted my names twice, to be sure.
     if party elowen
-      elowen: Elder. My grandmother's stone. Is it said still?
-      thw_yew: Ashbough the elder, eleventh from the gate, "who never once agreed with anyone". Every evening. I do the voice.
+      elowen: Elder, my grandmother's stone is here. Do you still say her name?
+      thw_yew: Ashbough the elder, eleventh from the gate, "who never once agreed with anyone". Every evening. I do her voice, too.
 
 [npc thw_mourner]
 name = A Mourner
 sprite = char.sylvar_m
 face = face.folk.sylvar_m.2
 script:
-  * A Sylvar man kneels at the edge of a patch of white ground between two stones. He has flowers in his hand and nowhere to put them.
-  thw_mourner: There was a stone here. I am certain. I have come to it every year at leaf-fall for a century; my knees know the way. And I have the grief. Here. Whole.
-  thw_mourner: I have not the name. I do not know who I am grieving. I do not know if it was wife, or brother, or child. Only the size of it.
+  * A Sylvar man kneels between two stones, beside a patch of white ground. He is holding flowers.
+  thw_mourner: There was a stone here, I am sure of it. I have come here every autumn for a hundred years. And I still feel the grief.
+  thw_mourner: But I have lost the name. I do not know if it was my wife, or my brother, or my child.
   choice
-    "Then say that. The sign says: if you've forgotten the name, say that."
-      thw_mourner: "I have forgotten your name. I have not forgotten you." ... Yes. That can be said. That is true, and so it can be said here.
-    "The healer would take that off you in a moment."
-      thw_mourner: I know. I have stood at her door. But it is all I have left of them, whoever they were. If I give her the grief there is nothing to show that they lived at all.
+    "Then say that. The sign says you can."
+      thw_mourner: "I have forgotten your name. I have not forgotten you." ... Yes. I can say that, because it is true.
+    "The healer could take that sadness away."
+      thw_mourner: I know. I have stood at her door. But it is all I have left of them. If I give it to her, there will be nothing left to show they ever lived.
     "I'm sorry."
-      thw_mourner: Thank you. It helps, strangely, to have it witnessed by someone who can remember having seen me here.
+      thw_mourner: Thank you. It helps that someone saw me here and will remember it.
 
 [script thw_well_rub]
 script:
-  * You rub the old stone of the well-head. Letters rise, cut by many hands over many years, one line under another like the script on an arm:
+  * You rub the old stone of the well. Letters show up, carved by many people over many years:
   * "DRINK AND SAY THE NAME." "I DRANK AND SAID IT." "I DRANK AND COULD NOT; MY SISTER SAID IT FOR ME." "SAID." "SAID." "SAID, AND WILL COME AGAIN."
-  * And at the bottom, fresh, in a round kindly hand: "Or come inside for a nice cup of tea and never mind."
+  * At the bottom is a new line, in round, friendly writing: "Or come inside for a nice cup of tea and never mind."
   if !thw_well_done
     set thw_well_done
     give well_water 3
@@ -130,16 +130,16 @@ sprite = char.child_f
 face = face.folk.child_f.1
 script:
   if thw_hers_opened
-    thw_dilly: Tam. Orla. Pip. Little Wat. Big Wat. Sedge-Anne. I'm up to thirty-four. Elder Yew says I needn't do them all in a day. I said Mother Hannah did them all in one run with me under her arm, so.
+    thw_dilly: Tam. Orla. Pip. Little Wat. Big Wat. Sedge-Anne. I'm up to thirty-four. Elder Yew says I needn't do them all in one day. But Mother Hannah did.
   elif q.mq02 >= 70 and jars_smashed
-    thw_dilly: Everybody's crying. I'm not. I haven't got one to cry about. I looked on all the shelves, before they broke, and there wasn't one that said Dilly. Mother kept mine somewhere else, I think. In her shawl.
-    thw_dilly: Elder Yew says I can stop with him. He says the stones need dusting. They don't. He's being kind in a sideways way.
+    thw_dilly: Everybody's crying, but I'm not. I looked on all the shelves before they broke, and there wasn't a jar that said Dilly. I think Mother kept mine somewhere else. In her shawl.
+    thw_dilly: Elder Yew says I can stay with him. He says the stones need dusting. They don't. He's just being kind.
   elif q.mq02 >= 70
-    thw_dilly: Mother's gone out and she didn't say when she'd be back. I've done the jars by size and then by colour. I'm going to do them by how sad they hum next.
-    thw_dilly: Elder Yew brought me soup. He says I can stop with him till she comes. He doesn't think she's coming. He says it with his eyebrows.
+    thw_dilly: Mother's gone out, and she didn't say when she'd be back. I've sorted the jars by size and then by colour. Next I'll sort them by how sad they hum.
+    thw_dilly: Elder Yew brought me soup. He says I can stay with him till she comes. I don't think he thinks she's coming.
   else
-    thw_dilly: Hallo! I'm Dilly. I do the jars. Empty ones go here, in the sun, so they're warm for when Mother needs one. Full ones go down the cellar and I'm not to shake them.
-    thw_dilly: I've been with Mother always. Before that I don't know. If I ever get a sad feeling she says "come to Mother" and then it's gone. I must have had ever so many. I never remember a single one!
+    thw_dilly: Hallo! I'm Dilly. I do the jars. Empty ones go here in the sun, so they're warm when Mother needs one. Full ones go down in the cellar, and I mustn't shake them.
+    thw_dilly: I've always been with Mother. I don't know about before that. If I get a sad feeling she says "come to Mother", and then it's gone. I can't remember a single one!
     if party corwin
       corwin: ... How old are you, girl?
       thw_dilly: I don't know! Isn't that funny?
@@ -151,11 +151,11 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.1
 script:
   if jars_smashed
-    thw_patient_dara: Her name was Elian. She lived four days. That was two hundred years ago, and I gave it to the healer in the spring, because I was tired, only because I was tired.
-    thw_patient_dara: Four days. It is the smallest thing on my whole arm, and the only line I ever read twice. I am going to sit here until I have said her name four hundred times. I am at ninety. Do not wait.
+    thw_patient_dara: Her name was Elian. She was my daughter, and she lived four days. That was two hundred years ago. In the spring I gave her to the healer, because I was tired.
+    thw_patient_dara: I am going to sit here until I have said her name four hundred times. I have said it ninety times so far. You need not wait.
   else
-    thw_patient_dara: Isn't it restful? I came for something. A small thing, I believe; a few days out of a long life. The healer said, "Such a little one. Shall we?" And I said yes, and now I sit, and the phlox is out.
-    thw_patient_dara: Sometimes my arms feel as if they ought to be holding something. I expect that it is the weather.
+    thw_patient_dara: Isn't it restful here? I came because something hurt. A small thing, I believe. The healer said, "Such a little one. Shall we?" I said yes, and now I sit by the flowers.
+    thw_patient_dara: Sometimes I feel that my arms should be holding something. I do not know why.
 
 [npc thw_patient_ivo]
 name = Ivo
@@ -163,18 +163,18 @@ sprite = char.guard
 face = face.folk.guard.0
 script:
   if jars_smashed
-    thw_patient_ivo: Greywatch. I was on the north wall when the grey came over it. I watched my sergeant forget how to hold a spear, and then forget what a spear was, and then I ran. I ran until there were trees.
-    thw_patient_ivo: I've got it all back. Every yard of that wall. And I'll tell you something: I'm glad. A man ought to know what he ran from. Else how does he know when to stop?
+    thw_patient_ivo: I was at Greywatch, on the north wall, when the Blank came over it. My sergeant forgot how to hold his spear. Then he forgot what a spear was. And I ran. I ran until there were trees.
+    thw_patient_ivo: I remember all of it now. And I'm glad. I need to know what I ran from.
     if party corwin
-      corwin: Soldier. Ser Corwin Hale. I was at Greywatch a month gone. There's nothing on that wall now that you could have saved. I looked.
+      corwin: Soldier. I'm Ser Corwin Hale. I was at Greywatch a month ago. There was nothing you could have done. I looked.
       thw_patient_ivo: ... Commander Hale? They said you'd quit. They said you were drunk in Brindleford.
-      corwin: I was. I've had worse. I've had worse this week. When you can walk, the Princess needs men who know what the grey looks like. Tell her I sent you. Tell her I said you ran the right way.
+      corwin: I was. When you can walk again, go to the Princess. She needs men who have seen the Blank. Tell her I sent you. Tell her I said you were right to run.
   elif jars_kept
-    thw_patient_ivo: Morning! Or evening. I was a soldier, I think; I've the boots for it. Don't know whose. Don't know where. Lovely pool, this.
+    thw_patient_ivo: Morning! Or evening. I think I was a soldier. I've got the boots for it. I don't know where. Lovely pool, this.
     if party corwin
-      corwin: That's a Greywatch tabard under the blanket. He was on the wall. ... Leave him. It's what we decided. Aumra help me, I half envy him, and that's exactly why I don't trust it.
+      corwin: That's a Greywatch tabard under the blanket. He was on the wall. ... Leave him. We decided that. Aumra help me, I almost envy him.
   else
-    thw_patient_ivo: Morning! I've the boots of a soldier and the hands of a soldier and not the least notion what I did with either. The lady says that's the best kind of soldier to be.
+    thw_patient_ivo: Morning! I've got a soldier's boots, but I don't remember being one. The lady says that's the best kind of soldier to be.
 
 [npc thw_patient_hesk]
 name = Hesk
@@ -182,13 +182,13 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.0
 script:
   if jars_smashed
-    thw_patient_hesk: I was of the first patrol the captain sent to bring these people home. I sat down to ask the healer one question, and she gave me tea. I have been on this bench two months. *Two months*, with my bow under the bench.
-    thw_patient_hesk: I am going back to the Post. I shall make my report. It will be short and I shall not enjoy it.
+    thw_patient_hesk: I was in the first patrol the captain sent to bring these people home. I stopped to ask the healer a question, and she gave me tea. I have been sitting on this bench for two months. Two MONTHS!
+    thw_patient_hesk: I am going back to the Post to make my report. I am ashamed of it.
   else
-    thw_patient_hesk: I came here on some errand. I had a bow, I think; one feels the want of it in the shoulder. The healer says that errands are a great cause of unhappiness. She may be right. I have not had one in weeks and I have never felt so well.
+    thw_patient_hesk: I came here to do something. I think I had a bow. The healer says having things to do makes people unhappy. She may be right. I have never felt so well.
     if party elowen
       elowen: Hesk. First patrol. You came to bring them home.
-      thw_patient_hesk: Did I? How officious of me. They seem quite comfortable.
+      thw_patient_hesk: Did I? They seem quite comfortable here.
 
 [npc thw_patient_lune]
 name = Mistress Lune
@@ -197,21 +197,21 @@ face = face.folk.villager_f.1
 script:
   if jars_smashed
     thw_patient_lune: You're the one that broke the jars.
-    thw_patient_lune: I walked here from Brindleford in the winter with two cracked ribs. Twenty years married. She took him out of my head, all twenty, and I had ten weeks by this pool of not flinching when a door went. Ten weeks. And you've put him back.
+    thw_patient_lune: I walked here from Brindleford in the winter with two cracked ribs. My husband did that. We were married twenty years. She took him out of my head, and for ten weeks I wasn't afraid when a door opened. Now you've put him back.
     choice
       "I'm sorry. I didn't know what was in yours."
-        thw_patient_lune: No. You didn't. You thought it was all dead children and lost battles; the noble griefs. Some of us just wanted a bad man gone.
-        thw_patient_lune: ... I'll not go back to him. I know that much now, and I didn't before she took it; I had to have him out to see the shape of the hole. So there. That's something. But don't expect thanks.
-      "He's still out there, and now you know to keep clear of him. Blank, you'd have walked home."
-        thw_patient_lune: I'd thought of that. I'd thought of that every one of those ten weeks, somewhere down under the smiling. Wondering why my feet didn't want to go south.
-        thw_patient_lune: All right. You may be right. I still liked it better not knowing. Both of those can be so.
+        thw_patient_lune: No, you didn't. You thought it was all dead children and lost battles. Some of us just wanted to forget a bad man.
+        thw_patient_lune: ... I won't go back to him. I know that now, and I didn't before. So that's something. But don't expect me to thank you.
+      "Now you know to keep away from him. You might have walked home."
+        thw_patient_lune: I'd thought of that. Even here, I kept wondering why I didn't want to go south.
+        thw_patient_lune: All right. You may be right. But I was still happier not knowing.
       "Everyone got theirs back. I couldn't pick and choose."
-        thw_patient_lune: She could. That was the whole of her wickedness, and the whole of her use.
+        thw_patient_lune: She could. She chose what to take from each of us. That was wrong of her, but it helped me.
   elif jars_kept
-    thw_patient_lune: I don't know you, do I? No. I don't know anyone. It's lovely. I came from the south, I think, and I shan't go back; something in my feet says not to. I'm going to ask the old stone-keeper if he wants a housekeeper.
-    thw_patient_lune: I've a notion that I used to flinch at doors. Fancy.
+    thw_patient_lune: I don't know you, do I? No, I don't know anyone. It's lovely. I think I came from the south, but I don't want to go back. I'm going to ask the old man with the stones if he needs a housekeeper.
+    thw_patient_lune: I think I used to be afraid of doors. Isn't that strange?
   else
-    thw_patient_lune: Good day! Don't mind me. I'm only sitting. I've not sat still in twenty years, the healer says, and I'm to practise.
+    thw_patient_lune: Good day! Don't mind me, I'm only sitting. The healer says I haven't sat still in twenty years, and I need the practice.
 
 # ----------------------------------------------------------------------
 # The thorn-nook
@@ -222,22 +222,22 @@ name = The Thorn-Nook
 sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.2
 script:
-  * The briars here have grown into a bower, roofed and walled. Inside, in the green dark, three shapes hang upright in the thorns like sleepers in hammocks: Thornwardens, their brooches dull, their faces peaceful, roots grown in at wrist and ankle.
-  * Something moves behind them. It is crowned with thorns, and it has been keeping them, as a spider keeps flies, or as a gardener keeps cuttings.
+  * The briars here have grown into a small room with walls and a roof. Three Thornwardens hang in the thorns, asleep. Roots have grown round their wrists and ankles.
+  * Something moves behind them. It wears a crown of thorns. It has been keeping them here.
   if party elowen
-    elowen: The autumn watch. Bren, Oriel and Hask. They are breathing. She has not fed on them. She has *planted* them.
-    elowen: Briar Mother! Those are not yours to grow. Give them up.
-    * The crowned head turns. The whole bower turns with it.
+    elowen: That is the autumn patrol: Bren, Oriel and Hask. They are breathing. She has not eaten them. She has PLANTED them.
+    elowen: Briar Mother! They do not belong to you. Let them go.
+    * The Briar Mother turns her head toward you. All the briars move with her.
   choice
-    "Cut them out of there."
+    "Cut them free."
       battle briar_mother thornling thornling noflee
-      * The Briar Mother comes apart in a rattle of dry cane. All through the bower the thorns loosen, sighing, and the three wardens slide down into the leaf-mould, asleep, as people are asleep who will shortly be very hungry.
+      * The Briar Mother falls apart into dry sticks. The thorns let go, and the three wardens slide down onto the leaves. They are still asleep, but they are safe.
       if party elowen
-        elowen: Briar-sleep. They will wake in a day, or a season. They will be told that Tamsel ran, and then they will be told that it was Tamsel who sent for them. I should like to hear what Oriel says. She has a tongue like a flaying knife.
-      * You unpin their three brooches, to show the captain, and fasten the wardens' cloaks about them.
+        elowen: It is briar-sleep. They will wake in a day, or perhaps a season. They will hear that Tamsel ran away, and also that it was Tamsel who sent for them. Oriel will be furious.
+      * You take their three brooches to show the captain, and wrap the wardens in their cloaks.
       give thw_patrol_tokens
       set thw_briar_done
       quest thw_patrol 30
       xp 700
     "Not yet. We're not ready for that."
-      * You back out of the nook. The briars close the way behind you, without hurry.
+      * You back out. The briars slowly close behind you.

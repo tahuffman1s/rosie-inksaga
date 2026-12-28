@@ -15,7 +15,7 @@ T = npc vrs_tobin
 L = trigger vrs_lamp_one on :
 N = npc vrs_grey_soldier
 C = chest ink_flask 2
-1 = sign "LAMPTOWN, east. Follow the lamps. If a lamp is out, tell Osric. If Osric is out, light it yourself."
+1 = sign "LAMPTOWN, east. Follow the lamps. If a lamp is out, tell Osric."
 R = rub vrs_rub_wellfoot
 grid:
 oooooooooooooooooooooooooooooooooo
@@ -66,7 +66,7 @@ U = npc vrs_children
 F = npc vrs_turnip_man
 B = npc vrs_bride
 C = chest seed_ink
-1 = sign "THE MOOT OAK. Formerly of Hollowmere. Do not carve it. It has been through enough."
+1 = sign "THE MOOT OAK, from Hollowmere. Please do not carve it any more."
 2 = sign "LAMPTOWN. Population 211 340 612. Will somebody PLEASE keep this sign up to date. O.V."
 Z = rub vrs_rub_lamptown
 K = npc vrs_piper
@@ -220,7 +220,7 @@ encounters = -
 B = warp vrs_lamptown R on +
 P = npc vrs_sabel
 N = npc vrs_roll_reader
-1 = sign "THE ROLL OF LAMPTOWN. If your name is not here, come in. If you do not know your name, come in anyway. We will lend you one."
+1 = sign "THE ROLL OF LAMPTOWN. If your name is not here, come in and we will write it down. If you do not know your name, come in anyway."
 grid:
 #################
 #kkkkk.kkkkk.kkk#
@@ -246,7 +246,7 @@ side = verso
 encounters = -
 B = warp vrs_lamptown T on +
 C = chest seed_life
-1 = sign "On the hearthstone: a bowl for a dog, full, and fresh. There is no dog on this side of the page. The bowl is filled every morning regardless."
+1 = sign "A bowl for a dog stands on the hearth. It is full and fresh, but there is no dog here. Tobin fills it every morning."
 grid:
 ####v############
 #.b..h...kk.....#
@@ -309,7 +309,7 @@ S = npc vrs_sedge
 G = npc vrs_glup
 W = npc vrs_wend
 C = chest seed_haste
-1 = sign "FORTY LILY-HOUSES AND A BELL. (Thirty-nine. Number Twelve is being a pond today.)"
+1 = sign "THE FORTY HOUSES, AND A BELL. (Thirty-nine. Number Twelve is a pond today.)"
 grid:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~--------------------------------~
@@ -361,10 +361,10 @@ Z = chest heavy_8
 B = chest seed_wit
 F = rub ast_rub_garden
 J = chest gold 500
-1 = sign "OFFICE OF THE CENSUS. The count of the year of the Scraping is in progress. We apologise for the delay."
-2 = sign "LANTERN ROW. Households are reminded that grief is not permitted within the walls. (This notice is under review.)"
+1 = sign "OFFICE OF THE CENSUS. We are still counting the year the city was erased. We are sorry for the delay."
+2 = sign "LANTERN ROW. Please remember that nobody is allowed to be sad inside the walls. (We are thinking about changing this rule.)"
 3 = sign "House Tolliver. Gone up."
-4 = sign "Here the river runs toward its spring. Do not be alarmed. It has always meant well."
+4 = sign "The river runs uphill here. Do not be alarmed."
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^:^^^^^^^^^^^^^^^^^^^^^^^^^
 ^*......,................A...........,*.......**..^
@@ -572,7 +572,7 @@ dark = 1
 A = mark on :
 S = npc vrs_seal on + if !vrs_seal_open
 B = warp vrs_margin_1 < on d
-1 = sign "Sealed by the hand of the last Princess-Scribe, with a word she did not send. Do not knock. He can hear you."
+1 = sign "Sealed by the last Princess-Scribe, with a secret word in a letter she never sent. Do not knock. He can hear you."
 C = chest panacea
 grid:
 ^^^^^^^^^^^^^^^^^

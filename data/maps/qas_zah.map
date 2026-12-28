@@ -39,11 +39,11 @@ X = npc zah_serrak_trader
 2 = npc zah_curio on _
 3 = npc zah_teaseller on _
 4 = npc zah_bookfence on _
-5 = sign "THE GREAT LIBRARY OF ZAHIRAT. Open to all who can read this. Silence is requested; fines are certain."
-6 = sign "THE FIRST CALLIGARCH. His maxim, cut beneath: FIRST THE LAMP. THEN THE EYE. THEN THE HAND. Light it, read it, and only then sign it."
+5 = sign "THE GREAT LIBRARY OF ZAHIRAT. Open to all who can read this. Please be quiet. Late books will be fined."
+6 = sign "THE FIRST CALLIGARCH. He taught us: FIRST THE LAMP. THEN THE EYE. THEN THE HAND. Light it, read it, and only then sign it."
 7 = rub zah_rub_wall
 8 = chest seed_wit
-9 = sign "THE NIGHT BAZAAR. Trading by licence of the Bureau of Seals. Haggling is permitted between the hours of dusk and dawn, and is practised at all others."
+9 = sign "THE NIGHT BAZAAR. Licensed by the Bureau of Seals. Haggling is allowed from dusk until dawn."
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^..................^rrrrrrrrrrr^.....^^^^^^^^^^^..^

@@ -22,75 +22,75 @@ script:
   if party saffi
     set qas_saffi_led
   else
-    * Saffi has been walking at the back with the baggage, saying she preferred it. She is not at the back now.
+    * Saffi has been staying back at the camp with the baggage. Now she comes up to join you.
     join saffi
 
 [script tmr_enter]
 script:
   if has_writ and q.mq04 == 0
     run qas_begin
-    * The green of Caldermark gave out two days ago. Since then the road has been a line somebody ruled across red sand, and the sky has had nothing in it at all.
-    * Then palms, and a pool the exact blue of a tiled bowl, and a man at a desk under an awning who looks up with the expression of one who has found a discrepancy.
+    * You left the green fields of Caldermark two days ago. Since then there has been only red sand and a straight road.
+    * Now you see palm trees and a blue pool. A man at a desk under an awning looks up at you and frowns.
     if party saffi
-      saffi: Tamar. Three things. One: do not drink from the pool, drink from the dippers, the pool is for looking at. Two: everything here is measured, including you. Three...
-      saffi: Three, I'm not from here. I'm from the city. If anyone asks. Nobody will ask.
+      saffi: This is Tamar. Three things. One: don't drink from the pool, use the dippers. Two: they count and measure everything here, even you. Three...
+      saffi: And I'm not from here. I'm from the city. If anyone asks. Nobody will ask.
       if party corwin
-        corwin: You've gone the colour of the sand, girl.
-        saffi: It's the light. The light does that. It is a well-documented property of the light.
+        corwin: You've gone pale, girl.
+        saffi: It's the light. Everyone looks pale in this light.
     if party elowen
-      elowen: So few trees, and each one counted. I have never seen a forest that could be audited.
+      elowen: There are so few trees here. And someone has put a number on every one.
     if party brakka
-      brakka: Sand. A whole country of rock that gave up. I'll not say a word against it. I'll think several.
+      brakka: Sand. It's just rock that gave up. I don't like it.
 
 [script zah_enter]
 script:
   if has_writ and q.mq04 == 0
     run qas_begin
   if q.mq04 == 10
-    * Zahirat comes up out of the heat all at once: a wall the colour of new paper, and above it blue domes, and above those the one great dome of the Library, tiled in a script too large to read from any single street.
-    * The gate is an arch of cut letters. Under it, a line of carts, a line of clerks counting the carts, and a captain counting the clerks.
+    * You reach Zahirat. Blue domes rise behind a high white wall. The biggest dome is the Great Library. It is covered in tiles with huge letters on them.
+    * Carts are waiting at the gate. Clerks count the carts, and a captain watches the clerks.
     run qas_saffi_forward
     if party saffi
-      * Saffi has pulled her hood up. It is noon. Nobody else in the city has a hood up.
+      * Saffi has pulled her hood up. It is noon and very hot. Nobody else is wearing a hood.
       choice
         "You've gone quiet."
-          saffi: I'm conserving. Scholars conserve. It's a discipline.
-        "Hood. In this heat."
-          saffi: I burn. I'm a northerner now. I have a northern complexion, academically speaking.
-        "Whatever it is, it'll keep."
-          saffi: (quiet) It kept two years. I don't suppose it has two more days in it.
+          saffi: I'm saving my breath. It's hot.
+        "A hood? In this heat?"
+          saffi: I burn easily. I've lived in the north too long.
+        "Whatever it is, it can wait."
+          saffi: (quiet) It's waited two years. I don't think it can wait much longer.
       if party corwin
-        corwin: I've walked into towns with men who owed money in them. They held their shoulders just like that.
-        saffi: I do not owe anyone money.
-        corwin: No. Something dearer, by the look.
+        corwin: I've known men who owed money in a town. They walked in just like that.
+        saffi: I don't owe anyone money.
+        corwin: No. I think it's something worse.
     else
-      "Saffi": I'm coming in with you. No, don't rearrange anything. I'll walk behind. With my hood up. It's a scholarly affectation.
-    zah_captain: Halt for the count. Purpose of visit, in one word. The form has a small box.
+      "Saffi": I'm coming in with you. I'll walk at the back, with my hood up. Don't ask why.
+    zah_captain: Halt! We count everyone who comes in. Why are you here? One word, please. The box on the form is small.
     choice
       "The Calligarch."
-        zah_captain: That is two words, and one of them is above my box.
+        zah_captain: That is two words. And she is far above my rank.
       "Plumes."
-        zah_captain: Feathers. Trade goods, then. Poultry, miscellaneous.
+        zah_captain: Feathers. I'll put you down as poultry traders.
       "Reading."
-        zah_captain: (he nearly smiles) Then you've come to the only place.
-    zah_captain: A Writ of the Crown of Caldermark. Countersigned... sealed... dated. Hm. Regrettably, it's in order.
-    zah_captain: The palace is at the top of the city, north of the Library. Follow the avenue east to the fountain and go up. You'll want to see the Library first; everyone does. See it soon.
+        zah_captain: (he nearly smiles) Then you've come to the right place.
+    zah_captain: A Writ of the Crown of Caldermark. Signed, sealed and dated. Hm. It's all in order.
+    zah_captain: The palace is at the top of the city, north of the Library. Follow the avenue east to the fountain, then go up. Most people want to see the Library first. See it soon.
     choice
       "Why soon?"
-        zah_captain: Because there's less of it each week. Books going white on the shelf, a floor at a time. The court physician calls it a sickness. He's had a decree of the Calligarch for the cure.
-        zah_captain: The cure is fire. I've a nephew copies in the east room. I don't say anything. I count carts.
+        zah_captain: Because there is less of it every week. The books are going white, one floor after another. The court physician says it's a sickness. The Calligarch has signed an order for the cure.
+        zah_captain: The cure is to burn them. My nephew is a copyist in the east room. But nobody asks me. I just count carts.
       "We'll find our way."
         zah_captain: Everyone does. The streets are numbered.
     quest mq04 20
   elif q.mq04 == 70 and !zah_smoke_seen
     set zah_smoke_seen
-    * You smell it a mile out: not woodsmoke. Paper. A whole sky of it, grey leaves turning over and over above the white wall, and falling on the road like a first snow.
-    * The gate stands open and uncounted. The clerks have left their desks. On every flake of ash that lands on your sleeve there is, for a moment, a word.
+    * You smell smoke a mile from the city. It is burning paper. Grey ash is blowing over the white wall and falling on the road like snow.
+    * The gate is open and the clerks have left their desks. A flake of ash lands on your sleeve. For a moment you can read a word on it.
     if party saffi
-      saffi: That's the Library. That's... no. No, she stayed it. I saw her sign the stay. You can't burn on a stayed order, it isn't LAWFUL...
+      saffi: That's the Library. No, she stopped the order. I saw her sign the paper! They can't burn it now, it isn't LAWFUL...
     if party corwin
-      corwin: Lawful's for afterwards. Run now.
-    * The Great Library: east along the avenue, north of the fountain.
+      corwin: Worry about the law later. Run!
+    * The Great Library is east along the avenue, north of the fountain.
 
 # ================================================================ the palace
 
@@ -100,16 +100,16 @@ sprite = char.qasrethi_guard
 face = face.folk.qasrethi_guard.2
 script:
   if !has_writ
-    zah_palace_guard: The Calligarch receives petitions on the ninth day of the month, in writing, through the Bureau of Seals. This is not the ninth day, you are not in writing, and I am not the Bureau.
-    zah_palace_guard: Come back with something that has a seal on it.
+    zah_palace_guard: The Calligarch only sees visitors on the ninth day of the month. You must ask in writing at the Bureau of Seals.
+    zah_palace_guard: Come back when you have a letter with a seal on it.
   elif q.mq04 <= 20
-    zah_palace_guard: A Writ of Caldermark. (She reads all of it. Then the back.) Pass. Speak when the Chamberlain has finished speaking. He will tell you when that is. It will be a while.
+    zah_palace_guard: A Writ of Caldermark. (She reads all of it, front and back.) You may go in. Wait for the Chamberlain to finish before you speak. He takes a while.
   elif q.mq04 == 70 or q.mq04 == 75
-    zah_palace_guard: She's gone down to the Library. On foot. I have never seen her on foot. Go!
+    zah_palace_guard: She's gone down to the Library, on foot. I have never seen her go anywhere on foot. Hurry!
   elif q.mq04 >= 80
-    zah_palace_guard: The lady Safiya's company. Pass, and Aumra keep the lamp for you.
+    zah_palace_guard: You are Lady Safiya's friends. Go in, and Aumra keep you.
   else
-    zah_palace_guard: Pass. Wipe your feet. Those carpets have been walked on by eleven Calligarchs and nobody else.
+    zah_palace_guard: You may go in. Wipe your feet. Those carpets are very old.
 
 [npc zah_hashim]
 name = Hashim, Chamberlain of Protocol
@@ -117,16 +117,16 @@ sprite = char.noble_m
 face = face.folk.noble_m.2
 script:
   if q.mq04 <= 20
-    zah_hashim: You will approach to the edge of the blue carpet and no further. You will be announced. You will not be announced correctly, because your papers do not give your degrees, and that is your own affair.
+    zah_hashim: Walk to the edge of the blue carpet and no further. I will announce you. Your papers do not give your titles, so I will have to do it without them.
   elif q.mq04 < 50 and saffi_revealed
-    zah_hashim: The lady Safiya. In the hall. In boots. I taught that child to curtsey. It took a year. It appears to have taken her two to forget.
-    zah_hashim: I am not displeased to see her. You will not repeat that I said so. There is no form for it.
+    zah_hashim: Lady Safiya, in the hall, in boots! It took me a year to teach that child to curtsey. Now she has forgotten it all.
+    zah_hashim: I am glad to see her. Please don't tell anyone I said so.
   elif q.mq04 >= 80 and library_saved
-    zah_hashim: I carried a bucket. Let it be recorded, since nobody else will record it. Forty years of protocol, and the most useful thing I ever passed to another person was a bucket.
+    zah_hashim: I carried buckets at the fire. I have worked in this palace for forty years, and that was the most useful thing I ever did.
   elif q.mq04 >= 80 and library_burned
-    zah_hashim: There is a protocol for mourning a Calligarch. There is one for a famine, and one for an eclipse. I have looked. There is none for this. I shall have to write it.
+    zah_hashim: I know the right ceremony for a funeral, and for a famine. There isn't one for this. I will have to write it.
   else
-    zah_hashim: Her Unblotted Eminence is at leisure to be approached. Approach.
+    zah_hashim: Her Unblotted Eminence will see you now. You may go up to her.
 
 [npc zah_throne_guard]
 name = Inkguard
@@ -134,11 +134,11 @@ sprite = char.qasrethi_guard
 face = face.folk.qasrethi_guard.3
 script:
   if q.mq04 < 40
-    zah_throne_guard: (very quietly, not moving his lips) The physician's hands. Watch them. He washes them when no one has touched him.
+    zah_throne_guard: (whispering) Watch the physician's hands. He washes them all the time, even when nobody has touched him.
   elif library_burned
-    zah_throne_guard: My post was the hall. I kept my post. I could see the smoke from it.
+    zah_throne_guard: My post is this hall, so I stayed here. I could see the smoke through the windows.
   else
-    zah_throne_guard: The hall is easier to guard, lately. One fewer soft voice in it.
+    zah_throne_guard: It's a better place to work now that the physician is gone.
 
 [npc zah_courtier]
 name = Lady Tahmineh
@@ -146,13 +146,13 @@ sprite = char.noble_f
 face = face.folk.noble_f.2
 script:
   if !saffi_revealed
-    zah_courtier: Two years since the Calligarch's niece "went to study in the provinces". Which provinces? No one says. At court, what no one says is said very loudly.
+    zah_courtier: The Calligarch's niece left two years ago "to study in the provinces". Nobody will say which provinces. I think she ran away.
   elif q.mq04 < 80
-    zah_courtier: She cut her hair! With a knife, by the look. I thought the Chamberlain would need salts. I thought I would. I have never been so entertained in this hall, and I was here for the tax revolt.
+    zah_courtier: She cut her hair! With a knife, by the look of it. I thought the Chamberlain would faint. I haven't had so much fun here since the tax revolt.
   elif library_saved
-    zah_courtier: They say the lady Safiya stood on the fountain's rim and shouted orders in three languages, one of them rude. I am having it embroidered.
+    zah_courtier: They say Lady Safiya climbed on the fountain and shouted orders at everyone. I wish I had seen it.
   else
-    zah_courtier: We do not speak of the Library at court. We speak of the weather. The weather has been ash.
+    zah_courtier: Nobody at court talks about the Library. We talk about the weather. But there is ash everywhere.
 
 [npc zah_nasrin]
 name = Calligarch Nasrin IV
@@ -160,32 +160,32 @@ sprite = char.nasrin
 face = face.nasrin
 script:
   if q.mq04 <= 20
-    zah_nasrin: You will be announced. Go back, and come up the carpet as it is done.
+    zah_nasrin: You have not been announced. Go back and come up the carpet properly.
   elif q.mq04 == 30
-    zah_nasrin: You have my leave to go below, and seven days. I signed the order; I do not unsign. But I may yet be shown which stacks are "infected", and by what.
+    zah_nasrin: You may go down to the stacks. You have seven days. I will not take back an order I have signed. But you may show me which stacks are "infected", and what is causing it.
     if party saffi
-      zah_nasrin: Safiya. Take a lamp. Take two. You never would be told about lamps.
-      saffi: I'm a fire-scrivener, Aunt. I am the lamp.
-      zah_nasrin: (a pause; very nearly something) Take two.
+      zah_nasrin: Safiya. Take a lamp. Take two. You always forgot your lamp.
+      saffi: I'm a fire mage, Aunt. I don't need a lamp.
+      zah_nasrin: (she almost smiles) Take two.
   elif q.mq04 == 40
     run zah_censer_scene
   elif q.mq04 >= 50 and q.mq04 < 70
-    zah_nasrin: The Serrak do not answer letters. Go and be answered in person. And {wren}: they prize those who take nothing. Do not let my niece near anything shiny with a label on it.
+    zah_nasrin: The Serrak do not answer letters, so you must go to them. And {wren}, they respect people who take nothing. Do not let my niece touch anything.
   elif q.mq04 >= 80 and q.mq04 < 100
     if library_saved
-      zah_nasrin: The Tomb is hers to open. I have said it before witnesses and I have written it down, and for once the second mattered less to me than the first.
+      zah_nasrin: Safiya may open the Tomb. I have said so in front of witnesses, and I have put it in writing.
     else
-      zah_nasrin: Go to the Tomb. Bring back what the First of us left there. I have little else to show for my reign this morning.
+      zah_nasrin: Go to the Tomb. Bring back the Plume that the First Calligarch left there. I need some good news this morning.
   elif q.mq04 >= 100
     if library_saved
-      zah_nasrin: Qasreth marches when you send. I have signed it. I read it first: it was one line long. I recommend the style.
+      zah_nasrin: When you call, Qasreth will march. I have signed the order. I read it first.
     else
-      zah_nasrin: You have my word, and what scribes I can spare from the rebuilding. A year ago I would have told you a Calligarch's word was worth an army. I have since audited it.
+      zah_nasrin: You have my word, and any scribes I can spare from the rebuilding. I am sorry it is not more.
     if party saffi
-      zah_nasrin: Safiya. Write to me. Not a report. A letter. You will find the difference is that nobody stamps it.
-      saffi: I'll put three things in it. You'll see. Numbered.
+      zah_nasrin: Safiya. Write to me. I don't want a report. I want a letter.
+      saffi: I'll write. I'll tell you three things every time. Numbered.
   else
-    zah_nasrin: I am told the Library still stands. I am told a great many things. Go and look, and then tell me, and I shall believe you.
+    zah_nasrin: They tell me the Library is still standing. I would like to hear it from you. Go and look, and then tell me.
 
 [npc zah_sallow]
 name = Brother Sallow
@@ -193,92 +193,92 @@ sprite = char.sallow
 face = face.sallow
 script:
   if q.mq04 <= 20
-    zah_sallow: A visitor. Do come up the carpet. You look tired, my dear. So many people do, when one really looks.
+    zah_sallow: A visitor. Do come up the carpet. You look tired, my dear.
   else
-    zah_sallow: You will want to hold a cloth over your mouth, below the third floor. Not for the dust. For the quiet. It gets into people.
-    zah_sallow: I do hope you find what you are looking for. It is such a relief, to stop looking.
+    zah_sallow: Below the third floor, hold a cloth over your mouth. It is very quiet down there, and the quiet gets into people.
+    zah_sallow: I do hope you find what you are looking for. Then you can stop looking, and rest.
 
 [script zah_throne_scene]
 script:
-  zah_hashim: (in a voice built for a larger hall) The bearer of a Writ of the Crown of Caldermark, of no stated degree! With attendants! Of no stated number!
-  * The Calligarch does not look up. She is reading. A clerk kneels with the next document ready, and behind him a second clerk with the one after that.
-  * At her left hand, a little behind the throne where the light does not quite fall, stands a thin man in robes bleached past white. His gloved hands are folded. He smiles at you as if you had come to him with a pain.
-  zah_nasrin: (signing; still not looking up) Caldermark. The seal is Rosalind's, not the King's. So the candle is low.
-  zah_nasrin: I have read your Writ. I read everything that crosses this desk; it is the whole of my reputation. It asks free passage and names no errand. That is either discretion or bad drafting. Which?
+  zah_hashim: (very loudly) The bearer of a Writ of the Crown of Caldermark! No title given! And some other people!
+  * The Calligarch does not look up. She is reading a paper. Two clerks kneel beside her with more papers.
+  * A thin man in white robes stands in the shadow to the left of her throne. He is wearing gloves. He smiles at you kindly, like a doctor.
+  zah_nasrin: (signing, still not looking up) Caldermark. This is Princess Rosalind's seal, not the King's. So the King is very ill.
+  zah_nasrin: I have read your Writ. I read everything that comes to this desk. It asks for free passage, but it does not say why you are here. Why is that?
   choice
-    "Discretion. We've come about the Plume of Dawn."
-      zah_nasrin: Then you have come to the right desk and the wrong woman.
-    "I light lamps. Drafting was never in it."
-      zah_nasrin: A lamplighter with a royal seal. Caldermark must be shorter of knights than I had heard.
+    "It's a secret. We've come for the Plume of Dawn."
+      zah_nasrin: Then I must disappoint you.
+    "I don't know. I'm just a lamplighter."
+      zah_nasrin: A lamplighter with a royal seal. Has Caldermark run out of knights?
       if party corwin
-        corwin: It is, ma'am. I'm what's left over.
+        corwin: Nearly, ma'am. There's me.
     "The Plume of Dawn. Where is it?"
-      zah_nasrin: In the north, do they teach you to open on the last line?
-  zah_nasrin: The Plume lies in the Tomb of the First Calligarch, under a door that opens to his blood and no other. I am his blood. I have not opened it. No Calligarch has, in eleven reigns. One does not rummage in the founder.
-  zah_nasrin: And I have a nearer grief than your princess's. My Library is dying, a floor at a time.
-  zah_sallow: If I may, Eminence. (He does not wait to learn whether he may.) "Dying" is so heavy a word. The books are forgetting themselves. It is rather peaceful, to watch. The ink simply... lets go.
-  zah_sallow: But it is catching. A page that has forgotten sits beside a page that remembers, and by morning there are two clean pages. So one takes the kind course. One separates the well from the sick. With fire, for preference. Fire is very clean.
-  zah_nasrin: Brother Sallow is my physician. He has attended three plague-towns in the Pale marches. The order for the lower stacks was signed on the first of the month.
+      zah_nasrin: You don't waste time in the north, do you?
+  zah_nasrin: The Plume is in the Tomb of the First Calligarch. Only someone of his blood can open the door. I am of his blood, but I have not opened it. No Calligarch has. We do not disturb the founder.
+  zah_nasrin: And I have a trouble of my own. My Library is dying, one floor at a time.
+  zah_sallow: If I may, Eminence. (He does not wait for an answer.) "Dying" is such a sad word. The books are forgetting. The ink fades away. It is quite peaceful to watch.
+  zah_sallow: But it spreads. Put a blank page next to a good one, and by morning both are blank. So we must separate the sick books from the healthy ones, and burn the sick ones. Fire is very clean.
+  zah_nasrin: Brother Sallow is my physician. He has treated three plague towns near the Pale. I signed the order to burn the lower stacks on the first of the month.
   run qas_saffi_forward
-  * Beside you, a hood goes back.
+  * Beside you, Saffi pushes back her hood.
   if party saffi
-    zah_nasrin: (the pen stops) ...
+    zah_nasrin: (she stops writing) ...
     zah_nasrin: Safiya. You cut your hair.
-    saffi: Aunt. You've put on a physician.
+    saffi: Aunt. You've got a new doctor.
     zah_nasrin: You will address me as...
-    saffi: He's burning the LIBRARY. I'll address you properly when you're behaving like someone who deserves it.
+    saffi: He's burning the LIBRARY! I'll be polite when you stop him!
   else
-    zah_nasrin: (the pen stops) ...
+    zah_nasrin: (she stops writing) ...
     zah_nasrin: Safiya. You cut your hair.
-    "Saffi": Aunt. You've put on a physician.
+    "Saffi": Aunt. You've got a new doctor.
     zah_nasrin: You will address me as...
-    "Saffi": He's burning the LIBRARY. I'll address you properly when you're behaving like someone who deserves it.
+    "Saffi": He's burning the LIBRARY! I'll be polite when you stop him!
   set saffi_revealed
-  * Nobody in the hall breathes. The Chamberlain has put a hand out to the nearest pillar, for the pillar's sake.
+  * Nobody in the hall moves. The Chamberlain leans on a pillar.
   if party corwin
-    corwin: ...Aunt.
+    corwin: ...Aunt?
     if party saffi
-      saffi: Three things. One: yes. Two: I was going to tell you. Three: I was not going to tell you, I was going to die of old age first, and it was working.
-    corwin: I shared a cook-pot with the heir of Qasreth for two months. I made her scrub it.
+      saffi: Three things. One: yes, she's my aunt. Two: I was going to tell you. Three: no, I wasn't. I was hoping you'd never find out.
+    corwin: I've shared a cook-pot with the heir of Qasreth for two months. I made her scrub it.
     if party saffi
-      saffi: I'm not the heir. I'm the spare's daughter. I'm a footnote with a dowry.
+      saffi: I'm not the heir. I'm only her niece.
   if party elowen
-    elowen: You hid your name from us. I do not hold it against you. I have watched people lose theirs. To put one down by choice is a different thing, and a braver one.
+    elowen: You hid your name from us. I am not angry. I think it was brave.
   if party brakka
-    brakka: HA! A runaway! I KNEW she argued too well for a commoner. That's a courtroom voice, that is. Uncle would hate her on sight. Best thing I can say of anyone.
+    brakka: HA! A runaway! I KNEW she argued too well for a commoner. Uncle would hate her. I mean that kindly.
   choice
     "You could have told us."
       if party saffi
-        saffi: At the Athenaeum I was a scholarship girl from the south who was good at fire. Nobody bowed. Nobody let me win. I got a problem WRONG once and a lecturer said so, out loud, and I nearly kissed him.
-        saffi: I'd have told you. I just wanted it to be true a bit longer first.
+        saffi: At the Athenaeum I was just a poor girl from the south who was good at fire. Nobody bowed. Nobody let me win. Once I got a problem WRONG and a lecturer told me so. I was so happy.
+        saffi: I was going to tell you. I just wanted to be that girl a bit longer.
       else
-        "Saffi": At the Athenaeum nobody bowed. I got a problem wrong once and a lecturer said so. I wanted that to be true a bit longer.
-    "Explains the grammar."
+        "Saffi": At the Athenaeum nobody bowed to me. Once I got a problem wrong and a lecturer told me so. I wanted it to stay like that a bit longer.
+    "So that's why you talk like that."
       if party saffi
-        saffi: My grammar is a matter of education, not birth. ...Largely not birth.
+        saffi: I talk like this because I studied! ...Mostly.
       else
-        "Saffi": My grammar is education. Largely.
+        "Saffi": I talk like this because I studied. Mostly.
     "Later. The Library first."
       if party saffi
-        saffi: Yes. Thank you. Yes. The Library first.
+        saffi: Yes. Thank you. The Library first.
       else
         "Saffi": Yes. The Library first.
-  zah_nasrin: (she has laid the pen down, exactly parallel to the edge of the desk) Two years. I had the caravan-masters questioned. I had the wells watched. I was told you were dead in a ditch in the Gloamfen. I did not sign that report. I would not read it.
-  zah_nasrin: And you walk in under a foreign seal and instruct me in my own hall.
+  zah_nasrin: (she lays down her pen) Two years. I questioned the caravans. I had men watch the wells. They sent me a report that you were dead in the Gloamfen. I would not read it.
+  zah_nasrin: And now you walk in with a foreign seal and tell me what to do in my own hall.
   if party saffi
-    saffi: Someone has to! You've read every word he's put in front of you, I know you have, you read the BACKS. Did you read the stacks? Did you go down and look?
-    saffi: Books don't catch things. I have set fire to more books than anyone in this room, by accident, and I'm telling you: paper doesn't forget on its own. Something is being DONE to it.
+    saffi: Someone has to! You've read every word he gave you, I know you have. But did you go down to the stacks and look?
+    saffi: Books don't catch diseases. I've set fire to a lot of books by accident, and I know paper. It doesn't forget on its own. Someone is DOING this.
   else
-    "Saffi": You've read every word he's put in front of you. Did you go down and LOOK? Paper doesn't forget on its own. Something is being done to it.
-  zah_sallow: Such feeling. She has your eyes, Eminence. And none of your rest. I could give her something for that.
+    "Saffi": You've read every word he gave you. But did you go down and LOOK? Paper doesn't forget on its own. Someone is doing this.
+  zah_sallow: She is so upset. She has your eyes, Eminence. I could give her something to calm her.
   if party corwin
-    corwin: You'll give her nothing. Keep your hands where they are, priest. Folded suits them.
-  zah_nasrin: (a long silence; somewhere a clerk drops a seal and does not dare pick it up)
-  zah_nasrin: The order is signed. I do not unsign: a Calligarch who unsigns is a weathercock with a pen. But the order says "the infected stacks", and it does not say which those are. That was good drafting. It was mine.
-  zah_nasrin: You have seven days, Safiya. Go below. Take your lamplighter. If the sickness has a cause that is not a sickness, bring it up the stair and put it on this desk, and I will read it.
-  zah_sallow: By all means. Let the child look. Looking is the last thing to go, I find. Only, my dears: I should not go below the third floor. The quiet is very advanced there.
+    corwin: You'll give her nothing, priest. Keep your hands where I can see them.
+  zah_nasrin: (she says nothing for a long time)
+  zah_nasrin: The order is signed. A Calligarch does not take back an order. But it says "the infected stacks", and it does not say which ones those are. I wrote it that way on purpose.
+  zah_nasrin: You have seven days, Safiya. Go below, and take your lamplighter. If something else is causing this, bring it up here and put it on my desk. I will look at it.
+  zah_sallow: Of course. Let the child look. But I would not go below the third floor, my dears. It is much worse there.
   if party saffi
-    saffi: (under her breath, as you turn to go) He's wrong about one thing. I've got exactly her rest. Neither of us has slept since I left.
+    saffi: (whispering, as you turn to go) She looks tired. I don't think she's slept since I left.
   * The stair to the Blank Stacks is in the south-west corner of the Great Library.
   quest mq04 30
 
@@ -289,18 +289,18 @@ script:
   if q.mq04 == 70
     run zah_fire_arrive
   elif q.mq04 == 75
-    * The doors are too hot to touch. You go in anyway.
+    * The doors are hot, but you go in anyway.
     warp zah_lib_fire A
   elif !zah_lib_seen
     set zah_lib_seen
-    * Cool, and dim, and a silence made of four hundred people turning pages. The shelves go up into the dome until they are only a texture. Somewhere a ladder creaks. Somewhere a pen is being sharpened.
-    * It smells of dust, lamp-oil and old glue: the smell, exactly, of the back room of the lamp-house at Hollowmere, where Osric kept the books he said he didn't have.
+    * It is cool and dim in here, and very quiet. Hundreds of people are reading. The shelves go all the way up into the dome.
+    * It smells of dust, lamp oil and old glue. It smells like the back room of the lamp-house at Hollowmere, where Osric hid his books.
     if party saffi
-      saffi: (not quite steadily) Ten thousand scrolls is the name. It's four hundred thousand, counting codices. I had a reader's ticket at five. I had my own LADDER.
+      saffi: (her voice shakes) It's called the City of Ten Thousand Scrolls, but there are four hundred thousand books in here. I got my reader's ticket when I was five. I had my own LADDER.
     if party brakka
-      brakka: (whispering, which is to say at the volume of ordinary speech) All ink. Every word of it. One good damp winter and... no. No, I'll allow it's a sight. Don't tell the Moot.
+      brakka: (whispering loudly) It's all ink! One damp winter and you'd lose the lot. ...But it's a fine sight. Don't tell the Moot I said so.
     if party elowen
-      elowen: A forest of the dead, cut thin and written on. I ought to find it terrible. I find that I am walking quietly.
+      elowen: All this paper was trees once. I thought I would hate it here. I don't.
 
 [npc zah_yusra]
 name = Keeper Yusra
@@ -308,100 +308,100 @@ sprite = char.scholar
 face = face.folk.scholar.6
 script:
   if q.tmr_overdue == 20 and has tmr_overdue_book
-    zah_yusra: From the Office of Overdue Accounts? They never send anyone up. They send invoices. What is... give me that.
-    zah_yusra: "On the Proper Margins of Rivers." Stack Nine, Bay Four. (She opens it. She turns a page, and another, and every page has words on it.) Nine. I read the roll of Stack Nine aloud at the door, the morning it went, so that somebody should have heard the titles. I read this title. I said it to an empty bay.
-    zah_yusra: Forty years overdue. And the fine? ...More than Saltreach. Yes, it would be. The Founder's rate was written by a man who had never been late for anything.
+    zah_yusra: From the Office of Overdue Accounts? They never send people, only bills. What is... give me that.
+    zah_yusra: "On the Proper Margins of Rivers." Stack Nine, Bay Four. (She turns the pages. They all still have words on them.) But all of Stack Nine went white! I thought this book was gone forever.
+    zah_yusra: Forty years overdue. And the fine is... more than the whole town of Saltreach is worth. Oh dear.
     choice
       "The borrower is an old man in Tamar. He's afraid of you."
-        zah_yusra: Of me? He has done more for this Library by cowardice than I have by forty years of diligence. I ought to be afraid of him.
+        zah_yusra: Of me? He saved this book by keeping it. I should thank him.
       "He kept his place with a date-flower."
-        zah_yusra: (She finds it. She does not move it.) Page ninety. There is a joke on page ninety. I had forgotten there was a joke in Stack Nine.
-      "Waive it."
-        zah_yusra: I shall do better than waive it.
-    zah_yusra: By my authority as Keeper, the fine upon Bahram of Tamar is commuted. He will come here, and sit in the east room, and read this book aloud to my copyists, cover to cover, so that there are ten of it. That is his sentence. Tell him the Library says: thank you for being late.
+        zah_yusra: (She finds the flower and leaves it where it is.) Page ninety. There is a joke on this page. I had forgotten it.
+      "Please forget the fine."
+        zah_yusra: I can do better than that.
+    zah_yusra: I am the Keeper, and this is my ruling on Bahram of Tamar. He pays no fine. He must come here and read this book aloud to my copyists, so that they can make ten copies. And tell him the Library says thank you for being late.
     take tmr_overdue_book
     rep calligarchy 3
     xp 200
     quest tmr_overdue 30
   elif q.mq04 < 30
-    zah_yusra: Reader's tickets at the round desk. Returns at the round desk. Grief at this desk, between the hours of always.
-    zah_yusra: Forgive me. Stack Fourteen went last night. Natural philosophy, rivers to rust. I shelved half of it myself, as a girl. This morning I took down a volume I have read thirty times and could not have told you what it had been about.
-    zah_yusra: That is the horror of it, you understand. Not white pages. That I look at white pages and feel nothing has been lost. I have to read the catalogue to know what to mourn.
+    zah_yusra: Reader's tickets and returned books are at the round desk. If you have lost someone or something, you may talk to me.
+    zah_yusra: I'm sorry. Stack Fourteen went white last night. Natural history, from rivers to rust. This morning I picked up a book I have read thirty times. I could not remember what it was about.
+    zah_yusra: That is the worst part. I look at the white pages and I don't feel that anything is missing. I have to read the catalogue to know what we lost.
   elif q.mq04 == 30
     if party saffi
-      zah_yusra: Little Safiya. I knew that walk at the door: heels first, as if the floor had been impertinent. You have your mother's way with a shelf-mark and your aunt's way with a room.
+      zah_yusra: Little Safiya. I knew your walk as soon as you came in. You still stamp your heels.
       saffi: Keeper. I still have a book out. "Elementary Combustions." I've been meaning to...
-      zah_yusra: Two years overdue, and the copy is scorched. I know. I looked it up the night they told me you were dead, so as to have something to be angry about instead.
-    zah_yusra: The Calligarch's leave. Good. Then go down by the south-west stair; Parviz will stand aside. Four floors. The first two are only sad. Below that the wyrms have come up after the loose paper, and there are men in white with censers, the physician's "attendants", who will not say what they are attending.
-    zah_yusra: The physician's men have the palace torches and the oil already stacked in the east court. Seven days, he told me, as one tells a family. If there were ever a fire here, Aumra forbid it, it would be people who put it out, not orders. Remember that for me.
+      zah_yusra: It is two years overdue, and you have scorched it. I looked it up the night they told me you were dead. It was easier to be angry about a book.
+    zah_yusra: The Calligarch gave you leave? Good. Take the south-west stair. Parviz will let you by. There are four floors. Below the second, there are bookwyrms, and men in white with censers. They work for the physician. They won't say what they are doing.
+    zah_yusra: The physician's men have already put torches and oil in the east court. If there is ever a fire here, orders won't put it out. People will. Remember that.
     if !qas_knows_cistern
-      zah_yusra: The Founder built a cistern over the stacks for exactly that. The wheel has been broken longer than Parviz has been alive. Ask Mirza, by the door; he will tell you, at length.
+      zah_yusra: The Founder built a cistern above the stacks to put out fires. But the wheel that opens it has been broken for years. Ask Mirza, by the door. He will tell you all about it.
       set qas_knows_cistern
   elif q.mq04 == 40
-    zah_yusra: A censer. Let me... no. No, do not hand it to me, I will throw it at something. Take it up to her. Put it on her desk, on top of whatever she is signing.
+    zah_yusra: A censer! No, don't give it to me, I'd throw it at someone. Take it up to the Calligarch. Put it on her desk, on top of whatever she is signing.
   elif q.mq04 >= 50 and q.mq04 < 70
-    zah_yusra: Stayed. Not revoked: stayed. I have been Keeper under two Calligarchs and I know the difference to the inch. The oil is still in the east court. I have asked for it to be removed. I am told it is "pending".
+    zah_yusra: She has stayed the order. That means it is on hold. It is not cancelled. And the oil is still in the east court. I asked them to move it. They say my request is "pending".
   elif q.mq04 >= 80 and library_saved
-    zah_yusra: We lost the east reading room and nine bays of the upper gallery. I can tell you every title. That is the difference, you see. I know what to mourn. It is almost a happiness.
-    zah_yusra: The copyists are already at it. Borrowed copies are coming home from every town in the Dominion, some of them very late indeed, and I have declared an amnesty on fines. The Office of Overdue Accounts has taken to its bed.
+    zah_yusra: We lost the east reading room and nine bays of the upper gallery. But I remember every title we lost. I am almost happy about that.
+    zah_yusra: The copyists are already at work. People are sending back borrowed books from all over the country. Some are very late, but I have cancelled all the fines.
   elif q.mq04 >= 80 and library_burned
-    zah_yusra: Here is the catalogue. It survived: it was in my arms. Four hundred thousand entries, and I can match perhaps a tenth to anything on a shelf.
-    zah_yusra: So I shall do what a Keeper does. I shall write to every town, abbey and caravan in Aumeren and ask what they borrowed, what they copied, what they remember. A library is not a building, child. It is a debt everyone owes. I am calling it in.
+    zah_yusra: This is the catalogue. I had it in my arms when I ran out. It lists four hundred thousand books. We have perhaps a tenth of them left.
+    zah_yusra: I am going to write to every town, abbey and caravan in Aumeren. I will ask what they borrowed, what they copied and what they remember. We will build the Library again from that.
   else
     zah_yusra: Mind the ash on the stairs.
 
 [script qas_stacks_heart]
 script:
-  * The fourth floor does not smell of books. It smells of nothing, cleanly, the way a scrubbed table smells.
-  * Between the shelves hang censers on long chains, a dozen of them, swinging very slightly, breathing a thin white smoke that pools at the level of the lowest shelf. Where it has touched, the spines are bare. A scroll lies open on a lectern, and as you watch, a line of it lets go: the ink lifts off like a sigh and is not there.
-  * Two figures in bleached robes move down the aisle with tapers, tending. And curled about the last bay, fat and sleepy as a hearth-cat, a bookwyrm the size of a hay-cart is eating what the smoke leaves, page after clean white page.
+  * The fourth floor does not smell of books. It does not smell of anything.
+  * A dozen censers hang on long chains between the shelves. Thin white smoke comes out of them. Every book the smoke has touched is blank. A scroll lies open on a stand. As you watch, a line of its ink fades and is gone.
+  * Two men in white robes are looking after the censers. At the end of the aisle lies a bookwyrm as big as a hay-cart. It is eating the blank pages.
   if party saffi
-    saffi: It's not a sickness. It's a TREATMENT. He's been dosing the Library like a patient, and then pointing at the symptoms...
-    saffi: Three things. One: those are abbey censers. Two: the wyrm is HIS, he's been feeding it. Three: I am going to set fire to something, and for once it is going to be the right thing.
+    saffi: The books aren't sick! He's doing it with that SMOKE. He's been poisoning the Library, and then telling everyone it's ill...
+    saffi: Three things. One: those are abbey censers. Two: he's been feeding that wyrm to get rid of the pages. Three: I'm going to set fire to something, and this time I mean to.
   else
-    * Not a sickness. A treatment. Somebody has been dosing the Library like a patient.
+    * The books are not sick. The smoke is making them blank, and someone put it here on purpose.
   if party corwin
-    corwin: Seen this smoke before. Greywatch, in the barracks. Men breathed it and forgot the way to the door. Cloth over your faces. Shields up.
-  "Censer priest": Hush. Hush, now. You are in a ward. The patients are resting. You will wake the words, and they were so nearly gone...
+    corwin: I've seen this smoke before, at Greywatch, in the barracks. Men breathed it and forgot where the door was. Cover your faces. Shields up.
+  "Censer priest": Hush. The books are resting. You will wake the words, and they were so nearly gone...
   battle censer_priest censer_priest bookwyrm noflee
-  * The wyrm subsides across three bays with a sound like a dropped encyclopaedia. The white smoke thins. On the nearest shelf, very faintly, as breath comes back to a pane, a title begins to show.
+  * The wyrm falls with a crash, and the white smoke thins. On the nearest shelf, the title of a book slowly comes back.
   give qas_censer
   if party saffi
-    saffi: Still warm. Maker's mark filed off, but look, under the chain-ring: he missed one. The closed eye. Morrow's sign, struck through. That's no abbey I ever heard of.
-    saffi: She said she'd read it if I put it on her desk. Good. I want to watch her read this.
+    saffi: It's still warm. They filed off the maker's mark, but they missed one under the ring. It's a closed eye. That's Morrow's sign, with a line through it. No real abbey uses that.
+    saffi: My aunt said she'd look at it if I put it on her desk. I want to see her face.
   if party elowen
-    elowen: I have smelt this once before, in a glade, in jars. It was called kindness there also.
-  * In the lectern's shelf, pinned under a taper-box: a requisition in a neat, gentle hand. "Palace stores, east court: lamp-oil, forty jars. Torches, two hundred. For the comfort of the patient."
+    elowen: I have smelt this smoke before, in the glade. They called it kindness there too.
+  * A note is pinned to the stand, in neat writing. "Palace stores, east court: forty jars of lamp oil, two hundred torches. For the comfort of the patient."
   quest mq04 40
 
 [script zah_censer_scene]
 script:
-  * You set the censer on the Calligarch's desk, on top of what she is signing. It is still breathing. The topmost document, a grant of water-rights to somewhere, goes slowly and entirely white.
-  zah_nasrin: (she watches it go; she watches all of it) ...
-  zah_nasrin: That was the Tamar water-grant. Four generations old. I had it by heart. I find I... no. No, I do not have it by heart.
-  zah_nasrin: Chamberlain. My physician. Now.
-  zah_hashim: Eminence, Brother Sallow begs to be excused. He left at dawn. He said he was attending a patient, and that the case had become urgent.
+  * You put the censer on the Calligarch's desk, on top of the paper she is signing. It is still smoking. As you watch, the paper turns completely white.
+  zah_nasrin: (she watches it happen) ...
+  zah_nasrin: That was the Tamar water-grant. It was four generations old, and I knew it by heart. I... no. I can't remember it now.
+  zah_nasrin: Chamberlain. Bring me my physician. Now.
+  zah_hashim: Eminence, Brother Sallow has gone. He left at dawn. He said he had an urgent patient.
   if party saffi
-    saffi: Aunt. You read it. The order. You read every line, I KNOW you did.
-    zah_nasrin: I read it twice. That is the worst of it, Safiya. I was not deceived. I was frightened, and a quiet man told me that the frightening thing could be made tidy, and I read every word of how, and I signed.
-    zah_nasrin: Eleven Calligarchs have sat here and signed what they had not read. I am the first to have no such excuse.
-    saffi: (after a moment) ...That's the most honest thing anyone's ever said in this room. Mother used to say the echo in here was for that. So you'd have to hear yourself.
-    zah_nasrin: Your mother said a number of things. I have them. She wrote them in the margins of my books, in pencil, where I should find them years late. I have never forgiven her. I have never rubbed one out.
+    saffi: Aunt. You read that order. You read every line, I KNOW you did.
+    zah_nasrin: I read it twice. He did not trick me, Safiya. I was afraid for the Library, and he said he could fix it. So I signed.
+    zah_nasrin: Other Calligarchs signed bad orders because they did not read them. I have no such excuse.
+    saffi: (after a moment) ...Thank you for saying so. Mother would have liked to hear that.
+    zah_nasrin: Your mother used to write notes in my books, in pencil. They were usually about my mistakes. I was always angry with her for it. I never rubbed one out.
   else
-    zah_nasrin: I read that order twice. I was not deceived. I was frightened, and a quiet man told me the frightening thing could be made tidy, and I read every word of how, and I signed.
-  zah_nasrin: I do not unsign. But I can stay. (She writes four lines, reads them, and seals them.) The burning is stayed until I have judged the cause, and I am now a good way to judging it. Keeper Yusra will be told within the hour.
+    zah_nasrin: I read that order twice. He did not trick me. I was afraid for the Library, and he said he could fix it. So I signed.
+  zah_nasrin: I do not take back an order. But I can stay it, and that puts it on hold. (She writes four lines and seals them.) Nothing will be burned until I have judged the cause. Keeper Yusra will be told within the hour.
   if party corwin
-    corwin: Stayed isn't stopped, ma'am. That oil's still stacked in your east court. I'd want it in the river.
-    zah_nasrin: It will be moved. There is a procedure for the movement of palace stores.
+    corwin: On hold isn't stopped, ma'am. That oil is still in your east court. I'd throw it in the river.
+    zah_nasrin: It will be moved. There is a procedure for moving palace stores.
     corwin: There's always a procedure. That's what worries me.
   take qas_censer
-  zah_nasrin: Now. Your Plume. I said I would not open the founder's door, and I will not. But there is another of his blood in this hall, with a foreign seal and no manners, and what she does on her travels is, I am informed, her own affair.
-  zah_nasrin: The Tomb lies beyond the Singing Dunes, and the dunes move. No road is kept there. Only the Serrak can read the way, and they do not answer my letters. I have written eleven.
+  zah_nasrin: Now, your Plume. I said I would not open the founder's door, and I will not. But my niece is also of his blood. If she opens it on her travels, I will not stop her.
+  zah_nasrin: The Tomb is beyond the Singing Dunes. The dunes move, so there is no road. Only the Serrak know the way, and they do not answer my letters. I have written eleven.
   if party saffi
-    saffi: Did any of them say "please"?
-    zah_nasrin: They said "The Calligarch requires".
+    saffi: Did you say "please" in any of them?
+    zah_nasrin: I said "The Calligarch requires".
     saffi: So, no.
-  zah_nasrin: Their camp is a day south, where the sand sings. Go and ask them in person. I am told they respect people who walk a long way and want very little. You are at least the first.
+  zah_nasrin: Their camp is a day south of here, where the sand sings. Go and ask them in person. I am told they respect people who walk a long way and ask for little.
   rep calligarchy 5
   xp 400
   quest mq04 50
@@ -414,11 +414,11 @@ sprite = char.serrak
 face = face.folk.serrak.2
 script:
   if q.mq04 < 60
-    qas_sentinel: The gate is the Track. The Track is not for you. Not yet. Elder says who.
+    qas_sentinel: This gate leads to the Track. You may not walk it yet. The Elder decides who can.
   elif q.mq04 == 60
-    qas_sentinel: Elder said. Walk. Three dunes. Do not hurry. The sand hears hurry.
+    qas_sentinel: The Elder says you may go. Walk the three dunes. Do not hurry. The sand hears it.
   else
-    qas_sentinel: You walked it. The gate stays open to you. Few softskins can say so. None, before.
+    qas_sentinel: You walked it. The gate stays open to you. No softskin has done that before.
 
 [npc qas_hesht]
 name = Elder Hesht of the Long Shadow
@@ -426,50 +426,50 @@ sprite = char.serrak
 face = face.folk.serrak.5
 script:
   if q.mq04 < 50
-    qas_hesht: You are warm and you talk. Sit, if you must. The fire is free. The dunes are not.
+    qas_hesht: You are warm and you talk. Sit, if you must. You may share our fire. You may not cross our dunes.
   elif q.mq04 == 50
     run qas_hesht_asks
   elif q.mq04 == 60
-    qas_hesht: You are still here. The Track is east. It will not come to you.
+    qas_hesht: You are still here. The Track is to the east. Go.
   elif q.mq04 == 65
     run qas_hesht_grants
   elif q.mq04 == 70 or q.mq04 == 75
-    qas_hesht: Your paper-city burns. Why are you in my tent? Go.
+    qas_hesht: Your city is burning. Why are you in my tent? Go!
   elif library_burned
-    qas_hesht: We saw the smoke two days. We keep our books where fire cannot read them. I do not say this to wound. I say it because it is so.
+    qas_hesht: We saw the smoke for two days. I am sorry for your books.
   else
-    qas_hesht: Ssevrik says the softskins made a line and passed water hand to hand. A sentence with a hundred words and one meaning. Good. I did not know your kind wrote in that script.
+    qas_hesht: Ssevrik says the softskins stood in a line and passed water from hand to hand. That was good. I did not know your kind could work together like that.
 
 [script qas_hesht_asks]
 script:
-  * The Elder is very old and very still. Only the eyes move. A second, clear eyelid crosses them now and then, sideways, like a page being turned.
-  qas_hesht: Softskins. With a seal. I smell the wax.
+  * The Elder is very old and sits very still. Only the eyes move.
+  qas_hesht: Softskins with a seal. I can smell the wax.
   choice
     "We need a guide to the Tomb of the First Calligarch."
-      qas_hesht: Need. Yes.
-    "The Calligarch sends her regards. Eleven times, I gather."
-      qas_hesht: (a dry click, which may be laughter) Eleven letters. We used them. Good kindling.
+      qas_hesht: Yes. You do.
+    "The Calligarch sends her regards. She wrote to you eleven times."
+      qas_hesht: (a dry click, perhaps a laugh) Eleven letters. They were good for lighting the fire.
     "Name your price."
-      qas_hesht: You have nothing I count.
-  qas_hesht: The Tomb is past the dunes. The dunes are our archive. Every slip-face is a page. The wind writes. We read. Nobody else reads.
-  qas_hesht: Softskins walk across. Leave tracks through the words. Take the glass for their windows. Your Calligarch's grandfather took forty cartloads. Forty cartloads of a history. For a bath-house.
+      qas_hesht: You have nothing I want.
+  qas_hesht: The Tomb is past the dunes. The dunes are our books. The wind writes in the sand, and we read it. Nobody else can.
+  qas_hesht: Softskins walk all over the writing. They take the glass for their windows. Your Calligarch's grandfather took forty cartloads of our history to build a bath-house.
   if party saffi
-    saffi: That was my great-grandfather, and the bath-house leaks, if it helps. It's widely held to be a judgment.
-    qas_hesht: (the eyelid crosses, slowly) ...You are of that blood. And you say so. Here.
-    saffi: I've recently had practice.
+    saffi: That was my great-grandfather. The bath-house leaks, if that helps.
+    qas_hesht: (the Elder looks at her for a long time) ...You are of that family. And you tell me so, here.
+    saffi: I'm done with hiding it.
   if party brakka
-    brakka: A history you can't carve and can't carry, that blows about. And you TRUST it? ...No. Wait. Who reads it? You do. And you're still here. Hm. HM. I'll think about that.
-  qas_hesht: There is a trial. For hatchlings, at twelve summers. The Unkept Track. Three dunes. Walk them.
-  qas_hesht: Take nothing. Not a grain. Read what is there to read. On the third dune are those who failed it: exiles. They took. Now they keep the last page from all others. Pass them.
-  qas_hesht: Come back. Tell me what you read. If it is true, you have a guide. If you took, I will know. The sand tells.
+    brakka: You write your history in SAND? And it blows about? How can you trust it? ...But you can still read it. Hm. I'll have to think about that.
+  qas_hesht: There is a trial. Our young ones take it when they are twelve. It is called the Unkept Track. You must walk three dunes.
+  qas_hesht: Take nothing, not even a grain of sand. Read what is written there. On the third dune are exiles, who failed the trial because they took something. They let nobody by. You must get past them.
+  qas_hesht: Then come back and tell me what you read. If you are right, I will give you a guide. If you took anything, I will know.
   choice
     "We'll walk it."
-      qas_hesht: Yes.
-    "A children's trial. Should I be flattered?"
-      qas_hesht: Three in ten hatchlings pass. Be whatever you like.
+      qas_hesht: Good.
+    "A trial for children?"
+      qas_hesht: Only three in ten children pass.
     "And if we fail?"
-      qas_hesht: Then you are softskins who failed. The dunes are full of those. They do not keep long.
-  * The stone gate at the east end of the camp is open to you.
+      qas_hesht: Then you go home without a guide. If you live.
+  * The stone gate at the east end of the camp is open to you now.
   quest mq04 60
 
 [npc qas_cairn]
@@ -478,32 +478,32 @@ sprite = char.ghost
 face = face.folk.ghost.2
 script:
   if qas_cairn_done
-    * The cairn stands as you left it. The wind has already smoothed your footprints from around it, all but one.
+    * The cairn stands as you left it. The wind has covered most of your footprints.
   else
-    * At the crest of the second dune stands a cairn, taller than Corwin, built of lumps of fused glass where lightning has struck the sand. Each lump holds a thread of light. Each is scratched, very small, with a line of Serrak script.
-    * They are beautiful. They would fetch a year's wages apiece in the Night Bazaar. There is nobody for a mile in any direction.
+    * On top of the second dune stands a tall cairn. It is made of lumps of glass, where lightning has melted the sand. A thread of light shines in each one, and each has a line of tiny Serrak writing.
+    * They are beautiful. One of them would sell for a year's wages in the Night Bazaar. There is nobody else in sight.
     if party brakka
-      brakka: Now THAT is a mineral. Lightning-struck, clear as a bell... and written on. Hrm. Written on. That's somebody's tags, that is. You don't take a body's tags.
+      brakka: Now THAT is good glass. But it's written on. Those are names, like the tags we put on our dead. You don't take those.
     if party saffi
-      saffi: Fulgurite. Lightning glass. The Athenaeum has one piece, in a locked case, and it's a quarter this size. ...I am putting my hands in my sleeves. Note that I am putting my hands in my sleeves.
+      saffi: Fulgurite! Lightning glass. The Athenaeum has one piece, in a locked case, and it's much smaller than these. ...I'm putting my hands in my sleeves so I don't touch anything.
     choice
       "Leave it. Take nothing."
-        * You walk on. Behind you the cairn sings one low note in the wind, like a finger on a glass rim.
+        * You walk on. Behind you, the wind makes the cairn sing one low note.
         set qas_cairn_done
       "Read it. Touch nothing."
-        * The scratches are names, you think. One to a stone. The lowest are worn almost smooth. The topmost is fresh, and small, as if cut by a small hand.
+        * You think the scratches are names, one on each stone. The lowest ones are almost worn away. The top one is new, and very small. A child may have cut it.
         * You walk on.
         set qas_cairn_done
         set qas_cairn_read
-      "One piece. Who would know?"
-        * It is warm. It comes away from the cairn with a small sound, like a word being interrupted.
+      "Take one piece. Who would know?"
+        * You pull a piece out of the cairn. It is warm.
         give qas_cairn_glass
         set qas_cairn_done
         set qas_took
         if party elowen
-          elowen: I would know. I will say nothing more. I have said the whole of it.
+          elowen: I would know. That is all I will say.
         if party corwin
-          corwin: (he looks at the glass, and then at you, and then at the horizon, and says nothing at all)
+          corwin: (he looks at the glass, and then at you, and says nothing)
 
 [npc qas_trialkeeper]
 name = Zhirr the Exile
@@ -511,73 +511,73 @@ sprite = char.serrak
 face = face.folk.serrak.5
 script:
   if q.mq04 > 60
-    qas_trialkeeper: You passed. Go. Do not look at me. I am the part of the lesson that stays behind.
+    qas_trialkeeper: You passed. Go. Do not look at me.
   else
-    * Three Serrak hold the crest of the last dune, spears grounded. Their scales are dull with dust. Each wears, on a cord at the throat, a lump of clear glass.
-    qas_trialkeeper: Softskins on the Track. So the Elder is that desperate. Or that bored.
-    qas_trialkeeper: We took one stone each. Twelve summers old. One stone. Now we stand on the last page for all our lives so no one else may read it. That is the Elder's justice. It is exact.
+    * Three Serrak with spears stand on top of the last dune. Their scales are dull with dust. Each wears a lump of clear glass on a cord round the neck.
+    qas_trialkeeper: Softskins on the Track. The Elder must be desperate. Or bored.
+    qas_trialkeeper: We each took one stone from the cairn when we were twelve. Now we must guard the last page all our lives, so that nobody can read it. That is the Elder's punishment.
     choice
       "Stand aside. We've taken nothing." if !qas_took
-        qas_trialkeeper: No. I smell that you have not. That makes it worse. Come and pass, then.
+        qas_trialkeeper: No. I can smell that you have not. But we still have to fight you. Come.
       "Stand aside."
-        qas_trialkeeper: We do not stand aside. It is the one thing left us to do well.
-      "One stone, and this? For life?"
-        qas_trialkeeper: It was a name-stone. My own grandmother's. I thought it was pretty. Do not pity me, warm thing. Pass me, or go back.
+        qas_trialkeeper: No. This is our duty. It is all we have left.
+      "You got this for one stone? For life?"
+        qas_trialkeeper: It was a name-stone, my own grandmother's. I thought it was pretty. Do not pity me. Fight me, or go back.
     battle serrak_exile serrak_exile sand_wraith
     if won
-      * Zhirr sits down in the sand, breathing hard, and for the first time looks past you, at the slip-face behind: a long clean slope, ribbed by the wind into line after line after line.
-      qas_trialkeeper: There. The last page. Thirty years I have stood with my back to it. Read it for me. I never learned how.
-      * The lines are not letters. But standing there with the wind going over, you understand them the way you understand a face.
+      * Zhirr sits down in the sand, breathing hard. Then Zhirr looks past you at the side of the dune. The wind has drawn line after line in the sand.
+      qas_trialkeeper: There. That is the last page. I have stood with my back to it for thirty years. Read it to me. I never learned how.
+      * The lines are not letters. But as you stand there in the wind, you understand them.
       * NOTHING HERE IS KEPT. THE WIND TAKES EVERY TRACK. THE WALKING IS THE RECORD. WALK WELL.
       choice
         "It says the walking is the record. Walk well."
-          qas_trialkeeper: ...Thirty years. Standing still. On that. (The dry click.) The Elder has a sense of humour after all.
-        "It says nothing is kept. That includes grudges."
-          qas_trialkeeper: Hh. A softskin reading. But not a stupid one.
+          qas_trialkeeper: ...And I have stood still for thirty years. (The dry click.) So the Elder can make a joke after all.
+        "It says nothing is kept. So don't keep a grudge."
+          qas_trialkeeper: Hh. That is how a softskin reads it. But it is not stupid.
         "It says you've been punished enough."
-          qas_trialkeeper: It does not say that. But I hear that you did.
+          qas_trialkeeper: It does not say that. But thank you.
       xp 500
       quest mq04 65
-      * The way back to the camp is behind you. The Elder is waiting.
+      * Go back to the camp the way you came. The Elder is waiting.
     else
-      qas_trialkeeper: Go back down. Rest. The dune will be here. So shall I.
+      qas_trialkeeper: Go back down and rest. I will still be here.
 
 [script qas_hesht_grants]
 script:
   qas_hesht: You walked it. I heard the sand. What did you read?
   choice
     "Nothing is kept. The walking is the record."
-      qas_hesht: Yes.
-    "That your archive erases itself, and you let it."
-      qas_hesht: Yes. And still we know who we are. Think about that, in your paper city.
+      qas_hesht: Yes. That is right.
+    "That your writing blows away, and you let it."
+      qas_hesht: Yes. And we still know who we are. Tell them that in your city of paper.
     "That Zhirr has stood there long enough."
-      qas_hesht: (a long pause) That is not on the dune. ...It may be on the next one. I will have it looked at.
+      qas_hesht: (a long pause) That is not written on the dune. ...But I will think about it.
   if qas_took
-    qas_hesht: And you carry glass that is not yours. It sings in your pack. Did you think it would not?
+    qas_hesht: But you carry glass that is not yours. I can hear it singing in your pack.
     choice
       "I'm sorry. Here. Take it back." if has qas_cairn_glass
         take qas_cairn_glass
-        qas_hesht: Returned is not untaken. But it is returned. Most never do. The stone goes back on the cairn. Your track stays crooked. I give you the guide. I do not give you the name of friend.
+        qas_hesht: You should not have taken it. But you gave it back, and most never do. The stone will go back on the cairn. You may have your guide. But I do not call you a friend.
       "It was one stone."
-        qas_hesht: Zhirr said that. Word for word. I give you the guide because I said I would, and I keep what I say. Nothing more. Do not ask my people for anything more.
+        qas_hesht: Zhirr said the same thing. I promised you a guide, so you may have one. Do not ask my people for anything more.
   else
-    qas_hesht: And you took nothing. The cairn is whole. I have counted softskins who passed the cairn with empty hands. Now I can count to one.
+    qas_hesht: And you took nothing. The cairn is whole. You are the first softskins to pass it with empty hands. We will remember that.
     set qas_trial_honour
     rep calligarchy 2
-  qas_hesht: Ssevrik. You have the dune-sense and you talk too much. Go with them. It will be good for all of you.
-  qas_ssevrik: I talk the right amount, Elder. For three.
+  qas_hesht: Ssevrik. You read the dunes well, and you talk too much. Go with them.
+  qas_ssevrik: I talk just enough, Elder. For three people.
   set qas_guide
   xp 300
   if party saffi
-    saffi: Thank you, Elder. Truly. I'll have it written into the... no. No, I won't have it written anywhere. I'll just remember it.
-    qas_hesht: (the eyelid) Good. That one learns.
-  * A hatchling comes through the tent flap at a run, forgets every word it was sent with, and points north.
-  * You go out. North, over the dunes, where there should be only sky: a column of smoke, grey-white, leaning a little, thick as a tower. It is a day's march off and you can see it plainly.
-  qas_ssevrik: That is not a cook-fire. That is not a caravan. That is a great deal of something very dry.
+    saffi: Thank you, Elder. Truly. I'll have it written into the... no. I'll just remember it.
+    qas_hesht: Good. That one learns.
+  * A Serrak child runs into the tent, too out of breath to speak, and points north.
+  * You go outside. Far to the north, beyond the dunes, a thick column of grey smoke is rising. It is a day's march away.
+  qas_ssevrik: That is not a cook-fire. That is not a caravan. Something very big is burning.
   if party saffi
-    saffi: The oil. The oil in the east court. "Pending". She stayed the order and he's burned it ANYWAY...
+    saffi: The oil! The oil in the east court! She put the order on hold, and he's burned it ANYWAY...
   if party corwin
-    corwin: Always a procedure. Up. We march through the night.
+    corwin: I knew it. On your feet. We march through the night.
   quest mq04 70
 
 [npc qas_ssevrik]
@@ -586,11 +586,11 @@ sprite = char.serrak
 face = face.folk.serrak.0
 script:
   if q.mq04 < 60
-    qas_ssevrik: You are the softskins with the wax. I am Ssevrik. I read dunes. I am told I also read them aloud, too often. Speak to the Elder. Then perhaps to me.
+    qas_ssevrik: You are the softskins with the wax seal. I am Ssevrik. I read dunes. They say I talk too much. Speak to the Elder first, then to me.
   elif q.mq04 < 70
-    qas_ssevrik: Advice, free. On the Track: the scorpions are deaf, the serpents are not. The wraiths were people. Be civil while you hit them.
+    qas_ssevrik: Some advice, for free. On the Track, the scorpions are deaf, but the serpents are not. And the wraiths were people once.
   else
-    qas_ssevrik: Why are you standing? The smoke is north. I am behind you. I am faster than I look. Everything is.
+    qas_ssevrik: Why are you standing here? The smoke is in the north. Go! I will be right behind you.
 
 [npc qas_ssevrik_tomb]
 name = Ssevrik
@@ -598,64 +598,64 @@ sprite = char.serrak
 face = face.folk.serrak.0
 script:
   if q.mq04 < 80
-    qas_ssevrik_tomb: The door, as promised. You are early for it. Your city is on fire; I would see to that first. The door has waited eleven reigns. It is good at it.
+    qas_ssevrik_tomb: This is the door, as I promised. But your city is on fire. Go there first. The door will wait.
   elif q.mq04 == 80
-    qas_ssevrik_tomb: Here it is. I read the way; I do not read doors. That is for the small loud one. Walk up the middle.
+    qas_ssevrik_tomb: Here it is. I read dunes, not doors. The small loud one must open it. Walk up the middle.
   elif q.mq04 < 100
-    qas_ssevrik_tomb: I wait here. Serrak do not go under stone. Sand you can dig out of. Advice, free: in there, the mirrors have opinions.
+    qas_ssevrik_tomb: I will wait here. Serrak do not go under stone. If sand falls on you, you can dig yourself out. Some advice, for free: watch the mirrors in there.
   else
-    qas_ssevrik_tomb: So that is a Plume. Smaller than the stories. Everything is. I shall tell the Elder you took one thing, and were given it. It will annoy her. She will have to count to two.
+    qas_ssevrik_tomb: So that is a Plume. It is smaller than in the stories. I will tell the Elder that you took one thing, and that it was given to you.
 
 # ================================================================ the fire
 
 [script zah_fire_arrive]
 script:
-  * The square before the Library is full, and nobody in it is moving.
-  * Smoke pours from the east windows. Behind the great doors something is roaring quietly to itself. And four hundred clerks, copyists and readers stand at the fountain's edge with their hands at their sides, looking at a paper nailed to the door.
-  * It bears the Calligarch's seal. It is the order of the first of the month.
-  zah_registrar: (hoarse) The fire is lawfully set. The order was stayed, but the stay was addressed to the Keeper, and the torches were under the Physician's hand, and he holds that a stay is not a revocation. Which is correct.
-  zah_registrar: To extinguish a lawful fire wants a counter-order. We have sent to the Bureau. Window Two is considering it.
+  * The square in front of the Library is full of people. Nobody is moving.
+  * Smoke pours from the east windows. You can hear the fire behind the great doors. Four hundred clerks, copyists and readers stand by the fountain. They are looking at a paper nailed to the door.
+  * It has the Calligarch's seal. It is the order from the first of the month.
+  zah_registrar: (hoarse) This fire is legal. The Calligarch put the order on hold, but only the Keeper was told. The Physician had the torches, and he says the order was never cancelled. He is right.
+  zah_registrar: We may not put out a legal fire without a counter-order. We have sent to the Bureau for one. Window Two is thinking about it.
   run qas_saffi_forward
   if party saffi
-    * Saffi climbs onto the rim of the Scribes' Fountain. She is shaking. She has pushed her hood all the way off.
-    saffi: Three things! One! I am Safiya al-Zahir, of the blood of the First Calligarch, and I am giving a counter-order, verbally, NOW!
-    saffi: Two! Anyone who wants it in writing can have it in writing AFTERWARDS, in triplicate, I will sign until my hand falls off!
+    * Saffi climbs onto the edge of the Scribes' Fountain. She is shaking. She pushes her hood all the way off.
+    saffi: Three things! One! I am Safiya al-Zahir, of the blood of the First Calligarch, and I am giving you a counter-order NOW!
+    saffi: Two! If anyone wants it in writing, I'll write it AFTERWARDS! I'll sign it as often as you like!
     saffi: Three! BUCKETS!
   else
-    "Saffi": (from the rim of the fountain, hood off, shaking) I am Safiya al-Zahir, of the blood, and I am giving a counter-order, NOW! You can have it in writing afterwards! BUCKETS!
-  * For one breath, nothing. Then the Registrar, who has not done an unauthorised thing in thirty years, takes off his robe of office, dips it in the fountain, and runs at the doors. And then everybody is moving.
+    "Saffi": (from the edge of the fountain, hood off, shaking) I am Safiya al-Zahir, of the blood, and I am giving you a counter-order NOW! I'll put it in writing afterwards! BUCKETS!
+  * For a moment nobody moves. Then the Registrar takes off his robe, dips it in the fountain and runs at the doors. Now everybody is moving.
   set qas_fire 1
   if party corwin
-    corwin: Two lines! Full buckets up the left, empties down the right! You, with the ledger, PUT IT DOWN, you're a pair of hands now! Move!
+    corwin: Two lines! Full buckets up the left, empty ones down the right! You there, PUT THE LEDGER DOWN and take a bucket! Move!
   if zah_watch
-    * And from inside, against all sense, comes an answering shout. Parviz and his Readers' Watch were on their shift when the oil went up. They have been fighting it with sand-buckets and wet carpets for half an hour, bay by bay, and Ibid is sitting on the catalogue.
+    * Someone shouts back from inside. It is Parviz and his Readers' Watch! They were in there when the fire started. They have been fighting it with sand and wet carpets for half an hour. Ibid the cat is sitting on the catalogue.
     add qas_fire 1
   if qas_trial_honour
-    qas_ssevrik: Hss. Three of my kin are at the east gate with the salt-sleds. Sand kills fire better than water. And we owe the one who took nothing. (He whistles, twice, a sound like a blade on a stone.)
-    * Within minutes there are Serrak in the square, dragging sleds heaped with sand, saying nothing to anybody, going straight in.
+    qas_ssevrik: Hss. Three of my people are at the east gate with salt-sleds. Sand kills fire better than water. And you took nothing from us, so we will help. (He whistles twice.)
+    * Soon there are Serrak in the square, pulling sleds full of sand. They go straight in.
     add qas_fire 1
   if q.zah_arena == 100 and !zah_arena_thrown
-    * A roar from the north avenue: Khalid, bare to the waist, with a water-barrel on each shoulder and the whole roster of the Arena behind him rolling more.
-    zah_khalid: Forty years I've been carried out of that pit to the sound of this city cheering! Somebody cheer, I'm working!
+    * Someone roars from the north avenue. It is Khalid, with a water-barrel on each shoulder. All the fighters of the Arena are behind him, rolling more barrels.
+    zah_khalid: You've cheered me for forty years! Now come and help me carry these!
     add qas_fire 1
-  * The line is formed. The east hall is past saving; the dome is not, yet. Brother Sallow is inside: they saw him go in with a censer and a taper, walking, not hurrying. You have time for one thing before you go after him. Perhaps.
+  * The line is formed. The east hall is lost, but the dome can still be saved. People saw Brother Sallow go inside with a censer and a taper. You may have time for one thing before you go after him.
   choice
     "Open the Founder's Cistern." if qas_knows_cistern
-      * The valve-house is up an iron stair on the Library's flank. You take it three steps at a time.
+      * The valve-house is at the top of an iron stair on the side of the Library. You run up.
       if qas_cistern_fixed
-        * The new bronze wheel turns as if it had been waiting eleven years for the chance, which it has. Somewhere overhead a sluice bangs open, and forty thousand gallons of the First Calligarch's forethought come down through the ceilings of the lower stacks like the end of a drought.
+        * The new bronze wheel turns easily. Somewhere above you a gate bangs open. Forty thousand gallons of water pour down through the ceilings of the lower stacks.
         if party saffi
           saffi: MIRZA! Somebody find Mirza and tell him! Tell him it WORKS!
         add qas_fire 2
       else
-        * The old wheel is green with age. You throw your weight on it. It turns a quarter, shrieks, and comes off in your hands, as Mirza said for eleven years that it would. Above you the cistern sits full and useless. You have lost minutes you did not have.
+        * The old wheel is green with age. You push as hard as you can. It turns a little, shrieks, and comes off in your hands, just as Mirza said it would. The cistern is full, and you can't open it. You have lost precious minutes.
         add qas_fire -1
-    "The copyists in the east room. Get them out first."
-      * The east reading room is the worst of it. A dozen junior copyists are at the far end, behind a fallen stack, and not one of them has let go of the book they were working on.
-      * You get them out. It costs you your eyebrows and several minutes. They go straight from the door to the bucket line, still clutching the books, and the line is twelve hands longer.
+    "Get the copyists out of the east room first."
+      * The east reading room is burning badly. A dozen young copyists are trapped at the far end, behind a fallen shelf. They are all still holding their books.
+      * You get them out. It takes several minutes, and your eyebrows are gone. The copyists run straight to the bucket line to help.
       set qas_copyists_saved
       xp 200
-    "No time. Sallow."
+    "No time. Go after Sallow."
       * You go in.
   quest mq04 75
   warp zah_lib_fire A
@@ -665,41 +665,41 @@ name = Brother Sallow
 sprite = char.sallow
 face = face.sallow
 script:
-  * He is standing in the middle of the great hall, under the dome, in the one place the smoke has not reached. He has a censer in one gloved hand and a taper in the other. Around him the shelves are burning gently, like candles on a cake. He is humming.
-  zah_sallow_fire: There you are. Mind the floor, it is hot. Sit, if you can find a seat. You must be so tired.
-  zah_sallow_fire: I did try the quiet way. A little smoke, a floor at a time; nobody would have felt a thing. One morning the city would simply have woken with nothing to remember, and been so rested. But you would go downstairs.
+  * Sallow is standing in the middle of the great hall, under the dome, where there is no smoke. He holds a censer in one hand and a taper in the other. The shelves are burning all around him. He is humming.
+  zah_sallow_fire: There you are. Mind the floor, it is hot. You must be so tired.
+  zah_sallow_fire: I did try the quiet way. A little smoke, one floor at a time. Nobody would have felt a thing. One morning the whole city would have woken up with nothing to remember. But you had to go downstairs.
   if party saffi
-    saffi: She STAYED it! The order was stayed!
-    zah_sallow_fire: She did. And never revoked it, the dear woman, because she could not bear to say she had been wrong. People will keep hold of the most painful things. That is the whole of my practice.
+    saffi: She put the order on HOLD! You had no right!
+    zah_sallow_fire: She did. But she never cancelled it. She could not bear to say she had been wrong, the poor woman. I could have taken that pain away too.
   choice
     "Put the taper down. Please."
-      zah_sallow_fire: "Please." How nice. Nobody says it to me. No, my dear. But thank you.
-    "You're not a physician. You're an arsonist with a bedside manner."
-      zah_sallow_fire: I have sat by ten thousand beds. Do you know what they all ask for, at the end? Not more. Never more. "Make it stop." I am only the first doctor to listen.
+      zah_sallow_fire: "Please." How nice. Nobody ever says that to me. No, my dear. But thank you.
+    "You're not a doctor. You burn things."
+      zah_sallow_fire: I have sat with ten thousand dying people. At the end they all say the same thing. "Make it stop." I am only doing what they ask.
     "I'm going to hurt you now."
-      zah_sallow_fire: I know. It is all right. I shall not remember it.
-  zah_sallow_fire: Every book in this house is somebody's pain, written down so that it can go on hurting strangers for a thousand years. I am not burning a library. I am lancing one.
+      zah_sallow_fire: I know. It is all right. I will not remember it.
+  zah_sallow_fire: Every book in here is full of somebody's pain. It has been hurting people for a thousand years. When the books are gone, the pain will be gone too.
   if party corwin
-    corwin: I held a line once while men like you did their "kindness" to a village behind me. I've had nine years to think what I should have done instead. Thank you for the second chance.
+    corwin: Men like you did their "kindness" to a village once, while I held the line in front of it. For nine years I've thought about what I should have done. This time I'll do it.
   if party elowen
-    elowen: There was a woman in a glade who spoke as you do, and my mother smiles now and does not know me. Raise that censer and I will put an arrow through the hand that holds it.
+    elowen: A woman in a glade spoke as you do. Now my mother smiles and does not know me. If you raise that censer, I will shoot you.
   battle brother_sallow noflee
-  * The censer rolls away across the tiles, spilling the last of its white smoke, and goes out. Sallow is down on one knee, gloves scorched through, still smiling.
-  zah_sallow_fire: Oh, well done. You see? That hurt. And you will carry it. I would have spared you.
+  * The censer rolls away across the floor and goes out. Sallow is down on one knee. His gloves are burned through. He is still smiling.
+  zah_sallow_fire: Oh, well done. But that hurt you too, didn't it? And you will remember it. I would have spared you that.
   fx shake
-  * Overhead a beam lets go. A burning stack comes down across the aisle between you, and the far end of it comes down on Brother Sallow's legs. He does not cry out. He looks at it with mild professional interest.
-  zah_sallow_fire: Ah. Now that is a mercy. Go on, my dears. The line needs you. I am quite comfortable.
+  * A beam breaks overhead. A burning bookcase falls between you, and the end of it lands on Brother Sallow's legs. He does not cry out.
+  zah_sallow_fire: Ah. That is all right. Go on, my dears. They need you out there. I am quite comfortable.
   choice
     "Get him out. Nobody burns."
-      * It takes three of you and it takes too long. He weighs nothing. He thanks you, pleasantly, the whole way to the door, and asks if you are sleeping well.
+      * It takes three of you, and it takes too long. He thanks you all the way to the door, and asks if you are sleeping well.
       set qas_sallow_spared
       add qas_fire -1
-      * The Inkguard take him at the steps. Somewhere behind you, in the time it took, another gallery has caught.
-    "Leave him. The books can't walk out."
-      * You leave him. When you look back from the door the fallen stack has burned through, and there is nobody under it, and no body either: only a pair of bleached gloves, laid neatly side by side.
+      * The Inkguard arrest him on the steps. While you were carrying him out, another gallery caught fire.
+    "Leave him. We have to save the books."
+      * You leave him. When you look back from the door, the bookcase has burned through. There is nobody under it. There is only a pair of white gloves, laid neatly side by side.
       set qas_sallow_left
-    "Leave him. He chose his fire."
-      * You go. Behind you he begins to hum again. When the Inkguard search the hall afterwards they find the stack, and the scorched tiles, and a pair of bleached gloves laid neatly side by side. Nothing else.
+    "Leave him. He started this fire."
+      * You go. Behind you, he begins to hum again. Later the Inkguard search the hall. They find the bookcase, and a pair of white gloves laid neatly side by side. They do not find a body.
       set qas_sallow_left
   run zah_fire_result
 
@@ -709,12 +709,12 @@ script:
   time 180
   if qas_fire >= 2
     set library_saved
-    * It takes the rest of the day. Bucket by bucket, sled by sled, bay by bay. At some point you realise that the roaring has stopped and what you can hear is four hundred people coughing.
-    * The east reading room is gone, and nine bays of the upper gallery. The dome stands. Under it, shelf upon shelf, soot-streaked and steaming and entire: the Great Library of Zahirat.
+    * It takes the rest of the day, with buckets and sleds of sand. At last the roaring stops. The fire is out.
+    * The east reading room is gone, and nine bays of the upper gallery. But the dome still stands. The shelves under it are black with soot and dripping wet, and full of books. The Great Library of Zahirat is saved.
     if qas_cistern_fixed and qas_knows_cistern
-      * In the square an old man with a ring of keys is sitting on the fountain's rim, weeping and laughing, telling anyone who passes that it only wanted a valve-wheel, bronze, one, and that he has the paperwork.
+      * Old Mirza is sitting on the edge of the fountain, laughing and crying. He tells everyone who passes that all it needed was one bronze valve-wheel.
     if zah_watch
-      * Parviz comes out last, black to the eyes, with the cat inside his robe. Neither will be parted from the other.
+      * Parviz comes out last, black with soot. He has the cat inside his robe.
   else
     set library_burned
     tile zah_library 1,1 z
@@ -734,38 +734,38 @@ script:
     tile zah_library 5,9 z
     tile zah_library 12,9 %
     tile zah_library 14,9 z
-    * It takes the rest of the day, and it is not enough. There were too few hands, or too few minutes; afterwards nobody can agree which. A little before sunset the dome goes in, slowly, with a sound like a very large book being closed.
-    * What the line saves is what could be carried: some thousands of volumes, heaped on the wet stones of the square, and Keeper Yusra standing over them with the catalogue in her arms.
+    * It takes the rest of the day, and it is not enough. There were too few people and too little time. A little before sunset, the dome falls in.
+    * A few thousand books are saved. They lie in heaps on the wet stones of the square. Keeper Yusra stands over them with the catalogue in her arms.
     if qas_sallow_spared
-      * You pulled a man out of that. You would do it again. You count the minutes anyway, and you will go on counting them.
-    * Ash falls on Zahirat all night. On each flake, for a moment, there is a word.
-  * Toward evening there is a stir at the edge of the square. No litter; no heralds. A woman walking down from the palace, alone, with her sleeves pinned back and soot to the elbow.
+      * You pulled a man out of that fire. You would do it again. But you keep thinking about the minutes it took.
+    * Ash falls on Zahirat all night. For a moment you can read a word on every flake.
+  * Toward evening, a woman comes down from the palace, alone and on foot. Her sleeves are pinned back, and her arms are black with soot. It is the Calligarch.
   if library_saved
-    zah_nasrin: I carried water. From the palace cistern, by the back stair. Nobody recognised me. I was told twice to keep the line moving, and once that I held a bucket like a duchess. It was the best order I have been given in twenty years.
+    zah_nasrin: I carried water from the palace cistern, by the back stair. Nobody recognised me. Someone told me I was holding the bucket wrong. I was glad to be there.
   else
-    zah_nasrin: I came down to carry water. I came too late. I was drafting the revocation. I wanted the wording to be right. (She looks at the place where the dome was.) The wording was right.
+    zah_nasrin: I came down to carry water, but I came too late. I was writing the paper to cancel the order. I wanted the words to be right. (She looks at the place where the dome was.) They were right.
   run qas_saffi_forward
   if party saffi
     saffi: Aunt.
-    zah_nasrin: Do not. Not yet. Let me say it while I am still dirty; I shall not have the courage when I am clean.
-    zah_nasrin: I signed it. I read it and I signed it. You came back from the dead and shouted at me in my own hall and you were right, and I gave you seven days when I should have given you the torches.
+    zah_nasrin: Wait. Let me say this now, before I lose my courage.
+    zah_nasrin: I read that order, and I signed it. You came home and shouted at me in my own hall, and you were right. I gave you seven days. I should have cancelled it at once.
     if library_saved
-      zah_nasrin: And you saved it anyway. With a verbal order. From a fountain. It is the most irregular act of state in the history of the Dominion and I mean to have it entered in the rolls exactly as it happened, including "buckets".
-      saffi: (not far from tears, and furious about it) It was three things. I had three things. I didn't get to the third, there wasn't time, the third was going to be very good...
+      zah_nasrin: And you saved the Library anyway. You gave an order from a fountain! It was against every rule we have. I will have it written down exactly as it happened, with the word "buckets".
+      saffi: (nearly crying) I had three things to say. "Buckets" wasn't even the real third one! The real one was going to be very good...
     else
-      zah_nasrin: And I have nothing to give you for it but a ruin, and the truth, which I find I can at least still sign.
-      saffi: (very quietly) I had a ladder in there. When I was five. I know that's not... it's a stupid thing to think of. I had my own ladder.
-      zah_nasrin: (she puts a sooty hand, not at all like a Calligarch, on the back of her niece's cropped head) It is not stupid. I had it made for you.
+      zah_nasrin: And now it is gone. I can't give it back to you. I can only tell you that it was my fault.
+      saffi: (very quietly) I had a ladder in there when I was five. I know it's a stupid thing to think of now. I had my own ladder.
+      zah_nasrin: (she puts a sooty hand on her niece's head) It is not stupid. I had it made for you.
   else
-    zah_nasrin: Safiya. I signed it. I read it, and I signed it, and you were right. Let it be entered in the rolls that the Calligarch said so, in the square, with dirt on her.
-  zah_nasrin: The Tomb of the First Calligarch opens to his blood. I am too much a coward to face what he left there. I have just proved it before the whole city. Safiya is not. The door is hers, and whatever is behind it is yours, lamplighter, by my hand and seal.
+    zah_nasrin: Safiya. I read that order, and I signed it, and you were right. Let everyone here remember that I said so.
+  zah_nasrin: The Tomb of the First Calligarch opens to his blood. I am afraid of what he left there. Safiya is not. She may open the door. And the Plume behind it is yours, lamplighter. You have my word and my seal.
   if party corwin
-    corwin: Ma'am. For what it's worth, from one who's signed a bad order to one who's obeyed one: the day after is the hard part. You get up. You carry the next bucket. That's all there is to it. It's enough.
-    zah_nasrin: ...You are the knight of Greywatch. I had the reports. I thought you a cautionary tale. I see I misfiled you.
+    corwin: Ma'am. I once obeyed a bad order, and you signed one. The day after is the hardest. You get up and you carry the next bucket. That's all you can do.
+    zah_nasrin: ...You are the knight of Greywatch. I read the reports, and I thought badly of you. I was wrong.
   rep calligarchy 10
   xp 900
   heal
-  * Ssevrik is waiting at the south gate. The Tomb of the First Calligarch is marked on your map: south-east of the city, beyond the dunes.
+  * Ssevrik is waiting at the south gate. The Tomb of the First Calligarch is marked on your map. It is south-east of the city, beyond the dunes.
   quest mq04 80
 
 # ================================================================ the Tomb
@@ -773,98 +773,98 @@ script:
 [script qas_tomb_open]
 script:
   run qas_saffi_forward
-  * The door is a single slab of white stone with no handle, no hinge and no seam. Cut across it, at the height of a child's eye, is one line in a hand so old that the letters look like tools.
+  * The door is one slab of white stone. It has no handle and no keyhole. One line of very old writing is cut across it, low down, where a child could read it.
   if party saffi
-    saffi: "Let the one who comes read aloud what I could not." Hm. No keyhole. No glyph-socket. Three things it could be. One: a spoken ward. Two: a blood-ward, in which case, ugh. Three...
-    * She has put her palm flat on the stone while she talks, the way one leans on a doorframe. The slab is no longer there. There is a stair going down, and cool air that smells of paper.
-    saffi: ...Three, it just knows. That's actually a bit insulting. I had a whole analysis.
+    saffi: "Let the one who comes read aloud what I could not." Hm. No keyhole. It could be three things. One: a ward that opens to a word. Two: a ward that wants blood, and ugh. Three...
+    * She leans her hand on the stone while she talks. The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
+    saffi: ...Three, it just knows me. And I had so many ideas to try!
     choice
       "Ready?"
-        saffi: No. Yes. I've spent my whole life running away from being his blood, and the first door it's ever opened is a tomb. I'd like that noted. Come on.
+        saffi: No. Yes. I ran away because I didn't want to be his heir, and now I'm opening his tomb. Come on.
       "After you, Your Highness."
-        saffi: I will set fire to your hat. I have done it before, to better hats.
+        saffi: Call me that again and I'll set fire to your hat.
       "Lamp, eye, hand. Remember."
-        saffi: "First the lamp, then the eye, then the hand." Light it, read it, sign it. He had it cut under every statue of himself. Either he was very wise or he was reminding himself. Come on.
+        saffi: "First the lamp, then the eye, then the hand." Light it, read it, sign it. He had that cut under all his statues. It may help us in there. Come on.
   else
-    "Saffi": "Let the one who comes read aloud what I could not." No keyhole. Three things it could be...
-    * She has put her palm flat on the stone while she talks. The slab is no longer there. There is a stair going down, and cool air that smells of paper.
-    "Saffi": ...Or it just knows. I had a whole analysis. Come on. I'm coming with you; it's my ancestor.
-  qas_ssevrik_tomb: I wait here. Sand you can dig out of.
+    "Saffi": "Let the one who comes read aloud what I could not." No keyhole. It could be three things...
+    * She leans her hand on the stone while she talks. The slab is gone. Behind it a stair goes down. The air is cool and smells of paper.
+    "Saffi": ...Or it just knows me. Come on. I'm coming with you. He's my ancestor.
+  qas_ssevrik_tomb: I will wait here. I do not go under stone.
   quest mq04 90
 
 [script qas_tomb_r1]
 script:
-  * A bronze door. Before it, on a pivot, a mirror of polished silver as tall as a man; above, a shaft cut up through the rock lets one blade of daylight fall on the mirror's face. An inscription:
+  * You come to a bronze door. In front of it stands a tall silver mirror that can be turned. A beam of daylight falls on it from a shaft in the roof. There is some writing:
   * "I AM LIT AND MAKE NO LIGHT. I SHOW THE SCHOLAR HIS FACE AND KEEP NONE OF MY OWN. THE VAIN MAN TURNS ME ONE WAY, THE WISE ANOTHER. TURN ME."
   choice
-    "Turn the mirror to throw the light on the door."
-      * The beam swings across the wall and settles on the bronze. Where it rests, letters wake in the metal: READ ON. The door opens inward without a sound.
+    "Turn the mirror to shine the light on the door."
+      * The light moves across the wall and onto the bronze. Two words appear in the metal: READ ON. The door swings open.
       if party saffi
-        saffi: The vain man lights himself. The wise one lights the page. He'd have got on with Hesper. They could have been insufferable together.
+        saffi: The vain man lights himself. The wise one lights the page. Hesper would have liked him.
       xp 250
     "Turn the mirror to face yourself."
-      * Your own face, soot and all, lit like a saint's. It is a good face. From the alcoves on either side comes the grinding of stone feet.
+      * You see your own face, brightly lit. On both sides of you, stone feet begin to move.
       "Mirror guardian": THE VAIN MAN LIGHTS HIMSELF.
       battle mirror_guardian tomb_scarab tomb_scarab
-      * Among the rubble the mirror has swung, of its own weight, to face the door. The bronze opens.
+      * The fight has knocked the mirror round to face the door. The bronze door opens.
     "Cover the shaft. Put the light out."
-      * Darkness. Then a dry voice from the alcoves: "HE WHO WILL NOT LIGHT THE LAMP SHALL NOT READ." Stone feet, grinding.
+      * It goes dark. A dry voice says: "HE WHO WILL NOT LIGHT THE LAMP SHALL NOT READ." You hear stone feet moving.
       battle mirror_guardian mirror_guardian
-      * When the dust settles the daylight is back on the mirror, and the mirror on the door. The bronze opens.
+      * When the dust settles, the daylight is back on the mirror, and the mirror shines on the door. The bronze door opens.
   set qas_r1
 
 [script qas_tomb_r2]
 script:
-  * A second door, of black stone. Set into it are three bronze glyph-plates, each as large as a shield: a LAMP, an open EYE, and a HAND holding a pen. Below them: "IN THE ORDER I LEARNED TOO LATE."
+  * The second door is black stone. There are three bronze plates in it: a LAMP, an open EYE, and a HAND holding a pen. Under them is written: "IN THE ORDER I LEARNED TOO LATE."
   if party brakka
-    brakka: Pressure plates. Good work, too, the seams are tight as a miser's tags. Press 'em wrong and something heavy happens. I'd stake my beard on it. Don't ask me the order, I only know it'll be the pompous one.
+    brakka: Pressure plates. Good work, too. Press them in the wrong order and something nasty will happen. Don't ask me which order. He was your Calligarch.
   choice
     "Lamp. Then the eye. Then the hand."
-      * Each plate sinks under your palm with a note like a struck bowl: low, middle, high. Light it. Read it. Then, and only then, sign it. The black door divides.
+      * You press the plates. Each one rings as it sinks: low, middle, high. Light it, read it, and only then sign it. The black door opens.
       if party saffi
-        saffi: "The order I learned too late." So he signed things blind too. Eleven reigns of us copying his maxim onto statues, and it was an apology all along.
+        saffi: "The order I learned too late." So he signed things without reading them too! We put his words on all those statues, and he was telling us he was sorry.
       xp 300
     "Hand. Then the eye. Then the lamp."
-      * Sign, then read, then bring a light to see what you have done. The plates sink; the notes come out sour. From the walls, sand begins to pour, and things in it.
+      * That means you sign first, then read, then light the lamp. It is the wrong order. The plates ring badly. Sand pours out of the walls, and there are things in it.
       battle sand_wraith sand_wraith tomb_scarab tomb_scarab
-      * The sand drains away. The plates have reset themselves in a different order: lamp, eye, hand. The door divides, as if embarrassed for you.
+      * The sand drains away. The plates sink by themselves, in the right order: lamp, eye, hand. The door opens.
     "Eye. Then the lamp. Then the hand."
-      * To read in the dark, and light the lamp after. The second note is wrong. The floor shivers and gives up what was under it.
+      * You can't read in the dark, before the lamp is lit. The second plate rings badly. The floor shakes, and something comes up out of it.
       battle glass_serpent glass_serpent sand_wraith
-      * The plates reset: lamp, eye, hand. The door divides.
+      * The plates sink by themselves, in the right order: lamp, eye, hand. The door opens.
   set qas_r2
 
 [script qas_tomb_r3]
 script:
-  * The third door is not a door. It is a wall of pigeonholes, floor to roof, thousands of them, and in each a sealed scroll grey with dust. In the middle a space has been left, and in the space a brass tablet:
+  * The third door is a wall of small shelves, from floor to roof. There are thousands of sealed scrolls in them, grey with dust. In the middle is a brass plate:
   * "I HOLD TEN THOUSAND WORDS AND HAVE SAID NONE. OPEN ME AND I BEGIN. CLOSE ME AND I WAIT. I AM WHAT THE CALLIGARCH FEARED MORE THAN FIRE. NAME ME, AND PASS."
   choice
     "A locked library."
-      * Nothing happens. Then, from several of the pigeonholes, scrolls unroll themselves, and have teeth.
+      * Nothing happens. Then some of the scrolls unroll themselves. They have teeth.
       battle scroll_mimic scroll_mimic scroll_mimic paper_golem
-      * A scroll that was only a scroll falls open at your feet. It is a petition, a thousand years old, about a wall. Its seal has never been broken. The wall of pigeonholes swings back.
+      * One real scroll falls open at your feet. It is a letter to the Calligarch, a thousand years old, asking for help with a wall. Nobody had ever broken the seal. The wall of shelves swings back.
     "An unread book."
-      * The tablet rings. All down the wall the dust lifts from ten thousand seals at once, and you see that every one of them is whole. Not one of these was ever opened.
+      * The brass plate rings. The dust lifts from all the scrolls at once. You can see that every seal is whole. Nobody ever opened any of these.
       if party saffi
-        saffi: Petitions. Look at the dockets: "A widow of Tamar, concerning a well." "The saltmen, concerning wages." These are everything anyone ever asked him for that he never got round to. He had them buried with him.
-        saffi: He didn't fear fire. Fire's quick. He feared THESE.
+        saffi: They're petitions! People asking the Calligarch for help. "A widow of Tamar, about a well." "The saltmen, about wages." He never read them. He had them buried with him.
+        saffi: He wasn't afraid of fire. He was afraid of THESE.
       xp 350
-      * The wall of pigeonholes swings back.
+      * The wall of shelves swings back.
     "A grave."
-      * "NO," says the brass, in a small dry voice. "A GRAVE HAS BEEN READ TO THE END." The pigeonholes rustle.
+      * "NO," says the brass plate. "A GRAVE HAS BEEN READ TO THE END." The scrolls begin to move.
       battle scroll_mimic scroll_mimic sand_wraith
-      * The wall swings back regardless. You have the feeling of having been marked down.
+      * The wall of shelves swings back anyway.
   set qas_r3
 
 [script qas_tomb_guard]
 script:
-  * A long gallery, lined on both sides with statues holding polished shields. In each shield, as you pass, your reflection is a step behind you. At the far end the reflections stop, turn, and climb down.
-  "Mirror guardian": WHO COMES TO THE PEN COMES THROUGH US. WE HAVE READ YOU. YOU ARE... (a grinding pause) ...WE CANNOT READ THIS ONE.
-  "Mirror guardian": IRREGULAR. PROCEED TO REMOVAL.
+  * You enter a long gallery. Statues with shiny shields stand on both sides. You can see yourself in the shields, but your reflections are one step behind you. At the far end they stop, turn round and climb out.
+  "Mirror guardian": WHO COMES TO THE PEN MUST PASS US. WE HAVE READ YOU. YOU ARE... (a grinding pause) ...WE CANNOT READ THIS ONE.
+  "Mirror guardian": THIS IS AGAINST THE RULES. YOU WILL BE REMOVED.
   if party corwin
-    corwin: Even the statues have forms to fill. Behind me. They'll throw back whatever's thrown at them; let me give them something dull to look at.
+    corwin: Get behind me. They'll throw back whatever you throw at them, so be careful with your magic.
   battle mirror_guardian mirror_guardian ink_elemental noflee
-  * The shields ring on the floor, one after another, and are only bronze. Past the gallery a last stair goes down, and there is light at the bottom of it: not lamplight. The light of very early morning.
+  * The shields fall to the floor and are only bronze. At the end of the gallery a last stair goes down. There is light at the bottom, like early morning.
   set qas_r4
 
 [npc qas_djinn]
@@ -873,119 +873,119 @@ sprite = char.ghost
 face = face.folk.ghost.0
 script:
   if plume_dawn
-    * A heap of scrolls, each with its seal neatly broken, stacked as if for filing. On the topmost someone has written, in a hurried seventeen-year-old hand: "Granted. S."
+    * There is a heap of scrolls here, with their seals broken. On the top one someone has written in a hurry: "Granted. S."
   else
     run qas_djinn_scene
 
 [script qas_djinn_scene]
 script:
-  * The burial chamber is round and bare. In the middle, a plain stone desk. On the desk, a pen-stand; and standing in it, upright, shedding the light of the first minute of morning over everything, a single white feather.
-  * There is no body. Where a body would lie, there is paper: a drift of sealed scrolls, waist-deep, filling the chamber from wall to wall.
-  * The drift stirs. It rises. Scrolls unroll into arms, four of them; a dozen more wind themselves into a body, a throat, a head. The face is a single sheet, quite blank. When it speaks, it is in ten thousand voices, each of them patient.
-  qas_djinn: A PETITIONER. STATE YOUR BUSINESS. YOU WILL BE HEARD IN YOUR TURN.
+  * The burial chamber is round. In the middle is a plain stone desk with a pen-stand on it. In the pen-stand is a single white feather. It fills the room with morning light. It is the Plume of Dawn.
+  * There is no body. The whole room is waist-deep in sealed scrolls.
+  * The scrolls begin to move. They rise up and turn into a body with four arms and a head. The face is a blank sheet of paper. It speaks with ten thousand voices.
+  qas_djinn: A PETITIONER. SAY WHAT YOU WANT. YOU MUST WAIT YOUR TURN.
   qas_djinn: YOUR TURN IS AFTER OURS. WE HAVE BEEN WAITING ELEVEN HUNDRED YEARS.
   choice
     "Who are you?"
-      qas_djinn: WE ARE THE WELL AT TAMAR. WE ARE THE WAGES OF THE SALTMEN. WE ARE A BOUNDARY STONE, A STOLEN GOAT, A SON TAKEN FOR THE LEVY. WE ARE EVERYTHING HE WAS ASKED AND DID NOT READ.
+      qas_djinn: WE ARE THE WELL AT TAMAR. WE ARE THE WAGES OF THE SALTMEN. WE ARE A STOLEN GOAT, AND A SON TAKEN FOR THE ARMY. WE ARE ALL THE LETTERS HE DID NOT READ.
     "We've come for the Plume."
-      qas_djinn: EVERYONE COMES FOR THE PEN. NO ONE COMES FOR THE POST.
-    "I can't be read either. We might get on."
-      qas_djinn: (the blank face turns toward you; ten thousand voices falter, for a moment, into perhaps nine thousand) ...NO DOCKET. NO NAME. NO PRIOR CORRESPONDENCE. HOW RESTFUL. STAND ASIDE, BLANK ONE. OUR QUARREL IS WITH THE BLOOD.
+      qas_djinn: EVERYONE COMES FOR THE PEN. NO ONE COMES FOR THE LETTERS.
+    "Nobody can read me either."
+      qas_djinn: (the blank face turns to you) ...NO. YOU HAVE NO NAME WE CAN READ. STAND ASIDE, BLANK ONE. WE ARE ANGRY WITH HIS FAMILY, NOT WITH YOU.
   run qas_saffi_forward
   if party saffi
-    qas_djinn: YOU. HIS HAND IS IN YOUR HAND. HE SIGNED AND SIGNED AND NEVER BROKE A SEAL OF OURS. AT THE END HE HAD US CARRIED DOWN WITH HIM AND SET HIS PEN ON TOP, AND SAID: LET NONE TAKE IT WHO WILL NOT FIRST ANSWER THESE.
+    qas_djinn: YOU. YOU ARE OF HIS BLOOD. HE NEVER OPENED ONE OF US. WHEN HE DIED HE HAD US BROUGHT DOWN HERE, AND PUT HIS PEN ON TOP. HE SAID: WHOEVER TAKES IT MUST FIRST ANSWER THESE.
     saffi: All of them? There must be ten thousand!
-    qas_djinn: TEN THOUSAND AND FORTY. WE HAVE COUNTED. WE HAVE HAD THE TIME.
+    qas_djinn: TEN THOUSAND AND FORTY. WE COUNTED.
     saffi: I can't answer ten thousand petitions! I'm seventeen! I failed Administrative Law! On purpose!
-    qas_djinn: THEN YOU ARE AS HE WAS. AND WE SHALL FILE YOU WITH HIM.
+    qas_djinn: THEN YOU ARE LIKE HIM. AND YOU WILL STAY DOWN HERE WITH HIM.
   else
-    qas_djinn: THE BLOOD IS WITH YOU. HE NEVER BROKE A SEAL OF OURS. HE SAID: LET NONE TAKE THE PEN WHO WILL NOT FIRST ANSWER THESE. TEN THOUSAND AND FORTY. NONE CAN. WE SHALL FILE YOU WITH HIM.
+    qas_djinn: ONE OF HIS BLOOD IS WITH YOU. HE NEVER OPENED ONE OF US. HE SAID: WHOEVER TAKES THE PEN MUST FIRST ANSWER THESE. THERE ARE TEN THOUSAND AND FORTY. YOU CANNOT. YOU WILL STAY DOWN HERE WITH HIM.
   if party corwin
-    corwin: Eleven hundred years' post, and it's angry. Can't say I blame it. Shields!
+    corwin: Eleven hundred years without an answer. I'd be angry too. Shields up!
   if party brakka
-    brakka: A grievance with FOUR ARMS! Oh, I like it. I'm going to hit it, mind, but I like it. Counter-argument! Up!
+    brakka: A complaint with FOUR ARMS! I like it. I'm still going to hit it. Up!
   battle unread_djinn noflee
-  * The great shape comes apart into a storm of loose scrolls and settles, slowly, back into a drift. But it is not finished. The paper heaves. The blank face begins to gather itself again out of the heap.
-  qas_djinn: WE... ARE STILL... UNREAD. YOU MAY SCATTER US UNTIL THE SUN IS COLD. WE WILL NOT BE ANSWERED BY BEING STRUCK.
+  * The great shape falls apart into loose scrolls. But it is not finished. The paper moves, and the blank face begins to form again.
+  qas_djinn: WE... ARE STILL... UNREAD. YOU CAN SCATTER US FOR EVER. HITTING US IS NOT AN ANSWER.
   if party saffi
-    saffi: No. No, you won't, will you. Wait. Wait! "Let the one who comes read aloud what I could not." It was on the DOOR. Lamp, eye, hand. I've done the lamp, I've been doing the hand all my life, I never once...
-    * She picks up the nearest scroll. Her hands are not steady. She breaks the seal: it gives with a tiny dry crack, the first of its kind in this room in eleven hundred years. She reads it. All of it. Then she reads it aloud.
-    saffi: "To the Calligarch, from Roshan, a widow of the oasis of Tamar. The Warden has reckoned my husband's share of the east well to have died with him. I have four children and a row of date palms. I ask one dipper's share, until the eldest is grown. I can pay in dates."
-    saffi: ...Nobody answered her. She'll have waited and waited, and then she... (She scrubs her face with her sleeve, furiously.) Right. Right.
-    saffi: Granted. One dipper's share. No. TWO. And he can keep the dates. Safiya al-Zahir, of the blood, for the Calligarch. I'm writing it on the back. There. Sealed. It's eleven hundred years late and I'm SORRY.
-    * The scroll in her hands gives a long breath and lies still. Only paper. And through the whole drift, ten thousand and thirty-nine seals lean, very slightly, toward her.
-    qas_djinn: (one voice now; an old woman's, tired, with the desert in it) ...Two dippers. Well. That is handsome. He might have had the dates. They were good dates.
+    saffi: No. It isn't, is it? Wait. Wait! "Let the one who comes read aloud what I could not." It was on the DOOR! We have to READ them!
+    * She picks up the nearest scroll. Her hands are shaking. She breaks the seal and reads it all. Then she reads it aloud.
+    saffi: "To the Calligarch, from Roshan, a widow of the oasis of Tamar. My husband is dead, and the Warden has taken away his share of the east well. I have four children and a row of date palms. I ask for one dipper of water a day, until the eldest is grown. I can pay in dates."
+    saffi: ...Nobody answered her. She must have waited and waited, and then she... (She wipes her face with her sleeve.) Right.
+    saffi: Granted. One dipper. No, TWO. And she can keep her dates. Signed, Safiya al-Zahir, of the blood, for the Calligarch. I'm writing it on the back. There. It's eleven hundred years late and I'm SORRY.
+    * The scroll in her hands lies still. It is only paper now. All the other scrolls turn a little toward her.
+    qas_djinn: (one voice now, a tired old woman's) ...Two dippers. Thank you. That is generous. They were good dates.
     qas_djinn: You cannot read us all, child.
-    saffi: No. But I can have you carried up, every one, and put on my aunt's desk, on top of whatever she's signing. She reads everything. It's the whole of her reputation. And I'll read some too. On the road. I'll take a sack.
-    qas_djinn: A sack. (Something like a laugh goes through the paper, a rustle, wall to wall.) Eleven Calligarchs, and the first to answer us is a truant with a sack. TAKE THE PEN, LITTLE BLOOD. IT WAS ONLY EVER A PAPERWEIGHT TO US.
+    saffi: No. But I can have you all carried up and put on my aunt's desk. She reads everything. And I'll read some too, on the road. I'll take a sack.
+    qas_djinn: A sack. (The paper rustles. It may be laughing.) ELEVEN CALLIGARCHS, AND YOU ARE THE FIRST TO ANSWER US. TAKE THE PEN, LITTLE ONE. WE NEVER WANTED IT.
   else
-    * Saffi steps past you, picks up the nearest scroll, and breaks the seal: the first in this room in eleven hundred years. She reads it. Then she reads it aloud: a widow of Tamar, asking one dipper's share of a well.
-    "Saffi": Granted. Two dippers. It's eleven hundred years late and I'm sorry. And the rest go up to my aunt's desk, every one. She reads everything.
-    qas_djinn: (one voice now, an old woman's) Two dippers. That is handsome. TAKE THE PEN, LITTLE BLOOD. IT WAS ONLY EVER A PAPERWEIGHT TO US.
-  * The drift settles. On the stone desk the feather stands in its own daybreak. It does not feel like taking it. It feels like being handed something across a counter by a clerk who has, at long last, found your form.
+    * Saffi steps past you, picks up the nearest scroll and breaks the seal. She reads it aloud. It is from a widow of Tamar, who asks for one dipper of water a day from a well.
+    "Saffi": Granted. Two dippers. It's eleven hundred years late and I'm sorry. The rest are going up to my aunt's desk. She reads everything.
+    qas_djinn: (one voice now, an old woman's) Two dippers. That is generous. TAKE THE PEN, LITTLE ONE. WE NEVER WANTED IT.
+  * The scrolls lie still. You take the shining feather from the stone desk.
   fx light
   give plume_dawn_item
   set plume_dawn
   xp 1500
   if party elowen
-    elowen: It is warm, as the Leaf was. But this one makes me want to tell you things. I think I shall stand a little further from it.
+    elowen: It is warm, as the Leaf was. But this one makes me want to tell the truth. I will stand a little further away.
   if party corwin
-    corwin: Don't wave it at me, lamplighter. I've a number of things I've been meaning not to say, and I'd like to go on meaning it.
-  * By the light of the Plume you see what the dark hid: a narrow stair behind the desk, going straight up. The First Calligarch, it seems, did not care for the long way round either.
+    corwin: Don't wave it at me, lamplighter. There are things I'd rather not say out loud.
+  * By the light of the Plume you see a narrow stair behind the desk. It goes straight up to the door.
   warp qas_tomb_gate A
   run qas_pledge
 
 [script qas_pledge]
 script:
-  * Daylight; real daylight, flat and white. Ssevrik is where you left him. He is not alone.
-  * Drawn up on the sand before the door are forty Inkguard, a litter with its curtains tied back, a Chamberlain holding a parasol at an angle of evident suffering, and, standing well out in front of all of it with dust on her hem, the Calligarch of Qasreth.
-  qas_ssevrik_tomb: She walked the last mile. I told her the litter would sink. It would not have. I wished to see if she would.
-  zah_nasrin: I could not sit in that hall and wait to be told. I find I have lost the knack of waiting to be told.
-  * She sees the Plume. By its light, for a moment, she looks exactly her age, and exactly as tired as she is, and does not seem to mind.
-  zah_nasrin: So that is what he kept under the post. ...What was in there, Safiya? What did he leave?
+  * You come out into bright daylight. Ssevrik is waiting where you left him, but he is not alone.
+  * Forty Inkguard stand in front of the Tomb with an empty litter. The Chamberlain is holding a parasol and looks unhappy. In front of them all stands the Calligarch of Qasreth, with dust on her robe.
+  qas_ssevrik_tomb: She walked the last mile. I told her the litter would sink in the sand. It would not. I wanted to see if she would walk.
+  zah_nasrin: I could not sit in that hall and wait for news.
+  * She sees the Plume. In its light she looks old and tired, and she does not try to hide it.
+  zah_nasrin: So that is the Plume. ...What was in there, Safiya? What did he leave?
   if party saffi
-    saffi: His correspondence. All of it. Unanswered. I've promised it to you. There are ten thousand and thirty-nine and they're coming up the stair this week whether you like it or not.
-    zah_nasrin: (a breath that is almost a laugh; the first you have heard from her) Of course it was. Of course it was the post.
+    saffi: His letters. Ten thousand and thirty-nine petitions that he never answered. I promised that you'd read them. They're coming up the stair this week.
+    zah_nasrin: (she almost laughs) Of course. So that is what he was ashamed of.
   else
-    "Saffi": His correspondence. Unanswered. Ten thousand and thirty-nine. I've promised it to you.
-    zah_nasrin: Of course it was. Of course it was the post.
-  zah_nasrin: {wren} of Hollowmere. Hear the Calligarch, before witnesses, and by that light, since it seems one cannot lie in it.
-  zah_nasrin: I took a poisoner for a physician because he promised to make my fear tidy. I signed away the one thing my country is for. A child and a lamplighter and a knight in second-hand mail put it right while I was choosing my words.
+    "Saffi": His letters. Ten thousand and thirty-nine petitions that he never answered. I promised that you'd read them.
+    zah_nasrin: Of course. So that is what he was ashamed of.
+  zah_nasrin: {wren} of Hollowmere. Hear me, all of you. The light of this Plume lets nobody lie.
+  zah_nasrin: I let a poisoner be my physician, because I was afraid and he promised to help. I signed an order to burn our books. You and Safiya and your friends put it right, while I sat and wrote papers.
   if library_saved
-    zah_nasrin: Qasreth owes you its memory. When you send, we come: the Inkguard, the scribes, the caravans, the wells opened along every road you name. Against the white, and whoever holds the knife. I have it here in writing. It is one line. I read it first.
+    zah_nasrin: You saved our Library. So when you call, Qasreth will come. You will have the Inkguard, the scribes, the caravans, and water from every well on your road. We will stand with you against the Pale. I have it here in writing. It is one line, and I read it first.
   else
-    zah_nasrin: Qasreth owes you what is left of its memory, and I cannot pay in armies: every hand I have is sifting ash for the next year. But you have my word, and my wells, and whatever a shamed old woman with a good pen can do. I have it here in writing. It is one line. It is all I could honestly sign.
-  zah_nasrin: And you, niece. There is a room in the palace with your ladder in it. There is a seat beside mine that has had a cushion on it and nobody else for two years. I will not say "you will". I have learned that much this week. I ask.
+    zah_nasrin: You tried to save our Library. I can't send you an army, because we need everyone to rebuild. But you have my word, and water from our wells, and any help I can give. I have it here in writing. It is one line, and I read it first.
+  zah_nasrin: And you, niece. Your ladder is in a room at the palace. The seat beside mine has been empty for two years. I will not order you to come home. I am asking you.
   if party saffi
-    saffi: (a long breath)
-    saffi: Three things. One: I love you. I've never said it, it wasn't in the protocol, I'm saying it now while there's a Plume making me. Two: I'm not coming home.
-    saffi: Not yet. There's a man with a knife going through the world a page at a time, and I'm quite good at fire, and these idiots would be dead in a week without someone to correct them. I'm keeping count.
-    saffi: Three: keep the cushion. I'll want it. Afterwards.
-    zah_nasrin: (she has to try twice) ...Then go as what you are. Not a runaway. Safiya al-Zahir, Voice of the Calligarch Abroad. I am inventing the office as I speak. Chamberlain, there will be a form.
+    saffi: (she takes a long breath)
+    saffi: Three things. One: I love you. I've never said it before, and the Plume is making me say it now. Two: I'm not coming home.
+    saffi: Not yet. There's a man with a knife who is cutting pages out of the world. I'm good at fire, and my friends need me.
+    saffi: Three: keep my seat. I'll want it afterwards.
+    zah_nasrin: (she has to try twice) ...Then you will not go as a runaway. You are Safiya al-Zahir, Voice of the Calligarch Abroad. I have just invented the title. Chamberlain, there will be a form.
     zah_hashim: (faintly) There will be eleven forms, Eminence.
-    saffi: Does it come with a hat?
-    zah_nasrin: It comes with a stipend, which you will not spend on reagents.
-    saffi: I will absolutely spend it on reagents.
+    saffi: Do I get a hat?
+    zah_nasrin: You get money. Do not spend it on things that explode.
+    saffi: I will absolutely spend it on things that explode.
     choice
       "We'll bring her back."
-        zah_nasrin: See that you do. I have signed death-warrants with a steadier hand than I shall have until then.
-      "She's the one who brings us back, mostly."
-        zah_nasrin: Yes. I begin to see that. It is a family trait. We are insufferable and we are usually right.
-      "I can't promise that. I can promise she won't be alone."
-        zah_nasrin: ...That is the first promise anyone has made me this year that I believe. Thank you.
+        zah_nasrin: Please do. I will worry until then.
+      "She's usually the one who brings us back."
+        zah_nasrin: Yes. I can believe that.
+      "I can't promise that. But she won't be alone."
+        zah_nasrin: ...I believe you. Thank you.
   else
-    "Saffi": I love you, Aunt. I'm not coming home. Not yet. Keep the cushion; I'll want it afterwards.
-    zah_nasrin: Then go as Safiya al-Zahir, Voice of the Calligarch Abroad. I am inventing the office as I speak. Chamberlain, there will be a form.
+    "Saffi": I love you, Aunt. I'm not coming home yet. Keep my seat. I'll want it afterwards.
+    zah_nasrin: Then go as Safiya al-Zahir, Voice of the Calligarch Abroad. I have just invented the title. Chamberlain, there will be a form.
     zah_hashim: (faintly) Eleven forms, Eminence.
   if party corwin
     corwin: Voice of the Calligarch. And I made her scrub the pot.
     if party saffi
-      saffi: And you'll make me scrub it tomorrow. I checked. The office carries no exemption.
+      saffi: And you'll make me scrub it tomorrow. I know you.
   if party brakka
-    brakka: A pledge in ONE LINE? Where's the surety? Where are the witnesses' marks? ...No. No, by that light, I suppose it holds. Ink that can't lie. Hrm. Don't tell Uncle I said it.
+    brakka: A pledge in ONE LINE? Where are the witnesses' marks? ...But she can't lie in that light, so I suppose it holds. Don't tell Uncle I said so.
   rep calligarchy 15
   gold 1500
   give sovereign_remedy 2
   quest mq04 100
-  * The Calligarch's column turns north. She walks beside the litter, not in it, as far as you can see her.
+  * The Calligarch and her guards turn north. She walks beside the litter for as long as you can see her.
   run plume_check

@@ -5,19 +5,19 @@ name = Not a Mountain
 kind = bounty
 region = Deepholds
 level = 60
-stage 10 = Under the high cairn in northern Brannoch something of the First Writing is awake and has been for three ages. It is on the fourth level.
+stage 10 = Something from the first world is awake under the high cairn in northern Brannoch. It is on the fourth level.
 
 [script gld_cairn_rub1]
 script:
   if q.gld_giant == 0
     quest gld_giant 10
-  * The cave wall is not a wall. Under the charcoal it has a grain, like the lines of a palm. You have been walking, for some time, along the inside of a hand.
-  * There is writing in the lines. Not letters: older. Your rubbing shows it as pressure, the way a page keeps what was written on the page above. It says, as nearly as paper can: I WAS FIRST. I WAS NOT WRONG. I WAS FIRST.
+  * The cave wall has lines in it, like the palm of a hand. It is a hand. You have been walking along the inside of it.
+  * There is writing in the lines, older than any letters you know. Somehow you can still read it: I WAS FIRST. I WAS NOT WRONG. I WAS FIRST.
 
 [script gld_cairn_rub2]
 script:
-  * A Dvarrin survey-mark, four hundred years old, and under it a prospector's note cut with a shaking chisel: "Sounded the rock. It sounded back. It asked what I was FOR. I said iron. It laughed. I have closed this gallery."
-  * And under that, the palm-lines again, patient as weather: THEY SCRAPED MY BROTHERS INTO MOUNTAINS. THEY SLEEP. I WOULD NOT SLEEP. I LAY DOWN UNDER STONES AND I HAVE BEEN ANGRY EVER SINCE.
+  * There is a Dvarrin survey mark here, four hundred years old. Under it a prospector has cut a note: "I knocked on the rock and it knocked back. It asked what I was for. I said iron. It laughed. I have closed this gallery."
+  * Below that is more of the old writing: THE GODS MADE MY BROTHERS INTO MOUNTAINS. THEY SLEEP. I WOULD NOT SLEEP. I LAY DOWN UNDER THE STONES, AND I HAVE BEEN ANGRY EVER SINCE.
 
 [script gld_giant_fight]
 script:
@@ -25,28 +25,28 @@ script:
     end
   if q.gld_giant == 0
     quest gld_giant 10
-  * The cairn is hollow, and what it is heaped over stands up. It takes a long time, the way a landslide takes a long time. A shoulder. A jaw like a quarry face. Two eyes the colour of wet slate, each the size of a mill-wheel, with a kind of rough-drawn look, as if whoever made them had not yet learned to make eyes.
-  "The First Giant": SMALL. WRITTEN SMALL. THE NEW HAND IS A CRAMPED HAND. THEY USED TO WRITE LARGE. THEY USED TO WRITE ME.
-  "The First Giant": I AM THE FIRST DRAFT. THEY LOOKED AT ME AND SAID: CRUDE. THEY TOOK THE KNIFE TO MY BROTHERS AND MADE THEM INTO SCENERY. I SAT DOWN UNDER A HILL OF STONES AND I HAVE WAITED FOR ONE OF THEM TO COME AND SAY IT TO MY FACE.
-  * The eyes find you, and stop, and narrow like a man reading without his spectacles.
-  "The First Giant": YOU ARE NOT IN THEIR HAND. YOU ARE NOT IN ANY HAND. WHO DRAFTED YOU?
+  * The cairn is hollow, and the thing under it slowly stands up. You see a shoulder, then a stone jaw, then two grey eyes as big as mill-wheels. It is a giant.
+  "The First Giant": YOU ARE SMALL. EVERYONE IS SMALL NOW. THE GODS USED TO MAKE BIG THINGS. THEY USED TO MAKE GIANTS.
+  "The First Giant": I AM THE FIRST THING THEY EVER MADE. THEY SAID I WAS CRUDE. THEY TURNED MY BROTHERS INTO MOUNTAINS. I HAVE WAITED HERE FOR ONE OF THEM TO SAY IT TO MY FACE.
+  * The giant looks at you and narrows its eyes.
+  "The First Giant": THE GODS DID NOT MAKE YOU. WHO DID?
   choice
     "Nobody. I'm sorry they called you crude."
-      "The First Giant": SORRY. THAT IS A THIRD-WRITING WORD. SMALL AND SOFT. ... SAY IT AGAIN LATER. IF THERE IS A LATER.
-    "I'm a lamplighter. Nobody drafts lamplighters. We just turn up at dusk."
-      "The First Giant": A LIGHT-CARRIER. WE HAD NO LIGHTS. WE HAD NO DARK. THEY HAD NOT INVENTED IT YET. YOU HAVE NO IDEA HOW MUCH OF YOUR WORLD IS CORRECTIONS.
-    "Nobody. And nobody is scraping me. Sit back down."
-      "The First Giant": HA. THAT IS THE FIRST THING IN THREE AGES THAT SOUNDED LIKE MY OWN KIND. GOOD. THEN WE WILL DO THIS IN THE OLD STYLE.
+      "The First Giant": SORRY? NOBODY EVER SAID THAT TO ME. SAY IT AGAIN LATER, IF YOU ARE STILL ALIVE.
+    "Nobody. I'm just a lamplighter."
+      "The First Giant": YOU CARRY LIGHT. WHEN I WAS YOUNG THERE WAS NO LIGHT AND NO DARK. THE GODS HAD NOT MADE THEM YET.
+    "Nobody. And nobody is going to erase me. Sit back down."
+      "The First Giant": HA! YOU TALK LIKE A GIANT. GOOD. THEN WE WILL FIGHT LIKE GIANTS.
   if party brakka
-    brakka: Respondent is awake, hostile, and about nine hundred feet of standing. HA! I'm not serving this one. I'm appealing directly.
-  "The First Giant": SHOW ME WHAT THE LATER DRAFTS ARE MADE OF. I WILL TRY NOT TO BE IMPRESSED.
+    brakka: HA! That's the mountain's brother, wide awake and angry! He said not to serve this one any papers. Fine. I brought the maul!
+  "The First Giant": SHOW ME HOW STRONG THE NEW PEOPLE ARE.
   battle first_giant noflee
   if won
     set gld_giant_done
     fx shake
-    * It sits. The cairn comes down round it like a coat being put back on. For a long moment the slate eyes look at the four small figures who are, astonishingly, still standing on its palm.
-    "The First Giant": HM. CRAMPED. BUT A STRONG LINE. THEY LEARNED SOMETHING, THEN, BETWEEN ME AND YOU. I HAD WONDERED IF I WAS SCRAPED FOR NOTHING.
-    "The First Giant": I WILL SLEEP NOW. NOT BECAUSE THEY TOLD ME. BECAUSE I HAVE SEEN HOW IT CAME OUT. TAKE WHAT THE SMALL IRON ONES LEFT IN MY HAND. AND THIS. IT IS A PIECE OF ME. I HAVE PLENTY.
+    * The giant sits down, and the stones of the cairn settle around it again. It looks at you for a long time. You are still standing.
+    "The First Giant": HM. YOU ARE SMALL, BUT YOU ARE STRONG. THE GODS LEARNED SOMETHING AFTER ME. I AM GLAD TO KNOW IT.
+    "The First Giant": I WILL SLEEP NOW. NOBODY ORDERED ME TO. I WANT TO. TAKE THE THINGS THE DVARRIN LEFT HERE. TAKE THIS STONE TOO. IT IS A PIECE OF ME.
     give gld_giants_knuckle
     give maul_10
     give heavy_10
@@ -56,27 +56,27 @@ script:
     gold 6000
     xp 30000
     quest gld_giant 100
-    "The First Giant": LAMP-CARRIER. WHEN YOU SEE THE ONE WITH THE BLANK FACE, WHO READS. TELL HIM THE FIRST DRAFT SAYS: HE WAS RIGHT ABOUT ME. AND WRONG TO SAY SO. HE WILL KNOW.
+    "The First Giant": LAMP-CARRIER. YOU WILL MEET THE ONE WITH THE BLANK FACE, WHO READS EVERYTHING. TELL HIM I WAS CRUDE, AS HE SAID. BUT HE SHOULD NOT HAVE SAID IT. HE WILL KNOW WHO I AM.
 
 [quest gld_proof]
 name = Final Proofs
 kind = bounty
 region = The Pale
 level = 62
-stage 10 = In a spire on the snow marches, something has been correcting the Third Writing since its first line. It has found one mark it cannot account for: you. It works on the fifth level of its study.
+stage 10 = Something in a spire on the snow marches has been correcting the world since it began. It thinks you are a mistake. It is on the fifth level of its study.
 
 [script gld_study_rub1]
 script:
   if q.gld_proof == 0
     quest gld_proof 10
-  * The shelves here hold proofs: long galleys of the world, a line to a thing. Your rubbing lifts one column off the wood where it has printed itself:
-  * "sparrow: for 'blue' read 'brown'. — river Calder: transposed; now flows east. — K. Aldric VIII: delete second chin. — Mister Dele: apprentice. Enthusiastic. TOO enthusiastic. See me."
+  * The shelves hold long sheets of paper with one line for every thing in the world. You rub the wood where one of them has left a print:
+  * "Sparrow: change blue to brown. River Calder: wrong way round, make it flow east. King Aldric VIII: remove second chin. Mister Dele, my apprentice: far too keen. Must talk to him."
 
 [script gld_study_rub2]
 script:
-  * A desk, fused to the floor with spilt red ink gone black. The blotter keeps the last page written on it. You rub.
-  * "Hollowmere, the lamp-oil cupboard: one infant, UNATTRIBUTED. No author's mark. No entry in the Margin. Query: whose hand? Query: is it an error if nobody made it? Query. Query. Query."
-  * The same word, eleven hundred times, down the blotter and off the edge. The last ones have gone through the paper.
+  * A desk stands in a pool of dried red ink. The last page written on it has left marks in the blotter. You rub it.
+  * "Hollowmere, the lamp-oil cupboard: one baby. Nobody made it. No name for it anywhere. Is it a mistake if nobody made it? Why? Why? Why?"
+  * The word "why" goes on, hundreds of times, to the edge of the blotter. The last ones have torn the paper.
 
 [script gld_proof_fight]
 script:
@@ -84,29 +84,29 @@ script:
     end
   if q.gld_proof == 0
     quest gld_proof 10
-  * The top of the spire is a single room with no walls: only pages, hung on lines like washing, every one a galley of the world. Among them moves something tall and thin, spectacles the size of windows, a pencil the length of a lance. Round it the air is thick with marks: carets, daggers, little loops that mean TAKE OUT.
-  "The Proofreader": There. THERE you are. Nineteen years I have had you flagged. Do you know what you are? You are a mark on the proof that is not the author's and not mine. You are a FLY on the page.
-  "The Proofreader": I do not hate you. Understand that. I am not that vulgar boy with the bells; he ENJOYED deletion, I had to let him go. I simply cannot pass a sheet with an unattributed mark on it. It is not in my nature. I have no other nature.
+  * The room at the top of the spire has no walls. Pages hang all round it on lines. A tall, thin figure moves between them. It wears huge spectacles and holds a pencil as long as a lance.
+  "The Proofreader": There you are! I have been looking for you for nineteen years. I check the world for mistakes. You are a mark that nobody made. You should not be here.
+  "The Proofreader": I do not hate you. Mister Dele enjoyed erasing people, so I sent him away. I am not like him. But I cannot leave a mistake alone.
   choice
     "It's all right not to know where something came from."
-      "The Proofreader": It is NOT all right. It is the precise opposite of all right. It is what I am FOR it not to be.
-    "You gave King Aldric's grandfather one chin. I'd say you've had your fun."
-      "The Proofreader": That was a legitimate correction. The second chin was a slip of the pen. ... It was a small pleasure. One is permitted small pleasures.
-    "You answer to the Editor. He's read me. He let me stand."
-      "The Proofreader": The Editor reads for SENSE. I read for ERROR. He has grown sentimental down there in the dark. Someone must keep standards.
+      "The Proofreader": It is NOT all right. My whole work is to know. I have to know.
+    "You took away a king's second chin. Haven't you done enough?"
+      "The Proofreader": That chin was a mistake. ... And I enjoyed it a little.
+    "The Editor has met me. He let me stay."
+      "The Proofreader": The Editor has grown soft, down there in the dark. I have not. Somebody must do the work properly.
   if party mari
-    mari: I know you. You came to Asterane in our last year. You stood in the Senate and said the whole empire was "a run-on sentence". We laughed. We should have asked who had sent you to look.
-    "The Proofreader": The Princess-Scribe. You were a very clean text. It gave me no pleasure. ... It gave me a little pleasure.
+    mari: I know you. You came to Asterane in our last year. You told the Senate that our empire had gone on too long. We laughed. We should have asked who sent you.
+    "The Proofreader": The Princess-Scribe. There was very little to correct in you. I took no pleasure in what was done. ... Perhaps a little.
   if party saffi
-    saffi: One: "unattributed" is not an error class, it is a cataloguing failure, and it is YOURS. Two: your caret is upside down. Three: I have waited my entire life to say this to someone. You have made a mistake.
-  "The Proofreader": Hold still. This will be a single clean stroke, and then the sheet can go to press.
+    saffi: One: not knowing where {wren} came from isn't {wren}'s mistake, it's YOURS. Two: you're holding that pencil wrong. Three: I've waited my whole life to say this to a teacher. You are wrong.
+  "The Proofreader": Hold still. I will cross you out with one stroke, and then my work is finished.
   battle the_proofreader proof_reader proof_reader noflee
   if won
     set gld_proof_done
     fx page
-    * The marks fall out of the air like dead flies. The tall thing folds, joint by joint, onto its stool. Its pencil is broken. It picks up the two halves and tries, with great care, to fit them together.
-    "The Proofreader": You would not come out. I struck you eleven times. You are not ON the page. You are IN it. You are what the page is made of when nobody has written on it yet. ... That is not an error. That is stock.
-    "The Proofreader": I have been reading proofs since the first line of the first draft and I have never once looked at the paper. ... Stet. Let it stand. Take the pencil; it is no use to me in two pieces, and you will find it knows a great deal. And those: author's copies. The good bindings. I was saving them for a clean edition. I see now there will not be one. I find I mind less than I expected.
+    * The Proofreader sits down slowly on its stool. Its pencil has broken in two. It tries to fit the halves together, but they will not hold.
+    "The Proofreader": I tried to cross you out eleven times, and it did not work. You are like the paper itself, before anyone has written on it. ... So you are not a mistake.
+    "The Proofreader": I have checked every word since the world began, and I never once looked at the paper. ... Stay as you are. Take the pencil. It is no use to me now. Take these as well. I was saving them for a perfect world, but there will never be one.
     give gld_red_pencil
     give staff_10
     give robe_10
@@ -119,7 +119,7 @@ script:
     gold 8000
     xp 40000
     quest gld_proof 100
-    * It turns back to its galleys. After a while it takes one down, looks at it, and for the first time since the world began, hangs it up again without making a mark.
+    * It goes back to its pages. It takes one down, reads it, and hangs it up again without changing anything.
 
 [npc gld_proofreader]
 name = The Proofreader
@@ -127,7 +127,7 @@ sprite = char.scholar
 face = face.folk.scholar.3
 script:
   if gld_proof_done
-    * It does not look up. It is reading a galley of the world, slowly, with its hands behind its back, like a visitor in a gallery who has been told not to touch.
-    "The Proofreader": "Sparrow: brown." Hm. ... It was blue, in the first draft. I changed it. I think now that I may have been showing off. Stet. Stet. Let it all stand.
+    * The Proofreader is reading a page with its hands behind its back. It does not look up.
+    "The Proofreader": "Sparrow: brown." Hm. ... It was blue at first. I changed it, and I think I was only showing off. Let it stay. Let everything stay.
   else
     run gld_proof_fight

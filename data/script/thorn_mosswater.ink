@@ -12,45 +12,45 @@ items = strong_tea well_water burn_balm bow_3 staff_3 robe_3 leaf_ward
 name = Lantern-Moth Cocoon
 kind = key
 price = 0
-desc = A silk cocoon the size of a hen's egg, faintly warm. Hold it to your ear and something inside is humming one note.
+desc = A silk cocoon the size of a hen's egg. It is a little warm. If you hold it to your ear, you can hear something humming inside.
 
 [item msw_drawing]
 name = Tansy's Drawing
 kind = key
 price = 0
-desc = Oak-gall ink on a flour sack: two girls holding hands, one tall, one short. The tall one has vines drawn all up her arm. So, less skilfully, has the short one.
+desc = Ink on a piece of flour sack. It shows two girls holding hands, one tall and one short. Both have vines drawn up one arm.
 
 [item ilv_leaf_token]
 name = Miri's Leaf
 kind = key
 price = 0
-desc = A pressed oak leaf. On it, in a child's careful leaf-hand: "TANSY. I AM TOLD WE ARE FRIENDS. I SHALL COME AT THE NEXT MARKET AND FIND OUT."
+desc = A pressed oak leaf. A child has written on it: "TANSY. I AM TOLD WE ARE FRIENDS. I SHALL COME AT THE NEXT MARKET AND FIND OUT."
 
 [item msw_honey]
 name = Twill's Honeycake
 kind = use
 use = heal 150
 price = 60
-desc = Thornwald heather honey, oats, and something Gammer Twill will not discuss. Restores 150 HP.
+desc = Made with Thornwald heather honey, oats, and a secret of Gammer Twill's. Restores 150 HP.
 
 [item thw_jar_ferry]
 name = Jar: "The day of the ferry"
 kind = key
 price = 0
-desc = A glowing jar. The label, in a round hand: "Sedge, H., ferryman. The day of the ferry. ASKED FOR. He did cry so."
+desc = A glowing jar with a memory in it. The label says: "Sedge, H., ferryman. The day of the ferry. ASKED FOR. He did cry so."
 
 [item thw_jar_debt]
 name = Jar: "What B.A. owes"
 kind = key
 price = 0
-desc = A glowing jar. The label: "Marsh, wid. What Bryn Alder owes her. Asked for by B.A. and PAID FOR. (She was asleep, bless her.)"
+desc = A glowing jar with a memory in it. The label says: "Marsh, wid. What Bryn Alder owes her. Asked for by B.A. and PAID FOR. (She was asleep, bless her.)"
 
 [quest msw_ferry]
 name = The Day of the Ferry
 kind = side
 region = The Thornwald
 level = 13
-stage 10 = Hob Sedge, ferryman of Mosswater, went to the Weeping Glade grieving and came back whistling. His wife Nell wants to know what the healer took. It will be in a jar somewhere in the healer's keeping.
+stage 10 = Hob Sedge, ferryman of Mosswater, went to the Weeping Glade in grief and came back whistling. His wife Nell wants to know what the healer took from him. It will be in a jar somewhere in the healer's house.
 stage 20 = You have the jar: "The day of the ferry". Open it for Hob in the ferryman's house, or leave it with Nell at the well to keep until he asks.
 
 [quest msw_debt]
@@ -58,30 +58,30 @@ name = Paid For
 kind = side
 region = The Thornwald
 level = 13
-stage 10 = A jar from the larder holds Widow Marsh's memory of a debt, taken while she slept and paid for by the debtor: Bryn Alder of the Trade Post. Return it to the widow in her house, or hear what Bryn has to say.
+stage 10 = A jar from the healer's larder holds Widow Marsh's memory of a debt. It was taken while she slept. Bryn Alder of the Trade Post owed her the money, and he paid for it to be taken. Return the jar to the widow in her house, or hear what Bryn has to say.
 
 [quest msw_moths]
 name = Moth-Light
 kind = side
 region = The Thornwald
 level = 11
-stage 10 = Pim keeps Mosswater's lamps with lantern-moths, and with the wood closed her moths have died out. Three cocoons from the Moving Paths would start a new brood. (Ithil, the moth-ward on the landing at Ilvanwy, may also have a use for them.)
+stage 10 = Pim lights Mosswater's lamps with lantern-moths. The wood is closed, and her moths have died out. She needs three cocoons from the Moving Paths. (Ithil, the moth-ward on the landing at Ilvanwy, may also want them.)
 
 [quest msw_drawing]
 name = A Human Arm
 kind = side
 region = The Thornwald
 level = 10
-stage 10 = Tansy of Mosswater has drawn vines on her arm to match her Sylvar friend Miri, who stopped coming to market. Carry Tansy's drawing to Miri in Ilvanwy.
-stage 20 = Miri has forgotten Tansy; that summer has faded off her arm. She has sent a leaf. Bring it to Tansy in Mosswater and decide what to tell her.
+stage 10 = Tansy of Mosswater has drawn vines on her arm to match her Sylvar friend Miri, who has stopped coming to market. Carry Tansy's drawing to Miri in Ilvanwy.
+stage 20 = Miri has forgotten Tansy. The writing about that summer has faded off her arm. She has sent a leaf. Bring it to Tansy in Mosswater and decide what to tell her.
 
 [quest msw_bear]
 name = The Bear Who Had Not Eaten
 kind = bounty
 region = The Thornwald
 level = 14
-stage 10 = A bear has raided Gammer Twill's hives eleven nights running. It is in the trees at the north-east corner of Mosswater. Kestrel of the Lodge will pay to have it driven off. Bears are said to be fond of travel bread.
-stage 20 = The bear is dealt with. Tell Kestrel, by the bridge in Mosswater.
+stage 10 = A bear has raided Gammer Twill's hives eleven nights in a row. It is in the trees at the north-east corner of Mosswater. Kestrel of the Lodge will pay to have it driven off. Bears are said to like travel bread.
+stage 20 = The bear is gone. Tell Kestrel, by the bridge in Mosswater.
 
 # ----------------------------------------------------------------------
 # On the green
@@ -93,19 +93,19 @@ sprite = char.farmer
 face = face.folk.farmer.1
 script:
   if plume_leaf
-    msw_dunstan: Sylvar at market again. Eleven of them Thursday. I counted, same as I count the geese. One of them asked my name and wrote it on a leaf, in case. I'd call that neighbourly, in a worrying sort of way.
+    msw_dunstan: The Sylvar are back at market. Eleven of them came on Thursday. One asked my name and wrote it on a leaf, in case she forgot it. That was nice of her.
   elif thw_path_open
-    msw_dunstan: You went up the Greenway and you came back down it with your hat on. That's more than the tinker managed. Whatever you said to them, say it again on market day.
+    msw_dunstan: You went up the Greenway and came back safe. The tinker got an arrow through his hat. Whatever you said to the Sylvar, it worked.
   else
-    msw_dunstan: I'm hayward here. I mind hedges. That, there, is the biggest hedge in the world, and six weeks ago it grew shut.
-    msw_dunstan: No quarrel. No message. Market day came and they didn't. Tinker went up the Greenway to ask and came back with an arrow through his hat and a very civil apology pinned to it.
+    msw_dunstan: I look after the hedges here. See that forest? Six weeks ago it closed. Nobody can get in.
+    msw_dunstan: There was no quarrel and no message. Market day came, and the Sylvar didn't. The tinker went up the Greenway to ask. He came back with an arrow through his hat, and a polite note pinned to it, saying sorry.
     choice
       "What do you think happened?"
-        msw_dunstan: I think when a neighbour stops calling, either he's cross or he's ill. And they didn't sound cross.
-      "An apology. On an arrow."
-        msw_dunstan: Lovely handwriting. That's the Sylvar. They'll shoot at you, but they'll never be rude.
+        msw_dunstan: When a neighbour stops calling, he's either cross or he's ill. And they didn't sound cross.
+      "They sent an apology on an arrow?"
+        msw_dunstan: Yes, in lovely handwriting. The Sylvar may shoot at you, but they're never rude.
       "I'm going up there."
-        msw_dunstan: Then wear a hat you don't mind about.
+        msw_dunstan: Then wear an old hat.
 
 [npc msw_thessaly]
 name = Thessaly
@@ -113,21 +113,21 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.2
 script:
   if plume_leaf
-    msw_thessaly: I have been home. I climbed the stair and my sister knew me, the second time. I came back down. Somebody should keep the stall, and I find I have grown used to a horizon.
+    msw_thessaly: I have been home. My sister did not know me at first, but then she did. I came back because somebody should keep the stall. And I like it here.
   elif thw_path_open
-    msw_thessaly: You have been in. I can smell heart-oak on your coats. Tell me one thing and I shall not ask another: is the choir still singing at dusk? ... You hesitate. Thank you. That is an answer.
+    msw_thessaly: You have been in the forest. I can smell heart-oak on your coats. Is the choir still singing at dusk? ... You do not want to say. Thank you. I understand.
   else
-    msw_thessaly: I came out to sell bowstaves on a Tuesday. On Wednesday the wood was closed, with me on this side of it. I have tried the Greenway four times. The path brings me back to this table. It is very polite about it.
-    msw_thessaly: So I keep a stall. I have nine bows, some tea, and a view of my own country that I am not permitted to walk into.
+    msw_thessaly: I came out to sell bowstaves on a Tuesday. On Wednesday the wood closed, with me on this side. I have tried the Greenway four times. The path always brings me back to this table.
+    msw_thessaly: So I keep a stall. I have nine bows and some tea. I can see my own country from here, but I cannot go home.
   if party elowen
-    elowen: Thessaly of the Rowan-stair. Your sister asks after you each morning. She has to be told each morning where you are.
+    elowen: Thessaly of the Rowan-stair. Your sister asks about you every morning. She forgets each time, and we have to tell her again where you are.
     msw_thessaly: Then tell her tomorrow that I am well. And the day after. Thank you, warden.
   choice
     "Let me see what you have."
       shop msw_sylvar_stall
     "Why did the wood close?"
-      msw_thessaly: When I left, my uncle could not read the top of his own arm. He laughed about it. A week later he was not laughing. I do not know what a month has done.
-      msw_thessaly: We write our lives on our skin so that they cannot be taken from us. It did not occur to anyone that the skin might be the thing that was taken.
+      msw_thessaly: When I left, my uncle could not read the top of his own arm. He laughed about it. A week later he was not laughing. I do not know how he is now.
+      msw_thessaly: We Sylvar write our lives on our skin, so that nobody can take them from us. Now the writing is fading. We never thought that could happen.
     "Another time."
 
 [npc msw_orla]
@@ -136,11 +136,11 @@ sprite = char.merchant
 face = face.folk.merchant.7
 script:
   if plume_leaf
-    msw_orla: Bowstaves, leaf-lacquer, moth-silk, as of Thursday. And do you know, I didn't haggle? First time in my life. Paid what she asked and said thank you. I must be sickening for something.
+    msw_orla: Bowstaves, leaf-lacquer and moth-silk, all in on Thursday! I was so glad to see her that I didn't even haggle. That's never happened before.
   else
-    msw_orla: I buy from the Sylvar and sell to Highcalder. That is the whole of my trade, and at present I've got half of it. Would you like to buy a table? It's a very good table. It has nothing on it.
+    msw_orla: I buy from the Sylvar and sell to Highcalder. Now I've nothing to sell. Would you like to buy a table? It's a very good table.
     if party saffi
-      saffi: You could diversify. One: local honey. Two: river clay. Three...
+      saffi: You could sell other things. One: local honey. Two: river clay. Three...
       msw_orla: Three, I could sit here and be lectured by a schoolgirl. Go on, I'm not busy.
 
 [npc msw_jory]
@@ -149,12 +149,12 @@ sprite = char.villager_m
 face = face.folk.villager_m.2
 script:
   if thw_path_open
-    msw_jory: Still loaded. Still here. The horse has got used to the view. I think he'd take it badly now if we went anywhere.
+    msw_jory: The cart's still loaded, and I'm still here. The horse likes it. I don't think he wants to leave now.
   else
-    msw_jory: That cart's been loaded for Highcalder six weeks. Cheese, mostly. I can't leave till the Sylvar goods come to go on top, and the Sylvar goods aren't coming, and the cheese is developing a personality.
+    msw_jory: That cart's been loaded for Highcalder for six weeks. It's mostly cheese. I can't leave till the Sylvar goods come, and they aren't coming. The cheese smells terrible.
     if party corwin
-      corwin: I've served under worse. What rank's the cheese?
-      msw_jory: Sergeant, I'd say. Another week and it'll be giving orders.
+      corwin: I've smelled worse in the barracks. How bad is it?
+      msw_jory: The horse won't stand next to it.
 
 [npc msw_tansy]
 name = Tansy
@@ -163,42 +163,42 @@ face = face.folk.child_f.3
 script:
   if q.msw_drawing == 100
     if msw_tansy_truth
-      msw_tansy: I'm drawing it all down. Everything we did. The frog. The day we fell in. So when Miri comes I can read it to her and she'll have it again. It's not the same as remembering. But it's not nothing, is it?
+      msw_tansy: I'm drawing everything we did. The frog, and the day we fell in. When Miri comes I'll show her, and then she'll know it all again. It's not the same as remembering, but it's something, isn't it?
     else
-      msw_tansy: Market day's Thursday. I've washed my arm and done the vines again, neater. She'll laugh. She always laughs at my vines.
+      msw_tansy: Market day's Thursday. I've washed my arm and drawn the vines again, neater. She'll laugh. She always laughs at my vines.
     end
   if q.msw_drawing == 20
-    * Tansy sees the leaf in your hand before you have said a word, and is on her feet.
-    msw_tansy: That's from Miri! That's her writing, she does her Ts like little trees! What does she say? Is she cross with me? Why didn't she come?
+    * Tansy sees the leaf in your hand and jumps up.
+    msw_tansy: That's from Miri! That's her writing! What does she say? Is she cross with me? Why didn't she come?
     choice
-      "She isn't cross. She's forgotten, Tansy. Not just you. That whole summer came off her arm. She wants to learn you again."
+      "She isn't cross. She's forgotten that whole summer, and you with it. She wants to be friends again."
         set msw_tansy_truth
-        * Tansy reads the leaf. Her lip goes; she bites it still. She reads the leaf again.
-        msw_tansy: "I am told we are friends." She had to be *told*.
-        msw_tansy: ... All right. All right. I learned her once, I can do it twice. I know all her jokes now. I'll be ever so quick.
+        * Tansy reads the leaf. She bites her lip. She reads it again.
+        msw_tansy: "I am told we are friends." Somebody had to TELL her.
+        msw_tansy: ... All right. We made friends once, and we can do it again. I know all her jokes now. It'll be quicker.
         rep wardens 3
-      "She's been kept busy up there. She says she'll come at the next market."
-        * Tansy reads the leaf, frowning over one line of it, and decides not to understand that line.
-        msw_tansy: I knew it. I knew she wouldn't just stop. People don't just stop.
+      "She's been busy up there. She says she'll come at the next market."
+        * Tansy reads the leaf. She frowns at one line, but she does not ask about it.
+        msw_tansy: I knew it. I knew she wouldn't just stop coming.
     take ilv_leaf_token
     quest msw_drawing 100
     xp 300
     give seed_luck
     end
   if q.msw_drawing == 10
-    msw_tansy: Have you found her yet? She's about my size but taller. She's ninety. She says that's the same as nine.
+    msw_tansy: Have you found her yet? She's a bit taller than me. She's ninety. She says that's the same as nine.
     end
-  * A girl of nine or so is sitting on the bank with her left sleeve pushed up. She has drawn vines up her arm in oak-gall ink, wrist to elbow, with her tongue between her teeth. Some of the vines have faces.
-  msw_tansy: Don't tell my mam. It's so I match. My friend Miri's got real ones; hers say things. Mine just say "Tansy" a lot, I only know the one word.
-  msw_tansy: She comes every market with her da and we go and look for frogs. Only she hasn't come for six markets. I think I did something. I don't know what I did.
+  * A girl of about nine is sitting on the bank with her left sleeve pushed up. She is drawing vines on her arm in ink. Some of the vines have faces.
+  msw_tansy: Don't tell my mam. It's so I match my friend Miri. She's a Sylvar, and hers are real. Hers say things. Mine just say "Tansy" a lot. It's the only word I can write.
+  msw_tansy: She comes every market with her da, and we go and look for frogs. But she's missed six markets now. I think I did something wrong. I don't know what.
   choice
     "I may be going into the wood. I could carry her a message."
       msw_tansy: Would you? Wait. Wait! Don't go!
-      * She tears a square from a flour sack, draws on it furiously for some time, blows on the ink, and holds it out with both hands.
-      msw_tansy: That's us. That's me, I'm the short one. Tell her I'll say sorry for whatever it was.
+      * She tears a square from a flour sack and draws on it for some time. Then she blows on the ink and holds it out to you.
+      msw_tansy: That's us. I'm the short one. Tell her I'm sorry for whatever it was.
       give msw_drawing
       quest msw_drawing 10
-    "The vines suit you. Especially the ones with faces."
+    "I like the vines. Especially the ones with faces."
       msw_tansy: That one's a frog. That one's also a frog. I'm good at frogs.
     "It won't wash off, you know."
       msw_tansy: Good.
@@ -210,47 +210,47 @@ face = face.folk.villager_f.0
 script:
   if q.msw_ferry == 100
     if msw_ferry_opened
-      msw_nell: He was up at the grave before light. He's there now, I expect, telling the boy about the eels. He came in last night and cried on my apron for an hour and I thought: there you are. There's my husband. I'd forgotten his nose goes red.
+      msw_nell: He went up to the grave before it was light. He's there now, I expect, telling the boy about the eels. Last night he cried on my apron for an hour. I've got my husband back.
     else
-      msw_nell: It's on the dresser, behind the good plates. He asked me this morning what the light was. I said a jar of glow-worms. He said "that's nice" and went off whistling. One day he'll ask properly. I'll know the day.
+      msw_nell: It's on the dresser, behind the good plates. He asked me this morning what the light was. I said it was a jar of glow-worms. He said "that's nice" and went off whistling. One day he'll ask again, and I'll tell him.
     end
   if has thw_jar_ferry
     if q.msw_ferry < 20
       quest msw_ferry 20
-    * Nell Sedge looks at the jar in your hands for a long time before she will read the label. Then she reads it, and puts the back of her wrist against her mouth.
-    msw_nell: "The day of the ferry." Yes. That'd be it. That'd be all of it, in there, no bigger than a pot of dripping.
-    msw_nell: Our Wat was on the rope that day. Eleven years old. The spring flood took the ferry sidelong and Hob got four passengers out and went back in for the fifth, and it wasn't the fifth he should have gone for. He'd no way to know. He's known it every day since.
-    msw_nell: And now he doesn't. He whistles. He asked me last week why we keep a child's boots by the door.
+    * Nell Sedge looks at the jar in your hands for a long time. Then she reads the label and puts her hand to her mouth.
+    msw_nell: "The day of the ferry." Yes. That would be it.
+    msw_nell: Our Wat was on the ferry that day. He was eleven. The spring flood turned it over. Hob got four people out and went back for a fifth, but it wasn't Wat. He didn't know. He's never forgiven himself.
+    msw_nell: And now he doesn't remember. He whistles. Last week he asked me why we keep a child's boots by the door.
     choice
       "He should have it back. I'll take it in to him."
-        msw_nell: He's in the house. Do it quick and I'll have the kettle on after. And thank you. I'd not have had the nerve.
-      "Keep it, Nell. On a shelf. For the day he asks for it himself."
-        * She takes the jar in her apron as if it were an egg, or a coal.
-        msw_nell: I can do that. I can mind it. I've minded the rest of it eleven years; one more jar's no weight.
-        msw_nell: He'll ask. He's not a man who can leave a pair of boots unexplained. Here. It's not much. It was Wat's; he won it at the cattle fair.
+        msw_nell: He's in the house. Go now, please. And thank you. I wouldn't have dared to do it.
+      "Keep it for him, Nell, until he asks for it himself."
+        * She takes the jar carefully in her apron.
+        msw_nell: I can do that. I've carried the rest of it for eleven years. I can look after one jar.
+        msw_nell: He'll ask. He keeps looking at those boots. Here, this isn't much. It was Wat's. He won it at the cattle fair.
         take thw_jar_ferry
         add thw_jars_returned 1
         quest msw_ferry 100
         give lucky_coin
         xp 500
       "I need to think about it."
-        msw_nell: Think, then. But not long. I keep catching myself liking him cheerful, and I don't care for what that makes me.
+        msw_nell: Think, then. But don't take too long. I'm starting to like him cheerful, and I feel bad about it.
     end
   if q.msw_ferry == 10
-    msw_nell: It'll be in a jar. Everybody says she keeps them in jars. Like plums.
+    msw_nell: It'll be in a jar. Everybody says she keeps the memories in jars, like plums.
     end
-  msw_nell: You're for the wood, they say. If you get as far as the Weeping Glade, there's a healer there. Human woman. Tell me if she's what they say she is.
-  msw_nell: My Hob walked up there in the spring, before the wood shut. Went up grey as a ghost; eleven years he'd been grey. Came back whistling. Whistling! I've been married to that man thirty years and he can't whistle.
-  msw_nell: He doesn't go up to the grave any more. He doesn't seem to know there's a grave. I ought to be glad. Everyone says I ought.
+  msw_nell: They say you're going into the wood. There's a healer at the Weeping Glade, a human woman. If you get that far, tell me what she's really like.
+  msw_nell: My Hob walked up there in the spring, before the wood closed. He'd been sad for eleven years. He came back whistling. We've been married thirty years, and I'd never heard him whistle.
+  msw_nell: He doesn't go up to the grave any more. He doesn't seem to know there is one. Everyone says I ought to be glad.
   choice
     "If I find what she took from him, I'll bring it to you."
-      msw_nell: Would you. I don't know that I'd know what to do with it. But I'd rather have the choosing than not.
+      msw_nell: Would you? I don't know what I'd do with it. But I want to be the one who decides.
       quest msw_ferry 10
-    "Thirty years and he's finally learned to whistle. Some would call that progress."
-      msw_nell: Some didn't bury our boy with him. But I take your meaning, and it's the same thing I tell myself at night.
+    "At least he's happy now. Isn't that good?"
+      msw_nell: That's what I tell myself at night. But we buried our boy together, and now I'm the only one who knows it.
       quest msw_ferry 10
     "It's not my business."
-      msw_nell: No. Nor anyone's, seemingly.
+      msw_nell: No. That's what everyone says.
 
 [npc msw_ambrose]
 name = Old Ambrose
@@ -258,20 +258,20 @@ sprite = char.elder_m
 face = face.folk.elder_m.3
 script:
   if plume_leaf
-    msw_ambrose: The gilded vein on the statue's leaf. Go and look. It's been dull as a spoon since before I was born, and this morning it's bright. I didn't polish it. I'm eighty-one; I don't polish.
+    msw_ambrose: Go and look at the statue's leaf. The gold line on it has been dull since before I was born, and this morning it's bright. I didn't polish it. I'm eighty-one. I don't polish.
   else
-    msw_ambrose: That's Ylfe's shrine. The Illuminator. Humans made the statue and the Sylvar corrected the leaf. Took them forty years to mention it was wrong.
-    msw_ambrose: I've left a honeycake every evening since the wood shut. Every morning it's still there. That's how I know it's serious. Something in that wood has always taken the honeycake.
+    msw_ambrose: That's the shrine of Ylfe, the goddess who paints the leaves. Humans made the statue. They got the leaf wrong, and the Sylvar took forty years to tell them.
+    msw_ambrose: I've left a honeycake here every evening since the wood closed. Every morning it's still there. Something from that wood always used to take it. That's how I know things are bad.
     if party elowen
-      elowen: It was the squirrels, grandfather. But they were *our* squirrels.
-      msw_ambrose: I know it was the squirrels, miss. A man can know a thing and still leave a cake.
+      elowen: It was the squirrels, grandfather. But they were OUR squirrels.
+      msw_ambrose: I know it was the squirrels, miss. I still leave the cake.
 
 [script msw_shrine_rub]
 script:
-  * You rub the plinth beside the statue. Pale letters come up through the stone, in two hands: one square and human, one flowing.
-  * "RAISED BY THE FOLK OF MOSSWATER IN THANKS FOR THE HARD WINTER'S BREAD." And under it, smaller: "The leaf is a beech. We are oak people. But it was kindly meant and we have grown fond of it. A."
+  * You rub the base of the statue. Pale letters show up, in two kinds of writing. One is square and human, and the other is Sylvar.
+  * "RAISED BY THE FOLK OF MOSSWATER IN THANKS FOR THE HARD WINTER'S BREAD." Under it, smaller: "The leaf is a beech. We are oak people. But it was kindly meant and we have grown fond of it. A."
   if party elowen
-    elowen: "A." That is the Reeve's hand. Four centuries ago. She wrote a joke on a human shrine and has, I expect, forgotten it. I shall remember it for her.
+    elowen: "A." That is the Reeve's writing, from four hundred years ago. She must have forgotten it by now. I shall remember it for her.
   if !msw_shrine_done
     set msw_shrine_done
     xp 120
@@ -282,15 +282,15 @@ name = A Brown Dog
 sprite = char.dog
 face = face.folk.dog.3
 script:
-  * The dog is lying with its chin on its paws at the edge of a patch of white ground, the size and shape of a cottage. It looks up when you come near, thumps its tail twice, and looks back at the white.
+  * The dog is lying beside a patch of white ground, the size and shape of a cottage. It looks up at you and wags its tail twice. Then it looks back at the white.
   if party corwin
-    corwin: Waiting on someone. Dogs don't forget; nobody told them they were supposed to.
+    corwin: It's waiting for someone. They were erased, but the dog remembers.
   if !msw_dog_fed
     choice
       "Share a bit of travel bread." if has travel_bread
         take travel_bread
         set msw_dog_fed
-        * The dog eats politely, licks your hand once, and goes back to its watch. You have the feeling you have been thanked and dismissed.
+        * The dog eats the bread and licks your hand. Then it goes back to watching the white ground.
       "Leave it be."
 
 [npc msw_wick]
@@ -299,13 +299,13 @@ sprite = char.villager_m
 face = face.folk.villager_m.0
 script:
   msw_wick: Whose dog is that?
-  msw_wick: I've lived next door to that bit of ground all my life. Never been anything on it. Chalk, I suppose. But I've got a spare key on my nail by the door that doesn't fit my door, and I keep cutting two slices of pie on a Sunday and carrying one out here.
+  msw_wick: I've lived next door to that bit of ground all my life, and there's never been anything on it. But I've got a spare key by my door that doesn't fit my lock. And every Sunday I cut two slices of pie and carry one out here. I don't know why.
   choice
-    "Somebody lived there. They were erased. You were their friend."
-      msw_wick: ... That's a cruel thing to say to a man. That's a cruel thing, and I'm going to go indoors, and I'm going to hang that key back up where it was. Just in case you're right.
+    "Somebody lived there and was erased. You were their friend."
+      msw_wick: ... That's a cruel thing to say. I'm going indoors. ... And I'm going to keep that key. Just in case you're right.
     "What sort of pie?"
-      msw_wick: Mutton. I don't even like mutton. Somebody must.
-    "Whose dog indeed."
+      msw_wick: Mutton. I don't even like mutton. Somebody must have.
+    "I don't know."
 
 [npc msw_twill]
 name = Gammer Twill
@@ -314,21 +314,21 @@ face = face.folk.elder_f.1
 script:
   if q.msw_bear == 100
     if msw_bear_fed
-      msw_twill: Fed it! Fed the brute and sent it off with a pat! Well. I've done the same with three husbands. Here, there's always more cake.
+      msw_twill: You FED it? You fed the brute and sent it away? Well! Good for you. Here, there's always more cake.
     else
-      msw_twill: You thumped it. Good. I'd have thumped it myself but I've a hip.
+      msw_twill: You hit it? Good. I'd have done it myself, but I've got a bad hip.
   elif q.msw_bear >= 10
-    msw_twill: North-east corner, behind the shrine, with its head in my best skep. You'll hear it. It hums while it eats.
+    msw_twill: It's in the north-east corner, behind the shrine, with its head in my best hive. You'll hear it. It hums while it eats.
   else
-    msw_twill: Eleven nights! Eleven nights that bear's been in my hives, and every night it looks at me as if it's never seen a hive before in its life. It isn't stealing. It's *discovering*. I could forgive stealing.
-    msw_twill: Talk to the Lodge girl by the bridge. She's got a notice out. I've put up half the bounty in cake.
+    msw_twill: Eleven nights that bear's been in my hives! And every night it looks as if it's never seen a hive before in its life!
+    msw_twill: Talk to the Lodge girl by the bridge. She's put up a notice. I'm paying half of it in cake.
 
 [npc msw_chicken]
 name = A Hen
 sprite = char.chicken
 face = face.folk.chicken.0
 script:
-  * The hen regards you with one eye, then the other, and finds no improvement.
+  * The hen looks at you. It goes back to pecking.
 
 [npc msw_kestrel]
 name = Kestrel
@@ -336,13 +336,13 @@ sprite = char.knight
 face = face.folk.knight.7
 script:
   if q.msw_bear == 100
-    msw_kestrel: Bear's gone, hives are standing, Gammer Twill has stopped shouting at me in particular. I'd call that a job. The Lodge at Ilvanwy keeps a better board than I do, if you get up there.
+    msw_kestrel: The bear's gone, the hives are safe, and Gammer Twill has stopped shouting at me. Good job. The Lodge at Ilvanwy has a bigger board than mine, if you get up there.
     end
   if q.msw_bear == 20
     if msw_bear_fed
-      msw_kestrel: You *fed* it. You led a Forgetful Bear out of the parish with a trail of bread, like a child in a tale. That's not in the manual. I'm putting it in the manual.
+      msw_kestrel: You FED it? You got rid of a Forgetful Bear with a trail of bread? That's not in the manual. I'm putting it in the manual.
     else
-      msw_kestrel: Drove it off? Good. It'll have forgotten why its head hurts by supper, and with luck it'll have forgotten the hives as well.
+      msw_kestrel: You drove it off? Good. It'll soon forget why its head hurts. With luck it'll forget the hives too.
     gold 260
     rep lodge 3
     xp 450
@@ -350,17 +350,17 @@ script:
     quest msw_bear 100
     end
   if q.msw_bear == 10
-    msw_kestrel: North-east corner, past the shrine. It's a Forgetful Bear, so don't expect it to learn from experience. It hasn't so far.
+    msw_kestrel: It's in the north-east corner, past the shrine. It's a Forgetful Bear, so it won't remember being chased off before.
     end
-  msw_kestrel: Kestrel. Wayfarers' Lodge, Mosswater chapter. I am the Mosswater chapter. I was posted here to keep the Greenway safe for traders, and then the Greenway resigned.
-  msw_kestrel: A word, since you look set on going in. The things under those trees want a party that's seen ten or a dozen real fights. If you're greener than that, turn round, walk the High Road a week and come back.
-  msw_kestrel: And if you want work in the meantime: there's a bear. It's a big one, with a lost look, and it raids the hives because it cannot remember having eaten. Two hundred and sixty gold from the Lodge and the gratitude of a very angry old woman.
+  msw_kestrel: I'm Kestrel, of the Wayfarers' Lodge. I'm the only member in Mosswater. They sent me to keep the Greenway safe for traders, and then the Greenway closed.
+  msw_kestrel: Some advice, if you're going into the forest. You should be level 10 to 12 before you do. If you're not, go back to the High Road and fight there for a while first.
+  msw_kestrel: If you want work, there's a bear. It's a big one. It raids the hives because it can't remember that it's eaten. The Lodge pays two hundred and sixty gold.
   choice
     "I'll deal with the bear."
-      msw_kestrel: It's stronger than it looks, and it looks like a barn. But it isn't wicked. If you find a way that doesn't need a sword, the Lodge pays the same.
+      msw_kestrel: It's very strong, but it isn't wicked. If you can do it without a sword, the Lodge pays the same.
       quest msw_bear 10
-    "A bear that forgets it's eaten. I know men like that."
-      msw_kestrel: So do I. I arm-wrestle most of them. Do you want the job?
+    "It forgets that it's eaten? I know men like that."
+      msw_kestrel: So do I. Do you want the job?
       choice
         "Go on, then."
           quest msw_bear 10
@@ -372,25 +372,25 @@ name = A Very Large Bear
 sprite = char.dog
 face = face.folk.dog.3
 script:
-  * A bear the size of a hay-cart is sitting among the wreck of a hive with a skep on its head like a hat. It is humming. It looks at you with an expression of mild, total surprise, as if you, the hive and the morning had all just been invented.
+  * A huge bear is sitting in a broken hive with another hive on its head. It is humming. It looks at you in surprise.
   if party saffi
-    saffi: Ursus immemor. They lose everything older than an hour. One: it genuinely believes it has never eaten. Two: it will believe that again tomorrow. Three: please do not make me set fire to it, it has a hat.
+    saffi: That's Ursus immemor, the Forgetful Bear. It forgets everything after an hour. One: it thinks it has never eaten. Two: it will think so again tomorrow. Three: please don't make me set fire to it. It's got a hat.
   if party brakka
-    brakka: Now THAT is a bear! Look at the arms on it! Let me wrestle it. Go on. Best of three!
+    brakka: Now THAT is a bear! Look at its arms! Let me wrestle it. Go on. Best of three!
   choice
     "Lay a trail of travel bread away into the wood (3)." if has travel_bread 3
       take travel_bread 3
-      * You break the bread and lay it, piece by piece, off between the trees. The bear watches the first piece. It discovers the first piece. It is delighted. It discovers the second.
-      * By the tenth it is out of sight, still humming. With luck, by the time it forgets the bread it will also have forgotten the way back.
+      * You lay pieces of bread in a line between the trees. The bear finds the first piece. It is delighted. Then it finds the second.
+      * After ten pieces it is out of sight, still humming. With luck, it will forget the way back.
       set msw_bear_fed
       quest msw_bear 20
     "Drive it off."
       battle forgetful_bear noflee nolose
       if won
-        * The bear sits down hard, looks at its paws, looks at you, and visibly decides that this is a bad place where bad things happen. It lumbers off north. The skep is still on its head.
+        * The bear sits down hard and looks at you. Then it lumbers off to the north. The hive is still on its head.
         quest msw_bear 20
       else
-        * You wake in the bracken with a headache and honey in your hair. The bear has gone back to the hive. It does not appear to remember you.
+        * You wake up in the bracken with a headache and honey in your hair. The bear has gone back to the hive. It does not seem to remember you.
         heal
     "Back away slowly."
 
@@ -399,18 +399,18 @@ name = Odo
 sprite = char.child_m
 face = face.folk.child_m.1
 script:
-  msw_odo: Shh. I'm fishing. There's a pike in this pond called the Duke and he's a hundred years old and he's never been caught.
+  msw_odo: Shh. I'm fishing. There's a pike in this pond called the Duke. He's a hundred years old, and nobody's ever caught him.
   if party brakka
-    brakka: Fishing! That's not a sport, boy, that's WAITING. With a stick!
+    brakka: Fishing? That's not a sport, boy, that's WAITING. With a stick!
     msw_odo: It's a rod.
-    brakka: It's a stick with ambitions. ... What's he weigh, this Duke?
+    brakka: ... How much does he weigh, this Duke?
     msw_odo: Twenty pound.
     brakka: Hm. Move over.
   elif party elowen
-    elowen: There is no pike in this pond. There has not been since the frost of my hundred-and-fortieth year. There is, however, a very old newt. You may call him the Duke if you wish.
+    elowen: There is no pike in this pond. The last one died in a hard frost when I was a hundred and forty. But there is a very old newt. You could call him the Duke.
     msw_odo: ... I'm still fishing.
   else
-    msw_odo: You have to be patient. My da says I'm the most patient boy in Mosswater. He says it through the door, mostly.
+    msw_odo: You have to be patient. My da says I'm the most patient boy in Mosswater.
 
 [npc msw_hale_wife]
 name = Sib Hale
@@ -418,12 +418,12 @@ sprite = char.villager_f
 face = face.folk.villager_f.0
 script:
   if jars_smashed
-    msw_hale_wife: I heard it. All the way down here, on the wind, the evening you were in the wood. Like geese, but it was people. My Hale put down his cup and said "that's the Glade, that's proper mourning, I've not heard that in a year". And then he cried himself, the great lump, and couldn't say why.
+    msw_hale_wife: I heard it all the way down here, that evening you were in the wood. It was people crying. My Hale said "that's the Glade, that's proper mourning, I've not heard that in a year". Then he cried too, and couldn't say why.
   elif thw_path_open
-    msw_hale_wife: My husband's cutting again, as far as the first mile-stone. Says the trees up there watch him do it. I said: good, somebody should.
+    msw_hale_wife: My husband's cutting wood again, as far as the first milestone. He says the trees up there watch him do it.
   else
-    msw_hale_wife: I stand here of an evening and look at the wood. It used to have lights in it. Moths, lanterns, the Sylvar going to and fro with their little lamps. Now it's just dark with trees in.
-    msw_hale_wife: You notice a neighbour most when the window's unlit.
+    msw_hale_wife: I stand here in the evening and look at the wood. There used to be lights in it, moths and lanterns and the Sylvar with their little lamps. Now it's just dark.
+    msw_hale_wife: I miss them.
 
 # ----------------------------------------------------------------------
 # Indoors
@@ -435,21 +435,21 @@ sprite = char.innkeeper
 face = face.folk.innkeeper.7
 script:
   if plume_leaf
-    msw_innkeeper: Sylvar in the taproom last night. Three of them, drinking my worst cider with every sign of scholarship. One asked could she write my name on her arm, as I'd been kind. I said I charge extra for that. I didn't. I cried in the pantry.
+    msw_innkeeper: Three Sylvar came to the taproom last night and drank my worst cider. One asked if she could write my name on her arm, because I'd been kind. I went and cried in the pantry.
   else
-    msw_innkeeper: The Wet Boot. Named for the ford, before the bridge. Mind your head on the beam; the Sylvar always did, and they were the only ones tall enough to need to.
+    msw_innkeeper: Welcome to the Wet Boot. Mind your head on the beam. The Sylvar always had to. They're the only ones tall enough to hit it.
   choice
     "A room for the night."
       inn 15
     "What's the talk?"
       if jars_smashed
-        msw_innkeeper: That the healer's gone from the Glade and took her comfort with her. Half the room says good riddance. The other half had been meaning to go up and see her. Nobody's saying which half they're in.
+        msw_innkeeper: The healer's gone from the Glade. Half the room's glad of it. The other half had been meaning to go up and see her.
       elif jars_kept
-        msw_innkeeper: That the healer's gone from the Glade, but her patients are sat there yet, smiling. Hob Sedge says they looked peaceful. Nell Sedge left the room when he said it.
+        msw_innkeeper: The healer's gone from the Glade, but her patients are still sitting there, smiling. Hob Sedge says they look peaceful. When he said that, Nell Sedge left the room.
       elif thw_path_open
-        msw_innkeeper: That a lamplighter talked a Thornwarden out of a tree. I said I'd believe it when the lamplighter paid for a drink. Well?
+        msw_innkeeper: They say a lamplighter talked a Thornwarden out of a tree. Was that you?
       else
-        msw_innkeeper: The wood. It's only ever the wood. Six weeks shut. My sister Orla's got a stall with nothing on it and my best room's had no one in it since a Sylvar gentleman left without his change. He's never done that. They *count*.
+        msw_innkeeper: It's all about the wood. It's been closed six weeks. My sister Orla's got nothing to sell. And the last Sylvar who stayed here left without his change. They never do that. He must have forgotten it.
     "Nothing, thanks."
 
 [npc msw_bard]
@@ -457,14 +457,14 @@ name = Lark Pennywhistle
 sprite = char.bard
 face = face.folk.bard.2
 script:
-  msw_bard: Do you know "The Nine Oaks"? Everyone knows "The Nine Oaks". It's the song the Sylvar taught us; we sing it at every wedding from here to Brindleford.
-  msw_bard: "One for the root and two for the rain, three for the road that comes home again..." And so on up to nine. Only I got to eight last night, with the whole room singing, and there wasn't a ninth.
-  msw_bard: Not forgotten. I've forgotten verses; you feel the hole. This was smooth. Eight oaks, the end, as if it had always been eight. It took the room a full minute to notice the song was called something else.
+  msw_bard: Do you know "The Nine Oaks"? Everyone knows it. The Sylvar taught it to us. We sing it at every wedding from here to Brindleford.
+  msw_bard: "One for the root and two for the rain, three for the road that comes home again..." And so on up to nine. But last night I got to eight, with the whole room singing, and there was no ninth verse.
+  msw_bard: When I forget a verse, I know I've forgotten it. This time I didn't notice, and nobody else did either. It took us a whole minute to remember that the song is called "The NINE Oaks".
   if q.ilv_verse == 100 and ilv_verse_sung
-    msw_bard: ... And this morning I woke up with it in my mouth. "Nine for the name that the leaves will keep." There it was, like a coin in an old coat. Don't ask me how. I'm singing it every hour till I'm sure it's stopped moving.
+    msw_bard: ... And this morning I woke up singing it! "Nine for the name that the leaves will keep." It's back! I don't know how. I'm going to sing it every hour, so I don't lose it again.
   elif party saffi
-    saffi: That's not forgetting, that's redaction. Somebody struck the verse at the source. Songs have sources. Who taught it to you?
-    msw_bard: The choir at Ilvanwy teaches it to everyone. If it's gone anywhere, miss, it's gone from there first.
+    saffi: You didn't forget it. Somebody erased it, at the place the song comes from. Who taught it to you?
+    msw_bard: The choir at Ilvanwy teaches it to everyone. So if it's gone, miss, it went from there first.
 
 [npc msw_woodcutter]
 name = Hale
@@ -472,13 +472,13 @@ sprite = char.villager_m
 face = face.folk.villager_m.5
 script:
   if thw_path_open
-    msw_woodcutter: I took the axe up as far as the first stone. A Sylvar girl came out of nowhere and marked me three trees. "These have agreed," she says. Agreed! I've been felling thirty years and never once asked.
-    msw_woodcutter: Wood splits clean as butter, mind. I may start asking.
+    msw_woodcutter: I took my axe up as far as the first stone. A Sylvar girl came and marked three trees for me. "These have agreed," she said. Agreed! I've been cutting trees for thirty years and never once asked them.
+    msw_woodcutter: The wood splits very easily, though. Maybe I'll start asking.
   else
-    msw_woodcutter: Woodcutter. In a town with a wood. That I can't cut. I've started on the furniture.
+    msw_woodcutter: I'm a woodcutter, and I can't get into the wood. I've started on the furniture.
     if party corwin
       corwin: There's a seat here with three legs.
-      msw_woodcutter: Used to have four. I got restless on Sunday.
+      msw_woodcutter: It used to have four. I got bored on Sunday.
 
 [npc msw_bryn]
 name = Bryn Alder
@@ -488,44 +488,44 @@ script:
   if has thw_jar_debt and q.msw_debt < 100
     if q.msw_debt == 0
       quest msw_debt 10
-    * Bryn Alder sees the jar on his counter and goes the colour of his own tallow candles.
-    msw_bryn: Where did you... no. Don't say. Put it under the counter. Lower your voice.
-    msw_bryn: All right. All *right*. I owe the widow Marsh three hundred. I borrowed it four winters back when my Jenny was sick, for the physician from Highcalder, who was no use, and then for the stone, which at least stays where it's put.
-    msw_bryn: Then the wood shuts and the trade stops, and Marsh starts mentioning it. Kindly. Over the fence. And there's this healer who takes away what hurts. So I asked could she take away what hurts *me* out of somebody else. She laughed like a kettle and said for forty gold she could.
+    * Bryn Alder sees the jar on his counter and turns pale.
+    msw_bryn: Where did you... no. Don't tell me. Put it under the counter, and keep your voice down.
+    msw_bryn: All right. I owe the widow Marsh three hundred gold. I borrowed it four winters ago when my Jenny was sick. It paid for the doctor from Highcalder, who couldn't help her. Then it paid for her gravestone.
+    msw_bryn: Then the wood closed, and I had no trade. Marsh started asking for the money. She was kind about it. So I went to that healer and asked her to make Marsh forget the debt. She laughed and said she'd do it for forty gold.
     if party saffi
-      saffi: You had a memory removed from your *creditor*. That's fraud. That's fraud by, by neurological embezzlement! I don't think there's even a statute!
-      msw_bryn: There you are, then. If there's no statute.
+      saffi: You had a memory taken out of somebody else's head? That's theft! That's fraud! I don't think there's even a law for it!
+      msw_bryn: There you are, then. If there's no law.
     if party brakka
-      brakka: You WIPED a DEBT? Out of the lender's HEAD? In Gravenhold we'd braid your beard to a cart and send the cart downhill!
+      brakka: You WIPED a DEBT? Out of the lender's HEAD? In Gravenhold we'd tie your beard to a cart and send it downhill!
       msw_bryn: I haven't got a beard.
-      brakka: We'd WAIT.
-    msw_bryn: I'll give you two hundred and fifty for that jar, now, and it goes on my top shelf and nobody's the worse. She doesn't miss it. She's been sweet as a nut to me since. That's the cruel part. I liked it better when she nagged.
+      brakka: We'd WAIT until you did!
+    msw_bryn: I'll give you two hundred and fifty for that jar, now. I'll put it on my top shelf, and nobody needs to know. She doesn't miss it. She's been so nice to me since. That makes me feel worse.
     choice
       "Take the gold. Hand Bryn the jar."
         take thw_jar_debt
         gold 250
         add thw_jars_returned 1
         set msw_debt_sold
-        msw_bryn: You're a sensible sort. I'll sleep tonight. I'll sleep, and I'll see her over the fence tomorrow being pleasant at me, and I'll want to crawl under the step. Good day to you.
+        msw_bryn: Thank you. I'm not proud of this. I'll see her over the fence tomorrow, and she'll be nice to me, and I'll feel terrible. Good day to you.
         quest msw_debt 100
         xp 250
-      "No. It goes back to her. You can come with it or not."
-        msw_bryn: Then I'm ruined, and I'll thank you to watch it happen. No. No, I won't come. I'll stand here and stock shelves and listen for the door.
-      "Two hundred and fifty to hide a three-hundred debt. You're not even good at this."
-        msw_bryn: I'm a shopkeeper in a town with no trade! If I were good at it I'd be somewhere else!
+      "No. It goes back to her. Are you coming with me?"
+        msw_bryn: Then I'm ruined. No, I won't come. I'll stay here and wait for her.
+      "You owe three hundred, and you'd pay me two hundred and fifty?"
+        msw_bryn: I know it makes no sense! I'm ashamed, that's all. I don't want her to find out.
     end
   if q.msw_debt == 100 and !msw_debt_sold
-    msw_bryn: She came in. Marsh. Stood right there. I thought she'd have the law on me. She said, "Bryn, you fool, half of that was a present for Jenny and you never let me say so." Then she bought a pound of candles and overpaid.
-    msw_bryn: I owe her a hundred and fifty and an apology. The gold I can find. What'll you have? It's on... no, it isn't on the house, I've debts. But I'll serve you civilly.
+    msw_bryn: Marsh came in. I thought she'd call the law. She said, "Bryn, you fool, half of that was a present for Jenny, and you never let me say so." Then she bought a pound of candles and paid too much.
+    msw_bryn: I owe her a hundred and fifty now, and I've said sorry. Thank you for making me do it. What would you like? I can't give it to you free, I've got debts.
   elif thw_path_open
-    msw_bryn: Greenway's open to you, I hear. If you're coming back down it, I buy Sylvar goods at a fair price, and by fair I mean I'll weep while I pay it.
+    msw_bryn: I hear the Greenway's open to you. If you bring back any Sylvar goods, I'll buy them at a fair price.
   else
-    msw_bryn: Alder's Trade Post. Sylvar goods a speciality, which is why the shelves have that airy look. I've still got the human half of the stock. Rope, bread, iron, remedies.
+    msw_bryn: This is Alder's Trade Post. I'm out of Sylvar goods, but I still have the human half of the stock. Bread, tools, blades and remedies.
   choice
     "Show me your stock."
       shop msw_general
     "How's trade?"
-      msw_bryn: I had forty-one Sylvar customers and I knew every one by the left arm. Now I have a carter with a cheese. Ask me again when you want to see a grown man bite a ledger.
+      msw_bryn: I had forty-one Sylvar customers, and I knew every one of them. Now I have one carter with a cheese.
     "Nothing today."
 
 [npc msw_marsh]
@@ -535,21 +535,21 @@ face = face.folk.elder_f.0
 script:
   if q.msw_debt == 100
     if msw_debt_sold
-      msw_marsh: That Bryn Alder brought me round a basket of eggs this morning, red as a beet, and wouldn't say why. Poor man. He's never been right since Jenny. I do wish I could do something for him.
+      msw_marsh: Bryn Alder brought me a basket of eggs this morning. He was bright red and wouldn't say why. Poor man. He's never been the same since Jenny died. I wish I could do something for him.
     else
-      msw_marsh: A hundred and fifty he owes me, and he'll pay it at a crown a week and feel every one, which is as it should be. And on Sundays he'll come to dinner, which is also as it should be. I had forgotten I was owed a friend as well as a sum.
+      msw_marsh: He owes me a hundred and fifty now, and he'll pay it at a crown a week. And on Sundays he comes to dinner. I'm glad to have my friend back.
     end
   if has thw_jar_debt
     if q.msw_debt == 0
       quest msw_debt 10
-    msw_marsh: What's this? "Marsh, wid." That's me, I'm a wid. "What Bryn Alder owes her." Bryn doesn't owe me anything. Does he? There's a blank in my account book I took for damp.
+    msw_marsh: What's this? "Marsh, wid." That's me, I'm a widow. "What Bryn Alder owes her." Bryn doesn't owe me anything. Does he? There is a blank place in my account book. I thought it was the damp.
     choice
       "It's yours. It was taken while you slept. Open it."
-        * Widow Marsh draws the stopper with the briskness of a woman who has opened a great many jars. The light goes up her sleeve like a mouse.
-        * She sits very still. Then she says a word that makes the cat leave the room.
-        msw_marsh: Three hundred gold! Four winters! And that... he had it lifted out of my head like a splinter out of a thumb! *While I slept!*
-        msw_marsh: ... For Jenny. Oh, I remember now. I pressed it on him. He didn't want to take it. And half of it I never meant to see again; I told my late husband's portrait so that very night. I'd have told Bryn, if he'd ever once let me finish a sentence about it.
-        msw_marsh: I am going down to that shop. I am going to frighten him out of ten years' growth, and then I am going to forgive him half. In that order. Here, child. That's for bringing an old woman her own mind back.
+        * Widow Marsh pulls out the stopper. The light runs up her sleeve and is gone.
+        * She sits very still. Then she says a very bad word.
+        msw_marsh: Three hundred gold! For four winters! And he had it taken out of my head while I SLEPT!
+        msw_marsh: ... It was for Jenny. I remember now. He didn't want to take it, and I made him. I never meant to ask for half of it back. I'd have told him, but he never let me finish.
+        msw_marsh: I'm going down to that shop. First I'm going to shout at him, and then I'm going to forgive him half. Here, child. This is for bringing me my memory back.
         take thw_jar_debt
         add thw_jars_returned 1
         quest msw_debt 100
@@ -557,20 +557,20 @@ script:
         give ring_will
         xp 500
       "Not yet. I want a word with Bryn first."
-        msw_marsh: Then have it, and come back. I don't like a thing with my name on it going about in strange pockets.
+        msw_marsh: Then have it, and come back. That jar has my name on it, and I want it.
     end
-  msw_marsh: Sit, if you're stopping. Mind the cat; he bites the unrighteous, and he's a broad view of who that is.
+  msw_marsh: Sit down, if you're staying. Mind the cat. He bites.
   if thw_path_open
-    msw_marsh: You've been up to the tree-folk. Are they keeping well? ... No. I thought not. They'd have sent word. They always sent word, with a pot of something.
+    msw_marsh: You've been up to see the Sylvar. Are they well? ... No. I thought not. They'd have sent word.
   else
-    msw_marsh: I lent a Sylvar girl a thimble in the year my husband died. She brought it back forty years on with a note saying sorry for the delay. *That* is a people you can do business with. I don't like this silence. It isn't like them.
+    msw_marsh: I lent a Sylvar girl a thimble in the year my husband died. She brought it back forty years later, with a note saying sorry for the delay. They never forget a thing like that. I'm worried about them.
 
 [npc msw_cat]
 name = Bishop
 sprite = char.cat
 face = face.folk.cat.2
 script:
-  * The cat looks at you, then at your boots, then away, having formed a broad view.
+  * The cat looks at you, then at your boots, then away.
 
 [npc msw_hob]
 name = Hob Sedge
@@ -579,26 +579,26 @@ face = face.folk.sailor.1
 script:
   if q.msw_ferry == 100
     if msw_ferry_opened
-      msw_hob: Don't say you're sorry. I had it out, like a tooth, and you've put it back, and it aches, and it's *mine*. His name was Wat. He was eleven. He'd a laugh like a gate. I've said that out loud every morning since, and I'll say it every morning till I can't.
-      msw_hob: I'm building the ferry again. Wider in the beam. He always said she wanted to be wider in the beam.
+      msw_hob: Don't say you're sorry. It hurts, but it's MINE. His name was Wat. He was eleven, and he had a loud laugh. I say that out loud every morning now.
+      msw_hob: I'm building the ferry again. Wider this time. He always said she should be wider.
     else
-      msw_hob: Morning! Nell's got a jar of glow-worms on the dresser, have you seen? Pretty thing. I keep looking at it. Can't think why it bothers me. Can't think why anything would.
+      msw_hob: Morning! Nell's got a jar of glow-worms on the dresser, have you seen it? It's pretty. I keep looking at it. It bothers me, and I don't know why.
     end
   if has thw_jar_ferry
     if q.msw_ferry < 20
       quest msw_ferry 20
-    msw_hob: Hallo! What's that you've got? Glows, doesn't it. "Sedge, H., ferryman." Well, that's me! "The day of the ferry." What ferry? There's no ferry here. There's a bridge.
-    * He says it cheerfully. On the wall behind him hangs a coil of ferry rope, tarred and neatly whipped, with a child's wooden boat tucked into it.
+    msw_hob: Hallo! What's that you've got? It glows. "Sedge, H., ferryman." Well, that's me! "The day of the ferry." What ferry? There's no ferry here. There's a bridge.
+    * He says it cheerfully. On the wall behind him hangs a coil of old ferry rope. A child's wooden boat is tucked into it.
     if party corwin
-      corwin: Lamplighter. I'd give my sword arm for what that man's got. And I'm telling you: give him the jar.
+      corwin: Lamplighter. I'd give my sword arm to forget like that man has. And I'm telling you: give him the jar.
     choice
       "It's yours, Hob. It's the worst day of your life. I think you need it."
-        * Hob Sedge laughs, uncertain, and takes the jar, and because he is an obliging man he pulls the stopper.
-        * The light goes into him. He sets the jar down on the table very carefully. He looks at the rope on the wall. He looks at the small boots by the door.
+        * Hob Sedge laughs, but he looks unsure. He takes the jar and pulls out the stopper.
+        * The light goes into him. He puts the jar down on the table. He looks at the rope on the wall. He looks at the small boots by the door.
         msw_hob: Wat.
-        * It is some time before he can say anything else, and you do not try to make him.
-        msw_hob: I went back for the wrong one. I went back for the miller's wife because she was shouting and he wasn't. He never shouted. He'd have been holding the rope and waiting for his da, quiet, the way I taught him.
-        msw_hob: And I paid a woman to take that off me. I paid her so I could *whistle*. Get out. No. No, stop. Thank you. Get out. Tell Nell I'm... tell her to come in.
+        * It is a long time before he can say anything else.
+        msw_hob: I went back for the wrong one. The miller's wife was shouting, so I went to her. Wat didn't shout. He'd have been holding the rope and waiting for me, the way I taught him.
+        msw_hob: And I paid a woman to take that away, so I could WHISTLE. Get out. ... No, wait. Thank you. Tell Nell... tell her to come in.
         take thw_jar_ferry
         add thw_jars_returned 1
         set msw_ferry_opened
@@ -606,14 +606,14 @@ script:
         xp 600
         give boots_swift
       "Never mind. Wrong house."
-        msw_hob: Right you are! Mind how you go. Lovely day for it, whatever it is.
+        msw_hob: Right you are! Take care. Lovely day!
     end
-  msw_hob: Morning! Or is it afternoon? Lovely, either way. I'm Hob. I'm the ferryman. Well, I'm *a* man, and people say ferryman, I suppose there was a ferry. There's a bridge now. Marvellous thing, a bridge.
-  msw_hob: I'd a bad year or ten, they tell me, and then I went up and saw the healer in the Glade and she sorted me out a treat. Couldn't tell you what was wrong. That's how good she is!
+  msw_hob: Morning! Or is it afternoon? Lovely, either way. I'm Hob. People call me the ferryman, so I suppose there was a ferry. There's a bridge now. It's a very good bridge.
+  msw_hob: They tell me I had some bad years. Then I went to see the healer in the Glade, and she put me right. I couldn't tell you what was wrong. That's how good she is!
   if party elowen
     elowen: Ferryman. Whose are the small boots by your door?
-    msw_hob: Those? Do you know, I haven't the least idea. Nell won't have them moved. Women are funny.
-    * Elowen looks at him as she looked at the arrow in the path: measuring exactly how deep it has gone.
+    msw_hob: Those? I don't know. Nell won't have them moved. I can't think why.
+    * Elowen looks at him sadly and says nothing more.
 
 [npc msw_pim]
 name = Pim
@@ -622,37 +622,37 @@ face = face.folk.villager_f.5
 script:
   if q.msw_moths == 100
     if msw_moths_pim
-      msw_pim: Go out at dusk and look. Seven lamps on the green, and every one of them alive. They hatched the night you brought them; I sat up. You can't hurry a moth, but you can keep it company.
+      msw_pim: Go out at dusk and look. There are moths in all seven lamps on the green. They hatched the night you brought them. I sat up with them.
     else
-      msw_pim: The Ilvanwy moth-ward sent me down a dozen grubs on a leaf, with a note. "From the lamplighter's cocoons, with interest." I didn't know Sylvar paid interest. I'd have banked with them years ago.
+      msw_pim: The Ilvanwy moth-ward sent me a dozen grubs on a leaf, from your cocoons. There was a note: "From the lamplighter's cocoons, with interest." I'll have moths again soon!
     end
   if q.msw_moths == 10
     if has thw_cocoon 3
-      msw_pim: Is that... let me hear. Oh, they're humming. All three. Oh, you clever thing, you've kept them warm.
+      msw_pim: Is that... let me hear. Oh, they're humming. All three! Oh, well done, you've kept them warm.
       choice
         "They're yours. Light the green again."
           take thw_cocoon 3
           set msw_moths_pim
-          msw_pim: I will. Seven lamps by the new moon, you see if I don't. Here. That's my trimming money, and that's a thing my gran kept moths in; it's lucky, or anyhow she lived to ninety.
+          msw_pim: I will. All seven lamps by the new moon, you'll see! Here's my savings, and here's something my gran kept moths in. It's lucky. She lived to ninety.
           gold 300
           give dusk_ward
           xp 400
           quest msw_moths 100
         "Not yet. I want to ask at Ilvanwy first."
-          msw_pim: The moth-ward? Ithil? She'll want them, right enough. Her brood's been failing too. Well. They're your cocoons. I only ask you think of the green.
+          msw_pim: The moth-ward? Ithil? Yes, she'll want them. Her moths have been dying too. Well, they're your cocoons. But please think of our green.
     else
-      msw_pim: Three cocoons. They spin on the undersides of the path-markers in the Moving Paths, where the wood's warm. Keep them inside your coat. A cold moth is a cross moth.
+      msw_pim: I need three cocoons. The moths spin them on the bottom of the path-markers in the Moving Paths, where it's warm. Keep them inside your coat. They mustn't get cold.
     end
-  msw_pim: Careful of the door, you'll let the draught at them. Oh. No. There's nothing to let it at. I keep forgetting.
-  msw_pim: I'm lamp-keeper here. Not oil; moths. Lantern-moths from the wood, seven to a lamp, and they'd glow all night for a saucer of sugar-water. The Sylvar brought me fresh cocoons every spring. This spring, nothing. The last of the old brood went out a week Tuesday.
-  msw_pim: You've the look of the trade. That's a wick-trimmer's callus on your thumb.
+  msw_pim: Shut the door quickly, the draught's bad for the moths. Oh. No. There aren't any now. I keep forgetting.
+  msw_pim: I'm the lamp-keeper here. We don't use oil. We use lantern-moths from the wood, seven to a lamp. They glow all night if you give them sugar-water. The Sylvar brought me new cocoons every spring, but not this year. The last of the old moths died a week ago.
+  msw_pim: You're a lamplighter too, aren't you? You've got a callus on your thumb from trimming wicks.
   choice
-    "Apprentice lamplighter. Hollowmere. Oil, though."
-      msw_pim: Oil! Well, somebody has to. No, I'm teasing. A lamp's a lamp. It's only a way of saying to the dark: not yet.
-      msw_pim: If you get into the wood, bring me three cocoons. From one keeper to another. A green with no lamps on it isn't a green, it's a field with ideas.
+    "Apprentice lamplighter, from Hollowmere. We use oil, though."
+      msw_pim: Oil! Well, somebody has to. No, I'm teasing. A lamp's a lamp.
+      msw_pim: If you get into the wood, please bring me three cocoons. It's so dark on the green without them.
       quest msw_moths 10
-    "Moths. For light. Do they not just fly at each other?"
-      msw_pim: Constantly. It's called courtship. Will you bring me three cocoons out of the wood, or will you stand there being clever in my shed?
+    "Moths? Don't they just fly into each other?"
+      msw_pim: All the time. They don't mind. Will you bring me three cocoons from the wood?
       quest msw_moths 10
     "I've enough errands."
-      msw_pim: So had I, once. Now I've a shed full of empty lanterns and all the time in the world.
+      msw_pim: So had I, once. Now I've got a shed full of empty lanterns and nothing to do.

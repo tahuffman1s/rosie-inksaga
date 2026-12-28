@@ -4,11 +4,11 @@
 [script hcl_enter]
 script:
   if q.mq01 >= 10 and q.mq01 < 50
-    * Highcalder. The High Road ends at a gate you could drive three hay-wains through abreast, and behind the gate is more city than you knew there was.
-    * Lamps, already lit at midday out of sheer civic pride. A market that sounds like the sea. On the hill above it all, a keep with one high window, and in the window a single small flame.
-    * Somewhere under the streets, the city's inkwell: you can feel it in your back teeth, like standing near a mill-race.
+    * You reach Highcalder, the capital. The High Road ends at a huge gate, wide enough for three hay-wagons side by side. You have never seen a city this big.
+    * The lamps are lit, even at midday. You can hear the market from here. A keep stands on the hill above the city. In its highest window a single small flame is burning.
+    * There is a great well of magic ink somewhere under the streets. You can feel it humming through your boots.
     if party corwin
-      corwin: Nine years. They've moved the fish-stalls. Everything else is where I left it, including, I expect, my reputation.
+      corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
     quest mq01 50
 
 [npc hcl_gate_serjeant]
@@ -16,15 +16,15 @@ name = Gate-Serjeant Brock
 sprite = char.guard
 face = face.folk.guard.1
 script:
-  hcl_gate_serjeant: Hold there. Nothing's come up the west road in six weeks; the Brindle bridge is shut by the Chancellor's order. So either you swam, or you've a token.
+  hcl_gate_serjeant: Stop there. Nobody has come up the west road in six weeks. The Brindle bridge is shut by the Chancellor's order. So where's your bridge token?
   choice
-    "I've a letter for the Archmagister."
-      hcl_gate_serjeant: And I've a letter from my mother. Neither of them's a bridge token.
+    "I have a letter for the Archmagister."
+      hcl_gate_serjeant: That's not a bridge token.
     "I need to see Hesper Lune. People are vanishing."
-      hcl_gate_serjeant: People are always vanishing. It's a city. Token.
-    "What would get me in?"
-      hcl_gate_serjeant: A lead disc from Sergeant Oxley at Brindleford, and a knight's surety behind it. That's the order. I don't write them.
-  hcl_gate_serjeant: Go back to Brindleford and do it regular. I'm sorry. You've an honest face, and that's no use to me at all.
+      hcl_gate_serjeant: I'm sorry to hear it. But I need to see a token.
+    "How can I get in?"
+      hcl_gate_serjeant: You need a lead token from Sergeant Oxley at Brindleford, and a knight to vouch for you. Those are the orders. I didn't write them.
+  hcl_gate_serjeant: Go back to Brindleford and get one. I'm sorry. You look honest, but I can't let you in.
 
 [npc hcl_gate_guard]
 name = Gate-Serjeant Brock
@@ -32,15 +32,15 @@ sprite = char.guard
 face = face.folk.guard.1
 script:
   if aldric_dead
-    hcl_gate_guard: Gate's open and it stays open, as long as there's anyone left to walk through it.
+    hcl_gate_guard: The gate is open, and it stays open. Anyone who wants to get out can get out.
   elif pryce_exposed
-    hcl_gate_guard: Six weeks I turned people back on that man's order. Six weeks. If you hear of anyone who needed to get in and didn't, don't tell me. No. Do tell me.
+    hcl_gate_guard: I turned people away for six weeks because of that man. Some of them must have needed help. I keep thinking about it.
   elif party corwin
-    hcl_gate_guard: Ser Corwin's surety. I served under you at the Ashford muster, ser. You'll not remember.
-    corwin: Brock. You had a pike you couldn't hold straight and a cough.
-    hcl_gate_guard: ...Still have the cough, ser. Pass, and welcome home.
+    hcl_gate_guard: You're here with Ser Corwin. I served under you at the Ashford muster, ser. You won't remember me.
+    corwin: Brock. You had a bad cough, and you couldn't hold a pike straight.
+    hcl_gate_guard: ...I still have the cough, ser. Go on in, and welcome home.
   else
-    hcl_gate_guard: Token's good. Pass. Mind the Lanternmarket on a Friday: they'll sell you your own purse.
+    hcl_gate_guard: The token's good. Go on in. Watch your purse in the Lanternmarket.
 
 # ------------------------------------------------------------------ the Athenaeum
 
@@ -57,112 +57,112 @@ script:
   if q.mq01 == 50
     run hcl_saffi_scene
   else
-    hcl_saffi: The Athenaeum is closed to the public until the public learns to wipe its feet. I didn't make the rule. I only enforce it with enthusiasm.
+    hcl_saffi: The Athenaeum is closed to visitors. I didn't make the rule. But I do enjoy it.
 
 [script hcl_saffi_scene]
 script:
-  * The Porter's Hall of the Athenaeum: marble, dust, and a desk built for a much larger person. Behind it sits a girl of about seventeen in a scholar's robe with ink to the elbows, reading three books at once and resenting all of them.
+  * The Porter's Hall of the Athenaeum, the great school of magic. A girl of about seventeen sits behind a very large desk. Her sleeves are covered in ink, and she is reading three books at once.
   hcl_saffi: No.
   choice
     "I haven't asked anything yet."
-      hcl_saffi: You were going to ask to come in. Everyone does. The answer is prepared in advance for efficiency.
-    "I've a letter for Archmagister Lune."
-      hcl_saffi: Everyone has a letter for Archmagister Lune. There is a basket. The basket is emptied on Thursdays, into a larger basket.
+      hcl_saffi: You were going to ask to come in. Everyone does. The answer is no.
+    "I have a letter for Archmagister Lune."
+      hcl_saffi: Everyone has a letter for Archmagister Lune. Put it in the basket. Somebody empties it on Thursdays.
     "Are you the porter?"
-      hcl_saffi: I am not the porter. I am ON porter duty. There is a difference and it is the entire difference.
-  hcl_saffi: Three things. One: the Archmagister does not see petitioners. Two: she especially does not see them before the noon bell. Three...
-  * She has stopped. She is looking at the letter in your hand. She tilts her head until it is nearly upside down, and narrows her eyes at the back of the envelope.
-  hcl_saffi: ..."Hesper. I am sending you my apprentice, and I am sorry, because it means I was right." Who writes like that? Who seals with a THUMB?
+      hcl_saffi: I am NOT the porter. I am a scholar on porter duty. It's a punishment.
+  hcl_saffi: Three things. One: the Archmagister does not see visitors. Two: she never sees them before noon. Three...
+  * She stops. She has seen the letter in your hand. She tilts her head and squints at the back of the envelope.
+  hcl_saffi: ..."Hesper. I am sending you my apprentice, and I am sorry, because it means I was right." Who writes like that? And who seals a letter with a THUMB?
   choice
     "You can read that? Through the paper?"
-      hcl_saffi: It's cheap paper and a heavy hand. Anyone could. Anyone competent. I am not showing off; this is simply what competence looks like.
+      hcl_saffi: It's cheap paper, and he presses hard. Anyone could read it. Well, anyone clever.
     "That's private."
-      hcl_saffi: Then he should have used better paper. This is a library. Reading things is the whole of the trade.
+      hcl_saffi: Then he should have used thicker paper.
     "His name is Osric Vane."
-      hcl_saffi: Vane. Vane, Vane... sixth chair, Ember school, resigned twenty years ago "over a difference of emphasis". His chair's still empty. Nobody will sit in it. I asked why and got a week of porter duty.
-  hcl_saffi: "...remembers what is struck." It says you REMEMBER. That's not possible. There are four treatises proving it's not possible, and I have read all four, and two of them were mine. They were essays. They were marked highly.
+      hcl_saffi: Vane... He was a master here! He taught Ember magic, and he left twenty years ago. Nobody will say why. I asked, and I got a week of porter duty.
+  hcl_saffi: "...remembers what is struck." It says you REMEMBER people who were erased. That's not possible. There are four books that prove it's not possible. Well, two books. The other two are my essays.
   if party corwin
-    corwin: Lass. The letter's for the Archmagister. Into her hand. That was the man's last instruction and I'll see it carried out if I have to carry you with it.
-    hcl_saffi: "Lass." I am a scholar of the Athenaeum. ...Is that sword real? Don't answer. I'm coming.
-  hcl_saffi: Up. Now. Bring the letter. Don't touch anything, don't read anything, and if a book speaks to you, don't answer. The Archmagister is going to want to see this, and I am going to be in the room when she does, because I found it.
-  * She is already on the stairs. You have the impression that most people's conversations with Safiya of the Athenaeum end with them following her somewhere.
+    corwin: Lass, the letter goes to the Archmagister, into her own hand. That's what the man asked for. I'll carry you up there with it if I have to.
+    hcl_saffi: "Lass"? I am a scholar of the Athenaeum. ...Is that sword real? Never mind. I'm coming.
+  hcl_saffi: Come on. Bring the letter. Don't touch anything, and if a book talks to you, don't answer. The Archmagister has to see this. And I'm staying in the room, because I found it.
+  * She is already running up the stairs. You follow her.
   warp hcl_ath_study A
   run hcl_hesper_scene
 
 [script hcl_hesper_scene]
 script:
-  * The Archmagister's study. Books to the ceiling, a brass orrery with one planet missing, an owl asleep on the curtain-rail. A woman of sixty or so, grey-haired, ink on her cuff, is correcting a manuscript with the air of someone bailing a boat.
-  hcl_saffi: Archmagister! A letter. From Osric Vane. Sixth chair. It says...
-  hcl_hesper: It says whatever it says to me, Safiya, since it's addressed to me. Thank you. You may stay if you can be a wall.
-  * She takes the letter, breaks the thumb-seal, and reads it standing. Then she reads it again. Then she sits down, not quite on purpose.
-  hcl_hesper: Osric Vane. Twenty years, and he writes to me as if we'd had supper on Tuesday.
-  hcl_hesper: He asks after my knees. He tells me the lamps of Hollowmere draw badly in an east wind. And then, on the second page, as if it were a matter of the price of oil...
+  * The Archmagister's study. There are books up to the ceiling, and an owl asleep on the curtain-rail. A grey-haired woman of about sixty is correcting a pile of papers.
+  hcl_saffi: Archmagister! There's a letter! It's from Osric Vane! It says...
+  hcl_hesper: It is addressed to me, Safiya, so I will read it myself. Thank you. You may stay if you are quiet.
+  * She breaks the seal and reads the letter standing up. She reads it again. Then she sits down.
+  hcl_hesper: Osric Vane. I have not heard from him in twenty years. And he writes as if we had supper last week.
+  hcl_hesper: He asks about my knees. He tells me about the lamps in Hollowmere. And then, on the second page...
   hcl_hesper: He says you are Unwritten. Do you know what that means?
   choice
     "No. He said you'd tell me."
-      hcl_hesper: He would. He never could finish a hard sentence himself. He'd hand you the pen and go and trim something.
+      hcl_hesper: That is like him. He always left the hard parts to me.
     "It means I remember people who are gone."
-      hcl_hesper: That is what it does. I asked what it means.
+      hcl_hesper: Yes. But there is more to it than that.
     "It means they couldn't erase me."
-      hcl_hesper: They tried? ...Yes. I see they did. Sit down, child. No; sit. I will, if you will.
-  hcl_hesper: Every thing that is has a True Name, and every True Name is kept in the Margin: the bright edge of the world, where the unborn wait. A scrivener of my rank can look there. It is most of what my rank is for.
-  hcl_hesper: When I look for your name in the Margin, there is a space the shape of a person.
-  hcl_hesper: It means prophecy cannot find you, and the knife cannot find you either. It means you are the only witness the world has.
-  * She puts the letter down very carefully, squaring it against the edge of the desk.
-  hcl_hesper: And Osric? He does not say how he is. He would not. Tell me.
+      hcl_hesper: They tried? ...Yes, I see they did. Sit down, child.
+  hcl_hesper: Every living thing has a True Name. The True Names are kept in the Margin, the bright edge of the world, where people wait to be born. A mage of my rank can look there and find anyone.
+  hcl_hesper: But when I look for you, there is only a gap. You have no True Name. That is what Unwritten means.
+  hcl_hesper: No prophecy can find you. The Redactors cannot erase you, because they need a True Name to do it. And when they erase someone else, you still remember. You are the only witness we have.
+  * She puts the letter down carefully on the desk.
+  hcl_hesper: And Osric? He does not say how he is. Please tell me.
   choice
-    "He held the lane so I could run. They took him."
-      hcl_hesper: ...Yes. He would hold a lane.
-    "Erased. In the middle of a sentence."
-      hcl_hesper: He was always in the middle of a sentence.
+    "He fought them so I could get away. They took him."
+      hcl_hesper: ...Yes. He would do that.
+    "They erased him. He was still talking."
+      hcl_hesper: Oh, Osric.
     "Nobody in Hollowmere remembers him. I do."
-      hcl_hesper: And now I do. That is two. I had him by heart before I broke the seal, and I thought: Osric, yes, the sixth chair, why have I not thought of Osric in a month? And the answer is that there has been no Osric to think of since the night you ran.
-  hcl_hesper: I read the name in his own hand, and it came back. Remember that, {wren}. What is written by one who knew him can call him back to mind, a little. It is not much of a weapon. It is the one we have.
-  * The owl on the curtain-rail has woken, and is looking at you with its head on one side. Saffi has stopped being a wall some time ago.
-  hcl_saffi: Archmagister, this isn't POSSIBLE. Thessaly's Fourth Proof...
-  hcl_hesper: Thessaly had never met one. Neither had I. Be quiet, Safiya, and learn something; it is what we keep you for.
-  hcl_hesper: Now. You have been walking about with a small piece of the truth, and it is not safe to carry only a small piece. Here is the rest that I am sure of.
-  hcl_hesper: The common folk call it the Fading, or the Greyplague. Things go: a well, a neighbour, a village, a word. A white stain is left where they stood, and everyone forgets. For ten years this house has called it a natural decay of the page. A sort of foxing.
-  hcl_hesper: It is not. Decay does not choose. Somebody is scraping the page, as the old tales say was done before. They call themselves the Order of the Clean Page. We call them Redactors, since one must call them something.
-  hcl_hesper: They can erase a man. They cannot yet erase a mountain, or a kingdom, or the sea. For that they would need what the world was written with.
+      hcl_hesper: Now I do too. I had forgotten him completely. I did not think of him once this past month. Then I saw his writing, and it all came back.
+  hcl_hesper: Remember that, {wren}. If someone is erased, their own writing can bring back the memory of them, a little. It is not much, but it is all we have.
+  * The owl has woken up. It is staring at you. Saffi has been quiet for as long as she can.
+  hcl_saffi: Archmagister, this isn't POSSIBLE! There are proofs! Thessaly's Fourth Proof...
+  hcl_hesper: Thessaly never met an Unwritten person. Nor had I. Be quiet, Safiya, and listen.
+  hcl_hesper: Now, {wren}. You know a little of what is happening. Let me tell you the rest of what I know.
+  hcl_hesper: People call it the Fading, or the Greyplague. A well disappears, or a neighbour, or a whole village. A white patch is left behind, and everyone forgets. For ten years this school has said it happens by itself, because the world is getting old.
+  hcl_hesper: That is wrong. Somebody is doing it on purpose. They call themselves the Order of the Clean Page. We call them Redactors.
+  hcl_hesper: They can erase a man or a village. They cannot erase a mountain or a kingdom yet. For that they would need the pen that wrote the world.
   choice
     "The First Pen?"
-      hcl_hesper: Osric did teach you something besides wicks. Yes.
+      hcl_hesper: Yes. I see Osric taught you more than lamps.
     "What was it written with?"
-      hcl_hesper: A pen. One. The only one there has ever been.
+      hcl_hesper: A pen. The gods had only one. We call it the First Pen.
     "Then they can't. Can they?"
-      hcl_hesper: I should like to say no. I am too old to say things for the pleasure of it.
-  hcl_hesper: The Scriveners broke the First Pen when the writing was done, so that it could never be used to scrape again. Five feathers of it they gave away: one to each people. The Plume of Dawn to Qasreth. Of Stone, to the Dvarrin. Of Leaf, to the Sylvar. Of Tides, to the sea-folk. Of Dusk, to the monks of Morrow.
+      hcl_hesper: I wish I could say no. I am not sure.
+  hcl_hesper: When the world was finished, the gods broke the First Pen, so that nobody could use it to erase things. They gave away its five feathers. We call them the Plumes. Dawn went to Qasreth. Stone went to the Dvarrin, the mountain folk. Leaf went to the Sylvar, the forest folk. Tides went to the sea-folk, and Dusk to the monks of Morrow.
   hcl_hesper: You know the rhyme. Every child does. "Five to write and one to mend..."
-  hcl_saffi: "...crown the hand that holds the pen." It's a skipping song. We had it at home with different words.
-  hcl_hesper: It is a skipping song, and it is also the only surviving line of a book this house burned eight hundred years ago. I have never been able to decide which of those facts frightens me more.
-  hcl_hesper: Here is what I fear, {wren}. I think someone is gathering the Five Plumes. I have letters going unanswered from places that used to answer. I have a border keep gone silent. And now I have Redactors walking openly in the Tamsin Vale, looking for a quill-knife and a child who remembers.
+  hcl_saffi: "...crown the hand that holds the pen." It's a skipping song. We had different words at home.
+  hcl_hesper: It is also the last line left of a very old book. This school burned that book eight hundred years ago. I would like to know why.
+  hcl_hesper: I am afraid someone is gathering the Five Plumes, {wren}. Places that used to answer my letters have stopped. One of our border keeps has gone silent. And now Redactors come to your village and look for a quill-knife and someone who remembers.
   hcl_hesper: Show me the knife.
-  * You put it on the desk. She does not touch it. The owl shuffles three steps further away along the rail.
-  hcl_hesper: ...Put it away. Keep it on you. Do not lend it, do not lose it, and do not, I beg you, trim any more wicks with it.
-  hcl_hesper: The court must be told, today, by someone who has seen a mask up close. If I go, the Chancellor will smile and call it a scholar's alarm. He has done so before. A witness is another matter.
-  hcl_hesper: Go up to Calder Keep. Through the north arch, on King's Hill. Ask to be heard by the King: use my name, and Osric's letter. Tell him what you told me.
-  hcl_hesper: Safiya will go with you. To carry the books.
+  * You put it on the desk. She does not touch it. The owl moves three steps away.
+  hcl_hesper: ...Put it away. Keep it with you always. Do not lend it to anyone and do not lose it. And please stop trimming lamps with it.
+  hcl_hesper: The King must hear about this today. If I go, the Chancellor will smile and say that scholars worry too much. He has done it before. But you saw the Redactors yourself. He cannot say that to you.
+  hcl_hesper: Go up to Calder Keep, on King's Hill, through the north arch. Ask to see the King. Use my name, and show them Osric's letter. Then tell him what you told me.
+  hcl_hesper: Safiya will go with you, to carry the books.
   hcl_saffi: What books?
-  hcl_hesper: I expect you will find some. You generally do.
+  hcl_hesper: I am sure you will find some. You always do.
   hcl_saffi: Archmagister, I'm on porter duty until the end of the month.
-  hcl_hesper: You were. I am commuting the sentence to something worse. You are the quickest Ember hand this house has had since Osric Vane, and you have never once been outside a classroom when it mattered. Go and find out what you are for.
-  * Saffi opens her mouth, shuts it, and looks at you as if you were an examination she had not been told about.
-  hcl_saffi: Three things. One: I am not a porter and I am not a pack-mule. Two: if there is fighting, stand behind me. Three: I have never actually done this outside a classroom.
+  hcl_hesper: Not any more. This will be harder. You are the best student of Ember magic since Osric Vane, but you have never used it outside a classroom. It is time you did.
+  * Saffi opens her mouth and shuts it again. Then she looks at you.
+  hcl_saffi: Three things. One: I am not carrying any books. Two: if there is a fight, stand behind me. Three: I have never actually done this before.
   choice
     "Glad to have you."
-      hcl_saffi: Yes. Well. You should be. ...Thank you.
-    "You read my post. You owe me."
-      hcl_saffi: That is not how owing works. But I accept the premise for the present.
+      hcl_saffi: Yes. Well. Good. ...Thank you.
+    "You read my letter. You owe me."
+      hcl_saffi: That's not how it works. But all right.
     "Keep up."
-      hcl_saffi: I'll be in front. I have the shorter stride and the better sense of direction.
+      hcl_saffi: I'll be in front. You'll have to keep up with me.
   join saffi
   set saffi_joined
   rep lamplit 3
   give ink_vial 3
-  * (Saffi joins the company. She writes Ember and Rime, and will learn Storm. A scrivener's glyphs cost Ink; draw them large for the greater forms, when she has learned them.)
-  hcl_hesper: {wren}. One thing more. At court, do not say the word "Unwritten". Say you are a witness. Let them think you were merely lucky.
-  hcl_hesper: There are people who have been looking for a space the shape of a person for a very long time.
+  * (Saffi joins the party. She casts Ember and Rime, and will learn Storm later. Casting costs Ink. Draw the glyph larger for the stronger spells, once she has learned them.)
+  hcl_hesper: One more thing, {wren}. Do not say the word "Unwritten" at court. Just say you saw what happened.
+  hcl_hesper: Someone has been looking for a person like you for a very long time. I do not want them to hear about it.
   quest mq01 60
 
 [npc hcl_hesper]
@@ -173,72 +173,72 @@ script:
   if q.mq01 == 50
     run hcl_hesper_scene
   elif q.mq01 == 60
-    hcl_hesper: Calder Keep, {wren}. North arch, King's Hill. The chamberlain is a fussy man called Odo; tell him I sent you and he will sigh and let you in. I have that effect.
+    hcl_hesper: Go to Calder Keep, {wren}. It is on King's Hill, through the north arch. Ask for the chamberlain, Odo. Tell him I sent you. He will sigh, and then he will let you in.
   elif q.mq01 == 70
-    hcl_hesper: Greywatch. I see. "Go and look at the thing that stopped answering" is a fine way to be rid of a witness.
-    hcl_hesper: Go, since the King commands it. But look at the gate-book when you are there: who came, who was let in, on whose word. Chancellors leave very little lying about. Garrisons write everything down.
+    hcl_hesper: Greywatch. The Chancellor wants you far away from the King. I do not like it.
+    hcl_hesper: But the King commands it, so go. Look for the garrison's records when you get there. Find out who was let in, and who ordered it. Soldiers write everything down.
     if party saffi
-      hcl_hesper: And Safiya: Faded men are not monsters. They are men with the middle taken out. Strike if you must. Do not enjoy it.
-      saffi: I wasn't going to enjoy it. I was going to be efficient.
+      hcl_hesper: And Safiya, the Faded are not monsters. They are people who have been partly erased. Fight them if you must, but remember that.
+      saffi: I will, Archmagister.
   elif q.mq01 == 80
-    hcl_hesper: You have it in your coat; I can tell by how you are standing. Don't show me. Show the Princess. Then come back and I will tell you where to go next, which I have been drawing up all week and hoping not to need.
+    hcl_hesper: You have found something. I can see it. Don't show me. Show the Princess. Then come back here, and I will tell you where to go next.
   elif q.mq01 == 90
     run hcl_hesper_plumes
   elif plume_leaf and plume_stone and plume_dawn and plume_tides and plume_dusk
-    hcl_hesper: All five. In one coat. Do you know, I can hear them from here? Like five people humming different parts of a tune.
-    hcl_hesper: The King has asked that they be warded. The vault below the Stacks is ready. ...You look tired, {wren}. So am I. It is nearly over.
+    hcl_hesper: All five Plumes! I can hear them from here. They are humming.
+    hcl_hesper: The King wants them kept safe. The vault below the Stacks is ready. ...You look tired, {wren}. So am I. It is nearly over.
   elif plume_leaf and plume_stone and plume_dawn
-    hcl_hesper: Three. Leaf, Stone and Dawn, and the three of them in a lamplighter's coat. Osric would say something unbearable about it.
-    hcl_hesper: Two remain, and I have at last something better than rumour. The Plume of Tides went to the Merrow, who lost it; follow the coast road east to Port Sable and ask what flag the pirates fly. The Plume of Dusk is with the Ashen Monks, at the Moon Abbey in the Gloamfen, south and west. The monks will not hide it. They will make you earn it.
+    hcl_hesper: Leaf, Stone and Dawn. You have three. Osric would be so proud of you.
+    hcl_hesper: There are two left, and now I know where they are. The Plume of Tides went to the Merrow, the sea-folk, and they lost it. Follow the coast road east to Port Sable and ask about the pirates' flag. The Plume of Dusk is with the Ashen Monks at the Moon Abbey, in the Gloamfen, south and west of here. They will not hide it, but you will have to earn it.
     if !plume_tides and !plume_dusk
-      hcl_hesper: Take them in either order. Port Sable is louder.
+      hcl_hesper: You can take them in either order.
   elif plume_leaf or plume_stone or plume_dawn
-    hcl_hesper: You have one. I felt it come through the gate with you; every lamp in this house leaned.
+    hcl_hesper: You have one! I felt it when you came through the gate. Every lamp in the house flickered.
     if !plume_leaf
-      hcl_hesper: The Leaf is still in the Thornwald. North-west, by Mosswater.
+      hcl_hesper: The Plume of Leaf is still in the Thornwald. Go north-west, by Mosswater.
     if !plume_stone
-      hcl_hesper: The Stone is still under Brannoch. North-east, by Cinderfoot.
+      hcl_hesper: The Plume of Stone is still under Brannoch. Go north-east, by Cinderfoot.
     if !plume_dawn
-      hcl_hesper: The Dawn is still in Qasreth. South, by the oasis of Tamar.
-    hcl_hesper: Do not leave them here with me. Not yet. Carry them. They are safest with the one person who cannot be found.
+      hcl_hesper: The Plume of Dawn is still in Qasreth. Go south, by the oasis of Tamar.
+    hcl_hesper: Do not leave the Plumes here with me yet. Carry them yourself. They are safest with you, because the Redactors cannot find you.
   else
-    hcl_hesper: Three within reach, {wren}. Leaf in the Thornwald, north-west by Mosswater. Stone under the Deepholds, north-east by Cinderfoot. Dawn in Qasreth, south by Tamar. Any order. Go while the roads are open.
+    hcl_hesper: There are three Plumes you can reach now, {wren}. Leaf is in the Thornwald, north-west by Mosswater. Stone is under the Deepholds, north-east by Cinderfoot. Dawn is in Qasreth, south by Tamar. Take them in any order, but go soon.
     if party saffi
-      hcl_hesper: Safiya. You have ink on your nose. It suits you. Go on.
+      hcl_hesper: Safiya, you have ink on your nose. Go on, both of you.
 
 [script hcl_hesper_plumes]
 script:
-  hcl_hesper: The Royal Writ. Three seals. I have seen that vellum exactly twice in forty years, and the last time it started a war.
-  hcl_hesper: So. Pryce. I sat across a council table from that man for eleven years and thought him merely tidy.
-  hcl_hesper: Here is what I have. I have been at the old registers every night since you first walked in, and Safiya's essays turn out to have had footnotes worth following.
+  hcl_hesper: The Royal Writ, with all three seals. I have only seen that twice in forty years.
+  hcl_hesper: So it was Pryce. I sat across a table from him for eleven years, and I never guessed.
+  hcl_hesper: I have been reading the old records every night since you first came here. Safiya's essays were a great help.
   if party saffi
-    saffi: I did say.
-    hcl_hesper: You did. Repeatedly.
-  hcl_hesper: Five Plumes. Two are beyond my reach: the Tides were lost at sea three hundred years ago, and the monks who keep the Dusk do not answer letters; they consider it frivolous. I will keep digging.
-  hcl_hesper: Three I can put on a map.
-  hcl_hesper: The Plume of Leaf was given to the Sylvar. It lies somewhere in the Thornwald, north and west of here. No one enters the forest but by Mosswater, the trading hamlet at its eaves. The forest has "closed", they say. Your Writ opens borders. I do not know whether it opens trees.
-  hcl_hesper: The Plume of Stone was given to the Dvarrin. It lies under the Deepholds of Brannoch, north and east. The road goes by Cinderfoot, a mining town at the mountain's foot. The Dvarrin will want everything in writing, and then will distrust it because it is in writing.
-  hcl_hesper: The Plume of Dawn was given to Qasreth. It lies in the south, across the desert, somewhere about Zahirat, the City of Ten Thousand Scrolls. The caravan road runs by the oasis of Tamar.
+    saffi: I told you they were good.
+    hcl_hesper: You did. Many times.
+  hcl_hesper: There are five Plumes. I cannot find two of them yet. Tides was lost at sea three hundred years ago. Dusk is with some monks, and they do not answer letters. I will keep looking.
+  hcl_hesper: I know where to look for the other three.
+  hcl_hesper: The Plume of Leaf was given to the Sylvar. It is somewhere in the Thornwald, north and west of here. The only way in is by Mosswater, a small trading village at the edge of the forest. They say the forest is closed. Your Writ may help you there.
+  hcl_hesper: The Plume of Stone was given to the Dvarrin. It is under the Deepholds of Brannoch, north and east. The road goes by Cinderfoot, a mining town at the foot of the mountain. Mind what you promise there. The Dvarrin take their laws seriously.
+  hcl_hesper: The Plume of Dawn was given to Qasreth, in the south, across the desert. It is somewhere near Zahirat, the City of Ten Thousand Scrolls. The caravan road goes by the oasis of Tamar.
   if party saffi
-    * Saffi has become very interested in the orrery.
-    hcl_hesper: Safiya knows the south. She will be an excellent guide, when she is ready to be.
-    saffi: I know the LIBRARY. I've read about the rest.
-  hcl_hesper: Take them in what order you please; the Redactors will not be courteous enough to wait in one place. Reach each Plume before they do. Carry it. Do not send it to me by courier, do not leave it with a king.
+    * Saffi looks away from you both and studies the bookshelf.
+    hcl_hesper: Safiya knows the south. She can be your guide, when she is ready.
+    saffi: I know the LIBRARY there. I've only read about the rest.
+  hcl_hesper: Take them in any order. Get to each Plume before the Redactors do, and carry it yourself. Do not send it to me, and do not leave it with any king.
   choice
     "And when I have them?"
-      hcl_hesper: Then you will be the most dangerous person in Aumeren, and we shall have a different conversation.
-    "Why me? You've magisters. The King has knights."
-      hcl_hesper: Because a Plume-bearer can be struck from the page and the Plume picked up from where he stood, and nobody would even know to be sorry. That cannot happen to you.
+      hcl_hesper: Then you will be very powerful, and very much in danger. Come to me, and we will decide what to do.
+    "Why me? The King has knights."
+      hcl_hesper: A knight can be erased. Then the Redactors would pick up his Plume, and nobody would remember that he ever had it. They cannot do that to you.
     "What will you do?"
-      hcl_hesper: What I am good at. I shall sit in a room and read until I find where the last two are. It is not heroic. Somebody has to do the footnotes.
-  hcl_hesper: Osric wrote that you eat badly on the road. I am instructed to mention it. Consider it mentioned.
-  hcl_hesper: Go well, {wren}. Come back and tell me about it. I should like one story this year that I was not too late for.
+      hcl_hesper: I will stay here and read until I find the last two. Somebody has to.
+  hcl_hesper: Osric wrote that you forget to eat when you travel. He wanted me to remind you.
+  hcl_hesper: Good luck, {wren}. Come back safely.
   quest mq01 100
   xp 400
   gold 200
   rep lamplit 3
   set chapter 2
-  * (The roads are open to you now. Thornwald, by Mosswater, north-west. The Deepholds, by Cinderfoot, north-east. Qasreth, by Tamar, south. Three Plumes, in any order. The world is as wide as you care to walk it.)
+  * (You can now travel anywhere. Thornwald is north-west, by Mosswater. The Deepholds are north-east, by Cinderfoot. Qasreth is south, by Tamar. Find the three Plumes in any order.)
   save
 
 [npc hcl_owl]
@@ -247,9 +247,9 @@ sprite = char.crow
 face = face.folk.crow.0
 script:
   if plume_leaf or plume_stone or plume_dawn
-    * The owl takes one look at your coat and walks sideways to the far end of the curtain-rail.
+    * The owl looks at your coat and moves to the far end of the curtain-rail.
   else
-    * A small brown owl. It looks at the knife on your belt, and then at you, and then at the knife, and declines to be involved.
+    * A small brown owl. It looks at the knife on your belt and then hides its head under its wing.
 
 [npc hcl_porter]
 name = Brother Quillon
@@ -257,11 +257,11 @@ sprite = char.monk
 face = face.folk.monk.2
 script:
   if q.mq01 < 100
-    hcl_porter: I am the porter now. Safiya's duty has been "commuted", the Archmagister says. I asked to what. She said "to consequences". Go up; you are expected.
+    hcl_porter: I am the porter now. Safiya has been sent away on a mission. Go up, please. They are expecting you.
   elif plume_dawn
-    hcl_porter: The desk is quieter without her. I have read an entire book since Michaelmas without once being told what was wrong with it.
+    hcl_porter: It is quieter without Safiya. I read a whole book last month, and nobody told me what was wrong with it.
   else
-    hcl_porter: Go up, go up. The Stacks are through the far door. Don't answer the books.
+    hcl_porter: Go on up. The Stacks are through the far door. If the books talk to you, don't answer.
 
 [npc hcl_ath_fresher]
 name = Perkin
@@ -269,22 +269,22 @@ sprite = char.scholar
 face = face.folk.scholar.2
 script:
   if saffi_joined
-    hcl_ath_fresher: Saffi's gone travelling? With a knight? She told me fieldwork was "what people do who can't find the index".
+    hcl_ath_fresher: Saffi's gone travelling? With a knight? But she hates going outside!
   else
-    hcl_ath_fresher: Don't ask the porter anything. She answered my question last week and I've had to rewrite my whole thesis.
+    hcl_ath_fresher: Don't ask the porter anything. I asked her one question last week, and now I have to rewrite my whole thesis.
 
 [npc hcl_ath_copyist]
 name = Sister Emmeline
 sprite = char.monk
 face = face.folk.monk.7
 script:
-  hcl_ath_copyist: I copy the registers of Caldermark. Births, deeds, wills. Forty years. I can tell you the hand of every clerk in the kingdom.
-  hcl_ath_copyist: This spring I find lines in my own hand that I do not remember copying, and they are blank. I ruled them. I numbered them. I must have had something to put there.
+  hcl_ath_copyist: I copy the records of Caldermark. Births, deeds and wills. I have done it for forty years.
+  hcl_ath_copyist: This spring I found empty lines in my own books. I ruled them and numbered them. I must have written something there, but I do not remember what.
 
 [script hcl_vault_door]
 script:
-  * A bronze door at the back of the Stacks, with no handle and no keyhole. Glyphs run round the frame in a hand you almost recognise. It is warm.
-  * It does not open. It is not the kind of door that opens for wanting.
+  * A bronze door at the back of the Stacks. It has no handle and no keyhole. Glyphs run round the frame, and the metal is warm.
+  * It does not open.
 
 # ------------------------------------------------------------------ the court
 
@@ -293,9 +293,9 @@ name = Halberdier
 sprite = char.guard
 face = face.folk.guard.2
 script:
-  hcl_keep_halberd: The Keep's closed to petitioners. Chancellor's order. If you've business with the court, bring a name the Chamberlain knows.
+  hcl_keep_halberd: The Keep is closed to visitors. Chancellor's orders. If you have business at court, you need someone important to send you.
   if q.mq01 == 50
-    hcl_keep_halberd: The Athenaeum's that way. North-west of the market. If Archmagister Lune sends you, that's a name.
+    hcl_keep_halberd: Try the Athenaeum, north-west of the market. If Archmagister Lune sends you, I'll let you in.
 
 [npc hcl_keep_guard]
 name = Keep Guard
@@ -303,18 +303,18 @@ sprite = char.knight
 face = face.folk.knight.1
 script:
   if aldric_dead
-    hcl_keep_guard: The candle's out. We stand the watch anyway. You don't stop because the reason's gone.
+    hcl_keep_guard: The King's candle is out. We still stand guard. I don't know what else to do.
   elif pryce_exposed
-    hcl_keep_guard: We let that man walk past us every morning for eleven years. He used to ask after my daughter. By name.
+    hcl_keep_guard: Pryce walked past us every morning for eleven years. He used to ask after my daughter. He knew her name.
   else
-    hcl_keep_guard: Calder Keep. Four hundred years, never taken. Mostly because nobody's wanted it badly enough.
+    hcl_keep_guard: This is Calder Keep. It has stood for four hundred years, and nobody has ever taken it.
 
 [npc hcl_hall_guard]
 name = Door-warden
 sprite = char.knight
 face = face.folk.knight.2
 script:
-  hcl_hall_guard: The Candle Court sits behind this door, and nobody passes it unannounced. Speak to the Chamberlain.
+  hcl_hall_guard: The throne room is through this door. Nobody goes in without being announced. Speak to the Chamberlain.
 
 [npc hcl_chamberlain]
 name = Chamberlain Odo
@@ -322,20 +322,20 @@ sprite = char.noble_m
 face = face.folk.noble_m.2
 script:
   if q.mq01 < 60
-    hcl_chamberlain: The King is not receiving. The King has not been receiving since Candlemas. I have a list of people who are waiting, and the list has people on it who have died of age.
+    hcl_chamberlain: The King is not seeing visitors. He has not seen any since the winter. There is a very long list.
   elif q.mq01 == 60
-    hcl_chamberlain: From the Archmagister? Oh, dear. She only ever sends when it's true. One moment. Stand up straight. Is that a LANTERN? No, keep it, there isn't time.
-    hcl_chamberlain: His Majesty tires quickly. Say the important thing first. Do not look at the candle. Everyone looks at the candle.
+    hcl_chamberlain: The Archmagister sent you? Oh dear. Then it must be serious. One moment. Stand up straight. Is that a LANTERN? No, keep it, there isn't time.
+    hcl_chamberlain: His Majesty tires quickly, so say the important thing first. And do not stare at the candle. It is tied to his life. When it goes out, he dies.
     warp hcl_keep_throne A
     run hcl_court
   elif q.mq01 == 80
-    hcl_chamberlain: You're back from the north. You have the look. Go straight in; Her Highness has had the door left open for you for three days, which is against every protocol I possess.
+    hcl_chamberlain: You're back from Greywatch! Go straight in. Her Highness has kept the door open for you for three days.
   elif aldric_dead
-    hcl_chamberlain: I have announced four kings. I do not know how to announce an empty chair.
+    hcl_chamberlain: I have served four kings. Now there is only an empty chair.
   elif pryce_exposed
-    hcl_chamberlain: I announced that man into the royal presence eleven thousand times, at a conservative reckoning. I have been trying to work out what I should have said instead.
+    hcl_chamberlain: I opened that door for Pryce every day for eleven years. I never suspected him. I feel such a fool.
   else
-    hcl_chamberlain: Go in, go in. Do not look at the candle.
+    hcl_chamberlain: Go in, go in. Do not stare at the candle.
 
 [npc hcl_aldric]
 name = King Aldric
@@ -347,15 +347,15 @@ script:
   elif q.mq01 == 80
     run hcl_court_return
   elif q.mq01 == 70
-    hcl_aldric: Greywatch, child. Bring me word of my garrison. Ninety-one men. I used to know all their names. I should like to be told I still do.
+    hcl_aldric: Go to Greywatch, child, and bring me word of my garrison. There are ninety-one men there. I used to know all their names.
   elif plume_leaf and plume_stone and plume_dawn
-    hcl_aldric: Three, Rosalind tells me. I asked her to tell me twice. It is so seldom that anyone brings a king good news that he hardly knows where to put it.
-    hcl_aldric: The candle is lower. Do not look; I see you not looking. It is kind of you. Everyone is very kind, lately. It is how I know.
+    hcl_aldric: Rosalind says you have three Plumes. I made her tell me twice! I so seldom get good news.
+    hcl_aldric: The candle is lower now. You are trying not to look at it. That is kind of you. I know I do not have long.
   elif plume_leaf or plume_stone or plume_dawn
-    hcl_aldric: You have been somewhere I have never been, and come back with something older than my crown. Sit a moment and tell me what the country looked like. I do not get out.
+    hcl_aldric: You found a Plume! Sit down a moment, and tell me what the country looked like. I never get out now.
   else
-    hcl_aldric: Lamplighter. I was thinking of you. I lit one candle in my life, at my crowning, and have spent forty years watching it. You have lit thousands and walked away from every one.
-    hcl_aldric: I think yours is the better trade. Go safely. Come back while there is someone here to tell.
+    hcl_aldric: Ah, the lamplighter. I was thinking of you. I lit one candle in my life, when I was crowned, and I have watched it for forty years. You have lit thousands.
+    hcl_aldric: I think I would have liked your work better. Go safely. Come back while I am still here.
 
 [npc hcl_rosalind]
 name = Princess Rosalind
@@ -371,16 +371,16 @@ script:
   elif q.gry_names < 100 and has gry_roll
     run gry_roll_rosalind
   elif q.mq01 == 70
-    hcl_rosalind: Greywatch. He was very quick to suggest it, wasn't he? I noticed. I notice a great deal; it is the only thing they let me do.
-    hcl_rosalind: Look at everything. Bring me something I can hold up in council. I am nineteen and a woman and the heir, and none of those is evidence.
+    hcl_rosalind: Pryce was very quick to suggest Greywatch, wasn't he? I do not trust him.
+    hcl_rosalind: Look at everything there, and bring me proof. The council will not listen to me without it. They think I am too young.
   elif plume_leaf and plume_stone and plume_dawn
-    hcl_rosalind: Three Plumes, and my father still alive to hear of it. I had not let myself hope for both.
-    hcl_rosalind: I have had the Low Wards' wells boarded and a watch set on every white stain in the city. There are eleven. There were four when you left. Go quickly, {wren}.
+    hcl_rosalind: Three Plumes, and my father is still alive to hear about it. I hardly dared hope for that.
+    hcl_rosalind: There are eleven white patches in the city now. There were four when you left. I have put a guard on every one of them. Please hurry, {wren}.
   elif plume_leaf or plume_stone or plume_dawn
-    hcl_rosalind: You have one. Good. I have raised the muster, opened the granaries, and made an enemy of every lord who found the Chancellor convenient. We are both, I think, having a busy year.
+    hcl_rosalind: You have one. Good! I have called up the army and opened the grain stores. Half the lords are angry with me. I do not care.
   else
-    hcl_rosalind: You have the Writ. It says "at every border we have and several we have not." I wrote that part. The clerks wanted it out. I told them I'd find the several.
-    hcl_rosalind: I would give a great deal to be going with you. Instead I am going to sit in council and be patient at old men. Bring me something to have been patient for.
+    hcl_rosalind: You have the Writ. It will get you past any border guard. I wrote most of it myself.
+    hcl_rosalind: I wish I were going with you. Instead I have to sit in council with a lot of old men. Good luck, {wren}.
 
 [npc hcl_pryce]
 name = Chancellor Pryce
@@ -390,9 +390,9 @@ script:
   if q.mq01 == 60
     run hcl_court
   elif q.mq01 == 70
-    hcl_pryce: Still here? The north road is long, and His Majesty's patience is a thing we must all husband. Do give my regards to the Captain of Greywatch. A most punctual correspondent, until lately.
+    hcl_pryce: Still here? It is a long way to Greywatch, and the King is waiting. Do give my regards to the Captain. He used to write so regularly.
   else
-    hcl_pryce: One does what one can to keep the realm legible. A great deal of statecraft, you will find, is simply good filing.
+    hcl_pryce: I keep the kingdom in good order. You would be surprised how much of that is simply filing.
 
 [script hcl_throne_step]
 script:
@@ -403,59 +403,59 @@ script:
 
 [script hcl_court]
 script:
-  * The Candle Court. It is smaller than a throne room has any right to be, and warmer. At the far end, in a chair that was made for a bigger man, sits King Aldric the Ninth with a rug over his knees.
-  * Beside him, on an iron pricket, burns a candle about as high as your thumb. Everybody in the room is standing so as not to make a draught.
-  * At his right hand: a young woman in riding leathers under a court gown, who has clearly been told to stand still and is doing it under protest. At his left: a neat man in grey, with a pleasant, unremarkable face, holding a folder.
-  hcl_chamberlain: Majesty. A witness, sent by the Archmagister, concerning the Fading. Of... Hollowmere. In the Tamsin Vale.
-  hcl_aldric: Hollowmere. The mill with the green wheel. I rode through it as a boy. A man held my horse and would not take the penny. Come nearer, child; my eyes go no further than my hand now.
+  * The throne room. They call it the Candle Court. It is small and warm. King Aldric the Ninth sits at the far end with a rug over his knees. He looks old and ill.
+  * A candle burns beside him on an iron stand. It is about as long as your thumb. Everyone is careful not to make a draught.
+  * A young woman in riding clothes stands on his right. This is Princess Rosalind. On his left stands a neat man in grey with a folder. He is Chancellor Pryce.
+  hcl_chamberlain: Majesty, the Archmagister has sent a witness about the Fading. From... Hollowmere. In the Tamsin Vale.
+  hcl_aldric: Hollowmere. The mill with the green wheel. I rode through there when I was a boy. Come closer, child. My eyes are bad now.
   if party corwin
-    * The King's gaze stops on the big grey man behind you, and stays there.
-    hcl_aldric: Hale. Corwin Hale. They told me you had taken up carpentry.
-    corwin: Fences, Majesty.
-    hcl_aldric: You gave me back your spurs. I kept them. They are in that chest. I thought, one day he may want them again, and I should not like to have to send out.
-    corwin: ...I've not earned them back, sire.
-    hcl_aldric: No. Nor had you the first time. That is not how it is done. Stand easy, old friend.
-  hcl_aldric: Now. The Archmagister does not send to me lightly. Tell me what you saw.
+    * The King sees Corwin behind you.
+    hcl_aldric: Hale. Corwin Hale. They told me you were a carpenter now.
+    corwin: I mend fences, Majesty.
+    hcl_aldric: You gave me back your spurs when you left. I kept them for you. They are in that chest.
+    corwin: ...I don't deserve them, sire.
+    hcl_aldric: That is for me to say. It is good to see you, old friend.
+  hcl_aldric: Now, child. The Archmagister does not send people to me for nothing. Tell me what you saw.
   choice
-    "Tell it plainly: the well, Tobin, the masks, Osric."
-      * You tell it. It takes less time than it should. A man, a house, an oak, a man. The King listens with his eyes shut, and his hand moves a little on the rug at each name, as if he were counting.
-    "Tell it short: people are being erased, and I watched it done."
-      * You tell it short. The King asks for the names. You give him the names: Tobin Reed. Osric Vane. His hand moves on the rug at each one, as if he were counting.
+    "Tell him everything: the well, Tobin, the masks, Osric."
+      * You tell him about the white well and Tobin Reed's house, about the Moot Oak, and about Osric. The King listens with his eyes shut.
+    "Keep it short: people are being erased, and I saw it."
+      * You keep it short. The King asks for the names. You give him two: Tobin Reed. Osric Vane. He repeats them quietly.
     "Show him the lantern."
-      * You hold up the dented lantern. "This fell in the lane," you say, "with nobody near it. A man was holding it. His name was Osric Vane." It is, it turns out, all that needs saying.
-  hcl_aldric: I knew it. Not in my head. Here. One wakes in the night and counts one's kingdom and it comes out short, and the stewards say, no, Majesty, it was always so.
-  hcl_rosalind: Father. Greywatch has sent no rider in two months. Three villages on the north march paid no Lady Day rents and nobody can tell me their names. I have ASKED. I have been asking since February.
-  hcl_pryce: Highness, with the greatest respect, and with every sympathy for this young person's evident distress...
-  * The neat man has opened his folder. He has the voice of someone reading you the terms of a loan.
-  hcl_pryce: A lamplighter's apprentice has lost a master. That is a grief. Griefs make stories, and stories, in a frightened season, make panics. I have here the returns from the Tamsin Vale. Hollowmere: eighty-one souls at Michaelmas. Eighty-one now. Not a name short.
+      * You hold up the dented lantern. "A man was holding this," you say. "His name was Osric Vane. They erased him, and it fell in the lane." The room is quiet.
+  hcl_aldric: I knew it. I lie awake at night and count the towns of my kingdom, and some are missing. My stewards always tell me I am wrong.
+  hcl_rosalind: Father, Greywatch has sent no rider in two months. Three villages in the north paid no rent, and nobody can tell me their names. I have been asking since February!
+  hcl_pryce: Highness, with respect. This young person is clearly upset...
+  * The man in grey has opened his folder.
+  hcl_pryce: A lamplighter's apprentice has lost a master. That is sad. But stories like this frighten people. I have the records for the Tamsin Vale here. Hollowmere had eighty-one people last autumn. It has eighty-one now. Nobody is missing.
   choice
-    "Eighty-three. Count the white lines."
-      hcl_pryce: White lines are where a careful clerk has left room. I am sure the Vale has careful clerks.
-    "You've got the returns for Hollowmere to hand? Today?"
-      hcl_pryce: I have the returns for everywhere to hand. It is my office.
-      hcl_rosalind: It is very much to hand, Chancellor. I asked you for the north march returns a month ago and was told they were at the binder's.
+    "It was eighty-three. Look for the empty lines."
+      hcl_pryce: Clerks often leave a line empty. It means nothing.
+    "You just happened to bring the records for Hollowmere?"
+      hcl_pryce: I keep the records for everywhere. It is my job.
+      hcl_rosalind: That is strange, Chancellor. I asked you for the northern records a month ago. You told me they were being bound.
     "I know what I saw."
-      hcl_pryce: I don't doubt you believe so. That is rather the difficulty with witnesses.
-  hcl_pryce: However. Her Highness raises Greywatch, and Her Highness is right to. A keep that does not answer letters is a matter of state. If there is an enemy in the north, Greywatch will have seen it.
-  hcl_pryce: Might I suggest, Majesty, that we send someone to look? Not a column; columns alarm the markets. A small party. Persons of proven... conviction. This witness, since the witness is so certain. And an escort who knows the road.
+      hcl_pryce: I am sure you believe it. But people make mistakes when they are frightened.
+  hcl_pryce: However, Her Highness is right to worry about Greywatch. If there is an enemy in the north, the garrison will have seen it.
+  hcl_pryce: May I suggest, Majesty, that we send someone to look? Not soldiers. That would alarm people. A small party. This witness, for example, with a guide who knows the road.
   if party corwin
-    hcl_pryce: Ser Corwin commanded there, I believe. Before his retirement.
-    corwin: You know damned well I did, Edmund. You countersigned the order that ended it.
-    hcl_pryce: Did I? One signs so much.
-  hcl_rosalind: You are sending the only witness we have to the one place nobody comes back from.
-  hcl_pryce: I am proposing, Highness, that the question be answered by the people asking it. I can think of nothing fairer.
-  * The King is quiet for a while. The candle does what candles do.
-  hcl_aldric: Edmund is right that I cannot raise the muster on a story. And Rosalind is right that it is not a story. I am too tired to be clever about it, so I shall be plain.
-  hcl_aldric: Go to Greywatch, child. Look. Come back and tell me what is there, and I will believe you over any folder in this room. That is a king's word, and I have not so many left that I spend them carelessly.
-  hcl_rosalind: Then they go with the Keep's provisions and my own purse. Chamberlain. See to it.
+    hcl_pryce: Ser Corwin used to command there, I believe. Before he retired.
+    corwin: You know damned well I did, Edmund. You were there when I resigned.
+    hcl_pryce: Was I? I see so many people.
+  hcl_rosalind: You are sending our only witness to a place nobody comes back from!
+  hcl_pryce: The witness wants answers, Highness. Greywatch is the place to find them.
+  * The King says nothing for a while. The candle burns beside him.
+  hcl_aldric: I cannot call up the army without proof. Edmund is right about that. But Rosalind is right too. Something is wrong up there.
+  hcl_aldric: Go to Greywatch, child. Look around, then come back and tell me what you found. I will believe you, whatever is in that folder. You have my word.
+  hcl_rosalind: Then they will have supplies from the Keep, and money from my own purse. Chamberlain, see to it.
   gold 150
   give salve 3
   give tincture 3
-  * As you are shown out, the Princess contrives to be at the door.
-  hcl_rosalind: Greywatch is on the north march: out by the city gate, and north, where the road climbs. If the gate-book survives, bring it. If there are orders, bring those. He was very ready with that folder.
-  hcl_rosalind: And come back. I am so tired of sending people to places.
+  * As you leave, the Princess is waiting at the door.
+  hcl_rosalind: Greywatch is north of here. Go out by the city gate, and follow the road north where it climbs. If you find any records or orders, bring them to me. Pryce had that folder ready very quickly.
+  hcl_rosalind: And please come back. Too many people have not.
   if party saffi
-    saffi: Three things about that man. One: he had Hollowmere's returns in the folder before we were announced. Two: his cuffs are too clean for someone who files. Three: I don't like him. That's not evidence. I'm noting it anyway.
+    saffi: Three things about that man. One: he had Hollowmere's records in his folder before we even came in. Two: he wants us far away. Three: I don't like him. I know that's not proof.
   quest mq01 70
   warp hcl_keep_hall C
 
@@ -464,87 +464,87 @@ name = Chancellor Pryce
 sprite = char.pryce
 face = face.pryce
 script:
-  hcl_pryce_hall: Ah. The witness returns. And in one piece; how gratifying. I had half composed the letter of condolence. One likes to be beforehand.
-  hcl_pryce_hall: And how did you find Greywatch? Punctual as ever?
+  hcl_pryce_hall: Ah, the witness. You came back, and in one piece. I am so pleased.
+  hcl_pryce_hall: And how was Greywatch? How is the Captain?
   choice
-    "Show him the orders. Let him see what you hold."
-      * You take the paper out and hold it where he can read his own seal.
-      * He reads it. He does not change colour. He smiles a very little, as a man does who is shown a clerical error in someone else's column.
-      hcl_pryce_hall: Now, that is a pity. I did tell them to burn the day-book. Soldiers will keep things.
-      hcl_pryce_hall: You could have walked past me, you know, and had me taken at the King's elbow with my hand on a folder. Instead you have given me a quarter of an hour. I wonder why. Fair play? You will find it an expensive habit.
-      hcl_pryce_hall: I shall use the quarter-hour to tidy my desk. Do give Her Highness my resignation. I have always believed a letter should be delivered by hand.
+    "Show him the orders."
+      * You take out the paper and hold it up. He can see his own seal on it.
+      * He reads it. He is quite calm. He even smiles a little.
+      hcl_pryce_hall: What a pity. I told them to burn the day-book. Soldiers never throw anything away.
+      hcl_pryce_hall: You should have gone straight to the King, you know. His guards would have caught me. Now I have time to leave. Thank you.
+      hcl_pryce_hall: Do tell Her Highness that I resign.
       fx blank
-      * He turns and walks down the Long Hall at no great pace. Nobody stops him. By the time you think to shout, the door-warden is asking you who you mean.
+      * He turns and walks away down the Long Hall. Nobody stops him. You shout for the door-warden, but he only asks you who you mean.
       set hcl_pryce_fled
       set pryce_exposed
-    "Quiet as a grave, Chancellor. Nothing to report."
-      hcl_pryce_hall: Quiet. Yes. I had rather thought it would be. Well. Go in and say so; His Majesty frets.
-      * He goes back to his folder. You walk past him with the paper burning a hole in your coat.
+    "It was quiet, Chancellor. Nothing to report."
+      hcl_pryce_hall: Quiet. Yes, I thought it would be. Well, go in and tell His Majesty. He worries so.
+      * He goes back to his folder. He does not suspect you. You still have the order in your coat.
       set hcl_pryce_lulled
-    "I'll make my report to the King."
-      hcl_pryce_hall: As is proper. I shall follow you in directly. I would not miss it.
+    "I'll tell the King about it."
+      hcl_pryce_hall: Of course. I will join you in a moment.
 
 [script hcl_court_return]
 script:
-  * The Candle Court. The candle is lower. The Princess is on her feet before the door is shut.
+  * The Candle Court. The candle is lower than before. The Princess jumps up as you come in.
   hcl_rosalind: Well?
   choice
-    "Greywatch is Faded. All ninety-one."
-      hcl_rosalind: All... Father.
-    "The garrison's still walking its rounds. They don't know their names."
-      hcl_rosalind: Oh, the poor men. Father, did you hear?
-    "The enemy was inside the gate. He was let in. Here's by whose order."
+    "Greywatch has Faded. All ninety-one men."
+      hcl_rosalind: All of them? Oh, Father.
+    "The soldiers still walk their rounds, but they don't know their names."
+      hcl_rosalind: Those poor men. Father, did you hear?
+    "Someone let the enemy in. Here's the order."
       hcl_rosalind: Give it to me.
   take gry_orders
-  * She reads it once, fast, and then holds it out to the King at the length of his hand, so that he can see the seal.
-  hcl_rosalind: "The garrison will admit the bearers of the blank seal and will not record their coming. E. Pryce, Chancellor." It is his hand. It is his seal. It is dated the week Greywatch stopped writing.
-  hcl_aldric: Edmund. Eleven years at my left hand.
-  hcl_aldric: He used to trim that candle for me. Every morning. I thought it a courtesy.
+  * She reads it quickly. Then she holds it out to the King, so that he can see the seal.
+  hcl_rosalind: "The garrison will admit the bearers of the blank seal and will not record their coming. E. Pryce, Chancellor." It is his writing and his seal. And the date is the week Greywatch stopped writing to us.
+  hcl_aldric: Edmund. I trusted him for eleven years.
+  hcl_aldric: He used to trim that candle for me every morning.
   if hcl_pryce_fled
-    hcl_rosalind: Guard! The Chancellor: bring him here, now, in whatever he is wearing.
-    * They are gone some time. They come back with a folder, a ring of keys, and a smooth white mask with nothing on it, which had been left on his desk, squarely, like a paperweight.
-    hcl_rosalind: Gone. With the border-maps and the muster lists. Somebody warned him.
-    * She looks at you. She does not ask. That is worse.
-    hcl_rosalind: Then he knows what we know, and has an hour's start on it. So be it. I would rather have had him in a cell. I will settle for having him out of the room.
+    hcl_rosalind: Guards! Find the Chancellor and bring him here, now!
+    * The guards are gone for some time. They come back with a folder, a ring of keys, and a smooth white mask with no face. They found the mask on his desk.
+    hcl_rosalind: He is gone. He took the border maps and the army lists. Somebody warned him.
+    * She looks at you, but she does not ask.
+    hcl_rosalind: So he knows what we know, and he has a head start. I wanted him in a cell. At least he is out of this room.
     rep crown -1
   else
-    hcl_rosalind: Guard. The Chancellor is in the Long Hall. Take him. If he reaches for a pen, break his hand.
-    * There is a scuffle beyond the door, very brief and very polite. When they bring him in he has not a hair out of place.
-    hcl_pryce: Majesty. Highness. I see the garrison kept its day-book after all. One cannot get the staff.
-    hcl_rosalind: You opened my father's keep to the people who are unmaking his kingdom.
-    hcl_pryce: I opened a door. It is all I have ever done. Highness, you are nineteen. You have not yet buried anyone you could not bear to. When you have, come and find us. We shall have a clean page for you, and you will be astonished how little you mind.
-    hcl_aldric: Take him down, please. I find I cannot look at him and remain a gentle man.
-    * They take him down. In the morning the cell will be empty and two of his gaolers will not be able to say whom they were guarding. But his desk is not empty, and his keys fit a great many drawers.
+    hcl_rosalind: Guards! The Chancellor is in the Long Hall. Take him. Do not let him use a pen.
+    * There is a short scuffle outside the door. The guards bring Pryce in. He is still calm.
+    hcl_pryce: Majesty. Highness. So the garrison kept its day-book after all. How annoying.
+    hcl_rosalind: You let the Redactors into my father's keep! They are destroying his kingdom!
+    hcl_pryce: I opened a door. You are nineteen, Highness. You have never lost anyone you could not live without. When you do, come to us. We can take the pain away.
+    hcl_aldric: Take him away, please. I do not want to look at him.
+    * They take him down to the cells. By morning his cell is empty, and two of his guards cannot remember who was in it. But his desk is still there, and his keys open many drawers.
     rep crown 3
     give seed_luck
     set hcl_pryce_taken
   set pryce_exposed
   if party corwin
-    corwin: Nine years ago. "Fall back, do not engage, do not record." I never saw who signed it. I thought it was the King.
-    hcl_aldric: It was not, Corwin. I would ask your pardon, but I think you have been asking your own, all this time, for something that was never yours to be forgiven.
-    corwin: ...I'll take the spurs now, sire. If the offer stands.
-    hcl_aldric: It has stood for nine years. It is rather stiff. Rosalind, the chest.
-  hcl_rosalind: {wren}. The Archmagister has told me what she believes about the Plumes. I did not understand half of it. I understood this: somebody must reach them before those people do, and it cannot be a column, because a column can be struck from the muster and no one the wiser.
-  hcl_rosalind: You came back from Greywatch. Nobody else has.
-  * She takes a sheet of vellum from the table. It has three seals on it already. She writes two lines across the foot, quickly, and puts it in the King's hand with the pen.
-  * King Aldric signs it. It takes him a long time, and nobody in the room breathes on the candle.
-  hcl_aldric: There. I have not signed anything I was so sure of since my marriage lines.
+    corwin: Nine years ago I got an order. "Fall back, do not engage, do not record." I never knew who signed it. I thought it was the King.
+    hcl_aldric: It was not me, Corwin. It was never your fault. I am sorry you have carried it for so long.
+    corwin: ...I'll take those spurs now, sire. If I still can.
+    hcl_aldric: You always could. Rosalind, the chest.
+  hcl_rosalind: {wren}, the Archmagister has told me about the Plumes. Somebody must reach them before the Redactors do. I cannot send soldiers. They could be erased, and we would never even know we had sent them.
+  hcl_rosalind: But you came back from Greywatch. Nobody else has.
+  * She takes a sheet of parchment from the table. It already has three seals on it. She adds two lines and gives it to the King with a pen.
+  * King Aldric signs it. His hand shakes, and it takes him a long time.
+  hcl_aldric: There. I am glad to sign this one.
   give cal_royal_writ
   set has_writ
-  * (The Royal Writ. Border-posts, toll-gates and closed roads throughout Aumeren will open to the bearer.)
-  hcl_rosalind: That opens every border Caldermark has a treaty with, and I have worded it to embarrass the ones we haven't. Here is the charge. Reach the Plumes before the Redactors do.
-  hcl_rosalind: I will hold the kingdom together behind you. I have been wanting to DO something for three years. I had hoped it would be something else.
+  * (You have the Royal Writ. Border posts, toll-gates and closed roads all over Aumeren will open for you.)
+  hcl_rosalind: Show that at any border, and they will let you through. Reach the Plumes before the Redactors do, {wren}. That is what I ask of you.
+  hcl_rosalind: I will look after the kingdom while you are gone.
   gold 300
   xp 300
   choice
     "I'll come back. With all of them."
-      hcl_rosalind: See that you do. I am keeping a list of people who came back. It is short and I should like it longer.
+      hcl_rosalind: Please do. I would like that very much.
     "I light lamps, Highness. But I'll try."
-      hcl_rosalind: Then think of it as a round. Five lamps, rather far apart.
-    "Keep him alive till I do."
-      * She looks at the candle, and then, deliberately, away from it.
-      hcl_rosalind: I am doing nothing else.
-  hcl_rosalind: Go to the Athenaeum before you leave. Hesper Lune says she knows where three of them lie.
+      hcl_rosalind: Then think of the Plumes as five more lamps. They are just rather far apart.
+    "Look after your father."
+      * She looks at the candle, and then quickly away from it.
+      hcl_rosalind: I will.
+  hcl_rosalind: Go to the Athenaeum before you leave. Hesper Lune says she knows where three of the Plumes are.
   quest mq01 90
   save
 
@@ -554,11 +554,11 @@ sprite = char.knight
 face = face.folk.knight.0
 script:
   if aldric_dead
-    hcl_throne_knight: I stood here when it went out. I saw the smoke go straight up. There was no draught. I want that known. There was no draught.
+    hcl_throne_knight: I stood here when it went out. There was no draught. I want people to know that. Nobody was careless.
   elif pryce_exposed
-    hcl_throne_knight: We stand closer to the candle now. Her Highness's order. Nobody trims it but the King's own hand.
+    hcl_throne_knight: The Princess wants us to stand closer to the candle now. Only the King may trim it.
   else
-    hcl_throne_knight: Sworn to stand between that flame and any wind. It is duller than it sounds. I would not trade it.
+    hcl_throne_knight: I swore to guard that candle from the wind. It's dull work, but I'm proud of it.
 
 [npc hcl_pryce_clerk]
 name = Under-clerk Sprote
@@ -570,8 +570,8 @@ script:
   elif q.hcl_candle == 20 and has hcl_false_candle
     run hcl_candle_clerk
   else
-    hcl_pryce_clerk: The Chancellor sees no one without an appointment, and appointments are made through me, and I am not making any.
-    hcl_pryce_clerk: He is a very great man. He knows the name of every soul in the kingdom. He says a realm is only a list, properly kept.
+    hcl_pryce_clerk: The Chancellor sees nobody without an appointment. I make the appointments, and I am not making any today.
+    hcl_pryce_clerk: He is a very great man. He keeps a list of every person in the kingdom.
 
 [npc hcl_courtier]
 name = Lord Varley
@@ -579,11 +579,11 @@ sprite = char.noble_m
 face = face.folk.noble_m.4
 script:
   if aldric_dead
-    hcl_courtier: I have been three reigns at this court and I have never before not known whom to flatter.
+    hcl_courtier: I have been at this court for three reigns. Now I don't know who is in charge.
   elif pryce_exposed
-    hcl_courtier: I never cared for Pryce. I said so often. Privately. To myself.
+    hcl_courtier: I never liked Pryce. I always said so. Well, I thought it.
   else
-    hcl_courtier: Pryce is the only man here worth the cultivating. The King is a candle and the Princess is a draught. You may quote me, since nobody will believe you were spoken to.
+    hcl_courtier: If you want something here, ask Pryce. The King is ill, and nobody listens to the Princess.
 
 [npc hcl_petitioner]
 name = Goodman Thrale
@@ -591,6 +591,6 @@ sprite = char.farmer
 face = face.folk.farmer.1
 script:
   if pryce_exposed
-    hcl_petitioner: Three weeks I waited on the Chancellor. Princess saw me in an afternoon. My boundary's still wrong, mind, but she LOOKED at it.
+    hcl_petitioner: I waited three weeks for the Chancellor. The Princess saw me the same afternoon! She hasn't fixed my boundary yet, but she came and looked at it.
   else
-    hcl_petitioner: Three weeks I've stood in this yard to see the Chancellor about my boundary stone. It's moved. Stones don't move. But there's a white patch where it stood and my neighbour's ploughing over my turnips.
+    hcl_petitioner: I've waited three weeks to see the Chancellor about my boundary stone. It's gone. There's just a white patch where it stood. Now my neighbour is ploughing up my turnips.

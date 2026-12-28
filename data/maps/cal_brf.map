@@ -42,8 +42,8 @@ Y = trigger brf_crowfield
 V = trigger brf_pen
 Z = chest gold 60
 U = rub brf_rub_stone
-0 = sign "The Speckled Hen. Beds, board, and no credit to knights."
-X = sign "Brindleford Spring Fair. Lot 6: Red Devon heifers, Thorn of Netherby. Lot 7: the same, but angrier."
+0 = sign "The Speckled Hen. Beds and meals. No credit for knights."
+X = sign "Brindleford Spring Fair. Lot 6: Red Devon heifers, Thorn of Netherby. Lot 7: bulls. Keep out!"
 grid:
 tttttttttttttttttttttttt~~tttttttt
 t..t.t.tt*..t.tt,tt.t.t"~~"....ttt

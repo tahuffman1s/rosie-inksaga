@@ -24,7 +24,7 @@ W = warp hcl_armoury B on +
 P = warp hcl_apoth B on +
 Y = npc hcl_gate_serjeant on + if !corwin_joined
 J = npc hcl_gate_guard
-T = sign "The Lanternmarket. Founded 412. Weights and measures by the Crown; opinions free."
+T = sign "The Lanternmarket. Founded 412. Weights and measures by order of the Crown."
 E = sign "South Gate. Brindleford and the west, by the High Road. Carts keep left."
 1 = npc hcl_stall_fish
 2 = npc hcl_stall_books
@@ -157,7 +157,7 @@ G = trigger hcl_oldwell
 R = rub hcl_rub_row
 Z = chest gold 120
 0 = npc hcl_w_drunk
-K = sign "An iron grate over the Under-Calder. Something below breathes out, slowly, like a sleeper."
+K = sign "An iron grate over the Under-Calder, the old sewers. Cold air comes up from below."
 S = mark
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

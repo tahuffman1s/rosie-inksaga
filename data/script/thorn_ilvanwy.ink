@@ -14,57 +14,57 @@ kind = charm
 atk = 4
 spd = 4
 price = 0
-desc = An archer's ring of heart-oak, carved by Caer Ashbough for a daughter who has outgrown three. Attack +4, Speed +4.
+desc = An archer's ring of heart-oak. Caer Ashbough carved it for his daughter. Attack +4, Speed +4.
 
 [item thw_jar_verse]
 name = Jar: "The night she forgot the words"
 kind = key
 price = 0
-desc = A glowing jar. The label: "Wenna, chorister. The night she forgot the words. ASKED FOR. Such a little thing to mind so much."
+desc = A glowing jar with a memory in it. The label says: "Wenna, chorister. The night she forgot the words. ASKED FOR."
 
 [item thw_jar_patrol]
 name = Jar: "Where he left them"
 kind = key
 price = 0
-desc = A glowing jar. The label: "Tamsel, warden. Where he left them. ASKED FOR. Twice."
+desc = A glowing jar with a memory in it. The label says: "Tamsel, warden. Where he left them. ASKED FOR. Twice."
 
 [item thw_patrol_tokens]
 name = Three Leaf-Brooches
 kind = key
 price = 0
-desc = Thornwarden brooches, pinned together through a scrap of briar. The autumn watch.
+desc = The brooches of three Thornwardens from the autumn watch, pinned together.
 
 [quest ilv_verse]
 name = Nine for the Name
 kind = side
 region = The Thornwald
 level = 14
-stage 10 = "The Nine Oaks" has lost its ninth verse, everywhere, at once. Each chorister of Ilvanwy keeps one verse, and the ninth was Wenna's. She went to the healer in the Glade at midsummer. What she left there will be in a jar.
-stage 20 = You have the jar: "The night she forgot the words". Wenna is in the Choir-House. So is Ysane, the choir-mistress, who has her own idea of who should open it.
+stage 10 = Everyone has forgotten the ninth verse of "The Nine Oaks". Each singer of Ilvanwy's choir keeps one verse, and the ninth was Wenna's. She went to the healer in the Glade at midsummer. Look there for a jar with her memory in it.
+stage 20 = You have the jar: "The night she forgot the words". Wenna is in the Choir-House. So is Ysane, the choir-mistress, who wants to open it with the whole choir.
 
 [quest thw_patrol]
 name = The Autumn Watch
 kind = side
 region = The Thornwald
 level = 15
-stage 10 = Four wardens of the autumn watch went out; only Tamsel came back, and he cannot say where he left the others. He went to the healer twice. Captain Faelar asks you to find what Tamsel gave her.
-stage 20 = Tamsel's memory is back where it belongs: the autumn watch was taken by a Briar Mother in the thorn-nook at the north-east corner of the Weeping Glade. Go and see what is left.
-stage 30 = The Briar Mother is dead, and the autumn watch are waking. Bring their brooches to Captain Faelar at the Warden Post.
+stage 10 = Four wardens went out on the autumn watch. Only Tamsel came back, and he cannot say where he left the others. He has been to the healer twice. Captain Faelar asks you to find the memory Tamsel gave her.
+stage 20 = Tamsel has his memory back. A Briar Mother took the autumn watch in the thorn-nook, at the north-east corner of the Weeping Glade. Go there and look for them.
+stage 30 = The Briar Mother is dead, and the three wardens are waking up. Bring their brooches to Captain Faelar at the Warden Post.
 
 [quest ilv_arm]
 name = Read Me My Arm
 kind = side
 region = The Thornwald
 level = 12
-stage 10 = Old Orrin can no longer read his own arm, but he remembers that he carved the three chief days of his life into the city itself, where the Reeve could not see. Rub for them: at the south end of the warden bough, behind the roof of the Bough-Hall, and at the edge of the moth garden.
-stage 20 = You have found all three of Orrin's carvings. Go and read him his life, in his bower on the north-east bough.
+stage 10 = Old Orrin's arm has faded and he cannot read his life there any more. But he once carved his three most important days into the city itself. Make rubbings of them: at the south end of the warden bough, behind the roof of the Bough-Hall, and at the edge of the moth garden.
+stage 20 = You have found all three of Orrin's carvings. Go to his bower on the north-east bough and tell him what they say.
 
 [quest ilv_ink]
 name = Fair Copy
 kind = side
 region = The Thornwald
 level = 12
-stage 10 = Linnet the scribe is copying her neighbours' arms onto bark-paper before they fade, against the Reeve's law. She needs three ink vials. Bring them to her bower, or tell Corriel, the Clerk of Leaves, in the Bough-Hall.
+stage 10 = Linnet the scribe is copying her neighbours' arms onto bark-paper before they fade. This is against the Reeve's law. She needs three ink vials. Bring them to her bower, or tell Corriel, the Clerk of Leaves, in the Bough-Hall.
 
 # ----------------------------------------------------------------------
 # The Bough-Hall
@@ -76,44 +76,44 @@ sprite = char.aelin
 face = face.aelin
 script:
   if q.mq02 < 40
-    ilv_aelin: Be welcome under the nine oaks. You must forgive me; I am collecting myself. Come up the carpet when you are ready.
+    ilv_aelin: Welcome to Ilvanwy. Please forgive me, I need a moment. Come up the carpet when you are ready.
     end
   if plume_leaf and jars_smashed
     if !ilv_aelin_thanked
       set ilv_aelin_thanked
-      * The Reeve is sitting very upright. Her sleeves are rolled. From wrist to elbow the skin is still bare; but she is looking at you, and she knows you before you reach the chair.
-      ilv_aelin: {wren}. Lamplighter. I greeted you three times, the day you came. Corriel has told me. I made him tell me; he did not want to.
-      ilv_aelin: What is gone from my arm is gone. The King under the Root was plain about that, I gather; he was always plain. But the Glade wept, and I wept with it, and something came loose that had been stuck. I can hold a morning now. I can hold your face.
-      ilv_aelin: Listen. When you call, the Thornwald will come. Bows, and the oaks that walk. I say this now, in front of my clerk, so that it is written down by someone whose hand I trust more than my own.
+      * The Reeve sits up straight, with her sleeves rolled up. Her arm is still bare from wrist to elbow. But she looks at you and she knows who you are.
+      ilv_aelin: {wren}, the lamplighter. I greeted you three times on the day you came. Corriel did not want to tell me, but I made him.
+      ilv_aelin: The lines I lost will not come back. The Hollow King told you so, I hear. But when the Glade wept, I wept too, and it helped. I can remember a whole morning now. I can remember your face.
+      ilv_aelin: Listen. When you call, the Thornwald will come and fight for you. The archers will come, and the walking oaks too. Corriel, write that down, in case I forget.
       ilv_corriel: It is written, Reeve.
-      ilv_aelin: Good. Then be welcome under the nine oaks, child of the short road. Once. And meant.
+      ilv_aelin: Good. Then welcome to Ilvanwy, {wren}. This time I will remember saying it.
       give sovereign_remedy 2
       rep wardens 10
     else
-      ilv_aelin: {wren}. You see? I have it still. I say it over each morning like a child with her letters: {wren}, who has no script; Elowen, who is getting hers back a line at a time. Go carefully.
+      ilv_aelin: {wren}! You see, I still know your name. I say it every morning, and Elowen's too. Her lines are growing back, one at a time. Go carefully.
   elif plume_leaf
     if !ilv_aelin_thanked
       set ilv_aelin_thanked
-      ilv_aelin: Be welcome under the nine oaks, child of the short road. It is long since a lamplighter...
-      ilv_corriel: Reeve. This is {wren}, who went down to the Root. The Plume is in safe hands.
-      ilv_aelin: Is it? Then I am glad, whoever arranged it. You have a restful face. Have we met?
+      ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us...
+      ilv_corriel: Reeve, this is {wren}, who went down to the Root. The Plume is in safe hands.
+      ilv_aelin: Is it? Then I am glad. You have a kind face. Have we met?
       choice
-        "Once or twice. It was a pleasure each time."
-          ilv_aelin: Then I look forward to the next. Corriel, give this child something for the road.
+        "Once or twice. It was nice each time."
+          ilv_aelin: Then I look forward to the next time. Corriel, give this child something for the road.
         "Three times, Reeve. This makes four."
-          ilv_aelin: Four! And I enjoyed them all, I am sure. Corriel, give this child something for the road. For patience.
+          ilv_aelin: Four! I am sure I enjoyed them all. Thank you for being patient with me. Corriel, give this child something for the road.
       give sovereign_remedy 2
       rep wardens 5
     else
-      ilv_aelin: Be welcome under the nine oaks, child of the short road. It is long since a lamplighter climbed to us.
-      * The clerk, behind her chair, meets your eye and very slightly shakes his head.
+      ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us.
+      * Behind her chair, the clerk looks at you and shakes his head a little. She has forgotten you again.
   else
-    ilv_aelin: Be welcome under the nine oaks, child of the short road. It is long since a lamplighter climbed to us.
+    ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us.
     choice
       "Thank you, Reeve."
-        ilv_aelin: What pretty manners. Corriel, has this one been given anything to eat?
+        ilv_aelin: What good manners. Corriel, has this child had anything to eat?
       "Reeve, what do you remember of the Hollow King?"
-        ilv_aelin: Aur? He is very rude and very old and he once called me "sapling" in front of my whole Reeving. I was four hundred. I remember *that*. Isn't it strange what stays?
+        ilv_aelin: Aur? He is very old and very rude. He called me "sapling" in front of everyone on the day I became Reeve. I was four hundred! I remember that perfectly. Isn't it strange, what stays?
 
 [npc ilv_corriel]
 name = Corriel, Clerk of Leaves
@@ -121,38 +121,38 @@ sprite = char.scholar
 face = face.folk.scholar.2
 script:
   if q.ilv_ink == 10
-    ilv_corriel: You have the look of someone deciding whether to tell me something.
+    ilv_corriel: You look as if you want to tell me something.
     choice
       "Linnet the scribe is copying arms onto bark-paper. She says it's against the law."
-        * Corriel is silent. He looks at the Reeve, who is reading her bare forearm with great attention, and back at you.
-        ilv_corriel: It is against the law. "A life is written once. Who copies a life may forge one." The Reeve made that law herself, six hundred years ago, after the business of the false heir. It is a good law.
-        ilv_corriel: The Reeve does not remember making it. I am the only one left who does. Which means that the law of Ilvanwy presently lives in the head of one tired clerk.
-        ilv_corriel: Tell Linnet this. She is to stop hiding. She is to come here tomorrow with her best pen. And she is to begin with the Reeve's arm, what is left of it, before there is less. I shall hold the lamp myself.
-        ilv_corriel: Take her these from the Hall's own store. And thank you. I had been hoping someone would force my hand.
+        * Corriel says nothing at first. He looks at the Reeve, who is staring at her bare arm. Then he looks back at you.
+        ilv_corriel: It is against the law. "A life is written once. Who copies a life may forge one." The Reeve made that law herself, six hundred years ago, when a man with a copied arm claimed to be someone's heir. It is a good law.
+        ilv_corriel: But the Reeve does not remember making it. I am the only one left who does.
+        ilv_corriel: Tell Linnet she can stop hiding. She is to come here tomorrow with her best pen. She will start with the Reeve's arm, while there is still something to copy. I will hold the lamp for her myself.
+        ilv_corriel: Take her this ink from the Hall's store. And thank you. I have wanted to do this for a while, and I did not dare.
         set ilv_ink_official
         give ink_vial 3
         rep wardens 5
-      "Nothing. A fine hall you keep."
-        ilv_corriel: It keeps itself. I only write down what it has forgotten.
+      "Nothing. This is a fine hall."
+        ilv_corriel: Thank you. I try to keep it in order.
     end
   if q.mq02 < 40
-    ilv_corriel: The Reeve will hear you. Walk up the carpet. Speak clearly, and do not be alarmed if a thing is said more than once.
+    ilv_corriel: The Reeve will see you now. Walk up the carpet and speak clearly. She may say the same thing more than once. Please do not be alarmed.
   elif plume_leaf and jars_smashed
-    ilv_corriel: She knew my name this morning without the prompt. I had to go and stand behind a pillar. Forty years her clerk and I have never once been unprofessional in this hall. I was, behind the pillar.
+    ilv_corriel: She knew my name this morning, and nobody had to tell her. I have been her clerk for forty years and I have never cried in this hall. Today I had to go and stand behind a pillar.
   elif plume_leaf
-    ilv_corriel: She is no worse. I have decided to count that as a victory. I am a clerk; I am allowed to decide how things are counted.
+    ilv_corriel: The Reeve is no worse than before. These days I call that good news.
   else
-    ilv_corriel: I write down everything she says, now, and read it back to her in the evenings. She says, "What a sensible woman. Who was she?" I tell her. She is always pleased.
+    ilv_corriel: I write down everything she says, and I read it to her in the evenings. She says, "What a sensible woman. Who was she?" I tell her, and she is always pleased.
 
 [npc ilv_hall_warden]
 name = Hall-Warden Brask
 sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.2
 script:
-  ilv_hall_warden: I stand at the Reeve's left hand. I have stood here ninety years. It is written on my arm, here: "took the Hall-watch". Below that it becomes difficult to read, and I do not care to try in company.
+  ilv_hall_warden: I am the Reeve's guard. I have stood here for ninety years. It is written on my arm, here: "took the Hall-watch". Below that the lines are fading, and I do not like to look at them.
   if party corwin
-    corwin: You keep your eyes front and your back straight and you let the rest go hang. I know the drill.
-    ilv_hall_warden: Then you know also that it is not for the Reeve's sake one stands straight. It is so that one has something to do.
+    corwin: Eyes front, back straight, and don't think about the rest. I know how that is.
+    ilv_hall_warden: Yes. It helps to have something to do.
 
 [npc ilv_petitioner]
 name = Petitioner Alder
@@ -160,9 +160,9 @@ sprite = char.sylvar_m
 face = face.folk.sylvar_m.2
 script:
   if plume_leaf
-    ilv_petitioner: My case was heard. A boundary between two boughs. The Reeve gave it against me, which I mind, and remembered doing so the next morning, which I find I do not mind at all.
+    ilv_petitioner: The Reeve heard my case. It was about the border between two boughs, and I lost. But she still remembered it the next morning, so I do not mind much.
   else
-    ilv_petitioner: I have brought the same petition four days running. Each day she grants it, graciously. Each morning it is as if I had never come. I do not know whether I have won my case four times or not at all.
+    ilv_petitioner: I have come here with the same request four days running. Each day the Reeve says yes. Each morning she has forgotten it, and I have to ask again.
 
 [npc ilv_elder_thorn]
 name = Elder Thorn
@@ -170,13 +170,13 @@ sprite = char.elder_m
 face = face.folk.elder_m.5
 script:
   if jars_smashed
-    ilv_elder_thorn: I was at the Glade in the summer. I let the woman take my wife's last winter. It came back to me three days ago, standing at the well, all at once, like a bough coming down.
-    ilv_elder_thorn: I am told that you chose that for me. I have considered whether to thank you. I have decided to, but not yet.
+    ilv_elder_thorn: Last winter my wife died, and I let the healer in the Glade take the memory. Three days ago it all came back to me. I was standing at the well.
+    ilv_elder_thorn: They tell me that you broke the jars. I think I will thank you for it one day. I am not ready yet.
   elif jars_kept
-    ilv_elder_thorn: I was at the Glade in the summer. The woman took something of mine; I chose it, and I do not know what it was. I am told you had the breaking of the jars, and held your hand.
-    ilv_elder_thorn: Thank you. Whatever it was, I must have wanted very much to put it down. Let an old man keep his hands empty.
+    ilv_elder_thorn: I was at the Glade in the summer. I let the healer take something of mine, and I do not know what it was. They tell me you could have broken the jars, and you left them alone.
+    ilv_elder_thorn: Thank you. I must have wanted very much to be rid of it. I am old, and I would like to be left in peace.
   else
-    ilv_elder_thorn: Six hundred and forty years. I could once recite them by the season. Now I sit in the Hall, where at least the forgetting is done in good company.
+    ilv_elder_thorn: I am six hundred and forty years old, and I used to remember every one of those years. Now I come and sit in the Hall. At least I am not the only one here who forgets.
 
 # ----------------------------------------------------------------------
 # The landing and the market
@@ -188,16 +188,16 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.3
 script:
   if plume_leaf
-    ilv_sorrel: The stair is open to Mosswater again, by the Reeve's word. I have been told to smile at humans. I am practising. This is it.
+    ilv_sorrel: The Reeve has opened the stair to Mosswater again. I have been told to smile at humans. I am practising. How is this?
   elif elowen_joined
-    ilv_sorrel: Ashbough vouches for you, so you may come and go by the stair. The Moving Paths lie a day south-west, where the ground falls away. Keep left at any tree that seems to know you.
+    ilv_sorrel: Ashbough says you can be trusted, so you may use the stair as you like. The Moving Paths are a day south-west, where the ground drops. When a tree there seems to know you, keep left.
   else
-    ilv_sorrel: Guests of the Reeve. Yes. I was told. I was told this morning, and I have it written on my hand, in ink, like a human. I am not proud of that. It works.
+    ilv_sorrel: You are the Reeve's guests. I was told this morning, and I wrote it on my hand in ink, as humans do. I am a little ashamed of that, but it works.
   if party saffi
-    saffi: Ink on the hand is a perfectly respectable mnemonic. I sat my second-year orals with the Seven Solvents on my wrist.
-    ilv_sorrel: And did you pass?
-    saffi: I *topped the year*.
-    ilv_sorrel: Then I shall be less ashamed. A little.
+    saffi: Nothing wrong with ink on your hand. I sat my second-year exams with the Seven Solvents on my wrist.
+    ilv_sorrel: Did you pass?
+    saffi: I came *top of the year*.
+    ilv_sorrel: Then I feel better about it.
 
 [npc ilv_ithil]
 name = Ithil, Moth-Ward
@@ -206,19 +206,19 @@ face = face.folk.sylvar_f.4
 script:
   if q.msw_moths == 100
     if msw_moths_pim
-      ilv_ithil: The human lamp-keeper has her brood, I hear. Good. A moth does not ask whose green it lights. I shall beg a few grubs of her in the spring; it will do us both good to owe one another.
+      ilv_ithil: I hear the lamp-keeper in Mosswater has her young moths. Good. I shall ask her for a few grubs in the spring. It will do us good to help each other.
     else
-      ilv_ithil: Your three have hatched. Forty grubs, and greedy. I have sent a dozen down the stair to the keeper at Mosswater. A city that hoards its light deserves the dark it gets.
+      ilv_ithil: Your three cocoons have hatched. I have forty grubs, and they eat all day. I have sent a dozen down to Pim at Mosswater, as I promised.
     end
-  ilv_ithil: Do you see how thin the light is? There should be ten thousand moths in these crowns at dusk. I have perhaps six hundred. The old broods are dying and I cannot remember the song that calls the new ones out of the Paths. I had it in the spring.
+  ilv_ithil: Do you see how weak the light is? There should be ten thousand moths in these trees at dusk. I have about six hundred. The old ones are dying. There is a song that calls new ones out of the Moving Paths, and I have forgotten it. I still knew it in the spring.
   if q.msw_moths == 10 and has thw_cocoon 3
-    ilv_ithil: You are carrying cocoons. Three. I can hear them. Lamplighter, I will not pretend I do not want them.
+    ilv_ithil: You have three moth cocoons with you. I can hear them. Lamplighter, I would very much like to have them.
     choice
       "They're promised to Pim, at Mosswater."
-        ilv_ithil: Then keep your promise. We have forgotten enough of ours.
+        ilv_ithil: Then keep your promise. She needs them too.
       "Take them. But send some of the brood down to Mosswater."
         take thw_cocoon 3
-        ilv_ithil: That is fair, and I should have offered it before you asked. Take this from the moth-ward's store, and my thanks; I shall write your name on a leaf, since you have no arm to speak of.
+        ilv_ithil: That is fair. I should have offered it myself. Take these from my store, with my thanks.
         give leaf_ward
         give ink_flask
         rep wardens 5
@@ -227,15 +227,15 @@ script:
       "Not yet."
         ilv_ithil: As you wish. Keep them warm.
   elif q.msw_moths == 0
-    ilv_ithil: The keeper at Mosswater, Pim, used to have her cocoons of me each spring. I sent none this year. I am ashamed of that, when I remember to be.
+    ilv_ithil: Pim, the lamp-keeper at Mosswater, used to get her cocoons from me each spring. This year I forgot to send any. I am ashamed of that.
 
 [npc ilv_runner]
 name = Lodge-Runner Pip
 sprite = char.child_m
 face = face.folk.child_m.0
 script:
-  ilv_runner: Wayfarers' Lodge! West bough, by the landing, under the sign of the boot! Work for bows and blades, honest pay, no questions about your arm!
-  ilv_runner: I'm the only human boy in Ilvanwy. I came up with a pedlar and got shut in when the wood closed. The Sylvar keep telling me how fast I'm growing. I've been here six weeks!
+  ilv_runner: Wayfarers' Lodge! West bough, by the landing, under the sign of the boot! Work for good fighters, fair pay, and nobody asks about your arm!
+  ilv_runner: I'm the only human boy in Ilvanwy. I came up with a pedlar, and then the wood closed and we got shut in. The Sylvar keep saying how fast I'm growing. I've only been here six weeks!
 
 [npc ilv_quill]
 name = Quill
@@ -243,12 +243,12 @@ sprite = char.sylvar_m
 face = face.folk.sylvar_m.0
 script:
   if plume_leaf
-    ilv_quill: Acorn-bread, heather mead, smoked chestnut. And prices. I have the prices again; my daughter wrote them on a board. A fine human invention, the board.
+    ilv_quill: Acorn-bread, heather mead, smoked chestnuts. And I have prices again! My daughter wrote them on a board for me. Humans do that. It is a very good idea.
   else
-    ilv_quill: Acorn-bread, heather mead, smoked chestnut. Take what you like. I have been selling at this table three hundred years and this month I cannot remember what anything costs. It seems simplest to let people decide.
+    ilv_quill: Acorn-bread, heather mead, smoked chestnuts. Take what you like. I have been selling here for three hundred years, and this month I cannot remember what anything costs. So I let people pay what they want.
     if party saffi
-      saffi: You're letting customers set their own prices? One: that's economically suicidal. Two: how much is the mead?
-      ilv_quill: What do you feel it is worth?
+      saffi: You let customers choose the price? You'll be broke in a week! ... How much is the mead?
+      ilv_quill: What do you think it is worth?
       saffi: ... Now I feel terrible. I'll pay double.
     if !ilv_quill_gift
       set ilv_quill_gift
@@ -260,13 +260,13 @@ sprite = char.merchant
 face = face.folk.merchant.1
 script:
   if plume_leaf
-    ilv_pell: The stair is open and I am free to go, and do you know, I've taken a lease on this corner. Somebody has to sell these people notebooks. I have sold four hundred notebooks. I am going to be the richest man in Brindleford and I am never going back there.
+    ilv_pell: The stair is open and I can go home. But do you know, I've rented this corner instead. These people need notebooks, and I've sold them four hundred already. I'm going to be rich!
   else
-    ilv_pell: Pell, of Brindleford. Pedlar. I came up six weeks ago with needles and ribbon and they shut the wood behind me. They are very apologetic. They apologise every morning, because every morning they have forgotten I am here.
-    ilv_pell: The boy who came with me has gone native. Runs messages for the Lodge. I shall have to explain that to his mother.
+    ilv_pell: I'm Pell, a pedlar from Brindleford. I came up six weeks ago with needles and ribbon, and then they shut the wood behind me. They say sorry every morning, because every morning they've forgotten I'm here.
+    ilv_pell: The boy who came with me runs messages for the Lodge now. He loves it here. I don't know what I'll tell his mother.
     if party corwin
-      corwin: I've been besieged in worse. The food's good and nobody's shooting.
-      ilv_pell: They *did* shoot. It was a warning. It went through my hat. They apologised for that as well.
+      corwin: I've been shut up in worse places. The food's good and nobody's shooting.
+      ilv_pell: They *did* shoot! It was a warning shot. It went through my hat. They said sorry for that as well.
 
 [npc ilv_sisters]
 name = Senna and Sive
@@ -274,13 +274,13 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.0
 script:
   if jars_smashed
-    "Senna": It is settled. I am the elder. Sive went to the Glade in the summer to forget a quarrel, and it has come back, and the quarrel was about this very thing.
-    "Sive": And I was wrong then also. It is extremely vexing to be handed back an argument one had already lost.
+    "Senna": It is settled. I am the elder. Sive went to the Glade in the summer to forget a quarrel. Now she remembers it, and it was about this very thing.
+    "Sive": And I had already lost it. I went all that way to forget that I was wrong, and now I know it again.
   else
     "Senna": I am the elder. It is on my arm: "a sister was born to me." Here.
-    "Sive": And on mine it says "a sister was born to me", here, at the same ring. One of these lines is the truth and the other is a patch where the truth used to be.
-    "Senna": We have been to the Clerk. He says to share the room until it comes back.
-    "Sive": We are four hundred years old. We have not shared a room since the Scrivener Wars.
+    "Sive": My arm says "a sister was born to me" too, in the same year! One of us has the wrong line, and we cannot tell which.
+    "Senna": The elder gets the big room. We went to the Clerk, and he says to share it until we remember.
+    "Sive": We are four hundred years old! We have not shared a room since we were children.
 
 [npc ilv_singer]
 name = Bridge-Singer Lir
@@ -288,10 +288,10 @@ sprite = char.bard
 face = face.folk.bard.0
 script:
   if q.ilv_verse == 100
-    ilv_singer: "Nine for the name that the leaves will keep." There. Did you hear the bridge hum? It has not done that since midsummer. A bridge of woven root likes to be sung over; it reminds it what shape to hold.
+    ilv_singer: "Nine for the name that the leaves will keep." There! Did you hear the bridge hum? It has not done that since midsummer. The roots hold better when someone sings to them.
   else
-    ilv_singer: I sing the bridges. Each has its verse of the Nine Oaks, to keep the roots in mind of their weaving. Eight bridges are well. The ninth, the long one east of the market... I stand on it and open my mouth and there is nothing to sing.
-    ilv_singer: Walk lightly on that one.
+    ilv_singer: I sing to the bridges. Each one has its own verse of "The Nine Oaks", and the song keeps the roots woven tight. Eight bridges are well. But the long one, east of the market, needs the ninth verse, and nobody remembers it.
+    ilv_singer: Walk carefully on that one.
 
 # ----------------------------------------------------------------------
 # The home boughs
@@ -303,45 +303,45 @@ sprite = char.child_f
 face = face.folk.child_f.2
 script:
   if q.msw_drawing >= 20
-    ilv_miri: I have copied her drawing onto my arm, in ink. The vines, and the frog. My father says that ink is not script and will wash off. I said that I would then draw it again. He had no answer.
+    ilv_miri: I copied Tansy's drawing onto my arm in ink. The vines, and the frog too. My father says it will wash off. I told him that I will just draw it again.
     end
   if q.msw_drawing == 10
-    * The Sylvar child takes the flour-sack drawing and studies it gravely: the tall girl, the short one, the vines.
-    ilv_miri: This is me. I know my own arm. And this short one is holding my hand. She has drawn me smiling. Who is she?
+    * The Sylvar girl takes the drawing and looks at it for a long time. It shows a tall girl and a short one among the vines.
+    ilv_miri: This is me. I know my own arm. And this short one is holding my hand. I am smiling. Who is she?
     choice
       "Her name's Tansy. You hunted frogs together every market day last summer."
-        ilv_miri: Last summer.
+        ilv_miri: Last summer...
       "Your friend. She thinks she did something wrong, because you stopped coming."
-        ilv_miri: I stopped because the wood was shut. And because... last summer.
-    * Miri pushes up her sleeve. She is ninety, and her script has barely reached her wrist: a few inches of fine green lines. The lowest inch is gone.
-    ilv_miri: That is where last summer was. I asked my mother what was written there and she said, "Nothing much, you were small." It was not nothing much. It was a whole person.
-    ilv_miri: I do not remember her. I wish that to be plain; I will not pretend. But somebody drew me smiling, and she did not have to. Wait.
-    * She takes a pressed oak leaf from her belt, and a thorn, and writes on it with great care, breathing through her nose.
-    ilv_miri: Give her this. And tell her that I shall want to be shown where the frogs are, as I have evidently forgotten.
+        ilv_miri: I stopped because the wood was shut. And because... last summer...
+    * Miri pushes up her sleeve. She is ninety, still a child for a Sylvar, and only a few inches of her arm have writing on them. The lowest inch is gone.
+    ilv_miri: Last summer was written there. I asked my mother what it said, and she told me, "Nothing much, you were small." But it was my friend!
+    ilv_miri: I do not remember her. I am sorry, but it is true. But she drew me smiling, so I think I liked her. Wait.
+    * She takes a pressed oak leaf from her belt and scratches some words on it with a thorn. She writes slowly and carefully.
+    ilv_miri: Give her this. And tell her she must show me where the frogs are, because I have forgotten.
     take msw_drawing
     give ilv_leaf_token
     quest msw_drawing 20
     xp 200
     end
-  ilv_miri: I am practising my letters. When the script goes from your arm you are permitted to write it back in ink until it regrows. That is what my father says. He says it very cheerfully and then goes into the other room.
+  ilv_miri: I am practising my letters. When the writing goes from your arm, you can write it back in ink until it regrows. My father says so. He says it very cheerfully, and then he goes into the other room.
   if party elowen
-    elowen: Your father is right to say it, Miri. I write mine back each night. It does not hold. I write it anyway.
+    elowen: Your father is right, Miri. I write mine back every night. It does not stay, but I do it anyway.
 
 [npc ilv_bracken]
 name = Bracken
 sprite = char.sylvar_m
 face = face.folk.sylvar_m.0
 script:
-  * A Sylvar man is standing at the edge of a patch of white platform, a door-key in his hand, with the patient look of someone waiting for a house to come back from an errand.
+  * A Sylvar man stands at the edge of a white, empty patch of the platform. He has a door key in his hand.
   ilv_bracken: I live here. It says so on my arm: "raised my bower on the south-east bough, between Ashbough and the choir." I have come home to it every evening for two hundred years.
-  ilv_bracken: There is no bower. My neighbours tell me there has never been one; that this was always a gap. They are sure of it. I am sure of my arm.
+  ilv_bracken: But there is no house here. My neighbours say there never was one. They are sure of it. But I trust my arm.
   choice
-    "Your arm's right. The house was erased. They've forgotten it; you've got it written down."
-      ilv_bracken: Then I am not mad. I am only homeless. That is a great deal better. Thank you.
+    "Your arm's right. The house was erased. They've forgotten it, but you've got it written down."
+      ilv_bracken: Then I am not mad. I have only lost my house. That is much better. Thank you.
     "Maybe hang on to the key."
-      ilv_bracken: I intend to. A key is a small promise that there is a door.
+      ilv_bracken: I will. I still hope I shall need it one day.
     "Where do you sleep?"
-      ilv_bracken: At the Hanging Rest. The innkeeper forgets each morning that I have not paid. I remind her. One of us has to be honest, and it had better be the one with the arm.
+      ilv_bracken: At the Hanging Rest. The innkeeper forgets each morning that I have not paid her, so I remind her.
 
 [npc ilv_caer]
 name = Caer Ashbough
@@ -349,38 +349,38 @@ sprite = char.sylvar_m
 face = face.folk.sylvar_m.0
 script:
   if !elowen_joined
-    ilv_caer: You are the ones my daughter brought up the stair. She does not bring people home. She brought a wounded owl, once, in her eightieth year. I hope you are less trouble than the owl.
+    ilv_caer: So my daughter brought you up the stair. She never brings people home. She brought a wounded owl once, when she was eighty, and it bit everyone. I hope you are less trouble.
     end
   if jars_smashed
-    ilv_caer: Maelis is home. She sits there, by the window, and is angry, and reads our daughter's arm every time the girl comes through the door, and weeps, and is angry again. It is the best week I have had in a year.
-    ilv_caer: I carve. That is all I am good for. I carved a hundred spoons this summer because I could not carve what I wanted, which was the healer's door off its hinges.
+    ilv_caer: My wife Maelis is home. She sits there by the window, and she is angry, and she cries. Every time Elowen comes in, she reads her arm. It is the best week I have had all year.
+    ilv_caer: I am a carver. I made a hundred spoons this summer, because I missed her and did not know what else to do.
   elif jars_kept
-    ilv_caer: I walked to the Glade yesterday. Maelis gave me good day and asked whether I had come far. I said: not far. I sat beside her an hour. It was pleasant. I shall go again tomorrow, and I shall be a stranger again, and it will be pleasant again.
-    ilv_caer: Do not tell Elowen that I am content with that. I am not. But I will not call it nothing.
+    ilv_caer: I walked to the Glade yesterday. Maelis wished me good day and asked if I had come far. She did not know me. I sat with her for an hour, and it was pleasant. I shall go again tomorrow.
+    ilv_caer: Do not tell Elowen that I am happy with that. I am not. But it is better than nothing.
   else
-    ilv_caer: My wife is at the Glade. My daughter is fading from the wrist. I am in excellent health. You see how the wood shares out its gifts.
+    ilv_caer: My wife is at the Glade, and my daughter's arm is fading. There is nothing wrong with me at all. I wish it were the other way round.
   if party elowen and !ilv_caer_ring
     set ilv_caer_ring
-    ilv_caer: Elowen. Hold out your hand. No, the draw hand.
+    ilv_caer: Elowen. Hold out your hand. No, the one you draw the bow with.
     elowen: Father, I have a thumb-ring.
-    ilv_caer: You have the one I made when you were a hundred and forty. It is too small and you have been too proud to say so. I measured your glove while you slept. Take it.
+    ilv_caer: You have the one I made when you were a hundred and forty. It is too small, and you were too proud to tell me. I measured your glove while you slept. Take this one.
     give thw_ashbough_ring
     elowen: ... It fits. You measured my glove.
-    ilv_caer: I cannot write on your arm, child. I can make sure the hand at the end of it is properly equipped.
+    ilv_caer: I cannot mend your arm, child. But I can make you a good ring.
 
 [npc ilv_maelis_home]
 name = Maelis Ashbough
 sprite = char.sylvar_f
 face = face.folk.sylvar_f.1
 script:
-  ilv_maelis_home: Lamplighter. Sit, if you can find a chair that Caer has not turned into spoons.
-  ilv_maelis_home: I have it all back. Every morning of the year I watched her fade, each one separately. I count them over like a miser. I had no idea I should be so glad of such a hoard.
+  ilv_maelis_home: Lamplighter! Sit down, if you can find a chair. Caer has carved most of them into spoons.
+  ilv_maelis_home: I remember everything now. Every morning of that year, when I watched her arm fade. It hurts, and I am so glad to have it back.
   if party elowen
-    ilv_maelis_home: Elowen. Arm.
+    ilv_maelis_home: Elowen. Show me your arm.
     elowen: Mother, you read it at breakfast.
-    ilv_maelis_home: And it is now past noon. Arm.
-    * Elowen, with the dignity of two hundred and ten years, rolls up her sleeve for her mother.
-    ilv_maelis_home: One new line. "Went down to the Root." Hm. You might have written home.
+    ilv_maelis_home: And now it is past noon. Show me.
+    * Elowen is two hundred and ten years old. She rolls up her sleeve for her mother.
+    ilv_maelis_home: There is one new line. "Went down to the Root." Hm. You might have written to tell us.
 
 [npc ilv_ysane]
 name = Choir-Mistress Ysane
@@ -389,44 +389,44 @@ face = face.folk.sylvar_f.0
 script:
   if q.ilv_verse == 100
     if ilv_verse_wenna
-      ilv_ysane: She stood up in front of the whole choir with her face like a beetroot and sang it. Flat on the second line. Nobody laughed. I had told them that I would have their ears if they did, but I do not think that was why.
+      ilv_ysane: Wenna stood up in front of the whole choir, bright red, and sang it. She was flat on the second line, and nobody laughed. I am very proud of her.
     else
-      ilv_ysane: Eight of us opened it together, with Wenna in the middle. The shame went eight ways and was hardly a mouthful apiece. The verse went nine ways and was whole in each. I have been teaching for three centuries and I learned something on Tuesday.
+      ilv_ysane: All of us opened the jar together, with Wenna in the middle. Each of us felt a little of the shame, so it was not so bad for her. And now all nine of us know the verse. We should have done it that way from the start.
     end
   if has thw_jar_verse
     if q.ilv_verse < 20
       quest ilv_verse 20
-    ilv_ysane: That is her hand on the label. The healer's. "Such a little thing to mind so much." It was not little. Let me tell you what is in that jar before you carry it over to the child.
-    ilv_ysane: At midsummer Wenna stood up to sing the ninth verse before the whole city, as its keeper, for the first time. She is sixty. That is very young. She opened her mouth and the words went. Only for a breath. She found them again and finished. Nobody minded but Wenna.
-    ilv_ysane: She minded so much that she walked to the Glade and had the night taken out. And the verse was *in* the night. So it went too, from her, and because she was its only keeper, from the song, and from everyone who ever sang it.
-    ilv_ysane: Give it back to her and she has the verse, and she has also the worst moment of her short life, fresh as paint, and this time she knows that it cost the world a song. She is sixty. I would spare her. Give the jar to me. I shall open it with the whole choir round her, and we shall share it out.
+    ilv_ysane: That is the healer's writing on the label. So this is Wenna's jar. Let me tell you what is in it before you take it to her.
+    ilv_ysane: At midsummer Wenna sang the ninth verse in front of the whole city for the first time. She is sixty, which is very young. She forgot the words, just for a moment. Then she found them again and finished. Nobody minded except Wenna.
+    ilv_ysane: But she minded so much that she walked to the Glade and had the memory of that night taken out. The verse was part of that memory. She was its only keeper, so when she lost it, everyone who ever sang it lost it too.
+    ilv_ysane: If you give it back to her alone, she gets the verse, and she gets the worst night of her life with it. And now she will know that the song was lost because of her. Give the jar to me instead. I will open it with the whole choir around her, and we will all share it.
     choice
       "Share it. Nobody should carry that alone."
         take thw_jar_verse
         add thw_jars_returned 1
         set ilv_verse_sung
-        * Ysane calls. The choir comes in from the boughs, eight of them, and stand in a ring with the girl in the middle; and when the stopper is drawn the light does not go to Wenna alone but spreads, like a note taken up by many voices.
-        * Wenna goes red to the ears. So, very slightly, does everyone else. And then somebody begins, and they all have it: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
-        ilv_ysane: There. An embarrassment divided by nine. Take this, for the choir; and if you pass through Mosswater, tell that pennywhistle of theirs that he may stop improvising.
+        * Ysane calls the choir. They stand in a ring with Wenna in the middle. When the jar is opened, the light spreads out and goes into all of them.
+        * Wenna turns red, and so does everyone else, a little. Then somebody starts to sing, and they all know it: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
+        ilv_ysane: There. That was not so bad, shared between nine. Take this, from the choir. And if you pass through Mosswater, tell their pennywhistle player that the ninth verse is back.
         give ring_wit
         rep wardens 5
         xp 600
         quest ilv_verse 100
       "It's hers. She should decide. I'll take it to her."
-        ilv_ysane: Hm. You think me a hen. Perhaps. Go on, then; she is by the wall, pretending to sweep.
+        ilv_ysane: Hm. Perhaps I fuss over her too much. Go on, then. She is by the wall, pretending to sweep.
     end
-  ilv_ysane: You have come to hear the choir, and I must send you away. We do not sing the Nine Oaks at present. One does not perform a thing with a hole in it.
-  ilv_ysane: Each chorister keeps one verse: holds it, as a warden holds a post. So that no one voice can lose the song. That was the idea. The ninth was Wenna's. She went to the Glade at midsummer, and came back easy in her mind, and the ninth verse is gone from every mouth between here and the sea.
+  ilv_ysane: You came to hear the choir, but I must send you away. We are not singing "The Nine Oaks" at present. A verse is missing.
+  ilv_ysane: Each singer in the choir is the keeper of one verse. The ninth was Wenna's. She went to the healer in the Glade at midsummer and came back quite calm. Since then nobody anywhere can remember the ninth verse.
   if q.ilv_verse == 0
     choice
       "If the healer has it, it's in a jar. I'll look."
-        ilv_ysane: Then look for a small jar. She is a small girl, and it was, by any measure but her own, a small disgrace.
+        ilv_ysane: Thank you. Look for a small jar with Wenna's name on it. She did a small thing wrong, and she was far too ashamed of it.
         quest ilv_verse 10
-      "A song with a hole in it sounds like the right song for this year."
-        ilv_ysane: That is clever, and I am too tired to enjoy it. Will you look for the verse or not?
+      "Everyone's forgetting things this year. Even songs."
+        ilv_ysane: Yes, and I am tired of it. Will you look for the verse?
         quest ilv_verse 10
       "I can't help with that."
-        ilv_ysane: No. Well. Neither can I, it seems, and it is my trade.
+        ilv_ysane: No. Well. I do not know how to help either, and I am the choir-mistress.
 
 [npc ilv_wenna]
 name = Wenna
@@ -435,21 +435,21 @@ face = face.folk.sylvar_f.3
 script:
   if q.ilv_verse == 100
     if ilv_verse_wenna
-      ilv_wenna: I have it. Both halves. The verse, and the night that I dropped it. I sang it for the choir and I went flat and I *did not die*. I wish that someone had told me at midsummer that one does not die.
+      ilv_wenna: I have it back! The verse, and the night I forgot it too. I sang it for the choir, and I went flat, and it was *all right*. I wish someone had told me that at midsummer.
     else
-      ilv_wenna: They all took a share. Even Ysane. She went pink! I had not known that she could. I think that it was easier for me than it should have been, and I am going to let it be.
+      ilv_wenna: They all took a share of it. Even Ysane went pink! I did not know she could. I am so glad I did not have to do it alone.
     end
   if has thw_jar_verse
     if q.ilv_verse < 20
       quest ilv_verse 20
-    * The young chorister sees the jar and stops sweeping. She knows what it is. You can tell because she takes one step toward it and two steps back.
-    ilv_wenna: That is mine. I do not know what is in it. I know only that I walked a day to be rid of it, and that since I came home there is a verse missing from the world and everybody is very carefully not looking at me.
+    * The young singer sees the jar and stops sweeping. She takes one step toward it, and then two steps back.
+    ilv_wenna: That is mine. I do not know what is in it. I only know that I walked a day to be rid of it. Since I came home there is a verse missing from the song, and everybody is being very careful not to look at me.
     choice
       "It's the verse, and the night you lost it. You can't have one without the other. Your choice."
-        ilv_wenna: Then I choose it. I would rather be the girl who forgot the words once than the girl who lost them for everyone.
-        * She pulls the stopper before she can think better of it. The light goes in. She shuts her eyes, and her whole face clenches, and she says "oh, oh, *no*," very quietly, exactly as one does on remembering something foolish in the middle of the night.
-        * Then she opens her eyes and sings it, alone, a little flat: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
-        ilv_wenna: There. It is back. And so am I, unfortunately. Please take this. It was my grandmother's, and she never forgot a word in her life, so perhaps it is lucky.
+        ilv_wenna: Then I want it. Forgetting the words once is bad. Losing them for everyone is worse.
+        * She pulls out the stopper before she can change her mind. The light goes into her. She shuts her eyes tight and says "oh no, oh *no*," very quietly.
+        * Then she opens her eyes and sings, alone and a little flat: "Nine for the name that the leaves will keep, / written in waking and read in sleep."
+        ilv_wenna: There. It is back. And I remember that night again, too. It was awful! But thank you. Please take this. It was my grandmother's, and she never forgot a word, so perhaps it is lucky.
         take thw_jar_verse
         add thw_jars_returned 1
         set ilv_verse_sung
@@ -459,16 +459,16 @@ script:
         xp 600
         quest ilv_verse 100
       "Not yet. Let me speak to Ysane."
-        ilv_wenna: She will want to make it easy for me. She always does. I do not know that I deserve easy.
+        ilv_wenna: She will want to make it easy for me. She always does. I am not sure I deserve it.
     end
-  ilv_wenna: I am sweeping. I sweep a great deal now. Nobody asks a person questions while she is sweeping.
+  ilv_wenna: I am just sweeping. I sweep a lot now. Nobody asks me questions while I am sweeping.
 
 [npc ilv_crow]
 name = A Crow
 sprite = char.crow
 face = face.folk.crow.0
 script:
-  * The crow has a bright thing in its beak: a single silver letter, torn from some sign. It looks at you sidelong, swallows the letter, and says, quite distinctly, "Aur."
+  * The crow has a silver letter in its beak, torn from a sign. It looks at you, swallows the letter, and says quite clearly: "Aur."
 
 # ----------------------------------------------------------------------
 # The Warden Post
@@ -480,17 +480,17 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.3
 script:
   if q.mq02 < 40
-    ilv_faelar: Warden-Captain Faelar. If you have business with the wardens it will wait on the Reeve's audience. Everything does.
+    ilv_faelar: I am Warden-Captain Faelar. If you have business with the wardens, see the Reeve first.
     end
   if q.thw_patrol == 30
-    * You lay three leaf-brooches on the captain's table. He looks at them for a while without touching them.
-    ilv_faelar: Bren. Oriel. Hask. Those are their marks. You say they live.
-    ilv_faelar: Briar-sleep. I have heard of it; my grandmother's patrol lost a man to it for sixty years and he woke asking for his supper. I shall send a litter-party to the Glade tonight. I shall go myself.
+    * You put the three leaf-brooches on the captain's table. He looks at them for a while and does not touch them.
+    ilv_faelar: Bren. Oriel. Hask. These are theirs. And you say they are alive.
+    ilv_faelar: It is called briar-sleep. A man in my grandmother's patrol slept like that for sixty years, and then he woke and asked for his supper. I will go to the Glade tonight with stretchers and bring them home.
     if thw_tamsel_chose
-      ilv_faelar: Tamsel came to me. He told me all of it, standing where you stand. I have taken his brooch for a season and given him the litter-party to lead. He will carry them home on his own back. I think that is what he wants.
+      ilv_faelar: Tamsel came and told me everything. I have taken his brooch away for a season, and I have asked him to lead the stretcher party. He will help to carry them home. I think that is what he wants.
     else
-      ilv_faelar: Tamsel I ordered to it, and he has not spoken to me since, and he is right not to. But there are three wardens alive who were dead on my roll. I will carry his silence. I have carried worse for less.
-    ilv_faelar: This is from the Post's armoury, and this from me.
+      ilv_faelar: I made Tamsel tell me, and he has not spoken to me since. I do not blame him. But three wardens I thought were dead are alive. I would do it again.
+    ilv_faelar: This is from the Post's armoury, and this is from me.
     take thw_patrol_tokens
     give light_4
     gold 500
@@ -501,52 +501,52 @@ script:
   if has thw_jar_patrol and q.thw_patrol < 20
     if q.thw_patrol == 0
       quest thw_patrol 10
-    ilv_faelar: "Tamsel, warden. Where he left them. Asked for. Twice." So that is what he bought with two visits.
-    ilv_faelar: He is there, by the arms-rack. He should be the one to open it. But hear me: I can also order it. He is a warden; that memory is not his alone, it is a report he owes me. I had rather not command a man to be ashamed. Say the word, though, and I will.
+    ilv_faelar: "Tamsel, warden. Where he left them. Asked for. Twice." So that is what he went to the healer for.
+    ilv_faelar: He is over there, by the arms-rack. It would be best if he chose to open it himself. But he is a warden, and he owes me a report. I can order him to. I do not want to shame him, but if you tell me to, I will.
     choice
       "Order him. Three wardens may be alive out there."
-        ilv_faelar: Tamsel. To me.
-        * The young warden comes, sees the jar, and goes grey as the Faded.
-        ilv_faelar: This is your report on the autumn watch. You will make it now. That is an order. I am sorry for it.
-        * Tamsel's hand shakes so that the captain must hold the jar while he draws the stopper. The light goes into him. He stands at attention the whole time. The tears run down his face and he does not lift a hand to them.
-        ilv_tamsel: The thorn-nook, sir. North-east corner of the Weeping Glade. A Briar Mother. She had Bren before we saw her. Oriel said hold. I did not hold. I ran, sir. I heard them calling my name as far as the pool.
-        ilv_faelar: Thank you, warden. Dismissed. ... Lamplighter. You heard. I cannot leave the city. Will you go?
+        ilv_faelar: Tamsel. Come here.
+        * The young warden comes over. He sees the jar and goes pale.
+        ilv_faelar: I need your report on the autumn watch, and I need it now. That is an order. I am sorry.
+        * Tamsel's hand shakes so much that the captain has to hold the jar while he opens it. The light goes into him. He stands at attention, with tears running down his face.
+        ilv_tamsel: The thorn-nook, sir. North-east corner of the Weeping Glade. It was a Briar Mother. She had Bren before we saw her. Oriel told us to hold. I did not hold, sir. I ran. I heard them calling my name as far as the pool.
+        ilv_faelar: Thank you, warden. You may go. ... Lamplighter, you heard him. I cannot leave the city. Will you go?
         take thw_jar_patrol
         add thw_jars_returned 1
         set thw_patrol_known
         quest thw_patrol 20
-      "No. I'll put it in his hands and let him choose."
-        ilv_faelar: That is the kinder road. I hope that it is also the quicker.
+      "No. I'll give it to him and let him choose."
+        ilv_faelar: That is kinder. But please be quick.
     end
   if q.thw_patrol == 20
-    ilv_faelar: The thorn-nook, at the north-east corner of the Glade. A Briar Mother is no small matter. Go armed, and go rested.
+    ilv_faelar: They are in the thorn-nook, at the north-east corner of the Glade. A Briar Mother is dangerous. Take good weapons, and rest first.
     end
   if q.thw_patrol == 10
-    ilv_faelar: Whatever Tamsel gave the healer, it will be in her keeping, in a jar. If you find it, bring it here; to him or to me.
+    ilv_faelar: The healer will have Tamsel's memory in a jar. If you find it, bring it here, to him or to me.
     end
   if q.thw_patrol == 100
     if plume_leaf
-      ilv_faelar: The Plume is out of the Root and in a hand nobody can read. I slept, last night. Without tea.
+      ilv_faelar: The Plume is out of the Root, and you have it. I slept well last night, without any tea.
     else
-      ilv_faelar: Bren woke this morning. She asked whether it was still autumn. I said: near enough.
+      ilv_faelar: Bren woke this morning. She asked if it was still autumn. Three of my wardens are home, thanks to you.
     end
-  ilv_faelar: You came. Good. Take these; it is little enough. The Paths lie south-west. The things in them are not evil, most of them. They are a wood that has lost its keepers and does not know who is a friend.
+  ilv_faelar: You came. Good. Take these. It is not much. The Moving Paths are south-west of here. Most of the creatures there are not evil, but they no longer know who is a friend.
   if !ilv_faelar_gift
     set ilv_faelar_gift
     give draught 3
     give antidote 2
     give smelling_salts
-  ilv_faelar: And the thing I would ask. Last autumn I sent out a watch of four. One came back: Tamsel, there, by the rack. He said they were lost and could not say where. He was half out of his mind. Then he went to the Glade. Twice. Now he is calm, and still cannot say where, and no longer minds that he cannot.
-  ilv_faelar: If the healer has what he gave her, I want it. Three wardens. I do not ask you to seek it. I ask that you do not walk past it.
+  ilv_faelar: Now, I have something to ask. Last autumn I sent out four wardens. Only Tamsel came back, there, by the rack. He was half mad with fear and could not say where the others were. Then he went to the healer, twice. Now he is calm, and he still cannot say, and he does not mind.
+  ilv_faelar: If the healer has his memory, I want it back. There are three wardens missing. You do not have to search for it. But if you see it, please bring it to me.
   choice
     "If it's there, I'll bring it."
-      ilv_faelar: Then I am in your debt, and I pay my debts. I have that written down in several places.
+      ilv_faelar: Thank you. I will owe you for that, and I will not forget it. I have written it down.
       quest thw_patrol 10
-    "You lost a line you never offered. He sold his. Not quite the same thing, Captain."
-      ilv_faelar: No. And still I cannot find it in me to despise him. I know how well I slept.
+    "She stole your memory. Tamsel gave his away. That's not the same, Captain."
+      ilv_faelar: No. But I cannot be angry with him. I went to her too, and I know how well I slept afterwards. Please look for it.
       quest thw_patrol 10
     "I've enough to carry."
-      ilv_faelar: As have we all. The door stays open.
+      ilv_faelar: I understand. If you change your mind, come back.
 
 [npc ilv_tamsel]
 name = Warden Tamsel
@@ -555,29 +555,29 @@ face = face.folk.sylvar_warden.4
 script:
   if q.thw_patrol == 100
     if thw_tamsel_chose
-      ilv_tamsel: I carried Oriel up the stair myself. She woke at the top and said, "You are late, Tamsel." I said: yes. She said, "Well. You came." I do not think that I am forgiven. I think I have been permitted to begin.
+      ilv_tamsel: I helped to carry Oriel up the stair. She woke at the top and said, "You are late, Tamsel. But you came." I do not think she has forgiven me yet. It is a start.
     else
-      ilv_tamsel: They are alive. I am glad. I would have chosen it, I think, had I been asked. I shall never know that now, and neither will the captain. That is the cost, and it is fair that I pay some of it.
+      ilv_tamsel: They are alive, and I am glad. I think I would have opened the jar myself, if anyone had asked me. Now I will never know.
     end
   if q.thw_patrol >= 20
     if thw_tamsel_chose
-      ilv_tamsel: North-east corner of the Glade. I would go with you. I am forbidden the Glade until the captain says otherwise. He is right. I would only run toward it this time, and that is no more use than running away.
+      ilv_tamsel: They are at the north-east corner of the Glade. I want to come with you, but the captain has forbidden it. He is right. I would only do something stupid. Please hurry.
     else
-      ilv_tamsel: I made my report. I have nothing to add to it.
+      ilv_tamsel: I made my report. I have nothing to add.
     end
   if has thw_jar_patrol
     if q.thw_patrol == 0
       quest thw_patrol 10
-    * The young warden looks at the jar as a man looks at a letter in his own handwriting that he does not remember sending.
-    ilv_tamsel: "Where he left them." I went twice, the label says. I must have wanted very much to be rid of it. I am brave now, did the captain tell you? I volunteer for everything. I have wondered why it feels like wearing another man's coat.
+    * The young warden looks at the jar. He knows his own name on the label, but he does not know what is inside.
+    ilv_tamsel: "Where he left them." The label says I went twice. I must have wanted very much to be rid of it. Did the captain tell you that I am brave now? I volunteer for everything. It does not feel right. It does not feel like me.
     if party corwin
-      corwin: Lad. I ran from a village once. Under orders; makes no odds. I've had nine years of remembering it and I'd not sell you one day of them. They're the only reason I'm any use. Open the jar.
+      corwin: Lad, I left a village once when I should have stayed. I was under orders, but that doesn't help. I've remembered it for nine years, and I'd not give up one day of that. It keeps me honest. Open the jar.
     choice
       "Three wardens might still be alive. Only you know where."
-        ilv_tamsel: Then it is not mine to keep lost. Stand back, if you would. I think I am going to be sick, and then I think I am going to be a soldier.
-        * He draws the stopper. The light goes into him, and he folds as if struck in the stomach, both hands on the arms-rack, breathing.
-        ilv_tamsel: The thorn-nook. North-east corner of the Weeping Glade. A Briar Mother. Oriel said hold, and I ran. I heard them calling my name as far as the pool.
-        ilv_tamsel: I must go to the captain. No, do not come with me. This is the one thing I shall do by myself.
+        ilv_tamsel: Then I must know it. Stand back, please. I think I am going to be sick.
+        * He opens the jar. The light goes into him. He bends over and holds on to the arms-rack with both hands, breathing hard.
+        ilv_tamsel: The thorn-nook. It is at the north-east corner of the Weeping Glade. There was a Briar Mother. Oriel told us to hold, and I ran. I heard them calling my name as far as the pool.
+        ilv_tamsel: I must tell the captain. No, do not come with me. I have to do this by myself.
         take thw_jar_patrol
         add thw_jars_returned 1
         set thw_patrol_known
@@ -585,23 +585,23 @@ script:
         quest thw_patrol 20
         xp 300
       "It's yours to open or not. I won't push."
-        ilv_tamsel: That is generous. I wish you had pushed. Leave it with me a moment in my mind; ask me again.
+        ilv_tamsel: Thank you. Part of me wishes you had pushed. Let me think about it, and ask me again.
     end
-  ilv_tamsel: Warden Tamsel. I have the south watch tonight and the north watch tomorrow. I asked for both. I am not afraid of anything, lately. It is very convenient.
+  ilv_tamsel: I am Warden Tamsel. I have the south watch tonight and the north watch tomorrow. I asked for both. I am not afraid of anything these days.
 
 [npc ilv_ash]
 name = Ash, Warden-Novice
 sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.1
 script:
-  ilv_ash: I have loosed forty arrows at that post this morning and hit it twice. Last year I could split a hazel-nut at sixty paces. The stance is on my arm, here: "learned the long draw". I can read that I learned it. I cannot read *how*.
+  ilv_ash: I have shot forty arrows at that post this morning and hit it twice. Last year I could hit a hazelnut at sixty paces. My arm says "learned the long draw", here. So I know that I learned it, but I have forgotten *how*.
   if party elowen
-    elowen: Feet apart. Further. Your weight is in your heels; put it where the arrow is going. Now do not aim. You are not telling the arrow anything. You are agreeing with it.
-    * The novice looses. The arrow stands in the centre of the post, humming.
+    elowen: Put your feet apart. Further. You are leaning back, so lean forward a little. Now breathe out, and let go.
+    * The novice shoots. The arrow hits the middle of the post.
     ilv_ash: ... Would you write that down for me?
-    elowen: I shall carve it on the post. Guests are asked not to carve. I am not a guest.
+    elowen: I will carve it on the post. Guests are asked not to carve, but I live here.
   elif party corwin
-    corwin: Your elbow's flying. I don't know bows, but I know an elbow that's about to embarrass its owner.
+    corwin: Your elbow's sticking out. I don't know bows, but that can't be right.
 
 # ----------------------------------------------------------------------
 # The scribes' bough
@@ -612,19 +612,19 @@ name = Fennel
 sprite = char.sylvar_m
 face = face.folk.sylvar_m.4
 script:
-  ilv_fennel: This is the moth garden. Night-phlox, honeywort, pale stock. Everything here opens at dusk and smells of what you most wanted when you were small. For me it is my mother's bread. I can still smell it. I can no longer see her face. I have decided to be grateful for the bread.
+  ilv_fennel: This is the moth garden. We grow night-phlox, honeywort and pale stock. The flowers open at dusk, and they smell of whatever you loved most when you were small. I smell my mother's bread. I cannot remember her face any more, but I still have that.
   if party brakka
-    brakka: Smells of hot iron and my gran's pipe! ... Don't look at me. Something in my eye. Pollen. Your fault.
+    brakka: Smells of hot iron and my gran's pipe! ... Don't look at me. There's something in my eye. It's the pollen!
 
 [npc ilv_rowan]
 name = Elder Rowan
 sprite = char.elder_f
 face = face.folk.elder_f.0
 script:
-  * An old Sylvar woman sits with her sleeve rolled to the shoulder, reading aloud to nobody in a steady voice: "...in my three hundred and sixth year the frost took the south orchard, and I was glad in secret, for I had never liked plums..."
-  ilv_rowan: Do not mind me. I am reading it while it is there to read. I begin at the shoulder and I go down, and each day I stop a little sooner. A scribe comes and sits just out of sight and thinks that I do not hear her pen.
+  * An old Sylvar woman sits with her sleeve rolled up to the shoulder, reading her arm aloud: "...in my three hundred and sixth year the frost took the south orchard, and I was secretly glad, because I never liked plums..."
+  ilv_rowan: Do not mind me. I am reading my life while it is still there. I start at the shoulder and go down, and each day there is a little less. A scribe sits behind me and writes it down. She thinks I cannot hear her pen.
   if q.ilv_ink == 100
-    ilv_rowan: She has all of me now, down to the plums. On bark. In a box. I asked to see it. It is not as good as an arm. It is a great deal better than a blank.
+    ilv_rowan: She has copied all of me now, even the plums. I asked to see it. It is only bark-paper, but it is much better than nothing.
 
 [npc ilv_linnet]
 name = Linnet
@@ -633,44 +633,44 @@ face = face.folk.scholar.5
 script:
   if q.ilv_ink == 100
     if ilv_ink_official
-      ilv_linnet: I have done the Reeve's arm. Shoulder to elbow, nine days, with the Clerk holding the lamp and saying nothing. At the end she read the copy through and said, "What a sensible woman. I should like to have met her." I had to go outside.
+      ilv_linnet: I have copied the Reeve's arm, from shoulder to elbow. It took nine days, and the Clerk held the lamp. At the end she read it and said, "What a sensible woman. I should like to have met her." I had to go outside.
     else
-      ilv_linnet: Elder Rowan is finished, and Bracken, and the sisters, each on her own sheet so that they may argue it out in writing. I keep them under the floor. If the Clerk asks, I am compiling a herbal.
+      ilv_linnet: I have finished Elder Rowan, and Bracken, and the two sisters. I keep the copies under the floor. If the Clerk asks, I am writing a book about herbs.
     end
   if q.ilv_ink == 10
     if has ink_vial 3
-      ilv_linnet: Three. Oh, that is a month of arms. Give them here before I lose my nerve.
+      ilv_linnet: Three! That will last me a month. Give them here, before I get scared and change my mind.
       take ink_vial 3
       if ilv_ink_official
-        ilv_linnet: And the Clerk says... he says I am to bring my best pen. To the Hall. To copy *her*. I thought he would have my hands.
-        ilv_linnet: I have been a criminal for six weeks and it seems I was a civil servant all along. Take this. I was saving it for my defence.
+        ilv_linnet: And the Clerk says... he says I am to bring my best pen to the Hall and copy *the Reeve's* arm. I thought he would put me in prison!
+        ilv_linnet: I have been hiding for six weeks, and all the time he wanted to help. Take this. I was saving it to pay the fine.
         give seed_ink
         gold 300
         rep wardens 5
       else
-        ilv_linnet: You said nothing to the Hall? Then I am still a secret. Good. Secrets work faster. Take this; a scribe finds things in old bark.
+        ilv_linnet: And you said nothing to the Hall? Good. Then I can go on working. Take this. I find all sorts of things in old bark.
         give seed_ink
         give ink_flask
       xp 450
       quest ilv_ink 100
     else
-      ilv_linnet: Three vials of ink. The Simple-House sells it, but Yarrow has begun to count what I buy.
+      ilv_linnet: I need three vials of ink. The Simple-House sells it, but Yarrow has begun to notice how much I buy.
     end
-  ilv_linnet: Shut the door. Did the Clerk send you? No. You are the unreadable one. Good. Then I may tell you, because whatever I tell you cannot be read off you afterward.
-  ilv_linnet: I am copying them. The arms. Onto bark-paper, line for line, before they go. I sit behind Elder Rowan in the moth garden while she reads herself aloud. It is forbidden. "A life is written once." I know the law. I have written the law out, for the Hall, in fair copy, forty times.
-  ilv_linnet: But the law was made when an arm could be trusted to last. And I am out of ink.
+  ilv_linnet: Shut the door. Did the Clerk send you? No. You are the one nobody can read. Good. Then I can tell you, and nobody will read it on you later.
+  ilv_linnet: I am copying people's arms onto bark-paper, every line, before they fade. I sit behind Elder Rowan in the moth garden while she reads hers aloud. It is forbidden. The law says "A life is written once."
+  ilv_linnet: But when they made that law, nobody's arm ever faded. And now I am out of ink.
   if party saffi
-    saffi: A redundant archive. Off-body storage. That's not heresy, that's just *librarianship*. One: I'm helping. Two: I want to see your binding. Three: you're ruling your margins too narrow, you'll want room for corrections.
+    saffi: You're making copies and keeping them somewhere safe! That's what *libraries* are for. I'm helping. Only, leave wider margins, you'll want room for corrections.
     ilv_linnet: I like her. Is she always like this?
   choice
     "I'll find you ink. Three vials?"
-      ilv_linnet: Three. And do not tell Corriel. He is a kind man, and kind men enforce the law with such regret.
+      ilv_linnet: Yes, three. And do not tell Corriel. He is a kind man, but he would have to stop me.
       quest ilv_ink 10
     "Shouldn't the Clerk know? He might surprise you."
-      ilv_linnet: He might. He might also surprise me into a cell. Bring the ink, or tell him; I cannot stop you doing either.
+      ilv_linnet: He might. Or he might lock me up. Bring me the ink, or tell him. I cannot stop you.
       quest ilv_ink 10
     "This isn't my affair."
-      ilv_linnet: No. It is nobody's. That is why it is not being done.
+      ilv_linnet: That is what everyone says. So nobody else is doing it.
 
 [npc ilv_orrin]
 name = Old Orrin
@@ -679,81 +679,81 @@ face = face.folk.elder_m.2
 script:
   if q.ilv_arm == 100
     if ilv_arm_truth
-      ilv_orrin: Edric. I say it over. I had a brother, and I cast him out, and I was right, and it cost me. A man should know the price of his own rightness. I thank you for not sparing me.
+      ilv_orrin: Edric. I say his name every day now. I had a brother, and I sent him away. I was right, and I am still sorry. Thank you for telling me the truth.
     else
-      ilv_orrin: Two days. My oath, and my Liriel. It is a short life, read that way, and a kindly one. And yet I count the fingers of my hand and feel sure there were three. Never mind. Old men miscount.
+      ilv_orrin: I had two great days: my oath, and my Liriel. It was a good life. And yet I feel sure there were three. Never mind. I am old, and I must have counted wrong.
     end
   if q.ilv_arm == 20
-    ilv_orrin: You found them. I can see it. Sit. Read me my arm, young one. I am ready, or as near as makes no matter.
-    * You tell him of the first: carved under the warden bough, the day he swore the watch, two hundred and twelve years old and so proud that he cut the letters crooked.
-    ilv_orrin: Yes. Yes! My hand shook. Faelar's grandfather said, "Steady, Orrin, the tree is not going anywhere."
-    * You tell him of the second: behind the Bough-Hall's roof, where the Reeve could not see: "Liriel said yes."
-    ilv_orrin: She did. She said, "Yes, and get down from there before you fall." Ha. I have her voice. I have it. Go on. There was a third.
-    * The third carving is in the moth garden, small and cut deep: "THIS DAY I CAST OUT MY BROTHER EDRIC, WHO SOLD HEART-OAK TO THE AXE-MEN. I WAS RIGHT. I HAVE NOT FORGIVEN MYSELF FOR BEING RIGHT."
+    ilv_orrin: You found them. I can see it in your face. Sit down and tell me what they say, young one. I am ready.
+    * You tell him about the first one, under the warden bough. It was the day he swore to be a warden. He was two hundred and twelve, and so proud that he cut the letters crooked.
+    ilv_orrin: Yes. Yes! My hand shook. Faelar's grandfather said, "Steady, Orrin."
+    * You tell him about the second one, behind the roof of the Bough-Hall: "Liriel said yes."
+    ilv_orrin: She did! She said, "Yes, and get down from there before you fall." Ha! I can hear her voice again. Go on. There was a third.
+    * The third carving is in the moth garden. It is small and cut deep: "THIS DAY I CAST OUT MY BROTHER EDRIC, WHO SOLD HEART-OAK TO THE AXE-MEN. I WAS RIGHT. I HAVE NOT FORGIVEN MYSELF."
     if party elowen
-      elowen: {wren}. He cannot lie about his own life; none of us can. But he has asked *you* to tell it, and you are not one of us. I say only that it is in your mouth now, and not in his arm.
+      elowen: {wren}. We Sylvar cannot lie about what is written on our arms. But his arm is bare, and he is asking *you*. Think about what you want to tell him.
     choice
       "Tell him all of it."
         set ilv_arm_truth
-        * You read him the third. He listens with his head down. When you have finished he is quiet for a long time.
-        ilv_orrin: Edric. I had a brother. I had forgotten that I had a brother, and so I had forgotten that I was a man who could do that. I have been thinking myself gentler than I am.
-        ilv_orrin: He will be dead now. They do not live long, away from the oaks. No. Do not be sorry. You have given me back the whole of myself, and the whole is the only size that fits. Here. It was his. I kept it, it seems, even when I did not know whose.
+        * You read him the third. He listens with his head down. Afterwards he is quiet for a long time.
+        ilv_orrin: Edric. I had a brother. I had forgotten him, and I had forgotten that I sent him away. I thought I had always been a gentle man.
+        ilv_orrin: He must be dead by now. We do not live long away from the oaks. No, do not be sorry. It is my life, and I want all of it. Here, take this ring. It was his. I had kept it, and I did not know whose it was.
         give ring_guard
       "Leave out the third. Tell him there were only two, and a gentle life."
-        * You hear yourself say it. It is the first lie anyone has told in this bower in six hundred years, and it sits in the air like a struck bell.
-        ilv_orrin: Only two? I had thought... well. The young one cannot read what is not there. Two good days. Many have fewer. Thank you, child. Take this, for your trouble; I cannot think where I had it from.
+        * You tell him there were only two. It is a lie, and he believes you.
+        ilv_orrin: Only two? I had thought... well. Two good days. Many people have fewer. Thank you, child. Take this ring for your trouble. I cannot remember where I got it.
         give ring_guard
     xp 500
     rep wardens 3
     quest ilv_arm 100
     end
   if q.ilv_arm == 10
-    ilv_orrin: The warden bough, at its south end. Behind the high roof of the Hall. And the moth garden, by the great trunk. Rub the wood, the way you people do with brasses. It will come up. I cut deep.
+    ilv_orrin: One is at the south end of the warden bough. One is behind the high roof of the Hall. One is in the moth garden, by the great trunk. Make a rubbing of the wood, and the letters will come up. I cut deep.
     end
-  ilv_orrin: Come in, come in. Forgive me if I do not rise. I am six hundred and ninety and I have mislaid most of it.
-  * He holds out his arm. It is bare from wrist to shoulder: not a line.
-  ilv_orrin: All gone. I was among the first. But I was a wicked youth, and I will tell you a secret: I did not trust my arm even then. An arm can be cut off. So on the three chief days of my life, I carved them. Into the city. Which guests are asked not to do, and residents are forbidden.
-  ilv_orrin: I cannot walk so far now, and my eyes are poor. But you have young hands. Find my three days, and read me my arm.
+  ilv_orrin: Come in, come in. Forgive me if I do not get up. I am six hundred and ninety, and I have forgotten most of it.
+  * He holds out his arm. It is bare from wrist to shoulder.
+  ilv_orrin: It is all gone. I was one of the first. But I will tell you a secret. I never quite trusted my arm, because an arm can be cut off. So I carved the three most important days of my life into the city. It is strictly forbidden!
+  ilv_orrin: I cannot walk so far now, and my eyes are poor. Please find my three days, and come and tell me what they say.
   choice
     "I'll find them."
-      ilv_orrin: Bless you. Whatever they say. Mind, I do not remember what they say. That is the adventure of it.
+      ilv_orrin: Bless you! Tell me everything, whatever it is. I do not remember what they say.
       quest ilv_arm 10
-    "Defacing a heart-oak. At your age."
-      ilv_orrin: At a much younger age, and with enormous satisfaction. Will you look?
+    "You carved up a heart-oak? At your age?"
+      ilv_orrin: I was much younger, and I enjoyed it very much. Will you look for them?
       quest ilv_arm 10
     "Perhaps later."
-      ilv_orrin: Later. Yes. I have a little later left.
+      ilv_orrin: Later. Yes. But do not wait too long. I am old.
 
 [script ilv_rub_vow]
 script:
-  * You rub the old wood at the bough's end. Crooked letters come up, cut by a shaking and delighted hand:
-  * "THIS DAY I, ORRIN, SWORE THE WATCH. I AM TWO HUNDRED AND TWELVE. I SHALL NEVER BE AFRAID AGAIN." And beneath, in another hand, neater: "Steady, Orrin."
+  * You make a rubbing of the old wood at the end of the bough. Crooked letters come up:
+  * "THIS DAY I, ORRIN, SWORE THE WATCH. I AM TWO HUNDRED AND TWELVE. I SHALL NEVER BE AFRAID AGAIN." Below, someone else has written neatly: "Steady, Orrin."
   set ilv_rub_1
   run ilv_rub_check
 
 [script ilv_rub_wedding]
 script:
-  * Behind the Hall's roof, where no one on the platform could see it, the wood gives up a line cut in great haste:
-  * "LIRIEL SAID YES." And under it, a little heart-shaped leaf, and under that: "GET DOWN."
+  * You make a rubbing behind the roof of the Hall, where nobody on the platform can see. The letters were cut in a hurry:
+  * "LIRIEL SAID YES." Below it is a small heart-shaped leaf, and below that: "GET DOWN."
   set ilv_rub_2
   run ilv_rub_check
 
 [script ilv_rub_brother]
 script:
-  * By the great trunk at the garden's edge, low down, where a kneeling man might cut it, small letters driven very deep:
-  * "THIS DAY I CAST OUT MY BROTHER EDRIC, WHO SOLD HEART-OAK TO THE AXE-MEN. I WAS RIGHT. I HAVE NOT FORGIVEN MYSELF FOR BEING RIGHT."
+  * You make a rubbing low on the great trunk at the edge of the garden. The letters are small and cut very deep:
+  * "THIS DAY I CAST OUT MY BROTHER EDRIC, WHO SOLD HEART-OAK TO THE AXE-MEN. I WAS RIGHT. I HAVE NOT FORGIVEN MYSELF."
   if party corwin
-    corwin: Hm. I know that one. Different words. Same knife.
+    corwin: Hm. Poor man. I know how that feels.
   set ilv_rub_3
   run ilv_rub_check
 
 [script ilv_rub_check]
 script:
   if ilv_rub_1 and ilv_rub_2 and ilv_rub_3 and q.ilv_arm == 10
-    * That is all three of Orrin's days.
+    * That was the last of Orrin's three days.
     quest ilv_arm 20
   elif q.ilv_arm == 0
-    * Someone carved this long ago, where the Reeve would not see. It reads like one page torn out of a life.
+    * Someone carved this long ago, where the Reeve would not see it. It must have been an important day in someone's life.
 
 # ----------------------------------------------------------------------
 # Shops and the inn
@@ -764,19 +764,19 @@ name = Bramwen
 sprite = char.innkeeper
 face = face.folk.innkeeper.7
 script:
-  ilv_innkeeper: The Hanging Rest. The beds are slung from the bough, so if the wind gets up you will be rocked, and if you are human you will be sick. I have a bucket. I have learned to have a bucket.
+  ilv_innkeeper: Welcome to the Hanging Rest. The beds hang from the bough, so they swing when it is windy. Humans get sick. I keep a bucket ready.
   choice
     "A bed for the night."
       inn 25
-    "What's the talk of the boughs?"
+    "What are people talking about?"
       if jars_smashed
-        ilv_innkeeper: Grief. The whole city is in mourning for things it had been let off. It is terrible for trade and I have not seen my neighbours so much themselves in a year. I have run out of the strong mead twice.
+        ilv_innkeeper: Sad things. Everyone has their bad memories back, and the whole city is in mourning. But my neighbours are more like themselves than they have been all year. I have run out of the strong mead twice.
       elif jars_kept
-        ilv_innkeeper: That the healer is gone and her jars are shut in a cellar, and those who were lightened stay light. Half my regulars sit and smile. They tip well. They cannot remember what they are saving it for.
+        ilv_innkeeper: The healer is gone, and her jars are shut in a cellar. The people she helped have not got their memories back. Half my regulars just sit and smile. They tip well.
       elif elowen_joined
-        ilv_innkeeper: That Ashbough's girl has gone off with a lamplighter to see the healer. People say it with a sort of hope, and then look as if they had said something improper.
+        ilv_innkeeper: Ashbough's daughter has gone with a lamplighter to see the healer. People hope you can bring the others home. They do not like to say it out loud.
       else
-        ilv_innkeeper: That there is a gentleman at the end table, Bracken, who says he has not paid me. I have no memory of his owing. He insists. I have started taking his money to keep the peace.
+        ilv_innkeeper: Bracken, at the end table, says he has not paid me. I do not remember that he owes me anything. But he insists, so I take his money to keep him happy.
     "Nothing, thank you."
 
 [npc ilv_korrik]
@@ -784,40 +784,40 @@ name = Korrik Tallystone
 sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.4
 script:
-  ilv_korrik: Korrik Tallystone, Graven Guild, hinges and fittings. I came for payment on nine hundred bronze hinges. The Sylvar who ordered them shows me his arm, where the order was written, and there's nothing on it. He's not cheating me. He's *sorry*. He just doesn't know he bought them.
-  ilv_korrik: How do you dun a man for a debt that's gone off his own skin? I've got my tag for it. He ought to have his line. That's two records. Ink runs, they say at home. Well, so does skin, it turns out.
+  ilv_korrik: Korrik Tallystone, Graven Guild, hinges and fittings. I came to get paid for nine hundred bronze hinges. The buyer had the order written on his arm, and now there's nothing there. He's not cheating me. He's really *sorry*. He just doesn't know he bought them.
+  ilv_korrik: How do I make a man pay a debt he can't remember? I've got my half on a stone tag. His half was on his skin. At home we say ink runs and stone stays. It looks like skin runs too.
   if party brakka
-    brakka: Tallystone! You pebble-counter! Does my uncle know you're trading out of the mountain?
+    brakka: Tallystone! You pebble-counter! Does my uncle know you're trading outside the mountain?
     ilv_korrik: Brakka Ironvow. Does your uncle know you're *out* of the mountain?
-    brakka: HA! He does now! I told him by catapult! Listen. You hold the tag? Stamped and witnessed? Then the debt stands. Carve it on something of his. A door. He'll remember a door.
-    ilv_korrik: ... That's sound law. I hate that that's sound law.
+    brakka: HA! He does now! I told him by catapult! Listen. Is your tag stamped and witnessed? Then he still owes you. Carve it on his front door. He'll remember that!
+    ilv_korrik: ... That's good law. I hate it when you're right.
   elif plume_leaf
-    ilv_korrik: The Clerk paid me, out of the Hall's chest, on the strength of my tag alone. "We will take your word, since we cannot take our own." I've never been so insulted by being trusted.
+    ilv_korrik: The Clerk paid me out of the Hall's money. All he had to go on was my tag. He said, "We trust you more than our own memory." That's a decent man.
 
 [npc ilv_old_warden]
 name = Old Warden Gorse
 sprite = char.elder_m
 face = face.folk.elder_m.2
 script:
-  ilv_old_warden: I was at the Root once. Not down it; only wardens' captains and Reeves go down. I stood guard at the mouth while Aelin went to be read. She came up three days later with white in her hair and said the King had called her "sapling".
-  ilv_old_warden: They say he is dead. The oak is dead, right enough; it has not put out a leaf since before Asterane. But a thing that old does not stop only because it has died. Mind your manners down there.
+  ilv_old_warden: I was at the Root once. I did not go down. Only captains and Reeves may do that. I guarded the entrance while Aelin went in. She came up three days later with white in her hair, and said the King had called her "sapling".
+  ilv_old_warden: They say the Hollow King is dead. His oak is dead, that is true. It has had no leaves for two thousand years. But he is still down there, and he still talks. So be polite.
   if thw_king_done
-    ilv_old_warden: You have been down. I can tell; you have the look of someone who has been thoroughly looked at. And he could not read you! Ha. I should have liked to see that face. I should have liked to see a face on that face.
+    ilv_old_warden: You have been down there. I can tell. And he could not read you! Ha! I should have liked to see his face.
 
 [npc ilv_hazel]
 name = Hazel
 sprite = char.sylvar_f
 face = face.folk.sylvar_f.2
 script:
-  ilv_hazel: Bows, and what goes with them. Every stave is cut from a branch that agreed to it, and strung by reading the bow its own name. I still have the names. I keep them on tags now, like a Dvarrin. Do not tell the Dvarrin.
+  ilv_hazel: I sell bows, and what goes with them. I ask the tree before I cut a branch, and I give every bow a name. I write the names on tags now, so I do not forget them. The Dvarrin do that too. Do not tell them.
   if party elowen
-    ilv_hazel: Ashbough. That recurve of yours wants its limbs re-written; the script on it is going the way of your arm. Bring it when this is over. No charge. I made it, I shall mend it.
-    elowen: When this is over, Hazel, I shall hold you to that. It is a thing to come back for.
+    ilv_hazel: Ashbough, your bow needs new writing on its limbs. It is fading, like your arm. Bring it to me when this is over. I made it, so I will mend it for nothing.
+    elowen: Thank you, Hazel. When this is over, I will.
   choice
     "Let me see your bows."
       shop ilv_bows
     "Do you sell to humans?"
-      ilv_hazel: I sell to anyone with a straight back and a crooked enough reason. You will find a Sylvar bow shoots a little to the left for you. It is not a fault. It is an opinion.
+      ilv_hazel: I sell to anyone who will look after a bow. Ours may shoot a little to the left for you. You will get used to it.
     "Another time."
 
 [npc ilv_yarrow]
@@ -826,16 +826,16 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.4
 script:
   if jars_smashed
-    ilv_yarrow: I am selling a great deal of willow-bark and sleeping-draught. People are remembering, and remembering aches. It is an honest ache and I give an honest remedy: it will dull the edge. It will not take the blade away. I tell them so. That was the difference between me and her.
+    ilv_yarrow: I am selling a lot of willow-bark and sleeping-draught. People have their memories back, and it hurts. My remedies make it hurt a little less. They do not take it away, and I tell people so.
   elif q.mq02 >= 40
-    ilv_yarrow: The healer in the Glade has taken half my custom. I do not grudge that. I grudge that mine came back the next week with the same pain, and hers do not come back at all. A remedy that works too well is the one to be afraid of.
+    ilv_yarrow: Half my customers go to the healer in the Glade now. Mine used to come back a week later with the same pain. Hers never come back at all. That worries me.
   else
-    ilv_yarrow: Simples, salves, ink for the scribes. I have nothing for the Fading. I say so before anyone asks; it saves them the hoping.
+    ilv_yarrow: I have herbs, salves, and ink for the scribes. I have nothing for the Fading. I tell everyone that first, so that they do not get their hopes up.
   choice
     "Show me your remedies."
       shop ilv_simples
-    "What does a healer owe her patients?"
-      ilv_yarrow: To leave them whole. Sore, if need be; but whole. I have set bones for four hundred years and I never yet cured a broken arm by taking the arm.
+    "What should a healer do for people?"
+      ilv_yarrow: Make them well, and leave them whole. It may hurt. I have set bones for four hundred years, and I never cured a broken arm by cutting it off.
     "Nothing today."
 
 [npc ilv_guard_a]
@@ -844,13 +844,13 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.1
 script:
   if q.mq02 == 20
-    ilv_guard_a: The Reeve is at her remembering. Go in. Walk up the carpet and she will see you.
+    ilv_guard_a: The Reeve is receiving visitors. Go in and walk up the carpet, and she will see you.
   else
-    ilv_guard_a: The Bough-Hall. It is the hollow of the eldest oak. It was hollow when we came. Somebody was here before us, with better tools and worse luck.
+    ilv_guard_a: This is the Bough-Hall. It is inside the oldest oak. The tree was already hollow when we came here. Someone else lived here before us, long ago.
 
 [npc ilv_guard_b]
 name = Hall-Guard
 sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.1
 script:
-  ilv_guard_b: I am to challenge all who come. "Who climbs to the Reeve?" Then you say your name, and I say "Be read and enter." I confess I am not sure what to say to you. "Be looked at and enter", perhaps.
+  ilv_guard_b: I ask every visitor, "Who climbs to the Reeve?" You say your name, and I say, "Be read and enter." But nobody can read you. So, just enter, I suppose.

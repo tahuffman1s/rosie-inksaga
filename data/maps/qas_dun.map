@@ -19,7 +19,7 @@ K = npc qas_firekeeper
 T = npc qas_trader
 N = npc qas_exile
 B = npc qas_dunescholar
-1 = sign "A cairn of fused glass. Claw-cut on its face, in the Serrak hand: WALK. READ. TAKE NOTHING. THE WIND IS THE LIBRARIAN."
+1 = sign "A cairn of fused glass. Words are cut into it by a Serrak claw: WALK. READ. TAKE NOTHING."
 2 = chest well_water 2
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -117,7 +117,7 @@ level = 17
 A = mark on :
 D = warp qas_tomb_1 < on d if q.mq04 >= 90
 G = trigger qas_tomb_open on : if q.mq04 == 80
-S = sign "HERE THE FIRST CALLIGARCH SET DOWN HIS PEN. Let none of another blood trouble the door. Let none of his own trouble it lightly."
+S = sign "HERE THE FIRST CALLIGARCH LIES. Only his own family can open this door."
 K = npc qas_ssevrik_tomb
 R = rub qas_rub_stele
 grid:

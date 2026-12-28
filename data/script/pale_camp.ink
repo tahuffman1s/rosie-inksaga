@@ -6,34 +6,34 @@ sprite = char.villager_m
 face = face.folk.villager_m.4
 script:
   if q.mq09 < 90
-    lst_tibb: The Company's Fire. It's laid, not lit. Her Majesty says it's lit when the lamplighter comes back from the east with the job done, and not before.
-    lst_tibb: I said that's sentimental. She said yes. So there's a week's dry birch under that tarpaulin and I chase the pickets off it hourly.
+    lst_tibb: This is where we'll have our fire. It's laid, but not lit. Her Majesty says we light it when the lamplighter comes back from the east with the job done.
+    lst_tibb: There's a week's worth of dry birch under that tarpaulin. I have to keep chasing the pickets off it.
     choice
       "Change who walks with me."
         party
       "Patch us up."
-        lst_tibb: Sit. Hold this. Don't look at it.
+        lst_tibb: Sit down. Hold this bandage, and don't look at the cut.
         heal
         save
       "Carry on."
   elif q.mq09 < 100
     if !lst_fire_lit
       set lst_fire_lit
-      * Tibb pulls the tarpaulin off a week of dry birch and looks at you, and then at the taper in your hand that you do not remember taking from your coat.
-      lst_tibb: Go on, then. It's your trade.
-      * Kindle. A caret in the air: the first glyph you ever learned, the one Osric taught you with a stick in the dust of the green. The birch takes at once.
+      * Tibb pulls the tarpaulin off the dry birch. You already have a taper in your hand.
+      lst_tibb: Go on, then. You're the lamplighter.
+      * You cast Kindle. It was the first glyph you ever learned. Osric taught you to draw it with a stick, in the dust of the village green. The birch catches at once.
       fx light
-      * They come in out of the dark by ones and twos and sit where they have always sat, in an order nobody ever agreed. There is a ham. There is a pot from the Last Lamp. Nobody makes a speech.
-    lst_tibb: They're all here that's coming. Talk to them. You'll not get the chance to do it idle again, whichever way tomorrow goes.
+      * Your friends come in out of the dark, one by one, and sit in their usual places. There is a ham, and a pot of stew from the Last Lamp. Nobody makes a speech.
+    lst_tibb: Everyone's here. Talk to them. You may not get another quiet night like this.
     choice
       "Bank the fire. We march at first light."
         run lst_fire_end
       "Change who walks with me."
         party
       "Not yet."
-        lst_tibb: No. Take your time. It's the one thing I've got plenty of in stores.
+        lst_tibb: Take your time. There's plenty of wood.
   else
-    lst_tibb: Fire's banked. I'll keep it in till you're back. I've kept worse things going on less.
+    lst_tibb: The fire's banked. I'll keep it going until you're back.
     choice
       "Change who walks with me."
         party
@@ -44,17 +44,17 @@ script:
 
 [script lst_fire_end]
 script:
-  * You bank the fire the way you were taught: ash over the heart of it, so that it sleeps and does not die.
+  * You bank the fire the way Osric taught you. You cover the coals with ash, so it will still be alive in the morning.
   if knows_origin
-    * You lie a while with the warm page inside your coat. No name at the head of it. Tomorrow, one way or another, somebody is going to have to say what it was about.
-  * Nobody sleeps much. Everybody pretends to. It is the last courtesy the company has left to pay one another, and they pay it in full.
+    * You lie awake with the warm page inside your coat. There is no name at the top of it.
+  * Nobody sleeps much. Everybody pretends to, so the others won't worry.
   time 480
   heal
   fx dark
-  * First light. There is real snow falling: soft, ordinary, out of an ordinary grey sky. The thing that held the weather still is dead.
+  * First light. Snow is falling. It is ordinary snow, from an ordinary grey sky. The White Thing is dead, and the weather has started to move again.
   if party mari
-    mari: It is landing on me. Look. It does not go through. ... It is very cold and it is not at all sincere. I love it.
-  * South of the palisade the banners are moving. North of it, for the first time in nine years, you can see where the mountain is.
+    mari: It is landing on me. Look! It does not go through. ... It is very cold. I love it.
+  * To the south, the army is raising its banners. To the north you can see Mount Colophon, for the first time in nine years.
   quest mq09 100
   xp 6000
   set chapter 10
@@ -72,33 +72,33 @@ sprite = char.corwin
 face = face.corwin
 script:
   if lst_cf_corwin_done
-    lst_cf_corwin: Get some sleep. That's not advice, it's doctrine. The army that sleeps beats the army that makes speeches.
+    lst_cf_corwin: Get some sleep. That's an order, or it would be if I still gave them.
     end
-  * Corwin is mending a strap. He has been mending straps at every fire since Brindleford. You have never once seen one of them break.
-  lst_cf_corwin: Sit, lamplighter. Mind the oil.
-  lst_cf_corwin: I owe you an accounting. A commander gives one before an action. I'm not a commander, but I've nobody else to give it to, and you've the misfortune to be nearest.
-  lst_cf_corwin: Nine years ago I obeyed an order and a village died of it. You know that. What you don't know is the order was lawful, and clear, and I could have refused it and been hanged, and that I have spent nine years wishing I had been.
-  lst_cf_corwin: I thought that was penance. Sitting in the Hen, drinking the pay I didn't earn. It wasn't. It was the same sin again. I was still obeying. I'd just changed commanders, to the bottle.
+  * Corwin is mending a strap. He has mended straps at every fire since Brindleford. You have never seen one break.
+  lst_cf_corwin: Sit down, lamplighter. Mind the oil.
+  lst_cf_corwin: There's something I want to tell you before tomorrow. A commander should be honest with his people before a fight. I'm not a commander now, but I'd still like to do it.
+  lst_cf_corwin: Nine years ago I obeyed an order, and a village died. You know that much. But I could have refused. They'd have hanged me for it. For nine years I've wished I had let them.
+  lst_cf_corwin: So I sat in the Hen and drank. I told myself I was being punished. Really I was just hiding.
   if isolde_spared
-    lst_cf_corwin: And Isolde. I spoke at her funeral. She was standing in the church. I said she'd been the best of us, and she heard it, and nobody in the room could see her, and she went and did the worst thing a knight has ever done because she thought no one was left who'd know her name.
-    lst_cf_corwin: I knew it. I'd just stopped saying it. There's your lesson, if you want one from an old drunk: the people you love, say their names out loud. Often. To their faces. It's cheaper than what happens otherwise.
+    lst_cf_corwin: And then there's Isolde. I spoke at her funeral, and she was standing there in the church. Nobody could see her. I said she'd been the best of us. She heard that, and she still thought nobody was left who knew her name.
+    lst_cf_corwin: I did know it. I'd just stopped saying it. So if you love someone, tell them. Say their name. Don't wait, like I did.
   else
-    lst_cf_corwin: And Isolde went into the river at Highcalder with her name still struck. I've looked at that water in my head every night since. She wasn't on the bank the next day. I checked a mile of it. I'm telling you that, and I'm not telling you what I think it means, in case I'm wrong.
+    lst_cf_corwin: And Isolde went into the river at Highcalder with her name still erased. I think about it every night. I searched a mile of the bank next day and didn't find her. She may be alive. I don't dare hope for it.
   choice
     "You don't have to carry that alone."
-      lst_cf_corwin: I know. That's the damnable part. I've known since a lamplighter paid my slate, or broke two heads over it, I forget which. I've been letting you carry half ever since and saying nothing. That was rude.
-    "You've been a knight this whole time. You just weren't being paid."
-      lst_cf_corwin: Ha. Unpaid, unarmed and largely unsober. They'll put it on the roll of honour. "Hale, C.: present, in a manner of speaking."
-    "Then stop obeying. Decide."
-      lst_cf_corwin: That's what I've been getting to, if you'd let an old man take the long road.
-  lst_cf_corwin: A knight is a man who keeps a promise after it stops being convenient. I told you that once. I'd like to make one. It's the first in nine years, so mind how you hold it.
-  * He puts the strap down. He stands. He is fifty-six and it shows in the standing, and then it stops showing.
-  lst_cf_corwin: Whatever is at the top of that hill. Whatever it offers you, and it will offer, they always do. Whatever you choose. I'll be the shield on your left. Not because it's the order. There's no order. I looked.
+      lst_cf_corwin: I know. You've been helping me carry it since the day we met. I never said thank you. I should have.
+    "You've been a knight this whole time."
+      lst_cf_corwin: Ha. With no pay, and not often sober. But thank you, lamplighter.
+    "Then stop obeying orders. Decide for yourself."
+      lst_cf_corwin: That's what I'm trying to tell you. I'm getting there.
+  lst_cf_corwin: I told you once that a knight keeps his promises, even when it gets hard. I'd like to make a promise now. It's my first in nine years.
+  * He puts the strap down and stands up. He is fifty-six, and his knees hurt. He stands up straight anyway.
+  lst_cf_corwin: Whatever is up there, and whatever you choose to do about it, I'll be on your left with my shield. Nobody ordered me to. I want to.
   if knows_origin
-    lst_cf_corwin: And that page of yours. I'll say this once and not again. I don't care whose pen it was. I've seen who you are with a bridge to hold and nobody watching. That's the only birth-record a knight asks for.
+    lst_cf_corwin: And about that page of yours. I don't care who wrote it. I've seen you risk your life for people when nobody was watching. That's all I need to know about you.
   lst_cf_corwin: I'd follow you up that mountain, Wren.
-  * It is the first time he has ever said your name. He sits down again quite quickly, and picks up the strap.
-  lst_cf_corwin: Don't thank me. Thank the armour. ... No. Thank me. Once. I've decided I've earned one.
+  * He has never called you by your name before. He sits down again quickly and picks up the strap.
+  lst_cf_corwin: Don't thank me. Thank the armour. ... No. Thank me, just this once. I think I've earned it.
   set lst_cf_corwin_done
   add lst_cf_count 1
 
@@ -110,32 +110,32 @@ sprite = char.saffi
 face = face.saffi
 script:
   if lst_cf_saffi_done
-    lst_cf_saffi: I'm not nervous. I'm reviewing. They look the same from outside. Go away. No, stay. No. Go away kindly.
+    lst_cf_saffi: I'm not nervous. I'm revising. Go away. No, stay. No, go away, but thank you.
     end
-  * Saffi has four books open on her knees and is reading none of them. She is holding a pen over a blank sheet and has been for some time.
-  lst_cf_saffi: Three things. One: I am writing to my aunt. Two: I have been writing to my aunt for an hour and I have "Dear". Three: I am not sure about "Dear".
+  * Saffi has four books open on her knees, but she is not reading them. She is holding a pen over an empty sheet of paper.
+  lst_cf_saffi: Three things. One: I'm writing to my aunt. Two: I've been at it for an hour and all I have is "Dear". Three: I'm not sure about "Dear".
   if pal_ally_qasreth
-    lst_cf_saffi: She sent Idris with a letter for me. "To be given if we win." Which means it says something she can only bear to have said if she's sure I'll be alive to be angry about it. I know her. I'm the same. It's horrible.
+    lst_cf_saffi: She sent Idris with a letter for me. "To be given if we win." So it says something she's too shy to tell me now. I'd do exactly the same. It's horrible.
   elif library_burned
-    lst_cf_saffi: The Library burned and I wasn't fast enough and she won't send one pen north. I've been furious at her for a month. Tonight I worked out she's doing exactly what I'd do. She's saving the thing she can save. I hate understanding people. It ruins everything.
+    lst_cf_saffi: The Library burned because I wasn't fast enough, and now she won't send us one scribe. I was furious with her for a month. But she's protecting the people she has left. I'd do the same.
   else
-    lst_cf_saffi: I ran from a palace, you know. I had tutors who agreed with me. I had a seal that made things true. I climbed out of a window to carry buckets at the Athenaeum under a false name, because I wanted to find out if I was actually good or only obeyed.
-  lst_cf_saffi: Do you want to know what I found out? I'm quite good. Not the best. Hesper was better. Vael is better; I've seen his line-work and I could weep. I am, on the evidence, a gifted student with a temper.
-  lst_cf_saffi: That used to be the thing I was most afraid of. Being a person of whom it could be said: quite good.
+    lst_cf_saffi: I ran away from a palace, you know. My tutors always agreed with me. So I climbed out of a window and went to the Athenaeum under a false name. I wanted to know if I was really any good.
+  lst_cf_saffi: Do you want to know what I found out? I'm quite good. Not the best. Hesper was better than me. Vael is better than me. I'm a good student with a bad temper.
+  lst_cf_saffi: That used to be what I was most afraid of. Being only quite good.
   choice
-    "I've watched you set a tomb on fire with grammar. 'Quite good' will do."
-      lst_cf_saffi: It was a subordinate clause and it was beautiful. ... Thank you. I'm going to remember you said that and pretend I don't.
-    "You carried the books. All the way from Highcalder. Nobody asked twice."
-      lst_cf_saffi: Hesper said "to carry the books". It was a joke. She was getting me out of the city before it fell. I've only just worked that out. She was terrible and she was kind, in the same hour, and I don't know how to file her.
+    "You set a whole tomb on fire. 'Quite good' will do."
+      lst_cf_saffi: That was a very good spell, wasn't it? ... Thank you. I'm going to remember you said that.
+    "You carried the books all the way from Highcalder."
+      lst_cf_saffi: Hesper told me to carry them. I thought she was joking. She was getting me out of the city before it fell. She did a terrible thing to us, and on the same day she saved me. I don't know what to think of her.
     "Ordinary people are who we're doing this for."
-      lst_cf_saffi: Yes. That's it. That's the proof, I've just been bad at the working.
-  lst_cf_saffi: Here's what I think now. Vael looked at a world with one unbearable thing in it and said: the draft is flawed, burn the draft. That's a prodigy's answer. I know, I've given it. One wrong mark and you tear up the page, because you can't stand to see it.
-  lst_cf_saffi: An ordinary scholar does something much harder. She leaves the mistake in. She writes a note in the margin: "this is wrong, and here is why, and here is what it cost." And the next reader knows. That's all scholarship is. It's a long line of people declining to tear up the page.
-  lst_cf_saffi: (quiet) At home nobody ever told me no. You did. The first week. You said "Saffi, no, that's a load-bearing wall." I think that's when I decided to stay.
+      lst_cf_saffi: Yes. You're right. And I'm one of them. I think I can live with that.
+  lst_cf_saffi: Here's what I think now. Vael found one thing in the world he couldn't bear, so he wants to erase all of it. I understand him. When I make one mistake, I want to tear up the whole page too.
+  lst_cf_saffi: But a good scholar leaves the mistake in. She writes a note beside it that says what went wrong. Then the next person can learn from it.
+  lst_cf_saffi: (quiet) At home nobody ever told me no. You did, in the first week. You said "Saffi, no, that wall is holding the roof up." I think that's when I decided to stay.
   if knows_origin
-    lst_cf_saffi: And for the record: a person composed by the finest scrivener of the age, on a fragment of the First Pen, who then wrote themself the rest of the way with no True Name to crib from? That's not a failed draft. That's the only original work any of us has ever met. I checked my sources.
-  * She looks at the sheet. She writes one line under "Dear", quickly, before she can correct it, and blots it, and folds it.
-  lst_cf_saffi: There. "I'm coming home after, to help re-shelve. I'll want my own key." She can argue with that. She'll enjoy it.
+    lst_cf_saffi: And about your page. Vael started you, but he never finished. You did all the rest yourself. You are not a failed spell. You're the most original person I've ever met.
+  * She looks at the paper. She quickly writes one line under "Dear", dries the ink and folds it.
+  lst_cf_saffi: There. "I'm coming home after this, to help put the books back. I'll want my own key." She'll argue about the key. She'll enjoy that.
   set lst_cf_saffi_done
   add lst_cf_count 1
 
@@ -147,34 +147,34 @@ sprite = char.elowen
 face = face.elowen
 script:
   if lst_cf_elowen_done
-    lst_cf_elowen: You are still awake. So am I. Among my people that would be the beginning of a forty-year friendship. I am content that it is the middle of a short one.
+    lst_cf_elowen: You are still awake. So am I. I am glad of the company.
     end
-  * Elowen sits a little back from the fire, as she always does, with her bow unstrung across her knees. Her left sleeve is rolled to the shoulder. You have never seen it rolled.
-  lst_cf_elowen: Sit. No, on this side. I want the light on it.
-  lst_cf_elowen: Among the Sylvar this is not done. One's arm is one's whole life, written small. One shows it to a healer, to the one one marries, and to the dead. I have thought carefully about which of those you are, and I find you are none of them, and I am going to show you regardless.
-  * The script runs from her shoulder down: fine as vine-tendril, two centuries of it. Below the elbow it thins. At the wrist there is bare skin, and the bare skin has climbed.
+  * Elowen sits a little way back from the fire, with her bow across her knees. Her left sleeve is rolled up to the shoulder. You have never seen it like that.
+  lst_cf_elowen: Sit. No, on this side, please. I need the light on my arm.
+  lst_cf_elowen: A Sylvar's whole life is written on her arm. We show it only to a healer, to the one we marry, and to the dead. You are none of those. I want to show you anyway.
+  * The writing starts at her shoulder, very small and fine. It covers two hundred years. Below the elbow it gets faint. At the wrist there is only bare skin, and the bare part has grown.
   if jars_smashed
-    lst_cf_elowen: It has slowed. Since my mother woke and wept and knew me, it has slowed. Grief holds ink. I did not know that. We thought it was the grief that was killing us.
+    lst_cf_elowen: It is fading more slowly now. It slowed when my mother woke, and wept, and knew me. We thought grief was killing us. But grief helps us to remember.
   else
-    lst_cf_elowen: It has slowed, near you. Not stopped. My mother still smiles in the Glade and does not know my name, and I let her keep that, and I have not forgiven either of us. I am telling you so that you know I am not serene. I have only ever been quiet.
-  lst_cf_elowen: I am not afraid of dying. I said that to you once. I am afraid of never having been. Of the knife going up this arm to the heart, and the wardens saying: Ashbough? There was no Ashbough. That bow has always hung there.
-  lst_cf_elowen: You cannot be made to forget. So I am going to ask you for the only thing I have ever asked anyone. Read it. All of it. Now, while it is here. Then, whatever happens on the mountain, there will be one place in the world where I was.
+    lst_cf_elowen: It fades more slowly when I am near you, but it has not stopped. My mother is still in the Glade, smiling. She does not know my name. I let that happen, and I have not forgiven myself. I seem calm, but I am not.
+  lst_cf_elowen: I am not afraid of dying. I am afraid that everyone will forget I was ever here. The wardens would see my bow on the wall and not know whose it was.
+  lst_cf_elowen: But you cannot be made to forget. So I want to ask you for something. Please read my arm. Read all of it, now, while it is still there. Then someone will always remember me.
   choice
     "I'd be honoured. Hold still."
-      lst_cf_elowen: I have been holding still for two hundred years. It is moving that I find difficult.
+      lst_cf_elowen: Thank you. I am good at holding still.
     "All two hundred and ten years? Tonight?"
-      lst_cf_elowen: I was, by our measure, an uneventful child. The first ninety years are largely moss.
+      lst_cf_elowen: I was a quiet child. The first ninety years are mostly about moss.
     "Show me."
-      lst_cf_elowen: Yes. Like that. I knew you would not make it ceremonious.
-  * You read. It takes a long time. A birth under the fourth heart-oak. A sister. A first arrow, and what it hit, and that she was sorry. Ninety years of moss. A warden's oath.
-  * Near the elbow the hand changes: tighter, quicker. A human hamlet called Mosswater. An arrow in the path in front of a lamplighter. The lines after that are crowded, as if a great deal had happened in very little skin.
-  * You read to the wrist. You read the last line that is there. Then you say what the bare skin would have said, because you were present for it, and you remember.
-  lst_cf_elowen: ... Yes. That is correct. That is what happened.
-  lst_cf_elowen: Your people burn so quickly. I said I envied the warmth. I was being polite. I did not envy it. I thought it a waste.
-  lst_cf_elowen: I have had more written on this arm in one year with you than in the hundred before. I was wrong. It is not a waste. It is simply that you have to read faster.
+      lst_cf_elowen: Thank you. I hoped you would say yes.
+  * You read. It takes a long time. She was born under the fourth heart-oak. She had a sister. She shot her first arrow, and was sorry for what it hit. She studied moss for ninety years. She became a warden.
+  * Near the elbow the writing gets smaller and closer together. There is a human village called Mosswater. There is an arrow in the path in front of a lamplighter. So much has happened since then.
+  * You read down to the last line at her wrist. Then you tell her the part that has faded. You were there for it, and you remember.
+  lst_cf_elowen: ... Yes. That is right. That is what happened.
+  lst_cf_elowen: I told you once that I envied your people, because your lives are short and warm. I was only being polite. I thought it was sad.
+  lst_cf_elowen: But more has happened to me in one year with you than in the hundred years before. I was wrong. It is not sad at all.
   if knows_origin
-    lst_cf_elowen: You have no script. Nothing on either arm; I looked, long ago, and thought it sad. I no longer think so. Mine was written for me by a life I mostly waited through. You have had to do every line yourself. I should like to learn how, if there is time after.
-  lst_cf_elowen: Go and speak to the others. I am going to sit here and be read. It is a new sensation. I find it resembles being warm.
+    lst_cf_elowen: You have no writing on your arms. I noticed that long ago, and I felt sorry for you. I do not feel sorry now. You decide for yourself who you are. I would like to learn how to do that.
+  lst_cf_elowen: Go and speak to the others. I will sit here a while. I feel warm.
   set lst_cf_elowen_done
   add lst_cf_count 1
 
@@ -186,31 +186,31 @@ sprite = char.brakka
 face = face.brakka
 script:
   if lst_cf_brakka_done
-    lst_cf_brakka: I'm not crying, it's a spark. Sparks get in. I'm a SMITH. Go to bed!
+    lst_cf_brakka: I'm not crying, it's a spark. I'm a SMITH. We get sparks. Go to bed!
     end
-  * Brakka has Counter-argument across her knees, head up, and a graver in her fist, and she is cutting something into the cheek of the maul with her tongue between her teeth.
-  lst_cf_brakka: DON'T jog me. This is a quarter-inch chisel and that's a three-hundred-year-old hammer and if I slip, my grandmother rises from the slag and it's your fault.
+  * Brakka has her maul, Counter-argument, across her knees. She is cutting something into the side of its head with a small chisel.
+  lst_cf_brakka: DON'T bump me! This hammer is three hundred years old. If I slip, my grandmother will come back from the dead and shout at us both.
   if pal_ally_dvarrin
-    lst_cf_brakka: Uncle Dorrin came. Did you see? He hauled a ton of dissent up a glacier to stand next to me. That's the most loving thing a Flintlaw has ever done. He'll deny it under oath. I've a mind to put him under oath.
+    lst_cf_brakka: Uncle Dorrin came. Did you see? He marched the Hammers up a glacier to stand next to me. He'll never admit why. But I know why.
   else
-    lst_cf_brakka: Gravenhold's shut. "We are still here," on a slab. I laughed at him for that once. Carve it on the inside of the door, I said, and who reads it? ... I've thought about that slab every night since. Someone touched it going out of the hall today. I saw. So that's who reads it.
-  lst_cf_brakka: Here's a thing. I've believed all my life that everything can be fixed with the right tool and enough shouting. Walls, laws, uncles. I sued a MOUNTAIN, lamplighter. I had standing!
-  lst_cf_brakka: And then we went under the page, and I saw a whole country of people who'd been unmade, sitting about being polite. And I thought: there's no tool for that. There's no clause. You can't file against an eraser. First time in a hundred and four years I'd nothing to hit.
+    lst_cf_brakka: Gravenhold's gates are shut. All they sent was a slab that says "We are still here." I laughed at my uncle for that once. I said, who's going to read it? ... But today I saw someone in the hall stop and touch it. So people do read it.
+  lst_cf_brakka: All my life I thought I could fix anything with the right tool and enough shouting. Walls, laws, uncles. I took a MOUNTAIN to court once, lamplighter!
+  lst_cf_brakka: Then we went to the Verso and met all those people who'd been erased. They were so polite. And I had no tool that could help them. That's never happened to me before, not in a hundred and four years.
   choice
     "You hit plenty. I was there."
-      lst_cf_brakka: HA! I did, didn't I? That warden with the keys. THAT was a rebuttal. But it's not the same. That was knocking things down. I mean fixing.
+      lst_cf_brakka: HA! I did, didn't I? That warden with the keys! But that was only knocking things down. I mean fixing them.
     "So you've given up shouting?"
-      lst_cf_brakka: I've what? Wash your mouth. I've changed what I shout about, that's all.
+      lst_cf_brakka: Me? NEVER. I just shout about different things now.
     "What changed your mind?"
-      lst_cf_brakka: You did, you daft lamp. Let me finish, I'm getting there. I had this all worked out.
-  lst_cf_brakka: Ink runs, stone stays. That's the creed. But it's only half. The other half nobody says, because it's embarrassing: stone only stays if somebody keeps coming back to read it. A wall of law nobody reads is a wall.
-  lst_cf_brakka: So it's not the carving. It's the coming back. That's the tool. It was never the hammer. It's the sort of person who'll walk a long way to stand in front of what you wrote and say "aye, that happened".
-  * She blows the dust out of the cut and turns the maul so the firelight lies across it. Dvarrin runes, deep and square. You cannot read Dvarrin runes. You can read these.
-  lst_cf_brakka: That's you. Don't ask how I spelled it; there's no True Name to copy from, so I had to do it by ear, from what you're like. Took me four tries. First three came out "trouble".
+      lst_cf_brakka: You did, you daft lamp. Let me finish. I practised this.
+  lst_cf_brakka: Ink runs, stone stays. That's what we Dvarrin say. But carving a name in stone isn't enough. Somebody has to come back and read it.
+  lst_cf_brakka: And that's what you do. You go back for people. You remember them, and you say their names. That helps them more than any hammer.
+  * She blows the dust away and turns the maul to the firelight. There are Dvarrin runes on it, cut deep. You can't read Dvarrin, but you know what these say.
+  lst_cf_brakka: That's your name. There's no True Name for me to copy, so I had to guess the spelling. It took four tries. The first three came out as "trouble".
   if knows_origin
-    lst_cf_brakka: Nobody wrote you a name in the Margin. Fine. The Margin's ink. This is a hammer that's outlasted nine owners and a wyrm. You're CARVED now. Let that grey clerk try to strike a thing off my maul. I'd like to watch him try. I'd sell tickets.
-  lst_cf_brakka: I swore on my beard-tags I'd see this through. Do you know what my grandmother would do to me? ... She'd have come too. That's what she'd do. She'd have been insufferable about it.
-  lst_cf_brakka: Now go AWAY, I've got a spark in my eye.
+    lst_cf_brakka: The gods never wrote your name in the Margin. Fine. The Margin's only ink. This hammer has outlasted nine owners and a wyrm, and now you're CARVED on it. Let Vael try to erase that!
+  lst_cf_brakka: I swore on my beard-tags that I'd see this through. My grandmother would have come too. She'd have loved you.
+  lst_cf_brakka: Now go AWAY. I've got a spark in my eye.
   set lst_cf_brakka_done
   add lst_cf_count 1
 
@@ -222,36 +222,36 @@ sprite = char.nib
 face = face.nib
 script:
   if lst_cf_nib_done
-    lst_cf_nib: Twenty-nine: "a house, a house, a lily-house, and somebody in it singing." See? {wren} has it. Nib can retire. Nib will not retire. But Nib COULD.
+    lst_cf_nib: Verse twenty-nine: "a house, a house, a lily-house, and somebody in it singing." See? {wren} knows it. Now Nib is not the only one.
     end
-  * Nib is sitting closer to the fire than a Murkin should, turning his hands in front of it. He has a little heap of things beside him: a button, a bent spoon, someone's garter-buckle. He is not looking at them.
-  lst_cf_nib: Nib has redistributed sparkles from every person in this camp tonight. Nib was not even trying. Nib's fingers are nervous. Tell the Dvarrin the buckle was found. On the ground. By a different frog.
+  * Nib is sitting very close to the fire, warming his hands. Beside him are a button, a bent spoon and somebody's buckle. He is not even looking at them.
+  lst_cf_nib: Nib has taken something from every person in this camp tonight. Nib was not even trying. Nib is nervous. Tell the Dvarrin that her buckle was found on the ground. By a different frog.
   if dele_dead
-    lst_cf_nib: The motley man is dead. Nib watched. Nib thought it would feel like winning at dice. It felt like when a noise stops that you had stopped hearing. Then it was very quiet, and Nib's village was still not there.
-  lst_cf_nib: Big folk think Nib jokes because Nib is not sad. Big folk walk like they are angry at the ground, and think like it too.
-  lst_cf_nib: Forty lily-houses and a bell. Nobody else in the whole written world has them. Only Nib. If Nib trips tomorrow, on a mountain, which is a stupid place for a frog, they go out. Pff. All forty. And the bell.
-  lst_cf_nib: That is a lot of houses for one small thief to be carrying up a hill.
+    lst_cf_nib: Mister Dele is dead. Nib watched. Nib thought it would feel good, like winning at dice. But Nib's village was still gone.
+  lst_cf_nib: Big folk think Nib is never sad, because Nib makes jokes.
+  lst_cf_nib: Forty lily-houses and a bell. Nobody else in the world remembers them. Only Nib. And tomorrow Nib must climb a mountain. If Nib falls, the houses are gone too. All forty. And the bell.
+  lst_cf_nib: That is a lot for one small thief to carry.
   choice
     "Then teach me the song. All of it."
       lst_cf_nib: ...
-      lst_cf_nib: {wren} cannot forget. Nib had not thought of that. Nib has been carrying forty houses next to a person who is a strongbox with legs, and did not think of it. Nib is supposed to be CLEVER.
+      lst_cf_nib: {wren} cannot be made to forget! Nib never thought of that. A whole year together, and Nib never thought of it. And Nib is supposed to be CLEVER.
     "You could put them down for one night."
-      lst_cf_nib: Put down where? Nib has looked. There is no shelf. Unless. Hm. Unless a shelf has been walking about with Nib for a year, lighting lamps.
+      lst_cf_nib: Put them down where? Nobody else can keep them. Unless... hm. {wren} cannot be made to forget. {wren} could keep them!
     "You won't trip."
-      lst_cf_nib: Nib is the Greatest Jumper of the Lower Lilies. Nib has never tripped. But Nib has been pushed. Listen. Nib has an idea and it is not a stealing one.
-  lst_cf_nib: It is a very silly song. That is on purpose. Sad songs, people stop singing. Silly ones get into a head and will not leave. It has forty verses and they are nearly the same verse, so if you lose one, the others tell you what it was.
-  * He teaches it to you. It takes an hour. It IS very silly. Each verse is a house: who lived in it, and one thing about them, and a rhyme that is in every case terrible.
-  * Verse nineteen is the bell. Verse thirty-one is a house with a door painted the wrong green, where a small frog lived with a large frog who sang.
-  * He does not slow down for thirty-one. He goes straight through it, very fast, and on to thirty-two, and his voice is perfectly steady, and his hands are not.
-  lst_cf_nib: There. Now there are two. Now if Nib trips, it is only Nib that goes out, and that is no great loss to the world of sparkles.
+      lst_cf_nib: Nib is the Greatest Jumper of the Lower Lilies. Nib does not trip. But somebody might push Nib. Listen. Nib has an idea, and it is not about stealing.
+  lst_cf_nib: Nib will teach you the song. It is a very silly song. That is on purpose. Silly songs are easy to remember. It has forty verses, and they are all nearly the same.
+  * He teaches it to you. It takes an hour. It IS very silly. Each verse is about one house and who lived there. The rhymes are terrible.
+  * Verse nineteen is about the bell. Verse thirty-one is about a house with a door painted the wrong green. A small frog lived there with a large frog who sang.
+  * He sings verse thirty-one very fast and goes straight on to thirty-two. His voice is steady. His hands are shaking.
+  lst_cf_nib: There. Now two people know it. If Nib falls tomorrow, the houses will be safe. It will only be Nib that is lost.
   choice
-    "It'd be a great loss to me."
-      lst_cf_nib: ... {wren} should not say such things to a professional. Nib will have to give back the knife. Nib took the knife again. It still looks at Nib. Here.
+    "I don't want to lose you either."
+      lst_cf_nib: ... Now Nib feels bad. Nib took your knife again. Here. Have it back.
     "Verse thirty-one. She sang?"
-      lst_cf_nib: Nib is almost sure. Nib has said so once already, to people, in the proper way, and it cost a great deal, and Nib will not say it twice. But yes. She sang. It is in the song now. It is in two heads. It is SAFE.
+      lst_cf_nib: Nib is almost sure. Nib does not like to talk about it. But yes. She sang. It is in the song, and now you know the song too. So she is SAFE.
   if knows_origin
-    lst_cf_nib: They say {wren} was left in a cupboard, with the lamp-oil. Nib thinks that is the best place anyone was ever left. Warm. Smells nice. Nobody looks in it. If Nib had been left anywhere, Nib would have wanted it to be a cupboard.
-  lst_cf_nib: Go and talk to the tall sad ones. Nib is going to sit and listen to somebody else knowing the words. It is a new noise. Nib likes it.
+    lst_cf_nib: They say {wren} was left in a cupboard with the lamp-oil. Nib thinks that is a very good place to be left. It is warm. It smells nice. Nib would have liked a cupboard.
+  lst_cf_nib: Go and talk to the others. Nib will sit here and be happy that somebody else knows the words.
   set lst_cf_nib_done
   add lst_cf_count 1
 
@@ -263,33 +263,33 @@ sprite = char.mari
 face = face.mari
 script:
   if lst_cf_mari_done
-    lst_cf_mari: I am quite well. I am only a little see-through. It is restful; one feels so much less obliged to have an expression.
+    lst_cf_mari: I am quite well. I am only a little easier to see through.
     end
-  * Mari is holding a piece of bread in both hands. She is not eating it. The firelight goes through her fingers and lights the crust from behind, like a lamp through vellum.
-  lst_cf_mari: They have given me bread. It has a hard part outside and a soft part inside, and I am told this is on purpose. We wrote about bread. Eleven treatises. None of them mentioned that it is warm.
-  * She is fainter than she was at the gate. Not much. You have been checking every hour, and she has noticed you checking, and neither of you has said so.
-  lst_cf_mari: I should like to tell you something, and I should like you not to be kind about it at once. Wait a little. Be kind afterwards.
-  lst_cf_mari: I was fourteen. The knife was coming down over Asterane from the edges inward. One could watch it from the scriptorium tower, like weather. And my mother the Empress put the Crown in my hands and said: the Plumes are in the vault. You know the line to write. Write us safe.
-  lst_cf_mari: I could have. I had the hand for it. One line: "Asterane endures." And the knife would have slid off us for ever. No age, no grief, no death. We would be there still. Perfect. Like flies in resin.
-  lst_cf_mari: I hid it instead. I ran down to the Deep Margin and I hid the last hope of my people where no one who could be read would ever find it, and I went back up and held my mother's hand while we were erased.
-  lst_cf_mari: I told the others it was to keep it from the gods. That is what you were told. It is not altogether true. I hid it from US. Because I had looked at the line I was to write, and I had thought: this is the same knife. It only cuts in the other direction.
-  lst_cf_mari: Two thousand years on the back of the page. Every one of them, somebody has wept, and I have thought: you did that. You could have written them safe and you were fourteen and you had a scruple.
+  * Mari is holding a piece of bread in both hands. She is not eating it. You can see the firelight through her fingers.
+  lst_cf_mari: They have given me bread. It is hard outside and soft inside, and I am told this is on purpose. In Asterane we wrote eleven books about bread. None of them said that it is warm.
+  * She is fainter than she was at the gate. You have been checking every hour. She has noticed, but neither of you has said anything.
+  lst_cf_mari: I should like to tell you something. Please do not be kind to me until I have finished.
+  lst_cf_mari: I was fourteen. The gods were erasing Asterane, from the edges inward. I could see it from my tower. My mother, the Empress, put the Crown in my hands. She said: the Plumes are in the vault. Write us safe.
+  lst_cf_mari: I could have done it. I only had to write one line: "Asterane endures." Then nothing could ever have harmed us. We would never have grown old, or been sad, or died. We would never have changed at all.
+  lst_cf_mari: But I hid the Crown instead. I ran down to the Deep Margin and hid it where nobody would find it. Then I went back up and held my mother's hand while we were erased.
+  lst_cf_mari: I told everyone I hid it from the gods. That is not quite true. I hid it from US. If I had written that line, we would have stopped living. It would have been the same as being erased.
+  lst_cf_mari: I have been on the other side for two thousand years. People weep there every day. And every day I think: I could have saved them, and I did not.
   choice
-    "You were right. I've seen what the Crown does to a man who's sure."
-      lst_cf_mari: I asked you to wait a little before you were kind.
-      lst_cf_mari: ... That was a little. Thank you. I shall take it.
-    "A scruple at fourteen. With the world ending. I'd have just dropped it."
-      lst_cf_mari: Ha! No. You would have lit it, I think, to see by. It is your whole approach to things.
+    "You were right. I've seen what the Crown did to Vael."
+      lst_cf_mari: I asked you to wait before you were kind.
+      lst_cf_mari: ... But thank you. I needed to hear it.
+    "You were fourteen, and the world was ending. I'd have just dropped it."
+      lst_cf_mari: Ha! No, you would not. You would have used it as a lamp, I think.
     "Would you do it again?"
-      lst_cf_mari: That is the right question, and I have had two thousand years to prepare, and the answer is: yes. And I should cry the whole time. Both. Few can say both.
-  lst_cf_mari: Do not pity us. We were very foolish and very happy. But I will tell you what we never were. We were never surprised. We had edited that out. I did not know what I was missing until a dog ran at me in the street and I did not know what it would do.
-  lst_cf_mari: I have waited two thousand years for someone I could not read. I thought I was waiting for a hero. I was not. I was waiting to not know how a story ends. You have given me a whole year of not knowing. It is the finest thing I have ever owned.
-  * She holds her hand up to the fire again and looks at the light coming through it, with interest, as she looks at everything.
-  lst_cf_mari: I am fading. You know. The Recto was not written for me, and it is correcting the error, gently. I do not mind it as I thought I would. But I should have liked to see rain. We wrote about rain. I am told it is like snow that has made up its mind.
+      lst_cf_mari: Yes. I have thought about it for two thousand years, and the answer is yes. And I would cry the whole time.
+  lst_cf_mari: Do not pity us. We were foolish and we were happy. But nothing ever surprised us. We had made sure of that. Then this year a dog ran at me in the street, and I did not know what it would do. It was wonderful!
+  lst_cf_mari: I waited two thousand years for someone I could not read. That was you. For a whole year I have not known what will happen next. It is the best year I have ever had.
+  * She holds her hand up to the fire and looks at the light coming through it.
+  lst_cf_mari: I am fading. You know that. I do not belong on this side of the page. I do not mind as much as I thought I would. But I should have liked to see rain. We wrote about rain.
   if knows_origin
-    lst_cf_mari: And you. Made with a scrap of the Pen, by a grieving man, and no name would take. Do you know what we would have called you in Asterane? Not a failure. We had a word for a line that was written without a draft, straight on to the page, and stood. We called it a *fair hand*. It was the highest praise we had.
-  lst_cf_mari: Tomorrow the Crown will fit you. It will fit no one else. When it does, you will have the line in front of you that I had. I am not going to tell you what to write. I only wanted you to know that somebody else stood there once, and was frightened, and chose, and is not sorry.
-  * She eats the bread. All of it. She is very serious about the crust.
+    lst_cf_mari: Vael thinks you were a failure, because no name would take. In Asterane we would not have said so. When a scribe wrote a line with no draft, and it was good, we called it a *fair hand*. It was our highest praise. That is what you are.
+  lst_cf_mari: Tomorrow the Crown will fit you, and only you. Then you must choose, as I did. I will not tell you what to write. I only want you to know that I was frightened too. I chose, and I am not sorry.
+  * She eats the bread, all of it, even the hard part.
   set lst_cf_mari_done
   add lst_cf_count 1
 
@@ -301,38 +301,38 @@ sprite = char.isolde
 face = face.isolde
 script:
   if lst_cf_isolde_done
-    lst_cf_isolde: Kerr. Isolde. Say it tomorrow, if I fall. Not before. I'm not finished with it.
+    lst_cf_isolde: Kerr. Isolde. If I fall tomorrow, say it. Not before.
     end
-  * Dame Isolde stands at the edge of the light, where a sentry would. She has not sat at a fire in nine years. She does not seem to know where one puts one's hands.
+  * Dame Isolde stands at the edge of the light, like a guard. She has not sat at a fire with anyone for nine years.
   lst_cf_isolde: I won't sit.
   * She sits.
-  lst_cf_isolde: You spared me on the bridge. Hale asked. You could have refused him. I've wondered why you didn't.
+  lst_cf_isolde: You spared me on the bridge. Hale asked you to. You could have said no. Why didn't you?
   choice
     "He said your name like it was still yours."
-      lst_cf_isolde: He did. Old fool. Nine years. He never once said "the Strikethrough". Not even with my sword at him.
-    "I was tired. You looked tired. It seemed enough fighting."
-      lst_cf_isolde: Honest. Good. I've had nine years of people with reasons.
-    "Because I'd remember you either way. I'd rather remember you alive."
-      lst_cf_isolde: Yes. You would. I had not reckoned on you. Nobody did.
-  lst_cf_isolde: I struck my name so that no one could use it against the people I loved. It worked. They do not know me. My mother died thinking she was childless. I stood at the back.
-  lst_cf_isolde: Vael showed me how. He was gentle. He said: it is only a line through a word. He was right. That is all it is. One line.
-  lst_cf_isolde: Then my sword could cut names. I told myself I was sparing people. A man with no name can't be grieved. A village with no name can't be mourned. Clean. No one left behind to hurt.
-  lst_cf_isolde: I believed that until Greywatch. I saw Hale on the stair. And I knew his name, and he knew mine, and it hurt. Like a limb waking. And I thought: this. I cut this out of nine hundred people. I told them it was mercy.
+      lst_cf_isolde: He did. Old fool. Nine years, and he never once called me "the Strikethrough". Not even when I had my sword at him.
+    "I was tired. You looked tired too."
+      lst_cf_isolde: Honest. Good. I like that.
+    "I'd remember you either way. I'd rather remember you alive."
+      lst_cf_isolde: Yes. You would remember. I didn't know there was anyone like you.
+  lst_cf_isolde: I erased my own name, so nobody could use it to hurt the people I loved. It worked. They don't know me. My mother died thinking she never had a child. I stood at the back.
+  lst_cf_isolde: Vael showed me how. He was gentle about it. He said it was only a line through a word.
+  lst_cf_isolde: After that, my sword could cut names. I told myself I was being kind. If nobody remembers a man, nobody has to grieve for him.
+  lst_cf_isolde: I believed that until Greywatch. Then I saw Hale on the stair. I knew his name and he knew mine, and it hurt. I had taken that away from nine hundred people. I had told them it was mercy.
   if party corwin or corwin_joined
-    lst_cf_isolde: He hasn't forgiven me. I asked him not to. He said he'd see about it after the mountain. That's the kindest thing anyone has said to me in my second life.
-  lst_cf_isolde: I can't put the names back. The sword only goes one way. I've tried. I've stood over a blank in the snow and tried to cut it backwards.
-  lst_cf_isolde: But I know them. All nine hundred. I struck them; they went through my hand. The monks have a list in ash. I have one in here. Tonight I gave it to the Sister. She wrote for four hours. She didn't look up.
-  lst_cf_isolde: That's what I am now. Not a knight. An index.
+    lst_cf_isolde: He hasn't forgiven me. I told him not to. He said he'd think about it after the mountain. Nobody has been that kind to me in nine years.
+  lst_cf_isolde: I can't put the names back. The sword only cuts. I've tried.
+  lst_cf_isolde: But I remember them. All nine hundred. Tonight I told them to the Sister, and she wrote them down. It took four hours.
+  lst_cf_isolde: That's all I'm good for now. I'm not a knight. I'm a list.
   choice
-    "An index is how you find things again."
+    "A list is how you find people again."
       lst_cf_isolde: ... Yes. I suppose it is.
-    "You're a knight. Corwin says it's about promises, after they stop being convenient."
-      lst_cf_isolde: He would. He stole that from our old drill-serjeant. It was truer when the serjeant said it. Don't tell him.
+    "You're a knight. Corwin says a knight keeps promises, even when it's hard."
+      lst_cf_isolde: He got that from our old drill-serjeant. Don't tell him I told you.
     "Then tomorrow you get the first one back. Yours."
-      lst_cf_isolde: Mine's still struck. Look at the crest. I haven't the right to mend it.
+      lst_cf_isolde: Mine's still erased. Look at my crest. I have no right to mend it.
   if knows_origin
-    lst_cf_isolde: You have no name to strike. I envied you that on the bridge. I thought: there is someone nobody can use. I was wrong. Everyone has used you. You let them. You came out more yourself. I don't understand it. I'd like to.
-  lst_cf_isolde: One request. You can't forget. So. Kerr. Isolde Kerr. Knight-Captain, Caldermark, second of that name. If I fall tomorrow, there'll be one place it's written without a line through it.
-  * She stands. She salutes: the old salute, fist to the struck-through crest. Then, after a moment, she sits down again of her own accord, a little nearer the fire.
+    lst_cf_isolde: You have no True Name. On the bridge I envied you for it. I thought nobody could ever hurt you. I was wrong. You've been hurt many times, and you still help people. I'd like to learn that.
+  lst_cf_isolde: One request. You can't forget. So remember this. Isolde Kerr. Knight-Captain of Caldermark. If I fall tomorrow, somebody will still know my name.
+  * She stands and salutes you, with her fist on the crossed-out crest. Then she sits down again, a little nearer the fire.
   set lst_cf_isolde_done
   add lst_cf_count 1

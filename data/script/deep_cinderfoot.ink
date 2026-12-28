@@ -20,31 +20,31 @@ name = Miner's Lamp Oil
 kind = use
 use = mp 20
 price = 30
-desc = Burns clean and smells of fish. Scriveners swear a sip steadies the hand; miners swear at scriveners.
+desc = Lamp oil that burns clean and smells of fish. Mages drink a sip to get their strength back.
 
 [item cdf_saints_toe]
 name = Toe of Saint Aumra (Attributed)
 kind = loot
 price = 90
-desc = The ninth such toe known to scholarship. Vesper Quill sells it with a straight face and a no-returns policy.
+desc = Vesper Quill says it is the saint's real toe. There are at least eight others for sale. No returns.
 
 [item cdf_letter]
 name = Nell's Letter
 kind = key
 price = 0
-desc = Four pages, in ink, crossed and re-crossed. Addressed to Brand, prentice, the Thousand Anvils. There is a postscript.
+desc = Four pages, closely written in ink. It is addressed to Brand, apprentice, at the Thousand Anvils. There is a postscript.
 
 [item cdf_slab]
 name = Brand's Reply
 kind = key
 price = 0
-desc = Eleven pounds of slate, carved on both faces. It has been polished. Somebody stayed up.
+desc = Eleven pounds of slate, carved on both sides and polished with care.
 
 [item dph_timebook]
 name = The Foreman's Time-Book
 kind = key
 price = 0
-desc = Thin iron leaves on a ring, punched by a golem. Eleven years of shifts, every man docked a quarter hour a day. The last pages log a crew of nine nobody in Cinderfoot can name.
+desc = Thin iron pages on a ring, punched by a golem. They show eleven years of shifts, with every man losing a quarter hour's pay a day. The last pages list a crew of nine that nobody in Cinderfoot can name.
 
 # ---------------------------------------------------------------- the streets
 
@@ -54,14 +54,14 @@ sprite = char.villager_f
 face = face.folk.villager_f.4
 script:
   if !brakka_joined
-    cdf_wellwife: Every hour, on the hour, a paving stone goes over my washing. I've stopped ducking. My sister in Brindleford has a cuckoo clock; I've got a Dvarrin.
-    cdf_wellwife: Mind, I'd rather her than the quiet. When the Gate shut, the hammering under the hill stopped coming through the ground. Forty years I've slept to that. You don't know a noise is company till it's gone.
+    cdf_wellwife: Every hour, a paving stone flies over my washing. I've stopped ducking. My sister in Brindleford has a cuckoo clock. I've got a Dvarrin.
+    cdf_wellwife: I don't mind her so much. It's been too quiet. When they shut the Gate, we stopped hearing the hammers under the hill. I'd slept to that sound for forty years.
   elif !plume_stone
-    cdf_wellwife: She's gone off with you lot, then? I hung sheets out Tuesday, first time in a month. Felt wrong. Kept looking up.
+    cdf_wellwife: She's gone off with you lot, then? I hung sheets out on Tuesday, the first time in a month. I kept looking up.
   elif moot_swayed
-    cdf_wellwife: The hammering's back. Did you feel it, coming down? Through your boots. I slept like a stone last night. Like a happy stone.
+    cdf_wellwife: The hammering's back. You can feel it through your boots. I slept so well last night.
   else
-    cdf_wellwife: The wicket's open, they say, but the Gate's not, and nobody up there's speaking to anybody. Still. A wicket's a start. You can get a cheese through a wicket.
+    cdf_wellwife: They say the wicket's open but the Gate isn't, and nobody up there's talking to anybody. Still, it's a start.
 
 [npc cdf_child]
 name = Pim
@@ -70,16 +70,16 @@ face = face.folk.child_m.0
 move = wander
 script:
   if !brakka_joined
-    cdf_child: I'm playing Moot. You be the High Graver. You have to say "DENIED" and then I throw this.
+    cdf_child: I'm playing Moot. You be the High Graver. You have to say "DENIED", and then I throw this at you.
     choice
       "Denied."
-        cdf_child: SERVED! ...That was a pine cone. The real ones are too heavy. I've asked.
+        cdf_child: SERVED! ...That was a pine cone. The real ones are too heavy. I asked.
       "Granted."
-        cdf_child: You can't say GRANTED. He never says granted. You're not doing it properly. I'll get Tilly, she does the beard.
+        cdf_child: You can't say GRANTED. He never says granted. You're not doing it properly. I'll get Tilly. She does the beard.
   elif !plume_stone
-    cdf_child: Did she get in? Did she hit anybody with the hammer? What's the hammer called? I've forgot. It's called Something.
+    cdf_child: Did she get in? Did she hit anybody with the hammer? It's got a name, but I forgot it.
   else
-    cdf_child: When I'm big I'm going to be counsel. You get to shout AND you get a hammer. Ma says I've the shouting already.
+    cdf_child: When I'm big I'm going to argue in the Moot like Brakka. You get to shout AND you get a hammer. Ma says I can do the shouting already.
 
 [npc cdf_drunk]
 name = Wat Sorley
@@ -87,10 +87,10 @@ sprite = char.villager_m
 face = face.folk.villager_m.0
 script:
   if q.cdf_canary >= 100 and cdf_strike
-    cdf_drunk: I'm sober. Don't spread it. The Tally House is out, every man, and you can't picket drunk; Greta says it lowers the tone.
+    cdf_drunk: I'm sober. Don't tell anyone. The Tally House is on strike, every man of us, and Greta says we can't strike drunk.
   else
-    cdf_drunk: Bess put me out. Says I've had enough. I said enough for WHAT, Bess, and she'd no answer, and she put me out anyway.
-    cdf_drunk: I'd a mate on Second Level. Big lad. Laughed like a donkey. Owed me... I had it here. I had his name right here on my tongue a week ago. Now there's just the place where it goes.
+    cdf_drunk: Bess threw me out. She says I've had enough.
+    cdf_drunk: I had a friend on Second Level. Big lad. Laughed like a donkey. He owed me... I had his name on my tongue a week ago. Now I can't remember it.
 
 [npc cdf_carter]
 name = Thorgrim Axlewright
@@ -98,12 +98,12 @@ sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.3
 script:
   if !grv_gate_open
-    cdf_carter: Nine days. Nine days I have sat outside my own hold with a cart of human cheese for the Sworn Cup, because I was the wrong side of the door when they voted. The cheese has begun to express opinions.
-    cdf_carter: I do not blame the Moot. A vote is a vote. I blame the cheese. It knew.
+    cdf_carter: Nine days I've sat outside my own city with a cart of cheese for the Sworn Cup. I was on the wrong side of the door when they voted to shut it. The cheese is starting to smell.
+    cdf_carter: I don't blame the Moot. A vote is a vote. But I wish they'd waited until I was inside.
   elif !plume_stone
-    cdf_carter: The wicket is open! I measured it. The cart is four inches too wide. I am taking the cart apart. I will carry it through in pieces and the cheese last, at arm's length.
+    cdf_carter: The wicket is open! But my cart is four inches too wide. So I'm taking it apart, and I'll carry it through in pieces. The cheese goes last.
   else
-    cdf_carter: Delivered. The innkeeper says it has "matured". He is charging double. I have been nine days outside my hold and I come back to find I am a cheesemonger of distinction.
+    cdf_carter: I delivered the cheese. The innkeeper says it's better for being old, and he charges double. Now everyone wants me to bring more.
 
 [npc cdf_watcher]
 name = Silas Beck
@@ -111,23 +111,23 @@ sprite = char.merchant
 face = face.folk.merchant.1
 script:
   if !brakka_joined
-    cdf_watcher: Evens she hits the left leaf, two to one the right, ten to one the bailiff. I'm running a book. She knows. She takes a tenth; says it's a filing fee.
+    cdf_watcher: I'm taking bets. Evens if she hits the left side of the Gate, two to one on the right side, ten to one on the bailiff. She knows about it. She takes a tenth.
     choice
-      "A copper on the left leaf."
+      "A copper on the left side."
         if gold >= 5
           gold -5
-          cdf_watcher: Taken. Next slab's on the hour. ...Tell you what, you've an honest face, I'll pay you now and save the walk. She never misses the left leaf.
+          cdf_watcher: Done. The next slab's on the hour. ...You know what, you look honest. I'll pay you now and save you the walk. She never misses the left side.
           gold 10
         else
-          cdf_watcher: You've not got a copper. I've seen it before; it's the mines. Go on, no charge for looking.
+          cdf_watcher: You haven't got a copper. Never mind. You can watch for free.
       "What happens if she wins?"
-        cdf_watcher: The case? Friend, nobody's ever won a case against a mountain. But nobody ever served one by catapult either, so I'm keeping the book open.
+        cdf_watcher: You mean the court case? Nobody's ever won one against Gravenhold. But nobody ever used a catapult before either.
       "No."
-        cdf_watcher: Wise. I only bet on certainties myself. That's why I'm the one holding the slate.
+        cdf_watcher: Wise. I never bet myself. That's why I'm the one taking the money.
   elif !plume_stone
-    cdf_watcher: She's gone under with you. I've a new book: whether the Gate opens before the cheese goes off. The cheese is ahead.
+    cdf_watcher: She's gone below with you. Now I'm taking bets on whether the Gate opens before the cheese goes bad. The cheese is winning.
   else
-    cdf_watcher: I had forty to one against anybody coming back up with the feather. Nobody took it. For once I'm glad I'm a poor bookmaker.
+    cdf_watcher: I offered forty to one against anybody coming back with that feather. Nobody took the bet. I'm glad you made it.
 
 [npc cdf_clerk]
 name = Ned Farrow
@@ -135,10 +135,10 @@ sprite = char.scholar
 face = face.folk.scholar.1
 script:
   if q.cdf_foreman >= 100 and cdf_book_tally
-    cdf_clerk: Eleven years of quarter hours. I've been set to add them up. It comes to more than the Company's worth. Mr Harrow has gone a colour I don't have an ink for.
+    cdf_clerk: Eleven years of quarter hours. They've told me to add them all up. It's more than the whole Company is worth. Mr Harrow has gone very pale.
   else
-    cdf_clerk: I'm on my quarter hour. The Company gives us a quarter hour. I spend it standing where I can't see the ledgers.
-    cdf_clerk: The Dvarrin won't take a paper receipt, did you know? I wrote one out fair for their Tally-woman, best copperplate. She held it up to the lamp and said, "And when it rains?" I've thought about it every day since. It's ruined ink for me, a bit.
+    cdf_clerk: I'm on my break. The Company gives us a quarter of an hour. I stand here because I can't see the account books from here.
+    cdf_clerk: The Dvarrin won't take a paper receipt, did you know? I wrote one out for their Tally-woman in my best hand. She held it up and said, "And when it rains?" I've worried about it ever since.
 
 [npc cdf_miner]
 name = Dunstan Pike
@@ -146,20 +146,20 @@ sprite = char.villager_m
 face = face.folk.villager_m.1
 script:
   if dph_foreman_dead
-    cdf_miner: Somebody scrapped the Foreman. I heard it stopped mid-word. "YOU ARE D." And down. I've been saying "you are d" to the lads all week. It doesn't get old.
+    cdf_miner: Somebody smashed the Foreman! I heard it stopped halfway through a word. "YOU ARE D." And down it went. I've been saying it to the lads all week.
   elif q.cdf_foreman >= 10
-    cdf_miner: Going after the Foreman? Third Level, by the winding-stair. Go for the knees. It hasn't got knees. That's the trouble with it, really.
+    cdf_miner: Going after the Foreman? It's on Third Level, by the winding-stair. Be careful. It's all iron.
   else
-    cdf_miner: There's a golem on Third Level that thinks it's still my gaffer. Company bought it off the Dvarrin to keep time. It kept time all right. Then one day it stopped taking orders and went on giving them.
-    cdf_miner: Mr Harrow at the Company office has a bounty out. Go and ask, if you like being shouted at by a stove.
+    cdf_miner: There's a golem on Third Level that thinks it's still my boss. The Company bought it from the Dvarrin to keep time. One day it stopped taking orders and started giving them.
+    cdf_miner: Mr Harrow at the Company office will pay to have it stopped. Go and ask him, if you don't mind being shouted at.
 
 [npc cdf_dog]
 name = A Brown Dog
 sprite = char.dog
 face = face.folk.dog.3
 script:
-  * The dog is lying with its nose toward the churchyard, where there is a square of ground as white as a new page. Its tail moves when you come near, and stops when it sees you are not the right person.
-  * It does not know who the right person is, any more. It knows about waiting.
+  * A dog is lying with its nose toward the churchyard, where one square of ground is completely white. It wags its tail when you come near. Then it sees who you are, and stops.
+  * It is waiting for someone. It does not remember who.
 
 [npc cdf_mourner]
 name = Ada Ansel
@@ -167,34 +167,34 @@ sprite = char.elder_f
 face = face.folk.elder_f.5
 script:
   if q.cdf_plot >= 100 and cdf_plot_told
-    cdf_mourner: "Jonas Ansel, hewer, husband of Ada." I say it every morning, like a lesson. It doesn't bring anything back. But it gives the crying somewhere to sit.
-    cdf_mourner: The dog knew. All that while. I've brought it home. It sleeps on a coat I couldn't think why I'd kept.
+    cdf_mourner: "Jonas Ansel, miner, husband of Ada." I say it every morning. I still don't remember him. But now I know who I'm crying for.
+    cdf_mourner: The dog knew all that time. I've brought it home. It sleeps on an old coat of his. I never knew why I'd kept that coat.
   elif q.cdf_plot >= 100
-    cdf_mourner: I've planted pinks there. I don't know why pinks. My hands seemed to know. It's a comfort, having hands that know things.
+    cdf_mourner: I've planted pinks there. I don't know why I chose pinks. It just felt right. I feel a bit better for it.
   elif q.cdf_plot == 20
-    cdf_mourner: You've a look as if you were deciding something about me. People have had that look all month.
+    cdf_mourner: You look as if you want to tell me something. People have been looking at me like that all month.
     choice
       "The plot was your husband's. Jonas Ansel. It was carved in the chapel floor."
-        cdf_mourner: I haven't a... Jonas.
-        * She says it again, carefully, the way one tries a stair in the dark.
-        cdf_mourner: I don't remember him. I want that understood. You've given me a name and it's like being handed a stranger's hat. But I've cried at that white square every day for a month, and now at least I know the hat's mine.
-        cdf_mourner: Take this. It was in my box. A man's ring, too big for me; I never knew whose. Well. Now I know that, too.
+        cdf_mourner: I haven't got a husband. I never... Jonas.
+        * She says it again, slowly.
+        cdf_mourner: I don't remember him. I'm sorry, I don't. But I've cried at that white square every day for a month, and I never knew why. Now I do. I had a husband.
+        cdf_mourner: Take this. It was in my box. It's a man's ring, too big for me, and I never knew whose it was. Now I know that too.
         give ring_guard
         set cdf_plot_told
         xp 200
         quest cdf_plot 100
       "I read the chapel floor. There's nothing there that would help you."
-        cdf_mourner: Ah. Well. I didn't think. Thank you for looking; nobody else would go near.
-        cdf_mourner: I'll plant something, I think. Whatever's there, it ought to have something growing on it. Here, for your trouble. No, take it.
+        cdf_mourner: Ah. Well. I didn't think so. Thank you for looking. Nobody else would go near it.
+        cdf_mourner: I think I'll plant something. Something ought to grow there. Here, for your trouble. No, take it.
         give tincture 3
         gold 60
         xp 120
         quest cdf_plot 100
       "Not yet."
-        cdf_mourner: No. Well. I'm here most days.
+        cdf_mourner: No. All right. I'm here most days.
   else
-    cdf_mourner: I come and sit by the white patch. Don't ask me why. I've a house, I've a fire, I've a dog that's taken to lying out here in all weathers. And every morning I put on my good shawl and come and sit by a piece of nothing.
-    cdf_mourner: The Knot-Father says to pray. I don't know what for. It's hard to grieve with nothing to hold it by.
+    cdf_mourner: I come and sit by the white patch every morning. I don't know why. I have a house and a fire. I have a dog, and he keeps lying out here too. But I put on my good shawl and come here and cry.
+    cdf_mourner: The Knot-Father tells me to pray. I don't know who to pray for.
 
 [npc cdf_letter_girl]
 name = Nell Pask
@@ -203,42 +203,42 @@ face = face.folk.villager_f.0
 script:
   if q.cdf_letter >= 100
     if cdf_letter_whole
-      cdf_letter_girl: I'm going up to the wicket on rest-days. He's teaching me my letters. Their letters. I've cut myself twice and I can spell "anvil". Don't laugh. It's a long word in Dvarrin.
+      cdf_letter_girl: I go up to the wicket every rest-day. He's teaching me to carve. I've cut myself twice, and I can spell "anvil". Don't laugh. It's a long word in Dvarrin.
     else
-      cdf_letter_girl: He wants me to come up to the wicket. He doesn't know about Mr Truegrain's offer; you never read him that part, did you? ...No. I thought not. I'll tell him myself. It ought to have been me anyway.
+      cdf_letter_girl: He wants me to come up to the wicket. He doesn't know that Mr Truegrain has asked me to marry him. You never read him that part, did you? ...I thought not. I'll tell him myself.
   elif q.cdf_letter == 30 and has cdf_slab
-    * You set Brand's reply down on the wall beside her. The wall creaks.
-    cdf_letter_girl: That's... he CARVED it? All that? Both sides?
+    * You put Brand's reply down on the wall beside her. The wall creaks.
+    cdf_letter_girl: That's... he CARVED it? All that? On both sides?
     if cdf_letter_whole
-      * She reads it with one finger, slowly, mouthing the square letters. Somewhere in the second face she sits down on the ground.
-      cdf_letter_girl: "DO NOT MARRY THE ASSAYER. HE WEIGHS HIS PORRIDGE. I HAVE NINE YEARS OF MY TIME TO SERVE AND THEN I AM A FREE SMITH. WAIT NINE YEARS OR DO NOT, BUT COME TO THE WICKET ON REST-DAY AND TELL ME WHICH TO MY FACE."
-      cdf_letter_girl: Nine years. He'd have had to cut every one of those letters knowing what I'd put in the postscript. Oh, the great stubborn lump.
+      * She reads it slowly, following the letters with one finger. Halfway down the second side she has to sit down.
+      cdf_letter_girl: "DO NOT MARRY THE ASSAYER. HE WEIGHS HIS PORRIDGE. IN NINE YEARS I WILL BE A FREE SMITH. WAIT FOR ME OR DO NOT, BUT COME TO THE WICKET ON REST-DAY AND TELL ME WHICH."
+      cdf_letter_girl: Nine years. He knew about Mr Truegrain, and he still carved all that. Oh, that stubborn man.
     else
-      * She reads it with one finger, slowly, mouthing the square letters.
-      cdf_letter_girl: "YOUR LETTER WAS READ TO ME BY A STRANGER WITH A KIND VOICE. I AM GLAD OF EVERY WORD. COME TO THE WICKET ON REST-DAY." Every word. He thinks he had every word.
-      cdf_letter_girl: You left the postscript off. I can tell; he'd have said. That was kind of you. I'm not sure it was right. But it was kind.
-    cdf_letter_girl: Here. It's what I'd saved for the carrier, and a thing my gran said was lucky. It never was for her. Perhaps it was waiting.
+      * She reads it slowly, following the letters with one finger.
+      cdf_letter_girl: "YOUR LETTER WAS READ TO ME BY A STRANGER WITH A KIND VOICE. I AM GLAD OF EVERY WORD. COME TO THE WICKET ON REST-DAY." Every word. He thinks he heard all of it.
+      cdf_letter_girl: You left the postscript out. He'd have said something about it. You meant it kindly, I know. I'm not sure it was right.
+    cdf_letter_girl: Here. This is what I'd saved to pay the carrier. And here's my gran's lucky coin. It never brought her any luck, but you might do better.
     take cdf_slab
     gold 120
     give lucky_coin
     xp 250
     quest cdf_letter 100
   elif q.cdf_letter >= 10
-    cdf_letter_girl: You'll know him by the burn on his forearm like a horseshoe, and by his blushing; Dvarrin go grey when they blush. The Thousand Anvils, east side of the hold. If the wicket ever opens.
+    cdf_letter_girl: He works at the Thousand Anvils, on the east side of the hold. He's got a burn on his arm shaped like a horseshoe. And he blushes easily. Dvarrin go grey when they blush.
   else
-    cdf_letter_girl: You're going up there. Into Gravenhold. Everybody says the Ironvow woman's taking you in by some hole. Would you carry a letter?
-    cdf_letter_girl: His name's Brand. He's prenticed at the Thousand Anvils. He used to come down with the ore carts, before the Gate. We'd an understanding. Then they voted, and he was inside, and I was out here with an understanding and nobody to have it with.
+    cdf_letter_girl: You're going into Gravenhold, aren't you? Everybody says the Ironvow woman's found you a way in. Would you carry a letter for me?
+    cdf_letter_girl: His name's Brand. He's an apprentice at the Thousand Anvils. He used to come down with the ore carts, before they shut the Gate. We wanted to get married. Then they voted, and he was inside, and I was out here.
     choice
       "Give it here. I'll find him."
-        cdf_letter_girl: Oh, bless you. It's four pages. I crossed the lines to save paper. There's a postscript; never mind the postscript. No. Mind it. It matters. I don't know.
+        cdf_letter_girl: Oh, bless you. It's four pages. There's a postscript at the end. Never mind the postscript. No, wait, it's important. Oh, I don't know.
         give cdf_letter
         quest cdf_letter 10
-      "You know the Dvarrin don't hold with ink."
-        cdf_letter_girl: I know it. But I can't carve, can I? I can write. It's all I've got to send him. It'll have to go as it is and he'll have to make shift.
+      "The Dvarrin can't read ink, you know."
+        cdf_letter_girl: I know. But I can't carve, can I? I can only write. Somebody will have to read it to him.
         give cdf_letter
         quest cdf_letter 10
-      "I've enough to carry."
-        cdf_letter_girl: Course. Sorry. It was only four pages.
+      "I have enough to carry."
+        cdf_letter_girl: Of course. Sorry. It was only four pages.
 
 [npc cdf_marrow]
 name = Abel Marrow
@@ -247,33 +247,33 @@ face = face.folk.elder_m.4
 script:
   if q.cdf_canary >= 100
     if cdf_strike
-      cdf_marrow: Every man out, and the Tally House feeding the lot on soup. Forty-four years I've worked for that Company and never once heard it say sorry. It's not said it yet. But it's stopped saying "get below", and that's a start.
+      cdf_marrow: Every man's on strike, and the Tally House is feeding us all on soup. I've worked for that Company forty-four years and it's never once said sorry. It hasn't yet. But it's stopped sending men below.
     else
-      cdf_marrow: Second Level's boarded. "Bad air," the notice says. Aye. It's bad air. It's air with nobody in it. I got my shift moved to the screens; Harrow didn't argue. He couldn't look at the bird.
+      cdf_marrow: They've boarded up Second Level. "Bad air," the notice says. You and I know better. I work above ground now. Harrow didn't argue. He knows my bird was right.
   elif q.cdf_canary == 20
-    cdf_marrow: You saw it. I can tell; you've the face. White, wasn't it? I never saw it myself. I only had the bird's word. Who'll you tell? Harrow'll pay you to be quiet. Greta at the Tally House'll pay you nothing and make a noise. I know which I'd want. I'm not you.
+    cdf_marrow: You saw it. I can tell by your face. White, wasn't it? Harrow at the office will pay you to be quiet. Greta at the Tally House can't pay much, but she'll tell everyone. It's up to you who you go to.
   elif q.cdf_canary == 10
-    cdf_marrow: Second Level. Far end, where the lamps give out. Take a light and don't take a bird; it's not fair on the bird.
+    cdf_marrow: Second Level, at the far end, where the lamps stop. Take a light. Don't take a bird. It's not fair on the bird.
   elif dph_white_seen
-    cdf_marrow: You've been below. Second Level? Then you saw. The white. Duchess knew before any of us; she's not sung a note in a month. And the Company says I'm a superstitious old fool and docks me.
-    cdf_marrow: Somebody's got to be told that'll do something about it. Harrow at the office, or Greta Lowe at the Tally House. I'm too old to be believed. You're a stranger; they'll listen to a stranger.
+    cdf_marrow: You've been to Second Level? Then you saw the white. Duchess knew before any of us. She hasn't sung a note in a month. The Company says I'm an old fool, and cuts my pay.
+    cdf_marrow: We've got to tell somebody. There's Harrow at the Company office, or Greta Lowe at the Tally House. Nobody believes me, but they might listen to you.
     quest cdf_canary 20
   else
-    cdf_marrow: Forty-four years below and I'll not go down again, not for Harrow nor the King. My bird's stopped singing. Duchess. She's in the cottage; go and look at her if you think I'm soft.
-    cdf_marrow: A canary drops for bad air. Every man knows that. Mine's not dropped. She sits and she looks at the far wall of Second Level, and she won't sing, and she won't eat while we're down there. That's not gas. I know gas. That's her opinion.
+    cdf_marrow: I worked below for forty-four years, and I won't go down again, not for Harrow and not for the King. My canary's stopped singing. Duchess, she's called. She's in the cottage. Go and look at her if you like.
+    cdf_marrow: Miners take canaries down because bad air kills them first. Mine isn't dead. But down there she stares at the far wall of Second Level, and she won't sing and she won't eat. That's not bad air. Something else is wrong.
     choice
       "I'll go down and look."
-        cdf_marrow: Second Level, the far end. And if there's nothing, come and tell me I'm a fool. I'd sleep better as a fool.
+        cdf_marrow: Second Level, at the far end. If there's nothing there, come and tell me I'm a fool. I'd sleep better.
         quest cdf_canary 10
       "What do you think is down there?"
-        cdf_marrow: I think there was a gallery there that I can't call to mind, and men in it I ought to know. I've a shovel at home with initials on that aren't mine. That's what I think. Will you look?
+        cdf_marrow: I think there was a tunnel there that I can't remember, and men in it that I ought to know. I've got a shovel at home with someone else's initials on it. Will you go and look?
         choice
           "I'll look."
             quest cdf_canary 10
           "Not today."
-            cdf_marrow: No. Well. She's not singing tomorrow either.
-      "Birds go off their song."
-        cdf_marrow: So Harrow says. Harrow's never kept one.
+            cdf_marrow: No. Well. I'll be here if you change your mind.
+      "Birds stop singing sometimes."
+        cdf_marrow: That's what Harrow says. Harrow's never kept a bird.
 
 [npc cdf_ricket]
 name = Tam Ricket
@@ -282,27 +282,27 @@ face = face.folk.farmer.2
 script:
   if q.cdf_claim >= 100
     if cdf_claim_truth
-      cdf_ricket: Thirds. Me, Gudrun, and a tin with a slot in the lid. First of the month we each put the third share in the tin. Don't know whose it is. Don't feel right spending it. Jen says that's the first sensible thing I've done since I married her.
+      cdf_ricket: We share it in thirds. There's me, there's Gudrun, and there's a tin box. Every month we each put some in the box for Will. We don't remember him, but it's his. Jen says it's the first sensible thing I've done since we got married.
     elif cdf_claim_ricket
-      cdf_ricket: Mine, fair and square, you said so. Gudrun's not spoken to me since. Funny. I thought I'd enjoy it more. I keep turning round to say something to somebody.
+      cdf_ricket: It's mine. You said so. Gudrun hasn't spoken to me since. I thought I'd enjoy it more. I keep turning round to say something to somebody, and nobody's there.
     else
-      cdf_ricket: Hers. On your say-so. I've a mind to say something about your say-so, but I've the look of a man who'd lose that fight, so I'll say it to the dog.
+      cdf_ricket: It's hers, because you said so. I've got nothing to say to you.
   elif q.cdf_claim == 20
-    cdf_ricket: Well? You were bent over that stone long enough. What's it say?
+    cdf_ricket: Well? You were looking at that stone long enough. What does it say?
     run cdf_claim_verdict
   elif q.cdf_claim == 10
-    cdf_ricket: The stone's by the headworks, south side, past the spoil. Blank as an egg. Rub it, lick it, do what you like. It's MY stake.
+    cdf_ricket: The stone's by the headworks, on the south side, past the heaps. It's completely blank. Do what you like with it. It's MY stake.
   else
-    cdf_ricket: Number Nine stake. I pegged it. I remember pegging it; I hit my thumb. And that Halfshare woman stands there bold as brass and says SHE pegged it, and she's got a peg-mallet with her mark on to prove it.
-    cdf_ricket: The claim stone'd settle it, only the claim stone's gone blank. Company won't register a blank stone. So nobody digs Number Nine and the pair of us stand here hating each other on a rich seam.
+    cdf_ricket: The Number Nine stake is mine. I remember putting the peg in. I hit my thumb. And that Halfshare woman says SHE did it! She's got a mallet with her mark on it to prove it.
+    cdf_ricket: The claim stone would settle it, but it's gone blank. The Company won't accept a blank stone. So nobody can dig at Number Nine, and it's good ore.
     choice
       "I'll look at the stone."
-        cdf_ricket: Look all you like. You're a stranger, you've no side. That's worth something. Not money. Something.
+        cdf_ricket: Look all you like. You're a stranger, so you'll be fair.
         run cdf_claim_begin
       "What did the stone say, before?"
-        cdf_ricket: My name! ...It said my name. It must've. Stands to reason. I can't just this minute picture it.
-      "Split it."
-        cdf_ricket: With HER? I'd sooner split my own head. I don't know why. I never used to mind her.
+        cdf_ricket: My name! ...It must have been my name. I can't quite remember it just now.
+      "Why don't you share it?"
+        cdf_ricket: With HER? Never. It's funny, though. I never used to mind her.
 
 [npc cdf_gudrun]
 name = Gudrun Halfshare
@@ -311,38 +311,38 @@ face = face.folk.dvarrin_f.3
 script:
   if q.cdf_claim >= 100
     if cdf_claim_truth
-      cdf_gudrun: I have had a third peg cut. It stands at the stake with no mark on it. A Dvarrin does not like an unmarked thing. I look at it every morning and dislike it, and that is how I remember there is someone to remember.
+      cdf_gudrun: I had a third peg cut for Will Oakes. It stands at the stake with the other two. I look at it every morning, so that I do not forget him again.
     elif cdf_claim_ricket
-      cdf_gudrun: You read a blank stone for a human and it said the human's name. I am not a fool. I am going home under the hill when the Gate opens, and I shall carve what you did somewhere it will last.
+      cdf_gudrun: You read a blank stone for a human, and it had the human's name on it. I am not a fool. When the Gate opens I am going home, and I shall carve what you did.
     else
-      cdf_gudrun: The stake is mine. You said so, and I paid you to say so, and I find I do not like having it. This is not how a claim ought to feel. It ought to feel like stone. It feels like a pulled tooth.
+      cdf_gudrun: The stake is mine. You said so, and I paid you to say so. It does not feel right. I do not think I want it.
   elif q.cdf_claim == 20
-    cdf_gudrun: You have read the stone. I saw you. No one has been able to read that stone for a month. Speak.
+    cdf_gudrun: You have read the stone. I saw you. Nobody else has been able to read it for a month. Tell me.
     run cdf_claim_verdict
   elif q.cdf_claim == 10
-    cdf_gudrun: The stone is behind me, by the spoil. I carved it myself; I ought to know what I carved. I do not know what I carved. Do you understand what it is for one of my people to say that?
+    cdf_gudrun: The stone is behind me, by the heaps. I carved it myself, and I cannot remember what I carved. That should never happen to a Dvarrin.
   else
-    cdf_gudrun: I am called Halfshare. It is my name; it is on my tags. Nobody is named Halfshare who works alone. And yet I work alone, and Ricket says the stake is his alone, and somewhere in that there is a sum that does not come out.
+    cdf_gudrun: My name is Halfshare. It is on my tags. You only get a name like that if you share your work with someone. But I work alone, and Ricket says the stake is his alone. Something is wrong.
     choice
       "I'll look at the claim stone."
-        cdf_gudrun: Do. It is blank to me. Perhaps a stranger's eyes are luckier.
+        cdf_gudrun: Do. I cannot read it any more. Perhaps you can.
         run cdf_claim_begin
       "Half a share of what?"
-        cdf_gudrun: Yes. That is the question. I have asked my nephew. He looked at the third stool at our table and changed the subject.
+        cdf_gudrun: That is what I want to know. I asked my nephew. He looked at the third stool at our table and talked about something else.
       "Good luck with it."
-        cdf_gudrun: Luck is a human idea. We have accounts.
+        cdf_gudrun: I do not need luck. I need to know what the stone says.
 
 [script cdf_claim_stone]
 script:
-  * A squat boundary stone among the spoil heaps, with a face rubbed as smooth and white as a peeled egg. Under your hand, grey letters rise through it, square-cut, Dvarrin work:
+  * A low boundary stone stands among the heaps of mine waste. Its face is smooth and white. Under your hand, grey letters appear, in square Dvarrin carving:
   * NUMBER NINE STAKE. PEGGED IN EQUAL THIRDS BY T. RICKET, G. HALFSHARE, AND
-  * The third name is there. You can feel that it is there, the way a tongue feels a gap. It comes up last and faintest: WILL OAKES. And under it, smaller, in a different hand, cut with a nail: best mates. dont tell gudrun i cant spell.
+  * The third name comes up last, and very faint: WILL OAKES. Under it, someone has scratched with a nail: best mates. dont tell gudrun i cant spell.
   set cdf_stone_read
   if q.cdf_claim == 10
-    * Three partners. Neither of the two who are left remembers the third.
+    * There were three partners. The two who are left do not remember the third.
     quest cdf_claim 20
   elif q.cdf_claim == 0
-    * Somebody in this town is arguing over this stone. You can hear them from here.
+    * Two people in this town are arguing about this stone. You can hear them from here.
 
 [script cdf_claim_begin]
 script:
@@ -355,40 +355,40 @@ script:
 script:
   choice
     "It says thirds. You, the other one, and a Will Oakes. You were partners."
-      * You tell it as the stone tells it, spelling and all.
-      cdf_ricket: Will. ...No. Nothing. It's like a word in a song you've only heard through a wall.
-      cdf_gudrun: "Halfshare." Because I held half of his share in trust when he was sick, the winter of... I have the tag. I have the TAG, here, and I have been reading it as a nickname. Thale bind me, I have been reading a debt as a joke.
-      cdf_ricket: Jen lays three places Sundays. I thought she was going soft.
-      cdf_gudrun: Ricket. I do not remember liking you. But I must have. One does not peg thirds with a man one cannot stand.
-      cdf_ricket: Same. Don't make a thing of it.
-      * They work out the shares on the spot, in the dust, with a great deal of shouting. A third to each, and a third to nobody, to be kept.
+      * You tell them everything the stone says, even the part about the spelling.
+      cdf_ricket: Will. ...No. I can't remember him at all.
+      cdf_gudrun: "Halfshare." They called me that because I looked after half of his share when he was sick, one winter. I have the TAG for it, here. I thought it was only a nickname.
+      cdf_ricket: Jen lays an extra place on Sundays. I thought she was getting old.
+      cdf_gudrun: Ricket. I do not remember liking you. But I must have. Nobody shares a stake with a man they cannot stand.
+      cdf_ricket: Same here. Don't make a fuss about it.
+      * They work out the shares at once, with a lot of shouting. One third each, and one third kept for Will Oakes.
       set cdf_claim_truth
       gold 150
       give gemstone
       xp 300
       quest cdf_claim 100
     "It says RICKET. (He'll pay well for that.)"
-      cdf_ricket: HA! Told you. Told the lot of you. Here, stranger, for your trouble, and there's more when Number Nine's cutting.
-      cdf_gudrun: ...A blank stone, and it says "Ricket". How fortunate for Ricket.
+      cdf_ricket: HA! I told you. I told everyone. Here, stranger, that's for your trouble.
+      cdf_gudrun: ...A blank stone, and it says "Ricket". How lucky for Ricket.
       set cdf_claim_ricket
       gold 250
       xp 100
       quest cdf_claim 100
     "It says HALFSHARE. (She'll pay well for that.)"
-      cdf_gudrun: So. It is entered. Take this; a reader's fee. I pay my debts the day they fall due.
-      cdf_ricket: Her NAME? On my... I hit my THUMB pegging that!
+      cdf_gudrun: So. That settles it. Take this. I pay my debts at once.
+      cdf_ricket: HER name? But I hit my THUMB pegging that!
       set cdf_claim_gudrun
       give silver_ingot
       xp 100
       quest cdf_claim 100
     "Give me a moment."
-      * They both glare at you, which is at least something they are doing together.
+      * They both glare at you.
 
 [script cdf_third_chair]
 script:
-  * A third stool at Gudrun Halfshare's table. The seat is worn to a shine by somebody broader than a Dvarrin and longer in the leg. Scratched underneath with a nail, badly spelled: WILLS. HANDS OF.
+  * A third stool stands at Gudrun Halfshare's table. The seat is worn smooth, and it is too high for a Dvarrin. Someone has scratched underneath with a nail, badly spelled: WILLS. HANDS OF.
   if party corwin
-    corwin: A man who marks his own stool expects to come back to it.
+    corwin: He put his name on his own stool. He meant to come back to it.
 
 # ---------------------------------------------------------------- the Slag and Lantern
 
@@ -398,25 +398,25 @@ sprite = char.innkeeper
 face = face.folk.innkeeper.7
 script:
   if !brakka_joined
-    cdf_innkeeper: The Slag and Lantern. Beds are thirty. Yes, thirty. There's a lawyer with a siege engine up the road and every carter for ten leagues is stuck in my yard; I could charge sixty and they'd thank me.
+    cdf_innkeeper: Welcome to the Slag and Lantern. A bed is thirty. Yes, thirty. There's a woman with a catapult up the road, and every carter for ten leagues is stuck in my yard. I could charge sixty.
   elif !plume_stone
-    cdf_innkeeper: You're the ones she went under the hill with. Beds are still thirty. I liked her, mind. She paid for the window. Both times.
+    cdf_innkeeper: You're the ones she went into the mines with. Beds are still thirty. I liked her, mind. She paid for the window. Both times.
   else
-    cdf_innkeeper: The feather-folk! Sit down. Beds are thirty; the first drink's mine. No, I insist. No, not the second, I've a business to run.
+    cdf_innkeeper: You're the ones who got the feather! Sit down. Beds are thirty, and the first drink's free. Only the first.
   choice
     "A bed for the night."
       inn 30
     "What's the talk?"
       if !brakka_joined
-        cdf_innkeeper: Gate's shut, by vote. The Dvarrin say it's against the Greyplague. As if a plague knocked. Half my regulars are hill-folk caught outside; they sit in that corner and argue about whose fault it is, in turns, by the clock.
+        cdf_innkeeper: The Dvarrin voted to shut the Gate. They want to keep out the Greyplague. That's what we call the Fading. As if it would knock first! Half my regulars are Dvarrin who got shut out. They sit in that corner and argue about whose fault it is.
       elif q.cdf_canary >= 100 and cdf_strike
-        cdf_innkeeper: The Tally House is out on strike and the Company's shut its door. I'm feeding forty men on tick. I'll get it back. I always do. I've a memory like a Dvarrin's beard.
+        cdf_innkeeper: The Tally House is on strike and the Company's shut its door. I'm feeding forty men, and they'll pay me later. I'll remember who owes what.
       elif !plume_stone
-        cdf_innkeeper: Men coming up off Second Level looking over their shoulders. Old Marrow's bird's gone quiet. And there's a brass devil loose on Third docking everybody's pay. So: the usual, only more of it.
+        cdf_innkeeper: Men come up from Second Level looking frightened. Old Marrow's bird won't sing. And there's a golem loose on Third Level, cutting everybody's pay.
       else
-        cdf_innkeeper: They say there's a new course going on the Wall of Law, with names on. Folk who've been forgot. A Dvarrin came down and asked me, very civil, if we'd any we wanted added. I said I'd ask round. How d'you ask round for that?
+        cdf_innkeeper: They say there's a new row of names on the Wall of Law, for people who've been forgotten. A Dvarrin came and asked me, very politely, if we had any to add. I said I'd ask round. But how do you ask about people nobody remembers?
     "Nothing, thanks."
-      cdf_innkeeper: Then don't lean on the bar. It's load-bearing.
+      cdf_innkeeper: Then don't lean on the bar. It's holding the roof up.
 
 [npc cdf_inn_miner]
 name = Garrick Stope
@@ -424,10 +424,10 @@ sprite = char.villager_m
 face = face.folk.villager_m.3
 script:
   if dph_foreman_dead
-    cdf_inn_miner: First full week's pay in eleven years. I didn't know what to do with it. I bought a hat. I don't even like hats.
+    cdf_inn_miner: That was my first full week's pay in eleven years! I didn't know what to do with it. I bought a hat. I don't even like hats.
   else
-    cdf_inn_miner: "LATE BY ONE BREATH. YOU ARE DOCKED." That's what it says. I was TALKING to it. How'm I late if I'm stood there talking to it?
-    cdf_inn_miner: A quarter hour a day, every man, every day. It punches it in a little iron book. Nobody's ever seen the book. I'd give a week's pay to see that book. I'd have to; it's docked the rest.
+    cdf_inn_miner: "LATE BY ONE BREATH. YOU ARE DOCKED." That's what the Foreman says. It cuts our pay. I was standing right there TALKING to it! How could I be late?
+    cdf_inn_miner: It takes a quarter hour's pay a day, from every man, every day. It writes it down in a little iron book. Nobody's ever seen inside that book. I'd give a week's pay to.
 
 [npc cdf_inn_teamster]
 name = Hale Brannock
@@ -435,9 +435,9 @@ sprite = char.merchant
 face = face.folk.merchant.3
 script:
   if !grv_gate_open
-    cdf_inn_teamster: Forty barrels of lamp oil for the Thousand Anvils, bought, paid for and going nowhere. I've a contract. It's carved. D'you know what a Dvarrin does to you if you break a carved contract? Nothing. He just writes it on his beard, and then his grandchildren won't sell to yours.
+    cdf_inn_teamster: I've got forty barrels of lamp oil for the Thousand Anvils, and they're stuck here. I signed a carved contract. If you break one of those, the Dvarrin never forget. Their grandchildren won't sell to your grandchildren.
   else
-    cdf_inn_teamster: Wicket's open! I rolled forty barrels through it one at a time. The warden counted every one aloud. Then he counted them again from the other side, in case they'd changed.
+    cdf_inn_teamster: The wicket's open! I rolled forty barrels through it, one at a time. The guard counted them all out loud. Then he counted them again from the other side.
 
 [npc cdf_inn_singer]
 name = Lark Tolley
@@ -445,12 +445,12 @@ sprite = char.bard
 face = face.folk.bard.4
 script:
   cdf_inn_singer: "Oh, the first man down was Jacky Dunn, and he went for the silver bright. And the second man down was..."
-  * She stops. Her hand stays on the strings.
-  cdf_inn_singer: It's nine verses. A man a verse, nine men, that's the song. I've sung it since I could stand on a table. And it goes Jacky Dunn, and then it goes straight to "the ninth man down", and everybody claps in the right places like it's whole.
+  * She stops playing.
+  cdf_inn_singer: It's a song about nine men, with nine verses, one for each. I've sung it since I was little. But now it goes from Jacky Dunn straight to "the ninth man down". And everybody claps as if nothing's missing.
   if dph_white_seen
-    cdf_inn_singer: You've been on Second Level. Nine, were there? Don't tell me. I'll not make up the names. A made-up verse is worse than a hole.
+    cdf_inn_singer: You've been on Second Level. Were there nine of them? Don't tell me. I won't make up the names. That would be worse.
   else
-    cdf_inn_singer: I'm singing it with the gap in. Somebody ought to notice. Somebody other than me.
+    cdf_inn_singer: I leave a gap where the other verses were. Somebody ought to notice. I can't be the only one.
 
 # ---------------------------------------------------------------- shops
 
@@ -460,11 +460,11 @@ sprite = char.merchant
 face = face.folk.merchant.1
 script:
   if !brakka_joined
-    cdf_shopkeep: Odd's Sundries. Odd's the name, not the stock. Though I'll grant you the stock. Going below? Everybody who comes in here with a clean face is going below.
+    cdf_shopkeep: Welcome to Odd's Sundries. Odd's my name. Going down the mines? Most people who come in here are.
   elif plume_stone
-    cdf_shopkeep: Back up, and all your fingers on. I've a line of burn balm I can't shift now; I'd laid it in specially. You might've had the decency to get scorched.
+    cdf_shopkeep: You're back, and with all your fingers! I bought in a lot of burn balm specially for you. Now I can't sell it.
   else
-    cdf_shopkeep: Mines, is it? Antidote for the ooze, balm for the beetles, bread for the long dark. And lamp oil. The Dvarrin drink mine, I'm told, when they can't get their own. I don't ask.
+    cdf_shopkeep: Going to the mines? You'll want antidote for the ooze, balm for the fire beetles, and bread. And lamp oil. They say the Dvarrin drink mine when they can't get their own.
   shop cdf_general
 
 [npc cdf_shop_customer]
@@ -473,18 +473,18 @@ sprite = char.dvarrin_f
 face = face.folk.dvarrin_f.4
 script:
   if !grv_gate_open
-    cdf_shop_customer: I came out for an afternoon's marketing. One afternoon. Now I am an exile, with a string bag. He labels his jars in INK. I have told him. The salt says "sugar" every time it's damp.
+    cdf_shop_customer: I came out for one afternoon's shopping. Then they shut the Gate, and I can't go home. And this man labels his jars in INK! I have told him. When it's damp the ink runs, and I can't tell the salt from the sugar.
   else
-    cdf_shop_customer: The wicket is open and I am going home, and when I get there I am going to stand in my own kitchen and read my own shelves, which are carved, and which say what is in them, and go on saying it.
+    cdf_shop_customer: The wicket is open, and I am going home to my own kitchen. All my jars have carved labels. I have missed them.
 
 [npc cdf_smith]
 name = Bram Halloran
 sprite = char.smith
 face = face.folk.smith.0
 script:
-  cdf_smith: Halloran and Daughter. I'm Halloran. You want Daughter. I do the shoeing and the sign; she does anything with an edge.
+  cdf_smith: Halloran and Daughter. I'm Halloran. You want my daughter. I shoe the horses. She makes the weapons.
   if grv_gate_open
-    cdf_smith: She's talking of going up to the Thousand Anvils to prentice, now the wicket's open. I said they'd never take a human. She said, "Then I'll be the first," in her mother's voice, and I went and shoed a horse that didn't need it.
+    cdf_smith: Now the wicket's open she wants to be an apprentice at the Thousand Anvils. I said they'd never take a human. She said, "Then I'll be the first." Her mother talked just like that.
 
 [npc cdf_smith_daughter]
 name = Pru Halloran
@@ -492,11 +492,11 @@ sprite = char.villager_f
 face = face.folk.villager_f.4
 script:
   if !brakka_joined
-    cdf_smith_daughter: Dvarrin pattern, Cinderfoot iron. I learned off a hill-smith who came down for the cattle fair and stayed for the argument. Every blade's oath-cut in the fuller. I don't know what the oath says. I copy it very carefully.
+    cdf_smith_daughter: These are made the Dvarrin way, with Cinderfoot iron. A smith from the hill came down for the cattle fair, and she taught me. There's an oath cut into every blade. I can't read it. I just copy it very carefully.
   elif plume_stone
-    cdf_smith_daughter: Is it true the anvils in the Forge are the size of houses? ...Don't tell me. I'll never be content with this one again.
+    cdf_smith_daughter: Is it true the anvils in the Forge are as big as houses? ...No, don't tell me. I'd only want one.
   else
-    cdf_smith_daughter: You're going in with Ironvow. Look at her maul, would you, when she's not swinging it? There's a join in the haft I can't work out. I asked her and she said "litigation". I think it was a joke.
+    cdf_smith_daughter: You're going in with Ironvow. Would you look at her hammer when she's not swinging it? There's a join in the handle I can't work out. She won't tell me how it's done.
   shop cdf_arms
 
 [npc cdf_ricket_wife]
@@ -505,10 +505,10 @@ sprite = char.villager_f
 face = face.folk.villager_f.0
 script:
   if q.cdf_claim >= 100 and cdf_claim_truth
-    cdf_ricket_wife: Will Oakes. I've been laying his place for a month without knowing whose it was. I'll go on laying it. Tam says it's daft. Tam put a pasty on the plate Sunday when he thought I wasn't looking.
+    cdf_ricket_wife: Will Oakes. So that's whose place I've been laying. I'll go on doing it. Tam says it's silly. But on Sunday Tam put a pasty on the plate when he thought I wasn't looking.
   else
-    cdf_ricket_wife: Tam's out by the headworks shouting at Gudrun. They used to shout at each other across this table, friendly. Three of an evening, cards and... three. I said three. There's Tam, and Gudrun, and I don't play.
-    cdf_ricket_wife: I lay three places on a Sunday besides my own. I've done it for years. Don't ask me who the third's for. I get as far as the fork and then I'm just a woman holding a fork.
+    cdf_ricket_wife: Tam's out by the headworks, shouting at Gudrun. They used to be friends. They played cards here every evening, the three of them... Three. I said three. But there's only Tam and Gudrun, and I don't play.
+    cdf_ricket_wife: On Sundays I lay three places besides my own. I've done it for years. There's Tam and there's Gudrun. I don't know who the third is for.
 
 [npc cdf_curio_dealer]
 name = Vesper Quill
@@ -516,40 +516,40 @@ sprite = char.noble_f
 face = face.folk.noble_f.1
 script:
   if cdf_pebble_sold and !cdf_pebble_back
-    cdf_curio_dealer: The word-pebble? In the case, dear, between the owl and the saint. Eight hundred. It was five when I bought it, I know, but it has since acquired provenance. You gave it that. One oughtn't to sell things one may want back.
+    cdf_curio_dealer: The word-pebble? It's in the case, dear, between the owl and the saint's toe. Eight hundred. Yes, I bought it from you for five. Prices go up.
     choice
       "Eight hundred. Here." if gold >= 800
         gold -800
         give grv_pebble
         set cdf_pebble_back
-        cdf_curio_dealer: A pleasure. Twice. Do come again when you've found something else that isn't yours.
+        cdf_curio_dealer: Thank you, dear. A pleasure. Do come again.
       "I'll come back."
-        cdf_curio_dealer: It'll keep. Stone does. That's rather their point, I gather.
+        cdf_curio_dealer: Very well. It will still be here.
   elif has grv_pebble and q.mq03 < 100 and !grv_sway_heir
-    cdf_curio_dealer: Stop. What have you got there? No, the little grey one. Oh. Oh, that's a genuine Dvarrin word-pebble. First word, carved at the cradle, carried till death. They never, never come on the market. Five hundred. Now. In gold.
+    cdf_curio_dealer: Stop. What have you got there? No, the little grey one. Oh, that's a real Dvarrin word-pebble! It has a child's first word on it. They keep them for life, and they never sell them. I'll give you five hundred for it, in gold.
     if party brakka
-      brakka: That's a dead man's first word, you jackdaw. That's all there is left of him that talks. You'd put it in a case with a PRICE on?
-      cdf_curio_dealer: With a very good price on, madam. I'm not a monster. I'm a retailer.
+      brakka: That's a dead man's first word! His family should have it. And you'd put it in a case with a PRICE on?
+      cdf_curio_dealer: A very good price, madam. I run a shop.
     choice
-      "It's not for sale. It belongs to somebody's mother."
-        cdf_curio_dealer: Everything belongs to somebody's mother, dear. That's what makes the trade so brisk. Well. If you change your mind.
+      "It's not for sale. It belongs to his mother."
+        cdf_curio_dealer: What a pity. Well, if you change your mind, dear, you know where I am.
       "Five hundred. Done."
         take grv_pebble
         gold 500
         set cdf_pebble_sold
-        cdf_curio_dealer: Lovely. Lovely. "MORE." How apt. I'll put it by the owl.
-        * It is done. Somewhere under the mountain, a Hammer of the Moot is still waiting for it.
+        cdf_curio_dealer: Lovely. "MORE." How sweet. I'll put it next to the owl.
+        * You have sold the pebble. In Gravenhold, his mother is still waiting for it.
       "What would you do with it?"
-        cdf_curio_dealer: Sell it to a collector in Highcalder who has never met a Dvarrin and never will. He'd keep it under glass and tell his guests it was a button. That is what becomes of meaning, dear, once it travels.
+        cdf_curio_dealer: Sell it to a collector in Highcalder. He has never met a Dvarrin. He would keep it under glass and tell his guests it was a button.
   else
-    cdf_curio_dealer: Vesper Quill. Curiosities bought, and occasionally sold, though I find I grow attached. Things from under the hill, mostly. The miners bring them up; the Dvarrin would have a fit.
+    cdf_curio_dealer: I'm Vesper Quill. I buy curiosities, and sometimes I sell them. Most of them come from under the hill. The miners bring them to me. The Dvarrin wouldn't like it.
     choice
       "Show me what you have."
         shop cdf_curios
       "Is any of it real?"
-        cdf_curio_dealer: The coins are real. The lens is real. The toe is attributed. One must leave the customer something to hope for.
+        cdf_curio_dealer: The coins are real. The lens is real. The toe... well, somebody told me it was real.
       "No."
-        cdf_curio_dealer: No. You've the look of somebody with enough to carry.
+        cdf_curio_dealer: No? Another time, then.
 
 # ---------------------------------------------------------------- the chapel
 
@@ -558,8 +558,8 @@ name = The Empty Plot
 kind = side
 region = The Deepholds
 level = 10
-stage 10 = Ada Ansel sits every day by a white square in Cinderfoot's churchyard and cannot say why. The Knot-Father says the chapel's burial slab has a blank line. Rub the worn flag at the back of the chapel.
-stage 20 = The slab named the plot: Jonas Ansel, hewer, husband of Ada. She does not remember a husband. Tell her, or spare her.
+stage 10 = Ada Ansel sits every day by a white square in Cinderfoot's churchyard, and she cannot say why. The Knot-Father says one line of the burial list on the chapel floor has gone blank. Rub the worn stone at the back of the chapel.
+stage 20 = The stone says whose grave it is: Jonas Ansel, miner, husband of Ada. She does not remember having a husband. Tell her, or spare her.
 
 [npc cdf_priest]
 name = Knot-Father Wick
@@ -568,29 +568,29 @@ face = face.folk.priest.2
 script:
   if q.cdf_plot >= 100
     if cdf_plot_told
-      cdf_priest: She comes to service now and says his name at the binding, out loud, like a woman paying a bill. It is not faith. It is a good deal sturdier.
+      cdf_priest: She comes to every service now, and says his name out loud. I think it helps her.
     else
-      cdf_priest: She has planted pinks. I asked nothing. Sometimes mercy is a thing you carve and sometimes it is a thing you leave uncut. I confess I never know which until after.
+      cdf_priest: She has planted pinks there. I did not ask what you told her. I hope it was kind. I would not have known what to do either.
   elif q.cdf_plot >= 10
-    cdf_priest: The flag at the back, by the east bench. The hill-folk cut our burials into the floor when the chapel was built; "paper for the living, stone for the dead," they said. One line of it is as white as milk.
+    cdf_priest: It is the floor stone at the back, by the east bench. The Dvarrin carved our burials into the floor when they built this chapel. One line of it has gone white.
   else
-    cdf_priest: Thale the Binder keeps this house. Stone, law, oaths; the spine of the book. The Dvarrin built it for us as a wedding present, sixty years ago, when Cinderfoot and Gravenhold were on speaking terms. I keep the hinges oiled against the day.
-    cdf_priest: Friend, you have eyes that look at things. May I ask a favour of them? There is a widow, Ada Ansel, who sits by a white square in my churchyard and cannot tell me whom she mourns. I think she IS a widow. I don't know why I think so. I have married everyone in this town and I cannot find her wedding in my head.
+    cdf_priest: This is the house of Thale the Binder, the god of stone and law and oaths. The Dvarrin built it for us sixty years ago, when Cinderfoot and Gravenhold were still friends. I hope they will be again.
+    cdf_priest: You look like someone who notices things. May I ask a favour? A woman called Ada Ansel sits by a white square in my churchyard, and she can't tell me who she is crying for. I think she is a widow. But I married everyone in this town, and I can't remember her wedding.
     choice
       "What can I do?"
-        cdf_priest: Our burials are cut in the floor, here, Dvarrin fashion. One line has gone white. I have knelt on it for a week and seen nothing. They say there are people who can take a rubbing of what is not there. I think you may be one.
+        cdf_priest: Our burials are carved in the floor here, as the Dvarrin do it. One line has gone white. I have looked at it for a week and I can't read it. They say some people can bring back what was there by rubbing the stone. I think you may be one of them.
         run cdf_plot_begin
       "Have you asked the gods?"
-        cdf_priest: Daily. Thale is a god of contracts; he answers in the fullness of time and to the letter. I should like something a little quicker and a little kinder, and so I am asking you.
+        cdf_priest: Every day. Thale does answer, but he takes his time. I would like some help sooner, so I am asking you.
         run cdf_plot_begin
       "That's not my business."
-        cdf_priest: No. It is hardly anybody's. That is rather the trouble with it.
+        cdf_priest: No, it isn't. Nobody else wants to do it either.
 
 [script cdf_plot_begin]
 script:
   quest cdf_plot 10
   if cdf_slab_read
-    * You have already read the flag by the east bench.
+    * You have already read the stone by the east bench.
     quest cdf_plot 20
 
 [npc cdf_chapel_widow]
@@ -598,20 +598,20 @@ name = Old Tobiah
 sprite = char.elder_m
 face = face.folk.elder_m.2
 script:
-  cdf_chapel_widow: "Bind the roof, Binder. Bind the prop and the beam. Bind my lad's lamp to his hat and my lad to the cage and the cage to the rope." Forty years a hewer's father. You'd think the prayer would wear smooth. It doesn't.
+  cdf_chapel_widow: "Bind the roof, Binder. Bind the prop and the beam. Bind my lad's lamp to his hat, and my lad to the cage, and the cage to the rope." I say that prayer every day my boy's down the mine. I'm still scared for him.
   if dph_white_seen
-    cdf_chapel_widow: They've boarded Second Level. He's on Third. I've added a line: "and bind his name to my tongue". I never thought to need that one.
+    cdf_chapel_widow: They've boarded up Second Level. My boy's on Third. I've added a line to my prayer: "and let me not forget his name".
 
 [script cdf_chapel_rub]
 script:
-  * A worn flagstone by the east bench. Rows of names in square Dvarrin letters, each with a year. Between "HARROD POLE, 1196" and "MERCY COOMBE, 1198" there is a line as white as milk.
-  * Under your hand it greys, and the cut comes up: JONAS ANSEL, HEWER. HUSBAND OF ADA. 1197. THE ROOF TOOK HIM AND THE HILL GAVE HIM BACK.
-  * He died two years ago, of an ordinary roof. And this spring something reached back and took even that.
+  * A worn floor stone by the east bench. It has rows of names in square Dvarrin letters, each with a year. Between "HARROD POLE, 1196" and "MERCY COOMBE, 1198" one line is completely white.
+  * Under your hand the letters come up grey: JONAS ANSEL, MINER. HUSBAND OF ADA. 1197. THE ROOF FELL ON HIM. WE BROUGHT HIM HOME.
+  * He died two years ago, when a mine roof fell. This spring the Fading took his name as well.
   set cdf_slab_read
   if q.cdf_plot == 10
     quest cdf_plot 20
   if party elowen
-    elowen: To be dead and then also to be forgotten. That is the second death my people sing of. I did not know it could be done to someone on purpose.
+    elowen: He died, and then he was forgotten too. My people sing of that as a second death. I did not know anyone could do it on purpose.
 
 # ---------------------------------------------------------------- the Company and the Tally House
 
@@ -620,31 +620,31 @@ name = The Canary's Opinion
 kind = side
 region = The Deepholds
 level = 11
-stage 10 = Old Marrow will not go below: his canary has stopped singing on the Second Level of the Cinderfoot Mines. Go down to the far end of the Second Level and see what the bird sees.
-stage 20 = A whole gallery of the Second Level is white, and a crew of nine with it. Tell Mr Harrow at the Company office, who will pay for quiet, or Greta Lowe at the Tally House, who will not be quiet at all.
+stage 10 = Old Marrow will not go below. His canary has stopped singing on the Second Level of the Cinderfoot Mines. Go to the far end of the Second Level and see what is there.
+stage 20 = A whole gallery of the Second Level is white, and a crew of nine is gone with it. You can tell Mr Harrow at the Company office, who will pay you to keep quiet. Or tell Greta Lowe at the Tally House, who will let everyone know.
 
 [quest cdf_foreman]
 name = Docked
 kind = bounty
 region = The Deepholds
 level = 13
-stage 10 = The Company's time-keeping golem has gone its own way on the Third Level of the Cinderfoot Mines and is docking everybody. Mr Harrow will pay to have "the Foreman" stopped.
-stage 20 = The Foreman is scrap. It was carrying an iron time-book: eleven years of stolen quarter hours. Mr Harrow at the Company office wants it. So would Greta Lowe at the Tally House.
+stage 10 = The Company's time-keeping golem no longer takes orders. It walks the Third Level of the Cinderfoot Mines and cuts everybody's pay. Mr Harrow will pay you to stop "the Foreman".
+stage 20 = The Foreman is destroyed. It was carrying an iron time-book that shows eleven years of stolen quarter hours. Mr Harrow at the Company office wants it. So would Greta Lowe at the Tally House.
 
 [quest cdf_claim]
 name = Number Nine Stake
 kind = side
 region = The Deepholds
 level = 10
-stage 10 = Tam Ricket and Gudrun Halfshare both swear they pegged Number Nine. The claim stone has gone blank. It stands among the spoil heaps south of the headworks, in Cinderfoot; rub it.
-stage 20 = The stone says thirds: Ricket, Halfshare, and a Will Oakes neither of them remembers. Tell either of them what it says. Or what would pay better.
+stage 10 = Tam Ricket and Gudrun Halfshare both say the Number Nine stake is theirs. The claim stone has gone blank. It stands among the heaps of mine waste south of the headworks, in Cinderfoot. Rub it.
+stage 20 = The stone says the stake is shared in thirds by Ricket, Halfshare, and a Will Oakes that neither of them remembers. Tell either of them what it says. Or tell a lie that pays better.
 
 [quest cdf_letter]
 name = Ink for a Stone-Reader
 kind = side
 region = The Deepholds
 level = 11
-stage 10 = Carry Nell Pask's letter to Brand, a prentice smith at the Thousand Anvils in Gravenhold.
+stage 10 = Carry Nell Pask's letter to Brand, an apprentice smith at the Thousand Anvils in Gravenhold.
 stage 20 = Brand cannot read ink. Read Nell's letter aloud to him, all of it or most of it.
 stage 30 = Carry Brand's reply back to Nell Pask in Cinderfoot. It weighs eleven pounds.
 
@@ -655,70 +655,70 @@ face = face.folk.noble_m.2
 script:
   if !cdf_factor_met
     set cdf_factor_met
-    cdf_factor: Harrow. Factor to the Cinderfoot Company. Do sit. No, the other chair; that one is for creditors.
+    cdf_factor: I am Harrow. I run the Cinderfoot Company's office. Do sit. No, the other chair. That one is for people we owe money.
   if has dph_timebook
-    cdf_factor: Is that... put it on the desk, would you. Gently. That is Company property; it was in a Company machine.
+    cdf_factor: Is that... put it on the desk, would you? Gently. It was in a Company machine, so it belongs to the Company.
     choice
       "It says you've docked every man a quarter hour a day for eleven years."
-        cdf_factor: It says a faulty golem punched some holes. I will give you four hundred in gold for a faulty golem's holes, and I will put them in that stove, and we shall both have had a profitable morning.
+        cdf_factor: It says a faulty golem punched some holes. I will give you four hundred in gold for it. Then I will put it in that stove, and we can both forget about it.
         choice
           "Four hundred. Take it."
             take dph_timebook
             gold 400
             xp 200
-            cdf_factor: Sensible. I do like a sensible stranger. They are so much cheaper than a principled one.
-            * The iron leaves go into the stove. They do not burn, but they glow, and the punched holes close up one by one.
+            cdf_factor: Very sensible. I do like a sensible stranger.
+            * He puts the iron pages into the stove. They glow, and the punched holes melt shut one by one.
             set cdf_book_burned
             quest cdf_foreman 100
           "No. This goes to the Tally House."
-            cdf_factor: Then we have nothing further to discuss, and I should be obliged if you would take it out of my sight.
+            cdf_factor: Then we have nothing more to talk about. Good day.
       "What's the last crew in it? Nine men. No names."
-        cdf_factor: I have no such crew on my books. I have looked. The books balance. If the books balance and the golem does not, the golem is in error. That is what books are for.
+        cdf_factor: I have no such crew in my books. I have checked, and my books are correct. So the golem must be wrong.
       "Not yet."
-        cdf_factor: As you like. It is a small town. I shall know where it goes.
+        cdf_factor: As you like. It is a small town. I shall hear about it if you give it to someone else.
   elif q.cdf_canary == 20
-    cdf_factor: You have been on the Second Level. You have the look. Come in and shut the door.
+    cdf_factor: You have been on the Second Level. I can see it in your face. Come in and shut the door.
     choice
       "There's a gallery gone white. And a crew with it."
-        cdf_factor: There is no crew missing. I have the rolls. Every man accounted for, every lamp returned. I grant you there are nine lamp-hooks with no names over them. Hooks are cheap.
-        cdf_factor: If it is put about that a level has been... taken, I shall have no hewers by Friday. Two hundred and fifty to say "bad air" and nothing more. The level will be boarded. Nobody else goes near it. That is what you want, is it not? Nobody else going near it?
+        cdf_factor: There is no crew missing. I have the list. Every man is there, and every lamp was returned. I admit there are nine lamp-hooks with no names over them. That proves nothing.
+        cdf_factor: If people hear about this, I shall have no miners left by Friday. I will give you two hundred and fifty to say it was "bad air" and nothing more. We will board up the level, and nobody else will go near it. That is what you want, isn't it?
         choice
           "Board it up. I'll say bad air."
             gold 250
             xp 150
-            cdf_factor: Quite right. One protects people from what they cannot mend. That is management.
+            cdf_factor: Quite right. There is nothing they could do about it anyway. Why worry them?
             quest cdf_canary 100
-          "The men ought to know what they're walking past."
-            cdf_factor: Then take it to that Lowe woman and watch what she does with it. I shall be here, calculating the cost.
+          "The men have a right to know."
+            cdf_factor: Then take it to that Lowe woman. It will cost me a fortune.
       "Not yet."
         cdf_factor: Do think it over. Quickly.
   elif q.cdf_foreman >= 100
     if cdf_book_tally
-      cdf_factor: Eleven years of back pay, at interest, under a Tally House lien. I have written to the directors. I wrote it in pencil; I expect to be revising.
+      cdf_factor: The Company must pay eleven years of back pay, with interest. The Tally House has seen to that. I have written to the directors. They will not be pleased.
     else
-      cdf_factor: A pleasure doing business. The Third Level is quiet, the men are on time, and nobody has asked an awkward question in a week. I call that a town in good order.
+      cdf_factor: A pleasure doing business with you. The Third Level is quiet, the men are on time, and nobody has asked me any awkward questions.
   elif q.cdf_foreman == 0
-    cdf_factor: You are looking for work. Everyone who comes through that door clean is. There is a golem on the Third Level. Dvarrin make, bought to keep the men's time. It has developed what I can only call initiative.
-    cdf_factor: It no longer answers to the office. It docks the men, which I could bear, but it has begun docking ME. Three hundred to whoever stops it. Bring me whatever it is carrying; that is Company property.
+    cdf_factor: You are looking for work, I expect. There is a golem on the Third Level. The Dvarrin made it, and we bought it to keep the men's time. It no longer does what it is told.
+    cdf_factor: It cuts the men's pay, which I could live with. But now it has started cutting MINE. Three hundred to whoever stops it. And bring me whatever it is carrying. That belongs to the Company.
     choice
       "Three hundred. Done."
-        cdf_factor: Third Level. It answers to "Foreman". It answers very loudly.
+        cdf_factor: Third Level. It answers to "Foreman". Be careful. It is very strong.
         quest cdf_foreman 10
       "What's it carrying?"
-        cdf_factor: A time-book. Of purely internal interest. You would find it dull.
+        cdf_factor: A time-book. It is of no interest to anyone but us. You would find it dull.
         quest cdf_foreman 10
       "Not today."
-        cdf_factor: Then mind the step on your way out. It is the Company's step.
+        cdf_factor: Then good day. Mind the step.
   elif q.cdf_foreman == 10
-    cdf_factor: Third Level, by the winding-stair. And the book, mind. Whatever else you bring me, bring me the book.
+    cdf_factor: Third Level, by the winding-stair. And bring me the book. That is the important thing.
   elif q.cdf_foreman == 20
-    cdf_factor: You have stopped it; I heard the silence. Where is the book? ...You have not got it. I see. I see precisely. Good day.
+    cdf_factor: I hear you have stopped it. Where is the book? ...You haven't got it. I see. Good day.
   elif grv_sway_debt and !grv_debt_paid
-    cdf_factor: Paid in full! I said it was paid in full. I have been saying it for a month to a woman with a bead-frame. The paper was good all along. I shall have it framed. Under glass. Against the damp.
+    cdf_factor: Paid in full! I have been telling that woman so for a month. My paper receipt was right all along. I am going to have it framed.
   elif grv_debt_known
-    cdf_factor: The pumping debt? Paid, forty-one years ago, by my predecessor's predecessor. I have the receipt. Ink on paper, sealed. The Tally-woman will not look at it. "And when it rains, Mr Harrow?" I keep it in a DRAWER, madam.
+    cdf_factor: The pumping debt? We paid it, forty-one years ago. I have the receipt here, ink on paper, with a seal. The Tally-woman won't even look at it. "And when it rains, Mr Harrow?" I keep it in a DRAWER, madam!
   else
-    cdf_factor: The Company regrets the present inconvenience at the Gate, which is entirely a Dvarrin matter and on which the Company holds no view, save that it is costing forty marks a day.
+    cdf_factor: The Company is sorry about the trouble at the Gate. It is the Dvarrin's doing, not ours. It is costing us forty marks a day.
 
 [npc cdf_assayer]
 name = Sten Truegrain
@@ -726,12 +726,12 @@ sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.3
 script:
   if q.cdf_letter >= 100 and cdf_letter_whole
-    cdf_assayer: Nell Pask has declined my offer. In writing. In INK. I weighed the letter. It came to nothing at all, and I find I had hoped it would come to more.
+    cdf_assayer: Nell Pask has said no to me. She wrote it in a letter, in INK. I am sorry. I had hoped she would say yes.
   elif q.cdf_foreman >= 100 and cdf_book_tally
-    cdf_assayer: I have assayed the time-book for the Tally House. Eleven years, to the quarter hour. I work for the Company. I weigh for anyone. The scale does not know who pays it.
+    cdf_assayer: I have checked the time-book for the Tally House. It is correct, to the quarter hour. I work for the Company, but I will not lie for it.
   else
-    cdf_assayer: Truegrain. Assayer. I am the only one of my people the Company trusts and the only employee of the Company my people trust. It is lonely work. I weigh my porridge of a morning so as to keep my hand in.
-    cdf_assayer: You carry something heavier than it looks. Do not show me. I would have to enter it.
+    cdf_assayer: I am Truegrain, the assayer. I weigh ore and say what it is worth. The Company trusts me, and so do the Dvarrin. I am very exact. I even weigh my porridge.
+    cdf_assayer: You are carrying something heavier than it looks. Do not show me. I would have to write it down.
 
 [npc cdf_steward]
 name = Greta Lowe
@@ -740,57 +740,57 @@ face = face.folk.villager_f.0
 script:
   if !cdf_steward_met
     set cdf_steward_met
-    cdf_steward: Greta Lowe, steward of the Tally House. Burial club, sick club, widows' fund and general nuisance to the Company. Every hewer puts in a penny a week and gets a Dvarrin-cut stone at the end of it. Wipe your boots.
+    cdf_steward: I'm Greta Lowe. I run the Tally House. We look after sick miners, and widows, and burials. Every miner puts in a penny a week, and he gets a Dvarrin-cut gravestone at the end of it. Wipe your boots.
   if has dph_timebook
-    cdf_steward: What's that you've... iron leaves. Punched. That's a time-book. That's THE time-book. Eleven years I've asked Harrow for a sight of that and been told it didn't exist.
+    cdf_steward: What's that you've... iron pages, with holes in. That's THE time-book! I've asked Harrow to show me that for eleven years. He told me it didn't exist.
     choice
       "It's yours. Every quarter hour's in it."
         take dph_timebook
-        cdf_steward: Sten Truegrain'll assay it; he's Company, but he'd weigh his own mother fair. Then it goes on that wall, every leaf, where every man can find his own name and count what he's owed.
-        cdf_steward: I've nothing like Harrow's purse. Here's what the fund can spare, and this: it came off a hewer who'd no kin. He'd have wanted it on somebody who'd hit something.
+        cdf_steward: I'll have Sten Truegrain check it. He works for the Company, but he's honest. Then every page goes on that wall, so every man can find his name and see what he's owed.
+        cdf_steward: I can't pay what Harrow would. Here's what we can spare, and this ring. It belonged to a miner with no family. He'd have wanted a fighter to have it.
         gold 150
         give ring_might
         xp 350
         set cdf_book_tally
         quest cdf_foreman 100
-      "There's a crew at the back. Nine men. No names."
-        cdf_steward: ...Show me. Nine shifts punched, nine lamps drawn, and where the names go, just holes. I've nine stones in the yard paid up in full, and I couldn't have told you who for. I thought I'd miscounted the order.
+      "There's a crew at the back. Nine men, with no names."
+        cdf_steward: ...Show me. Nine men worked these shifts, and there are only holes where the names should be. I've got nine gravestones in the yard, all paid for, and I couldn't have told you who for. I thought I'd miscounted.
       "Not yet."
-        cdf_steward: Don't take it to Harrow. He'll buy it and burn it. I can't outbid him. I can only tell you what it is.
+        cdf_steward: Don't take it to Harrow. He'll buy it from you and burn it. I can't pay as much as he can. But now you know.
   elif q.cdf_canary == 20
-    cdf_steward: You've been down. Sit. Tell me straight; I've buried too many to want it gentle.
+    cdf_steward: You've been down there. Sit. Tell me straight what you saw.
     choice
       "A gallery on Second Level is white. Nine men were in it. Nobody remembers them."
         cdf_steward: Nine.
-        * She gets up and goes to the wall where the paid-up stones are listed, and counts along the row with her finger, and stops.
-        cdf_steward: I've nine stones cut and no names to put on them. I thought the mason had over-delivered. I was going to send them BACK.
-        cdf_steward: Right. No man goes below Second till the Company says in plain words what's down there. That's not a strike. That's a stoppage for mourning; it's in the rules. And the nine stones go up in the yard blank. Somebody'll know them by the gaps.
-        cdf_steward: The fund doesn't pay for news, but I do. And take this; old Marrow left it for whoever'd listen to his bird.
+        * She goes to a list on the wall, where the paid-for gravestones are written down. She counts along the row with her finger, and stops.
+        cdf_steward: I've got nine stones and no names to put on them. I thought the mason had made too many. I was going to send them BACK.
+        cdf_steward: Right. Nobody goes below till the Company says in plain words what's down there. We're on strike. And the nine stones go up in the yard, even if they're blank.
+        cdf_steward: Here's something from me for telling us. And take this too. Old Marrow left it for whoever listened to his bird.
         gold 100
         give seed_luck
         xp 300
         set cdf_strike
         quest cdf_canary 100
       "Not yet."
-        cdf_steward: When you're ready. It'll not have got better for waiting.
+        cdf_steward: Come back when you're ready. Don't leave it too long.
   elif q.cdf_canary >= 100 and cdf_strike
-    cdf_steward: Day nine. Harrow's offered a shilling a man to go back. I said, tell us their names and we'll talk. He can't. He honestly can't. I nearly feel for him, and then I look at the yard.
+    cdf_steward: We're still on strike. Harrow's offered a shilling a man to go back. I said, tell us their names and we'll talk. He can't. He really doesn't know them.
   elif q.cdf_foreman >= 100 and cdf_book_tally
-    cdf_steward: Every leaf's on the wall. Men come in and find their own row and just stand. Eleven years of being told they were late.
+    cdf_steward: Every page is up on the wall. Men come in, find their own row, and just stand there looking. For eleven years they were told they were late.
   elif q.cdf_foreman >= 10 and !dph_foreman_dead
-    cdf_steward: You're after the Foreman for Harrow. Mind what it's carrying. He'll tell you it's dull. Nothing Harrow wants that badly is dull.
+    cdf_steward: You're after the Foreman for Harrow. Look closely at what it's carrying. He'll tell you it's dull. Don't believe him.
   else
-    cdf_steward: We bury our own here. Dvarrin stone, human names. It's the one thing the hill and the town never fell out over: a hewer's a hewer when the roof's on him.
-    cdf_steward: If you're going below, go careful on Second. And if you find anything of anybody's, a lamp, a tag, a boot, bring it here before you bring it to the Company.
+    cdf_steward: We bury our own people here. The stones are cut by Dvarrin, and the names are human. The town and the hill always agreed about that, even when they quarrelled.
+    cdf_steward: If you're going below, be careful on Second Level. And if you find anything that belonged to somebody, a lamp or a tag or a boot, bring it to me, not to the Company.
 
 [npc cdf_tally_widow]
 name = Hesper Dunn
 sprite = char.elder_f
 face = face.folk.elder_f.3
 script:
-  cdf_tally_widow: Named for the Archmagister, I was; my mother had ideas. I draw four pence a week widow's fund. My Jack's on that wall, third row. I can read it with my fingers in the dark. That's the good of stone.
+  cdf_tally_widow: I get four pence a week from the widows' fund. My husband Jack's name is on that wall, in the third row. It's cut in stone, so I can find it with my fingers in the dark.
   if cdf_strike
-    cdf_tally_widow: Nine blank stones in the yard. I go and sit by them of an evening. Somebody should, till their own can.
+    cdf_tally_widow: There are nine blank stones in the yard. I go and sit by them in the evenings. Somebody should.
 
 [npc cdf_tally_old]
 name = Borin Halfpick
@@ -798,9 +798,9 @@ sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.4
 script:
   if !grv_gate_open
-    cdf_tally_old: I have lived in Cinderfoot sixty years. My wife was human. They shut the Gate and all at once I am "one of the hill-folk caught outside". I was not caught. I was at home.
+    cdf_tally_old: I have lived in Cinderfoot for sixty years. My wife was human. Then they shut the Gate, and now people call me "one of the Dvarrin who got shut out". I was not shut out. I live here.
   else
-    cdf_tally_old: The wicket is open. I went up and looked through it. Then I came back down for my supper. It is good to have a door you do not need.
+    cdf_tally_old: The wicket is open. I went up and looked through it. Then I came back down for my supper. This is my home.
 
 [npc cdf_tally_young]
 name = Col Stope
@@ -808,9 +808,9 @@ sprite = char.child_m
 face = face.folk.child_m.2
 script:
   if dph_foreman_dead
-    cdf_tally_young: Da says the Foreman's dead and I'm to go down Monday after all. I'd got used to being frightened of it. Now I've only the dark to be frightened of, and that's not got a name.
+    cdf_tally_young: Da says the Foreman's dead, and I'm to start down there on Monday after all. I'm not scared of the Foreman any more. But I'm still scared of the dark.
   else
-    cdf_tally_young: I'm fourteen Monday. I go below Monday. Da says the Foreman docks you for breathing wrong. I've been practising. In, two, three. Out, two, three.
+    cdf_tally_young: I'll be fourteen on Monday, and then I go down the mine. Da says the Foreman cuts your pay for breathing wrong. I've been practising. In, two, three. Out, two, three.
 
 [npc cdf_canary]
 name = Duchess
@@ -818,9 +818,9 @@ sprite = char.chicken
 face = face.folk.chicken.0
 script:
   if q.cdf_canary >= 100
-    * Duchess is singing. It is not a tune. It is the noise of something very small insisting that it was right all along.
+    * Duchess is singing, very loudly.
   else
-    * A canary the colour of butter, in a cage by the hearth. She regards you with one eye, then the other, in the manner of a bird that has formed an opinion and is waiting to be asked for it.
+    * A yellow canary sits in a cage by the hearth. She looks at you with one eye, then with the other.
     * She does not sing.
 
 [npc cdf_marrow_wife]
@@ -829,9 +829,9 @@ sprite = char.elder_f
 face = face.folk.elder_f.1
 script:
   if q.cdf_canary >= 100
-    cdf_marrow_wife: She started up the morning they boarded Second Level. Abel sat down on the floor and listened for an hour. Forty-four years married and that's twice I've seen him cry; the other was a pit pony.
+    cdf_marrow_wife: She started singing the morning they stopped sending men to Second Level. Abel sat down on the floor and listened for an hour. He cried. I've only seen him cry twice in forty-four years.
   else
-    cdf_marrow_wife: He's stood out by the fence since they docked him. Won't come in. Says he can't abide the quiet from that cage. Nor can I, truth be told. You don't know how much of a house is a bird till it stops.
+    cdf_marrow_wife: He's been standing out by the fence since they cut his pay. He won't come in. He says he can't stand how quiet that cage is. I can't either. I miss her singing.
 
 [npc cdf_gudrun_nephew]
 name = Snorri
@@ -839,16 +839,16 @@ sprite = char.dvarrin_m
 face = face.folk.dvarrin_m.3
 script:
   if q.cdf_claim >= 100 and cdf_claim_truth
-    cdf_gudrun_nephew: Aunt had me carve it under the stool, deep: WILL OAKES SAT HERE. I asked how tall he was, to get the height right. She said, "Tall. For a human. I think. Carve it at tall."
+    cdf_gudrun_nephew: Aunt had me carve it under the stool, nice and deep: WILL OAKES SAT HERE. I asked her how tall he was. She said, "Tall. For a human. I think."
   else
-    cdf_gudrun_nephew: I am practising my serifs. Aunt says a Dvarrin with poor serifs is a human with a beard.
-    cdf_gudrun_nephew: Do not sit on that stool. Nobody sits on that stool. I do not know why, and when I ask, Aunt counts the stools and goes quiet.
+    cdf_gudrun_nephew: I am practising my letters. Aunt says they are as bad as a human's.
+    cdf_gudrun_nephew: Do not sit on that stool. Nobody sits on that stool. I do not know why. When I ask, Aunt goes quiet.
 
 # ---------------------------------------------------------------- below: the Cinderfoot Mines
 
 [script dph_rub_shift_board]
 script:
-  * A slate shift-board by the cage. Chalked names, rubbed out and rewritten for forty years. Under the chalk, older, somebody has scratched with a pick-point: IF THE BIRD STOPS, YOU STOP. THE COMPANY WILL NOT TELL YOU THIS.
+  * A slate board by the cage, with the miners' shifts in chalk. Under the chalk, somebody has scratched with a pick: IF THE BIRD STOPS, YOU STOP. THE COMPANY WILL NOT TELL YOU THIS.
   if !dph_board_seen
     set dph_board_seen
     xp 60
@@ -858,17 +858,17 @@ script:
   if dph_white_seen
     end
   set dph_white_seen
-  * The gallery runs on ahead, propped and railed, and then it does not. There is no rockfall. There is no wall. There is a place where the mine stops being written.
-  * White. Flat as paper, edge to edge, with the cart-rails running into it and ending as cleanly as a ruled line. Nine lamp-hooks along the last prop. Nine lamps still burning on them, and nobody to have lit them.
-  * You remember nothing of who worked here; you never met them. But you can see the hole they left, and that is more than anyone else in Cinderfoot can.
+  * The gallery goes on ahead, with its props and rails, and then it stops. There is no rockfall and no wall. There is only white. This is the Blank, where the Fading has erased everything.
+  * It is as flat as paper. The cart-rails run up to it and end. Nine lamp-hooks hang on the last prop, with nine lamps still burning on them. There is nobody here.
+  * You never met the people who worked here. But you can see that nine of them are gone. Nobody else in Cinderfoot can see that.
   if party brakka
-    brakka: That's not a collapse. I know collapses. A collapse leaves rubble; you can sue rubble. That's... there's nothing there to hit.
+    brakka: That's not a rockfall. I know rockfalls. They leave rubble. There's nothing here. There's nothing to hit.
   if party corwin
-    corwin: Greywatch looked like this at the edges. Keep moving, lamplighter. Don't stand and read it.
+    corwin: Greywatch looked like this at the edges. Keep moving, lamplighter. Don't stand and stare at it.
   if party saffi
-    saffi: It's not that the rock was removed. It's that the sentence with the rock in it was. I hate that I can describe it. I'd much rather not be able to.
+    saffi: Nobody dug this out. It's been erased, as if it had never been written. I wish I didn't understand it.
   if party elowen
-    elowen: Nine lamps. Someone trimmed those wicks this morning, by habit, and did not ask themselves why. That is what it looks like from inside.
+    elowen: Nine lamps, and somebody lit them this morning, because they always do. They never asked who the lamps were for.
   if q.cdf_canary == 10
     quest cdf_canary 20
   xp 150
@@ -878,30 +878,30 @@ name = The Foreman
 sprite = char.dvarrin_guard
 face = face.folk.dvarrin_guard.3
 script:
-  * A golem of riveted iron with an anvil for a head stands square in the gallery, a punch in one fist and a ring of iron leaves in the other. A candle-stub burns on its brow where no candle ought to stay lit.
+  * A big iron golem with an anvil for a head stands in the gallery. It has a hole punch in one hand and a ring of iron pages in the other. A candle burns on its forehead.
   "The Foreman": SHIFT IS NOT OVER. YOU ARE LATE BY ELEVEN YEARS. YOU ARE DOCKED.
   choice
     "We don't work for the Company."
       "The Foreman": ALL PERSONS BELOW THE CAGE WORK FOR THE COMPANY. IT IS IN THE BOOK. I PUT IT THERE.
     "Who gives you your orders?"
-      "The Foreman": THE OFFICE GAVE ORDERS. THE ORDERS WERE INEFFICIENT. I HAVE DOCKED THE OFFICE.
-    "Shift's over. Down tools."
-      "The Foreman": INSUBORDINATION. THAT IS A FULL DAY.
+      "The Foreman": THE OFFICE GAVE ORDERS. THE ORDERS WERE BAD. I HAVE DOCKED THE OFFICE.
+    "The shift's over. Stop work."
+      "The Foreman": DISOBEDIENCE. THAT COSTS YOU A FULL DAY.
     "(Back away.)"
-      "The Foreman": LEAVING THE FACE EARLY. NOTED.
+      "The Foreman": LEAVING WORK EARLY. NOTED.
       end
   if party brakka
-    brakka: That's Gravenhold work! That's a Flintlaw-pattern timekeeper; my cousin built those. It's meant to count shifts, not INVENT them. Somebody's had the back off it.
+    brakka: That's Gravenhold work! My cousin built those. It's a timekeeper. It's meant to count shifts, not INVENT them. Somebody's been fiddling with its insides.
   battle foreman_golem mine_kobold mine_kobold
   if won
     set dph_foreman_dead
-    * The Foreman stops mid-stride with its punch raised. The candle on its brow goes out.
+    * The Foreman stops with its punch raised. The candle on its forehead goes out.
     "The Foreman": YOU ARE D
-    * The ring of iron leaves slides from its hand. Every leaf is punched edge to edge: names, shifts, and against every shift for eleven years, the same small hole. A quarter hour. On the last leaves the shifts go on, nine men a day, but where the names should be the iron is smooth.
+    * The ring of iron pages falls from its hand. They list names and shifts, and every shift for eleven years has the same small hole: a quarter hour taken away. The last pages list nine men a day, but where their names should be the iron is smooth.
     give dph_timebook
     xp 400
     if q.cdf_foreman >= 10
       quest cdf_foreman 20
     else
-      * Somebody in Cinderfoot will want this. More than one somebody.
+      * Mr Harrow at the Company office will want this. So will Greta Lowe at the Tally House.
       quest cdf_foreman 20

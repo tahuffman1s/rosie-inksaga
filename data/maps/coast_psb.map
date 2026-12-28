@@ -10,7 +10,7 @@ level = 18
 enter = psb_enter
 A = mark
 B = trigger psb_nib_scene on : if q.mq05 >= 20 and !nib_joined
-E = sign "PORT SABLE. A free city. No king's writ is needed here, and none will help you."
+E = sign "PORT SABLE. A free city. We have no king."
 G = npc psb_watch_gate
 J = npc psb_redactor_asker if q.mq05 >= 30 and !plume_tides and !psb_askers_gone
 K = npc psb_fishwife
@@ -255,7 +255,7 @@ encounters = -
 A = warp psb_city O on +
 B = npc psb_tally_clerk
 C = npc psb_pilot_retired
-D = sign "NOTICE. The light on Lantern Rock is OUT. Ships enter by day or by prayer. Masters with complaints may address them to the hag."
+D = sign "NOTICE. The light on Lantern Rock is OUT. Ships may enter by day only."
 grid:
 #################
 #################
@@ -381,7 +381,7 @@ kind = interior
 encounters = -
 A = warp psb_city 4 on +
 B = npc psb_doctor_pell
-C = sign "A cabinet of wax cylinders, each labelled in a tiny hand: 'Tide-song, 3rd verse, NOT IT.' 'Tide-song, 3rd verse, NEARLY.' 'Gull.'"
+C = sign "A cabinet of wax cylinders, each with a tiny label: 'Tide-song, 3rd verse, NOT IT.' 'Tide-song, 3rd verse, NEARLY.' 'Gull.'"
 grid:
 #################
 #################

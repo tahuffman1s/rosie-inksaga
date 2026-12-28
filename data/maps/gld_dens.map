@@ -12,7 +12,7 @@ A = warp hcl_city M on +
 I = npc gld_ibid
 N = npc gld_passim
 M = npc gld_maud_den
-V = sign "A jam jar of violets on the table. Fresh this morning. Thieves like a nice table."
+V = sign "A jam jar of violets on the table. They are fresh this morning."
 C = chest smoke_bomb 2
 F = npc gld_fingers
 grid:
@@ -47,7 +47,7 @@ enter = gld_enter_den_zah
 A = warp zah_city M on +
 O = npc gld_opcit
 N = npc gld_passim
-V = sign "A brass cup of violets on a rug, a thousand miles from the nearest hedgerow. Somebody waters them."
+V = sign "A brass cup of fresh violets on a rug. Violets do not grow anywhere near here. Somebody waters them."
 C = chest eyewash 2
 D = npc gld_dalila
 B = npc cmp_bookseller
@@ -83,10 +83,10 @@ enter = gld_enter_den_psb
 A = warp psb_city M on +
 S = npc gld_sal
 N = npc gld_passim
-V = sign "Violets in a chipped rum mug. Sal says she doesn't know who brings them. Sal is lying, but only about knowing."
+V = sign "Violets in a chipped rum mug. Sal says she doesn't know who brings them."
 L = rub tom_clue_letters
 D = warp gld_vault_1 < on d if q.gld_t07 >= 10
-E = sign "A trapdoor, nailed shut and painted to look like floor. Not very well."
+E = sign "A trapdoor, nailed shut and painted to look like the floor. It is not a good paint job."
 C = chest frost_flask 2
 K = npc gld_keel
 B = npc cmp_pawnbroker
@@ -124,10 +124,10 @@ B = npc gld_benedick
 P = npc gld_pim
 S = npc gld_stationer
 R = rub gld_practice_stone
-Q = sign "The Register of Glyphs. Thirty columns. Twenty-nine headings. The thirtieth is ruled and left empty, and has been since about the year 900."
-H = sign "A portrait wall: every Archmagister since the founding, each holding a lamp."
+Q = sign "The Register of Glyphs, the magic signs. It has thirty columns but only twenty-nine headings. The thirtieth has been empty since about the year 900."
+H = sign "Portraits of every Archmagister since the Order began. Each one is holding a lamp."
 T = npc gld_tutor
-E = sign "The Index of Works Not to Be Consulted. It is chained shut. The chain has been oiled recently."
+E = sign "The Index of Works Not to Be Consulted. The book is chained shut. The chain has been oiled recently."
 grid:
 #################
 #kkkk#H.h.#kkkkE#
@@ -156,8 +156,8 @@ dark = 0
 A = mark
 T = trigger cmp_bridge_scene on =
 R = rub cmp_bridge_rub on =
-S = sign "HARROW'S FORD, 1 FURLONG. Somebody has leaned the post back upright, many times. It points across the river at nothing."
-G = sign "Twelve flat stones in a row on the bank, where twelve people once sat like wet washing. Nobody set them out. People sat, and the stones stayed warm, and moss has never taken."
+S = sign "HARROW'S FORD, 1 FURLONG. The post has fallen and been put back up many times. It points across the river, but there is nothing there."
+G = sign "Twelve flat stones in a row on the bank. Twelve people once sat here, soaked from the river. The stones are still warm, and no moss grows on them."
 C = chest salve 2
 grid:
 %%%%%%%%%%%%%%%%%
@@ -186,8 +186,8 @@ level = 15
 dark = 1
 A = mark
 T = trigger cmp_gallery_scene
-S = sign "GALLERY NINE. CLOSED BY ORDER OF THE MOOT. 62 YEARS WITHOUT A COLLAPSE. Someone has chiselled out the 62 and left the socket empty."
-G = sign "A stack of slabs, sixty of them, each a writ of grievance, each neatly served on a mountain that did not reply. The bottom ones have moss."
+S = sign "GALLERY NINE. CLOSED BY ORDER OF THE MOOT. 62 YEARS WITHOUT A COLLAPSE. Someone has chiselled out the 62."
+G = sign "A stack of sixty stone slabs. Each is a legal complaint against the mountain. The bottom ones have moss on them."
 R = rub cmp_gallery_rub
 C = chest draught 2
 grid:

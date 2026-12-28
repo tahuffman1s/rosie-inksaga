@@ -23,7 +23,7 @@ K = npc asm_cat
 J = npc asm_bellman
 H = rub asm_rub_grave
 Z = chest seed_will
-S = sign "Here lie those who were read to the end. The blank stones are not unfinished. They are accurate."
+S = sign "Here lie those whose lives were read to the end. Do not fill in the blank stones. They had names once."
 M = npc asm_mourner
 grid:
 ##################################

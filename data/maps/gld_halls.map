@@ -58,7 +58,7 @@ P = npc gld_kit
 R = npc gld_sib
 X = rub tom_clue_hook
 Y = npc gld_maud_lodge if !q.gld_t10 or q.gld_t10 >= 100
-Z = sign "The Wall of Names. Forty-one hooks. Count them if you like; the Lodgemaster does."
+Z = sign "The Wall of Names. There are forty-one hooks. The Lodgemaster counts them every night."
 1 = npc cmp_corwin if corwin_joined
 2 = npc cmp_saffi if saffi_joined
 3 = npc cmp_elowen if elowen_joined
@@ -306,7 +306,7 @@ T = trigger gld_board
 P = npc gld_garrick
 R = npc gld_wynn
 X = rub tom_clue_pack
-Z = sign "The board. One notice. It has been one notice for some time."
+Z = sign "The board. There is one notice on it."
 1 = npc cmp_corwin if corwin_joined
 2 = npc cmp_saffi if saffi_joined
 3 = npc cmp_elowen if elowen_joined

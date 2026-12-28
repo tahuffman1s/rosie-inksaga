@@ -2,29 +2,29 @@
 
 [script pal_rub_milestone]
 script:
-  * A milestone, snow-capped. The face of it is smooth. You sweep your glove across and the numerals come up grey, like breath on glass.
-  "The milestone": FARROWDEAN 2. HALLET'S CROSS 5. NORTHMARCH FAIR 9. And below, scratched with a nail: none of these. turn back. A.V.
+  * A milestone with snow on top. The front looks smooth. You rub it with your glove, and grey letters come up.
+  "The milestone": FARROWDEAN 2. HALLET'S CROSS 5. NORTHMARCH FAIR 9. Below that, someone has scratched with a nail: none of these. turn back. A.V.
   if !pal_rubbed_mile
     set pal_rubbed_mile
     xp 700
-    * Three places. You have never heard of any of them. Neither has anyone. That is not the same as their not having been.
+    * Three places. You have never heard of any of them. They have all been erased.
 
 [script pal_road_ambush]
 script:
   if pal_ally_sylvar
-    * The second league. A ditch runs beside the Road here, and in the ditch lie six white hounds with no faces, each with a grey-fletched arrow standing in it as neat as a pin in a map.
-    * Someone has tied a strip of green cloth to the lamp-post. Sylvar knot. It means: this ground has been walked by friends.
+    * This is the second league. A ditch runs beside the Road. Six white hounds with no faces lie dead in it, each with a grey-feathered arrow in it.
+    * Someone has tied a strip of green cloth to the lamp-post. It is a Sylvar sign. It means: friends have been here, and the way is safe.
     if party elowen
-      elowen: Ithiel's fletching. She always did pull a hair to the left. Six shots, six. She will be unbearable about it for a century.
+      elowen: Those are Ithiel's arrows. Six shots, six hounds. She will talk about it for a hundred years.
     xp 1500
   else
-    * The second league. A ditch runs beside the Road, and the snow in the ditch is the wrong white: not fallen, but waiting.
-    * It stands up. Six outlines, hound-shaped, with nothing inside the outline at all.
+    * This is the second league. A ditch runs beside the Road. The snow in the ditch is moving.
+    * Six shapes stand up out of it. They look like hounds, but they are white all through and have no faces.
     if party elowen
-      elowen: There should have been wardens here. This is exactly the ground we would have held. ... I let them forget how. Loose when I loose.
+      elowen: My people should have been here to guard this ground. But I let them forget how. ... Shoot when I shoot.
     battle pale_stalker pale_stalker pale_stalker noflee
     battle pale_stalker pale_stalker white_thing noflee
-    * The ditch is only a ditch. The lamp-post beyond it has gone out. You light it. It is your trade.
+    * The ditch is empty now. The lamp-post beyond it has gone out. You light it again.
     xp 2500
 
 [npc pal_dog]
@@ -32,19 +32,19 @@ name = Old Nothing
 sprite = char.dog
 face = face.folk.dog.0
 script:
-  * The third league. A dog as big as a calf is standing in the Road. It is white as the others are, but the white has a grey rim to it, like a coin worn at the edge, and it has, very faintly, a face.
-  * It does not growl. It looks at you the way a dog looks at a stranger wearing its master's coat. Behind it the pack lies down in the snow, and waits to be told.
+  * This is the third league. A dog as big as a calf stands in the Road. It is white like the others, but it is grey round the edges. If you look hard, you can see it has a face.
+  * It does not growl. It looks at you as if it is trying to remember you. Behind it the pack lies down in the snow and waits.
   if has lst_collar
-    * The collar in your pack is warm. Brass, rubbed nearly smooth: MERIT.
+    * The collar in your pack feels warm. You look at the tag again: MERIT.
     choice
       "Merit. Here, boy. Merit."
-        * Both ears come up. Not white ears. Grey, and one of them torn, from a fight with a badger eleven years ago that only one man alive ever knew about and that man has forgotten.
-        * The dog comes forward a step at a time, as you would walk on a floor you had been told was not there. It puts its nose against the collar. It makes a sound.
+        * Both ears come up. They are turning grey. One of them is torn, from an old fight with a badger.
+        * The dog comes forward slowly, one step at a time. It puts its nose against the collar and whines.
         if party mari
-          mari: Oh. He was nearly nothing, and he came back for the sound of his name. That is the whole of what I know about the world, in a dog.
+          mari: Oh. He was nearly gone, and he came back when he heard his name.
         if party nib
-          nib: Nib has changed Nib's mind about dogs. Do not tell the dog.
-        * You buckle the collar. The pack behind him gets up and goes away north, without a leader, in no hurry. The grey dog turns his face toward Lastlight and sets off at the trot of an animal that is late for supper.
+          nib: Nib likes this dog. Do not tell the dog.
+        * You buckle the collar on. The rest of the pack gets up and goes away north. The grey dog turns toward Lastlight and trots off home.
         take lst_collar
         set pal_dog_saved
         set pal_dog_done
@@ -53,25 +53,25 @@ script:
       "It's a monster with a dog's shape. End it."
         run pal_dog_fight
       "(Back away.)"
-        * It watches you go. It does not follow. It turns its head, once, toward the south, where the town is.
+        * It watches you go. It does not follow. It turns its head once and looks south, toward the town.
   else
     choice
       "End it."
         run pal_dog_fight
       "(Back away. Something about it.)"
-        * It watches you go. It turns its head, once, toward the south, where the town is, and a small brown dog lies every day at the edge of a white square.
+        * It watches you go. It turns its head once and looks south, toward the town. You remember the small brown dog there, who lies beside a white square all day.
 
 [script pal_dog_fight]
 script:
   battle pale_stalker pale_stalker pale_stalker white_thing noflee
-  * The big one goes down last. In the moment before it is only snow it has a torn ear, and a brown eye, and a look of considerable surprise.
+  * The big one goes down last. Just before it turns to snow, you see that it has a torn ear and brown eyes. It was somebody's dog once.
   set pal_dog_done
   xp 3000
   quest pal_hunt 20
 
 [script pal_rub_cart]
 script:
-  * A carter's wagon, on its side, half in and half out of the white. The half that is in has no edges. You rub the tail-board that is left.
+  * A carter's wagon lies on its side. Half of it has been swallowed by the white. You rub the board at the back.
   "The tail-board": J. HALLET & SON, CARRIERS. Under it, in chalk: & DAUGHTER, THANK YOU VERY MUCH.
   if !pal_rubbed_cart
     set pal_rubbed_cart
@@ -80,26 +80,26 @@ script:
 
 [script pal_road_toll]
 script:
-  * The fourth league. Across the Road stands a gate with nothing either side of it: two white posts and a white bar, and in front of the bar a knight in white plate with a blank mask, and two Hierophants behind.
-  "White paladin": The Road is closed. By order of the Lord Redactor. What is beyond it is being put in order and may not be disturbed.
+  * This is the fourth league. A white gate stands across the Road. In front of it is a knight in white armour with a blank mask. Two Hierophants stand behind. They are Redactors, the people who erase things for Vael.
+  "White paladin": The Road is closed by order of the Lord Redactor. Nobody may pass.
   if lst_passphrase
     choice
       "Stet nihil."
-        * Let nothing stand. The words taste of chalk. The paladin's mask tilts. It had not occurred to him, or to anyone who drilled him, that the phrase could be said by somebody who did not mean it.
-        "White paladin": ... Pass, brother. Sister. Pass.
-        * They lift the bar. You walk through. You are forty yards on before one of the Hierophants says, slowly, "That one had a lamp."
+        * It means "let nothing stand". The paladin tilts his head. He has never heard a stranger say it.
+        "White paladin": ... Pass, friend.
+        * They lift the bar and you walk through. You are forty yards away before one of the Hierophants says, slowly, "That one had a lamp."
         if party nib
-          nib: Nib has talked past many doors. Nib has never done it with the other fellow's own prayer. That was BEAUTIFUL. Walk faster.
+          nib: Nib has talked past many doors, but never with the other fellow's own password. That was BEAUTIFUL. Walk faster.
         xp 3500
         end
       "I'd rather not say it. Stand aside."
-        "White paladin": Then you are in error, and I am the correction.
+        "White paladin": Then you are an error, and I will correct you.
   else
-    "White paladin": You carry a light. Put it out and you may kneel here until you are eased. Keep it and you are in error, and I am the correction.
+    "White paladin": You carry a light. Put it out, kneel, and we will take your memories away. If you keep it, you are an error, and I will correct you.
     if party corwin
-      corwin: White plate. Caldermark cut under the paint; look at the pauldron. That was one of ours. He'll fight like one of ours. Don't expect him to be stupid.
+      corwin: Look at the shoulder-plate. That's Caldermark armour, painted white. He used to be one of ours, so he'll know how to fight. Be careful.
   battle redactor_paladin redactor_hierophant redactor_hierophant noflee
-  * The white bar lies in two pieces. Under the paladin's mask is a man of about forty with a garrison haircut and no expression. On the inside of the mask someone has scratched, small: HOLT. SO I KNOW.
+  * The white gate lies in two pieces. Under the paladin's mask is a man of about forty with a soldier's haircut. Inside the mask he has scratched his own name: HOLT. SO I KNOW.
   xp 3500
 
 # -------------------------------------------------------- the Frozen Sentence
@@ -107,48 +107,48 @@ script:
 [script pal_fs_gate]
 script:
   set pal_fs_entered
-  * The glacier comes down between two shoulders of rock like a great page slid half out of a shelf. It is blue inside. And the blue is full of shapes: strokes, loops, the ghosts of letters a furlong high.
+  * The glacier comes down between two shoulders of rock. It is blue inside, and full of dark lines and loops. They are letters, some of them as tall as a tower.
   if pal_ally_dvarrin
-    * Where the ice-wall should be there is a doorway: square, braced with four timbers, the cut faces dressed as smooth as a hall. On the lintel is a maker's mark and under it, chiselled: MIND YOUR HEAD. T. EMBERJAW.
-    * Beside the door lie two long shapes under tarpaulin, with steam still coming off them. The Dvarrin did not only cut the door. They met what lived in it.
+    * The Dvarrin have cut a square doorway in the ice and braced it with four timbers. Over it is carved: MIND YOUR HEAD. T. EMBERJAW.
+    * Beside the door two long shapes lie under a sheet, still steaming. They are frost wyrms. The Dvarrin have killed them for you.
     if party brakka
       brakka: Braced, pinned AND signed. And he's used a king-post! On ICE! Oh, I'm going to have to say something nice to Thurn. I'll hate that.
     xp 2000
   else
-    * There is no door. There is a wall of ice, and a crack in it the width of a person, and in the crack two long stone-scaled heads with frost in their nostrils, waiting with the patience of things that have never needed to hurry.
+    * There is no door, only a wall of ice with a crack in it as wide as a person. Two long scaly heads look out of the crack. They are frost wyrms, and they have seen you.
     if party brakka
-      brakka: This wants a shaped charge and a week. We've got me and an afternoon. FINE. Stand back from the overhang!
+      brakka: I'd want explosives and a week for this. We've got me and an afternoon. FINE. Stand back from the overhang!
     battle frost_wyrm frost_wyrm frozen_word noflee
-    * The wyrms' fall brings down the face of the crack. When the ice-dust settles there is a way in. It is not a door. It is a wound, and it creaks.
+    * The wyrms fall and bring down part of the ice wall. Now there is a way in. The ice creaks above it.
     xp 3000
-  * Inside, it is very quiet, and the cold has grammar.
+  * Inside, it is very quiet and very cold.
 
 [script pal_rub_capital]
 script:
-  * A curve of dark in the ice-wall, taller than a house. You rub the frost off as high as you can reach. It is the foot of a letter.
-  "The ice": A capital. The first letter of the first word. Whoever began this sentence began it properly, at the top of the page, intending to finish.
+  * You see a dark curve in the ice wall, taller than a house. You rub off the frost as high as you can reach. It is the bottom of a letter.
+  "The ice": A capital letter, the first one of the first word. Whoever began this sentence meant to finish it.
   if !pal_rubbed_cap
     set pal_rubbed_cap
     xp 700
 
 [script pal_fs_clause]
 script:
-  * The second cavern. The ice here is clear, and the words in it are whole enough to read. They are not in any alphabet you know, and you can read them regardless, the way you can read a face.
+  * This is the second cavern. The ice is clear here, and there are whole words in it. You do not know the alphabet, but somehow you can read them.
   "The ice": IT WAS NOT THAT WE
   "The ice": IF THERE HAD BEEN ANOTHER
   "The ice": WE ONLY WANTED IT TO BE
-  * Every clause stops. Not broken off: stopped, as a person stops who has heard what they are about to say.
+  * None of the sentences are finished. The writer stopped each time and started again.
   if party saffi
-    saffi: It's all subordinate. Every one. "It was not that", "if there had been", "we only". There's no main verb. It's a mile of someone clearing their throat.
+    saffi: "It was not that", "if there had been", "we only wanted". It never gets to the point. It's a mile of excuses.
   if party mari
-    mari: I know this hand. Hands. I saw them once, signing an order, from a tower. They wrote much faster then.
+    mari: I know this writing. I once saw them sign an order, from a tower in Asterane. It was the gods who wrote this.
   if party elowen
-    elowen: It is an apology by someone who cannot bear to arrive at it. I have written several. They did not freeze. I simply did not send them.
+    elowen: Someone is trying to say sorry and cannot do it. I have written letters like that. I never sent them.
 
 [script pal_rub_comma]
 script:
-  * A small hooked mark at knee height in the ice, with a drift of frost over it. You clear it with your sleeve.
-  "The ice": A comma. After it, nothing for forty feet. The longest pause you have ever seen written down.
+  * A small hooked mark at knee height, under the frost. You clear it with your sleeve.
+  "The ice": A comma. After it there is nothing for forty feet.
   if !pal_rubbed_comma
     set pal_rubbed_comma
     xp 700
@@ -156,61 +156,61 @@ script:
 
 [script pal_fs_camp]
 script:
-  * The fourth cavern. Against the wall there is a monk's camp: a brazier, a folded habit, a book of lists with a ribbon in it, and nobody.
-  * The brazier is laid, not lit. You light it. There is a note under the kindling.
-  "The note": For whoever comes after the Abbot's blank sheet has been through. I went on to look at the eye. I should not have. If you are reading this, I looked too long. Rest here. Say your names. Do not count past ten. Brother Pause.
+  * This is the fourth cavern. There is a monk's camp by the wall: a brazier, a folded robe, and a book of lists with a ribbon in it. Nobody is here.
+  * There is wood in the brazier, ready to burn. You light it. Under the kindling you find a note.
+  "The note": For whoever comes next. I went on to look at the eye. I should not have. If you are reading this, I looked too long. Rest here. Say your names. If you must look at it, never look for longer than a count of ten. Brother Pause.
   heal
   save
-  * The warmth comes up slowly. You say everyone's name, once, aloud. It is navigation.
+  * The fire warms you slowly. You say everyone's name aloud, once, as the monks do.
   if party corwin
-    corwin: Good man, Pause. Laid a fire for strangers on his way to die. I'd have had him in the second company.
+    corwin: Good man, Pause. He was going to die, and he laid a fire for strangers.
 
 [script pal_white_thing]
 script:
-  * The heart of the ice. The cavern opens until your lamp cannot find the roof, and the sentence in the walls stops altogether, in the middle of a word.
-  * Where the next word should be there is a white that is not ice. It has no edge. It fills the far end of the cavern as weather fills a valley. And in the middle of it, lidless, round, the size of a mill-wheel: an eye.
+  * You have reached the middle of the ice. The cavern is so high that your lamp does not light the roof. The writing in the walls stops here, in the middle of a word.
+  * The far end of the cavern is filled with something white that is not ice. In the middle of it is a round eye with no lid, as big as a mill-wheel. This is the White Thing.
   if pal_ally_flag
-    * From high on the right, through a rift in the roof, comes a sound you have not heard since the coast: the flat double cough of a whaling-gun. Then another. Three long irons stand quivering in three white shapes that had been unfolding from the floor.
-    "A voice from the ridge": That's for the little ones, loves! The big one's yours! Mind the eye, it's got opinions!
+    * Three white shapes rise from the floor. Then you hear harpoon guns, high up on the right, where there is a hole in the roof. Three long irons hit the three shapes, and they fall.
+    "A voice from the ridge": That's the little ones done, loves! The big one's yours! Don't look at the eye too long!
     if party nib
-      nib: Jory! Jory can SHOOT! Nib takes back the hat. Nib does not take back the four crowns.
+      nib: Jory! Jory can SHOOT! Jory does not owe Nib the hat now. Jory still owes Nib four crowns.
   else
-    * The floor in front of it unfolds. Three white shapes, outline and teeth, between you and the eye. Its brood, or its hands.
+    * The floor in front of it moves. Three white shapes with teeth rise up between you and the eye.
     battle white_thing white_thing white_thing noflee
-    * They go back into the floor. The eye has not blinked. It has no lid to blink with.
-  * The eye turns on you. It does not hurry. And everyone with you goes still, because it is showing each of them the same thing: the world, exactly as it is, with one person carefully lifted out.
+    * They sink back into the floor. The eye is still looking at you.
+  * The eye turns on you, and everyone with you stops moving. It shows each of them the world as it would be if they had never lived.
   if party corwin
-    corwin: Greywatch. The village is standing. Nobody gave the order, because there's nobody there to... I'm not in it. There's never been a Hale. They're all alive. God. They're all alive.
+    corwin: Greywatch. The village is still standing. I'm not there, so nobody gave the order. They're all alive. God. They're all alive.
   if party saffi
-    saffi: The Athenaeum porter's lodge. Someone else is carrying the buckets. She's better at it. Nobody's ever asked "where's Saffi" because nobody's ever... stop it. Stop it, I'm RIGHT HERE.
+    saffi: The porter's lodge at the Athenaeum. Someone else is carrying the buckets, and she's better at it. Nobody asks where Saffi is. Nobody's ever heard of... stop it. Stop it, I'm RIGHT HERE.
   if party elowen
-    elowen: A bow on a peg in the wardens' hall. It has always hung there. No one remembers whose. That is all. It is not even sad. That is what is unbearable.
+    elowen: My bow is on a peg in the wardens' hall. It has always hung there, and no one knows whose it is. No one even wonders.
   if party brakka
-    brakka: A blank tag. On my own uncle's beard. Where the niece's name goes. He's scratching at it like an itch. You THING. You put that back!
+    brakka: My uncle's beard-tag. There's a blank where his niece's name goes, and he keeps scratching at it. You THING. You put that back!
   if party nib
-    nib: Reeds. Just reeds. No houses, no bell, and no frog either. Nobody to make the song. So it never... Nib does not like this picture. Nib would like a different picture.
+    nib: Reeds. Just reeds. No houses, no bell, and no frog. Nobody to sing the song. Nib does not like this picture. Nib would like a different picture.
   if party mari
-    mari: The tower. My mother, with the Crown in her hands, and no daughter to give it to. So she writes the line herself. So they endure. Perfect. For ever. ... I see. That is what my not being would have bought.
+    mari: My mother, with the Crown in her hands, and no daughter to give it to. So she uses it herself, and Asterane goes on for ever and never changes. ... I see. That is what I stopped.
   if party isolde
-    isolde: I've seen this page. I chose it. Show me something I haven't done to myself.
-  * Then it shows you yours. You look.
-  * There is nothing to see. The world without you is not in the eye. The eye has gone to the Margin for your name, to lift it out, and found a space the shape of a person, and it is turning the space over and over like a coin with one side.
-  * For the first time in twelve winters, the White Thing has been asked a question it cannot answer. It does not like it.
+    isolde: I've seen this already. I chose it. You can't scare me with that.
+  * Then it is your turn. You look into the eye.
+  * There is nothing to see. The eye is looking for your True Name, so it can take you out of the world. You have no True Name. It looks again and again, and finds only an empty space.
+  * This has never happened to the White Thing before. It does not like it.
   choice
     "(Say everyone's names. Aloud. All of them.)"
-      * You say them. Each head comes up at its own name as if a hand had been laid on it.
+      * You say them one by one. As each of them hears their name, they look up.
     "Lost for words? You're in the right cave."
-      * Somebody behind you laughs: one short shocked bark. It is the right sound. The stillness breaks like ice.
+      * Somebody behind you laughs out loud. Everyone can move again.
     "Eyes on me. Not on it. NOW."
-      * They are a company. They turn as one. Whatever the eye was showing them, it is showing it to the backs of their heads.
+      * They all turn round and look at you. The eye has lost its hold on them.
   battle the_white_thing noflee
   fx flash
-  * The eye closes. It had no lid. It closes anyway, from the edges in, like a hole in a page being darned.
-  * The white goes out of the cavern the way a held breath goes out of a room. Behind where it was there is more ice, ordinary and blue, and in it, small and clear, the rest of the word the sentence had stopped in the middle of.
-  * You cannot read it. Not yet. But it is there, and that is new.
+  * The eye closes slowly, from the edges in, until it is gone.
+  * The white drains out of the cavern. Behind it there is only ordinary blue ice. In the ice, small and clear, is the rest of the unfinished word.
+  * You cannot read it yet. But it was not there before.
   if party mari
-    mari: It was her. Not the child; the place where the child was cut out. Twelve years it has lain here with its eye open. I hope it can rest. I do not think it knew it was hungry. I think it only knew something was missing.
-  * Far above, through the rift, something falls on your face. It is cold, and wet, and it melts. A snowflake. An ordinary one, out of an ordinary sky.
+    mari: It was the hole that was left when they cut Liesel out of the world. It has been open for twelve years. I hope it can rest now.
+  * Something falls on your face through the hole in the roof. It is cold and wet, and it melts. It is ordinary snow, from an ordinary sky.
   xp 12000
   give sovereign_remedy
   quest mq09 90

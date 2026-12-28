@@ -18,9 +18,9 @@ H = npc gul_wreck_watch on =
 J = npc gul_stranger
 K = npc gul_old_marget
 M = npc gul_gardener
-P = sign "GULLSWORTH. Catch landed here pays the Sable tithe. The light is OUT. Mind the Rock."
+P = sign "GULLSWORTH. All fish landed here is taxed by Port Sable. The lighthouse is OUT. Beware of the Rock."
 Q = npc gul_chicken
-R = sign "OKORO & NO SONS, Shipwrights. Hulls mended, masts stepped, opinions free."
+R = sign "OKORO & NO SONS, Shipwrights. Hulls and masts mended."
 T = npc gul_fisher_wyn on =
 X = chest seed_luck 1
 1 = warp gul_h1 A on +
@@ -249,7 +249,7 @@ encounters = -
 A = warp gul_town W on +
 B = npc gul_okoro
 C = npc gul_yard_caulker
-D = sign "A half-model of a sloop, the name painted very small on the stern: MARGINAL GAINS. Somebody loved this boat. Somebody also hit a rock with it."
+D = sign "A model of a ship, with the name painted very small on the stern: MARGINAL GAINS."
 grid:
 #################
 #################

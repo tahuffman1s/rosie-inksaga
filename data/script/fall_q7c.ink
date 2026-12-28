@@ -4,10 +4,10 @@
 script:
   if !fal_shelter_seen
     set fal_shelter_seen
-    * The cellar of the Gutter Lamp: barrels, a hearth, and sixty people sitting very close together in the kind of quiet that is made of everyone listening for the same thing.
-    * When the Princess comes down the steps with a candlestick in her hand, nobody kneels. There isn't room. A man takes off his hat. Then all of them do.
-    fal_rosalind: Put those back on, it's cold. Who's keeping the count? ... You, the ringer? Good. I want every name written down twice and one copy carried by somebody else. If we lose a list, I want to know we've lost it.
-    fal_rosalind: {wren}. The sewer door is behind the big tun. When you're ready, we go down, and I send these after us in tens. Not before you're ready. I'd rather be late than be a lesson.
+    * The cellar of the Gutter Lamp. There are barrels, a fire, and sixty people sitting close together. Nobody is talking.
+    * The Princess comes down the steps. There is no room to kneel, so a man takes off his hat. Then everyone does.
+    fal_rosalind: Put those back on, it's cold. Who's keeping count? ... You, the bell-ringer? Good. Write down every name twice, and give one copy to somebody else. Then we'll know if anyone is erased.
+    fal_rosalind: {wren}. The sewer door is behind the big barrel. When you're ready, we'll go down, and these people will follow in groups of ten. Take the time you need first.
     quest mq07 60
 
 [npc fal_hob]
@@ -16,36 +16,36 @@ sprite = char.innkeeper
 face = face.folk.innkeeper.2
 script:
   if q.fal_candle == 30 and has fal_second_candle
-    fal_hob: What's in the ... Aumra's eye. That's a crowning candle. You can't burn that. That's a year in the Keep cells just for looking at it.
-    fal_hob: ... There's no Keep. Is there. And there's sixty people down here who've not seen anything lit on purpose all night.
-    * Hob sets the Second Candle on the big tun and lights it from the hearth with a spill, with his hat off. It burns tall and steady and smells of summer. Somebody at the back begins, quietly, to cry, and it is the good kind.
+    fal_hob: What's in the ... Aumra's eye. That's a coronation candle! You can't burn that. They'd lock you up in the Keep for it.
+    fal_hob: ... But there's no Keep now, is there? And there's sixty people down here in the dark.
+    * Hob takes off his hat. He sets the Second Candle on the big barrel and lights it. It burns tall and bright. At the back, somebody begins to cry quietly.
     take fal_second_candle
     quest fal_candle 100
     set fal_candle_cellar
     rep marginals 5
     give lucky_coin
     xp 500
-    fal_hob: That's off my slate, that is. I've sold a lot of bad ale under this roof. I reckon that's the one honest light it ever had.
+    fal_hob: Thank you. I've sold a lot of bad ale in this place. That's the best thing that ever happened here.
     end
-  fal_hob: Hob Gutteridge. The Gutter Lamp. Worst ale in the Low Wards, and tonight the only roof that's sure of its own cellar, so mind what you say about the ale.
+  fal_hob: Hob Gutteridge. This is the Gutter Lamp. We've the worst ale in the Low Wards, but we've still got a cellar.
   choice
     "Can we rest here?"
-      fal_hob: Free. Don't tell anyone I said the word. It'll get about.
+      fal_hob: Aye, and it's free. Don't tell anyone I said that.
       inn 0
-    "Change who's walking with me."
+    "I'd like to change who walks with me."
       party
     "How is this place still standing?"
-      fal_hob: Ask Maud. She came down three days back and chalked something on the lintel and said, "Don't wash that off, Hob." I never wash anything. So.
+      fal_hob: Ask Maud. She came down three days ago and chalked something over the door. She said, "Don't wash that off, Hob." I never wash anything.
     "Nothing."
   if fal_candle_cellar
-    fal_hob: Still burning, see. Hasn't gone down a hair. I don't ask.
+    fal_hob: It's still burning, see? And it hasn't got any shorter. I don't know why.
 
 [npc fal_sutler]
 name = Sutler Venn
 sprite = char.merchant
 face = face.folk.merchant.3
 script:
-  fal_sutler: I carried down what I could carry, and I'm selling it, and before you look at me like that: I'm selling it CHEAP, and the money's going in Hob's hat for bread. A person can be a merchant and still be a person. It's just more work.
+  fal_sutler: I carried down all I could, and I'm selling it. Don't look at me like that. It's CHEAP, and the money goes to Hob to buy bread for everyone.
   shop fal_sutler_shop
 
 [npc fal_maud_cellar]
@@ -54,40 +54,40 @@ sprite = char.villager_f
 face = face.folk.villager_f.1
 script:
   if q.fal_nephews == 0
-    fal_maud_cellar: There you are. Sit. No, don't, there's nowhere. Lean.
-    fal_maud_cellar: I sent three of my nephews down into the Under-Calder at dusk to chalk the turnings for the Old Bridge. A white arrow at every fork. They were to be back by the second bell and there hasn't been a second bell, there's been one and it was for the King.
-    fal_maud_cellar: You're going down regardless. If you see them: tell each one "Maud says the count's short." They'll know it's from me. Nobody else would put it so rudely.
+    fal_maud_cellar: There you are. Sit down, if you can find room.
+    fal_maud_cellar: At dusk I sent three of my nephews into the Under-Calder. They were to chalk the way to the Old Bridge, with a white arrow at every fork. They should have been back long ago.
+    fal_maud_cellar: You're going down there anyway. If you see them, tell each one, "Maud says the count's short." Then they'll know I sent you.
     quest fal_nephews 10
   elif q.fal_nephews == 10 and fal_nephew_1 and fal_nephew_2 and fal_nephew_3
-    fal_maud_cellar: Well? Three went down. Give me the count.
+    fal_maud_cellar: Well? Three went down. How many are coming back?
     if fal_nephew_lie
       choice
-        "Two coming back. Kit's ... holding the far end."
-          fal_maud_cellar: ... Holding the far end. Kit. Who can't hold a tune or a job or his drink.
-          fal_maud_cellar: You're a kind liar and a bad one. Don't take it up professionally. Thank you for trying it on me. I'll go down for him myself when the cellar's empty. Faded isn't gone. I've decided.
-        "Two coming back. Kit's Faded. He didn't know me, or you."
+        "Two are coming back. Kit's ... guarding the far end."
+          fal_maud_cellar: ... Guarding the far end. Our Kit? He'd never manage that.
+          fal_maud_cellar: You're a bad liar, love, but a kind one. Thank you. I'll go down for him myself when the cellar's empty. If he's only Faded, he can still be found.
+        "Two are coming back. Kit's Faded. He didn't know me, or you."
           fal_maud_cellar: ... Ah.
-          fal_maud_cellar: No, don't soften it. I've a rule: a short count is a short count. You can't steer forty people out of a city on a comfortable number.
-          fal_maud_cellar: Faded isn't gone, though. He's somewhere in himself. I'll go down for him when the cellar's empty. I know every drain he ever hid in.
+          fal_maud_cellar: No, you did right to tell me. I have to get all these people out of the city. I need to know the truth.
+          fal_maud_cellar: He's Faded, but he's not gone. I'll go down for him when the cellar's empty. I know all his hiding places.
     else
-      fal_maud_cellar: All three walking? Kit as well? Somebody up there's had a word with Nix.
+      fal_maud_cellar: All three? Kit as well? Thank heaven.
     quest fal_nephews 100
     rep marginals 8
     gold 400
     give boots_swift
     xp 500
-    fal_maud_cellar: Here. Off a gentleman who'd no further use for running. And lamplighter: if you ever need a door opened that isn't, strictly, a door, ask for a footnote. Any flower-seller will know what you mean.
+    fal_maud_cellar: Here, these are for you. And lamplighter: if you ever need to get in somewhere that's locked, ask for a footnote. Any flower-seller will know what you mean.
   elif q.fal_nephews == 10
-    fal_maud_cellar: Three nephews, white chalk, "Maud says the count's short." Go on. I'd go myself, but somebody has to stand here and look as if this was planned.
+    fal_maud_cellar: Three nephews, with white chalk. Tell them "Maud says the count's short." I'd go myself, but these people need me here.
   else
-    fal_maud_cellar: Forty-three. Forty-four with the baby, and I'm counting the baby, she's done more than some.
+    fal_maud_cellar: Forty-three. Forty-four with the baby. I'm counting the baby.
 
 [quest fal_nephews]
 name = Maud's Count
 kind = side
 region = Highcalder
 level = 28
-stage 10 = Maud sent three "nephews" into the Under-Calder to chalk the way to the Old Bridge. Find all three in the sewers and tell each: "Maud says the count's short." Then bring her the count.
+stage 10 = Maud sent three "nephews" into the Under-Calder to chalk the way to the Old Bridge. Find all three in the sewers and tell each one: "Maud says the count's short." Then tell her how many are coming back.
 
 [npc fal_nephew_a]
 name = Dob
@@ -96,10 +96,10 @@ face = face.folk.thief.2
 script:
   if q.fal_nephews == 10 and !fal_nephew_1
     set fal_nephew_1
-    fal_nephew_a: "Maud says the count's short." Oh, she never. I've chalked every fork from here to the second weir! I only stopped because of the blots. They come up through the gratings. You hit one and it's two.
-    fal_nephew_a: Arrows are white. Follow the white. If you see a red one, that's Kit having a joke, and it's not funny, and don't.
+    fal_nephew_a: "Maud says the count's short"? That's not fair! I've chalked every fork from here to the second weir. I only stopped because of the blots. They come up through the gratings, and when you hit one it splits in two.
+    fal_nephew_a: Follow the white arrows. If you see a red one, that's Kit playing a joke. Don't follow it.
   else
-    fal_nephew_a: White arrows. I'm going back up when my legs remember how.
+    fal_nephew_a: Follow the white arrows. I'm going back up as soon as I've had a rest.
 
 [npc fal_nephew_b]
 name = Sprat
@@ -107,20 +107,20 @@ sprite = char.thief
 face = face.folk.thief.3
 script:
   if q.fal_nephews == 10 and !fal_nephew_2
-    fal_nephew_b: Don't come round that side. That's the side with the hole in it. One of the white hounds. I never saw it; you can't, they've no ... there's nothing to see, only the outline.
-    fal_nephew_b: "Maud says the count's short"? Tell her it's shorter by about a pint of me.
+    fal_nephew_b: Careful, I'm hurt on that side. One of the white hounds bit me. They've got no faces. You can hardly see them.
+    fal_nephew_b: "Maud says the count's short"? Tell her I'm coming. I've lost a lot of blood.
     choice
       "Hold still. Drink this." if has draught
         take draught
-        * Sprat drinks, swears with great invention, and gets a little colour back.
-        fal_nephew_b: That's the good stuff. That's not Hob's. Right. I can walk. I can walk if it's downhill, and sewers generally are.
+        * Sprat drinks it, swears, and gets a little colour back.
+        fal_nephew_b: That's good stuff. Much better than Hob's. Right. I can walk now.
         set fal_nephew_2
         set fal_sprat_mended
       "Can you get back up alone?"
-        fal_nephew_b: I got down alone, didn't I. Ask a silly question. ... Yes. Slowly. Go on, I'm only bleeding to be sociable.
+        fal_nephew_b: I got down here alone, didn't I? ... Yes. Slowly. You go on.
         set fal_nephew_2
   else
-    fal_nephew_b: Going. I'm going. I'm a going concern.
+    fal_nephew_b: I'm going, I'm going.
 
 [npc fal_nephew_c]
 name = Kit
@@ -128,19 +128,19 @@ sprite = char.faded
 face = face.folk.faded.0
 script:
   if q.fal_nephews == 10 and !fal_nephew_3
-    * A lanky boy sits against the sewer wall with a stick of chalk in his fingers. He is grey to the roots of his hair. On the brick beside him is half a red arrow.
-    "Kit": I was doing a thing. It was funny. Somebody was going to be so cross.
+    * A thin boy sits against the sewer wall with a stick of chalk in his hand. He is grey all over. Beside him, on the bricks, is half a red arrow.
+    "Kit": I was doing something. It was funny. Somebody was going to be so cross.
     choice
       "Maud says the count's short."
-        "Kit": Maud. ... That's a flower. Is that a flower? There's a smell goes with it. Violets and being shouted at.
-        * He smiles at the smell. He does not get up.
+        "Kit": Maud. ... Is that a flower? I can smell violets. And somebody's shouting at me.
+        * He smiles. He does not get up.
       "Kit. Your name is Kit."
-        "Kit": Is it? It's short. I like it. I'll keep it till somebody wants it back.
-    * He will not come, and he will not be carried. He draws the other half of the red arrow, carefully, and looks at it, and cannot think what the joke was.
+        "Kit": Is it? I like it. I'll try to remember it.
+    * He will not come with you, and he will not let you carry him. He draws the other half of the red arrow. He looks at it, but he can't remember the joke.
     set fal_nephew_3
     set fal_nephew_lie
   else
-    * Kit sits by his red arrow. Once in a while he laughs, quietly, at nothing he can find.
+    * Kit sits by his red arrow. Now and then he laughs quietly.
 
 [npc fal_tess]
 name = Tess
@@ -148,42 +148,42 @@ sprite = char.child_f
 face = face.folk.child_f.4
 script:
   if q.fal_cat == 0
-    fal_tess: Have you seen a cat? She's black with one white foot and she's called Comma because she's little and she makes you stop. She went back. I said don't and she went back to the house.
-    fal_tess: Gran says we haven't got a house, we've always lodged over the cooper's. But Comma went back to it. So.
+    fal_tess: Have you seen a cat? She's black with one white foot, and she's called Comma. She went back to our house. I told her not to.
+    fal_tess: Gran says we never had a house. She says we've always lived over the cooper's. But Comma went back to it, so there must be one.
     choice
       "I'll look for her in the Wards."
         quest fal_cat 10
         fal_tess: She won't come to "puss". You have to say her name like you're a bit cross.
-      "Cats look after themselves."
-        fal_tess: That's what people say when they aren't going to help.
+      "She'll be all right. Cats look after themselves."
+        fal_tess: People always say that when they won't help.
   elif q.fal_cat == 10
-    fal_tess: Like you're a bit cross. "COMMA." Like that.
+    fal_tess: Say it like you're a bit cross. "COMMA!" Like that.
   elif q.fal_cat == 20
-    * Comma goes from your arms to Tess's without touching the floor between, and at once begins to wash, to show that nothing has happened.
+    * Comma jumps from your arms into Tess's, and starts to wash.
     fal_tess: Where was she? Was she at the house? What was she doing?
     choice
-      "She was waiting for someone. At a door. I think someone lived there with you, Tess."
-        fal_tess: ... There's a song I know and nobody taught me. I asked Gran and she said I made it up. You can't make up a song with a tune that old.
-        fal_tess: Somebody sang it. Comma knows who. I'm going to ask her every day until she tells me.
+      "She was waiting at a door. I think someone used to live there with you, Tess."
+        fal_tess: ... I know a song, and nobody taught me it. Gran says I made it up. But I didn't.
+        fal_tess: Somebody sang it to me. Comma knows who it was. I'm going to find out.
         set fal_tess_told
       "She was just being a cat."
-        fal_tess: She's good at that. She's the best at it in the Wards.
+        fal_tess: She's good at that. She's the best cat in the Wards.
     quest fal_cat 100
     give seed_luck
     xp 400
   else
-    fal_tess: Comma sleeps on the Princess's cloak now. I told her it was a princess and she didn't mind.
+    fal_tess: Comma sleeps on the Princess's cloak now. The Princess doesn't mind.
 
 [npc fal_gran]
 name = Gran Marlow
 sprite = char.elder_f
 face = face.folk.elder_f.0
 script:
-  fal_gran: Seventy years and never a night out of the Wards, and now it's a tavern cellar with a Queen in it. I've said to Tess: remember this, because nobody will believe you.
+  fal_gran: I've never spent a night outside the Wards in seventy years. Now I'm in a tavern cellar with the Queen! I told Tess to remember this.
   if q.fal_cat == 100 and fal_tess_told
-    fal_gran: She's been asking me about a song. I told her she made it up. ... I've had the tune in my head ever since, and I'll tell you a thing: I know the second verse. Now where would I have got that?
+    fal_gran: Tess asked me about a song. I told her she made it up. ... But I can't get it out of my head. And I know the second verse. Now where did I learn that?
   else
-    fal_gran: It's only the two of us, me and the child. Always has been. I don't know why I keep setting out three bowls.
+    fal_gran: It's only the two of us, me and the child. It always has been. I don't know why I keep setting out three bowls.
 
 [npc fal_ringer]
 name = Hal the ringer
@@ -191,35 +191,35 @@ sprite = char.villager_m
 face = face.folk.villager_m.1
 script:
   if q.fal_bell == 0
-    fal_ringer: I'm the Low Wards' ringer. Curfew, fire, and feast-days. I've rung them home every dusk for thirty years, and tonight I ran, and left the rope hanging.
-    fal_ringer: There's folk still up there in the alleys who'd come to the bell. They always have. They'd not know why, some of them, but their feet would. Only I'm keeping the Queen's count, she's put it on me, and I can't go.
+    fal_ringer: I ring the bell of the Low Wards. I've rung everyone home at dusk for thirty years. Tonight I got scared and ran.
+    fal_ringer: There are still people up there in the alleys. They'd come to the bell, even the Faded ones. They always have. But the Queen told me to keep the count, so I can't leave.
     choice
       "I'll ring it."
         quest fal_bell 10
-        fal_ringer: At the crossing, middle of the Wards. Haul long and let her swing. And mind: it'll call everything that can hear. That's what a bell is. It doesn't choose.
-      "A bell will bring the masks down on you."
-        fal_ringer: Aye. I've thought that. I've thought it both ways about fifty times.
+        fal_ringer: It's at the crossing, in the middle of the Wards. Pull long and let her swing. But be careful. Everything that hears it will come.
+      "The bell will bring the Redactors down on you."
+        fal_ringer: Aye, it might. I keep thinking about that. I don't know what's right.
   elif q.fal_bell == 10
-    fal_ringer: Haul long. Let her swing.
+    fal_ringer: The bell's at the crossing. Pull long and let her swing.
   elif q.fal_bell == 20 and fal_bell_rung
-    fal_ringer: I heard her. Flat as a slate. They've rubbed her name off, haven't they? A bell forgets her note without her name. But she rang. And they came. Eleven so far. Grey, the most of them, but they came down the steps on their own feet.
-    * In the corner, the quiet man nobody could put a name to has stood up. He is facing the cellar stair with his head on one side.
-    fal_quiet_man: That's the dusk bell. That's ... Hal's late. He's never late. Mother'll have his hide.
-    fal_ringer: ... Jem? Jem. That's my brother. That's my BROTHER, I've sat ten feet from him all night and thought, poor soul, whose is he. Jem!
+    fal_ringer: I heard her! She was out of tune. They've erased her name, haven't they? But she rang, and people came. Eleven so far. Most of them are grey, but they walked down the steps by themselves.
+    * In the corner, a grey man stands up. All night nobody has known who he is. He turns his head to listen.
+    fal_quiet_man: That's the dusk bell. That's ... Hal's late. He's never late. Mother will be angry.
+    fal_ringer: ... Jem? Jem! That's my brother. I've sat next to him all night, and I didn't know him. JEM!
     quest fal_bell 100
     set fal_jem_named
     give ring_guard
     gold 300
     xp 500
-    fal_ringer: Take it. It was our father's. Jem'd want you to have it, and if he doesn't I'll tell him he did.
+    fal_ringer: Please take this. It was our father's ring. Jem would want you to have it too.
   elif q.fal_bell == 20
-    fal_ringer: You left her quiet. ... No. No, I'll not say you were wrong. I ran from that rope myself. It's a hard thing to make a loud noise on a night like this.
+    fal_ringer: You didn't ring her. ... No, I won't blame you. I ran away from that bell myself.
     quest fal_bell 100
     gold 150
     xp 250
-    fal_ringer: For going up at all. I'll ring her myself one day. When there's a dusk again worth ringing.
+    fal_ringer: This is for going up there at all. I'll ring her myself one day.
   else
-    fal_ringer: Sixty-three, the Queen's count. I've written it twice.
+    fal_ringer: Sixty-three, by the Queen's count. I've written it down twice.
 
 [npc fal_quiet_man]
 name = The quiet man
@@ -227,98 +227,98 @@ sprite = char.faded
 face = face.folk.faded.3
 script:
   if fal_jem_named
-    fal_quiet_man: Jem. They tell me it's Jem. It fits about the shoulders. I'll wear it in.
+    fal_quiet_man: Jem. They tell me my name's Jem. It sounds right.
   else
-    * A grey man sits with his hands on his knees. Somebody has put a blanket round him. Nobody here knows whose he is, and nobody has had the heart to put him out.
+    * A grey man sits with his hands on his knees. Somebody has put a blanket round him. Nobody here knows who he is.
 
 [npc fal_wounded_guard]
 name = Guardsman Tam
 sprite = char.guard
 face = face.folk.guard.0
 script:
-  fal_wounded_guard: I looked in a door. It was standing open and I thought, there might be somebody. It was white inside. Not painted. Not anything.
-  fal_wounded_guard: It's not that it was horrible. That's what I can't get across. It was restful. I very nearly went in for a sit-down.
+  fal_wounded_guard: I looked in at an open door. I thought there might be somebody inside. It was all white. There was nothing there at all.
+  fal_wounded_guard: It didn't look horrible. It looked peaceful. I nearly went in. That's what frightens me.
 
 [npc fal_scholar_cellar]
 name = Magister Oonagh
 sprite = char.mage
 face = face.folk.mage.4
 script:
-  fal_scholar_cellar: I was on the bottom step of the hall with my lamp and my book. I told you I would be. I heard all of it.
-  fal_scholar_cellar: She did not sell us. I want that understood by somebody. She was shown a page with her child alive on it, by the one pupil she ever loved like a son. I do not know one of us who would have closed that book. I only hope I'd have had the grace to be ashamed as she was.
+  fal_scholar_cellar: I was on the bottom step of the hall with my lamp, as I said I'd be. I heard everything.
+  fal_scholar_cellar: She didn't do it for money. Vael was her favourite pupil, and he showed her a world where her child was alive. I don't know if I could have said no.
   if party saffi
-    saffi: She said "do as you're told without the three reasons". She has never once told me to stop giving reasons. I should have KNOWN.
-    fal_scholar_cellar: Child, she was trying to get you to the stair. It was the last piece of teaching she had in her.
+    saffi: She told me to do as I was told. She's never said that before, not once. I should have KNOWN.
+    fal_scholar_cellar: Child, she was trying to get you to the stairs. She wanted you to be safe.
 
 # ---------------------------------------------------------------- the Under-Calder
 
 [script fal_rub_sewer]
 script:
-  * The sewer brick here is laid over older stone, and the older stone is carved. A rubbing brings it up: a stair, cut in outline, going down. At its foot, a circle with nothing in it.
+  * The sewer bricks are laid over older stone, and the older stone is carved. You take a rubbing. It shows a stair going down, and at the bottom an empty circle.
   * Beside the circle, in Asteranean: "HE SAID NO. REMEMBER THAT HE SAID NO."
   if !fal_rub_sewer_done
     set fal_rub_sewer_done
     add fal_rubbings 1
     xp 250
     if party saffi
-      saffi: "He said no." Who? No to what? The Reading showed us the gods erasing Asterane. Five of them. There are six. I have been not-thinking about that for a month.
+      saffi: "He said no." Who did? And no to what? In the vision we saw five gods erase Asterane. But there are six gods. I've been trying not to think about that for a month.
 
 [script fal_sewer_boss]
 script:
   if !fal_sewer_cleared
-    * The last weir. Daylight, or what is left of it, comes down a grating beyond. Between you and it the water is white, and things are standing in the white up to their knees: hounds with no faces, and a grey knight still wearing the King's badge.
-    fal_rosalind: That's Ser Aldous. He taught me to ride. ... Don't spare him for my sake. He'd be mortified.
+    * You reach the last weir. There is daylight ahead. But the water in between is white, and there are hounds without faces standing in it. With them is a grey knight who still wears the King's badge.
+    fal_rosalind: That's Ser Aldous. He taught me to ride. ... Don't hold back because of me. He wouldn't want that.
     battle faded_knight blank_hound blank_hound redactor_expurgator noflee
     set fal_sewer_cleared
     xp 700
-    * The grey knight goes down on one knee, as if to a lady, and stays there. The Princess touches his shoulder as she passes. Neither of them says anything.
+    * The grey knight goes down on one knee and stays there. The Princess touches his shoulder as she passes.
 
 # ---------------------------------------------------------------- the Old Bridge
 
 [script fal_gate_scene]
 script:
   if !hesper_erased and q.mq07 >= 60
-    * The Old Gate yard. Behind you the gate itself stands open on the city: on the Keep road, and the bunting, and a line of white masks coming down it at a walk, with brushes.
-    * They do not hurry. There is nowhere for anyone to go but the bridge, and the bridge is narrow, and sixty people are climbing out of a drain.
-    fal_rosalind: We can't get them all across before ... {wren}. We can't.
-    * Somebody comes through the gate ahead of the masks. Running badly, as the old run: one hand on the wall. Her robe is chalk to the knee.
-    fal_hesper: I can lift my hands now. I thought you'd like to know. It turns out it only wanted something worth doing with them.
+    * You are in the yard of the Old Gate. The gate behind you is still open. A line of Redactors is walking down the Keep road with their brushes.
+    * The only way out is the bridge. The bridge is narrow, and sixty people are still climbing out of the sewer.
+    fal_rosalind: We can't get them all across in time. {wren}, we can't.
+    * Somebody comes through the gate ahead of the Redactors. It is Hesper. She is running, with one hand on the wall.
+    fal_hesper: I can move my hands again. I've come to help.
     if party saffi
       saffi: Archmagister ...
-      fal_hesper: Safiya. Three things. One: you were the best I ever taught, and I include him. Two: you were right about the Third Almanac. Three: stand BACK, child, this is not a doodle.
+      fal_hesper: Safiya. You were the best student I ever taught, better than Vael. And you were right about the Third Almanac. Now stand BACK, child.
     choice
-      "Come with us. There's time."
-        fal_hesper: There isn't, and I shouldn't if there were. Do let me have this, {wren}. I've so little else I can bear to keep.
+      "Come with us. There's still time."
+        fal_hesper: There isn't, dear. And somebody has to hold the gate. Let me do this, {wren}. Please.
       "Why did you come?"
-        fal_hesper: Because I taught him the knife. Because Aldric's bell rang while my hands were full. Because I looked at the page he showed me for six weeks and never once asked who was missing from yours.
-      "Then hold it."
-        fal_hesper: Yes. Thank you. That's the tone. I'd forgotten anyone could still take it with me.
-    * She turns in the mouth of the gate and writes. One glyph, the height of the arch, in a hand so fair that the lumen stands in the air like wrought iron. The first masks reach it, and stop, and lean on it, and it holds.
-    fal_hesper: This is a Stet. Osric's, actually; I never could better it. "Let it stand." It will stand as long as there is someone to mean it.
+        fal_hesper: Because this is my fault. I taught Vael, and I gave him the Plumes. Aldric died while I was doing it. For six weeks I looked at that page of his, and I never asked who else would be hurt.
+      "Then hold the gate."
+        fal_hesper: Yes. Thank you. I will.
+    * She turns to face the gate and writes one glyph in the air, as tall as the arch. The first Redactors run into it and stop. They push, but it holds.
+    fal_hesper: This glyph is a Stet. It means "let it stand". I learned it from Osric. It will hold as long as I do.
     fal_hesper: {wren}. Catch.
     give fal_well_key
-    fal_hesper: The oldest well in the city. Over the bridge, on the green. It was there before the Athenaeum and we built on top of it and told no one, because it does not go down to water. It goes through. Vael cannot follow you by that road. He can read every door in the world, and that one is not written.
-    fal_hesper: Find Osric. He'll be there; he was always going to end up organising something. Tell him ... no. He'll know. He always read my letters upside down before I'd finished them.
-    * At the far end of the Keep road a figure in black and white motley strolls out of the masks, twirling something long. It waves.
-    "Mister Dele": Archmagister! A late correction! How I do love those. Stet, stet, stet ...
+    fal_hesper: That's the key to the oldest well in the city. It's over the bridge, on the green. The well doesn't go down to water. It goes through to the other side of the world. Vael can't follow you there. He doesn't know about that door.
+    fal_hesper: Find Osric. He'll be down there, looking after everybody. Tell him ... no. He'll know.
+    * At the far end of the Keep road, a man in black and white motley walks out from among the Redactors. He is twirling something long, and he waves.
+    "Mister Dele": Archmagister! You're in my way again! Stet, stet, stet ...
     fal_hesper: Dele.
-    "Mister Dele": ... Oh, you've said it for me. That's cheating.
-    * The line he draws goes through her glyph and through her. For the space of a breath the Stet stands alone in the gateway with nobody behind it, still meaning what she meant.
+    "Mister Dele": ... Oh, you've said it for me! Thank you.
+    * He draws a line in the air. It goes through her glyph, and through her. Hesper is gone. For a moment the Stet still stands there without her.
     fx flash
-    * Then there is no gate. There is a white wall where the Old Gate was, fraying at the edges, with the city shut behind it. And there is a key in your hand, still warm, from someone you are the only person in this yard to remember.
+    * Then the gate is gone too. A white wall stands in its place, and the city is shut behind it. Hesper's key is still warm in your hand. Nobody else here remembers her.
     tile fal_bridge 1,7 %
     set hesper_erased
-    fal_rosalind: Why are we stopped? {wren}, who were you talking to? ... Why am I crying? I'm not hurt. I don't cry, I've a schedule for it.
+    fal_rosalind: Why have we stopped? {wren}, who were you talking to? ... Why am I crying? I'm not hurt.
     if party saffi
-      saffi: Whose key is that? Why do I know that hand? There's someone I ... I had a teacher. I had a TEACHER. I can feel the shape of every lesson and there's nobody giving them.
+      saffi: Whose key is that? I had a teacher. I know I had a TEACHER. I remember all the lessons, but I can't remember who gave them.
       choice
         "Her name was Hesper Lune. Say it."
-          saffi: Hesper Lune. Hesper Lune. Hesper Lune. I'm going to say it until it sticks. Don't let me stop.
+          saffi: Hesper Lune. Hesper Lune. Hesper Lune. I'm going to keep saying it until I remember.
         "I'll remember her for both of us."
-          saffi: That's not good enough. I want to do it myself. Tell me again tomorrow. And the day after. Make it a rule.
+          saffi: I want to remember her myself. Tell me again tomorrow. And the day after. Promise.
     if party corwin
-      corwin: You've got the look, lamplighter. Somebody just went, and you're the only one holding the bill. Who?
-      corwin: Later. Tell me later. I'll believe you. That's all I've got to offer and it's not nothing.
+      corwin: I know that look, lamplighter. Somebody was erased just now, and only you remember. Who was it?
+      corwin: Tell me later, when we're safe. I'll believe you.
     quest mq07 70
     xp 800
 
@@ -326,55 +326,55 @@ script:
 script:
   if fal_isolde_done or q.mq07 < 70
     end
-  * The middle of the Old Bridge. A tall knight in dark plate stands on the crown of it with a long straight sword point-down between her feet. The crest on her breast has a line cut through it.
-  * She has been here some time. There is frost on her pauldrons from the river.
+  * In the middle of the Old Bridge stands a tall knight in dark plate. Her long sword is point-down in front of her. The crest on her armour has a line cut through it.
+  * There is frost on her shoulders. She has been waiting for some time.
   if party corwin
-    "Isolde": Corwin. You're on her left. You remembered.
-    corwin: Kings on the right, heirs on the left. You drilled it into me with the flat of a blade.
-    "Isolde": I did. Stand aside from her.
+    "Isolde": Corwin. You're walking on her left. You remembered.
+    corwin: The heir's knight walks on the left. You taught me that.
+    "Isolde": I did. Now stand aside from her.
     corwin: No.
-    "Isolde": No. I didn't think so. It's why I asked for this bridge.
+    "Isolde": No. I didn't think you would. That's why I asked to hold this bridge.
   else
-    "Isolde": Lamplighter. You've brought the heir. I'd hoped you'd have the sense to bring her another way.
-  fal_rosalind: Dame Isolde Kerr. I have your portrait on my stair. Father would not let them take it down. He said a knight who'd died for us could stay on the wall as long as there was a wall.
-  "Isolde": There isn't one. I'm sorry for it. He was a good king. I struck my name the year he buried me, so that I'd not have to choose between him and this.
-  "Isolde": The Lord Redactor doesn't want her dead. He wants her not to have been. A kingdom grieves a dead queen. It can't grieve a gap.
+    "Isolde": Lamplighter. You've brought the heir. I'd hoped you would take her another way.
+  fal_rosalind: Dame Isolde Kerr. Your portrait hangs on my stairs. Father wouldn't let them take it down. He said you died for us.
+  "Isolde": I'm sorry about your father. He was a good king. I struck out my own name the year he buried me. That way I'd never have to choose between him and Vael.
+  "Isolde": The Lord Redactor doesn't want her dead. He wants to erase her, so that nobody knows she ever lived. If people remembered her, they'd fight for her.
   choice
     "You don't believe in this. I can hear it."
-      "Isolde": Belief isn't in it. I gave my word. I am what's left when you keep one past the point of sense. Ask Corwin; he resigned from the same order.
-    "A bridge, a knight, a speech. Is there a toll as well?"
-      "Isolde": There is. It's me. Draw.
-    "Move, or be moved."
-      "Isolde": That one. Good. I can answer that one.
+      "Isolde": It doesn't matter what I believe. I gave my word, and I keep it. Corwin will tell you.
+    "Is there a toll on this bridge as well?"
+      "Isolde": There is. You have to get past me. Draw.
+    "Move, or we'll move you."
+      "Isolde": Good. That's simple. Come on, then.
   battle isolde_2 noflee
   set fal_isolde_done
-  * Her sword rings on the roadway and slides to the parapet. She is on one knee, one gauntlet on the stone, and the river is loud under all of you.
+  * Her sword falls and slides across the bridge. She is down on one knee, with one hand on the stone. The river is loud below.
   if cmp_struck_name_done and party corwin
-    "Isolde": Finish it, Corwin. You owe me a clean end. I gave you a good speech at mine.
-    corwin: Lamplighter. I've a thing to say to her that I found out this year, and I've no right to ask you for the time to say it. I'm asking.
+    "Isolde": Finish it, Corwin. You owe me that.
+    corwin: Lamplighter, wait. I found something out about her this year, and she ought to hear it. Will you let me tell her?
     choice
-      "Say it, Corwin. She lives."
-        corwin: Isolde. I found your name. Where you struck it. It's still under the line. You can read it if you tilt the page. A strikethrough isn't an erasure, you stubborn woman. It's a second thought.
-        "Isolde": ... You went and looked.
-        corwin: I went and looked. Took me a while. I was drunk for nine years; it slows a man.
-        * She takes her hand off the stone. She does not take his. But she gets up without the sword, and stands a moment looking at the white wall where the city was, and at the girl with the candlestick.
-        "Isolde": Majesty. I can't serve you. I've a word given elsewhere and I'll not break two. But I can fail to have seen you cross this bridge. I'm told I was never here. It's the one use of being struck out.
-        * Dame Isolde walks away along the parapet, east, into the river mist. She leaves the sword where it lies. After a moment Corwin picks it up, looks at it, and props it carefully against the stone, hilt upward, where a person coming back for it would see it.
+      "Tell her, Corwin. She lives."
+        corwin: Isolde. I found the page where you struck out your name. It's still there under the line. You can read it if you tilt the page. You were never erased, you stubborn woman. You can still come back.
+        "Isolde": ... You went and looked for it?
+        corwin: I did. It took me a while. I was drunk for nine years.
+        * She gets up. She does not take his hand, but she leaves the sword where it is. She looks at the white wall where the city was, and then at the Princess.
+        "Isolde": Majesty. I can't serve you. I gave my word to Vael, and I won't break it. But I can say I never saw you cross this bridge. Go.
+        * Dame Isolde walks away to the east, into the river mist. Corwin picks up her sword and leans it against the wall of the bridge. She will find it there if she comes back.
         set isolde_spared
         rep crown 5
-      "No. She'd only stand on the next bridge."
-        corwin: ... Aye. Your word, then. I asked.
-        "Isolde": He's right, Corwin. I would. Don't hold it against the lamplighter. Somebody here ought to be able to finish a thing.
-        * She gets to her feet, and steps back, and there is no parapet where she steps. Dame Isolde Kerr goes down into the Calder without a sound, in sixty pounds of plate, and the river closes like a book.
-        corwin: I spoke at her funeral once. I'll not do it twice. Walk on.
+      "No. She'd only stop us again later."
+        corwin: ... Aye. It's your decision. I had to ask.
+        "Isolde": The lamplighter's right, Corwin. I would. Don't be angry about it.
+        * She gets to her feet and steps back, where the wall of the bridge is gone. Dame Isolde Kerr falls into the Calder in her heavy armour. She does not come up again.
+        corwin: I spoke at her funeral once. I can't do it twice. Walk on.
   else
-    "Isolde": Good. That's as it should be. I'd have thought less of you.
+    "Isolde": Good. You did what you had to.
     if party corwin
-      corwin: Isolde. Give me your hand. There's a way back from this; there has to be, or what have I been doing all year?
-      "Isolde": Mending fences, I heard. It suits you. No, Corwin. You don't know where my name is. Nobody does. I made sure.
-    * She gets to her feet, and steps back, and there is no parapet where she steps. Dame Isolde Kerr goes down into the Calder without a sound, in sixty pounds of plate, and the river closes like a book.
+      corwin: Isolde. Give me your hand. You can come back from this. There has to be a way.
+      "Isolde": I heard you were mending fences, Corwin. It suits you. But no. You don't know where my name is. Nobody does. I made sure of that.
+    * She gets to her feet and steps back, where the wall of the bridge is gone. Dame Isolde Kerr falls into the Calder in her heavy armour. She does not come up again.
     if party corwin
-      corwin: ... I spoke at her funeral once. It was a good speech. She said so.
+      corwin: ... I spoke at her funeral once. She told me it was a good speech.
   quest mq07 80
   xp 1200
 
@@ -383,24 +383,24 @@ name = Chancellor Pryce
 sprite = char.pryce
 face = face.pryce
 script:
-  fal_pryce: Your Highness. And the lamplighter. How wearing. I had a boat arranged, and a boatman, and the boatman appears to have been edited.
-  fal_pryce: Before anyone does anything memorable: I never wished the city harm. I was promised a transition. Orderly. With minutes taken.
-  fal_rosalind: You sent my father's garrison to be made into grey dolls, and you smiled at me across the council table the same afternoon.
-  fal_pryce: I smiled at everyone. It was the office. Majesty, be reasonable. That is all I have ever asked of anyone, and nobody has ever once managed it.
+  fal_pryce: Your Highness. And the lamplighter. How tiresome. I had a boat waiting, and a boatman, but it seems your friends in white have erased him.
+  fal_pryce: Let me say this first. I never wanted to harm the city. I was promised a new ruler and an orderly handover.
+  fal_rosalind: You sent my father's soldiers to Greywatch to be made into the Faded. And you smiled at me across the council table the same afternoon.
+  fal_pryce: I smiled at everyone. It was my job. Majesty, do be reasonable.
   choice
     "Stand aside and you can go. Nobody here wants you."
-      fal_pryce: Nobody wants me. Thirty years of service, and that is the summary. Do you know, I believe I'd rather be hated. One can at least put it on a tomb.
+      fal_pryce: Nobody wants me. After thirty years of service! No, I don't think I will stand aside.
     "What did Vael promise you?"
-      fal_pryce: That in the next draft I would be listened to. Don't laugh. Have you any idea what it is to be right, in good prose, for thirty years, to a king who thanks you sincerely and does the kind thing instead?
+      fal_pryce: That in the new world people would listen to me. For thirty years I gave your King good advice. Every time he thanked me and did the kind thing instead.
     "You're in the way."
-      fal_pryce: Yes. It is the one thing I was ever truly good at.
-  * He takes the blank mask from under his arm, looks at it with distaste, and puts it on, as a man puts on a hat he has been told goes with the coat.
+      fal_pryce: Yes. I am. And I shall stay in it.
+  * He takes a blank white mask from under his arm, frowns at it, and puts it on.
   battle pryce redactor_scraper redactor_scraper noflee
   set fal_pryce_done
-  * The mask comes off him in two halves. Under it Chancellor Pryce looks older and smaller and a good deal more surprised than he ever let himself look in council.
-  fal_pryce: No minutes. ... There'll be no minutes of this. That's the part I can't ...
-  * He sits down on the bank with his back to a lamp-post, and does not finish the sentence, and is not, after a while, there to finish it. The white takes its own. It is not grateful.
-  fal_rosalind: I wanted to hang him. I had it planned. It seems very small now. Leave the mask.
+  * The mask breaks in two and falls off. Chancellor Pryce looks old and small, and very surprised.
+  fal_pryce: But I was right. ... I was always right. Why did nobody ...
+  * He sits down on the bank against a lamp-post. The white spreads over him, and he is gone.
+  fal_rosalind: I wanted to hang him. I had it all planned. It doesn't seem to matter now. Leave the mask.
   rep crown 5
   give ring_wit
   xp 900
@@ -409,15 +409,15 @@ script:
 
 [script fal_farewell]
 script:
-  fal_rosalind: This is the place, then. The oldest well. I played on this green. Nurse said the well was "not for leaning", and I thought it was only deep.
-  fal_rosalind: Highcalder is lost. I'll say it once, aloud, so that I've heard myself say it. The Keep, the Athenaeum, the Lanternmarket. My father's room.
-  fal_rosalind: I'm taking these people down the east road to Brindleford. It has a bridge, an inn and a cattle fair, and as of tonight it has a court. I shall be Queen in a room over a taproom. Father would be delighted.
+  fal_rosalind: So this is the oldest well. I used to play on this green. My nurse told me not to lean over it. I thought it was only deep.
+  fal_rosalind: Highcalder is lost. The Keep, the Athenaeum, the Lanternmarket. My father's room. All of it.
+  fal_rosalind: I'm taking these people down the east road to Brindleford. It has a bridge and an inn. From tonight it has a court too. I'll be Queen in a room over a tavern. Father would have loved that.
   if has fal_second_candle and q.fal_candle >= 10 and q.fal_candle < 30
-    * The box. You have carried it through the Wards and the sewers, and it is somehow not even dented.
+    * You still have the box with the Second Candle. You have carried it all this way.
     choice
-      "Your father said to give you this. 'When it's time.'"
-        * Rosalind opens the box and looks at the Second Candle for a long while. Then she takes the empty candlestick she has carried all night out of the crook of her arm, and sets the candle in it. It fits.
-        fal_rosalind: Odile Wickham. Of course it was. ... I won't light it here. I'll light it at Brindleford, in front of everyone who walked out, and they can read how long they've got me for. Thank you. That's the first thing tonight that anyone has given me rather than taken.
+      "Your father told me to give you this when it was time."
+        * Rosalind opens the box and looks at the Second Candle for a long while. Then she sets it in the empty candlestick she has carried all night. It fits.
+        fal_rosalind: Odile Wickham made this, didn't she? ... I won't light it here. I'll light it at Brindleford, in front of everyone who got out. Thank you, {wren}. It means a great deal to me.
         take fal_second_candle
         quest fal_candle 100
         set fal_candle_queen
@@ -425,32 +425,32 @@ script:
         give ring_will
         xp 500
       "(Keep it for the cellar. Sixty people are sitting in the dark.)"
-        * You say nothing, and keep the box. The people under the Gutter Lamp have nothing lit on purpose. A Queen has a kingdom to be going on with.
+        * You say nothing and keep the box. The people under the Gutter Lamp need the light more.
         quest fal_candle 30
   choice
-    "You'll hold it together. You already are."
-      fal_rosalind: I'm holding a list and a candlestick. But it's a start. Kingdoms have been started on less; I've read the histories and most of them began as somebody refusing to sit down.
-    "A court over a taproom. Corwin will feel at home." if party corwin
-      corwin: I've a slate there. I'd take it kindly if the Crown didn't look into it.
-      fal_rosalind: The Crown has seen it. The Crown has paid it. The Crown would like its knight sober on Thursdays.
+    "You'll hold them together. You already are."
+      fal_rosalind: All I have is a list and a candlestick. But it's a start.
+    "A court over a tavern. Corwin will feel at home." if party corwin
+      corwin: I owe the landlord some money there. Please don't look into it, Majesty.
+      fal_rosalind: I already know about it, and I've paid it. In return, I'd like my knight to stay sober.
     "Hold Brindleford. We'll be back."
-      fal_rosalind: See that you are. I'm not sentimental. I simply can't spare you.
-  fal_rosalind: You have a key and no idea where it goes. I've neither, so I shan't advise you. Only: whoever is down there, whoever he has rubbed out of this world, bring me their names. I want every one of them on my list. I want it written twice.
-  * The Queen of Caldermark gathers sixty people, two cats and a watered-ale merchant, and takes the east road in the dark. She does not look round. Because you are watching, you know what that costs.
+      fal_rosalind: Make sure you are. I need you.
+  fal_rosalind: I don't know what you'll find down there. But Vael has erased a great many people. If you meet them, bring me their names. I want every one of them on my list.
+  * The Queen of Caldermark gathers her sixty people and sets off on the east road in the dark. She does not look back.
   quest mq07 100
   quest mq08 10
   set chapter 8
   xp 1000
-  * The well-cover has an iron lock shaped like an open eye. The key turns as if it had been oiled yesterday. Below, there is no water. There is a pale light, the wrong way up.
-  * (A thin place. Stand at the well, and turn the page over.)
+  * The well-cover has an iron lock shaped like an open eye. The key turns easily. There is no water below. There is only a pale light, and it is upside down.
+  * (This is a thin place, where you can cross to the other side. Stand at the well, and turn the page over.)
 
 [npc fal_maud_green]
 name = Maud
 sprite = char.villager_f
 face = face.folk.villager_f.1
 script:
-  fal_maud_green: Sixty-three out, by the Queen's count. Sixty-four by mine; I count the baby. There were eleven thousand in that city this morning.
-  fal_maud_green: Don't do the sum. I've done it. It doesn't come out any better for being done twice.
+  fal_maud_green: Sixty-three got out, by the Queen's count. I make it sixty-four, because I count the baby. There were eleven thousand people in that city this morning.
+  fal_maud_green: I can't stop thinking about the rest.
 
 [npc fal_captain]
 name = Captain Ferrers
@@ -458,26 +458,26 @@ sprite = char.knight
 face = face.folk.knight.2
 script:
   if q.mq07 < 100
-    fal_captain: I've nine of the Keep guard, four with weapons, one with a kitchen ladle he will not put down. We'll get Her Majesty to Brindleford. After that, you tell me. I'm a soldier. I was trained to fight things with edges.
+    fal_captain: I've nine of the Keep guard. Four have weapons, and one has a kitchen ladle. We'll get Her Majesty to Brindleford. After that, I don't know. I was never trained to fight something like this.
   else
-    fal_captain: I'm left to watch the well and the bridge. If a lamplighter comes up out of the ground, I'm to say: the court sits at Brindleford, over the Speckled Hen, and the Queen wants names.
+    fal_captain: I'm guarding the well and the bridge. I have a message for you. The court is at Brindleford, over the Speckled Hen, and the Queen wants names.
 
 [npc fal_refugee_a]
 name = Wool-factor
 sprite = char.merchant
 face = face.folk.merchant.0
 script:
-  fal_refugee_a: I came up from Brindleford to see the Fading stopped. Now I'm to walk home to Brindleford with a Queen. I shall never get anyone at the Fair to believe a word of it.
+  fal_refugee_a: I came up from Brindleford to see the Fading stopped. Now I'm walking home with a Queen. Nobody at the Fair will ever believe me.
 
 [npc fal_refugee_b]
 name = Baker Tully
 sprite = char.merchant
 face = face.folk.merchant.0
 script:
-  fal_refugee_b: I'd four hundred plume loaves in the oven. I keep thinking, they'll be burning. They won't be burning. There's no oven. It's a strange thing to be relieved about.
+  fal_refugee_b: I had four hundred plume loaves in the oven. I keep thinking they'll burn. Then I remember that the oven's gone.
   if !fal_tully_bread
     set fal_tully_bread
-    fal_refugee_b: Here. Out of my apron. Eat the feather end first.
+    fal_refugee_b: Here, I had some in my apron. Start with the feather end.
     give travel_bread 3
 
 [npc fal_green_keeper]
@@ -485,8 +485,8 @@ name = Old Nan Pettifer
 sprite = char.elder_f
 face = face.folk.elder_f.4
 script:
-  fal_green_keeper: I keep the green. Have done since my mother. We were always told: mow round the well, never draw from it, and if anybody comes up out of it, be civil.
+  fal_green_keeper: I look after the green, like my mother before me. She told me three things. Mow round the well. Never draw water from it. And if anybody comes up out of it, be polite.
   if crown_taken
-    fal_green_keeper: You went down and came back another way, they say. Well. It's still here if you want it. I've put a bench by it. Be civil when you get there, that's all I ask.
+    fal_green_keeper: They say you went down there and came back another way. Well, it's still here if you want it. I've put a bench beside it.
   else
-    fal_green_keeper: Nobody ever has come up. But my mother kept a clean cup on the wall for sixty years in case, and so do I.
+    fal_green_keeper: Nobody has ever come up. But my mother kept a clean cup on the wall for sixty years, just in case, and so do I.

@@ -37,9 +37,9 @@ Z = npc pdw_brolly
 0 = npc pdw_sump
 1 = npc pdw_dredge
 2 = npc pdw_frog
-3 = sign "PUDDLEWICK. Wipe your feet. Then give up."
+3 = sign "PUDDLEWICK. Please wipe your feet."
 4 = sign "THE JUMPING GREEN. Forty lilies, one for each jumper. Do not sit on a lily that is not yours. (Twenty-nine of the lilies are painted with names. Under each name someone has chalked: WHOSE?)"
-5 = sign "THE LILY-ROAD. To the Moon Abbey of Morrow, by the Mayor's token only. The lilies know who is on them."
+5 = sign "THE LILY-ROAD. To the Moon Abbey of Morrow, with the Mayor's token only."
 6 = chest seed_haste
 7 = npc pdw_bulwarp_free if pdw_toad_done
 8 = rub pdw_rub_well
@@ -156,7 +156,7 @@ theme = hall
 kind = interior
 A = warp pdw_town E on +
 B = npc pdw_clerk
-C = sign "MAYORS OF PUDDLEWICK. The boards go back four hundred jumps. On the newest board the same name is carved nine times, and between the carvings there are neat blank lines, as if for runners-up."
+C = sign "MAYORS OF PUDDLEWICK. The boards go back four hundred jumps. On the newest board the same name is carved nine times. Between the carvings there are neat blank lines."
 D = chest pdw_ode_book
 E = sign "The Mayor's Chair. It is a bucket. It is a very nice bucket."
 F = npc pdw_archivist
@@ -186,7 +186,7 @@ B = npc pdw_teacher
 C = npc pdw_tad_a
 D = npc pdw_tad_b
 E = npc pdw_tad_c
-F = sign "The slate reads: I JUMP. YOU JUMP. HE, SHE OR IT JUMPS. Under it, smaller: nobody says I. Do not write I. See me after. -- Miss Wade"
+F = sign "The slate reads: I JUMP. YOU JUMP. HE, SHE OR IT JUMPS. Under it, smaller: We do not say I. See me after class. -- Miss Wade"
 grid:
 #################
 #k.k.F.k.k.h.k.k#
@@ -211,7 +211,7 @@ kind = interior
 A = warp pdw_town G on +
 B = npc pdw_ode
 D = chest gold 240
-C = sign "Crumpled paper, knee deep. The top sheet reads: O Puddlewick! Thy mud is thick / Thy ... (the rest is teeth marks)."
+C = sign "Crumpled paper, knee deep. The top sheet reads: O Puddlewick! Thy mud is thick / Thy ... (the rest has been chewed)."
 grid:
 #################
 #k.k.k.k.k.k.k.k#
@@ -236,7 +236,7 @@ kind = interior
 A = warp pdw_town H on +
 B = npc pdw_nettle
 C = chest salve 2
-D = sign "A second apron hangs on the second hook. It is dry. It has always been dry. Nobody has taken it down."
+D = sign "A second apron hangs on the second hook. It is clean and dry. Nobody seems to use it."
 grid:
 #################
 #u.u.u.u#h......#
@@ -285,7 +285,7 @@ kind = interior
 dark = 1
 A = warp pdw_town K on +
 B = npc pdw_minder
-C = sign "Twenty-nine bowls on a shelf, washed and stacked. Each has a mark scratched under it. None of the marks is a word any more."
+C = sign "Twenty-nine bowls on a shelf, washed and stacked. Each has a mark scratched under it, but nobody could read them now."
 D = chest ink_flask
 grid:
 #################

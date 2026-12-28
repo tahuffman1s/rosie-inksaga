@@ -101,31 +101,31 @@ if = crown_taken
 name = Lodge Token
 kind = key
 price = 0
-desc = A brass disc on a thong, stamped with a boot and a road. Yours has your name on it. Check now and then.
+desc = A brass disc stamped with a boot and a road. It has your name on it. It shows you belong to the Wayfarers' Lodge.
 
 [item gld_voss_token]
 name = Voss's Token
 kind = key
 price = 0
-desc = A Lodge token, the thong bitten through. ANSEL VOSS, and a notch for every year: eleven.
+desc = A Lodge token with the name ANSEL VOSS. It has eleven notches, one for each year. The strap has been bitten through.
 
 [item gld_voss_letter]
 name = An Unread Letter
 kind = key
 price = 0
-desc = Sealed. It stopped struggling when the wights fell. Addressed to "Mother, at the Lodge".
+desc = A sealed letter. It stopped moving when the wights fell. It is addressed to "Mother, at the Lodge".
 
 [item gld_honey]
 name = Crock of Heart-oak Honey
 kind = key
 price = 0
-desc = Thick, dark, and of professional interest to bears.
+desc = Thick, dark honey from a heart-oak. Bears love it.
 
 [item gld_slate]
 name = Notice of Weregild
 kind = key
 price = 0
-desc = A slate the size of a door. "TO THE TROLL, OF NO FIXED CAVERN." It must be served by hand.
+desc = A slate as big as a door. "TO THE TROLL, OF NO FIXED CAVERN." It says what he must pay for a death. It must be handed to him in person.
 
 [item gld_company_token]
 name = Company Token
@@ -134,7 +134,7 @@ price = 0
 hp = 40
 lck = 6
 def = 4
-desc = Five worn tokens on one thong, and a sixth of oak. Bram's company walks with whoever wears it.
+desc = Five worn tokens and one made of oak, all on one strap. They belonged to Bram's company.
 
 [item gld_barrow_crown]
 name = Crown of the Barrow King
@@ -144,19 +144,19 @@ hp = 30
 def = 8
 res = 8
 resist = dusk
-desc = Green with age. It hums when the moon is full, like a man refusing to be told the ending.
+desc = An old crown, green with age. It hums when the moon is full.
 
 [item gld_rubbing_blank]
 name = Rubbing of a Scraped Stone
 kind = key
 price = 0
-desc = Charcoal on rag paper. Where the stone was scraped clean, a figure of eight shows through anyway.
+desc = A charcoal rubbing on rag paper. The stone was scraped clean, but a figure of eight still shows.
 
 [item gld_clear_lumen]
 name = Flask of Clear Lumen
 kind = key
 price = 0
-desc = Lumen with the black gone out of it. It looks like water and weighs like grief.
+desc = Lumen is magic ink, and it should be black. This has gone as clear as water, but it is still heavy.
 
 [item gld_register_seal]
 name = Registrar's Seal
@@ -164,7 +164,7 @@ kind = charm
 price = 0
 mag = 5
 mp = 15
-desc = A lamp in a ring. It certifies that the bearer's glyphs have been inspected and found legible.
+desc = A seal with a lamp in a ring. It shows that the Lamplit Order trusts your magic.
 
 [item gld_spill_phial]
 name = Phial of the Spill
@@ -174,26 +174,26 @@ mag = 9
 mp = 40
 res = 6
 resist = blank
-desc = Nine centuries of the Order's crossings-out, a thimbleful. It has one very small eye. It seems content.
+desc = A little of the Spill, in a bottle. It has one small eye. It seems happy enough.
 
 [item gld_violet]
 name = Posy of Violets
 kind = use
 price = 2
 use = heal 25
-desc = Maud's. Tuppence. They do more good than they should.
+desc = A bunch of violets from Maud. They cost tuppence and make you feel better.
 
 [item gld_poem]
 name = "Ode to an Unresponsive Moon"
 kind = key
 price = 0
-desc = Four hundred lines. The moon is compared to a cheese, a coin, a mother, and, unwisely, a turnip.
+desc = A love poem to the moon, four hundred lines long. It is not very good. One line calls the moon a turnip.
 
 [item gld_true_pound]
 name = The True Pound
 kind = key
 price = 0
-desc = The brass weight every scale on the coast is checked against. Heavier than it looks, as honesty is.
+desc = A brass weight. Every scale on the coast is checked against it.
 
 [item gld_asterisk_pin]
 name = Asterisk Pin
@@ -201,7 +201,7 @@ kind = charm
 price = 0
 spd = 8
 lck = 10
-desc = A small silver star. Or a small silver flower. Depends who is asking.
+desc = A small silver pin. It could be a star or a flower. The Marginals know what it means.
 
 [item cmp_harrowby_strap]
 name = Shield-strap of the Ford
@@ -209,25 +209,25 @@ kind = charm
 price = 0
 def = 7
 hp = 30
-desc = Mended in three places by three different hands. It held a bridge once.
+desc = The strap of a shield, mended in three places. Dame Isolde carried it at Harrow's Ford.
 
 [item cmp_book_one]
 name = "Elements of Glyphic Grammar"
 kind = key
 price = 0
-desc = A schoolbook. The margins are full of a small sharp hand arguing with the author, and winning.
+desc = A schoolbook. Saffi's mother filled the margins with notes, telling the author where he was wrong.
 
 [item cmp_book_two]
 name = "The Calligarchs: A Flattering History"
 kind = key
 price = 0
-desc = The margins say NO eleven times in the first chapter. The sevens are crossed.
+desc = A history of Qasreth's rulers. Saffi's mother wrote NO in the margins eleven times in the first chapter alone.
 
 [item cmp_book_three]
 name = "A Child's First Glyphs"
 kind = key
 price = 0
-desc = Big letters, bright pictures, and in the margin of page twelve, a note to someone who was nine.
+desc = A child's book with big letters and bright pictures. Saffi's mother wrote notes in it for her daughter.
 
 [item cmp_mothers_primer]
 name = Mother's Primer
@@ -236,7 +236,7 @@ price = 0
 mag = 6
 mp = 25
 res = 3
-desc = "A Child's First Glyphs", with two hands in the margin now. The second one talks faster.
+desc = "A Child's First Glyphs". Now it has notes from both Saffi and her mother.
 
 [item cmp_fenn_string]
 name = Fenn's Bowstring
@@ -245,13 +245,13 @@ price = 0
 atk = 4
 spd = 6
 lck = 4
-desc = Gut, human-made, a hundred and fifty years old and still true. He waxed it every night.
+desc = A bowstring made by a human trapper a hundred and fifty years ago. It is still good. He waxed it every night.
 
 [item cmp_writ]
 name = Writ of Grievance
 kind = key
 price = 0
-desc = IRONVOW v. MOUNT BRANNOCH, sixty-first filing. It weighs as much as a small child and is better behaved.
+desc = IRONVOW v. MOUNT BRANNOCH, sixty-first filing. Brakka's claim against a mountain, carved on a heavy slab.
 
 [item cmp_settlement_tag]
 name = Settlement Tag
@@ -260,13 +260,13 @@ price = 0
 atk = 6
 def = 5
 resist = stone
-desc = Stamped: SETTLED, BOTH PARTIES WRONGED. The other half is hammered into a mountain.
+desc = Stamped: SETTLED, BOTH PARTIES WRONGED. The other half is hammered into the mountain.
 
 [item cmp_tally]
 name = Eel-tally of No Village
 kind = key
 price = 0
-desc = A notched stick. Forty family marks down one side, each a different lily.
+desc = A notched stick that shows a village paid its eels to the Lodge. It has forty family marks, each a different lily.
 
 [item cmp_lily_bell]
 name = Bell of the Lower Lilies
@@ -274,7 +274,7 @@ kind = charm
 price = 0
 lck = 10
 spd = 5
-desc = A small bronze bell with a frog for a clapper. It was out being pawned on the day its village ended.
+desc = A small bronze bell with a frog for a clapper. It was in a pawnshop on the day Nib's village was erased.
 
 [item cmp_button_collar]
 name = Button's Old Collar
@@ -283,13 +283,13 @@ price = 0
 res = 8
 hp = 30
 resist = blank
-desc = Chewed leather. The dog has a new one now, with an entry from an Asteranean encyclopaedia burnt into it: "DOG: sincere."
+desc = A chewed leather collar. Button has a new one now, with Mari's writing on it.
 
 [item tom_blank_token]
 name = Blank Token
 kind = key
 price = 0
-desc = A Lodge token rubbed smooth. Eleven notches... no. Nine. You were sure there was a name a moment ago.
+desc = A Lodge token with nine notches. The name has been rubbed off. It feels warm.
 
 [item tom_cartwright_token]
 name = Cartwright's Token
@@ -298,7 +298,7 @@ price = 0
 lck = 9
 hp = 25
 spd = 3
-desc = THOMAS CARTWRIGHT, of Brindleford. Nine notches. The letters are faint, but they are letters.
+desc = THOMAS CARTWRIGHT, of Brindleford. Nine notches. The letters are faint, but you can read them again.
 
 [item gld_giants_knuckle]
 name = The Giant's Knuckle
@@ -308,7 +308,7 @@ atk = 14
 hp = 90
 def = 6
 resist = stone
-desc = A stone the size of a fist, from a fist the size of a barn. First draft. Never corrected.
+desc = A fist-sized stone from the hand of the First Giant.
 
 [item gld_red_pencil]
 name = The Red Pencil
@@ -318,7 +318,7 @@ mag = 14
 mp = 50
 res = 8
 resist = blank
-desc = It has corrected a world. Worn behind the ear, it seems to feel you are at least a defensible choice.
+desc = The Proofreader's own pencil. It was used to correct the whole world.
 
 # ---------------------------------------------------------------- shops
 

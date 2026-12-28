@@ -5,24 +5,24 @@ name = What the Leaves Remember
 kind = main
 region = The Thornwald
 level = 10
-stage 10 = The folk of Mosswater say the Thornwald has closed. Ask in the hamlet what that means, then try the Greenway, the forest path at the north end of Mosswater.
-stage 20 = Elowen Ashbough, a Thornwarden, has brought you to Ilvanwy, the Bough-City. The Reeve of Leaves holds audience in the Bough-Hall, north across the bridges from the landing.
-stage 40 = The wardens have forgotten the way to the Hollow King's Root, and the forgetting leads to a healer in the Weeping Glade. The Glade can only be reached now through the Moving Paths, south-west of Ilvanwy.
-stage 50 = You have come through the Moving Paths to the Weeping Glade. The healer's cottage stands at its north end. Elowen's mother is inside.
-stage 60 = Mother Lacuna has gone down into her larder under the cottage. Follow her by the cellar stair.
-stage 70 = The way to the Hollow King's Root is remembered. The dead heart-oak stands in the deep wood north-west of Ilvanwy. Go down into it and ask for the Plume of Leaf.
+stage 10 = The people of Mosswater say the Thornwald has closed. Ask in the hamlet what that means. Then take the Greenway, the forest path at the north end of Mosswater.
+stage 20 = Elowen Ashbough, a Thornwarden, has brought you to Ilvanwy, the Bough-City. Go and see the Reeve of Leaves in the Bough-Hall, north across the bridges from the landing.
+stage 40 = The wardens have forgotten the way to the Hollow King's Root. A healer in the Weeping Glade took it from them. The only way to the Glade now is through the Moving Paths, south-west of Ilvanwy.
+stage 50 = You have come through the Moving Paths to the Weeping Glade. The healer's cottage is at the north end. Elowen's mother is inside.
+stage 60 = Mother Lacuna has gone down to the cellar under her cottage. Follow her down the cellar stair.
+stage 70 = You know the way to the Hollow King's Root again. The dead heart-oak stands in the deep wood north-west of Ilvanwy. Go down into it and ask for the Plume of Leaf.
 
 [item plume_leaf_item]
 name = The Plume of Leaf
 kind = key
 price = 0
-desc = A feather of the First Pen, green as a new shoot and warm in the hand. Where it rests, things remember how to grow.
+desc = A green feather from the First Pen, warm in the hand. It makes things grow again.
 
 [item thw_jar_way]
 name = Jar: "The way to the Root"
 kind = key
 price = 0
-desc = A stoppered jar with a moth-glow in it. The label is in a round, kindly hand: "Faelar, Capt. The way to the Root. NOT ASKED FOR. For the gentleman."
+desc = A closed jar with a small light in it. The label says: "Faelar, Capt. The way to the Root. NOT ASKED FOR. For the gentleman."
 
 [item thw_kingswood]
 name = Kingswood Knot
@@ -31,7 +31,7 @@ res = 8
 mag = 4
 resist = leaf
 price = 0
-desc = A knot of heart-oak that fell from the Hollow King's crown when he laughed. Resistance +8, Magic +4, and it turns leaf magic.
+desc = A piece of heart-oak from the Hollow King's crown. Resistance +8, Magic +4, and it protects against leaf magic.
 
 [npc thw_elowen]
 name = Elowen
@@ -50,68 +50,68 @@ script:
     title "Chapter Two" "What the Leaves Remember"
     if chapter < 2
       set chapter 2
-    * Mosswater: forty roofs, one stream, and behind them the Thornwald, standing like a held breath.
-    * The trade stalls on the green are laid out and empty. A cart stands loaded and unhitched. Everyone in the hamlet seems to be facing the trees without quite looking at them.
+    * Mosswater is a hamlet of forty houses by a stream. Behind it stands the Thornwald, dark and very quiet.
+    * The market stalls on the green are empty. A loaded cart stands there with no horse. The people keep looking at the forest.
     if party corwin
-      corwin: I've seen towns wait like this. Usually for an army. Never for a wood.
+      corwin: I've seen towns wait like this. Usually there's an army coming.
     if party saffi
-      saffi: Two things. One: the Sylvar have traded here every market day for four hundred years. Two: there are no Sylvar. I don't have a third thing. I don't like not having a third thing.
+      saffi: That's odd. The Sylvar have come to trade here every market day for four hundred years. Today there isn't a single one. I don't like it.
     if party brakka
-      brakka: A forest that shuts! HA. And my uncle thinks he had the idea first.
+      brakka: A forest that shuts its doors! HA! My uncle did that with a whole mountain!
     quest mq02 10
     set msw_seen
   elif !msw_seen
-    * Mosswater, at the eaves of the Thornwald. The stalls on the green are empty, and the forest behind them is very quiet.
+    * This is Mosswater, at the edge of the Thornwald. The market stalls are empty, and the forest is very quiet.
     set msw_seen
 
 [script msw_arrow_scene]
 script:
   if !has_writ
-    * Something hums past your ear and stands quivering in the path: a grey-fletched arrow, sunk to half its length in the packed earth one pace ahead of your boot.
-    "A voice in the leaves": The Thornwald is closed. Go back to your stone houses.
-    * Nothing else moves. The arrow, you notice, has gone in at exactly the angle of a full stop.
-    * (The Greenway will not open to you without some warrant the Sylvar might honour.)
+    * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
+    "A voice in the leaves": The Thornwald is closed. Go home, humans.
+    * You look for the archer, but you see only trees.
+    * (You cannot take the Greenway yet. You need a letter or a pass that the Sylvar will accept.)
     end
-  * Something hums past your ear and stands quivering in the path: a grey-fletched arrow, sunk to half its length in the packed earth one pace ahead of your boot.
-  "A voice in the leaves": That is the border. You are standing on your side of it. I recommend the arrangement.
+  * An arrow flies past your ear and hits the path one step in front of you. It has grey feathers.
+  "A voice in the leaves": That is the border. Stay on your side of it.
   if party corwin
-    corwin: That's a warning shot. I know because we're discussing it.
+    corwin: That's a warning shot. If they'd wanted to hit us, they would have.
   choice
     "We mean no harm. We carry a writ from the Princess of Caldermark."
-      "A voice in the leaves": Then hold it up, and hold still. I read slowly at this distance and I shoot quickly.
+      "A voice in the leaves": Then hold it up, and stand still. I am reading it from here, and my bow is ready.
     "You missed."
-      "A voice in the leaves": I did not. I have been shooting that spot since before your grandmother was a rumour. Hold up whatever it is you are reaching for.
+      "A voice in the leaves": I did not. I hit exactly what I aimed at. Now show me what you have in your bag. Slowly.
     "Come down and say that."
-      "A voice in the leaves": I intend to. People are forever asking me to do what I was about to do.
-  * A Sylvar woman steps out of a tree you would have sworn was only a tree. Tall, grey-cloaked, a recurve bow strung and easy in her hand. Her left sleeve is laced tight to the wrist.
-  * She takes the Royal Writ, reads it once, and turns it over to see whether the back has anything more honest to say.
-  thw_elowen: "Open every border." Your princess writes a firm hand. I am Elowen Ashbough, of the Thornwardens. This border is mine until the moon changes.
-  thw_elowen: You will want to know why the wood is closed. It is closed because we are ashamed, and shame keeps a door better than soldiers do.
+      "A voice in the leaves": I am coming. Keep your hands where I can see them.
+  * A Sylvar woman steps out from between the trees. She is tall, in a grey cloak, with a bow in her hand. Her left sleeve is laced tight down to the wrist.
+  * She takes the Royal Writ, reads it, and turns it over to check the back.
+  thw_elowen: "Open every border." Your princess is very sure of herself. I am Elowen Ashbough, of the Thornwardens. I guard this border.
+  thw_elowen: You will want to know why the wood is closed. It is because we are ashamed.
   if party saffi
-    saffi: Ashamed of what? One: nobody tells us anything. Two: I am asking nicely. Three: there is no three, I am simply going to keep asking.
-    thw_elowen: You are loud for someone so recently hatched. Very well.
-  thw_elowen: We are forgetting. Not as you do, a little every day and all at the end. Our lives are written on us. You know this.
-  * She unlaces the sleeve. Fine script, green-black and close as ivy, runs from her shoulder down the arm, line under line, two centuries of it. At the elbow it thins. Below the elbow the skin is bare.
-  thw_elowen: A year ago it reached my wrist. I do not know what it said there. That is rather the point.
-  thw_elowen: The elders have lost more. They stand in the market and cannot read their own arms. So the Reeve closed the wood, that the short-lived should not see us ask each other our names.
+    saffi: Ashamed of what? Nobody tells us anything! Please. I'll just keep asking until you do.
+    thw_elowen: You are very loud, and very young. Very well.
+  thw_elowen: We are forgetting things. The lives of the Sylvar are written on our skin. Now the lines are fading, and when a line goes, we forget what it said.
+  * She unlaces her sleeve. Fine green-black writing runs down her arm from the shoulder, two hundred years of it. At the elbow it gets thin. Below the elbow the skin is bare.
+  thw_elowen: A year ago the writing reached my wrist. I do not know what it said there. I have forgotten that part of my life.
+  thw_elowen: The elders have lost much more. They stand in the market and cannot read their own arms. So the Reeve, who rules us, closed the wood. She did not want humans to see us like this.
   choice
     "You don't have to carry that alone."
-      thw_elowen: That is a kind thing to say to an armed stranger. I shall keep it. It may be all I keep.
-    "Where I'm from it's the neighbours who vanish. You've found a way to do it one line at a time."
-      thw_elowen: We are a thorough people.
-    "It isn't shame doing this. Someone is erasing you. We came to stop them."
-      thw_elowen: You say it as though it were a fence to mend. I find I would like to believe you.
-  * She looks at you then, properly, the way her people look at one another: at the wrist, then up the arm. Her eyes stop. They go back to the wrist and start again.
-  thw_elowen: You have no script.
-  thw_elowen: I do not mean that you are human and bare. Humans have a kind of weather about them where the writing would be. You have not. There is nothing to read on you, and nothing to fade.
+      thw_elowen: That is kind. Thank you. I will try to remember that you said it.
+    "Where I'm from, whole people vanish. With you, it's one line at a time."
+      thw_elowen: Then it is happening to all of us. I did not know that.
+    "It isn't your fault. Someone is erasing you. We came to stop them."
+      thw_elowen: You make it sound easy. I would like to believe you.
+  * Now she looks at you properly. The Sylvar can read people, and she starts at your wrist and goes up your arm. Then she stops and starts again.
+  thw_elowen: There is no writing on you.
+  thw_elowen: I can always read something on humans too, only faintly. On you there is nothing at all. Nothing to read, and nothing that could fade.
   if party corwin
-    corwin: The Archmagister called it Unwritten. Took her a good deal longer to say.
-  thw_elowen: {wren}. Then, {wren}, you had better see the Reeve, while the Reeve can still be seen. Walk where I walk. The Greenway is honest for a mile and after that it has opinions.
-  * She pulls the arrow from the path, wipes it, and returns it to her quiver with the care of someone who has not many left.
-  * You follow her in under the trees. The light goes amber. Behind you Mosswater's noise stops as if a door had been shut on it; ahead, lantern-moths lift from the bracken in ones and twos and go before you like link-boys.
+    corwin: The Archmagister called it Unwritten. Her explanation took a lot longer.
+  thw_elowen: {wren}, you had better see the Reeve, while she is still well enough. Walk exactly where I walk. After the first mile, the paths here move.
+  * She pulls the arrow out of the path, wipes it, and puts it back. She does not have many left.
+  * You follow her in under the trees. Behind you, the sounds of Mosswater stop. Ahead, glowing lantern-moths fly up and light the way.
   if party brakka
-    brakka: Trees. More trees. A tree behind the trees. Somebody tell me when there is a WALL.
-  * Half a day's walking, by paths that are sometimes not where they were when you looked. Then the trunks grow wide as mill-wheels, wide as mills, and Elowen puts her hand on a root and it becomes a stair.
+    brakka: Trees. More trees. Another tree behind the trees. Somebody tell me when there's a WALL!
+  * You walk for half a day, and some of the paths change behind you. At last the trees are as wide as houses. Elowen puts her hand on a root, and it turns into a stair.
   set thw_path_open
   quest mq02 20
   time 300
@@ -125,89 +125,89 @@ script:
 script:
   if !ilv_seen
     set ilv_seen
-    * Ilvanwy, the Bough-City. Nine heart-oaks hold it up between them: platforms of living wood, bridges of woven root, houses grown rather than built, and everywhere the soft gold traffic of the lantern-moths.
-    * It should be the loveliest place you have ever stood in. It is also the quietest. Down every walkway the Sylvar stand in twos and threes with their sleeves rolled, reading their arms to each other in low voices, like people checking a list after a fire.
+    * Ilvanwy, the Bough-City. It is built high up in nine giant heart-oaks, with bridges of woven roots between them. The houses grow out of the branches. Lantern-moths fly everywhere.
+    * It is beautiful, and much too quiet. Everywhere the Sylvar stand together with their sleeves rolled up, reading their arms to each other in low voices.
     if q.mq02 == 20
-      thw_elowen: The Bough-Hall is north, over two bridges, where the roof is highest. The Reeve holds audience at her remembering, which lately is most of the day. I shall meet you at her chair.
-      thw_elowen: Do not correct her. You will want to. Do not.
+      thw_elowen: The Bough-Hall is north, over two bridges, where the roof is highest. The Reeve is there most of the day. I will meet you beside her chair.
+      thw_elowen: If she says something wrong, do not correct her. Please.
     if party saffi
-      saffi: It's grown. The whole city is grown. The joinery alone is three papers and a fellowship. Nobody look at me, I'm having a moment.
+      saffi: They didn't build it, they grew it! The whole city! I could write three books about this place. Give me a moment, please.
     if party corwin
-      corwin: No walls, no gate, one stair. You could hold this place with six archers. Or lose it by forgetting where you put them.
+      corwin: No walls, no gate, and only one stair. You could defend this place with six archers.
 
 [script ilv_audience]
 script:
-  * The Bough-Hall is the hollow of the eldest oak, roofed by its own crown. At the far end, in a chair that grew there, sits a Sylvar so old that the script has climbed past her shoulders and up her throat to the line of her jaw.
-  * Elowen is already at the chair's left hand. At its right stands a broad warden with a captain's leaf at his collar, looking at the floor.
-  ilv_aelin: Be welcome under the nine oaks, child of the short road. I am Aelin Thistledown, Reeve of Leaves. It is long since a lamplighter climbed to us. Come where I can read you.
-  * You come forward. She looks at your wrist, and up your arm, and her old face does what Elowen's did on the Greenway, but more slowly, and ends in something like relief.
-  ilv_aelin: Nothing. How restful. Do you know, everyone who comes before me now is a page with holes in it, and I must pretend not to see the holes. You have no page at all. I may simply look at your face.
+  * The Bough-Hall is inside the oldest oak. At the far end sits a very old Sylvar woman. The writing on her skin goes past her shoulders and up her neck to her chin.
+  * Elowen stands on the left of the chair. On the right is a broad warden with a captain's badge. He is looking at the floor.
+  ilv_aelin: Welcome to Ilvanwy, young human. I am Aelin Thistledown, Reeve of Leaves. It is a long time since a lamplighter came to us. Come closer, so that I can read you.
+  * You step forward. She looks at your wrist and up your arm. Like Elowen, she finds nothing. She looks almost glad.
+  ilv_aelin: Nothing at all. How restful. Everyone who comes to me now has lines missing, and I have to pretend I do not see it. With you, I can just look at your face.
   choice
     "I'm told it's a good face for lighting lamps by."
-      ilv_aelin: It is a good face for telling the truth to. That is rarer.
-    "Reeve, the Princess of Caldermark sends us. We seek the Plume of Leaf, before the Redactors find it."
-      ilv_aelin: Straight to the root. You are a gardener's child, whoever raised you.
+      ilv_aelin: It is an honest face. I like it.
+    "Reeve, the Princess of Caldermark sent us. We need the Plume of Leaf, before the Redactors find it."
+      ilv_aelin: You come straight to the point. Good.
     "Your people are being erased. I've seen who does it."
-      ilv_aelin: Then you have seen more than I, and I have eight hundred years' start.
-  ilv_corriel: Reeve, this is the matter of the Plume. I spoke of it this morning.
-  ilv_aelin: Did you? Yes. The Plume of Leaf. Ylfe's feather, that she set in our keeping when the Third Writing was wet. It lies in the Hollow King's Root, under the dreaming of the oak that was king before there were Reeves.
-  ilv_aelin: I walked down to it at my Reeving. One does; one goes down and is looked at, and comes up Reeve or does not come up. It was... there was a turning by a stone, and the smell of...
-  * She turns her forearm to the light to read it. From the wrist to above the elbow there is nothing to read. Her fingers move down the bare skin as if the lines might be felt where they cannot be seen.
-  ilv_aelin: It was here. I was here.
-  * Nobody in the hall breathes. Then her face clears, like water closing over a stone, and she looks up at you and smiles.
-  ilv_aelin: Be welcome under the nine oaks, child of the short road. I am Aelin Thistledown, Reeve of Leaves. It is long since a lamplighter climbed to us.
+      ilv_aelin: Then you know more than I do, and I am eight hundred years old.
+  ilv_corriel: Reeve, this is about the Plume. I told you this morning.
+  ilv_aelin: Did you? Yes. The Plume of Leaf. It is a magic feather. The goddess Ylfe gave it to us to guard when the world was new. It lies in the Hollow King's Root, deep under the oldest oak in the wood.
+  ilv_aelin: I went down there on the day I became Reeve. Every Reeve must do it. The King looks at you, and he decides. It was... there was a turning by a stone, and the smell of...
+  * She turns her arm to the light to read it. From her wrist to above her elbow there is nothing. She feels along the bare skin with her fingers.
+  ilv_aelin: It was here. It was written here.
+  * Nobody says anything. Then her face clears. She looks up at you and smiles.
+  ilv_aelin: Welcome to Ilvanwy, young human. I am Aelin Thistledown, Reeve of Leaves. It is a long time since a lamplighter came to us.
   if party saffi
     saffi: She...
     thw_elowen: Yes.
     saffi: But she just...
-    thw_elowen: Yes. We stopped correcting her in the autumn. It only meant she had to be told twice that she had forgotten.
+    thw_elowen: Yes. We stopped correcting her in the autumn. It only made her sad, and then she forgot again.
   elif party corwin
-    corwin: Lamplighter. Say good day to the lady. Again.
+    corwin: Say hello to the lady, lamplighter. Again.
   choice
     "Thank you, Reeve. I'm glad to be here."
-      ilv_aelin: And prettily said. Corriel, has this one been given anything to eat?
+      ilv_aelin: What good manners. Corriel, has this child had anything to eat?
     "We've met. It went well. You liked my face."
-      ilv_aelin: Did I? Then I have good judgement as well as good manners. Corriel, you might have told me.
+      ilv_aelin: Did I? Well, I still do. Corriel, you might have told me.
       ilv_corriel: Yes, Reeve.
-    "You've said that. Reeve, you are forgetting as you speak. Who knows the way to the Root?"
-      * The clerk closes his eyes. Elowen does not. The Reeve looks at you for a long moment, and something very old and very sharp looks out through the fog.
-      ilv_aelin: Ah. Am I. Thank you. No one else will say it; they are too fond of me. Ask Faelar. Faelar knows the way; I had him swear it.
-  * The captain at her right hand has not moved. Now he does, as a man moves who is about to put his weight on a broken leg.
-  ilv_faelar: Faelar, Warden-Captain. I knew the way. I know that I knew it. I have the oath on my arm, here: "to keep the way to the Root, and to keep it shut." The oath is there. The way is not.
-  ilv_faelar: I am not faded there. Look. The script on either side is whole. It is one line, lifted out clean, like a splinter.
+    "You've said that. Reeve, you're forgetting as you speak. Who knows the way to the Root?"
+      * The clerk closes his eyes. The Reeve looks at you for a long moment. For now, her eyes are quite clear.
+      ilv_aelin: Ah. Am I? Thank you. Nobody else will tell me, because they are too fond of me. Ask Faelar. He knows the way. I made him swear to keep it.
+  * The captain on her right has not moved until now. He steps forward slowly.
+  ilv_faelar: I am Faelar, Warden-Captain. I used to know the way. My oath is still on my arm, here: "to keep the way to the Root, and to keep it shut." But the way itself is gone.
+  ilv_faelar: And my arm is not fading there. Look. The writing above it and below it is whole. Only that one line has been taken out.
   if party saffi
-    saffi: Then it isn't the Fading. One: the Fading takes from the wrist upward, evenly, like damp. Two: this is selective. Three: selective means somebody selected. Somebody took it.
-  ilv_faelar: I went to the Glade in the spring. The Weeping Glade, where we mourn. There is a healer there now, a human woman, a Mother Lacuna. I had not been sleeping. Greywatch was calling for bows and I had none to send, and I...
-  ilv_faelar: She gave me tea. She asked what hurt. I came home and slept like a sapling. I remember being grateful.
+    saffi: Then it isn't the Fading! The Fading starts at the wrist and goes up. This is one line from the middle. Somebody picked it. Somebody stole it!
+  ilv_faelar: In the spring I went to the Weeping Glade, where we mourn our dead. There is a healer there now, a human woman called Mother Lacuna. I could not sleep. Greywatch had asked us for archers, and I had none to send, and I...
+  ilv_faelar: She gave me tea and asked me what hurt. I went home and slept well. I remember that I was grateful.
   if party corwin
-    corwin: Greywatch. You weren't the only one who had nothing to send, Captain. If that's any use to you. It never was to me.
-    ilv_faelar: It is not. But I thank you for the company.
-  thw_elowen: Half the city has been to her. She takes away what hurts. That is what they say when they come back: "she took away what hurt." They come back lighter. Some of them come back and do not know their own doors.
+    corwin: I was at Greywatch, Captain. You weren't the only one who couldn't send help. I don't know if that makes it any better.
+    ilv_faelar: It does not. But thank you for telling me.
+  thw_elowen: Half the city has been to her. They all say the same thing: "She took away what hurt." They come back happy. Some of them come back and do not know their own houses.
   thw_elowen: My mother went at midsummer. She did not come back at all.
-  ilv_aelin: Elowen, child. Is your mother unwell? You should have said.
-  thw_elowen: I did say, Reeve. It does not matter.
-  * It is said without heat. That is the worst of it.
-  ilv_faelar: The road to the Glade used to run straight from our south stair. Since the healer came it will not hold still for a warden. It goes round by the Moving Paths now, and the Paths let through whom they please. Those who hurt, mostly.
-  ilv_faelar: I have sent three patrols to bring our people home. Two came back having forgotten why they went. The third has not come back.
-  ilv_aelin: Then it must be someone the wood cannot read, and the healer cannot empty. How fortunate that one has called. Elowen Ashbough.
+  ilv_aelin: Elowen, child. Is your mother unwell? You should have told me.
+  thw_elowen: I did tell you, Reeve. It does not matter.
+  * She does not sound angry. She must have had this talk many times.
+  ilv_faelar: The road to the Glade used to go straight from our south stair. Since the healer came, no warden can find it. The only way now is through the Moving Paths, and they do not let everyone pass. Mostly they let in people who are hurt.
+  ilv_faelar: I have sent three patrols to bring our people home. Two came back and had forgotten why they went. The third has not come back.
+  ilv_aelin: Then we need someone the wood cannot read, and the healer cannot rob. And here you are. Elowen Ashbough.
   thw_elowen: Reeve.
-  ilv_aelin: You will guide the lamplighter to the Glade and after to the Root. You know the Paths as well as any, and you have, forgive me, the least to lose.
-  thw_elowen: That is accurate. I accept.
+  ilv_aelin: Take the lamplighter to the Glade, and after that to the Root. You know the Paths as well as anyone. And, forgive me, you have already lost so much.
+  thw_elowen: That is true. I will go.
   choice
     "Glad to have you. Truly."
-      thw_elowen: You may revise that when you have heard me on the subject of how you walk.
-    "I light lamps. Dark woods are a little outside my duties. Lead on."
-      thw_elowen: You will find the wood is not dark. It is only that it is not lit for you.
+      thw_elowen: Thank you. We will have to talk about how you walk. You are very noisy.
+    "I light lamps. I'm not used to dark woods. Lead on."
+      thw_elowen: Stay close to me. You will get used to it.
     "Can you fight?"
-      thw_elowen: I have been a Thornwarden for a hundred and seventy years. I have fought things your language was not old enough to have a word for. Yes.
+      thw_elowen: I have been a Thornwarden for a hundred and seventy years. Yes.
   join elowen
   set elowen_joined
-  * Elowen Ashbough joins the company.
-  thw_elowen: One thing, {wren}. On the Greenway, walking behind you, I looked at my arm, as one does. I look every hour. It is a bad habit.
-  thw_elowen: The line at my elbow had not moved. It has moved every day for a year. I do not know what you are. I intend to stand near it.
-  ilv_faelar: Come to the Warden Post before you go, west across the bridge. I cannot give you the way. I can give you arrows, and there is a thing I would ask.
-  * You bow to the Reeve. She inclines her head, pleased; and as you turn to go, her voice follows you down the hall, warm and clear and exactly as it was.
-  ilv_aelin: Be welcome under the nine oaks, child of the short road. It is long since a lamplighter climbed to us.
+  * Elowen Ashbough joins the party.
+  thw_elowen: One thing, {wren}. When I walked behind you on the Greenway, I looked at my arm. I look at it every hour.
+  thw_elowen: The writing had not faded any further. It has faded a little every day for a year, and today it stopped. I do not know what you are, but I want to stay near you.
+  ilv_faelar: Before you go, come to the Warden Post, west across the bridge. I cannot tell you the way, but I can give you supplies. And I have something to ask you.
+  * You bow to the Reeve, and she nods. As you walk away, you hear her voice behind you.
+  ilv_aelin: Welcome to Ilvanwy, young human. It is a long time since a lamplighter came to us.
   quest mq02 40
   xp 300
 
@@ -217,55 +217,55 @@ script:
 
 [script thw_paths_rub_1]
 script:
-  * Under your palm the bark gives up pale letters, older than the tree that wears them:
-  * "...AND THE GARDENERS OF ASTERANE TAUGHT THE PATHS TO WALK, THAT NO GUEST SHOULD BE LATE AND NO ENEMY ARRIVE. THE PATHS LEARNED THE SECOND LESSON BETTER."
+  * You make a rubbing of the bark. Very old letters come up:
+  * "THE GARDENERS OF ASTERANE TAUGHT THESE PATHS TO MOVE, SO THAT GUESTS SHOULD ARRIVE SOONER AND ENEMIES SHOULD NEVER ARRIVE."
   if party saffi
-    saffi: Asteranean. Garden-script. They trained a forest the way you'd train a rose up a wall. And then nobody was left to prune it.
+    saffi: That's Asteranean, from the old empire. They trained a whole forest to move! And then the gardeners were gone, and nobody looked after it.
   if !thw_paths_rub_1_done
     set thw_paths_rub_1_done
     xp 150
 
 [script thw_paths_rub_2]
 script:
-  * Ghost-text in the moss of a fallen trunk, in a small careful hand, like a child's lesson:
-  * "LEFT AT THE TREE THAT KNOWS YOU. RIGHT AT THE TREE THAT DOES NOT. IF NONE KNOW YOU, YOU ARE EITHER LOST OR VERY FORTUNATE."
+  * There is ghost-text in the moss of a fallen trunk, faint writing from long ago. It is small and careful, like a child's lesson:
+  * "LEFT AT THE TREE THAT KNOWS YOU. RIGHT AT THE TREE THAT DOES NOT. IF NONE KNOW YOU, YOU ARE EITHER LOST OR VERY LUCKY."
   if party elowen
-    elowen: Every warden learns that rhyme at forty. I had not thought to ask who wrote it. It seems the answer is: someone two thousand years gone, for a child.
+    elowen: Every warden learns that rhyme. I never knew who wrote it. It must be two thousand years old.
   if !thw_paths_rub_2_done
     set thw_paths_rub_2_done
     give seed_wit
 
 [script thw_paths_faded]
 script:
-  * Two grey shapes stand across the path with bows half drawn: Thornwardens, or the stutter of them. Their sleeves hang open. There is nothing on their arms at all.
+  * Two grey figures stand on the path with their bows half drawn. They were Thornwardens once. Now they are Faded: their memories are all gone, and there is no writing left on their arms.
   if party elowen
-    elowen: Second patrol. Ilse, and the other is... I knew his name this morning. Ilse! It is Elowen. Lower your bow.
-    * The grey warden's mouth moves. No sound. The bow comes up.
-    elowen: She does not know me. She does not know herself. {wren}, be quick. It is the only kindness left in my quiver.
+    elowen: It is the second patrol. That is Ilse, and the other is... I knew his name this morning. Ilse! It is Elowen. Lower your bow.
+    * The grey warden moves her mouth, but no sound comes out. She raises her bow.
+    elowen: She does not know me. {wren}, we have to fight them. Make it quick, please.
   else
-    * Their mouths move without sound. The bows come up.
+    * Their mouths move, but no sound comes out. They raise their bows.
   battle faded_warden faded_warden noflee
-  * The grey shapes come apart like breath on glass. Where one stood, a warden's leaf-brooch lies in the path, bright and particular.
+  * The grey figures fade away. A warden's leaf-brooch is left lying on the path.
   if party elowen
-    elowen: I shall carry that to the Glade and say her name at the stones. Somebody must, while somebody can.
+    elowen: I will take this to the Glade and say her name there. That is how we say goodbye to our dead.
   if party corwin
-    corwin: We met a garrison of those at Greywatch. You don't get used to it. I'd distrust anyone who did.
+    corwin: We met soldiers like that at Greywatch. You don't get used to it.
   xp 200
 
 [script thw_paths_stag]
 script:
-  * The path ahead forks, and forks, and comes back to your own footprints. In the middle of the knot stands a stag as tall as a hay-wain, its antlers two briar bushes in full white flower, and at its flanks two women of bark.
+  * The path splits again and again, and leads you back to your own footprints. In the middle stands a huge stag. Its antlers are two briar bushes full of white flowers. Two women made of bark stand beside it.
   if party elowen
-    elowen: The Paths have a keeper. I had hoped it was asleep. Old one, we are wardens and friends. Let us by.
-    * The stag lowers its head. Petals fall. It is not letting anyone by.
-    elowen: It does not know my arm. Of course. There is less of my arm to know. Very well. We shall be introduced the other way.
+    elowen: This is the keeper of the Paths. I had hoped it was asleep. Old one, we are wardens and friends. Let us by.
+    * The stag lowers its head to charge.
+    elowen: It cannot read my arm, so it does not know me. Then we have to fight. Be ready!
   else
-    * The stag lowers its head. Petals fall. It is not letting anyone by.
+    * The stag lowers its head to charge.
   if party saffi
-    saffi: One: that's a briar stag. Two: they're territorial. Three: I've only ever seen a drawing and the drawing was smaller!
+    saffi: That's a briar stag! They attack anyone who comes too close! I've only seen a drawing, and the drawing was much smaller!
   battle briar_stag dryad dryad noflee
-  * The great stag kneels, shakes its flowering head once, and walks into the trees as though it had simply remembered an appointment. The knot in the path comes undone behind it.
-  * Beyond, through the thinning trunks: sunlight on standing stones, and the sound of someone humming.
+  * The great stag kneels, shakes its head, and walks away into the trees. Behind it there is only one path now.
+  * Ahead the trees are thinner. You see sunlight on standing stones, and you hear someone humming.
   xp 350
 
 # ----------------------------------------------------------------------
@@ -276,13 +276,13 @@ script:
 script:
   if !thw_glade_found
     set thw_glade_found
-    * The Weeping Glade. A ring of old grey stones, a dark pool, grass kept short by nothing you can see. The Sylvar come here to say the names of their dead aloud, so that the wood will hold what the arm no longer can.
-    * No one is saying names today. On benches by the pool sit a dozen people, Sylvar and human, with their hands in their laps, smiling at the water.
-    * At the north end, a cottage with a blue door and smoke in the chimney. Jars stand along its wall in the sun. Something in each of them glows, faintly, like a moth in a lantern.
+    * The Weeping Glade. There is a ring of old grey stones and a dark pool. The Sylvar come here to say the names of their dead aloud, so that they are not forgotten.
+    * Today nobody is saying names. A dozen people, Sylvar and human, sit on benches by the pool. They are all smiling at the water.
+    * At the north end is a cottage with a blue door and smoke in the chimney. Jars stand in the sun along its wall. In each jar there is a small light.
     if party elowen
-      elowen: We wept here for my grandmother for eleven days. It was the proper length. Look at them. Nobody here is weeping for anybody.
+      elowen: When my grandmother died, we wept here for eleven days. Now look at them. Nobody here remembers anything to weep about.
     if party brakka
-      brakka: I don't like it. Everybody is happy and nobody is LOUD. Where I come from that means the ale is poisoned.
+      brakka: I don't like it. Everybody's happy and nobody's LOUD. That's not right!
   if q.mq02 == 40
     quest mq02 50
 
@@ -291,7 +291,7 @@ name = Mother Lacuna
 sprite = char.lacuna
 face = face.lacuna
 script:
-  thw_lacuna_home: Mind the rug, duck, it's only just down. I'll be with you directly.
+  thw_lacuna_home: Mind the rug, duck, I've only just put it down. I'll be with you in a moment.
 
 [npc thw_maelis]
 name = Maelis Ashbough
@@ -299,24 +299,24 @@ sprite = char.sylvar_f
 face = face.folk.sylvar_f.1
 script:
   if jars_smashed
-    thw_maelis: I asked her to take it. You should know that. I sat in this chair and I asked.
-    thw_maelis: I watched it climb my daughter's arm for a year. Every morning a little more of her gone, and she so calm about it, pouring my tea. I thought: if I cannot stop it I can at least stop watching.
-    thw_maelis: And the woman took the watching, and the daughter went with it, because you cannot lift one thread. I know that now. I know everything now. It is all back, and it is all exactly as heavy as it was.
+    thw_maelis: I asked her to take it. You should know that. I sat in this chair and I asked her.
+    thw_maelis: For a year I watched the writing fade from my daughter's arm. Every morning there was a little less, and she was so calm about it. I could not stop it, and I could not bear to watch it any more.
+    thw_maelis: So the healer took those mornings away. But then I did not know my daughter at all. Now I remember everything, and it hurts as much as it did before.
     choice
       "She came for you. Through the Paths, through all of it."
-        thw_maelis: I know. I shall have that written on me until I die, and I am glad of it, and it hurts like a tooth. Both. Tell her I am coming home when my legs remember how.
+        thw_maelis: I know. I am so glad, and it hurts so much. Tell her I am coming home, as soon as I can walk that far.
       "For what it's worth, her fading has slowed."
-        thw_maelis: Near you. She told me. Then I have a request, lamplighter, and I make it as a mother and not politely: stay near her.
+        thw_maelis: Yes, when she is near you. She told me. Then I ask you, as her mother: please stay near her.
       "You left her to face it alone."
-        thw_maelis: Yes. Say it again, if you like; I have earned it, and at least now I can hear it.
+        thw_maelis: Yes, I did. You are right to say it. I will not leave her again.
   elif jars_kept
-    thw_maelis: Good day! Have you come for the healer? She has stepped out, I think. She will be back. She is always back.
-    thw_maelis: That tall girl who was with you, the grave one with the bow. She has such a sorrowful way of looking at a person. I hope someone is kind to her.
+    thw_maelis: Good day! Have you come for the healer? She has gone out, I think. I am sure she will be back soon.
+    thw_maelis: That tall girl who was with you, the serious one with the bow. She looks at me so sadly. I hope someone is kind to her.
     if party elowen
-      elowen: Someone is trying. Good day to you, mistress.
-      * Elowen says nothing else until you are out of doors, and not much then.
+      elowen: Someone is trying to be. Good day to you, mistress.
+      * Elowen does not say anything else until you are outside.
   else
-    thw_maelis: Good day! Isn't the light lovely in here? I have been watching it go across the floor.
+    thw_maelis: Good day! Isn't the light lovely in here? I have been watching it on the floor.
 
 [npc thw_patient_bed]
 name = Sleeping Warden
@@ -324,68 +324,68 @@ sprite = char.sylvar_warden
 face = face.folk.sylvar_warden.0
 script:
   if jars_smashed
-    * The bed is made, hard and square, the way a soldier makes one. A warden's leaf-brooch has been left on the pillow, and a note: "Gone back to my post. I remember why I left it. I am going anyway."
+    * The bed is neatly made. On the pillow lie a warden's leaf-brooch and a note: "Gone back to my post. I remember why I left it. I am going anyway."
   else
-    * A Thornwarden asleep with his boots on, smiling. His bow is under the bed with a jar of jam standing on it.
+    * A Thornwarden is asleep with his boots on, smiling. His bow is under the bed, with a jar of jam on top of it.
 
 [script thw_cottage_scene]
 script:
-  * Inside it smells of bread and beeswax. Shelves of jars climb every wall, each with a soft light turning in it, each labelled in a round hand. A kettle is coming to the boil.
-  * A stout woman in a shawl hung with more jars turns from the hearth, wiping her hands. She has the face of everyone's favourite aunt. Behind her on the floorboards, where her shadow ought to lie, there is a hole.
-  thw_lacuna_home: There now! Visitors, and me with flour to the elbows. Come in, come in, wipe your feet, mind the rug. I'm Mother Lacuna. You'll have walked the Paths, poor lambs; nobody comes by the Paths that isn't carrying something. Sit. I'll pour.
-  * In the chair by the window sits a Sylvar woman with Elowen's cheekbones and Elowen's hands. Her sleeves are rolled. From the wrist to the shoulder her arm is closely written, every line whole. She is watching the light move on the floor.
+  * The cottage smells of bread and beeswax. There are shelves of jars on every wall. Each jar has a soft light in it and a neat label. A kettle is on the fire.
+  * A stout woman turns round and wipes her hands. She wears a shawl hung with more jars, and she has a kind face. But she has no shadow. On the floor behind her, where it should be, there is a black hole.
+  thw_lacuna_home: Visitors! And me all over flour. Come in, come in, wipe your feet, mind the rug. I'm Mother Lacuna. You came by the Paths, so something must be hurting you, poor lambs. Sit down. I'll pour the tea.
+  * A Sylvar woman sits in the chair by the window. She looks very like Elowen. Her sleeves are rolled up, and her whole arm is covered in writing, down to the wrist. She is watching the light on the floor.
   thw_elowen: Mother.
-  * The woman looks up, pleasantly, as one looks up at a stranger in a shop.
-  thw_maelis: Good day! Have you come for the healer? She is very good. I had something dreadful, I believe, and now I can't think what it was.
+  * The woman looks up and smiles politely, as if she had never seen Elowen before.
+  thw_maelis: Good day! Have you come for the healer? She is very good. Something dreadful was upsetting me, I believe, and now I can't think what it was.
   thw_elowen: Mother, it is Elowen.
   thw_maelis: What a pretty name. Is it yours?
-  * Elowen does not move. You have seen her loose three arrows in a breath; you have not until now seen her hold perfectly still.
-  thw_elowen: Her script is whole. Every line. Her birth, her wedding, the oak she planted. It is all there. Where am I? I should be there, at the hundred and tenth ring, I should be...
-  * She takes her mother's arm and turns it, gently, to the light. A hand's width above the elbow there is a place where the lines part and close again around nothing, neat as a healed cut.
-  thw_lacuna_home: Oh, don't look at me like that, duck. She *asked*. They all ask. It's only the sore ones I take. Look at her. When did you last see a Sylvar smile?
-  thw_elowen: That is not my mother smiling. That is a house with the lamps lit and no one home.
-  thw_lacuna_home: Well, that's a hard thing to say in front of her, and she can't even take offence, bless her. Do you know what she asked me to lift? I'll tell you, since you're family. She asked me to lift *watching you go*.
-  thw_lacuna_home: A year of it. A line a day off her own girl's arm, and nothing to be done. So I took the watching. And you can't take the watching and leave the watched, lovey, it's all the one thread. I did explain. She said: take it.
+  * Elowen stands quite still.
+  thw_elowen: Her writing is all there. When she was born, her wedding, the oak she planted. But where am I? She was a hundred and ten when I was born. I should be here, I should be...
+  * She gently turns her mother's arm to the light. A little above the elbow some lines are missing, and the skin there is smooth.
+  thw_lacuna_home: Oh, don't look at me like that, duck. She *asked* me to. They all ask. I only take the memories that hurt. Look at her! When did you last see a Sylvar smile?
+  thw_elowen: That is not my mother smiling. She does not even know who she is.
+  thw_lacuna_home: Well, that's a hard thing to say in front of her. Do you know what she wanted me to take? I'll tell you, since you're family. She couldn't bear to *watch you fade*.
+  thw_lacuna_home: A whole year of it, a line a day off her own girl's arm. So I took that year away. But I can't take it without taking you too, lovey. It's all joined together. I told her that, and she said: take it.
   if party corwin
-    corwin: I've known surgeons like you. Cheerful. Tidy. Bucket of legs behind the tent.
-    thw_lacuna_home: And did the men live, Ser? I expect they did. I expect they cursed the surgeon and lived forty years.
+    corwin: I've known army surgeons like you. Always cheerful, and a bucket of legs behind the tent.
+    thw_lacuna_home: And did the men live, Ser? I expect they did. I expect they hated the surgeon, and lived another forty years.
   if party saffi
-    saffi: Memory isn't a splinter! One: it's structural. Two: you pull one out and everything leaning on it comes down. Three: you know that. You know that and you do it anyway, which makes you not a healer, it makes you a...
-    thw_lacuna_home: A what, clever-boots? Say it. No? There's a memory behind that pause. A great big house and nobody in it who ever said no to you. I could have that out in a twinkling. You'd never miss it.
+    saffi: You can't just pull out a memory! Everything else hangs on it! You know that. You know it and you do it anyway, so you're not a healer at all, you're a...
+    thw_lacuna_home: A what, clever-boots? There's something sore in you too, isn't there? A great big house, and nobody at home with you. I could take that away. You'd never miss it.
     saffi: Don't. Don't you dare.
   if party brakka
-    brakka: Put a memory in a JAR! You don't jar a thing like that, you CARVE it! On something heavy! So it can't be picked up by the first biddy with a tea-tray!
-    thw_lacuna_home: Aren't you a noisy one. There's a quiet little girl in there somewhere who got shouted over at table. I can hear her from here.
+    brakka: You put memories in JARS? You don't do that! You CARVE them, on something heavy! So nobody can come along with a tea-tray and steal them!
+    thw_lacuna_home: Aren't you a noisy one. I expect you were a quiet little girl once, and everybody shouted over you at table.
   choice
     "Give them back. All of them. Please."
-      thw_lacuna_home: "Please." There's manners. No, duck. They're not mine to give; they're mine to *keep*. That was the bargain. I keep them safe and dusted and nobody has to carry them. Look how they shine.
-    "You jar them and label them. What do you do in winter? Spread them on toast?"
-      thw_lacuna_home: Ooh, there's a tongue. I *love* them, cheeky. Every one. Somebody's worst day, and I give it a shelf and a bit of sun. Who else ever loved a worst day?
-    "You took a line off Captain Faelar that he never asked you to take. Who told you to?"
-      thw_lacuna_home: Now who's been reading my labels? That one was for the gentleman. The Archivist. He has such lovely manners, and he never once flinched at my shadow.
-  thw_lacuna_home: But here's me rattling on, and you standing there sore as a boil. Let's see to *you*, shall we? Everyone has one. Hold still for Mother.
-  * She reaches toward you, toward a point a little above your heart, the way a person reaches into a cupboard they know. Her fingers close. Open. Close.
+      thw_lacuna_home: "Please." What nice manners. No, duck. I promised to *keep* them. I dust them and look after them, and nobody has to feel them any more. Look how they shine.
+    "You put them in jars with labels? What do you do with them, spread them on toast?"
+      thw_lacuna_home: Ooh, cheeky! No, I *love* them. Every one. Each one is somebody's worst day, and I give it a shelf and a bit of sun.
+    "You took a line off Captain Faelar, and he never asked you to. Who told you to?"
+      thw_lacuna_home: Now who's been reading my labels? That one was for the gentleman. The Archivist. He has such lovely manners, and my shadow never scared him.
+  thw_lacuna_home: But here I am chatting, and you're hurting too, I'm sure. Everyone is. Let me have a look at *you*. Hold still for Mother.
+  * She reaches out to your chest, as if to take something out of it. Her fingers close on nothing. She tries again.
   fx dark
-  * The hole on the floor behind her leans forward to look.
+  * Behind her, the hole on the floor moves toward you.
   fx light
   thw_lacuna_home: Oh.
-  thw_lacuna_home: Oh, there's nothing to get hold of. You're not empty, are you, duck? Empty I'd know. Empty I'm fond of. You were never *filled in*.
-  thw_lacuna_home: He'll want to hear about you. He's been looking for a gap like you for nine years.
-  * Elowen's bow is in her hand. You did not see it get there.
+  thw_lacuna_home: Oh, there's nothing here to take hold of. You're not empty, duck. I know what empty feels like. It's as if nobody ever wrote you at all.
+  thw_lacuna_home: The Archivist will want to hear about you. He's been looking for someone like you for nine years.
+  * Elowen has her bow in her hand.
   thw_elowen: You will give me my mother's memory. Then you will give back every jar in this house. Then you will leave my wood.
-  thw_lacuna_home: Not in front of my patients, you won't. I've only just got them settled. If you must make a fuss, make it downstairs.
-  * She picks up the kettle, steps backward into her own shadow as into a doorway, and is gone. Somewhere under the floor a latch lifts. In the corner, what you had taken for a cupboard stands open on a cellar stair, and a draught comes up it smelling of pickling-spice and other people's summers.
+  thw_lacuna_home: Not in front of my patients, you won't. I've only just got them settled. If you want a fight, come downstairs.
+  * She picks up the kettle, steps back into her own shadow, and is gone. Something clicks under the floor. In the corner, a door you took for a cupboard stands open. Behind it a stair goes down to the cellar.
   thw_maelis: Has she gone for more tea? She is so good.
-  thw_elowen: {wren}. I am going down. I should like it if you came, but I am going down.
+  thw_elowen: {wren}. I am going down there. Please come with me.
   quest mq02 60
 
 [script thw_larder_rub]
 script:
-  * Ghost-text on the cellar wall, under the limewash. Not Asteranean. Recent, in a round kindly hand gone ragged:
-  * "MY NAME IS HANNAH LACE. I WAS MIDWIFE AT THORNE BY THE PALE. THERE WERE SIXTY-ONE OF THEM AND I CAUGHT EVERY ONE. I AM WRITING THIS DOWN BECAUSE HE SAYS IT WILL STOP HURTING SOON AND I WANT"
-  * It stops there. Below, in the same hand, tidier: "Jam: 12 jars. Remember string."
+  * There is ghost-text on the cellar wall, under the white paint. This writing is not old. It is in the same hand as the labels, but shaky:
+  * "MY NAME IS HANNAH LACE. I WAS MIDWIFE AT THORNE BY THE PALE. SIXTY-ONE CHILDREN WERE BORN THERE AND I HELPED WITH EVERY ONE. I AM WRITING THIS DOWN BECAUSE HE SAYS IT WILL STOP HURTING SOON AND I WANT"
+  * It stops there. Below, in the same hand, but neat: "Jam: 12 jars. Remember string."
   if party saffi
-    saffi: Thorne. There's no Thorne on any map I ever... oh. Oh, no.
+    saffi: Thorne. There's no Thorne on any map I ever... oh. Oh, no. The whole village must have been erased.
   if !thw_larder_rub_done
     set thw_larder_rub_done
     xp 200
@@ -395,60 +395,60 @@ name = Mother Lacuna
 sprite = char.lacuna
 face = face.lacuna
 script:
-  * The deepest room of the larder. Shelves to the roof, and on them jars beyond counting, each with its small turning light: a wedding, a drowning, a first frost, a slammed door. Mother Lacuna is going along a row with a duster, humming.
-  thw_lacuna: I knew you'd come down. The cross ones always do. Mind where you put your elbows.
-  thw_lacuna: This is the good shelf. That's a boy's dog, there. That's a burned loaf, would you believe; she carried on about that loaf for thirty years. That blue one is a whole war. I had to use the big jar.
-  thw_lacuna: And every one of them *asked*, except the Captain's, and I've said sorry about that in my heart. Do you know what they looked like when it came out? Like someone had opened a window.
-  thw_elowen: And afterward? Did you look at them afterward? Did you look at my mother, sitting in the sun, unable to say what she was happy about?
-  thw_lacuna: I looked at her *before*, lovey. You didn't. You were busy being brave about your arm.
-  * Elowen takes that like an arrow: without a sound, and without stepping back.
+  * This is the deepest room of the cellar. There are hundreds of jars here, and in each one is somebody's memory: a wedding, a drowning, a slammed door. Mother Lacuna is dusting them and humming.
+  thw_lacuna: I knew you'd come down. The cross ones always do. Mind your elbows.
+  thw_lacuna: This is the good shelf. That one's about a boy's dog. That one's a burned loaf, would you believe. She was upset about that loaf for thirty years. And that blue one is a whole war. I had to use the big jar.
+  thw_lacuna: And every one of them *asked*, except the Captain, and I'm sorry about him. You should have seen their faces when it came out. They were so happy.
+  thw_elowen: And afterwards? Did you look at my mother, sitting in the sun? She cannot even say what she is happy about.
+  thw_lacuna: I looked at her *before*, lovey, when she was crying. You didn't. You were too busy being brave about your arm.
+  * That hurts Elowen. She says nothing, but she does not step back.
   choice
     "You were a midwife once. Hannah. I read the wall."
-      * The duster stops.
-      thw_lacuna: Hannah's on the shelf, duck. Top row, back. I can't reach her and I don't try. She was ever so sad. I'm not sad at all. That's the *proof* of it, don't you see? I'm the proof it works.
+      * Mother Lacuna stops dusting.
+      thw_lacuna: Hannah's in a jar too, duck. Top shelf, at the back. She was ever so sad. I'm not sad at all. So it *works*, don't you see?
     "Last chance, Mother. Open the jars and walk away."
-      thw_lacuna: Oh, bless. And have every one of those poor lambs upstairs wake up screaming? No. I'm a healer. I'll thank you to let me heal.
+      thw_lacuna: And have all those poor lambs upstairs wake up screaming? No. I'm a healer. Let me do my work.
     "Enough talk."
-      thw_lacuna: Well, that's rude, but it's honest. I do like an honest patient.
-  thw_lacuna: You I can't empty, little gap. But your friends are full to the brim. Let's see who they are without the sore bits. Come to Mother.
-  * The shawl of jars lifts around her like a hen's feathers. Behind her the hole stands up.
+      thw_lacuna: Well, that's rude, but at least it's honest.
+  thw_lacuna: I can't take anything from you, duck. But your friends are full of memories. Let's see what they're like without the sore bits. Come to Mother.
+  * The jars on her shawl begin to shake. Behind her, the hole gets up from the floor.
   battle mother_lacuna jar_thing jar_thing noflee
   run thw_lacuna_after
 
 [script thw_lacuna_after]
 script:
-  * The jars on her shawl crack, one by one, and what is in them goes back to wherever such things go. Mother Lacuna sits down on an upturned crock, breathing hard, and for a moment she is only a tired woman in a cellar.
-  thw_lacuna: There. There now. You've made me spill. He said you might come, the gentleman. He said, "Mother, if the gap comes, don't be brave." I never listen.
-  thw_lacuna: I'll be off. I've a long walk and my feet aren't what they were. But you look at these shelves first, the pair of you, before you do anything grand. Every jar's a person who came to my door *crying* and went away *not*.
-  thw_lacuna: Break them, and you'll hear it. All of it, all at once, the whole Glade. And then you'll know what I spared them, and you'll wonder if you were kind. You'll wonder for years. That's my present to you, duck.
-  * She tips backward off the crock, into the hole that was her shadow, neatly, like a woman sitting down in a familiar chair. The hole closes after her. On the flagstones, where she sat, one small jar has rolled out of her shawl.
+  * The jars on her shawl crack, one by one, and the lights fly away. Mother Lacuna sits down on a box and breathes hard. For a moment she is only a tired old woman.
+  thw_lacuna: There. Now you've made me spill. The gentleman said you might come. He told me not to be brave. I never listen.
+  thw_lacuna: I'll be off. It's a long walk and my feet hurt. But look at these shelves first, before you do anything. Every one of these people came to my door *crying*, and went away *happy*.
+  thw_lacuna: If you break the jars, they'll get it all back at once, and you'll hear them cry. Then you'll wonder if you did the right thing. You'll wonder for years, duck.
+  * She lets herself fall backward into her shadow, and the hole closes over her. One small jar has rolled out of her shawl and lies on the floor.
   give thw_jar_hers
   quest thw_hers 10
-  * And on the nearest shelf, set apart from the others, a jar with a different label.
+  * On the nearest shelf stands another jar, apart from the rest, with a different label.
   give thw_jar_way
-  thw_elowen: "Faelar, Captain. The way to the Root. Not asked for." This one she stole. There is no question to be had about this one.
-  * She draws the stopper. The light comes out like breath on a cold day and hangs between you, and for a moment the cellar smells of leaf-mould and deep stone, and you both know a turning by a grey rock, and a hollow under a dead oak, and the long stair down.
-  thw_elowen: It has gone home to him. But it passed through us on the way; I have it too, now, and so have you. North-west of the city, where the old king-oak stands dead. I could walk it blind.
+  thw_elowen: "Faelar, Captain. The way to the Root. Not asked for." She stole this one. We can open it at once.
+  * She pulls out the stopper, and the light comes out and passes through you both. For a moment you see the way: a turning by a grey rock, a hollow under a dead oak, and a long stair down.
+  thw_elowen: It has gone home to Faelar. But we saw it too, so now we know the way. The Root is north-west of the city, where the old king-oak stands dead.
   take thw_jar_way
   set thw_root_known
-  * That leaves the shelves. Hundreds of small lights, each one somebody's worst day, asked for and given. Upstairs a dozen people are smiling at a pool.
-  thw_elowen: My mother is on these shelves. I could find her jar. I know my own name when I see it written.
-  thw_elowen: {wren}. I am a party to this. I cannot judge it. You are the only one in the wood with nothing in a jar. Say what is to be done, and I shall do it, and I shall hold you to it for the rest of my life.
+  * That leaves the other jars. There are hundreds, and every one is a memory that someone asked her to take. Upstairs, a dozen people are still smiling at a pool.
+  thw_elowen: My mother's memory of me is on one of these shelves.
+  thw_elowen: {wren}. I cannot decide this. I want her back too much to be fair. You have nothing in any of these jars. Tell me what to do, and I will do it. But I will never forget what you chose.
   if party corwin
-    corwin: I'd give a great deal not to remember Greywatch. I'd be a worse man without it. Both of those are true, lamplighter, and I'm no help to you at all.
+    corwin: I'd give a lot to forget Greywatch. But I'd be a worse man without it. I can't tell you what's right, lamplighter.
   if party saffi
-    saffi: One: they consented. Two: consent given to a predator in pain is not, strictly, consent. Three: I don't know. I don't know! Stop looking at me, I'm seventeen!
+    saffi: They did ask her to do it. But they were hurting, and she tricked them. Does that count? I don't know. I don't know! Don't look at me, I'm seventeen!
   if party brakka
-    brakka: A debt you've forgotten is still a debt! Somebody still holds the other tag! Break the crockery, I say. But I'm not the one who'll have to hear them cry.
+    brakka: If you forget a debt, you still owe it! Break the crockery, I say. But it's you who'll have to hear them cry.
   choice
     "Break them. A grief is part of who they are. They get it back."
       run thw_smash
-    "Leave them. They chose. It isn't ours to un-choose it."
+    "Leave them. They chose this. We shouldn't undo it for them."
       run thw_keep
   quest mq02 70
   xp 900
   rep wardens 5
-  * The cellar is very quiet. The stair is where it was.
+  * The cellar is quiet now. You go back up the stair.
   warp thw_cottage K
   run thw_cottage_after
 
@@ -456,48 +456,48 @@ script:
 script:
   set jars_smashed
   thw_elowen: Yes. Stand back from the shelves.
-  * She does not use the bow. She walks along the rows with her arm out, as one walks along a fence with a stick, and sweeps them to the flags: a shelf, and a shelf, and a shelf.
+  * She walks along the rows with her arm out and sweeps the jars onto the stone floor, one shelf after another.
   fx shake
-  * The lights go up through the ceiling like sparks up a chimney.
+  * Hundreds of lights fly up through the ceiling.
   fx flash
-  * For a moment there is no sound at all. Then, from the Glade overhead, it begins: one voice, and another, and then all of them. It is not screaming. It is worse and better than screaming. It is the sound of a great many people remembering how to weep.
+  * For a moment it is silent. Then you hear someone in the Glade above you start to cry. Another joins in, and then all of them. They remember.
   thw_elowen: That is my mother. The third voice. I would know it anywhere.
-  thw_elowen: I have not heard her cry since I was ninety. I had forgotten that she does it angrily.
+  thw_elowen: I have not heard her cry since I was ninety. I had forgotten how angry she sounds.
   rep wardens 10
 
 [script thw_keep]
 script:
   set jars_kept
-  * Elowen is silent for the space of ten breaths. You count them.
-  thw_elowen: You are saying that she asked, and that the asking was hers. You are saying that I do not own my mother's grief only because I am what it is about.
-  thw_elowen: That is a defensible position. I shall try to forgive you for how defensible it is.
-  * She goes along the shelves alone, reading labels, until she finds one. She takes it down, wraps it in her cloak, and puts it in her pack without showing it to you.
-  thw_elowen: This one comes with me. I shall not open it. But I shall not leave it in a cellar, to be dusted.
-  * She walks out of the deep room without looking back. Behind you both, the lights go on turning, on their shelves, in the dark.
+  * Elowen does not speak for a long time.
+  thw_elowen: You mean that my mother asked for this, and it was her choice. Even though it was me she wanted to forget.
+  thw_elowen: Perhaps you are right. I will try to forgive you for it.
+  * She goes along the shelves alone and reads the labels until she finds one. She wraps the jar in her cloak and puts it in her pack. She does not show it to you.
+  thw_elowen: This one comes with me. I will not open it. But I will not leave it in a cellar.
+  * She walks out and does not look back. Behind you the lights still glow in their jars.
   rep wardens -3
 
 [script thw_cottage_after]
 script:
   if jars_smashed
-    * The cottage is full of noise. The warden on the bed is sitting up with his face in his hands. In the chair by the window, Maelis Ashbough is on her feet, both fists pressed to her mouth, staring at her daughter.
+    * The cottage is full of noise. The warden on the bed is sitting up with his face in his hands. Maelis Ashbough has got up from her chair. She is staring at her daughter.
     thw_maelis: Elowen. Elowen. Your arm. Show me your arm.
-    thw_elowen: It is no worse, Mother. It has not been worse for nine days.
+    thw_elowen: It is no worse, Mother. It has not got worse for nine days.
     thw_maelis: Show me!
-    * Elowen unlaces her sleeve. Her mother takes the bare forearm in both hands, turns it, reads what is not there, and makes a sound like something tearing.
-    thw_maelis: I left you. I sat in that chair and I asked her to make me leave you. What kind of...
-    thw_elowen: The kind who watched for a year first. I know what you asked. I was told. Sit down. You are shaking.
-    thw_maelis: I am *angry*. I am so angry. I had forgotten how much room it takes.
+    * Elowen unlaces her sleeve. Her mother takes the bare arm in both hands and looks at it. She starts to cry.
+    thw_maelis: I left you. I sat in that chair and I asked her to make me forget you. What kind of...
+    thw_elowen: You watched for a whole year first. I know what you asked for, and I know why. Sit down. You are shaking.
+    thw_maelis: I am *angry*. I am so angry. I had forgotten what it feels like.
     thw_elowen: Yes. That is you. Welcome home.
-    * Outside, by the pool, people are holding on to each other. Some are holding on to the stones. Nobody is smiling, and for the first time since you came into the Thornwald, nobody looks lost.
+    * Outside, by the pool, people are holding on to each other and crying. Nobody is smiling any more. But they know who they are again.
   else
-    * Upstairs, nothing has changed. The kettle has boiled dry. Maelis Ashbough looks round from the window as you come up the stair.
+    * Upstairs, nothing has changed. The kettle has boiled dry. Maelis Ashbough looks round from the window when you come up.
     thw_maelis: Oh! You startled me. Has the healer gone out? She will be back. Would you like to sit? The light is lovely just now.
     thw_elowen: No. Thank you. We cannot stay.
-    thw_maelis: What a pity. You have such a look of someone I... no. It's gone. Safe road, dear.
-    * Elowen stops in the doorway with her back to the room. Her hand is flat against the frame.
-    thw_elowen: Safe road.
-    * By the pool the patients are still smiling at the water. One of them waves.
-  thw_elowen: The Root, {wren}. North-west, past the city. Before I have time to think about any of this.
+    thw_maelis: What a pity. You look so much like someone I... no. It's gone. Have a safe journey, dear.
+    * Elowen stops in the doorway with her back to the room.
+    thw_elowen: Goodbye.
+    * By the pool, the patients are still smiling at the water. One of them waves.
+  thw_elowen: We go to the Root now, {wren}. North-west, past the city. Please, let us go quickly. I do not want to think about this.
 
 # ----------------------------------------------------------------------
 # The Hollow King's Root
@@ -505,51 +505,51 @@ script:
 
 [script thw_root_rub_1]
 script:
-  * The root-wall takes your rubbing like paper. Row on row of names come up, cut small and deep, some in Sylvar leaf-hand and some in a script far older:
-  * "THESE WENT DOWN TO BE READ AND CAME UP REEVE." Forty names. The last is AELIN THISTLEDOWN. Below it, space has been left.
+  * You make a rubbing of the root wall. Rows of names come up, cut small and deep. The oldest are in a script nobody uses any more:
+  * "THESE WENT DOWN TO BE READ AND CAME UP REEVE." There are forty names. The last one is AELIN THISTLEDOWN. Below it there is space for more.
   if party elowen
-    elowen: She came this way with all her arm still on her. I wish that I had known her then. I wish that she had.
+    elowen: When she came here, all the writing was still on her arm. I wish I had known her then.
   if !thw_root_rub_1_done
     set thw_root_rub_1_done
     xp 250
 
 [script thw_root_rub_2]
 script:
-  * Ghost-text in the heartwood, the letters running with the grain:
-  * "HERE ROOTED AUR, WHO WAS KING OF THE WOOD IN THE FIRST WRITING AND WAS NOT SCRAPED, FOR THE KNIFE TURNED IN THE GRAIN. HE WAS LET TO DIE INSTEAD. HE HAS NOT FINISHED."
+  * There is ghost-text in the old wood:
+  * "HERE STANDS AUR, WHO WAS KING OF THE WOOD IN THE FIRST WORLD. WHEN THAT WORLD WAS ERASED, THE KNIFE COULD NOT CUT HIM. SO HE WAS LEFT TO DIE INSTEAD. HE HAS NOT FINISHED."
   if party saffi
-    saffi: First Writing. He's older than Asterane. He's older than *death*, strictly; they hadn't written it in yet. No wonder he's taking his time over it.
+    saffi: The first world! He's older than Asterane. He's older than *everything*. No wonder he's taking his time over dying.
   if party brakka
-    brakka: "The knife turned in the grain." HA! Good timber. I take back a third of what I said about trees.
+    brakka: "The knife could not cut him." HA! Now that's good wood. I take back some of what I said about trees.
   if !thw_root_rub_2_done
     set thw_root_rub_2_done
     give seed_will
 
 [script thw_root_wardens]
 script:
-  * Three grey wardens stand in the passage with their backs to you, facing a blank wall of root, as sentries face a gate. Their quivers are empty. They have been standing here a long time.
+  * Three grey wardens stand in the passage with their backs to you, guarding an empty wall. They have no arrows left. They have been here a long time.
   if party elowen
-    elowen: Third patrol. They did not lose their way. They found it. They walked down here by the one line the witch could not reach, the oath under the oath: keep the Root.
-    elowen: Wardens! You are relieved. Stand down.
-    * One grey head turns. There is nothing in the face, and then, for an instant, there is a soldier in it, very tired.
-    elowen: I see. You cannot stand down. You have forgotten how it is done. Then I must relieve you as I can.
+    elowen: It is the third patrol. So they did not get lost. They forgot everything else, but they remembered their oath to guard the Root, and they came here.
+    elowen: Wardens! Your watch is over. Stand down.
+    * One of them turns his head. For a moment he looks like a tired soldier who has understood her. Then his face is empty again.
+    elowen: They have forgotten how to stop. Then we must end it for them.
   else
-    * One grey head turns. There is nothing in the face at all.
+    * One of them turns his head. His face is empty.
   battle faded_warden faded_warden faded_warden noflee
-  * They go quietly. Three leaf-brooches ring on the root floor, one after another, like a small bell struck three times.
+  * They make no sound as they fade away. Three leaf-brooches fall to the floor.
   if party corwin
-    corwin: Held a post nobody remembered giving them, against nothing, till they wore through. I'd have liked to buy those three a drink. I'd have liked to be those three, once.
+    corwin: They stood guard here to the very end, and nobody knew. They were good soldiers. I'd have liked to buy those three a drink.
   xp 400
 
 [script thw_root_knight]
 script:
-  * The passage opens on a hall of roots where white flowers grow without light. Among them move the King's gardeners: armour grown rather than forged, thorn-shears for hands, and behind them a crowned dryad who tends the flowers and is not pleased to see boots among them.
+  * You come to a hall of roots where white flowers grow in the dark. The King's gardeners work here. They wear armour of living thorns and have shears for hands. A dryad with a crown looks up. She does not want you near her flowers.
   if party elowen
-    elowen: These are not Faded. These are simply doing their work. I have some sympathy. I have also an appointment.
+    elowen: These are not Faded. They are only doing their work. I am sorry, but we have to get past them.
   if party saffi
-    saffi: For the record, I walked AROUND the flowers. I want that noted. I want that in the minutes.
+    saffi: I walked AROUND the flowers! I didn't step on a single one!
   battle thorn_knight thorn_knight briar_mother noflee
-  * The thornwood armour roots itself where it falls and at once begins, patiently, to bud. Past the hall the stair goes down once more, and the air that comes up it is warm, and smells of rain on bark.
+  * The thorn armour takes root where it fell and begins to grow buds. Behind the hall the stair goes further down. Warm air comes up, and it smells of rain.
   xp 600
 
 [npc thw_hollow_king]
@@ -558,94 +558,94 @@ sprite = char.ghost
 face = face.folk.ghost.3
 script:
   if thw_king_done
-    * The dead oak dreams on. Somewhere far above, a single green bud has opened on a branch that has been bare for two thousand years.
-    "The Hollow King": YOU AGAIN, LITTLE UNWRITTEN. I HAVE NOTHING ELSE. GO AND BE ILLEGIBLE SOMEWHERE THAT NEEDS IT.
+    * The dead oak is dreaming again. High up, one green bud has opened on a branch that was bare for two thousand years.
+    "The Hollow King": YOU AGAIN, LITTLE UNWRITTEN. I HAVE NOTHING MORE TO GIVE YOU. GO WHERE YOU ARE NEEDED.
     choice
-      "Set us at the door of Ilvanwy, if you would."
-        "The Hollow King": HM. THE STAIRS ARE HARD ON SHORT LEGS. VERY WELL.
+      "Could you set us at the door of Ilvanwy?"
+        "The Hollow King": HM. SO MANY STAIRS, AND SUCH SHORT LEGS. VERY WELL.
         fx dark
         warp ilv_city A
       "Dream well, old king."
-        "The Hollow King": I DREAM OF LEAVES. IT IS ALL I EVER WANTED TO DREAM OF.
+        "The Hollow King": I DREAM OF LEAVES. THEY ARE GOOD DREAMS.
     end
-  * The bottom of the Root. A chamber the size of a cathedral, and it is all one thing: the inside of a dead oak's heart. In the far wall the grain gathers into a face, vast, crowned with broken boughs, its eyes two knots that have been closed since before the moon had a name.
-  * In the hollow of the crown, where a jewel would be, something small and green is shining.
-  * The eyes open. It takes some time. Dust comes down.
-  "The Hollow King": WARDEN. I KNOW YOUR TREAD. YOU COME DOWN LIGHTER THAN YOU OUGHT. SOMEONE HAS BEEN AT YOUR ARM.
-  thw_elowen: Someone is at all our arms, King Aur. I am Elowen Ashbough. I bring one to be read.
-  "The Hollow King": THEN STAND IT IN THE LIGHT.
-  * There is no light. Nevertheless you step forward, and the great knots turn upon you, and you feel it: the attention of something that has read every root and every ring of a forest for longer than there have been words.
-  * It goes over you once. It stops. It goes over you again, slowly, like a man patting his pockets.
+  * This is the bottom of the Root, a huge room inside the heart of the dead oak. There is a giant face in the far wall, made of wood, with a crown of broken branches. Its eyes are closed.
+  * In the middle of the crown, something small and green is shining.
+  * Slowly, the eyes open. Dust falls down.
+  "The Hollow King": WARDEN. I KNOW YOUR STEP. BUT SOMETHING IS WRONG WITH YOU. SOMEONE HAS TAKEN WRITING FROM YOUR ARM.
+  thw_elowen: It is happening to all of us, King Aur. I am Elowen Ashbough. I have brought someone for you to read.
+  "The Hollow King": THEN LET ME SEE.
+  * You step forward. The great eyes turn to you. This is a king who has read every living thing in the forest for thousands of years.
+  * He looks you over once. He stops. He looks you over again, slowly.
   "The Hollow King": HM.
-  "The Hollow King": I HAVE READ FORTY REEVES. I READ THE FIRST AXE THAT EVER CAME INTO MY WOOD, AND THE MAN BEHIND IT, AND HIS CHILDREN TO THE NINTH DEGREE. I READ YLFE HERSELF WHEN SHE HID HER FEATHER IN MY CROWN, AND SHE BLUSHED.
-  "The Hollow King": YOU I CANNOT READ. THERE IS A PLACE WHERE YOU STAND, AND IT IS WARM, AND IT HAS NO NAME ON IT.
+  "The Hollow King": I HAVE READ FORTY REEVES. I READ THE FIRST MAN WHO BROUGHT AN AXE INTO MY WOOD, AND ALL HIS CHILDREN. I READ THE GODDESS YLFE HERSELF WHEN SHE HID HER FEATHER IN MY CROWN, AND SHE BLUSHED.
+  "The Hollow King": YOU I CANNOT READ. I CAN FEEL THAT SOMEONE IS THERE. BUT NOTHING IS WRITTEN ON YOU.
   choice
-    "I'm sorry. I'd be read if I could."
-      "The Hollow King": DO NOT APOLOGISE. IT IS THE FIRST NEW THING THAT HAS HAPPENED TO ME SINCE I DIED.
-    "People keep telling me that. I'm beginning to take it personally."
-      "The Hollow King": HRRM. HRRM. HRRM. THAT WAS LAUGHING. I AM OUT OF PRACTICE. MIND THE DUST.
-    "Then you can't refuse me the way you'd refuse a Reeve. Give me the Plume."
-      "The Hollow King": THAT IS EITHER LAW OR IMPUDENCE. IN MY DAY THERE WAS NO DIFFERENCE.
-  "The Hollow King": HEAR ME. THE FEATHER WAS LEFT WITH ME BECAUSE I AM HARD TO SCRAPE. THE KNIFE TURNED IN MY GRAIN ONCE. BUT THE ONE WHO COMES NOW DOES NOT CUT. HE UNWRITES. I HAVE FELT MY WARDENS GO OUT ABOVE ME LIKE CANDLES, AND I COULD NOT SO MUCH AS DROP A BRANCH ON HIM.
-  "The Hollow King": WHAT CAN BE READ CAN BE STRUCK OUT. SO I SHALL GIVE THE FEATHER TO WHAT CANNOT BE READ. IT IS NOT WISDOM. IT IS ONLY THE LAST MOVE I HAVE.
-  "The Hollow King": BUT I WAS A KING, AND KINGS LIKE TO KNOW WHAT THEY ARE BUYING. WILL YOU BE TRIED, LITTLE NAMELESS? NOT TO THE DEATH. I HAVE HAD ENOUGH OF THAT TO KNOW IT IS OVERRATED.
+    "I'm sorry. You could read me if I knew how."
+      "The Hollow King": DO NOT BE SORRY. IT IS THE FIRST NEW THING THAT HAS HAPPENED TO ME SINCE I DIED.
+    "People keep telling me that. It's getting annoying."
+      "The Hollow King": HRRM. HRRM. HRRM. THAT WAS LAUGHING. I HAVE NOT DONE IT FOR A WHILE. MIND THE DUST.
+    "Then you can't find anything against me. Give me the Plume."
+      "The Hollow King": YOU ARE EITHER VERY CLEVER OR VERY RUDE. I LIKE IT.
+  "The Hollow King": LISTEN. THE FEATHER WAS LEFT WITH ME BECAUSE I AM HARD TO ERASE. A KNIFE ONCE TRIED TO CUT ME OUT OF THE WORLD, AND IT FAILED. BUT THE MAN WHO COMES NOW DOES NOT CUT. HE UNWRITES. I FELT MY WARDENS FADE, ONE BY ONE, AND I COULD NOT HELP THEM.
+  "The Hollow King": WHAT CAN BE READ, HE CAN ERASE. SO I WILL GIVE THE FEATHER TO SOMEONE WHO CANNOT BE READ. IT IS THE LAST THING I CAN DO.
+  "The Hollow King": BUT I WAS A KING, AND I WANT TO KNOW WHO I AM GIVING IT TO. WILL YOU FIGHT ME, LITTLE NAMELESS? NOT TO THE DEATH. ONLY SO THAT I CAN SEE WHAT YOU ARE MADE OF.
   choice
     "Try me."
-      "The Hollow King": GOOD. COME AND SHOW AN OLD STUMP WHAT GROWS WHERE NOTHING WAS PLANTED.
+      "The Hollow King": GOOD. SHOW ME WHAT YOU CAN DO.
       battle hollow_king_shade noflee nolose
       if won
-        "The Hollow King": ENOUGH! ENOUGH. HRRM. HRRM. YOU HAVE KNOCKED A KNOT OUT OF MY CROWN. KEEP IT. I HAVE NOT BEEN SO WELL BEATEN SINCE THE WORLD BEFORE LAST.
+        "The Hollow King": ENOUGH! ENOUGH. HRRM. HRRM. YOU HAVE KNOCKED A PIECE OUT OF MY CROWN. KEEP IT. NOBODY HAS BEATEN ME SO WELL IN THOUSANDS OF YEARS.
         give thw_kingswood
         xp 1500
       else
-        * You come to yourself on the root floor. Nothing is broken. The great face is regarding you with something like fondness.
-        "The Hollow King": SAP AND STUBBORNNESS. YOU FELL DOWN FOUR TIMES AND GOT UP FIVE. I DO NOT KNOW HOW THAT IS DONE. IT WILL SERVE.
+        * You wake up on the floor. Nothing is broken. The great face is looking at you in a friendly way.
+        "The Hollow King": YOU FELL DOWN FOUR TIMES, AND EACH TIME YOU GOT UP AGAIN. THAT IS GOOD ENOUGH FOR ME.
         heal
         xp 500
-    "I'd rather not fight a tree in its own house. Will you take my word instead?"
-      "The Hollow King": YOUR WORD. FROM ONE WITH NO NAME TO SWEAR BY. THAT IS A VERY SMALL COIN.
-      "The Hollow King": ... I FIND I WILL TAKE IT. THE LARGE COINS HAVE ALL PROVED FALSE.
+    "I'd rather not fight you in your own house. Will you take my word instead?"
+      "The Hollow King": YOUR WORD. HM. I DO NOT KNOW YOU, AND I CANNOT READ YOU. YOU ASK ME TO TRUST YOU.
+      "The Hollow King": ... VERY WELL. I WILL.
       xp 500
-  * Far overhead something creaks, like a ship turning at anchor. The broken crown bows. The small green light drifts down out of it, slowly, as a leaf falls on a day without wind, and comes to rest in your open hand.
-  * It is a feather. It is the green of the first shoot after a fire. It is warm, and where its tip brushes the dead root at your feet, the root puts out one white thread of new growth.
+  * High above you something creaks. The broken crown bends down. The small green light floats out of it like a falling leaf and lands in your open hand.
+  * It is a green feather, and it is warm. Its tip touches the dead root at your feet, and one white shoot starts to grow there.
   give plume_leaf_item
   set plume_leaf
   set thw_king_done
   fx flash
   if jars_smashed
-    "The Hollow King": WARDEN. I HEARD MY GLADE WEEP TODAY. IT HAS NOT WEPT PROPERLY IN A YEAR. A WOOD THAT CANNOT GRIEVE CANNOT GROW; ASK ANY GARDENER. TELL YOUR REEVE THE OAKS WILL MARCH WHEN THE NAMELESS ONE CALLS.
+    "The Hollow King": WARDEN. TODAY I HEARD MY GLADE WEEP. IT HAS NOT WEPT PROPERLY FOR A YEAR. THAT IS GOOD. TELL YOUR REEVE THAT THE OAKS WILL MARCH WHEN THE NAMELESS ONE CALLS.
   else
-    "The Hollow King": WARDEN. MY GLADE IS QUIET. TOO QUIET; IT SITS ON MY ROOTS LIKE SNOW. THAT WAS A MERCY OR A COWARDICE AND I AM TOO DEAD TO SAY WHICH. CARRY IT CAREFULLY.
-  thw_elowen: King Aur. One question, and I shall go. My script. Will it come back?
+    "The Hollow King": WARDEN. MY GLADE IS QUIET. IT IS TOO QUIET. PERHAPS IT WAS KIND TO LEAVE THEM SO, AND PERHAPS IT WAS NOT. I CANNOT TELL.
+  thw_elowen: King Aur, may I ask one question? The writing on my arm. Will it come back?
   "The Hollow King": NO.
-  "The Hollow King": WHAT IS UNWRITTEN IS UNWRITTEN. BUT LOOK AT YOUR ARM, CHILD, AND TELL ME WHERE THE EDGE IS.
-  * Elowen unlaces her sleeve. The bare skin runs from wrist to elbow, as it did on the Greenway. At the elbow, where the last line thins to nothing, there is a new stroke: one, short, very black.
-  thw_elowen: That was not there this morning. That is today. That is... "went down to the Root with one who could not be read."
-  thw_elowen: It is writing again. Slowly. Near you, it is writing again.
+  "The Hollow King": WHAT IS LOST IS LOST. BUT LOOK AT YOUR ARM, CHILD. LOOK AT THE LAST LINE.
+  * Elowen unlaces her sleeve. From wrist to elbow her arm is still bare. But at the elbow, below the last faint line, there is a new one. It is short and very black.
+  thw_elowen: That was not there this morning. It is from today. It says... "went down to the Root with one who could not be read."
+  thw_elowen: My arm is writing again. Slowly. When I am near you, it writes again.
   if jars_kept
-    thw_elowen: I am still angry with you, {wren}. I wish that to be understood. I am going to be angry with you from close by, for as long as it takes.
+    thw_elowen: I am still angry with you, {wren}. I want you to know that. But I am coming with you.
   else
-    thw_elowen: {wren}. I have been a warden of this wood for a hundred and seventy years. I should like, if the company will have me, to be a warden of something that walks.
+    thw_elowen: {wren}. I have guarded this wood for a hundred and seventy years. Now I would like to come with you, if you all will have me.
   choice
     "Then walk with us. As long as you like."
-      thw_elowen: That may be three hundred years. I shall try to be worth the provisions.
-    "You're already eating our bread. It'd be awkward to stop now."
-      thw_elowen: It is very poor bread. I stay in spite of it.
+      thw_elowen: That may be three hundred years. Thank you.
+    "You're already eating our bread. You might as well stay."
+      thw_elowen: It is very bad bread. I will stay anyway.
     "We need your bow. Come."
-      thw_elowen: That is honest. I have had enough of kindly people for one season.
+      thw_elowen: That is honest. I like that. I will come.
   if party corwin
-    corwin: One down. Hesper named three within reach. I'd say well done, lamplighter, but I've been a soldier too long. I'll say: next.
+    corwin: That's the first Plume. Hesper named three that we can reach. Well done, lamplighter. Now for the next one.
   if party saffi
-    saffi: It's a primary feather. Left wing. I'm fairly sure. Can I hold it? I won't hold it. I'm going to hold it.
+    saffi: It's a wing feather. From the left wing, I'm fairly sure. Can I hold it? I won't hold it. I'm going to hold it.
   quest mq02 100
   xp 1200
   rep wardens 10
   gold 800
   run plume_check
-  "The Hollow King": NOW GO UP, BEFORE I GROW SENTIMENTAL AND SPROUT. I CAN SET YOU AT THE DOOR OF THE BOUGH-CITY, IF YOU HAVE NO LOVE OF STAIRS.
+  "The Hollow King": NOW GO, BEFORE I START TO LIKE YOU. IF YOU ARE TIRED OF STAIRS, I CAN SET YOU AT THE DOOR OF THE BOUGH-CITY.
   choice
     "Set us at the door, and thank you."
       fx dark
       warp ilv_city A
-    "We'll walk. There's a wood up there worth looking at."
-      "The Hollow King": THERE IS. I GREW IT.
+    "We'll walk. We'd like to see the forest."
+      "The Hollow King": GOOD. I GREW IT MYSELF.

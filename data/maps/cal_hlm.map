@@ -38,7 +38,7 @@ D = npc hlm_button_pip if hlm_button_home == 2
 9 = npc hlm_hen if !hlm_night
 U = rub hlm_rub_grave
 Z = chest tincture 2
-4 = sign "The Mill Road. Brindleford, a day east. Highcalder, three beyond. Mind the boar."
+4 = sign "The Mill Road. Brindleford, one day east. Highcalder, three days beyond. Beware of the boar."
 grid:
 tttttttttttttttttttttttttttttttttt
 t..t.tt.tt...t...tt...,tt..t.t"~tt

@@ -84,7 +84,7 @@ T = trigger col_choice if col_editor_done
 V = npc col_vael if !col_vael_fallen
 F = npc col_vael_after if col_vael_fallen
 R = rub col_rub_colophon
-S = sign "(A line in a small tired hand.) Here the Third Writing ends. Whoever reads this: we were ashamed. We wrote death in at the first line so we would never again have to choose."
+S = sign "(A line in small writing.) Here the third world ends. Whoever reads this: we were ashamed. We wrote death in at the first line, so we would never again have to choose who dies."
 grid:
 %%%%%%%%%%%%%%%%%
 %%%%%..|.|..%%%%%

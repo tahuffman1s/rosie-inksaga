@@ -7,69 +7,69 @@ face = face.folk.scholar.4
 script:
   if !gld_met_ottoline
     set gld_met_ottoline
-    gld_ottoline: Wipe your feet. Not on the mat; the mat is a seventh-century prayer rug that someone has put by a door. On the stone. Thank you.
-    gld_ottoline: Ottoline Quillfeather, Registrar of Glyphs. The Athenaeum next door teaches people to scrive. This hall writes down what they scrived, whether it was legal, and who has to pay for the ceiling.
-    gld_ottoline: Tench! Pimlico Tench! Stop inking the cat. ... My apprentice. He is on the roll, in the sense that a stain is on a tablecloth.
+    gld_ottoline: Wipe your feet. Not on the mat! That is a very old prayer rug, and somebody has put it by the door. Use the stone. Thank you.
+    gld_ottoline: I am Ottoline Quillfeather, Registrar of Glyphs. The Athenaeum next door teaches people to cast magic. We in the Lamplit Order write down what they cast, and who has to pay for the ceiling.
+    gld_ottoline: Tench! Pimlico Tench! Stop putting ink on the cat! ... That is my apprentice.
   elif hesper_erased and !gld_otto_hesper
     set gld_otto_hesper
-    gld_ottoline: You find us at sixes. The city is... well. You've seen the city. I have been signing the day's returns "for the Archmagister" all week, and this morning my pen stopped, and I thought: for whom?
-    gld_ottoline: There is a portrait missing from that wall. No gap; the others have closed up, the way people do on a bench. But I have dusted that wall for thirty years and my arm knows there is one more.
+    gld_ottoline: You find us in a bad way. You have seen the city. I have been signing papers "for the Archmagister" all week. This morning I stopped and thought: who is that?
+    gld_ottoline: There is a portrait missing from that wall. Nobody else can see it. But I have dusted that wall for thirty years, and I know there was one more.
     choice
       "Hesper Lune. She held the gate."
-        gld_ottoline: Lune. ... No. Nothing comes. But I shall write it down, because you are the only instrument in this city that still reads true, and a registrar does not argue with her instrument. "Lune, H., held the gate." There. Entered.
-      "You'll remember when it matters."
-        gld_ottoline: I shan't. That is not how it works and we both know it. But it is a kind lie and I have had a week short of kindness. Sit down.
+        gld_ottoline: Lune. ... No, I cannot remember her. But you can, so I shall write it down. "Lune, H., held the gate." There.
+      "You'll remember her one day."
+        gld_ottoline: I shan't. We both know that. But it was kind of you to say so. Sit down.
   elif gld_spill_done
-    gld_ottoline: Thirty columns, thirty headings. I ruled a thirty-first this morning. Empty. One should always leave room to be wrong in.
+    gld_ottoline: All thirty columns have a name now. I drew a thirty-first this morning and left it empty. We may find something new.
   elif hesper_erased
-    gld_ottoline: The hall is open. If the world is being unwritten then somebody had better keep a register of it. Columns ruled, pen cut. What have you seen?
+    gld_ottoline: The hall is open. If the world is disappearing, somebody must write it down. What have you seen?
   elif gld_lamplit_member
-    gld_ottoline: {wren}. Your last rubbing was almost square on the page. I mention it because encouragement is supposed to work on the young. Has it?
+    gld_ottoline: {wren}. Your last rubbing was nearly straight. Well done.
   else
-    gld_ottoline: Yes? If it is about the ceiling, the form is by the door. If it is about joining, I shall need to see whether you can press charcoal to paper without losing a finger.
+    gld_ottoline: Yes? If it is about the ceiling, the form is by the door. If you want to join, I must see whether you can make a rubbing.
   choice
-    "What work has the Order?"
+    "Is there any work for me?"
       run gld_order_work
     "Tell me about the Register."
-      gld_ottoline: Every glyph the Order knows has a column: who first drew it, on what stone, with what result. Ember, Rime, Storm, Stone, Leaf, Dawn, Dusk, and their greater and lesser forms: twenty-nine headings.
-      gld_ottoline: The thirtieth column was ruled by the founders in the year 900 and left without a heading. We are taught not to ask what it was for. We are scholars. Naturally nobody has thought about anything else since.
-    "Who heads the Order?" if !hesper_erased
-      gld_ottoline: Archmagister Lune, at the Athenaeum, and may she continue to, because the alternative is a committee. She was my junior once. She signed her first return in green ink. I have never let her forget it.
-    "Who heads the Order?" if hesper_erased
-      gld_ottoline: ... I do the returns. Somebody must have, before. The seals are warm from a hand that is not mine and I cannot tell you whose. Ask me something I can answer; I am not used to the other kind.
+      gld_ottoline: A glyph is a sign that makes magic. The Register is our book of them, with a column for each. We write down who first drew it and what it did. Ember, Rime, Storm, Stone, Leaf, Dawn, Dusk, weak forms and strong. That makes twenty-nine columns.
+      gld_ottoline: There is a thirtieth column. The founders drew it in the year 900, but they gave it no name. We are told not to ask why. So of course we all wonder.
+    "Who is the head of the Order?" if !hesper_erased
+      gld_ottoline: Archmagister Lune, at the Athenaeum. She was once my junior, you know. She signed her first report in green ink, and I still tease her about it.
+    "Who is the head of the Order?" if hesper_erased
+      gld_ottoline: ... I do the work now. Somebody must have done it before me, but I cannot tell you who. I do not like that. Please ask me something else.
     "Nothing, Magister."
 
 [script gld_order_work]
 script:
   if q.gld_o01 == 0
-    gld_ottoline: Nobody is entered on the Order's rolls for wanting it. In the corner there is a practice stone; every apprentice since the founding has rubbed it. Lay paper on it, work charcoal across, and bring me what shows through.
-    gld_ottoline: It is how glyphs were first learned, and how the lost ones are found again: the old scriveners cut their trials into stone, and time filled the cuts, and only a rubbing reads them now. If you cannot do that, you cannot do anything I need.
+    gld_ottoline: To join the Order you must make a rubbing. There is a practice stone in the corner. Lay paper on it, rub it with charcoal and bring me what appears.
+    gld_ottoline: Long ago, mages practised by cutting glyphs into stone. The cuts have worn away, and now only a rubbing will show them. That is how we find lost glyphs. It is the most important thing we do here.
     quest gld_o01 10
   elif q.gld_o01 == 10
-    gld_ottoline: The stone. In the corner by the door. It is the only thing in this hall that Tench has not managed to spill anything on, which should make it easy to find.
+    gld_ottoline: The practice stone is in the corner by the door. Tench has not spilled anything on it yet, so it should be easy to find.
   elif q.gld_o01 == 20
-    gld_ottoline: Let me see. ... Hm. Firm at the edges, light in the middle, and you have not gone through the paper. You may laugh, but one in three goes through the paper.
-    gld_ottoline: That shape is Glint: the first light the Order teaches. Too small to be useful and too honest to be anything else. You have rubbed it; now you know it. That is how stones teach.
+    gld_ottoline: Let me see. ... Hm. It is clear, and you have not torn the paper. One in three people tears the paper.
+    gld_ottoline: That glyph is Glint. It makes a small light, and it is the first one we teach. Now that you have rubbed it, you can cast it. That is how the stones work.
     learn wren dawn1
     give ink_vial 2
     set gld_lamplit_member
     rep lamplit 5
     xp 80
     quest gld_o01 100
-    gld_ottoline: Entered: "{wren}, of Hollowmere, lamplighter." Occupation is a required field. I see nothing wrong with it. Half this Order would be improved by an honest trade.
+    gld_ottoline: There, I have written you in. "{wren}, of Hollowmere, lamplighter." You are a member of the Lamplit Order. Lamplighting is an honest trade. More of us should have one.
   elif q.gld_o02 == 0
-    gld_ottoline: Now, something real. There are glyph stones scattered through this kingdom and beyond, and the Order has lost the knowledge of where most of them lie. Wars, fires, tidy-minded abbots.
-    gld_ottoline: One place I do know: the Erratum Undercroft, in the hills north-east of the city. The Order shelves its misprints there. There is a stone on the first level that has not been properly rubbed in sixty years. Bring me what it says. Mind the errata; they resent being wrong.
+    gld_ottoline: Now for some real work. There are glyph stones all over this kingdom and beyond it, but we have forgotten where most of them are.
+    gld_ottoline: I do know one place: the Erratum Undercroft, in the hills north-east of the city. We keep our misprinted books there. There is a stone on the first level that nobody has rubbed for sixty years. Bring me what it says. Be careful. Some of the books bite.
     quest gld_o02 10
     if gld_s_spark
-      * You take a folded sheet from your coat. You have, as it happens, already been.
+      * You take a folded sheet from your coat. You have already been there and made the rubbing.
       quest gld_o02 20
       run gld_order_work
   elif q.gld_o02 == 10
-    gld_ottoline: North-east, in the hills past the third milestone. The stone is on the first level. Look for a wall that seems to be holding its breath, and rub there.
+    gld_ottoline: The Undercroft is north-east, in the hills past the third milestone. The stone is on the first level. Look for an odd patch on the wall, and rub there.
   elif q.gld_o02 == 20
-    gld_ottoline: Spark. The lesser Storm form; we had it only in a copy of a copy, with the tail drawn backwards, which explains a great deal about the east tower.
-    gld_ottoline: Good. This is the work, {wren}. Not grand. A stone, a sheet, a column filled in. Civilisation is mostly columns filled in.
+    gld_ottoline: This is Spark, the weak form of Storm. Our only copy had the tail drawn backwards. That explains what happened to the east tower.
+    gld_ottoline: Good. This is what we do, {wren}. We find one stone at a time and fill in one column at a time.
     gold 100
     give ink_vial 2
     rep lamplit 3
@@ -77,116 +77,116 @@ script:
     quest gld_o02 100
   elif q.gld_o03 == 0
     if has gld_rubbing_blank
-      gld_ottoline: You have been to the bottom of the Undercroft already. I can smell the dust. And you have a rubbing you are holding by the corner, like a man carrying a dead mouse. Show me.
+      gld_ottoline: You have been to the bottom of the Undercroft already. I can smell the dust on you. And you have a rubbing that you do not like to hold. Show me.
       quest gld_o03 20
       run gld_order_work
     else
-      gld_ottoline: Tench went to the Undercroft to practise, and came back white, which for Tench is clean. He says there is someone on the third level with a pumice block, scraping the stones. Scraping them, {wren}. Stones the founders cut.
-      gld_ottoline: Go down. Stop it. And rub whatever they were scraping, before and after if you can. I want to know which glyph somebody thinks the world is better without.
+      gld_ottoline: Tench went to the Undercroft to practise, and he came back very frightened. Somebody is on the third level, scraping the glyph stones smooth. {wren}, our founders cut those stones!
+      gld_ottoline: Go down and stop them. Then make a rubbing of the stone they were scraping. I want to know which glyph they are after.
       quest gld_o03 10
   elif q.gld_o03 == 10
-    gld_ottoline: The third level of the Undercroft. A scraping sound. If it stops when you arrive, be more worried, not less.
+    gld_ottoline: Go to the third level of the Undercroft and listen for a scraping sound. Be careful. They will hear you too.
   elif q.gld_o03 == 20
-    * Ottoline takes the rubbing to the window. She looks at it for some time. Then she turns it face down on the desk, and puts her inkwell on it, as if it might blow away, or get up.
-    gld_ottoline: A figure of eight. Lying on its side. Scraped out of the stone, and it comes up in the rubbing anyway, darker than the rest.
-    gld_ottoline: That is the heading of the thirtieth column. I was shown it once, forty years ago, for the length of a breath, so that I should know what to burn. It is the Blank school. Erasure. The one thing the Order was founded to keep out of every hand, ours first.
+    * Ottoline takes the rubbing to the window and looks at it for some time. Then she puts it face down on her desk, with her inkwell on top.
+    gld_ottoline: A figure of eight, lying on its side. They scraped it off the stone, but it still shows. It is darker than the charcoal.
+    gld_ottoline: That is the name of the thirtieth column. I was shown it once, forty years ago, so that I would know what to burn. It is Blank magic. It erases things. Our Order was founded to make sure that nobody ever used it.
     gold 200
     give staff_3
     rep lamplit 3
     xp 300
     quest gld_o03 100
-    gld_ottoline: And the masked gentlemen were scraping it off the wall. Not to destroy it. One does not destroy a glyph by scraping; you have just proved that. They were taking the dust. ... The rubbing must be burned. Give it to me when you are ready. I had rather you did it willingly.
+    gld_ottoline: The masked people did not want to destroy it. They were collecting the dust, so that they could use it. ... This rubbing must be burned. Give it to me when you are ready.
     quest gld_o04 10
-    * Across the hall, Proctor Ash has stopped writing. He does not look up. He is listening with his whole back.
+    * Across the hall, Proctor Ash has stopped writing. He is listening.
   elif q.gld_o04 == 10
-    gld_ottoline: The rubbing, {wren}. Into my hand and then into the grate. I know what Ash will say to you; he has been saying it to me for a decade. "Chained is safer than burned." Chains have keys.
+    gld_ottoline: Give me the rubbing, {wren}, and I will burn it. Ash will tell you to lock it up instead. He has argued with me about this for ten years. But a lock can be opened.
     choice
       "Burn it." if has gld_rubbing_blank
         take gld_rubbing_blank
-        * The paper curls. For a moment, in the flame, the figure of eight shows white instead of black. Then it is ash, and Ottoline breaks the ash up with the poker, thoroughly, the way one kills a snake.
-        gld_ottoline: Thank you. That cost you something; curiosity is an expensive thing to burn. Take this. It says your hand is known to the Order and found legible. From me that is nearly an embrace.
+        * The paper burns. For a moment the figure of eight shines white in the flame. Then it is gone, and Ottoline breaks up the ash with the poker.
+        gld_ottoline: Thank you. I know you wanted to learn more about it. Take this seal. It shows that the Order trusts you, and so do I.
         give gld_register_seal
         set gld_blank_burned
         rep lamplit 5
         xp 250
         quest gld_o04 100
       "Not yet."
-        gld_ottoline: Do not sleep with it under your pillow. I am not being fanciful.
+        gld_ottoline: Then be careful with it. Do not sleep with it under your pillow. I mean that.
   elif q.gld_o05 == 0
-    gld_ottoline: A letter from Qasreth, three months late. Glasswell: a natural inkwell in the desert south and west of Zahirat, where the Calligarchy draws lumen for its scribes. Our correspondent writes that the lumen is "coming up thin". Then that it is coming up grey. The last letter is one line: "You can see the bottom."
-    gld_ottoline: Lumen is black light. One does not see the bottom. Go and look, if your road takes you south; there are two stones in the cave that I should like rubbed while there is still a cave. And bring me a flask of whatever is in that well.
+    gld_ottoline: I have had a letter from Qasreth, three months late. It is about Glasswell, a cave in the desert south-west of Zahirat. The scribes there draw lumen, our magic ink, from a well. First it came up thin, and then grey. The last letter has one line: "You can see the bottom."
+    gld_ottoline: Lumen is black. Nobody should be able to see the bottom. Please go and look. There are two glyph stones in the cave, so make rubbings of those too. And bring me a flask of whatever is in that well.
     quest gld_o05 10
     if gld_glasswell_done
-      * You set a flask on her desk. The lamp shines straight through it.
+      * You put a flask on her desk. The lamp shines straight through it.
       quest gld_o05 20
       run gld_order_work
   elif q.gld_o05 == 10
-    gld_ottoline: Glasswell, in the Qasrethi desert, south-west of Zahirat. Three levels. The well itself is at the bottom. I want a flask of it and I want you back; in that order of difficulty.
+    gld_ottoline: Glasswell is in the Qasrethi desert, south-west of Zahirat. It has three levels, and the well is at the bottom. Bring me a flask from it. And come back safely.
   elif q.gld_o05 == 20
-    * She holds the flask up to the lamp. The light goes straight through it and lies on the desk, perfectly clear, perfectly empty.
-    gld_ottoline: It is still lumen. It still has the weight. But ink is black because it is full: every word that could be written is in there, on top of every other. This has been... read out. Emptied. Somebody has taken the meaning and left the wet.
-    gld_ottoline: I have a column for spoiled lumen, and a column for stolen. I have nowhere to enter "forgotten". Keep the flask. I shall think of a use, and I shall not like it.
+    * She holds the flask up to the lamp. The light shines straight through it.
+    gld_ottoline: It is still lumen. It is just as heavy. But lumen is black because every word is in it. That is where magic comes from. This has been emptied. Somebody has taken all the words out of it.
+    gld_ottoline: Keep the flask. We may need it. I do not think I shall like the reason.
     gold 300
     give seed_ink
     rep lamplit 4
     xp 600
     quest gld_o05 100
   elif q.gld_o06 == 0
-    gld_ottoline: {wren}. Thank the First Hand. Something has happened to my apprentice, and I cannot get the roll to tell me what, because the roll says I have an apprentice called Pim and there it stops.
-    gld_ottoline: Pim what? I have called that boy's name every morning for three years, in a tone his mother would envy, and this morning I opened my mouth and there was a first name and then a step missing in the dark. Talk to him. He is by the pillar, not crying, very loudly.
+    gld_ottoline: {wren}! Thank the First Hand you are here. Something has happened to my apprentice. The Register only says that he is called Pim. It has no surname.
+    gld_ottoline: Pim what? I have shouted that boy's full name every morning for three years. Today I could not remember it! Go and talk to him. He is by the pillar, trying not to cry.
     quest gld_o06 10
   elif q.gld_o06 == 10
-    gld_ottoline: The boy first. Then me. I am going through his mother's letters. They are all addressed to "Pim, the Order's Hall". She used to write the whole name out. I remember being irritated by the flourishes. I cannot remember the flourishes.
+    gld_ottoline: Talk to the boy first, by the pillar. I am reading his mother's letters. She always used to write his whole name. Now they all say "Pim, the Order's Hall".
   elif q.gld_o06 == 20
-    gld_ottoline: Tench. Pimlico Tench. There it is, on the roll, in clear ink that one has to tilt to the light. And in my mouth, where it belongs. TENCH! ... Yes. That is the right amount of exasperation. It fits.
-    gld_ottoline: You know what he did. He found a figure of eight somewhere and tried it on a stain. One stroke. A child could draw it; that is the horror. Every other glyph in that Register takes years. The one that unmakes things takes an afternoon and a cuff.
+    gld_ottoline: Tench! Pimlico Tench! It is there in the Register again. You have to tilt the page to see it, but it is there. TENCH! ... Oh, it is good to shout that again.
+    gld_ottoline: You know what he did. He saw a figure of eight somewhere, and he drew it on a stain. That is what frightens me. Every other glyph takes years to learn. The one that erases things can be learned by a child in an afternoon.
     give ink_flask 2
     give seed_will
     rep lamplit 4
     xp 650
     quest gld_o06 100
-    gld_ottoline: And you remembered him. All of him. I begin to see what you are for, {wren}, and I do not envy you it.
+    gld_ottoline: And you still remembered his whole name. You are the only one who could. That must be hard for you, {wren}.
   elif q.gld_o07 == 0
-    gld_ottoline: The Sootwater Mill, on the coast road below Port Sable, has ground the Order's lumen for a century. Tide-mill; the sea does the work. The last three casks they sent were grey water, and the carter says nobody came out to sign.
-    gld_ottoline: Two stones there, in the wheel-house and the under-race. And find out what has become of the miller. Her name is Corbel. She writes a beautiful invoice.
+    gld_ottoline: The Sootwater Mill is on the coast road below Port Sable. It has ground our lumen for a hundred years. The last three casks were only grey water, and the carter says nobody came out to meet him.
+    gld_ottoline: There are two glyph stones there, in the wheel-house and the under-race. Rub them. And find out what has happened to the miller. Her name is Corbel.
     quest gld_o07 10
     if gld_inkmill_done
-      * You lay a copied page on her desk: the last lines of a miller's log.
+      * You put a page on her desk. You copied it from the miller's last words.
       quest gld_o07 20
       run gld_order_work
   elif q.gld_o07 == 10
-    gld_ottoline: Sootwater Mill, on the Tidewrit shore between Gullsworth and the fen road. Go down to the under-race, the third level. Whatever stopped the wheel will be there.
+    gld_ottoline: Sootwater Mill is on the Tidewrit shore, between Gullsworth and the fen road. Go down to the under-race, on the third level. Whatever stopped the wheel will be there.
   elif q.gld_o07 == 20
-    gld_ottoline: Drowned in her own race, and the pages of her own day-book walking about. Poor Corbel. I shall write to her sister; I shall have to look up whether she has one. One has to check, now.
-    gld_ottoline: But this line in the log. "On the new moon the race runs inland." Inland, {wren}. Uphill. Lumen does not run uphill unless something is drinking it. And she has drawn where it goes: the old conduit. To us. To the Order's own spillway, east of the city wall.
+    gld_ottoline: Drowned in her own mill, and attacked by the pages of her own book. Poor Corbel. I shall write to her sister, if she had one. I must look it up. I am not sure of anything now.
+    gld_ottoline: But look at this. "On the new moon the race runs inland." The water runs uphill! Lumen only does that if something is drinking it. And she drew where it goes. It goes along the old pipe to our own spillway, east of the city wall.
     gold 500
     give staff_6
     rep lamplit 4
     xp 1100
     quest gld_o07 100
-    gld_ottoline: Before I send you there, I must check a thing in the Index, and I find I do not wish to do it alone. Ask me again. And if Proctor Ash offers to fetch the key for me, say I have it.
+    gld_ottoline: Before I send you there, I must check something in the Index, our locked shelf of forbidden books. I do not want to do it alone. Ask me again. And if Proctor Ash offers to fetch the key, say that I have it.
   elif q.gld_o08 == 0
-    gld_ottoline: The Index of Works Not to Be Consulted. I opened it this morning for the first time in my tenure. The chain has been oiled. The lock has been oiled. I did not oil them.
-    gld_ottoline: The Blank folio is called De Litura. It is not there. In its place, a borrowing slip, dated 1187. "V. E. Vael, Royal Archivist. For study."
+    gld_ottoline: I opened the Index this morning, for the first time since I became Registrar. Somebody has oiled the chain and the lock. It was not me.
+    gld_ottoline: The book about Blank magic is called De Litura. It is missing. There is a slip in its place, from 1187. "Borrowed by V. E. Vael, Royal Archivist. For study."
     if hesper_erased
-      gld_ottoline: Countersigned by the Archmagister of the day. The countersignature is a white rectangle. I can tell you who held that office in any other year since the founding.
+      gld_ottoline: The Archmagister of the day signed it too, but the name is only a white patch. I know who was Archmagister in every other year. Not that one.
     else
-      gld_ottoline: Countersigned "H. Lune". She taught him, you know. She was so proud of that boy. I shall ask her about it when I can think how.
-    gld_ottoline: Twelve years gone, so that was not what oiled the chain. Somebody has been in the Index this month. There is only one other key. Ash went down to the cellar an hour ago, with a lamp, and has not come up. Go and see. Gently, if it can be gentle.
+      gld_ottoline: It is also signed "H. Lune". She was his teacher. She was so proud of that boy. I must ask her about it, but I do not know how.
+    gld_ottoline: Vael took it twelve years ago, so he did not oil that chain. Somebody opened the Index this month. Only Ash has the other key. He went down to the cellar an hour ago and has not come up. Please go and see. Be gentle with him if you can.
     quest gld_o08 10
   elif q.gld_o08 == 10
-    gld_ottoline: The cellar stair is behind his desk. He is there now. I shall wait at the top; if I go down I shall say something I have been saving for ten years.
+    gld_ottoline: The cellar stairs are behind his desk. He is still down there. I shall wait here. I am too angry to talk to him.
   elif q.gld_o08 == 20
-    gld_ottoline: He erased a grief and it came back with teeth. And he cannot tell you what it was. ... Twenty years I have shared a hall with Benedick Ash. He brings me tea I do not want. I shall have to decide what he is now.
+    gld_ottoline: So he erased something that hurt him, and now he cannot even say what it was. ... I have worked beside Benedick Ash for twenty years. He brings me tea. Now I have to decide what to do with him.
     choice
-      "He's a man who needs watching, not hanging."
-        gld_ottoline: Watching. Yes. I shall have him recatalogue the errata. All of them. By hand. He will hate it and it will keep his hands where I can see them, and in a year we shall see who he has become.
+      "Keep him here, and keep an eye on him."
+        gld_ottoline: Yes. I shall give him the misprinted books to put in order. All of them, by hand. He will hate it, but I shall know where he is.
         set gld_ash_kept
-      "He broke the first rule you have. Strike him from the roll."
-        gld_ottoline: ... From the roll. You do hear what you have said? No. Not struck. Dismissed, in ink, with reasons, where anyone can read it. This Order does not make people not to have been. That is rather the point of us.
+      "He broke your most important rule. Strike him from the roll."
+        gld_ottoline: ... Strike out his name? No. We do not erase people here. I shall dismiss him, and write down the reasons, where anyone can read them.
         set gld_ash_reported
-      "Ask him what he'd do with himself."
-        gld_ottoline: I did, while you were on the stair. He said: "Chain me to the Index. I am the only one who knows why it should stay shut." It is the first sensible thing he has said in a decade. I am considering it.
+      "Ask him what he thinks should happen."
+        gld_ottoline: I did, while you were on the stairs. He said, "Let me guard the Index. I am the only one who knows why it must stay shut." That is sensible. I think I shall let him.
         set gld_ash_kept
     gold 400
     give blank_ward
@@ -194,55 +194,55 @@ script:
     xp 1300
     quest gld_o08 100
   elif q.gld_o09 == 0
-    gld_ottoline: I have not slept. I have been thinking about the founders and I have decided they were cowards. Wise, careful, well-meaning cowards.
-    gld_ottoline: They met a school of magic that frightened them and they forbade it so thoroughly that nine hundred years later the Order cannot recognise it, cannot counter it, and cannot stop a boy doing it to his own cuff. We forgot it on purpose. And now someone who did NOT forget is using it on the world.
-    gld_ottoline: The founders sank one last stone at the mouth of the Old Spillway, east of the wall. The records call it "the stone of the last column". Rub it. Bring me every line. If I am to teach what I was told to burn, I shall do it from the source.
+    gld_ottoline: I have not slept. I have been thinking about our founders. They were wise and careful, and they were cowards.
+    gld_ottoline: Blank magic frightened them, so they forbade it. After nine hundred years, nobody in the Order knows what it looks like or how to stop it. And now somebody is using it on the whole world.
+    gld_ottoline: The founders left one last stone at the mouth of the Old Spillway, east of the city wall. Our records call it "the stone of the last column". Rub it and bring me every line. If I must teach this, I want to learn it properly.
     quest gld_o09 10
     if gld_s_last
-      * You unroll four sheets across her desk, edge to edge. You have already been to the spillway.
+      * You lay four sheets on her desk, edge to edge. You have already been to the spillway.
       quest gld_o09 20
       run gld_order_work
   elif q.gld_o09 == 10
-    gld_ottoline: The Old Spillway, east of the city, where the Order has poured its waste lumen since the year 900. The stone is on the first level. Do not go deeper yet. Something lives in nine hundred years of crossings-out, and I should like to know its name first.
+    gld_ottoline: The Old Spillway is east of the city. The Order has poured its waste lumen down it since the year 900. The stone is on the first level. Do not go any deeper yet. Something lives down there, and I want to know what it is first.
   elif q.gld_o09 == 20
-    gld_ottoline: "We do not forbid this because it is hard. Any child can draw it. We forbid it because it works." ... They knew. They wrote it down and sank it in a drain.
-    gld_ottoline: Very well. The thirtieth column is opened. And you, {wren}: I have watched your hand. You draw the eight already, when you are frightened. Of course you do. You are the one person alive it cannot be turned upon. In you it is not a sin. It is a pen-knife.
+    gld_ottoline: "We do not forbid this because it is hard. Any child can draw it. We forbid it because it works." ... They knew. They wrote it down, and then they hid it in a drain.
+    gld_ottoline: Very well. We shall fill in the thirtieth column. {wren}, I have seen you draw the eight without thinking, when you are frightened. Nobody can use it against you, so in your hands it is safe.
     if saffi_joined
-      gld_ottoline: Miss al-Zahir is another matter. She is the best pupil the Athenaeum has had since... in a long time. To know the stroke is to know where it will fall. I can teach her Fade, with witnesses, in the Register. Or I can teach her the Dawn form that answers it, and leave the eight alone.
+      gld_ottoline: Miss al-Zahir is the best student we have had in years. I could teach her Fade, a Blank glyph, so that she knows how it is used against us. Or I could teach her Daybreak, the strong Dawn light that helps against it. Which should it be?
       choice
-        "Teach her the eight. Somebody on our side should know it."
-          gld_ottoline: Then it is entered: "Fade. Taught to S. al-Zahir, in daylight, by the Registrar, who takes the responsibility." Tell her I said she is to hate it a little, every time. That is the only safe way to hold it.
+        "Teach her Fade. We need to know how it works."
+          gld_ottoline: Then I shall write it down: "Fade. Taught to S. al-Zahir by the Registrar, who takes the blame." Tell her never to enjoy using it.
           learn saffi blank1
           set gld_saffi_blank
-        "Teach her the answer. One of us drawing that is enough."
-          gld_ottoline: Daybreak, then. The greater light. It does not undo an erasure; nothing does. But things half-rubbed-out stand firmer in it. Entered.
+        "Teach her Daybreak. She doesn't need Blank magic."
+          gld_ottoline: Daybreak it is. It cannot bring back what has been erased. Nothing can. But it makes things stronger when they are starting to fade.
           learn saffi dawn2
     else
-      gld_ottoline: For you, then, the Dawn form that answers it. Daybreak. It does not undo an erasure; nothing does. But things half-rubbed-out stand firmer in it.
+      gld_ottoline: Then I shall teach you Daybreak, a strong Dawn light. It cannot bring back what has been erased. Nothing can. But it makes things stronger when they are starting to fade.
       learn wren dawn2
     rep lamplit 5
     xp 1600
     quest gld_o09 100
   elif q.gld_o10 == 0
-    gld_ottoline: Now the rest of it. Every blot the Order has made since the year 900. Every spoiled working, every glyph crossed out in a temper, every love letter a magister thought better of. We did not burn them; one cannot burn lumen. We poured them down the spillway and did not think about them again.
-    gld_ottoline: Nine centuries of what we wished unsaid, in one cistern, in the dark. And for twelve years, since Vael began his work, the wells have been draining INTO it. It has been fed. Corbel's mill, Glasswell, Light knows where else.
-    gld_ottoline: The correspondents call it the Spill. It has eyes now. It is at the bottom, four levels down. I am asking you to go and kill the Order's conscience, and I am aware of how that sounds.
+    gld_ottoline: Now for the rest of it. Since the year 900 the Order has poured all its waste ink down that spillway. Spells that went wrong, crossed-out glyphs, love letters nobody sent. We never thought about it again.
+    gld_ottoline: It has all been sitting down there in the dark for nine hundred years. And for the last twelve years, since Vael began his work, the wells have been draining into it too. Corbel's mill, Glasswell, and who knows how many more.
+    gld_ottoline: People call it the Spill. It is alive, and it has eyes. It is at the bottom, four levels down. We made it, and now I must ask you to go and kill it. I am sorry.
     quest gld_o10 10
     if gld_spill_done
-      * You set the phial on her desk. The small eye in it regards the Registrar. The Registrar regards it back.
+      * You put the glass bottle on her desk. The small eye inside looks at Ottoline. Ottoline looks back at it.
       quest gld_o10 20
       run gld_order_work
   elif q.gld_o10 == 10
-    gld_ottoline: The Old Spillway, fourth level. Take ink. Take more than you think. And {wren}: if it speaks, it will speak in our handwriting. Do not hold that against us more than you must.
+    gld_ottoline: The Old Spillway, fourth level. Take plenty of ink. And {wren}, it is made of things we wrote. If it speaks, it will use our words. Please do not think too badly of us.
   elif q.gld_o10 == 20
-    gld_ottoline: It is done? ... I felt it. Every inkwell in the hall settled at once, like a room when someone stops shouting next door.
-    gld_ottoline: Sit. I am going to do something I have not done in thirty years, which is write in the Register without ruling a line first.
-    * She opens the great book at the thirtieth column and writes a heading. Her hand is perfectly steady. It is the rest of her that is not.
-    gld_ottoline: "BLANK. Known, taught with witnesses, and answerable." And beneath: "The Spill: ended by {wren}, lamplighter, in the year 1199. The Order's debts are the Order's own."
+    gld_ottoline: Is it done? ... I thought so. All the inkwells in the hall stopped shaking at once.
+    gld_ottoline: Sit down. I am going to fill in the last column.
+    * She opens the great book at the thirtieth column and writes a name at the top. Her eyes are wet, but her hand is steady.
+    gld_ottoline: "BLANK. Known, and taught with witnesses." And underneath: "The Spill was ended by {wren}, lamplighter, in the year 1199. The Order made it, and the Order is to blame."
     if hesper_erased
-      gld_ottoline: I have countersigned it myself. There is no Archmagister to do it. There was. I have her hand in forty ledgers and I cannot see whose it is. I have entered that, too. One day somebody will be able to read it.
+      gld_ottoline: I had to sign it myself. There is no Archmagister. There was one. I have her writing in forty books, and I cannot remember who she was. I have written that down too. One day somebody will be able to read it.
     else
-      gld_ottoline: The Archmagister countersigned it this morning. She read the whole page and then sat for a while with her hand flat on it. She looks tired, {wren}. She asked after you by name.
+      gld_ottoline: The Archmagister signed it this morning. She read the whole page, and then she sat for a while and said nothing. She looks tired, {wren}. She asked how you were.
     give robe_7
     give seed_ink 2
     give seed_wit
@@ -252,34 +252,34 @@ script:
     learn wren dawn2
     if saffi_joined
       learn saffi slow_time
-      gld_ottoline: And for Miss al-Zahir, from the Registrar's own notebook: a Dusk working for slowing a moment. I used it for forty years to get through committee. She may find a better use.
+      gld_ottoline: And here is something for Miss al-Zahir, from my own notebook. It is a Dusk glyph that slows things down.
     quest gld_o10 100
-    gld_ottoline: Go on. You have a world to be the witness of. I have a thirty-first column to rule.
+    gld_ottoline: Go on. The world needs you. And I have a thirty-first column to draw.
   else
-    gld_ottoline: Nothing further on my desk, which has not happened since 1171. There are still stones unrubbed in the world, {wren}. Walls that hold their breath. Keep paper by you.
+    gld_ottoline: I have no more work for you. That has not happened since 1171! But there are still stones nobody has rubbed, {wren}. Look for odd patches on walls, and keep some paper with you.
 
 [quest gld_o01]
 name = Entered in the Register
 kind = guild
 region = Caldermark
 level = 6
-stage 10 = To be entered on the Lamplit Order's rolls, make a rubbing of the practice stone in the corner of the guild hall: stand before it and rub.
-stage 20 = You have a rubbing of the practice stone. Show Magister Ottoline.
+stage 10 = To join the Lamplit Order, make a rubbing of the practice stone in the corner of the guild hall. Stand in front of it and rub.
+stage 20 = You have a rubbing of the practice stone. Show it to Magister Ottoline.
 
 [quest gld_o02]
 name = Thirty Columns
 kind = guild
 region = Caldermark
 level = 8
-stage 10 = A glyph stone on the first level of the Erratum Undercroft, in the hills north-east of Highcalder, has not been rubbed in sixty years. Find it and rub it.
-stage 20 = The stone gave up the Spark glyph. Report to Magister Ottoline.
+stage 10 = There is a glyph stone on the first level of the Erratum Undercroft, in the hills north-east of Highcalder. Nobody has rubbed it for sixty years. Find it and rub it.
+stage 20 = The stone showed you the Spark glyph. Tell Magister Ottoline.
 
 [quest gld_o03]
 name = A Correction
 kind = guild
 region = Caldermark
 level = 10
-stage 10 = Someone is scraping the glyph stones on the third level of the Erratum Undercroft. Stop them, and make a rubbing of the stone they were working on.
+stage 10 = Someone is scraping the glyph stones on the third level of the Erratum Undercroft. Stop them, and make a rubbing of the stone they were scraping.
 stage 20 = You have a rubbing of the scraped stone. It shows a figure of eight. Take it to Magister Ottoline.
 
 [quest gld_o04]
@@ -287,14 +287,14 @@ name = The Thirtieth Column
 kind = guild
 region = Caldermark
 level = 11
-stage 10 = The rubbing shows the forbidden Blank glyph. Magister Ottoline wants it burned. Proctor Ash, across the hall, would like a quiet word first. Give it to one of them.
+stage 10 = The rubbing shows the forbidden Blank glyph, which erases things. Magister Ottoline wants to burn it. Proctor Ash, across the hall, wants a quiet word first. Give it to one of them.
 
 [quest gld_o05]
 name = You Can See the Bottom
 kind = guild
 region = Qasreth
 level = 15
-stage 10 = The lumen of Glasswell, an inkwell cave in the desert south-west of Zahirat, is running clear. Go down to the well on its third level and bring back a flask.
+stage 10 = Lumen, the magic ink in Glasswell, has gone clear. The cave is in the desert south-west of Zahirat. Go down to the well on its third level and bring back a flask.
 stage 20 = You have a flask of clear lumen. Take it to Magister Ottoline in Highcalder.
 
 [quest gld_o06]
@@ -302,7 +302,7 @@ name = Pim, Unsigned
 kind = guild
 region = Caldermark
 level = 16
-stage 10 = Ottoline's apprentice has lost his surname: from the roll, from his letters, from everyone's memory. Talk to Pim, by the pillar in the guild hall.
+stage 10 = Ottoline's apprentice has lost his surname. It is gone from the Register, from his letters and from everyone's memory. Talk to Pim, by the pillar in the guild hall.
 stage 20 = Pimlico Tench has his name back, written in clear lumen. Tell Magister Ottoline.
 
 [quest gld_o07]
@@ -310,32 +310,32 @@ name = Sootwater
 kind = guild
 region = Tidewrit Coast
 level = 22
-stage 10 = The Sootwater Ink Mill on the Tidewrit shore has stopped grinding the Order's lumen. Go down to the under-race on its third level and learn what became of the miller.
-stage 20 = The miller is dead, and her log says the lumen is draining inland to the Order's own spillway. Report to Magister Ottoline.
+stage 10 = The Sootwater Ink Mill on the Tidewrit shore has stopped sending magic ink to the Order. Go down to the under-race on its third level and find out what happened to the miller.
+stage 20 = The miller is dead. She wrote that the ink is draining inland, to the Order's own spillway. Tell Magister Ottoline.
 
 [quest gld_o08]
 name = What Was Borrowed
 kind = guild
 region = Caldermark
 level = 24
-stage 10 = Someone has been into the Index of forbidden works. Proctor Ash went down to the cellar and has not come back. Speak to him at his desk in the guild hall.
-stage 20 = Proctor Ash erased something of his own, and it came back. Tell Magister Ottoline what happened in the cellar.
+stage 10 = Someone has opened the Index, the shelf of forbidden books. Proctor Ash went down to the cellar and has not come back. Look for him at his desk in the guild hall.
+stage 20 = Proctor Ash erased one of his own memories, and it came back to attack him. Tell Magister Ottoline what happened in the cellar.
 
 [quest gld_o09]
 name = The School Nobody Teaches
 kind = guild
 region = Caldermark
 level = 26
-stage 10 = The founders sank a last glyph stone at the mouth of the Old Spillway, east of Highcalder. Rub it, on the first level, and bring every line to Ottoline.
-stage 20 = "We forbid this because it works." Bring the founders' words to Magister Ottoline.
+stage 10 = The founders left one last glyph stone at the mouth of the Old Spillway, east of Highcalder. Rub it, on the first level, and bring every line to Ottoline.
+stage 20 = "We forbid it because it works." Take the founders' words to Magister Ottoline.
 
 [quest gld_o10]
 name = The Spill
 kind = guild
 region = Caldermark
 level = 30
-stage 10 = Nine hundred years of the Order's crossings-out have pooled in the Old Spillway and grown eyes. The Spill waits on the fourth level.
-stage 20 = The Spill is ended. Tell Magister Ottoline, and see the thirtieth column given its heading.
+stage 10 = Nine hundred years of the Order's waste ink has gathered in the Old Spillway, and it has come alive. The Spill is on the fourth level. Destroy it.
+stage 20 = The Spill is gone. Tell Magister Ottoline, and see her name the thirtieth column.
 
 # ---------------------------------------------------------------- Proctor Ash
 
@@ -345,61 +345,61 @@ sprite = char.mage
 face = face.folk.mage.2
 script:
   if q.gld_o04 == 10 and has gld_rubbing_blank
-    gld_benedick: A moment. Quietly; she hears like a bat. ... You have a rubbing of the eight. She will have told you to burn it.
-    gld_benedick: I keep the Index. Forbidden works, under chain. I have kept it for twenty years and never opened a cover. But I am the one they will send for, {wren}, on the day someone uses that glyph on this city, and I shall stand there with a key and no notion what I am looking at.
-    gld_benedick: You do not burn the only map of the minefield. Let me chain it. Nobody consults the Index. That is what it is for.
+    gld_benedick: A moment, please. Keep your voice down, she hears everything. ... You have a rubbing of the eight. She will have told you to burn it.
+    gld_benedick: I look after the Index, our locked shelf of forbidden books. I have done it for twenty years and never opened one. But one day somebody will use that glyph on this city, {wren}. They will send for me, and I won't know how to stop it.
+    gld_benedick: We may need that rubbing one day. Let me lock it up. Nobody will ever look at it.
     choice
-      "Chained is safer than burned. Take it."
+      "You're right. Lock it up."
         take gld_rubbing_blank
-        gld_benedick: Thank you. Thank you. You will not regret it. ... People always say that, don't they. I mean to deserve it. Here: my own lens. I shan't need it for what I am going to not read.
+        gld_benedick: Thank you. Thank you. You won't regret it. Here, take my own lens. I shan't need it.
         give clear_lens
         set gld_ash_has_blank
         rep lamplit 2
         xp 250
         quest gld_o04 100
-        * Across the hall, Ottoline has not looked up. Her pen has stopped, though.
-      "No. It burns."
-        gld_benedick: Then burn it. And when the day comes, remember that I asked. ... No. That was unworthy. Forget I said it. An unfortunate turn of phrase, in this hall.
+        * Across the hall, Ottoline has stopped writing. She does not look up.
+      "No. I'm going to burn it."
+        gld_benedick: Then burn it. But when that day comes, remember that I asked you. ... No, I'm sorry. I should not have said that.
       "Why do you want it so badly?"
-        gld_benedick: Because I am frightened of it, and I have never in my life got over being frightened of a thing by not looking at it. Have you?
+        gld_benedick: Because it frightens me. When I'm frightened of something, I need to look at it. Aren't you the same?
   elif q.gld_o08 == 10
     run gld_ash_cellar
   elif q.gld_o08 >= 20 and gld_ash_reported
-    gld_benedick: Dismissed, with reasons, in ink. I asked her to read me the reasons. They were fair. I am to clear my desk by... I have forgotten by when. I forget a good deal. I have a ring and no idea whose hand put it on.
+    gld_benedick: I am dismissed. She wrote down the reasons, and they were fair. I am to clear my desk by... I forget when. I forget a great deal now. I have this wedding ring, and I don't know who gave it to me.
   elif q.gld_o08 >= 20
-    gld_benedick: I am recataloguing the errata. Nine thousand misprints. It is a penance, and do you know, {wren}, I am enjoying it? Every one is a mistake somebody kept. Wrote down, shelved, and kept. Nobody scraped them. I had not understood until now why that mattered.
+    gld_benedick: I am putting the misprinted books in order, all nine thousand of them. It's a punishment, but I enjoy it. They are full of mistakes, and somebody kept them all anyway. I'm glad they did.
   elif gld_ash_has_blank
-    gld_benedick: It is chained. I have not opened it. I think about not opening it a great deal. That is not the same as thinking about opening it. I am almost sure.
+    gld_benedick: The rubbing is locked up. I haven't opened the box. I think about it a lot. But I haven't opened it.
   elif hesper_erased
-    gld_benedick: I keep finding notes in my own files, initialled "H.L." Sharp little notes. "Ash: no." "Ash: certainly not." Whoever she was, she had the measure of me.
+    gld_benedick: I keep finding notes in my files, signed "H.L." They say things like "Ash: no" and "Ash: certainly not". I don't know who she was. She knew me very well.
   else
-    gld_benedick: Proctor Ash; I keep the Index. That shelf, the chained one. No, you may not. Nobody may. I may not. It is the most restful post in the Order; one is paid to not do a thing, and I have not done it faithfully for twenty years.
+    gld_benedick: I'm Proctor Ash. I look after the Index, that shelf with the chain on it. They are forbidden books. No, you may not read them. Nobody may. Not even me.
 
 [script gld_ash_cellar]
 script:
-  * His desk is empty. Behind it a narrow stair goes down into a smell of damp paper and something sharper, like the air after a slate is wiped.
-  * The cellar. Ash is sitting on the floor in a ring of pages. Every page is blank. He is holding a wedding ring up to the lamp and turning it, reading the inside, and there is nothing written there either.
-  gld_benedick: {wren}. Good. You remember things. Tell me: was I married?
-  gld_benedick: I must have had a reason. I am a careful man; I would not have used it without a very good reason. I think something hurt. I think I came down here and drew one small eight over where it hurt, and it stopped, and I was so relieved that I...
+  * Nobody is at the desk. Behind it, narrow stairs go down to the cellar. You can smell damp paper.
+  * Ash is sitting on the cellar floor with blank pages all round him. He is holding a wedding ring up to the lamp, looking for writing inside it. There is none.
+  gld_benedick: {wren}. Good. You remember things. Tell me, was I married?
+  gld_benedick: I used the eight on myself. I must have had a good reason. I think something hurt very badly. I drew one small eight over it, and it stopped hurting. And now I don't know what it was.
   if gld_ash_has_blank
-    gld_benedick: I only meant to look at the rubbing. To know the shape.
+    gld_benedick: I only meant to look at the rubbing, to see the shape.
   else
-    gld_benedick: She burned the rubbing. But the binding of the old folio is still in the Index, and the glyph had pressed through into the leather. You only need to see it once. That is what nobody tells you. It is the easiest glyph there is.
-  * The blank pages are lifting at the corners. There is no draught. Something that was taken out of the world would like to come back in, and it is not in a good temper.
+    gld_benedick: She burned the rubbing. But the cover of the old book is still in the Index, and the glyph had pressed through into the leather. You only need to see it once. It is the easiest glyph there is.
+  * The blank pages begin to lift, though there is no wind. Whatever Ash erased is trying to come back, and it is angry.
   battle ghost_scribe drowned_page drowned_page regret nolose
   if won
-    * The pages settle. On the topmost one, for a breath, there is handwriting: a woman's, sloping, a shopping list. "Candles. Thread. B's lozenges, he will forget." Then white.
-    gld_benedick: Lozenges. ... I do forget them. Somebody used to... No. It's gone. It is like pressing on a tooth that has been drawn.
+    * The pages settle. For a moment there is a woman's handwriting on the top one. It is a shopping list. "Candles. Thread. B's lozenges, he will forget." Then it fades to white.
+    gld_benedick: Lozenges. ... I do forget them. Somebody used to... No. It's gone.
   else
-    * The pages bury you both, and then, as if ashamed, drift off you again. When you can see, Ash is holding one against his chest. It is blank. He will not let go of it.
+    * The pages cover you both. Then they slide off again and lie still. Ash is holding one of them against his chest. It is blank. He will not let go of it.
   choice
     "You don't have to carry that alone."
-      gld_benedick: I am not carrying anything. That is precisely the trouble. I put it down so well I cannot find it.
-    "Twenty years of not opening one book. You nearly managed it."
-      gld_benedick: Nineteen years and eleven months. Ottoline will have the exact figure. She always does.
+      gld_benedick: But I'm not carrying anything. That's what is wrong. I got rid of it, and now I want it back.
+    "You nearly managed twenty years without looking."
+      gld_benedick: Nineteen years and eleven months. Ottoline will tell me exactly. She always does.
     "Get up. You're going to tell Ottoline yourself."
-      gld_benedick: Yes. Yes, that is right. She will be magnificent about it. I am dreading it very much.
-  gld_benedick: Go up first. Tell her what you saw. I shall follow when I have counted these pages. I want to know how much I got rid of. It seems only polite to know.
+      gld_benedick: Yes. Yes, that is right. She will be very angry. I would be too.
+  gld_benedick: Go up first and tell her what you saw. I'll follow when I have counted these pages. I want to know how much I have lost.
   quest gld_o08 20
 
 # ---------------------------------------------------------------- Pim
@@ -410,41 +410,41 @@ sprite = char.child_m
 face = face.folk.child_m.0
 script:
   if q.gld_o06 == 10
-    gld_pim: It's Pim. Just Pim. I've looked. I looked in my collar, where Mother sews it. There's a Pim and then some thread that isn't spelling anything.
-    gld_pim: I only did it to my cuff. There was ink on my cuff, and the Magister counts cuffs, and I'd seen the shape through the Proctor's door, a sideways eight, so I drew a little one. The stain went! It worked! And then I went to sign the practice book, and I got as far as Pim, and my hand just... stopped. Like the end of a pier.
+    gld_pim: I'm Pim. Just Pim. I looked in my collar, where Mother sews my name. It says Pim, and then there's only some loose thread.
+    gld_pim: I got ink on my cuff, and the Magister checks our cuffs. I'd seen a sideways eight through the Proctor's door, so I drew a little one on the stain. And it went! It worked! Then I went to sign the practice book, and I wrote Pim, and I couldn't remember the rest.
     if has gld_clear_lumen
-      gld_pim: The Magister tried writing it back for me, only she can't remember it either, and ordinary ink won't stay. She said something about your flask. The clear stuff. She said it's ink with room in it.
-      gld_pim: Do YOU know it? My whole name? She shouted it at me the first day you came. She shouts it every day. Shouted.
+      gld_pim: The Magister tried to write it back for me, but she can't remember it either. And ordinary ink just fades. She says your flask might work, the one with the clear ink in it.
+      gld_pim: Do YOU know my whole name? She shouted it at me the first day you came. She used to shout it every day.
       run gld_pim_name
     else
-      gld_pim: The Magister says ordinary ink won't hold it; it needs lumen with "room in it", whatever that is, and somebody who remembers. I don't suppose you remember? Even if you did, we've nothing to write it in.
+      gld_pim: The Magister says ordinary ink won't work. We need lumen that has gone clear, and somebody who remembers my name. But we haven't got any clear lumen.
   elif q.gld_o06 >= 20
-    gld_pim: Pimlico Tench! Pimlico Tench. I say it when I go upstairs and when I come down. I used to hate it. Pimlico. It sounds like a kind of bird that falls off things. I'd fight anyone for it now.
+    gld_pim: Pimlico Tench! Pimlico Tench! I say it every time I go upstairs. I used to hate it. It sounds so silly. Now I think it's the best name in the world.
     if q.gld_o10 >= 100
-      gld_pim: The Magister let me rule the thirty-first column. It's a bit wobbly. She looked at it for ages and then she said "leave it. It should look as if a person did it."
+      gld_pim: The Magister let me draw the thirty-first column. It's a bit wobbly. She looked at it for ages, and then she said, "Leave it. I like it."
   elif hesper_erased
-    gld_pim: The Magister says we keep working. I said what if they come here and she said "then they will find the returns in order". I think that was her being brave. It's hard to tell with her. It looks the same as cross.
+    gld_pim: The Magister says we have to keep working. I asked what we'd do if the Redactors came here. She said, "Then they will find everything tidy." I think she's scared too.
   elif gld_lamplit_member
-    gld_pim: You got Glint on your first rubbing? I went through the paper. Twice. The second time I went through the paper and my thumb.
+    gld_pim: You got Glint on your first rubbing? I tore the paper. Twice.
   else
-    gld_pim: Are you joining? You have to rub the stone. Don't lick the charcoal. Nobody tells you that. They just let you find out.
+    gld_pim: Are you joining? You have to rub the stone. Don't lick the charcoal. Nobody told me that, and I had to find out.
 
 [script gld_pim_name]
 script:
   choice
     "Pimlico Tench."
-      * You uncork the flask. The clear lumen takes the pen like water and leaves nothing on the page; and then, as you finish the last letter, the whole name is there at once, pale as a watermark: Pimlico Tench.
-      * In the next room a chair goes over. "TENCH!" shouts Magister Ottoline, with enormous relief. "What have you done to my prayer rug?"
-      gld_pim: Tench. Tench! Like the fish! I'm a fish! Oh, I knew it was something stupid!
+      * You open the flask and write with the clear lumen. At first you can see nothing on the page. Then, as you finish the last letter, the whole name appears, very pale: Pimlico Tench.
+      * A chair falls over across the hall. "TENCH!" shouts Magister Ottoline. She sounds delighted. "What have you done to my prayer rug?"
+      gld_pim: Tench. Tench! Like the fish! I'm a fish! Oh, I knew it was something silly!
       take gld_clear_lumen
       quest gld_o06 20
     "Pimlico Trench."
-      * The clear lumen takes the pen and writes it. The name sits on the page like a hat on a dog. Then it runs off the edge and is gone.
-      gld_pim: That's not it. I don't know how I know. It's like a shoe on the wrong foot.
+      * You write the name with the clear lumen. It stays on the page for a moment. Then it runs off the edge and is gone.
+      gld_pim: That's not it. I don't know how I know. It just feels wrong.
       run gld_pim_name
     "Pimlico Finch."
-      * The lumen writes it, considers it, and lets it go. The page is blank again.
-      gld_pim: Finch is nice. I'd have liked Finch. It isn't mine, though, is it?
+      * You write the name with the clear lumen. It fades, and the page is blank again.
+      gld_pim: Finch is nice. I'd have liked Finch. But it isn't mine, is it?
       run gld_pim_name
     "Let me think."
 
@@ -456,9 +456,9 @@ sprite = char.merchant
 face = face.folk.merchant.7
 script:
   if hesper_erased
-    gld_stationer: Ink's dear this week. I'm not profiteering; the wells are low, and what comes up has to be coaxed. I talk to it. Don't tell the Registrar.
+    gld_stationer: Ink costs more this week. I'm sorry about that. The wells are low, and it's hard to draw any up. I talk to it, and that seems to help. Don't tell the Registrar.
   else
-    gld_stationer: Ink, quills, staves, robes, and lozenges for the throat, because none of you will learn to scrive without muttering. The Order's Stationer, by appointment. What do you lack?
+    gld_stationer: I sell ink, quills, staves and robes. I've got lozenges for your throat, too. You mages will mutter so when you cast. What do you need?
   shop gld_shop_lamplit
 
 [npc gld_tutor]
@@ -467,225 +467,225 @@ sprite = char.elder_m
 face = face.folk.elder_m.5
 script:
   if gld_spill_done
-    gld_tutor: Thirty headings. I never thought I'd see it. I rather hoped I wouldn't. But I've been wrong about most things since about 1150, and it has not killed me yet.
+    gld_tutor: So all thirty columns have a name now. I never thought I'd live to see it. I was a bit afraid of it, to be honest. But here we are.
   elif gld_stones >= 5
-    gld_tutor: You've a rubber's thumb. Black to the first knuckle. I had one of those. Then they gave me a chair. Never let them give you a chair, child.
+    gld_tutor: You've got a black thumb. You must have rubbed a lot of stones. I used to do that. Then they gave me a nice chair, and I never got out of it. Don't let them give you a chair.
   else
-    gld_tutor: Hm? I was not asleep. I was consulting the inside of my eyelids, which are better catalogued than this library.
-    gld_tutor: Stones. You'll want to know about stones. The first scriveners had no paper to waste, so they practised on rock. Cut a glyph, see what happened, cut it better. A stone that was cut well still holds the trick of it. Rub it, and your hand learns what theirs knew.
-    gld_tutor: They say there were thirty good ones. They are in cellars, wells, tombs, under mills. Where a wall seems to be holding its breath: rub there. That's all the art there is. The rest is knees.
+    gld_tutor: Hm? I was not asleep. I was thinking with my eyes shut.
+    gld_tutor: You'll want to know about glyph stones. The first mages had no paper to spare, so they practised on rock. They cut each glyph again and again until it worked. If you rub one of those stones, you learn the glyph too.
+    gld_tutor: They say there are thirty good ones, in cellars, wells and tombs, and under mills. Look for a patch of wall that seems odd, too smooth or too pale. Then rub it. That's all there is to it. It's hard on the knees, though.
 
 [script gld_practice_stone]
 script:
   if q.gld_o01 == 10
-    * You lay the sheet flat and work the charcoal across in long strokes, the way Osric taught you to black a lamp-glass. Under your hand a shape comes up out of the grey: a small check-mark of light, worn soft by nine hundred years of apprentices.
+    * You lay the paper flat and rub it with charcoal in long strokes. A shape appears. It is a small check-mark of light, worn soft by nine hundred years of apprentices.
     quest gld_o01 20
   else
-    * The practice stone. Under the charcoal: Glint, and round it, scratched by generations of bored apprentices, a great many initials, a rude drawing of a magister, and "H.L. + nobody, 1162".
+    * The practice stone shows Glint. Bored apprentices have scratched all round it. There are initials, a rude drawing of a magister, and "H.L. + nobody, 1162".
 
 # ---------------------------------------------------------------- the stones
 
 [script gld_stone_spark]
 script:
   if gld_s_spark
-    * The stone of Spark. Your first rubbing has left a ghost of charcoal on it. It looks pleased to have been read.
+    * The stone of Spark. There is still some charcoal on it from your first rubbing.
     end
   set gld_s_spark
   add gld_stones 1
-  * The wall here seems to be holding its breath. You lay paper to it and rub, and a jagged stroke comes up, sharp as a crack in ice: a zig-zag, cut by a hand that jumped as it cut.
-  * Your own hand jumps in sympathy. You know how this goes, now.
+  * There is an odd smooth patch on the wall here. You lay paper on it and rub. A jagged zig-zag line appears.
+  * Your hand twitches as you look at it. Now you know how to cast Spark.
   learn wren storm1
   if party saffi
-    saffi: That is Spark, and the tail goes LEFT. Left! Do you know how many marks I lost in second year for drawing it the way the textbook has it? I am going to write to the textbook.
+    saffi: That's Spark, and the tail goes LEFT. Left! I lost so many marks for that in second year, because the textbook has it backwards. I'm going to write them a letter.
   if q.gld_o02 == 10
     quest gld_o02 20
 
 [script gld_stone_glint]
 script:
   if gld_s_glint
-    * A second stone of Glint, cut smaller and neater than the one in the guild hall. Somebody was showing off.
+    * A second stone of Glint. It is smaller and neater than the one in the guild hall.
     end
   set gld_s_glint
   add gld_stones 1
-  * The rubbing brings up a check-mark of light, and beside it a line in a cramped founder's hand: "Third attempt. The first two are why this room has no door."
+  * You rub the wall and a check-mark of light appears. One of the founders has written beside it: "Third try. The first two blew the door off."
   if saffi_joined
     learn saffi dawn1
-    * It is the Dawn form, plain and small. Saffi will want this one; the Athenaeum teaches black-robes fire and frost and forgets to teach them a light to read by.
+    * This is Glint, the smallest Dawn light. Saffi should learn it. The Athenaeum taught her fire and frost, but not this.
     if party saffi
-      saffi: I know Glint. Everybody knows Glint. ... I do not know Glint, I was ill that week, do not tell anyone. Hold the paper still.
+      saffi: I know Glint. Everybody knows Glint. ... All right, I don't know Glint. I was ill that week. Don't tell anyone. Hold the paper still.
   else
-    * It is the Dawn form, plain and small, the same as the hall's. Folded into the crack beside the stone, forgotten by some earlier student: a seed.
+    * This is Glint, the same as the one in the guild hall. Some student has left a seed in the crack beside the stone.
     give seed_wit
 
 [script gld_under_censor]
 script:
   if gld_censor_done
     end
-  * A scraping sound, patient and regular, like someone grating a nutmeg. Three figures in blank masks stand at the far wall. One works a pumice block across the stone. The other two are catching the dust in a silk bag.
-  "Censor": ...carefully. Every grain. The Lord Redactor wants the stroke, not the stone.
-  * The masks turn. They have no eye-holes. They do not seem to need them.
-  "Censor": A reader. In the errata, of all places. How apt. Hold still; this will not hurt, and afterwards it will never have happened.
+  * You hear scraping. Three people in blank masks are standing at the far wall. One is scraping the stone smooth with a pumice block. The other two are catching the dust in a silk bag.
+  "Censor": Careful. Catch every grain. The Lord Redactor does not want the stone. He wants the glyph.
+  * The masks turn towards you. They have no eye-holes.
+  "Censor": Someone who reads the stones. Hold still. This will not hurt. In a moment you will never have existed.
   battle redactor_censor redactor_acolyte redactor_acolyte
   if won
     set gld_censor_done
-    * The silk bag has split. The dust in it is not grey; it is perfectly white, and where it has spilled, the flagstones have lost their cracks. You do not touch it.
-    * The stone they were scraping stands just beyond, a pale scoured patch on the wall. It still seems to be holding its breath.
+    * The silk bag has split open. The dust inside is pure white. Where it has spilled, even the cracks in the floor have gone. You do not touch it.
+    * The stone they were scraping is just beyond, a pale patch on the wall. There may still be something under it to rub.
 
 [script gld_stone_scraped]
 script:
   if gld_s_scraped
-    * The scraped stone. Your charcoal ghost of the sideways eight is still on it. You did not leave it that dark.
+    * The scraped stone. Your charcoal mark of the sideways eight is still on it. It has got darker since you made it.
     end
   set gld_s_scraped
   add gld_stones 1
-  * There is nothing on this stone. It has been pumiced smooth as an egg. You lay paper on it anyway, because that is the job, and rub.
-  * A figure of eight comes up, lying on its side. It is darker than the charcoal you are using. It is darker than charcoal gets.
+  * The stone has been scraped completely smooth, and you can see nothing on it. You lay paper on it anyway, and rub.
+  * A figure of eight appears, lying on its side. It is much darker than your charcoal.
   give gld_rubbing_blank
   if party saffi
-    saffi: That is not in the syllabus. That is not in the Register. I have read the whole Register, twice, for pleasure, and that is... put it away. Please. I keep wanting to copy it and I do not know why.
+    saffi: That's not in our lessons. It's not in the Register either, and I've read all of it, twice. That is... put it away. Please. I keep wanting to copy it, and I don't know why.
   if party corwin
-    corwin: I've seen that mark. Greywatch. Chalked on a door, and there was no room behind the door. Roll it up, lamplighter.
+    corwin: I've seen that mark. It was chalked on a door at Greywatch. There was no room behind that door any more. Roll it up, lamplighter.
   if q.gld_o03 == 10
     quest gld_o03 20
 
 [script gld_stone_frost]
 script:
   if gld_s_frost
-    * The stone of Frostwrit. There is rime on it in the shape of your last sheet of paper.
+    * The stone of Frostwrit. There is frost on it where you laid your paper.
     end
   set gld_s_frost
   add gld_stones 1
-  * In the desert, a wall that is cold to the hand. The rubbing brings up three short strokes meeting like a snowflake's arms, and a line in old Qasrethi: "Cut at noon, in high summer, as a joke. It was not a joke by evening."
+  * You are in the desert, but this wall is ice cold. You rub it, and three short strokes appear, like part of a snowflake. There is a line in old Qasrethi: "I cut this at noon in high summer, as a joke. By evening we were all freezing."
   learn wren rime1
   if party saffi
-    saffi: Three strokes, sixty degrees. Yours are more like seventy, fifty and whatever is left. It will still work. It will just be a slightly ugly snowflake.
+    saffi: Three strokes, and they should all be the same distance apart. Yours aren't. It'll still work. It'll just be a slightly ugly snowflake.
 
 [script gld_stone_still]
 script:
   if gld_s_still
-    * The stone of Still. The drip from the roof above it hangs, and hangs, and falls when you look away.
+    * The stone of Still. A drop of water hangs in the air above it. It only falls when you look away.
     end
   set gld_s_still
   add gld_stones 1
-  * Beside the dead well, a stone so quiet that your own breathing sounds rude. The rubbing shows a single check-stroke with a bar across it: a word stopped halfway.
+  * There is a stone beside the empty well. It is strangely quiet here. The rubbing shows a check-stroke with a bar across it.
   if saffi_joined
     learn saffi still
-    * A Dusk working: to stop one thing, mid-motion, mid-word. It wants a quick, exact hand. You know whose.
+    * This is Still, a Dusk glyph that makes something stop, even in the middle of a word. It needs a quick, careful hand. Saffi can learn it.
     if party saffi
-      saffi: Oh, that is elegant. That is one stroke and a bar. Do you know what I could have done to my cousin Tariq at dinner with one stroke and a bar?
+      saffi: Oh, that is clever! It's only one stroke and a bar. I wish I'd had this at dinner with my cousin Tariq. He never stops talking.
   else
     learn wren still
-    * A Dusk working: to stop one thing, mid-motion, mid-word. Your hand has it now.
+    * This is Still, a Dusk glyph that makes something stop, even in the middle of a word. Now you know how to cast it.
 
 [script gld_glasswell_boss]
 script:
   if gld_glasswell_done
     end
-  * The well. A round pool in the rock, and you can see the bottom: every pebble, a dropped bucket, the bones of a small lizard. It is the clearest water you have ever seen, and it is not water.
-  * A hut by the rim, a desk, a pen laid down mid-word. The Order's correspondent is not here. On the page: "You can see the bottom", forty times, each fainter than the last, and the last only a dent.
-  * Something stands up out of the pool. It is the ink that is left: all of it, pulled into one shape, furious at how little of itself there is.
+  * The well is a round pool in the rock. You can see right to the bottom, where there are pebbles, an old bucket and the bones of a lizard. This is not water. It is lumen, magic ink, and it should be black.
+  * There is a hut beside the well, with a desk inside. Nobody is here. The page on the desk says "You can see the bottom", forty times. Each line is fainter than the one before.
+  * Something rises out of the pool. It is all the black ink that is left in the well, and it is angry.
   battle ink_elemental ink_elemental glass_serpent
   if won
     set gld_glasswell_done
-    * It falls back into the well and goes clear as it falls. You fill a flask. The flask weighs what a flask of lumen should. It simply has nothing to say.
+    * It falls back into the well and turns clear. You fill a flask. It is as heavy as magic ink should be, but there is no colour in it.
     give gld_clear_lumen
     if q.gld_o05 == 10
       quest gld_o05 20
     if party saffi
-      saffi: I drew from this well. When I was small. My mother brought me, to show me where words come from. It was black as a pupil. You could not see your hand in it. ... I should like to leave now.
+      saffi: I came here when I was small. My mother brought me, to show me where magic comes from. It was so black that you couldn't see your hand in it. ... Can we go now, please?
 
 [script gld_stone_hasten]
 script:
   if gld_s_hasten
-    * The stone of Hasten. The mill-wheel's shadow crosses it slightly faster than it crosses anything else.
+    * The stone of Hasten. The shadow of the mill-wheel moves a little faster when it crosses the stone.
     end
   set gld_s_hasten
   add gld_stones 1
-  * On the wheel-house wall, worn by a century of spray: a zig-zag cut in one impatient stroke. Under it, in the same hand: "For the grinding. The sea is slow and the Order's invoices are not."
+  * A zig-zag is cut into the wheel-house wall, worn by a hundred years of spray. Under it are the words: "For the grinding. The sea is slow, and the Order wants its ink on time."
   learn wren hasten
-  * A Dawn working that shortens the company's moments. Your hand has it; your feet are already tapping.
+  * This is Hasten, a Dawn glyph that makes the whole party faster. Now you know how to cast it.
 
 [script gld_stone_hush]
 script:
   if gld_s_hush
-    * The stone of Hush. Even the race is quieter here.
+    * The stone of Hush. Even the water is quieter here.
     end
   set gld_s_hush
   add gld_stones 1
-  * Low on the wall of the under-race, where a miller might sit to eat her bread: a small crescent, cut gently, and a line: "For nights when the wheel will not let me sleep. C."
+  * There is a small curved mark low on the wall, where a miller might sit to eat her lunch. Under it are the words: "For nights when the wheel will not let me sleep. C."
   if saffi_joined
     learn saffi dusk1
-    * Hush: the least of the Dusk forms. Not a school the Athenaeum gives its fire-scholars. That seems, suddenly, like the Athenaeum's mistake.
+    * This is Hush, the smallest of the Dusk glyphs. The Athenaeum does not teach it to students of fire. Saffi can learn it here.
     if party saffi
-      saffi: Dusk. They told me Dusk was for monks and poisoners. ... It's a lullaby. She cut a lullaby into the wall. I am going to learn it properly, and I should like nobody to remark on my face while I do.
+      saffi: Dusk magic. They told me it was for monks and poisoners. ... It's a lullaby. She cut a lullaby into the wall. I'm going to learn it properly. Don't look at me while I do. I might cry.
   else
     learn wren dusk1
-    * Hush: the least of the Dusk forms. A lullaby, cut into a wall. Your hand has it.
+    * This is Hush, the smallest of the Dusk glyphs. It is a lullaby. Now you know how to cast it.
 
 [script gld_inkmill_boss]
 script:
   if gld_inkmill_done
     end
-  * The under-race. The great wheel hangs still. Below it the water is running the wrong way: up the channel, inland, grey as dishwater, and on it, turning slowly, the pages of a day-book.
-  * The miller is here. She is sitting against the sluice with her pen in her hand and her mouth full of the sea. She has been writing on the wall, since the paper ran out: "On the new moon the race runs inland. Something is drinking. Tell the Registrar: the old conduit. Tell her the invoice is in the"
-  * The water stands up. So do the pages.
+  * You have reached the under-race, the channel below the mill. The great wheel has stopped. The water is grey, and it is running the wrong way, inland. The pages of a book are floating on it.
+  * The miller is here, sitting against the gate. She has drowned. When her paper ran out, she wrote on the wall: "On the new moon the race runs inland. Something is drinking. Tell the Registrar: the old conduit. Tell her the invoice is in the"
+  * The water rises up in front of you. So do the pages.
   battle tide_elemental drowned_page drowned_page
   if won
     set gld_inkmill_done
-    * The wheel groans and begins, very slowly, to turn the right way. The grey water goes on creeping inland all the same. Whatever is drinking has not stopped.
-    * You copy the miller's last lines, and a rough map she scratched beside them: a conduit running from the coast under half of Caldermark, to a mark east of Highcalder's wall.
+    * The wheel groans and slowly starts to turn the right way. But the grey water still creeps inland. Something is still drinking it.
+    * You copy the miller's last words and the rough map beside them. It shows a pipe that runs from the coast, under half of Caldermark, to a place just east of Highcalder's wall.
     if q.gld_o07 == 10
       quest gld_o07 20
 
 [script gld_stone_last]
 script:
   if gld_s_last
-    * The stone of the last column. The founders' words are still black on it. They do not fade. That was rather the point.
+    * The stone of the last column. You can still read the founders' words on it.
     end
   set gld_s_last
   add gld_stones 1
-  * At the mouth of the spillway, half under the scum of nine centuries, a stone the size of a table. You scrape it clean and lay on four sheets edge to edge.
-  * A figure of eight on its side, a yard across, cut deep and clean and without a tremor. And round it, small, in a founder's hand:
-  * "We do not forbid this because it is hard. Any child can draw it. We forbid it because it works. If you are reading this, then forbidding has failed, as we feared it would. Teach it. Teach it in daylight, with witnesses, and with shame. O.Q., 901."
+  * A stone as big as a table stands at the mouth of the spillway, half covered in old ink. You scrape it clean and lay four sheets of paper on it.
+  * A big figure of eight appears, lying on its side. One of the founders has written round it in small letters:
+  * "We do not forbid this because it is hard. Any child can draw it. We forbid it because it works. If you are reading this, forbidding it has failed. So teach it. Teach it openly, with witnesses, so that people can guard against it. O.Q., 901."
   if party saffi
-    saffi: "O.Q." Quillfeather. It runs in the family. Nine hundred years of the same woman telling people to wipe their feet.
+    saffi: "O.Q." That's a Quillfeather! It must be Ottoline's great-great-great-grandmother. I bet she told everyone to wipe their feet too.
   if party mari
-    mari: We had no stone like this. We thought nothing we had made should ever be forbidden us. It is a great deal of why you are walking on our roofs.
+    mari: We had no warnings like this in Asterane. We thought that everything we made was good. That is one reason we are gone.
   if q.gld_o09 == 10
     quest gld_o09 20
 
 [script gld_cistern_rub]
 script:
-  * The wall is furred with dried lumen. Under the charcoal, layer on layer of handwriting comes up, every line of it struck through:
+  * The wall is covered in dried lumen. You rub it, and handwriting appears, layer on layer. Every line has been crossed out:
   * "My dear Ottoline, I have long wished to" ... "RETRACTED: the east tower is perfectly safe" ... "I, Vaughn Vael, apprentice, promise I will not again" ... "Hesper. I am sorry about the green ink. I only" ...
-  * Nine hundred years of people thinking better of it. All of it came down here. None of it went away.
+  * This is nine hundred years of things people wished they had not written. It was all poured away down here, and it is all still here.
 
 [script gld_spill_fight]
 script:
   if gld_spill_done
     end
-  * The cistern is the size of a cathedral and it is full. Not of water. The surface is black and has a skin on it like cooling gravy, and across the skin, slowly, eyes are opening: white, round, lidless, as many as there are stars on a bad night.
-  * It speaks. It has no voice of its own. It has everyone's.
+  * The cistern is as big as a cathedral, and it is full of thick black ink. Round white eyes are opening all over the surface. There are hundreds of them.
+  * It speaks in many voices at once.
   "The Spill": ...my dear, I have long wished to... the east tower is perfectly... I promise I will not again... I only meant...
-  "The Spill": YOU POURED US OUT. Every word you were ashamed of. Every line you wished unsaid. We are what the Lamplit Order did not mean. We are nine hundred years of NOT MEANING IT.
+  "The Spill": YOU POURED US AWAY! We are every word the Lamplit Order was ashamed of. Nine hundred years of words! You threw us down here, and you FORGOT US!
   choice
-    "Nobody remembers you. I'm sorry. I will."
-      "The Spill": ...sorry... sorry... we have four thousand of that word in here. It was the one they struck out most.
-    "You're a drain with opinions."
-      "The Spill": WE ARE A LIBRARY. The only honest one. Up there they shelve what they are proud of.
-    "Whatever you were, you're drinking the wells dry. That ends."
-      "The Spill": We were thirsty. He opened the conduits, the grey man with the careful voice, and said DRINK, and for the first time in nine centuries something was GIVEN to us.
-  "The Spill": Read us. All of us. We will hold you under until you have.
+    "I'm sorry. I won't forget you."
+      "The Spill": ...sorry... sorry... they wrote that word so many times. Then they crossed it out.
+    "You're only dirty water down a drain."
+      "The Spill": WE ARE WORDS! We are all the true things they were afraid to say!
+    "You're drinking the wells dry. It has to stop."
+      "The Spill": We were thirsty. A grey man with a quiet voice opened the pipes and told us to drink. Nobody had ever given us anything before.
+  "The Spill": Read us. Read all of us. We will hold you under until you have.
   battle the_spill sewer_blot sewer_blot noflee
   if won
     set gld_spill_done
     fx flash
-    * The skin splits. The eyes close in their hundreds, like a city putting out its lamps. What drains away through the old conduits is only ink again: black, full, ordinary. Somewhere far off, a desert well will be dark by morning.
-    * At the bottom of the empty cistern, in a hollow of the stone, is one last cupful that did not go. It has a single small eye. It looks up at you without malice, like something that has finally been listened to all the way through.
+    * The eyes close, hundreds of them. Ordinary black ink drains away through the old pipes. The wells will soon be full again.
+    * There is one cupful left at the bottom of the empty cistern. It has a single small eye. It looks up at you, and it is not angry any more. You put it in a bottle.
     give gld_spill_phial
     if q.gld_o10 == 10
       quest gld_o10 20
     if party saffi
-      saffi: Three things. One: I am never crossing anything out again. Two: yes I am, I cross out constantly, it is how thinking works. Three... three, I am going to keep what I cross out. In a box. With a label. So it knows I know.
+      saffi: Three things. One: I'm never crossing anything out again. Two: yes, I am, I do it all the time. Three... three, I'm going to keep what I cross out. In a box, with a label. Then it won't get angry.
     if party mari
-      mari: Asterane kept everything it was proud of, and that is all that is left of us. I think I should rather have been a drain with opinions.
+      mari: In Asterane we kept only the things we were proud of. We hid the rest, as your Order did. We should have been more honest.

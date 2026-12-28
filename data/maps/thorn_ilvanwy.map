@@ -37,8 +37,8 @@ Z = npc ilv_crow
 2 = rub ilv_rub_wedding
 3 = rub ilv_rub_brother
 4 = chest ink_flask
-5 = sign "Ilvanwy, the Bough-City. Nine oaks, one roof. Guests are asked not to carve."
-6 = sign "The Bough-Hall of the Reeve of Leaves. Audience at the Reeve's remembering."
+5 = sign "Ilvanwy, the Bough-City. Guests are asked not to carve the trees."
+6 = sign "The Bough-Hall. The Reeve of Leaves receives visitors here."
 7 = npc ilv_runner
 grid:
 ttttttttttttttttttttttttttttttttttttttttttttttttttt

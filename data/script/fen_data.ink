@@ -4,19 +4,19 @@
 name = The Plume of Dusk
 kind = key
 price = 0
-desc = A grey feather of the First Pen, worn smooth where ten centuries of monks have held it. The ink on its tip never dries.
+desc = One of the five Plumes, the feathers of the pen the gods wrote the world with. The monks of the Moon Abbey have kept it for a thousand years. The ink on its tip never dries.
 
 [item pdw_lily_token]
 name = Lily-Token
 kind = key
 price = 0
-desc = A disc of bog-oak carved with a lily and a great many small frogs. The Mayor of Puddlewick's leave to walk the lily-road.
+desc = A disc of bog-oak carved with a lily and small frogs. It is the Mayor of Puddlewick's permission to walk the lily-road.
 
 [item pdw_hat_names]
 name = The Names in the Hat
 kind = key
 price = 0
-desc = Twenty-nine names in Glub's square hand, on eel-skin, much folded. Beside each one he has written: WHO?
+desc = Twenty-nine names in Glub's square handwriting, on a folded piece of eel-skin. Beside each one he has written: WHO?
 
 [item pdw_chain]
 name = Mayoral Chain of Puddlewick
@@ -29,7 +29,7 @@ name = Odes, Mostly Damp
 kind = tome
 price = 30
 use = read pdw_ode_read
-desc = The collected verse of Ode-to-Mud, Poet of Puddlewick. Water has got at it. The water was being kind.
+desc = The collected poems of Ode-to-Mud, Poet of Puddlewick. Water has got in and some pages can't be read.
 
 [item pdw_reed_whistle]
 name = Reed Whistle
@@ -37,7 +37,7 @@ kind = charm
 price = 300
 spd = 3
 lck = 2
-desc = It makes a noise like a kettle with a grievance. Herons cannot bear it.
+desc = It sounds like a boiling kettle. Herons hate it.
 
 [item pdw_galoshes]
 name = Mayoral Galoshes
@@ -46,46 +46,46 @@ price = 0
 spd = 5
 lck = 4
 resist = rime
-desc = The boots of office of the Mayor of Puddlewick. Made for a frog. They fit anybody who has earned them.
+desc = The official boots of the Mayor of Puddlewick. They were made for a frog, but they fit you.
 
 [item pdw_fly_pie]
 name = Fly Pie
 kind = use
 price = 90
 use = heal 260
-desc = Mother Gullet's. Best not looked at closely, like most good things.
+desc = Made by Mother Gullet. It tastes good if you don't look inside.
 
 [item pdw_smoked_eel]
 name = Smoked Eel
 kind = use
 price = 45
 use = heal 120
-desc = A span of Gloamfen eel, smoked over reed. Keeps for a year, or until someone finds it.
+desc = A piece of Gloamfen eel, smoked over reeds. It keeps for a year.
 
 [item mab_grey_candle]
 name = Grey Candle
 kind = use
 price = 110
 use = mp 70
-desc = A reading-candle of the Ashen Monks. Burn a thumb's length and the words come easier.
+desc = A reading-candle of the Ashen Monks. Its light makes it easier to remember your spells.
 
 [item fen_ticket]
 name = Borrower's Ticket
 kind = key
 price = 0
-desc = A slip of something that is not quite vellum, stamped in a hand two thousand years out of fashion. One book. Fourteen days.
+desc = An old library ticket from Asterane, two thousand years old. It is good for one book, for fourteen days.
 
 [item fen_wisp_wax]
 name = Wisp-Wax
 kind = key
 price = 0
-desc = What a bog wisp leaves on the reeds: pale, cold, faintly lit from inside. It smells of rain on someone else's roof.
+desc = Wax that bog wisps leave on the reeds. It is pale and cold and glows a little. It smells of rain.
 
 [item fen_overdue]
 name = On the Keeping of Small Frogs
 kind = loot
 price = 900
-desc = An Asteranean natural history, illustrated, due back two thousand years ago. The frogs are drawn with great affection.
+desc = A picture book about frogs from Asterane. It was due back at the library two thousand years ago.
 
 [shop pdw_general]
 name = Dab's Dry Goods (Mostly)
@@ -116,60 +116,60 @@ name = The Moon Reads You
 kind = main
 region = Gloamfen
 level = 18
-stage 10 = The Plume of Dusk is kept by the Ashen Monks at the Moon Abbey, on an island in the mere south-west of Puddlewick. Ask in Puddlewick how one gets across.
-stage 20 = The lily-road to the Abbey opens only to the Mayor's token, and Puddlewick has no Mayor until the Jump is jumped. See Glub at the Jumping Green, in the north-east of the town.
-stage 30 = You carry the lily-token. Take the lily-road to the Moon Abbey of Morrow, south-west of Puddlewick, and show the token at the gate.
-stage 40 = The gate is open. Abbot Ferrun has been expecting you: he is in the Reading Hall, on the north side of the Abbey.
-stage 50 = The Reading. Go to the Sunken Library, a day south of Puddlewick where the marsh has swallowed an Asteranean ruin, and walk down through it until it has read you.
-stage 60 = The Library is reading the Second Writing aloud, a floor at a time. Go down.
-stage 70 = You are under the Library now, in the part that was written first. Go down to the last page.
-stage 80 = The Unfinished is laid to rest, and you know the first half of the truth: the gods erased Asterane. Return to Abbot Ferrun in the Reading Hall of the Moon Abbey.
+stage 10 = The Plume of Dusk is kept by the Ashen Monks at the Moon Abbey, on an island in the lake south-west of Puddlewick. Ask in Puddlewick how to get across.
+stage 20 = You need the Mayor's token to walk the lily-road to the Abbey, and Puddlewick has no Mayor until someone wins the Jump. See Glub at the Jumping Green, in the north-east of the town.
+stage 30 = You have the lily-token. Take the lily-road to the Moon Abbey of Morrow, south-west of Puddlewick, and show the token at the gate.
+stage 40 = The gate is open. Abbot Ferrun is expecting you in the Reading Hall, on the north side of the Abbey.
+stage 50 = To earn the Plume you must pass the Reading. Go to the Sunken Library, an Asteranean ruin in the marsh a day south of Puddlewick, and walk down through all its floors.
+stage 60 = The Library is showing you the second world, the lost world of Asterane, one floor at a time. Keep going down.
+stage 70 = You are now in the Undertext, the oldest part, below the Library. Go down to the last room.
+stage 80 = The Unfinished is at rest, and you know the first half of the truth: the gods erased Asterane. Return to Abbot Ferrun in the Reading Hall of the Moon Abbey.
 
 [quest pdw_hat]
 name = The Names in the Hat
 kind = side
 region = Gloamfen
 level = 19
-stage 10 = Glub keeps twenty-nine names in his hat and cannot put a face to one of them. Ask the keeper of the lists at the Moon Abbey whether they are among the dead.
-stage 20 = Sister Vesper has looked. The names are in no list: where they should be there are blank lines. Bring Glub his answer.
+stage 10 = Glub keeps twenty-nine names in his hat and can't remember who any of them are. Ask the keeper of the lists at the Moon Abbey whether they are among the dead.
+stage 20 = Sister Vesper has looked. The names are in none of her lists. There are only blank lines where they should be. Tell Glub.
 
 [quest pdw_toad]
 name = The Vow of Ser Bulwarp
 kind = side
 region = Gloamfen
 level = 20
-stage 10 = A toad knight holds the east pier of Puddlewick against all comers, and has for six years. Beat him, or find another way to end his vow.
+stage 10 = A toad knight has guarded the east pier of Puddlewick for six years and lets nobody pass. Beat him, or find another way to end his vow.
 
 [quest pdw_heron]
 name = Stiltshanks
 kind = side
 region = Gloamfen
 level = 21
-stage 10 = A giant heron is emptying Brolly's eel-pens and has flown off with the Mayor's chain. The boat to the Heronry leaves from the east pier of Puddlewick. The nest is at the far eastern end.
-stage 20 = The business at the nest is settled. Tell Brolly, by the eel-pens in the south-west of Puddlewick.
+stage 10 = A giant heron is eating the eels in Brolly's pens and has flown off with the Mayor's chain. The boat to the Heronry leaves from the east pier of Puddlewick. The nest is at the far eastern end.
+stage 20 = The heron will be no more trouble. Tell Brolly, by the eel-pens in the south-west of Puddlewick.
 
 [quest pdw_poem]
 name = An Ode, Urgently
 kind = side
 region = Gloamfen
 level = 18
-stage 10 = Ode-to-Mud, Poet of Puddlewick, is three rhymes short of an Investiture Ode. He will take suggestions. He should not.
+stage 10 = Ode-to-Mud, Poet of Puddlewick, needs three more rhymes for his ode to the new Mayor. Help him finish it.
 
 [quest pdw_dice]
 name = Nix's Share
 kind = side
 region = Gloamfen
 level = 18
-stage 10 = Fennick throws Blot outside the Wayfarers' Lodge at fifty gold a throw. Win three throws off him.
-stage 20 = A third win owes Nix his share, says Fennick: a hundred gold into the well in the square. Granny Sump minds the well. Pay it, or tell her you will not.
+stage 10 = Fennick plays Blot, a dice game, outside the Wayfarers' Lodge for fifty gold a throw. Win three throws against him.
+stage 20 = Fennick says that after a third win you owe Nix a share: a hundred gold into the well in the square. Granny Sump looks after the well. Pay it, or tell her you will not.
 
 [quest mab_candle]
 name = A Colder Light
 kind = side
 region = Gloamfen
 level = 20
-stage 10 = Brother Tallow wants wisp-wax for the reading-candles: three lumps. Bog wisps leave it on the reeds. The Lantern-Minder of Puddlewick knows where they gather.
-stage 20 = You have the wisp-wax. Take it to Brother Tallow in the Chandlery of the Moon Abbey. (You might also think about what a wisp is.)
+stage 10 = Brother Tallow needs three lumps of wisp-wax for the reading-candles. Bog wisps leave it on the reeds. The Lantern-Minder of Puddlewick knows where they gather.
+stage 20 = You have the wisp-wax. Take it to Brother Tallow in the Chandlery of the Moon Abbey. You might also find out what the wisps are.
 
 [quest mab_kind]
 name = A Kinder Hand
@@ -177,14 +177,14 @@ kind = side
 region = Gloamfen
 level = 20
 stage 10 = The novice Orrin says someone is changing the lists of the dead in the Hall of Lists. Find out who, and why.
-stage 20 = It is Sister Inkle. She writes the dead a better last page than they had. Tell Abbot Ferrun, or tell Orrin he was mistaken.
+stage 20 = It is Sister Inkle. She writes kinder endings for the dead than the ones they had. Tell Abbot Ferrun, or tell Orrin he was mistaken.
 
 [quest mab_harrow]
 name = The Reading of Tam Harrow
 kind = side
 region = Gloamfen
 level = 20
-stage 10 = Agnes Harrow walked from Caldermark to hear her husband read. He was a pikeman at Greywatch. Ask Sister Vesper in the Hall of Lists why his Reading has not been called.
+stage 10 = Agnes Harrow walked from Caldermark to hear the monks read the life of her husband Tam, a pikeman at Greywatch. Ask Sister Vesper in the Hall of Lists why his Reading has not been called.
 stage 20 = Tam Harrow is in no list. There is a blank line where he should be. Agnes is waiting in the Guesthouse.
 
 [quest fen_overdue_q]
@@ -192,11 +192,11 @@ name = Overdue
 kind = side
 region = Gloamfen
 level = 22
-stage 10 = On the third floor of the Sunken Library an Asteranean door-keeper will open the Reserve to anyone holding a Borrower's Ticket. There may be one somewhere on the floors above.
+stage 10 = On the third floor of the Sunken Library, a door-keeper from Asterane will open the Reserve to anyone with a Borrower's Ticket. There may be one on the floors above.
 
 [quest fen_rubbings]
 name = What the Walls Kept
 kind = side
 region = Gloamfen
 level = 21
-stage 10 = Brother Emeric reads ghost-text, slowly. Bring him word of the three rubbings in the Sunken Library and the Undertext, and he will tell you what they say.
+stage 10 = Brother Emeric can slowly read ghost-text, the writing of the lost second world. Find the three inscriptions in the Sunken Library and the Undertext, make rubbings, and he will tell you what they say.

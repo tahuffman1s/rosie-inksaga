@@ -9,10 +9,10 @@ stage 10 = Find Osric. He is trimming the lamps on the green, east along the lan
 stage 20 = Osric is short of oil. Fetch a can from Marta's store, next door to home.
 stage 30 = Light the three lamps on the green. Stand in front of each one.
 stage 40 = All three lamps burn. Tell Osric.
-stage 50 = A quillboar is in the miller's garden, beside the mill on the south lane. Chase it out.
+stage 50 = A quillboar is in the miller's garden, beside the mill on the south lane. Chase it away.
 stage 60 = Edda wants a bucket of water from the well on the green, for the trampled beans.
 stage 70 = The well has turned white. Tobin Reed's cottage has vanished, and nobody remembers him. Tell Osric.
-stage 80 = Osric has gone home. Follow him, and don't talk to anyone about Tobin.
+stage 80 = Osric wants you to go home and wait for him. Don't talk to anyone about Tobin.
 stage 90 = Nobody in Hollowmere remembers Osric Vane. Take his letter and leave by the mill road, east, for Highcalder.
 
 [quest hlm_sow]
@@ -20,16 +20,16 @@ name = The Old Sow
 kind = side
 region = Tamsin Vale
 level = 4
-stage 10 = The boar in Edda's garden has a mother, and she lives in the copse south of the mill road. Edda has wanted her gone for six years. She is a great deal more than a boar.
-stage 20 = The Old Sow is dead and her farrow driven east over the stream. Tell Edda at the mill.
-stage 30 = The Old Sow is dead. Her piglets are still in the copse, and you left them there. Tell Edda at the mill... something.
+stage 10 = The mother of the boar in Edda's garden lives in the copse south of the mill road. Edda has wanted her gone for six years. She is much stronger than the young one.
+stage 20 = The Old Sow is dead, and you drove her piglets east over the stream. Tell Edda at the mill.
+stage 30 = The Old Sow is dead. You left her piglets in the copse. Decide what to tell Edda at the mill.
 
 [quest hlm_button]
 name = Sixty Years of Water
 kind = side
 region = Tamsin Vale
 level = 1
-stage 10 = A dog called Button sits at a white square of ground beside the well and will not come away. Nobody knows whose he is. Find someone in Hollowmere who will take him in: Marta keeps a cat, and Pip has always wanted a dog.
+stage 10 = A dog called Button sits beside the well, next to a square of white ground. He won't leave, and nobody knows whose dog he is. Find someone in Hollowmere who will take him in. Marta keeps a cat, and Pip has always wanted a dog.
 
 # ------------------------------------------------------------------ the beginning
 
@@ -58,18 +58,18 @@ script:
 [script hlm_cupboard_look]
 script:
   if osric_taken
-    * The oil cupboard. The door hangs open. One can is gone, and the coil of wick you used to sleep on as a child is exactly where it always was.
+    * The oil cupboard. The door is open and one can is gone. The coil of wick you slept on as a baby is still there.
   else
-    * The oil cupboard. Nineteen years ago Osric opened it for a pint of lamp oil and found a baby asleep on a coil of wick. He says you didn't even wake. He says it was the last time you were no trouble.
+    * The oil cupboard. Nineteen years ago Osric opened it to get some lamp oil, and found a baby asleep on a coil of wick. That was you.
 
 [script hlm_chair]
 script:
   if osric_taken
-    * Osric's stool. There is a groove worn in the floor where he tipped it back. Jessamy Fenner says the house has always had one stool too many.
+    * Osric's stool. The floor is worn where he always tipped it back. Jessamy Fenner thinks nobody ever used it.
   elif q.mq00 == 80
-    * Osric's stool. He is not sitting on it. He is standing, which is worse.
+    * Osric's stool. He is standing next to it. He looks worried.
   else
-    * Osric's stool. He tips it back on two legs to think, and has fallen off it twice in your memory. He says the floor moved.
+    * Osric's stool. He tips it back when he is thinking. He has fallen off it twice.
 
 # ------------------------------------------------------------------ Osric
 
@@ -81,49 +81,49 @@ script:
   if q.mq00 == 80
     run hlm_evening
   elif q.mq00 <= 10
-    hlm_osric: And lo, the dead arise. Good afternoon, {wren}.
+    hlm_osric: There you are! Good afternoon, {wren}.
     choice
-      "It's barely nine."
-        hlm_osric: It is barely ten, and I have trimmed two wicks, argued with one Reeve, and been bitten by a hen. A full morning.
+      "It's only nine o'clock."
+        hlm_osric: It's nearly ten. I've trimmed two lamps, argued with the Reeve, and been bitten by a hen.
       "You could have woken me."
-        hlm_osric: I could have woken the mill. You I only knocked for. Twice. And a verse of "The Carter's Daughter".
+        hlm_osric: I knocked twice. I even sang to you.
       "Sorry, Osric."
-        hlm_osric: Don't be sorry, be useful. Sorry lights no lamps.
-    hlm_osric: Now. The three on the green want filling before dusk and I am a can short. Marta has it put by. Next door to home, you can't miss it, you've only lived beside it nineteen years.
-    hlm_osric: Tell her it goes on the slate. Tell her the slate is a noble institution.
+        hlm_osric: Never mind. You're here now.
+    hlm_osric: The three lamps on the green need filling before dark, and I'm short of oil. Marta has a can for me in her store. It's right next door to home.
+    hlm_osric: Tell her I'll pay later. She'll complain. She always does.
     quest mq00 20
   elif q.mq00 == 20
     if has hlm_lamp_oil
       run hlm_osric_oil
     else
-      hlm_osric: Oil, {wren}. From Marta. It will not come to you; I have tried that method with a great many things.
+      hlm_osric: I need that oil, {wren}. Marta's store is next door to home.
   elif q.mq00 == 30
-    hlm_osric: One stroke up, one stroke down. A caret: the mark a scribe makes when he's left something out and means to put it in. Which is all a lamp is. Go on. Stand square in front of each.
+    hlm_osric: Stand right in front of each lamp to light it. You know the glyph for Kindle, the fire spell: one stroke up, one stroke down.
     if hlm_lamps >= 1
-      hlm_osric: That one's burning true. I can tell from here; it's the only skill I have.
+      hlm_osric: That one's burning nicely. Well done.
   elif q.mq00 == 40
     run hlm_osric_boar
   elif q.mq00 == 50
-    hlm_osric: The mill, {wren}. South down the lane, the garden with the fence that Edda keeps meaning to mend. Follow the swearing.
+    hlm_osric: The mill is south, down the lane. Look for the garden with the broken fence. You'll hear Edda shouting.
   elif q.mq00 == 60
-    hlm_osric: Water for Edda's beans? Then you want Tobin. He'll make you wait while he tells you the well's whole pedigree. Sixty years he's drawn it and he has an anecdote for each.
+    hlm_osric: You need water for Edda's beans? Then ask Tobin at the well. He's looked after it for sixty years, and he'll tell you all about it. You may be there a while.
   elif q.mq00 == 70
     run hlm_osric_tobin
   else
-    hlm_osric: Home, {wren}. Now.
+    hlm_osric: Go home, {wren}. Now.
 
 [script hlm_osric_oil]
 script:
-  hlm_osric: There's my can. Did she mention the slate?
+  hlm_osric: There's my can. Did she say anything about the money?
   choice
-    "She said the slate is longer than the lane."
-      hlm_osric: It's a short lane. She exaggerates.
+    "She said you owe her for a lot of oil."
+      hlm_osric: She's right. I do.
     "She wants paying by midsummer."
-      hlm_osric: Which midsummer? No, don't ask her. She'll say.
+      hlm_osric: Ah. This midsummer? I was afraid of that.
     "She was kind about it."
-      hlm_osric: She always is. That's how she gets you.
-  hlm_osric: Right. You know the work. Fill the font, pinch the wick, and wake it with Kindle.
-  hlm_osric: We test every one by daylight. A lamp that won't light at noon won't light at dusk, and dusk is when somebody's grandmother is walking home.
+      hlm_osric: She always is. I really must pay her.
+  hlm_osric: Right. You know what to do. Fill the lamp, pinch the wick, and light it with Kindle.
+  hlm_osric: We always test them by day. People need them to get home at night.
   * (Your first spell is Kindle. In a fight, draw its glyph over an enemy with your finger: one stroke up, one stroke down, like a roof. For the lamps, just stand in front of them.)
   take hlm_lamp_oil
   quest mq00 30
@@ -131,123 +131,123 @@ script:
 [script hlm_lamp1]
 script:
   if q.mq00 == 30 and !hlm_lamp1
-    * The north-west lamp. You fill the font to the line, pinch the wick between finger and thumb, and draw the caret in the air: up, and down.
+    * The north-west lamp. You fill it with oil and pinch the wick. Then you draw the glyph in the air: up, and down.
     fx flash
-    * It takes at once. A small flame, the colour of butter. Kindle is the only glyph you know, and you know it the way you know your own boots.
+    * The lamp lights at once. Kindle is the only spell you know, but you know it well.
     set hlm_lamp1
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
-    * The lamp is burning. Nobody is looking at it.
+    * The lamp is burning. There is nobody else about.
   elif osric_taken
-    * The north-west lamp. Trimmed, filled, and burning true. Somebody did that. You know exactly who.
+    * The north-west lamp. It is filled and trimmed. Osric taught you how to do that.
   elif hlm_lamp1
-    * Burning true.
+    * The lamp is burning well.
   else
-    * The north-west lamp of the green. Iron post, horn panes, a brass font that wants filling.
+    * The north-west lamp of the green. It is empty.
 
 [script hlm_lamp2]
 script:
   if q.mq00 == 30 and !hlm_lamp2
-    * The north-east lamp, the one that leans. Osric says it leans toward the well to hear the gossip. You fill it, pinch the wick, and draw the caret: up, and down.
+    * The north-east lamp, the one that leans toward the well. You fill it, pinch the wick, and draw the glyph: up, and down.
     fx flash
-    * The flame stands up straight even if the post does not.
+    * The lamp lights at once.
     set hlm_lamp2
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
-    * The leaning lamp is burning. Its light stops short of the place where the oak was, as if it would rather not.
+    * The leaning lamp is burning. Its light does not reach the place where the oak was.
   elif osric_taken
-    * The leaning lamp. It leans toward the well. There is nothing at the well to hear.
+    * The leaning lamp. It leans toward the well. Tobin Reed used to stand there.
   elif hlm_lamp2
-    * Burning true, and leaning.
+    * The leaning lamp is burning well.
   else
-    * The north-east lamp. It has leaned toward the well for as long as you can remember.
+    * The north-east lamp. It has always leaned toward the well.
 
 [script hlm_lamp3]
 script:
   if q.mq00 == 30 and !hlm_lamp3
-    * The south lamp, by the lane. Somebody has scratched a heart on the post and somebody else has scratched it out. You fill it, pinch the wick, and draw the caret: up, and down.
+    * The south lamp, by the lane. Somebody has scratched a heart on the post, and somebody else has crossed it out. You fill the lamp, pinch the wick, and draw the glyph: up, and down.
     fx flash
-    * Lit. You notice your hand is steadier doing this than doing anything else.
+    * The lamp lights at once. You are good at this.
     set hlm_lamp3
     add hlm_lamps 1
     run hlm_lamp_count
   elif hlm_night
     * The lamp by the lane is burning.
   elif osric_taken
-    * The south lamp. The heart on the post is scratched out. You wonder, now, who else has been scratched out of things, and when, and whether anyone noticed.
+    * The south lamp. The heart on the post is crossed out. You wonder how many other people have been erased, and whether anyone noticed.
   elif hlm_lamp3
-    * Burning true.
+    * The lamp is burning well.
   else
     * The south lamp of the green, by the lane.
 
 [script hlm_lamp_count]
 script:
   if hlm_lamps >= 3
-    * That is all three. From across the green Osric raises a hand without turning round. He always knows.
+    * All three lamps are lit. Osric waves to you from across the green.
     quest mq00 40
   elif hlm_lamps == 2
-    * Two burning. One to go.
+    * Two lamps are lit. One to go.
   else
-    * One burning. Two to go.
+    * One lamp is lit. Two to go.
 
 [script hlm_osric_boar]
 script:
-  hlm_osric: Three for three. I have known magisters of the Lamplit Order who could set fire to a river and couldn't do that without singeing a sleeve.
+  hlm_osric: All three, and you didn't burn yourself once! I've known magisters who couldn't do that.
   choice
-    "You've known magisters?"
-      hlm_osric: I've known all sorts. I once knew a man who could whistle through his ear. Don't change the subject, I was praising you.
+    "You know magisters? Real mages?"
+      hlm_osric: I used to. It was a long time ago. Don't change the subject. I was praising you.
     "It's only Kindle."
-      hlm_osric: "Only." It is the first thing anyone ever wrote, {wren}. Somebody stood in the dark and thought: there is something missing here. And put it in.
+      hlm_osric: They say it was the first spell anyone ever wrote. Somebody was sitting in the dark and wanted a light.
     "Can I learn another?"
-      hlm_osric: When you're thirty and dull. Glyphs are like geese. One is useful and a flock is a problem.
-  * From the south, beyond the lane: a crash, a squeal, and a woman's voice saying a word you are not supposed to know.
-  hlm_osric: Ah. That will be Edda's garden, and that will be the quillboar again. It likes her beans. She does not like it.
-  hlm_osric: Go and see it off before she takes the peel to it and gets a faceful of quills. You've your knife. And you've Kindle, if it won't listen to reason.
-  hlm_osric: In a fight you draw the caret on the thing itself. Small and neat. It costs you a little Ink each time, so don't write it an essay.
+      hlm_osric: When you're older. Magic gets people into trouble.
+  * You hear a crash and a squeal from the south, beyond the lane. Then a woman starts to swear.
+  hlm_osric: Ah. That's Edda. The quillboar must be in her garden again. It likes her beans.
+  hlm_osric: Go and chase it off, before she tries to do it herself. You've got your knife. And you can use Kindle if you need it.
+  hlm_osric: In a fight, draw the glyph right on the enemy, small and neat. Each spell uses up some Ink, so don't waste it.
   quest mq00 50
 
 [script hlm_garden]
 script:
   if q.mq00 == 50
-    * The bean-rows are flat. In the middle of them, rooting happily, is a quillboar: a pig the size of a hearth-rug, bristling with goose-quills, each one tipped black.
-    hlm_miller: Don't just look at it! It's had the early peas and it's starting on the late ones!
-    * (Your first fight. Draw a line across a foe to cut with the knife. Draw a caret, a little roof, to cast Kindle. Or use the menu: it does the same. The page keys: forward repeats your last order.)
+    * The bean-rows are flat. A quillboar is digging in the middle of them. It is a big pig covered in goose-quills with sharp black tips.
+    hlm_miller: Don't just look at it! It's eaten all the early peas!
+    * (Your first fight. Draw a line across an enemy to cut it with your knife. Draw the Kindle glyph, like a little roof, to cast the spell. You can also use the menu. The page-forward key repeats your last order.)
     battle quillboar nolose
     if won
-      * The quillboar decides that beans are not worth this, and goes through the fence where there was not previously a gap.
+      * The quillboar has had enough. It crashes through the fence and runs away.
       xp 12
     else
-      * The quillboar knocks you flat, stands on you for a thoughtful moment, and then is hit very hard with a baker's peel. It leaves through the fence.
-      hlm_miller: There. Between us we managed. Mostly me.
+      * The quillboar knocks you down and stands on you. Then Edda hits it hard with a baker's peel, a big wooden shovel. It runs away through the fence.
+      hlm_miller: There! We did it. Well, mostly me.
       heal
-    hlm_miller: Six years I've grown beans in this garden and six years that family of bristles has eaten them. That was the young one. The mother's in the copse, south of the road, and she's the size of my oven.
-    hlm_miller: Never mind her now. Look at this. All trampled. They'll want water or they'll want burying.
-    hlm_miller: Run up to the well for me, {wren}, there's a love. A bucket'll do it.
+    hlm_miller: I've grown beans here for six years, and those pigs always eat them. That was a young one. Its mother lives in the copse, south of the road. She's as big as my oven.
+    hlm_miller: Never mind her now. Look at my beans! They're all trampled. They need water, or they'll die.
+    hlm_miller: Would you run up to the well for me, {wren}? One bucket will do.
     quest mq00 60
     quest hlm_sow 10
   elif q.mq00 < 50
-    * Edda Millward's garden. Peas, beans, and a fence with a hole in it at about the height of a pig.
+    * Edda Millward's garden. She grows peas and beans. There is a big hole in the fence.
   else
-    * The garden. The beans are coming back. Beans do.
+    * Edda's garden. The beans are growing back.
 
 # ------------------------------------------------------------------ the well
 
 [script hlm_tobin_door]
 script:
   if q.mq00 < 60
-    * Tobin Reed's cottage. The door is on the latch. He will be at the well; he is always at the well. There is a second bucket by the step in case the first one has a bad day.
+    * Tobin Reed's cottage. The door is not locked. He must be at the well, as always.
   else
     * Tobin Reed's door.
 
 [script hlm_well]
 script:
   if q.mq00 == 60
-    * The well on the green. You let the bucket down, and it comes up heavier than it should.
+    * The well on the green. You let the bucket down. When you pull it up, it is very heavy.
     * The water is white.
-    * Not cloudy. Not chalky. White, the way a page is white. It does not show your face. You tip it out and the grass where it lands goes pale and stays pale.
-    * Tobin Reed is not at the well. Tobin Reed is always at the well. You look across to his cottage to call him.
+    * It is as white as paper, and you cannot see your face in it. You tip it out. The grass turns white too.
+    * Tobin Reed is always at the well. Now he is not here. You look across to his cottage to call him.
     fx blank
     tile hlm_village 28,11 %
     tile hlm_village 29,11 %
@@ -255,11 +255,11 @@ script:
     tile hlm_village 28,12 %
     tile hlm_village 29,12 %
     tile hlm_village 30,12 %
-    * There is no cottage. There is a square of white ground, about the size a cottage would be, with a dog sitting at the edge of it.
-    * You walked past that door this morning. You are certain you did.
-    hlm_ames: Mind where you're tipping that, dear. Has the chalk got into it again? It does that.
+    * The cottage is gone. There is only a square of white ground. A dog sits at the edge of it.
+    * You walked past that house this morning.
+    hlm_ames: Mind where you tip that, dear. Is there chalk in the water again?
     choice
-      "Goody Ames. Where's Tobin?"
+      "Goody Ames, where's Tobin?"
         hlm_ames: Who, dear?
       "Where is Tobin Reed's house?"
         hlm_ames: Whose, dear?
@@ -267,158 +267,158 @@ script:
         hlm_ames: What cottage is that, dear?
     choice
       "Tobin Reed. The well-keeper."
-        hlm_ames: The well-keeper? We've never had one, dear. It's a well. It keeps itself.
-      "The old man who's drawn this well for sixty years!"
-        hlm_ames: Sixty years! I'd remember a thing like that. I'm only sixty-two myself.
-    hlm_ames: You've gone a funny colour. Sit down a minute. That patch has always been bare, nothing takes on it. My mother used to say so.
-    * She is not lying. That is the worst of it. She is looking at you kindly, and trying to remember, and there is nothing there to find.
-    * The dog whines, once, at the white ground.
+        hlm_ames: The well-keeper? We've never had one, dear.
+      "The old man! He's looked after this well for sixty years!"
+        hlm_ames: Sixty years? I'd remember that. I'm sixty-two.
+    hlm_ames: You've gone pale, dear. Sit down a minute. That patch has always been bare. Nothing grows there.
+    * She is not lying. She really does not remember him.
+    * The dog whines at the white ground.
     quest mq00 70
   elif q.mq00 > 60 and !osric_taken
-    * The well. The water is white. The bucket Tobin kept for best is hanging on its nail, and nobody will be able to tell you whose it is.
+    * The well. The water is white. Tobin's best bucket still hangs on its nail. Nobody but you knows whose it is.
   elif osric_taken
-    * The well on the green. White water. The Reeve has had a board put over it and is calling it "the chalk".
+    * The well on the green. The water is white. The Reeve has put a board over it. He says there is chalk in it.
   else
-    * The well on the green. Sweet water, forty feet down, and Tobin Reed to tell you about every foot.
+    * The well on the green. The water is clean and sweet. Tobin Reed looks after it.
 
 [script hlm_osric_tobin]
 script:
-  hlm_osric: That was a long bucket. Did Tobin get as far as the drought of '71?
+  hlm_osric: That took a long time. Was Tobin telling you stories again?
   choice
-    "Osric. The well's gone white."
-      hlm_osric: White how?
+    "Osric, the well's gone white."
+      hlm_osric: White? What do you mean?
     "Tobin's gone. His house is gone."
-      hlm_osric: Gone where? He's not left the green since...
+      hlm_osric: Gone? Gone where? He never leaves the green.
     "Nobody knows who Tobin is."
-      hlm_osric: Don't be daft, everybody knows who...
-  * You tell him. The water. The white square. Goody Ames, kindly, with nothing behind her eyes.
-  * Osric goes very still. You have seen him still before: on a ladder, in a wind, with a lit taper. Not like this.
+      hlm_osric: Don't be silly, everybody knows who...
+  * You tell him about the white water, the empty square of ground, and Goody Ames, who remembered nothing.
+  * Osric stands very still. You have never seen him look so frightened.
   hlm_osric: You remember him.
   choice
     "Of course I remember him."
-      hlm_osric: No. Not "of course". Nothing about this is of course.
+      hlm_osric: It isn't "of course", {wren}. Nobody else does.
     "Don't you?"
-      hlm_osric: I do. I have reasons. You shouldn't have any.
+      hlm_osric: I do. I know a trick for it. But you shouldn't be able to.
     "Everybody should!"
-      hlm_osric: Everybody should. Nobody will. By supper I'd not have, without a trick or two I learned somewhere I don't talk about.
-  hlm_osric: {wren}, listen to me carefully. You remember him.
-  hlm_osric: I had hoped to be dead of something ordinary before this conversation.
-  * He looks at the Moot Oak, at the three lamps, at the white patch by the well. He looks at them the way he looks at a lamp he is about to leave for the night.
-  hlm_osric: Go home. Don't run; walk, as if you'd been sent for the ladder. Speak to nobody about Tobin, not a word, not a face. I'll finish here and follow.
-  hlm_osric: And {wren}. Whatever I've told you over the years about being found in a cupboard...
-  hlm_osric: It was all true. That's the trouble. Go on.
+      hlm_osric: They should. But they won't. I only do because I know a trick for it.
+  hlm_osric: {wren}, listen to me. You remember him.
+  hlm_osric: I hoped we would never have to talk about this.
+  * He looks round at the Moot Oak, the three lamps, and the white patch by the well.
+  hlm_osric: Go home. Walk, don't run. Don't say a word about Tobin to anyone. I'll finish here and follow you.
+  hlm_osric: And {wren}. You know the story I always tell, how I found you in a cupboard?
+  hlm_osric: It's true, but there is more to it. I'll tell you at home. Go on.
   quest mq00 80
 
 # ------------------------------------------------------------------ the evening
 
 [script hlm_evening]
 script:
-  * Osric comes in at dusk, bars the door, unbars it, and bars it again.
-  * He does not sit. He goes to the oil cupboard and takes out, from behind the last can, a square of oilcloth folded small.
-  hlm_osric: That knife on your belt. I gave it you when you were twelve and told you it was a quill-knife for trimming wicks.
-  hlm_osric: It is a quill-knife. I didn't say whose quill.
-  hlm_osric: It was in the cupboard with you. Wrapped in this. I took the wrapping off because of what's written on it, and I gave you the knife because it was already yours and I am a poor liar over the long haul.
-  * He unfolds the oilcloth on the table. Inside, in ink gone brown, there is a seal: an open book with a lamp above it. And one line in a hand that presses too hard.
+  * Osric comes home at dusk. He bars the door and checks it twice.
+  * He does not sit down. He reaches behind the last can in the oil cupboard and takes out a small piece of folded cloth.
+  hlm_osric: That knife on your belt. I gave it to you when you were twelve. I told you it was a quill-knife, for trimming wicks.
+  hlm_osric: I didn't tell you where it came from.
+  hlm_osric: It was in the cupboard with you when I found you, wrapped in this cloth. It has always been yours. I hid the cloth because there is a message on it.
+  * He unfolds the cloth on the table. There is a seal on it, an open book with a lamp above it. Under the seal someone has written one line in brown ink.
   "The oilcloth": Keep it warm.
   choice
     "Keep what warm? The knife?"
-      hlm_osric: That's what I asked myself for nineteen years. I've decided it didn't mean the knife.
-    "That's the Athenaeum's seal."
-      hlm_osric: Now how would a lamplighter's apprentice know... no. No, I taught you that. I've been a worse keeper of secrets than I thought.
+      hlm_osric: I used to think so. Now I think it meant you.
+    "That's the seal of the Athenaeum."
+      hlm_osric: Yes. The school of magic in Highcalder. I must have told you about it once.
     "Who left me there?"
-      hlm_osric: I don't know. That is the truth, {wren}, and it's the only part I'm glad of.
-  hlm_osric: I was a magister of the Lamplit Order once. Don't look like that. I was not a good one; I asked what things were for.
-  hlm_osric: There's a sickness on the world. Things go. A well, a man, a village. And when they go, they go out of everyone's head as well, so that nobody even grieves. The Order calls it the Fading. I called it something else, and they asked me to leave.
-  hlm_osric: It isn't a sickness. A sickness doesn't choose. Somebody is doing it, with a knife, the way you'd scrape a word off vellum. And I have known for a long time that there are people who'd very much like to meet anyone the knife doesn't work on.
+      hlm_osric: I don't know. That is the truth, {wren}.
+  hlm_osric: I was a magister there once, a master of magic. Don't look so surprised. I asked too many questions, and they didn't like it.
+  hlm_osric: Something is wrong with the world. Things vanish. A well, a man, a whole village. And then everyone forgets them, so nobody even misses them. The Order calls it the Fading. They think it's a kind of sickness.
+  hlm_osric: It isn't. Somebody is erasing them on purpose. I said so, and the Order asked me to leave. Those people cannot erase everyone, though. And if they find someone they can't erase, they will come for that person.
   choice
-    "People like who?"
-      hlm_osric: They call themselves the Order of the Clean Page. Everyone else who's met them calls them Redactors, in the short while before they stop calling them anything.
-    "The knife doesn't work on me?"
-      hlm_osric: You remembered Tobin. There's a name for what you are, and I'll not say it in this house at night. Hesper will tell you. She'll do it better; she always did.
+    "What people?"
+      hlm_osric: They call themselves the Order of the Clean Page. Most people call them Redactors. They wear white masks.
+    "They can't erase me?"
+      hlm_osric: I don't think so. You remembered Tobin, and nobody else did. There's a name for people like you. Hesper can explain it better than I can.
     "You should have told me."
-      hlm_osric: I should. I kept meaning to do it on a day when you weren't happy. You were inconsiderate enough not to give me one.
-  * He takes down pen and paper and writes for some minutes, standing, in the careful hand he uses for the Reeve's notices. He seals it with a drop of lamp-wax and his thumb.
-  hlm_osric: This goes to Archmagister Hesper Lune, at the Athenaeum, in Highcalder. Into her hand, not a porter's. If I...
-  * Outside, on the mill road, a dog begins to bark. It is Button. It stops, in the middle of a bark, like a candle pinched.
-  * Then the lamps on the green, which you lit yourself this morning, go out one after another: north-west, north-east, south. Not blown. Unlit. As if they had not been lit.
-  hlm_osric: ...Ah. So not tomorrow, then.
-  hlm_osric: Stay behind me. If I say run, you take the mill road and you do not stop for me, or the Reeve, or the house afire. Do you understand?
+      hlm_osric: I should have. I'm sorry. You were happy here, and I didn't want to spoil it.
+  * He takes a pen and paper and writes a letter. He seals it with lamp-wax and presses his thumb into it.
+  hlm_osric: This is for Archmagister Hesper Lune, at the Athenaeum, in Highcalder. Give it to her and nobody else. If I...
+  * A dog starts to bark outside, on the mill road. It is Button. Then he stops.
+  * You look out. This morning you lit the three lamps on the green. Now they go out, one after another: north-west, north-east, south.
+  hlm_osric: ...They're here already.
+  hlm_osric: Stay behind me. If I say run, take the mill road and don't stop. Not for me, not for anyone. Do you understand?
   choice
     "I'm not leaving you."
-      hlm_osric: You are, if I say. It's the last order of your apprenticeship and I'll have it obeyed.
-    "I light lamps. This is a little outside my duties."
-      hlm_osric: Mine too. We'll complain to the Reeve in the morning.
+      hlm_osric: If I say run, you run. Promise me.
+    "I light lamps. I'm not really trained for this."
+      hlm_osric: Nor am I. We'll manage.
     "Who's out there?"
-      hlm_osric: The people I mentioned. They're punctual, I'll give them that.
-  * He takes his lantern from its hook and lights it with a caret so quick you barely see his hand move.
+      hlm_osric: Redactors. They've come for you, I think.
+  * He takes his lantern from its hook and lights it with Kindle. He is so quick that you hardly see his hand move.
   set hlm_night
   fx dark
   warp hlm_village N
-  * The green, at night. No lamps but Osric's.
-  * They are standing under the Moot Oak as if they had always been there: grey robes, and where faces should be, smooth white masks with nothing on them. No eyes. No mouth. A blank.
-  * In front of them a thin man in motley, half black, half white, is walking up and down the row of cottages with a quill as long as a scythe, tapping each door as he passes.
-  hlm_dele: Stet... stet... stet. Oh, stet, I suppose. Dull little place. Hardly a comma out of true.
-  hlm_dele: And HERE they are. The lamplighter, and the lamplighter's little omission. Good evening! We knocked at the old gentleman by the well, but he was out. He's very out.
-  hlm_osric_night: You'll leave this village be. There's nothing here for you.
-  hlm_dele: There's a knife here for me. A funny little knife that isn't in the inventory. And there is whoever remembered. Somebody remembered, lamplighter. We felt it. Like a snag in silk.
-  hlm_dele: It can't have been you. You've got a trick; I can smell the trick. Was it the sprat?
+  * The green, at night. Osric's lantern is the only light.
+  * A row of people in grey robes stands under the Moot Oak. They wear smooth white masks with no eyes and no mouth.
+  * A thin man walks in front of them, dressed like a jester in black and white. He carries a quill as long as a scythe. He taps each cottage door with it as he passes.
+  hlm_dele: Stet... stet... stet. That means "let it stay", you know. What a dull little place!
+  hlm_dele: And HERE they are! The lamplighter and the apprentice. Good evening! We called on the old man by the well, but he's gone now. Quite gone!
+  hlm_osric_night: Leave this village alone. There's nothing here for you.
+  hlm_dele: Oh, but there is! There's a funny little knife. And there's somebody who remembered the old man. We felt it.
+  hlm_dele: It wasn't you, lamplighter. You only know a trick. So was it the young one?
   choice
     "It was me. Leave him alone."
-      hlm_dele: Honest! How fresh. We shall have that out of you directly.
+      hlm_dele: How honest! We'll soon put a stop to that.
     "I've never seen you before in my life."
-      hlm_dele: No, and isn't that a treat for you. Savour it.
+      hlm_dele: No, you haven't! I'm Mister Dele. How do you do?
     "What did you do to Tobin Reed?"
-      hlm_dele: SAID the name! Oh, it said the name. Did you hear, brothers? Clear as print.
-  hlm_dele: Now, to show willing. So that we understand each other. Something this place would miss...
-  * He turns on his heel, considering the green like a man choosing a cake.
+      hlm_dele: It said the NAME! Did you hear that, brothers? It really does remember!
+  hlm_dele: Now, let me show you what I can do. Let's pick something this place would miss...
+  * He turns round and looks over the green.
   hlm_dele: Stet, stet, stet... no.
-  hlm_dele: Dele.
-  * He draws one line in the air with the great quill.
+  hlm_dele: Dele. That means "take it out".
+  * He draws one line in the air with the huge quill.
   fx blank
   tile hlm_village 24,5 %
   tile hlm_village 25,5 %
   tile hlm_village 24,6 %
   tile hlm_village 25,6 %
-  * The Moot Oak is not there.
-  * No crash. No splinter. Four hundred years of oak, the bench round it, the notch where the Reeves cut their tally: a white place on the green, and already it is hard to say what stood in it.
-  hlm_dele: There. Tidy. Take the sprat, take the knife. The old one may watch.
-  * A mask steps out of the row. It has a pumice-stone knife in its hand, and it does not hurry.
-  * (This fight is beyond you. Do what you can.)
+  * The Moot Oak is gone.
+  * It stood there for four hundred years, with the bench round it and the Reeves' marks in its bark. Now there is only a white patch on the green.
+  hlm_dele: There! Much tidier. Take the young one and take the knife. The old man can watch.
+  * One of the masks walks towards you. It has a stone knife in its hand.
+  * (This enemy is too strong for you. Do what you can.)
   battle redactor_acolyte noflee nolose
   if won
-    * It goes down. You do not know how. The knife in your hand is warm, and for a moment there was a line on the air where you cut that was not Kindle and was not anything Osric ever taught you.
-    hlm_dele: Oh! Oh, it BITES. Brothers, did you see? It struck one of ours and he stayed struck. That is not in the rules. I adore it. All of you, now.
+    * The mask falls. You do not know how you did it. The knife in your hand is warm. When you cut, a line of light hung in the air. Osric never taught you that.
+    hlm_dele: Oh! It BITES! Brothers, did you see? One of ours is down, and he's not getting up! I love it! All of you, now!
     xp 60
   else
-    * You are on your back on the grass. The pumice knife comes down across you, a line from shoulder to hip...
+    * You fall on your back in the grass. The stone knife cuts a line across you...
     fx blank
-    * ...and nothing happens. The mask tilts. It tries again, patiently, like a clerk with a bad pen.
-    hlm_dele: Well, strike it OUT. ...What do you mean, it won't strike? Everything strikes. Let me see. Out of the way.
+    * ...and nothing happens. The mask tries again. Still nothing.
+    hlm_dele: Well, ERASE it! ...What do you mean, you can't? It works on everything! Let me see. Out of the way.
     heal
-  * Osric steps between. He puts his lantern down on the lane, very gently, the way he taught you to put a lantern down.
-  hlm_osric_night: Jester. You know what I was. You can smell it, you said.
-  hlm_dele: A magister, once. A middling one. Third chair, was it? Fourth?
-  hlm_osric_night: Sixth. And I only ever learned one glyph properly.
-  * He writes it. It is not a caret. It begins like one, and then it goes on, stroke after stroke, a whole line of them joined up, a hedge of small roofs from one side of the lane to the other. Every stroke takes light.
-  * The lane is full of fire, and it is not burning anything. It is simply there, and the masks cannot find the way through it, because it is a sentence, and it says: no.
-  hlm_osric_night: {wren}. The letter's in your coat; I put it there while you were arguing. The mill road. Go.
+  * Osric steps between you. He puts his lantern down carefully in the lane.
+  hlm_osric_night: Jester. You know what I used to be.
+  hlm_dele: A magister, once. Not a very good one, I heard.
+  hlm_osric_night: No. I only ever learned one glyph properly.
+  * He starts to draw. It is Kindle, but he does not stop after one. He writes it again and again, joined together, right across the lane. Every stroke catches fire.
+  * A wall of flame fills the lane. The masks cannot get through it.
+  hlm_osric_night: {wren}, the letter is in your coat. Take the mill road. Go!
   choice
     "Osric..."
-      hlm_osric_night: I know. Me too. Go.
+      hlm_osric_night: I know. I love you too. Go.
     "Come with me!"
-      hlm_osric_night: Somebody has to hold the end of the line, and it's my line. Go on. You're letting the heat out.
+      hlm_osric_night: I can't. I have to stay and hold them back. Go on!
     "I'll come back for you."
-      hlm_osric_night: See that you eat on the way. I mean it. You go strange when you don't eat.
-  hlm_dele: Oh, this is touching. This is the good part. Lamplighter! You've a trick against forgetting. I can see it on you, inside the cuff. You've written yourself a little note.
-  hlm_dele: That's for remembering. It does nothing at all for being remembered.
-  hlm_osric_night: I know that too. I've had twenty years to think about it. {wren}: the lamps on the green want doing at dusk, whoever's here to...
+      hlm_osric_night: Remember to eat something on the way. You always forget.
+  hlm_dele: Oh, how sweet! Lamplighter, I can see your trick. You've written yourself a little note inside your cuff, so that you don't forget.
+  hlm_dele: So you can remember people. But nobody will remember YOU.
+  hlm_osric_night: I know. I've known for twenty years. {wren}, the lamps on the green need lighting at dusk, whoever is here to...
   hlm_dele: Dele.
   fx blank
-  * The sentence of fire goes out all at once, like a line struck through.
-  * Osric's lantern is standing in the lane where he put it down. Then it falls over, because there is no hand near it, and there never was.
+  * The wall of fire goes out.
+  * Osric is gone. His lantern stands in the lane where he put it down. Then it falls over.
   fx dark
-  * You run. You don't remember choosing to. Behind you a thin voice is saying, quite cheerfully: "Find it. It can't be struck, but it can certainly be found."
-  * They do not find you. They walk straight past the oil cupboard, twice. You are very small in there, on a coil of wick, with a dented lantern in your arms. You have done this before.
+  * You run. Behind you Mister Dele calls out cheerfully: "Find it! We can't erase it, but we can certainly catch it!"
+  * They do not find you. You hide in the oil cupboard, on the old coil of wick, with Osric's dented lantern in your arms. They walk past twice.
   set hlm_night 0
   set osric_taken
   give hlm_lantern
@@ -426,10 +426,10 @@ script:
   time 600
   warp hlm_home A
   fx light
-  * Morning. The house is as it was. One bed slept in. One stool. One cup on the shelf.
-  * You go out, and Jessamy Fenner wishes you good morning and asks who you'll get to hold the ladder, now you've the round to yourself, as you always have.
-  * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve is standing on the green looking at a white patch, trying to recall what he was going to say about it.
-  * You have a quill-knife, a lantern with a dent in it, and a letter in his hand. Highcalder is east, by the mill road.
+  * Morning. The house looks the same, but there is only one bed that anyone has slept in, and one cup on the shelf.
+  * You go outside. Jessamy Fenner says good morning. She asks who will hold the ladder for you, now that you do the lamps alone, as you always have.
+  * Nobody in Hollowmere has ever heard of Osric Vane. The Reeve stands on the green and stares at the white patch where the oak was.
+  * You have your quill-knife, a dented lantern, and Osric's letter. Highcalder is east, by the mill road.
   quest mq00 90
   save
 
@@ -438,7 +438,7 @@ name = Osric
 sprite = char.osric
 face = face.osric
 script:
-  hlm_osric_night: Behind me, {wren}.
+  hlm_osric_night: Stay behind me, {wren}.
 
 [npc hlm_dele]
 name = Mister Dele
@@ -452,7 +452,7 @@ name = Redactor
 sprite = char.redactor
 face = face.folk.redactor.0
 script:
-  * A white mask with nothing on it. It does not look at you. It does not need to.
+  * A smooth white mask with no face. It does not look at you.
 
 # ------------------------------------------------------------------ leaving
 
@@ -460,27 +460,27 @@ script:
 script:
   if !osric_taken
     if q.mq00 >= 80
-      * Not that way. He said home, and he said walk.
+      * Not that way. Osric told you to go home.
     else
-      * The mill road, east to Brindleford and the world. Osric would skin you. There is a day's work on the green.
+      * The mill road goes east to Brindleford. You can't leave now. There is work to do on the green.
     warp hlm_village K
   elif q.mq00 < 100
-    * The mill road. You have never been further down it than the third milestone.
-    * You look back once. Smoke from the Fenners' chimney. The mill-wheel turning. Three lamps on the green, unlit, with nobody to see to them.
+    * The mill road. You have never gone further than the third milestone.
+    * You look back once. You see smoke from the Fenners' chimney, the mill-wheel, and the three lamps on the green. They are not lit.
     choice
-      "Go back and light them, first. For him."
-        * You go back. Fill, pinch, caret: up, and down. Three small flames in broad daylight, for nobody. It takes a quarter of an hour, and it is the only funeral he gets.
+      "Go back and light them first. For him."
+        * You go back and light all three: up, and down. It is broad daylight, and nobody else knows why you do it. Goodbye, Osric.
         set hlm_lit_for_osric
         xp 30
       "Go. He said not to stop."
-        * You don't stop. He said not to. It was the last order of your apprenticeship.
-    * Past the third milestone the road is exactly the same as before it. That seems wrong.
+        * You keep walking. It was the last thing he asked you to do.
+    * You pass the third milestone. You have never been this far from home.
     quest mq00 100
     xp 40
     set chapter 1
     title "Chapter One" "The King's Peace"
-    * The Tamsin Vale opens eastward into Caldermark: green downs, hedgerows, old roads. A day's walk on, where the Brindle crosses the High Road, is the market town of Brindleford.
-    * (On the open road, creatures keep to the grass. The road itself is safe. Your map marks the places you know.)
+    * The Tamsin Vale opens out into the wide green hills of Caldermark. The market town of Brindleford is a day's walk east, where the High Road crosses the river Brindle.
+    * (Monsters live in the grass. You are safe on the road. Your map shows the places you know.)
     quest mq01 10
     save
 
@@ -492,22 +492,22 @@ sprite = char.merchant
 face = face.folk.merchant.5
 script:
   if q.mq00 == 20 and hlm_got_oil
-    hlm_marta: Go on, he'll be standing on that green tapping his foot. And tell him: THIS midsummer.
+    hlm_marta: Go on, he's waiting on the green. And tell him: THIS midsummer!
   elif q.mq00 == 20
-    hlm_marta: {wren}! I had a wager with the cat about what hour you'd surface. The cat's won again.
-    hlm_marta: Osric's oil. There. Tell him the slate is now longer than the lane, and I want it settled by midsummer, and I mean this midsummer.
+    hlm_marta: {wren}! Up at last! I was starting to think you'd sleep all day.
+    hlm_marta: Here's Osric's oil. Tell him he owes me for a lot of cans now. I want my money by midsummer. THIS midsummer.
     give hlm_lamp_oil
     set hlm_got_oil
-    hlm_marta: And take a heel of bread, you look like a wet week. No, that's not on the slate. That's on me.
+    hlm_marta: And take some bread. You look hungry. No, you don't have to pay for it.
     give travel_bread
   elif hlm_button_ask == 1 and !hlm_button_home
     run hlm_button_marta
   elif osric_taken
-    hlm_marta: Morning, {wren}. Lamp oil? I've a slate here with nineteen years of oil on it and for the life of me I can't read whose name is at the top. The chalk's gone funny.
-    hlm_marta: Well, you're the lamplighter, so it'll be yours. Don't look so stricken, I'll not press. What can I get you?
+    hlm_marta: Morning, {wren}. Lamp oil? It's odd. Somebody owes me for nineteen years of oil, and I can't read the name on the slate. It's gone white.
+    hlm_marta: You're the lamplighter, so it must be you. Oh, don't look so sad. There's no hurry. What can I get you?
     shop hlm_store
   else
-    hlm_marta: What'll it be? I've bread, I've tinctures for cuts, and I've an antidote that works on everything except my husband's cooking.
+    hlm_marta: What would you like? I have bread, tinctures for cuts, and antidotes for poison.
     shop hlm_store
 
 [npc hlm_cat]
@@ -515,7 +515,7 @@ name = Marta's Cat
 sprite = char.cat
 face = face.folk.cat.3
 script:
-  * The cat regards you as it regards all customers: as a draught.
+  * Marta's cat. It looks at you and goes back to washing its paw.
 
 [npc hlm_miller]
 name = Edda Millward
@@ -523,38 +523,38 @@ sprite = char.villager_f
 face = face.folk.villager_f.4
 script:
   if q.hlm_sow == 20
-    hlm_miller: Dead? The Old Sow? And the litter gone east over the water?
-    hlm_miller: Six years. Six YEARS of beans. Here. No, take it. That's bean money; I've been saving it against the day.
+    hlm_miller: The Old Sow is dead? And you chased her piglets over the stream?
+    hlm_miller: She's eaten my beans for six years. Six YEARS! Here, take this. I saved it up for whoever got rid of her.
     gold 80
-    hlm_miller: And you look half killed. Sit. There's a loaf just out.
+    hlm_miller: You look half dead yourself. Sit down. I've just baked a loaf.
     heal
     quest hlm_sow 100
     xp 80
   elif q.hlm_sow == 30
-    hlm_miller: Dead? The Old Sow? Then that's an end of... why are you looking at your boots, {wren}?
+    hlm_miller: The Old Sow is dead? Then that's the end of... why are you looking at your boots, {wren}?
     choice
-      "She had piglets. I left them."
-        hlm_miller: You left them. In the copse. To grow up into four more of her.
-        hlm_miller: ...Pip's been feeding one through the fence since Candlemas, hasn't he. Don't answer. I know my own son.
-        hlm_miller: Half the bean money, then. For half a job. And you can tell the lad he's mending that fence himself.
+      "She had piglets. I left them there."
+        hlm_miller: You left them. In the copse. Now they'll grow up and eat my beans too.
+        hlm_miller: ...Pip's been feeding one of them through the fence, hasn't he? I know my own son.
+        hlm_miller: Then you get half the money. And Pip can mend that fence himself.
         gold 40
         set hlm_piglets_spared
-      "It's done. That's all."
-        hlm_miller: Hm. That's a boot-looker's answer. But she's dead, and I'll not argue with dead.
+      "She's dead. That's all."
+        hlm_miller: Hm. You're not telling me something. But she's dead, and that's what matters.
         gold 60
     quest hlm_sow 100
     xp 80
   elif q.mq00 == 50
-    hlm_miller: In the GARDEN, {wren}, not out here! Go and frighten it! Wave something!
+    hlm_miller: It's in the GARDEN, {wren}, not out here! Go and scare it off!
   elif q.mq00 == 60
-    hlm_miller: The well, love. One bucket. Tobin'll draw it for you if you let him talk.
+    hlm_miller: The well, love. One bucket. Tobin will draw it for you.
   elif q.mq00 == 70 or q.mq00 == 80
-    hlm_miller: Where's my bucket got to? ...What's the matter with you? Tobin who? Is that one of the Netherby lot?
+    hlm_miller: Where's my bucket? ...What's the matter with you? Tobin who? Is he from Netherby?
   elif osric_taken
-    hlm_miller: {wren}. You're off somewhere; you've a road look. Highcalder? Well. Somebody ought to go and tell them their chalk's getting into our well.
-    hlm_miller: You'll want to eat on the way. You go strange when you don't eat. ...Now who used to say that?
+    hlm_miller: {wren}! You're going away, aren't you? To Highcalder? Good. Tell them there's something wrong with our well.
+    hlm_miller: Remember to eat something on the way. You always forget. ...Now, who used to say that?
   else
-    hlm_miller: Morning, {wren}. If you see a pig with feathers, tell it I've a peel with its name on.
+    hlm_miller: Morning, {wren}. If you see a pig with feathers, tell me. I'm going to hit it.
 
 [npc hlm_miller_man]
 name = Wat Millward
@@ -562,10 +562,10 @@ sprite = char.villager_m
 face = face.folk.villager_m.3
 script:
   if osric_taken
-    hlm_miller_man: There's a white place on the green this morning. Reeve says it's lime. I've handled lime all my life. Lime doesn't sit like that.
+    hlm_miller_man: There's a white patch on the green this morning. The Reeve says it's lime. I've worked with lime all my life, and that isn't lime.
   else
-    hlm_miller_man: She grinds, I carry, the lad eats. It's a sound arrangement. Mind the trap by the stair; the cellar's got rats in it the size of loaves.
-    hlm_miller_man: If you fancy sixpence, there's worse ways to earn it than going down there with a stick.
+    hlm_miller_man: Edda grinds the flour and I carry the sacks. Mind the trapdoor by the stair. There are huge rats in the cellar.
+    hlm_miller_man: If you want some practice with that knife, you could go down there.
 
 [npc hlm_garrick]
 name = Old Garrick
@@ -573,10 +573,10 @@ sprite = char.elder_m
 face = face.folk.elder_m.0
 script:
   if osric_taken
-    hlm_garrick: I was telling the lad about the big oak on the green. Planted before the Reeves kept count.
-    hlm_garrick: Lad says, what oak, Grandda. And I went to point at it. ...I must have been thinking of Netherby's.
+    hlm_garrick: I was telling Pip about the big oak on the green. It was very old, even when I was a boy.
+    hlm_garrick: Pip said, "What oak, Grandda?" So I went to show him. ...It wasn't there. I must be thinking of Netherby.
   else
-    hlm_garrick: I've heard that wheel turn every day for eighty years. When it stops, I shall know I'm dead, and I'll thank you not to tell me sooner.
+    hlm_garrick: I've heard that mill-wheel turn every day for eighty years. I couldn't sleep without it.
 
 [npc hlm_pip]
 name = Pip
@@ -587,17 +587,17 @@ script:
   if hlm_button_ask == 1 and !hlm_button_home
     run hlm_button_pip
   elif hlm_button_home == 2
-    hlm_pip: He sleeps on my feet! Mam says he's to sleep in the mill and I say yes, Mam, and then he sleeps on my feet.
+    hlm_pip: He sleeps on my feet! Mam says he has to sleep in the mill, and I say yes, Mam. Then he sleeps on my feet.
   elif hlm_piglets_spared
-    hlm_pip: You never told Mam which one's mine. It's the one with the white quill. He's called Bishop.
+    hlm_pip: You didn't tell Mam which piglet is mine! It's the one with the white quill. He's called Bishop.
   elif osric_taken
-    hlm_pip: {wren}, there's a dog by the well that won't play. I threw a stick and he just looked at the white bit.
+    hlm_pip: {wren}, there's a dog by the well who won't play. I threw a stick, and he just looked at the white patch.
   elif q.mq00 >= 70
-    hlm_pip: Goody Ames says you were shouting. Were you shouting? I wasn't allowed to come and see.
+    hlm_pip: Goody Ames says you were shouting. Were you shouting? Mam wouldn't let me come and see.
   elif q.mq00 == 30
-    hlm_pip: Do the fire thing! Do it on the lamp! Osric says I can learn it when I'm tall, and I'm nearly tall.
+    hlm_pip: Do the fire thing! Do it on the lamp! Osric says I can learn it when I'm tall. I'm nearly tall!
   else
-    hlm_pip: Mam says there's a pig with quills and if I go near it I'll be a pincushion. What's a pincushion?
+    hlm_pip: Mam says there's a pig with quills, and I mustn't go near it. Is it big?
 
 [npc hlm_ames]
 name = Goody Ames
@@ -605,11 +605,11 @@ sprite = char.elder_f
 face = face.folk.elder_f.3
 script:
   if osric_taken
-    hlm_ames: You look peaky, dear. You've the round to do all by yourself, that's what it is. You want an apprentice. Every lamplighter's had one. ...Haven't they?
+    hlm_ames: You look tired, dear. You have to do all the lamps by yourself. You need an apprentice. Lamplighters always have one. ...Don't they?
   elif q.mq00 >= 70
-    hlm_ames: I've been thinking about your well-keeper, dear, to oblige you. I can't make him come. It's like feeling for a step that isn't there.
+    hlm_ames: I've been thinking about your well-keeper, dear. I really tried. I can't remember anyone like that.
   else
-    hlm_ames: Tobin's gone in for his pipe, dear, he'll not be a moment. He was telling me about the drought of '71 and I let him, at my age you take your excitements where you find them.
+    hlm_ames: Tobin's just gone in for his pipe, dear. He was telling me about the drought of '71 again.
 
 [npc hlm_reeve]
 name = Reeve Aldous Thackeray
@@ -617,19 +617,19 @@ sprite = char.elder_m
 face = face.folk.elder_m.1
 script:
   if osric_taken
-    hlm_reeve: {wren}. Good. You're a sensible young person. Look at this patch and tell me what I'm looking at.
+    hlm_reeve: {wren}. Good. You're a sensible young person. Look at this white patch. What do you think it is?
     choice
       "The Moot Oak stood there."
-        hlm_reeve: A moot oak. Yes, a village ought to have one. We hold the Moot... we hold it in the Moot House. Because we've no oak. I am almost sure that is the reason.
+        hlm_reeve: An oak? Yes, a village ought to have one. The Moot is supposed to meet under it. We meet in the Moot House, because... because we have no oak. I think that's why.
       "A white patch, Reeve."
-        hlm_reeve: A white patch. Thank you. That's what I had. I shall minute it as "a white patch".
-      "Something that was taken."
-        hlm_reeve: Taken? Nothing's missing. I counted. That's the queer part. I counted everything twice and it all came right, and I still feel as if I've been robbed.
-    hlm_reeve: I've a tally-knife in my pocket and no notion what I was going to cut.
+        hlm_reeve: Yes. That's what I thought too. I shall write down "a white patch".
+      "Something was taken."
+        hlm_reeve: Taken? But nothing is missing. I counted everything twice. And I still feel as if I've been robbed.
+    hlm_reeve: And why do I have this knife in my pocket? I was going to cut a mark in something. I can't think what.
   elif q.mq00 >= 70
-    hlm_reeve: I hear you've been upsetting Goody Ames with a tale about a well-keeper. The parish has never paid a well-keeper. I'd have the receipts.
+    hlm_reeve: Goody Ames is upset. She says you told her about a well-keeper. Hollowmere has never had a well-keeper.
   else
-    hlm_reeve: Four hundred years this oak's stood, and every Reeve has cut his tally in it. That notch is mine. That one's my father's. Osric says the lamps lean to hear me lecture. Osric may mind his wicks.
+    hlm_reeve: This oak is four hundred years old. Every Reeve cuts his mark in it. That one is mine, and that one is my father's.
 
 [npc hlm_fenner_field]
 name = Tam Fenner
@@ -637,12 +637,12 @@ sprite = char.farmer
 face = face.folk.farmer.1
 script:
   if osric_taken
-    hlm_fenner_field: Three lamps on the green and none lit last night. First time I can call to mind. Not blaming you, {wren}. One pair of hands.
-    hlm_fenner_field: Funny. I'd have sworn it took two to carry that ladder.
+    hlm_fenner_field: Nobody lit the lamps on the green last night. That's never happened before. I'm not blaming you, {wren}. You're all on your own.
+    hlm_fenner_field: It's funny. I thought there were always two of you with that ladder.
   elif q.mq00 >= 70
-    hlm_fenner_field: Don't know any Reed. There was Reeds at Netherby. Come to that, I don't know that there's a Netherby. Where'd I get Netherby from?
+    hlm_fenner_field: I don't know anyone called Reed. There were some Reeds in Netherby, I think. Or were there?
   else
-    hlm_fenner_field: Barley's up a hand. If the quillboar keeps to Edda's side of the lane I'll call it a good year. Don't tell Edda I said so.
+    hlm_fenner_field: The barley's doing well. I just hope that quillboar stays in Edda's garden. Don't tell her I said that.
 
 [npc hlm_jess]
 name = Jessamy Fenner
@@ -650,13 +650,13 @@ sprite = char.villager_f
 face = face.folk.villager_f.2
 script:
   if osric_taken
-    hlm_jess: You'll be going away, then. I can see it. Who'll do the lamps? No, never mind, we'll manage, we managed before... before...
-    hlm_jess: Here. For the road. Don't argue with me, {wren}, I've a baby and no patience.
+    hlm_jess: You're going away, aren't you? Who'll do the lamps? No, never mind. We'll manage. We managed before... before...
+    hlm_jess: Here, take this with you. Don't argue, {wren}.
     if !hlm_jess_gift
       give tincture 2
       set hlm_jess_gift
   else
-    hlm_jess: Shh! She's just gone down. If you wake her I'll have you minding her till harvest.
+    hlm_jess: Shh! The baby's just gone to sleep.
 
 [npc hlm_wynn]
 name = Wynn
@@ -664,9 +664,9 @@ sprite = char.child_f
 face = face.folk.child_f.3
 script:
   if osric_taken
-    hlm_wynn: I drew the green for Mam. She says I've put a tree in that isn't there. I said it IS there, it's in the drawing.
+    hlm_wynn: I drew the green for Mam. She says there's no tree there. But I remember drawing it. It's right there in the picture.
   else
-    hlm_wynn: I'm not to talk because of the baby. I'm whispering. This is whispering.
+    hlm_wynn: I have to be quiet because of the baby. So I'm whispering.
 
 [npc hlm_pell]
 name = Widow Pell
@@ -674,19 +674,19 @@ sprite = char.elder_f
 face = face.folk.elder_f.3
 script:
   if osric_taken
-    hlm_pell: I set two cups out this morning. I've been a widow eleven years and I set two cups. One for me, and one for whoever it is brings my lamp-oil up of a Thursday and stops for a gossip.
-    hlm_pell: It's not you. You're a dear, but you don't gossip. Now who is it?
+    hlm_pell: I put out two cups this morning. One for me, and one for the person who brings my lamp oil on Thursdays and stays for a chat.
+    hlm_pell: But that isn't you, dear. You never stay. So who is it?
   elif q.mq00 >= 70
-    hlm_pell: They say the well's gone to milk. In my mother's day that meant a death. But then in my mother's day everything meant a death; it saved time.
+    hlm_pell: They say the well's gone white. My mother always said that meant somebody would die.
   else
-    hlm_pell: Tell Osric the slate's not the only thing he owes on. He promised me a game of nine-men's-morris in March, and it is now very much not March.
+    hlm_pell: Tell Osric he promised me a board game in March. I'm still waiting.
 
 [npc hlm_cat_pell]
 name = Mouser
 sprite = char.cat
 face = face.folk.cat.0
 script:
-  * A tabby asleep in the one patch of sun. It opens an eye, files you under "not food", and closes it.
+  * A tabby cat asleep in the sun. It opens one eye, looks at you, and closes it again.
 
 [npc hlm_clerk]
 name = Dunstan Wick
@@ -694,11 +694,11 @@ sprite = char.scholar
 face = face.folk.scholar.3
 script:
   if osric_taken
-    hlm_clerk: The parish roll is short this morning. Not torn. Short. Two lines where the vellum's gone white, clean as the day it was scraped.
-    hlm_clerk: I've a lamplighter entered, name of {wren}, apprenticed to... and then white. You can't be apprenticed to nobody. It's irregular.
-    hlm_clerk: I shall write "self-taught" and hope the Bishop's man never audits.
+    hlm_clerk: Something's wrong with the village roll this morning. Two of the lines have gone white. The names are just gone.
+    hlm_clerk: I have you here, {wren}, "apprenticed to"... and then it's white. Who were you apprenticed to?
+    hlm_clerk: I'll have to write "self-taught". It doesn't feel right.
   else
-    hlm_clerk: Births, deaths, strays, and who owes the parish for the ford. Eighty-one souls on the roll. I check it every quarter-day. A clerk who doesn't count is only a man with a pen.
+    hlm_clerk: I write down the births and deaths, and who owes money to the village. There are eighty-one people on the roll. I check it four times a year.
 
 [npc hlm_gaffer]
 name = Gaffer Tull
@@ -706,9 +706,9 @@ sprite = char.elder_m
 face = face.folk.elder_m.0
 script:
   if osric_taken
-    hlm_gaffer: Dreamed of fire in the lane last night. A whole hedge of it, and a man saying no. Woke up crying, and I couldn't have told you who for.
+    hlm_gaffer: I dreamed there was fire in the lane last night, a whole wall of it. A man was standing in front of it. I woke up crying, and I don't know why.
   else
-    hlm_gaffer: I come in for the warm. The Reeve says the Moot House isn't for sitting in. I say what's a house for.
+    hlm_gaffer: I come in here to get warm. The Reeve doesn't like it, but it's cold at home.
 
 [npc hlm_hen]
 name = A Hen
@@ -716,7 +716,7 @@ sprite = char.chicken
 face = face.folk.chicken.0
 move = wander
 script:
-  * The hen that bit Osric. It shows no remorse.
+  * The hen that bit Osric. It looks as if it might do it again.
 
 # ------------------------------------------------------------------ Button
 
@@ -727,54 +727,54 @@ face = face.folk.dog.3
 script:
   if !osric_taken
     if q.mq00 >= 70
-      * Tobin's dog. He is sitting exactly where the doorstep was. He looks at you, and then at the white ground, and then at you, as if you might explain.
+      * Tobin's dog. He is sitting where the doorstep used to be. He looks at you, and then at the white ground.
     else
-      * Button, Tobin Reed's dog, guarding the step. He thumps his tail twice: once for you, and once on account.
+      * Button, Tobin Reed's dog, is guarding the step. He wags his tail.
   elif q.hlm_button == 0
-    * The dog is still there. He has not moved since yesterday. There is a brass tag on his collar: BUTTON, and on the back a place worn smooth where another name was.
-    * Nobody feeds a dog that belongs to no one. He will sit here until he is a white patch too.
+    * The dog is still there. He has not moved since yesterday. There is a brass tag on his collar. It says BUTTON. There was another name on the back, but it is gone.
+    * Nobody will feed him, because nobody knows whose dog he is. He needs a new home.
     choice
       "Come on, Button. He's not coming back."
-        * He hears his name and his tail moves, once. He does not get up.
+        * He hears his name and wags his tail once. He does not get up.
       "I remember him too."
-        * You sit down beside him for a while. It is the only conversation about Tobin Reed that anyone in Hollowmere will have today.
+        * You sit down beside him for a while. You are the only two in Hollowmere who miss Tobin Reed.
     quest hlm_button 10
     set hlm_button_ask
   else
-    * Button will not leave the white square on his own account. Somebody will have to want him.
+    * Button will not leave the white square. Someone has to take him home.
 
 [script hlm_button_marta]
 script:
   hlm_marta: The dog by the well? Whose is he?
   choice
-    "Nobody's. That's the trouble."
-      hlm_marta: Nobody's dog doesn't wear a collar. Somebody's been careless.
+    "Nobody's. He needs a home."
+      hlm_marta: He must belong to somebody. He has a collar.
     "He belonged to the well-keeper."
-      hlm_marta: We've never... no. I'm not going to say it. You've a look on you this morning that says don't.
-  hlm_marta: I don't keep dogs. The cat doesn't hold with them.
-  hlm_marta: ...He'd keep the rats off the flour. And he'd be sat by the door, where there's company. Is he a sitter?
+      hlm_marta: We've never had a... Never mind. You look upset, dear. I won't ask.
+  hlm_marta: I don't keep dogs. The cat wouldn't like it.
+  hlm_marta: ...He'd keep the rats away from the flour, though. Is he a quiet dog?
   choice
-    "He's the best sitter in the Vale."
-      hlm_marta: Then fetch him in. If the cat objects, the cat may take it up with me.
-      * It takes a heel of bread, and patience. But Button comes away from the white square, looking back twice, and lies down inside Marta's door with his nose on the step.
+    "He's the quietest dog in the Vale."
+      hlm_marta: Then bring him in. The cat will just have to get used to him.
+      * You tempt him with some bread. It takes a while. Button looks back twice, but he comes. He lies down inside Marta's door with his nose on the step.
       set hlm_button_home 1
       run hlm_button_done
     "Let me ask Pip first."
-      hlm_marta: The miller's boy? He'd love the beast to death. Well. I'm here if Edda says no, and Edda will say no.
+      hlm_marta: The miller's boy? Edda will say no. But go and ask. You can always come back to me.
 
 [script hlm_button_pip]
 script:
-  hlm_pip: The sad dog? Can I have him? CAN I? I'd call him... what's he called?
+  hlm_pip: The sad dog? Can I have him? CAN I? What's he called?
   choice
     "Button."
-      hlm_pip: Button! That's a good name. That's what I was going to say.
+      hlm_pip: Button! That's a good name!
     "He'll tell you, if you're patient."
-      hlm_pip: I'm very patient. I've been patient since breakfast.
-  hlm_pip: Mam says no dogs. But Mam says no to everything first and then it's different after.
+      hlm_pip: I can be patient! ...Oh, it's on his collar. Button!
+  hlm_pip: Mam says no dogs. But Mam always says no first. Then she changes her mind.
   choice
-    "Then he's yours. Go slow with him. He's lost someone."
-      hlm_pip: I'll go slow. I can go slow. Who's he lost?
-      * You tell Pip a little about an old man at a well. Pip listens with his whole face. He will not remember Tobin Reed; but he will remember that the dog had somebody, and that is more than the rest of Hollowmere has.
+    "Then he's yours. Be gentle. He's lost someone."
+      hlm_pip: I'll be gentle. Who did he lose?
+      * You tell Pip a little about Tobin, the old man at the well. Pip listens carefully. He will forget the name. But he will know that somebody loved this dog before him.
       set hlm_button_home 2
       run hlm_button_done
     "Let me think about it."
@@ -782,7 +782,7 @@ script:
 
 [script hlm_button_done]
 script:
-  * Before he goes, you unbuckle the old collar. Button lets you. On the back of the tag, where the name was, the brass is worn perfectly smooth, as if a thumb had rubbed it every day for years.
+  * You take off Button's old collar. He lets you. The back of the tag is worn smooth. There was a name there once.
   give hlm_button_collar
   quest hlm_button 100
   xp 40
@@ -793,73 +793,73 @@ name = Button
 sprite = char.dog
 face = face.folk.dog.3
 script:
-  * Button lies inside Marta's door with his nose on the step, watching the lane. The cat watches Button. It is a kind of peace.
+  * Button lies inside Marta's door with his nose on the step. The cat is watching him from the shelf.
 
 [npc hlm_button_pip]
 name = Button
 sprite = char.dog
 face = face.folk.dog.3
 script:
-  * Button is being taught to shake hands by someone who keeps forgetting which hand. He bears it. Now and then he looks toward the well.
+  * Pip is teaching Button to shake hands. Now and then Button looks toward the well.
 
 # ------------------------------------------------------------------ the copse
 
 [script hlm_copse]
 script:
   if q.hlm_sow == 10
-    * The copse south of the mill road. The undergrowth is trodden into a tunnel at the height of a very large pig. The trunks on either side are scored, and the scores are black with ink.
+    * The copse south of the mill road. Something very big has pushed a path through the bushes. The tree trunks are scratched and stained with black ink.
     choice
       "Go in."
-        * She is waiting in the clearing: the Old Sow, scarred like a butcher's block, her quills long as spears. She has been eating Edda's beans for six years and has thrived on it.
-        * (She is far stronger than the young boar. There is no shame in running; and none in coming back with a friend.)
+        * The Old Sow is waiting in the clearing. She is huge and covered in scars, and her quills are as long as spears.
+        * (She is far stronger than the young boar. You can run away and come back later with a friend.)
         battle quillboar_sow
         if won
-          * The Old Sow goes down like a shed falling. The copse is very quiet.
+          * The Old Sow falls. It is very quiet in the copse.
           give hlm_sow_tusk
-          * Then, from under the brambles: four piglets, striped, with quills still soft as down. One has a single white quill. They look at you without any idea what you are.
+          * Then four striped piglets come out from under the brambles. Their quills are still soft. One has a single white quill. They look up at you.
           choice
             "Drive them off east, over the stream."
-              * You clap and shout and they scatter eastward, squealing, across the ford and into somebody else's beans. It is the sensible thing. It does not feel like much.
+              * You clap and shout. They run away squealing, east across the stream. Edda's beans are safe now.
               quest hlm_sow 20
-            "Leave them. They've done nothing yet."
-              * You leave them under the brambles. The one with the white quill follows you a few steps, as if it had been fed by hand, and then thinks better of it.
+            "Leave them. They've done nothing wrong."
+              * You leave them under the brambles. The one with the white quill follows you a few steps. Someone must have fed it by hand. Then it turns back.
               quest hlm_sow 30
         else
-          * You get out of the copse faster than you went in. Behind you something large settles back down, satisfied.
+          * You run out of the copse. Behind you the Old Sow lies down again.
       "Not today."
         * Not today.
   elif q.hlm_sow >= 20
-    * The copse is quiet. The scored trunks are already healing over.
+    * The copse is quiet. The scratches on the trees are starting to heal.
   else
-    * A copse of hazel and thorn. Something has trodden a tunnel into it. Something wide.
+    * A copse of hazel and thorn. Something big has pushed a path through it.
 
 # ------------------------------------------------------------------ rubbings
 
 [script hlm_rub_grave]
 script:
-  * Under the lichen, cut small on the back of a headstone where the mason thought nobody would look:
+  * You rub the back of an old headstone with charcoal. Under the lichen there are small letters:
   "The stone": HERE LIES WHAT WE COULD REMEMBER OF HER.
-  * The date is two hundred years gone. The Fading is not as new as the Order says.
+  * The date is two hundred years ago. So the Fading is older than people think.
   if !hlm_rub_grave_done
     xp 15
     set hlm_rub_grave_done
 
 [script hlm_rub_roll]
 script:
-  * You rub a thumb of charcoal over the bare place on the wall where a notice-board once hung. Pale letters come up through the limewash, a list in an old hand:
+  * There is a bare place on the wall where a notice-board once hung. You rub it with charcoal. A list in old writing shows up under the whitewash:
   "The wall": KEPERS OF THE WELLE. Jno Reed. Wm Reed. Tobias Reed the elder. Tob...
-  * The last line stops, not worn away but cut off square, as if with a rule.
+  * The last name is cut off in the middle.
   if !hlm_rub_roll_done
     xp 15
     set hlm_rub_roll_done
 
 [script hlm_rub_cellar]
 script:
-  * Scratched into the cellar wall behind the flour bins, by a child, long ago, with a nail:
+  * Behind the flour bins, a child has scratched something into the cellar wall with a nail. It was you, long ago:
   "The wall": OSRIC IS A BIG LIAR HE SAID RATS CANT COUNT
-  * Under it, in a different and much neater hand: "They can't. But they can read. Go to bed, {wren}."
+  * Under it, in much neater writing: "They can't. But they can read. Go to bed, {wren}."
   if osric_taken
-    * It is still here. He is still written here. You stand and look at it for some time.
+    * Osric's writing is still here. You look at it for a long time.
   if !hlm_rub_cellar_done
     xp 20
     set hlm_rub_cellar_done

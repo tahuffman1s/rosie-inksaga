@@ -28,9 +28,9 @@ P = npc fal_dog
 N = npc fal_baker
 S = npc fal_sweep
 R = chest gemstone
-1 = sign "The Athenaeum of the Lamplit Order. Knock. Someone is usually awake."
+1 = sign "The Athenaeum of the Lamplit Order, school of magic. Please knock."
 2 = sign "Calder Keep. By the King's grace the gate stands open this Candle Week."
-3 = sign "The Thumb of Wax. Rooms, stew, and no talk of candles."
+3 = sign "The Thumb of Wax. Rooms and stew."
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ^.rrrrrrrrrrrrr...^^^^^^^^^^^^^^^^
@@ -87,7 +87,7 @@ X = npc fal_faded_citizen
 Y = npc fal_faded_guard
 P = npc fal_dog_s
 C = chest draught 2
-1 = sign "The At en  um of the L mpl t Or  r. Kn ck. S me ne is u  ally  w ke."
+1 = sign "The At en  um of the L mpl t Or  r, sch  l of m g c. Pl  se kn ck."
 2 = sign "Calder Keep. The gate is shut. The candle is out."
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -131,7 +131,7 @@ K = npc fal_aldric
 R = npc fal_rosalind
 P = npc fal_physician
 S = npc fal_steward
-Z = sign "The coronation candle of Aldric IX. Forty-one years ago it stood as tall as he did. What is left would not cover a thumbnail. The flame is perfectly steady."
+Z = sign "The coronation candle of Aldric IX. Forty-one years ago it was as tall as he was. Now it is shorter than a thumbnail. The flame is steady."
 grid:
 ####v#######v####
 #kh............k#
@@ -307,7 +307,7 @@ I = trigger fal_isolde_scene on =
 P = npc fal_pryce if pryce_exposed and !fal_pryce_done
 X = warp fal_oldwell A
 Z = mark on :
-1 = sign "The Old Bridge. Built before the Keep. It has outlasted eleven kings and intends to go on."
+1 = sign "The Old Bridge. It is older than the Keep."
 C = chest sovereign_remedy
 grid:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -342,7 +342,7 @@ O = npc fal_refugee_b
 M = npc fal_maud_green if q.mq07 < 100
 G = npc fal_captain
 E = mark on :
-1 = sign "The Oldest Well. Dug before the city had a name. Do not lean."
+1 = sign "The Oldest Well. Dug before the city had a name. Do not lean over."
 C = chest seed_will
 Q = npc fal_green_keeper
 grid:

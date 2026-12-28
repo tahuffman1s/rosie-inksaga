@@ -125,119 +125,119 @@ items = staff_6 robe_6 knife_6 light_6 storm_ward rime_ward clear_lens ring_will
 name = The Plume of Tides
 kind = key
 price = 0
-desc = A feather of the First Pen, grey-green, never quite dry. Held to the ear it sounds like a harbour at night.
+desc = A grey-green feather of the First Pen, always wet with ink. If you hold it to your ear, you can hear the sea.
 
 [item psb_smoked_eel]
 name = Sable Smoked Eel
 kind = use
 use = heal 120
 price = 45
-desc = Oily, black, excellent. Travels better than the people who sell it.
+desc = Oily, black and very good. It keeps for a long time.
 
 [item psb_pickled_whelk]
 name = Pickled Whelk
 kind = use
 use = cure poison
 price = 30
-desc = Cures poison on the principle that nothing worse can now happen to you.
+desc = Very sour. Cures poison.
 
 [item isl_singing_shell]
 name = Singing Shell
 kind = use
 use = mp 60
 price = 140
-desc = A Merrow keeps a note in it. Listening lends you the breath they sang it with.
+desc = A shell with a Merrow's note inside it. Listening to it gives back some of your magic.
 
 [item psb_salvage_deed]
 name = Deed of Salvage
 kind = key
 price = 0
-desc = "The hulk known as MARGINAL GAINS, as she lies, to the bearer, the Moot being glad to see the back of her."
+desc = "The wrecked ship MARGINAL GAINS, as she lies, now belongs to the bearer. Signed, the Moot."
 
 [item isl_hags_net]
 name = The Hag's Net
 kind = key
 price = 0
-desc = Knotted from drowned men's hair and good hemp. Horrible. Also the strongest cordage on the coast.
+desc = A horrible net, made of drowned men's hair and good hemp. It is also the strongest rope on the coast.
 
 [item isl_merrow_verse]
 name = A Verse of the Tide-Song
 kind = key
 price = 0
-desc = Not written anywhere. You simply know it now, and it will not leave your head.
+desc = It is not written down anywhere. You know it by heart now.
 
 [item isl_low_voice]
 name = The Low Voice
 kind = key
 price = 0
-desc = A whelk shell, heavy as a paving stone. Something at the bottom of it is holding one note.
+desc = A whelk shell, very heavy. Deep inside it, a voice is holding one low note.
 
 [item isl_daughters_bell]
 name = Bell of the Blot's Daughter
 kind = key
 price = 0
-desc = A small ship's bell, green, with a girl's initials scratched inside the lip: M.V.
+desc = A small green ship's bell. A girl's initials are scratched inside the rim: M.V.
 
 [item psb_marked_deck]
 name = Fenn's Other Deck
 kind = key
 price = 0
-desc = Fifty-two cards, of which a suspicious number are the Drowned King.
+desc = Fifty-two cards. Far too many of them are the Drowned King.
 
 [item psb_manifest]
 name = Lost Manifest
 kind = key
 price = 0
-desc = The cargo list of the brig Patience. Every third line has been neatly gone over in white.
+desc = The cargo list of the brig Patience. Every third line has gone white.
 
 [item psb_chapel_bell_rope]
 name = Verger's Bell-rope
 kind = key
 price = 0
-desc = Tarred, salt-stiff, and tied in a knot that only vergers know.
+desc = A stiff, tarred rope, tied in a knot that only the verger knew.
 
 [item psb_wax_cylinder]
 name = Blank Wax Cylinder
 kind = key
 price = 0
-desc = Doctor Pell's. For catching songs. It has never caught the right one.
+desc = It belongs to Doctor Pell, who uses it to record songs. There is nothing on it yet.
 
 [item psb_full_cylinder]
 name = Sung Wax Cylinder
 kind = key
 price = 0
-desc = There is a Merrow lullaby in the grooves. Held to the light, the grooves look almost like handwriting.
+desc = A Merrow lullaby is recorded on it. The Merrow asked that it never be written down.
 
 [item gul_keepers_key]
 name = Lantern Rock Key
 kind = key
 price = 0
-desc = The lighthouse key. The keeper's wife polished it every week he was gone.
+desc = The key to the lighthouse. The keeper's wife polished it every week he was gone.
 
 [item gul_tallow_ledger]
 name = The Tallow Ledger
 kind = key
 price = 0
-desc = Who in Gullsworth bought what from the smugglers. Nearly everybody. Mostly candles.
+desc = A list of everyone in Gullsworth who bought from the smugglers. That is nearly everybody, and mostly for candles.
 
 [item isl_chart_scrap]
 name = Half a Chart
 kind = key
 price = 0
-desc = The south half of an island and an X. The north half has been eaten by a goat or an editor.
+desc = The north half of a chart of the island of Corsair's Rest. The south half, with the wreck on it, has been torn off.
 
 [item isl_remedy_cask]
 name = Cask of Sovereign Remedy
 kind = key
 price = 0
-desc = Sealed in 1140 for a queen who died before it docked. Sloshes hopefully.
+desc = A cask of very good medicine, sealed in 1140 for a queen who died before it reached her.
 
 [item psb_barnaby_stew]
 name = Barnaby's Forty-Fathom Stew
 kind = use
 use = heal 400
 price = 120
-desc = Whatever came up in the net, plus pepper. Restores the body and frightens the soul.
+desc = A rich, peppery fish stew. It heals a great deal.
 
 [item isl_kraken_eye]
 name = Kraken's Eye
@@ -246,7 +246,7 @@ mag = 8
 lck = 6
 resist = rime
 price = 0
-desc = The size of a soup plate and still looking at you. Magic +8, luck +6; turns frost.
+desc = As big as a soup plate, and it still seems to look at you. Magic +8, luck +6; protects against frost.
 
 [item isl_tidecutter]
 name = Tidecutter
@@ -255,7 +255,7 @@ class = sword
 atk = 44
 spd = 3
 price = 0
-desc = Admiral Vance's second-best rapier. The best one she keeps. This one is merely the best you will ever hold.
+desc = Admiral Vance's second-best rapier. She kept the best one.
 
 [item isl_wreckers_lantern]
 name = Wrecker's Lantern
@@ -263,7 +263,7 @@ kind = charm
 lck = 10
 spd = 2
 price = 0
-desc = A false light, for luring ships. Carry it and luck comes to you instead. Luck +10, speed +2.
+desc = A false light, once used to lure ships on to the rocks. Luck +10, speed +2.
 
 [item isl_gunners_coat]
 name = Gunner's Coat
@@ -272,7 +272,7 @@ class = light
 def = 36
 spd = 2
 price = 0
-desc = Powder-burned and full of pockets. Three of the pockets have things in them you should not ask about.
+desc = A leather coat with powder burns and a lot of pockets.
 
 [item isl_coral_rod]
 name = Choir Rod
@@ -281,7 +281,7 @@ class = staff
 atk = 20
 mag = 40
 price = 0
-desc = Living coral from the Choir Shell. It hums when the tide turns, slightly flat.
+desc = A staff of living coral from the Choir Shell. It hums when the tide turns.
 
 # ---------------------------------------------------------------- encounters
 
