@@ -132,6 +132,8 @@ grid:
 #################
 
 [more lst_town]
+at 32,22 = npc lst_dog_home if pal_dog_saved
+at 33,22 = npc lst_merit if pal_dog_saved
 # ---------------------------------------------------------------- Lastlight: nobody's house
 at 45,17 = warp home_lst A on + if home_own_lst
 at 46,18 = npc home_ottmar if !home_own_lst

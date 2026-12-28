@@ -25,18 +25,18 @@ G = npc lst_capt
 3 = sign "East: the White Road, to the monastery. Carry a light. Keep to the lamp-posts."
 5 = sign "LASTLIGHT. For the number of people, ask the clerk. No hawkers. No prophets."
 6 = sign "The party's fire. Friends of the lamplighter only. Jory, this means you."
-M = npc lst_ithiel if pal_ally_sylvar
+M = npc lst_ithiel if pal_ally_sylvar and q.mq10 < 20
 N = npc lst_thurn if pal_ally_dvarrin
-O = npc lst_layla if pal_ally_qasreth
-P = npc lst_jory if pal_ally_flag
-Q = npc lst_bede
+O = npc lst_layla if pal_ally_qasreth and q.mq10 < 30
+P = npc lst_jory if pal_ally_flag and q.mq10 < 30
+Q = npc lst_bede if q.mq10 < 20
 R = rub lst_rub_halfhouse
-S = npc lst_dog
+S = npc lst_dog if !pal_dog_saved
 T = npc lst_odile
 U = npc lst_garrick
 V = npc lst_pell
 W = chest seed_luck
-X = npc lst_faded_man
+X = npc lst_faded_man if !lst_lamp_bright
 Z = chest gold 400
 2 = npc lst_pip
 4 = npc lst_hammer2 if pal_ally_dvarrin
@@ -85,17 +85,19 @@ level = 38
 dark = 0
 A = mark
 B = warp lst_town K on :
-1 = npc lst_cf_corwin if corwin_joined and q.mq09 >= 90
-2 = npc lst_cf_saffi if saffi_joined and q.mq09 >= 90
-3 = npc lst_cf_elowen if elowen_joined and q.mq09 >= 90
-4 = npc lst_cf_brakka if brakka_joined and q.mq09 >= 90
-5 = npc lst_cf_isolde if isolde_spared and q.mq09 >= 90
-6 = npc lst_cf_nib if nib_joined and q.mq09 >= 90
-7 = npc lst_cf_mari if mari_joined and q.mq09 >= 90
+1 = npc lst_cf_corwin if corwin_joined and lst_fire_lit or corwin_joined and q.mq09 >= 100
+2 = npc lst_cf_saffi if saffi_joined and lst_fire_lit or saffi_joined and q.mq09 >= 100
+3 = npc lst_cf_elowen if elowen_joined and lst_fire_lit or elowen_joined and q.mq09 >= 100
+4 = npc lst_cf_brakka if brakka_joined and lst_fire_lit or brakka_joined and q.mq09 >= 100
+5 = npc lst_cf_isolde if isolde_spared and lst_fire_lit or isolde_spared and q.mq09 >= 100
+6 = npc lst_cf_nib if nib_joined and lst_fire_lit or nib_joined and q.mq09 >= 100
+7 = npc lst_cf_mari if mari_joined and lst_fire_lit or mari_joined and q.mq09 >= 100
 8 = npc lst_tibb
+M = prop tile.w.peak 6 on t if pal_way_open
+enter = lst_camp_enter
 9 = chest camp_kit 2
 grid:
-ttttttttttttttttt
+ttttttttMtttttttt
 t...t.......t...t
 t..rrr.....rrr..t
 t..#v#..5..#v#..t
@@ -208,7 +210,7 @@ level = 38
 dark = 0
 A = warp lst_town E on +
 1 = npc lst_rosalind
-2 = npc lst_vesper
+2 = npc lst_vesper if q.mq10 < 30
 3 = npc lst_faelar if pal_ally_sylvar
 4 = npc lst_dorrin if pal_ally_dvarrin
 5 = npc lst_idris if pal_ally_qasreth
@@ -341,3 +343,33 @@ grid:
                  
                  
                  
+
+[more lst_hall]
+at 9,13 = prop tile.obj.grave 1 if q.mq09 >= 10
+
+[map lst_picket]
+name = The East Picket
+theme = pale
+kind = field
+encounters = -
+level = 42
+dark = 0
+A = mark
+B = warp lst_town 22,26 on :
+C = npc lst_capt
+grid:
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%
+%.,...........,.%
+%...............%
+%...............%
+%-------.-------%
+%...............%
+%......l.C......%
+%.x.....A.....u.%
+%.......:.......%
+fffffff.:.fffffff
+%.......:.......%
+fffffff.B.fffffff

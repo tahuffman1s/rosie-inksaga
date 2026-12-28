@@ -5,7 +5,11 @@ script:
   if !pal_road_walked
     set pal_road_walked
     * The Road ends at a grey wall and an open gate. Over the gate is carved: WE READ YOU TO THE END.
-    * Inside there is a cloister, a garden and a bell-tower. The bell is silent. In the graveyard, more than half the stones have nothing on them.
+    scene look 8,5
+    * Inside there is a cloister, a garden and a bell-tower. The bell is silent.
+    scene look 25,20
+    * In the graveyard, more than half the stones have nothing on them.
+    scene look 8,20
     if party mari
       mari: This house is built on top of my city. The lower stones are Asteranean. I wonder if the monks ever heard us down there.
     if party elowen
@@ -157,6 +161,7 @@ script:
   * The Hall of Recital has stools for a hundred people, and nearly all are empty. An old blind man sits under the altar. He turns his head to listen.
   asm_ferrun: You walk like a lamplighter. Heel first, looking up. And there are others with you. You must tell me who they are.
   asm_ferrun: Come here. Closer. Give me your hand.
+  scene hero 8,4
   * His hands are dry and very light. He holds yours for a while without speaking. Then he lets out a breath.
   asm_ferrun: Yes. Still warm. I held your hand once before, in the south, when you came for the Plume. I told you then that I felt a blank sheet, and that it was warm, as if someone had only just lifted the pen.
   asm_ferrun: There is something I did not tell you. Nineteen years ago I had a letter from Osric, about something he had found in a cupboard. It was about you. I have kept a page for you in this house ever since. I may only give it to you by hand.
@@ -183,6 +188,8 @@ script:
 script:
   * Ferrun is still sitting under the altar. There is a second stool beside him now, and the brazier is lit.
   asm_ferrun: Sit down. You have the page inside your coat. I can feel it is warm. Do not talk yet. Rest a moment.
+  scene hero 9,3
+  scene face hero 8,3
   * You sit. The page is warm against your ribs. Somewhere above you a bell-rope creaks.
   asm_ferrun: You will want to know what you are. Tomorrow, on the mountain, Vael will tell you, and he will sound very sure. So let me tell you first. Then you can make up your own mind.
   asm_ferrun: You are not his daughter. He tried to write her back, and it did not work. And you are not a copy of her. You were always somebody else.
@@ -420,18 +427,60 @@ script:
 script:
   * You hear a voice from the floor below. It is soft and slow, like a man reading to a sick person.
   "A voice below": ...Hallet, Jonas. Hallet, Margery. Hallet, the baby, not yet named. There. All gone. You see? It does not hurt anyone.
-  * Three hooded monks come out from between the shelves and turn toward your light. Under their hoods the faces are blank. Everything they were has been wiped away.
+  scene come asm_hollow_a ~-2,-1 asm_hollow_b ~2,-1 asm_hollow_c ~0,-2
+  * Three hooded monks have seen your light. Under their hoods the faces are blank. Everything they were has been wiped away.
   if party corwin
     corwin: Two of those must be the ones who didn't come up. Steady. We can't bring them back. We can only end it.
   battle hollow_monk hollow_monk hollow_monk noflee
-  * They fall where they stood. Only their empty robes are left. There will be three more blank stones in the graveyard.
+  scene fall asm_hollow_a
+  scene fall asm_hollow_b
+  scene fall asm_hollow_c
+  * There is nobody in the robes any more. There will be three more blank stones in the graveyard.
+  scene hide asm_hollow_a
+  scene hide asm_hollow_b
+  scene hide asm_hollow_c
+
+[npc asm_hollow_a]
+name = A Hollow Monk
+sprite = char.monk
+face = face.folk.monk.2
+
+[npc asm_hollow_b]
+name = A Hollow Monk
+sprite = char.monk
+face = face.folk.monk.2
+
+[npc asm_hollow_c]
+name = A Hollow Monk
+sprite = char.monk
+face = face.folk.monk.2
+
+[npc asm_hiero_a]
+name = A Hierophant
+sprite = char.redactor
+face = face.folk.redactor.2
+
+[npc asm_hiero_b]
+name = A Hierophant
+sprite = char.redactor
+face = face.folk.redactor.2
+
+[npc asm_sallow_desk]
+name = Brother Sallow
+sprite = char.sallow
+face = face.sallow
+script:
+  "Brother Sallow": One moment, my dear.
 
 [script asm_sallow]
 script:
-  * The last stair ends in a long room full of shelves. A thin man in bleached robes and gloves sits at a desk in the middle. White smoke rises from a censer beside him. There is a book of names open in front of him.
+  warp asm_desk A
+  * The last stair ends in a long room full of shelves. A thin man in bleached robes and gloves stands at a desk in the middle. White smoke rises from a censer beside him. There is a book of names open in front of him.
+  scene hero 8,7
   * He wipes a small sponge down the page, one line at a time, very carefully. Each name he touches disappears.
   "Brother Sallow": One moment. I do not like to stop in the middle of a family.
-  * He finishes the line and puts the sponge in its dish. Then he turns round and gives you a kind smile.
+  * He finishes the line and puts the sponge in its dish. Then he looks up and gives you a kind smile.
+  scene friends 7,8 9,8 8,9
   "Brother Sallow": The lamplighter. You look tired, my dear. You looked tired in Zahirat, too. It is because you remember everything. It is an illness, and yours is the worst case I have ever seen.
   if party saffi
     saffi: You burned my Library.
@@ -455,22 +504,30 @@ script:
     "Brother Sallow": ... Oh. The scribes. They have been very thorough.
     battle sallow_2 noflee
   else
-    * He lifts two fingers. Two Hierophants in blank masks step out from behind the shelves, with white light in their hands.
+    scene come asm_hiero_a 5,7 asm_hiero_b 11,7
+    * He lifts two fingers. Two Hierophants in blank masks have come out from behind the shelves, with white light in their hands.
     battle sallow_2 redactor_hierophant redactor_hierophant noflee
-  * The censer rolls under the desk and goes out. Brother Sallow sits down on the floor against the shelves. He does not get up again.
+  scene hide asm_hiero_a
+  scene hide asm_hiero_b
+  set asm_censer_out
+  scene kneel asm_sallow_desk
+  * The censer has gone out. Brother Sallow is on his knees behind the desk. He does not get up again.
   "Brother Sallow": Oh. It hurts. I had forgotten how much it... no. I did not forget it. I had it taken out of me, years ago.
   "Brother Sallow": I was a doctor. There was a ward full of children with a grey fever. Forty of them. I could not save any. One night I thought I could only go on if I forgot them. And a voice under the floor said it could do that for me.
   "Brother Sallow": It has all come back, just now. All forty of them. I know their names again.
   * He reaches for the sponge. His hand stops over it, and stays there.
   "Brother Sallow": No. I think... I think I will keep them, for the minute I have left. Somebody should remember them. Lamplighter, you cannot forget. So you will have to remember me as well. I am sorry.
-  * He says the forty names. He gets to the end of them, and then he dies. On the desk, the names have stopped fading.
+  * He says the forty names. He gets to the end of them.
+  scene fall asm_sallow_desk
+  * He is dead. On the desk, the names have stopped fading.
   if party saffi
     saffi: I wanted to hate him the whole time. Now I can't even do that properly.
   if party nib
     nib: Nib is not going to take his gloves.
   xp 9000
   give sovereign_remedy
-  * Behind the desk the stair goes down once more, to a room with a single lectern.
+  * Behind the desk the stair goes down once more.
+  scene friends in
   quest mq09 50
 
 # ------------------------------------------------------------- the true list
@@ -491,7 +548,10 @@ script:
       mari: Leave it empty. The page is where it belongs now.
     end
   * This is the true list. It fills a whole room, with shelf after shelf of grey books. They hold the names of everyone the world has been made to forget.
-  * You walk along the shelves with your lamp and read the names.
+  scene friends 2,7 14,7 6,9
+  scene hero 4,7
+  scene face hero 4,5
+  * You read the names on the nearest shelf.
   * TOBIAS REED, WELL-KEEPER. Under him, on its own line: THE MOOT OAK OF HOLLOWMERE, AGED FOUR HUNDRED YEARS, A TREE.
   * OSRIC VANE, LAMPLIGHTER, FORMERLY MAGISTER. TAKEN IN THE MILL LANE IN THE MIDDLE OF A SENTENCE. THE SENTENCE WAS: "RUN, {wren}, AND DON'T".
   * The monks did not know what he was going to say next. Nor do you. You have wondered about it for a year.
@@ -506,6 +566,8 @@ script:
   if party corwin
     corwin: Greywatch. Second company. All of them. And at the bottom: "One further name was presented by its owner, to be entered as erased by her own choice. The Order declined. The Order does not list the living."
     corwin: That's Isolde. She came here. She asked them to write her down as gone, and they said no. Good for them.
+  scene hero 8,6
+  scene face hero 8,5
   * The shelves end at a lectern. On the wall above it is the very first entry. It is cut into the stone, because there was no book yet to write it in.
   "The wall": LIESEL VAEL OF HIGHCALDER, AGED NINE. NOT DEAD. ERASED. THE FIRST. HER MOTHER LAID ONE PLACE TOO MANY AT TABLE THAT NIGHT, AND CRIED, AND DID NOT KNOW WHY.
   "The wall": HER LAST WISH, AS TOLD TO THIS HOUSE BY HER FATHER: FOR HER NAME-DAY, A BROTHER OR A SISTER. "I DON'T MIND WHICH. ONLY SOMEONE TO BE OLDER THAN."
@@ -537,6 +599,8 @@ script:
       * You fold the page and put it inside your coat.
   give asm_page
   set knows_origin
+  scene friends 7,8 9,8 8,8
+  scene face hero 8,8
   if party corwin
     corwin: ...
     corwin: I'll say something at the fire. Not here. I need to think about it first.
@@ -549,7 +613,10 @@ script:
   if party isolde
     isolde: He told me nothing can live unwritten. He was certain. That's why I erased my own name.
     isolde: He was wrong. I want to be there when he finds out.
-  * You hear a stick tapping on the stair behind you. It stops.
-  asm_ferrun: You have read it. Come up when you are ready, and not before. There is a stair in the corner that leads to the Hall. I will have the brazier lit for you.
+  * You hear a stick tapping on the stair.
+  scene come asm_ferrun 11,11
+  asm_ferrun: You have read it. Come up when you are ready, and not before. This stair leads to the Hall. I will have the brazier lit for you.
+  scene leave asm_ferrun
+  scene friends in
   xp 8000
   quest mq09 60

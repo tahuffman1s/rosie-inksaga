@@ -197,3 +197,35 @@ grid:
 #...A...6...B...#
 #...............#
 #################
+
+[more asm_list]
+at 8,5 = prop icon.page 0.6 on a if !knows_origin
+
+[map asm_desk]
+name = The Bottom of the Undercroft
+theme = abbey
+kind = interior
+encounters = -
+dark = 1
+level = 44
+A = mark
+B = warp asm_under_3 > on <
+X = warp asm_list A on >
+S = npc asm_sallow_desk if q.mq09 < 50
+C = prop tile.home.candle 0.9 if !asm_censer_out
+grid:
+#################
+#kkkkkk.X.kkkkkk#
+#...............#
+#kkkkk.....kkkkk#
+#......CS.......#
+#......mmm......#
+#kkkk.......kkkk#
+#...............#
+#kkkkk.....kkkkk#
+#...............#
+#kkkkk.....kkkkk#
+#...............#
+#.......A.......#
+#..l....B....l..#
+#################
