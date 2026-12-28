@@ -657,7 +657,9 @@ pub fn parse_ent(sym: char, value: &str) -> Result<EntDef, String> {
         Some("thin") => EntKind::Thin { map: a(1)?, to: a(2)? },
         Some("rub") => EntKind::Rub { script: a(1)? },
         Some("mark") => EntKind::Mark,
-        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark)")),
+        // (Else the game finds a place for it: `Game::board_spot`.)
+        Some("board") => EntKind::Thing("board".into()),
+        other => return Err(format!("unknown kind of thing {other:?} (npc warp chest sign trigger thin rub mark board)")),
     };
     Ok(EntDef { sym, kind, cond, under })
 }
@@ -832,7 +834,8 @@ impl Db {
     fn add(&mut self, b: &Block, errs: &mut Vec<String>) {
         let at = b.at();
         let key = format!("{} {}", b.kind, b.id);
-        if let Some(prev) = self.origin.insert(key, at.clone()) {
+        // (More for a map may come from several files.)
+        if let Some(prev) = self.origin.insert(key, at.clone()).filter(|_| b.kind != "more") {
             errs.push(format!("{at}: defined before at {prev}"));
             return;
         }

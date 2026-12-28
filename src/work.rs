@@ -47,6 +47,12 @@ pub struct Work {
     pub hello: String,
     pub say: Vec<(String, String)>,
     pub rep: Option<(String, i32)>,
+    /// Where the lost thing is; and a script that is played when the work is handed in (such a
+    /// note hangs before all others while its `when` holds).
+    pub spot: Option<(i32, i32)>,
+    pub play: String,
+    /// It hangs before all others on every so many days.
+    pub often: i32,
 }
 
 impl Work {
@@ -57,7 +63,7 @@ impl Work {
             let w = list(k);
             Some((w.first()?.clone(), w.get(1).and_then(|n| n.parse::<i32>().ok()).unwrap_or(1)))
         };
-        const KEYS: [&str; 22] = ["kind", "who", "where", "what", "need", "to", "thing", "named", "with", "when", "tale", "look", "sign", "title", "note", "ask", "done", "read", "found", "hello", "say", "rep"];
+        const KEYS: [&str; 25] = ["kind", "who", "where", "what", "need", "to", "thing", "named", "with", "when", "tale", "look", "sign", "title", "note", "ask", "done", "read", "found", "hello", "say", "rep", "spot", "play", "often"];
         for (k, _) in &b.props {
             if !KEYS.contains(k) {
                 errs.push(format!("{at}: {k}: a work has no such thing"));
@@ -90,6 +96,9 @@ impl Work {
             hello: b.str("hello", ""),
             say,
             rep: pair("rep"),
+            spot: b.get("spot").and_then(|s| s.split_once(',')).and_then(|(x, y)| Some((x.trim().parse().ok()?, y.trim().parse().ok()?))),
+            play: b.str("play", ""),
+            often: b.int("often", 0),
         }
     }
 
@@ -124,6 +133,9 @@ pub fn faults(db: &Db) -> Vec<(String, String)> {
         }
         for m in w.at.iter().filter(|a| !db.maps.keys().any(|m| m == *a || m.split('_').next() == Some(a))) {
             bad(format!("where: no map or region {m:?}"));
+        }
+        if !w.play.is_empty() && !db.scripts.contains_key(&w.play) {
+            bad(format!("play: no script {:?}", w.play));
         }
         let hunts = matches!(w.kind.as_str(), "hunt" | "bounty");
         for x in w.what.iter().chain(&w.with) {

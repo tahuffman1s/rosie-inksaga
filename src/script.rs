@@ -413,7 +413,11 @@ fn parse_stmt(head: &str, rest: &str, whole: &str) -> Result<Stmt, String> {
         "craft" => Stmt::Craft(id(0, "what")?),
         "trace" => Stmt::Trace(id(0, "a spell")?),
         "pick" => Stmt::Pick(int(0, Some(1))?),
-        "board" => Stmt::Board(id(0, "what")?),
+        "board" => {
+            max(3)?;
+            id(0, "what")?;
+            Stmt::Board(w.join(" "))
+        }
         "home" => Stmt::Home(id(0, "what")?),
         "heart" => {
             max(3)?;

@@ -1,0 +1,25 @@
+# The first note one ever takes down (data/script/intro2.ink), and one about a house.
+
+[work intro2_hat]
+who = hlm_reeve
+kind = lost
+where = hlm
+when = intro2_hat == 1
+spot = 26,6
+play = intro2_hat_back
+look = seal
+thing = the Reeve's hat
+title = The Reeve's hat
+sign = A. Thackeray, Reeve
+note = LOST, between the Moot House and the green: one HAT, brown, respectable. Whoever finds it will be paid. Whoever laughs will not.
+found = The Reeve's hat. It is warm.
+done = My hat! Where was it? No. Don't tell me in front of Goody Ames.
+
+[work intro2_cottage]
+who = home_len
+kind = word
+where = brf
+when = !home_own_brf and corwin_joined
+often = 3
+sign = L. Harbin, over the bridge
+note = FOR SALE. One cottage, one room, one hearth, one bucket. 350 gold. You can hear the river. The kitchen table stays, because it has to.

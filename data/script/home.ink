@@ -8,6 +8,9 @@ name = Len Harbin
 sprite = char.elder_m
 face = face.folk.elder_m.2
 script:
+  if !taught_house and !home_len_met
+    run intro2_len
+    end
   if !home_len_met
     set home_len_met
     * An old man is standing by the door of a small cottage. He has a key in his hand, and he is looking up at the roof.
@@ -32,11 +35,10 @@ script:
       home_len: I left the kitchen table. It won't go through the door. I don't know how it ever got in. And that's Berta's geranium. It likes cold tea.
       give home_table_plain
       give home_geranium
+      run intro2_len_goes
       home buy_brf
-      * He takes a small bag and walks as far as the bean-field. Then he comes back for his hat.
     "Can I see inside?"
-      * One room, with a hearth and two windows. Somebody has swept it. By the left wall there is a bucket with an inch of water in it.
-      home_len: That's all there is. You can hear the river at night.
+      run intro2_len_in
     "Is there anything else wrong with it?"
       home_len: The smith starts at five in the morning, and you hear it over the water. Berta threw a boot at her once. It didn't get across.
     "Not today."
@@ -73,6 +75,7 @@ face = face.folk.noble_m.3
 script:
   if !home_wax_met
     set home_wax_met
+    set taught_house
     * A thin man is coming down the stairs with a box of ledgers. He puts it down, and it is clear that he will not pick it up again soon.
     home_wax: Wax. I'm the other half of the sign. She makes them, and I count them. I live upstairs. Well, I did, until Friday.
     choice

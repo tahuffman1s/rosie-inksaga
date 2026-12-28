@@ -363,7 +363,7 @@ impl Game {
             .filter_map(|e| match &e.kind {
                 EntKind::Thing(t) if t == "fire" => Some(((e.x, e.y), 3.0)),
                 EntKind::Thing(t) if t == "lantern" => Some(((e.x, e.y), 3.6)),
-                EntKind::Npc(n) if n == "hlm_osric_night" && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
+                EntKind::Npc(n) if (n == "hlm_osric_night" || n == "intro2_lamp") && self.ent_live(e) => Some(((e.x, e.y), 3.6)),
                 _ => None,
             })
             .collect();
@@ -373,7 +373,7 @@ impl Game {
 
     /// What the light of the place depends on besides the hour.
     pub(crate) fn odd_key(&self) -> usize {
-        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize
+        self.map.ents.iter().filter(|e| matches!(&e.kind, EntKind::Thing(t) if t == "fire" || t == "lantern")).count() * 2 + self.lamps_out() as usize + self.save.var("intro2_lamp") as usize * 512
     }
 }
 

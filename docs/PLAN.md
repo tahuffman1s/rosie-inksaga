@@ -51,7 +51,7 @@ src/game/lock.rs   locks and strongboxes          src/game/pocket.rs  picking po
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
 src/game/night.rs  who sleeps where after ten, how they get there, what they say when woken
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
-src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
+src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink; boards, houses, courtship: intro2.ink)
 src/game/scene.rs  what a tale shows: something erased while one looks on, a fire
 src/game/crime.rs  who sees what, stealing, attacking people, guards, bounties, prison
 src/game/home.rs   houses of one's own: furniture, who is at home, post; src/game/home_store.rs the chests

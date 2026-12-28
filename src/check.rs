@@ -741,7 +741,7 @@ pub fn check(db: &Db, sprites: &Sprites) -> Report {
         }
     }
     for id in db.scripts.keys() {
-        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("night_") {
+        if !cx.used_scripts.contains(id) && !id.starts_with("law_") && !id.starts_with("home_") && !id.starts_with("hrt_") && !id.starts_with("night_") && !id.starts_with("intro2_board_") && !db.works.values().any(|w| w.play == *id) {
             cx.warn(&at_of("script", id), "nothing runs it".into());
         }
     }

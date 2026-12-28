@@ -1,0 +1,40 @@
+# Who and what the scenes of data/script/intro2.ink need on the maps of others.
+
+[more hlm_village]
+# The hen that has the Reeve's hat; and the way from the mill up to the well, where the Reeve
+# is putting up the first note.
+at 26,6 = npc intro2_hen if !intro2_hat_got and !hlm_night
+at 19,8 = npc hlm_reeve if q.mq00 >= 60 and !hlm_night and !osric_taken
+at 20,7 = board
+at 21,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
+at 22,12 = trigger intro2_board_near on : if q.mq00 == 60 and !taught_board
+at 23,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
+at 24,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
+at 25,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
+at 26,12 = trigger intro2_board_near if q.mq00 == 60 and !taught_board
+
+[more brf_town]
+# Long Dickon's own cow, beside him.
+at 14,18 = npc intro2_cow
+# The first steps over the bridge: one hears them, down at the cottage. And there they are.
+at 26,12 = trigger intro2_len_far once on : if !taught_house and !home_len_met and day
+at 26,25 = trigger intro2_len_near on " if !taught_house and !home_len_met and day
+at 27,25 = trigger intro2_len_near if !taught_house and !home_len_met and day
+# (No trees before the door, so that one sees them.)
+tiles 27,28 = .,.
+at 31,27 = npc intro2_nan if !intro2_nan_off and !home_own_brf
+at 32,25 = npc intro2_cart_horse if !intro2_nan_off and !home_own_brf
+# In the evening, under the window of the inn.
+at 6,7 = trigger intro2_window on : if intro2_tilly == 2 and night
+at 7,6 = trigger intro2_window on : if intro2_tilly == 2 and night
+at 5,6 = trigger intro2_window if intro2_tilly == 2 and night
+
+[more brf_inn]
+# The window for the lamp.
+tiles 12,2 = v
+at 12,3 = npc intro2_lamp if intro2_lamp
+
+[more hcl_city]
+# Before the chandler's: an old couple with an old lampshade.
+at 7,21 = npc intro2_ida
+at 8,21 = npc intro2_walter

@@ -16,6 +16,7 @@
 //! dots FILE.pgm           write it as the panel shows it, in dots
 //! shop ID | deed | emote WHAT | law WHAT | sneak | wanted HOLD GOLD | steal ITEM N     the law: the panel for who is nearest
 //! heart ID KNOW LOVE       how well one knows somebody; heart ID WHAT: talk, feast, gift, dance ...
+//! ents | act X Y [KIND]   what is on the map; walk up to it (npc) or onto it (trigger)
 //! say                     print what is on the screen
 //! ```
 use inksaga::game::{Game, Input};
@@ -97,6 +98,8 @@ fn main() {
             Some("coffer") => g.debug_coffer(),
             Some("pocket") => g.debug_pocket(w[1]),
             Some("maker") => g.debug_maker(),
+            Some("ents") => g.debug_ents().iter().for_each(|e| println!("{e:?}")),
+            Some("act") => g.debug_act(n(1), n(2), w.get(3).copied().unwrap_or("npc")),
             Some("until") => {
                 // Read on until something is said that has this in it (or the mode is that).
                 let (t, want) = (w[1..].join(" "), 400);

@@ -10,12 +10,13 @@ tiles 27,24 = rrrr
 tiles 27,25 = rrrr
 tiles 27,26 = #v+#
 at 29,26 = warp home_brf A on + if home_own_brf
-at 28,27 = npc home_len if !home_own_brf
+at 30,27 = npc home_len if !home_own_brf
 tiles 2,10 = m
 at 3,9 = npc home_tib
 
 [map home_brf]
 name = The Cottage
+enter = intro2_home_brf
 theme = house
 kind = interior
 level = 4
@@ -45,6 +46,7 @@ at 12,8 = npc home_wax if !home_own_hcl
 
 [map home_hcl]
 name = Over the Candle Shop
+enter = intro2_home_hcl
 theme = house
 kind = interior
 level = 6
