@@ -41,6 +41,8 @@ script:
     * You reach Brindleford. There is a market square, a cattle fair, and a stone bridge over the river Brindle.
     * The bridge is blocked. A sergeant stands guard in the middle of it.
     quest mq01 20
+  elif corwin_joined and !intro_law_seen and !aldric_dead
+    run intro_law
 
 [npc brf_sergeant]
 name = Sergeant Mabel Oxley
@@ -104,6 +106,13 @@ sprite = char.innkeeper
 face = face.folk.innkeeper.3
 script:
   brf_hobb: Welcome to the Speckled Hen. Mind the step.
+  if !intro_step
+    * You did not mind the step. Nobody looks up.
+    if night
+      brf_hobb: You've been out there in the dark? The last one who tried that came in at three in the morning without his boots. There's a bed for ten gold.
+    else
+      brf_hobb: You look as if you'd slept in a ditch. There's a bed for ten gold. You lie down like that, and you get up new. I've seen it work on Jem.
+    set intro_step
   choice
     "A bed for the night."
       if brf_slate_paid
@@ -112,8 +121,11 @@ script:
       else
         inn 10
     "Does anyone play cards?"
-      brf_hobb: Wat's in the corner with a pack of cards. He'll play Blot with anyone.
-      cards drover
+      if intro_blot_seen
+        brf_hobb: Wat's in the corner with a pack of cards. He'll play Blot with anyone.
+        cards drover
+      else
+        run intro_blot
     "What's the news?"
       if aldric_dead
         brf_hobb: The King is dead. We heard the bells of Highcalder from here. I closed the bar for an hour. I haven't done that since my father died.
@@ -143,7 +155,9 @@ name = Bess Tanner
 sprite = char.villager_f
 face = face.folk.villager_f.3
 script:
-  if corwin_joined
+  if !taught_cooking
+    run intro_cook
+  elif corwin_joined
     brf_cook: So he's gone. I used to send him supper even when he didn't order any. Make sure he eats, will you? He forgets.
   else
     brf_cook: We have mutton pie or pease pudding. The pie is from yesterday. I'd take the pudding.
@@ -230,7 +244,9 @@ script:
   rep crown 2
   if q.mq01 < 40
     quest mq01 40
-  * (Corwin joins the party. He is slow but tough, and protects the others. At an inn or a camp-fire you can choose who comes with you and who waits.)
+  brf_corwin: Two things. I don't start conversations. If I look as if I'm chewing on something, ask me.
+  brf_corwin: And if you ever have more friends than you can feed, leave me at an inn for a while. I'm good at inns.
+  * He goes out of the door ahead of you, slowly, with his shield arm first.
 
 [npc brf_drinker]
 name = Jem Ruddock
@@ -299,6 +315,8 @@ name = Aldith Brand
 sprite = char.smith
 face = face.folk.smith.5
 script:
+  if !taught_smithing
+    run intro_smith
   brf_smith: Swords, knives, mail. I make it all myself. Not that rusty thing Ser Corwin wears, though.
   if party corwin
     corwin: It still works.
@@ -310,6 +328,8 @@ name = Col
 sprite = char.child_m
 face = face.folk.child_m.0
 script:
+  if intro_told_col
+    brf_prentice: You TOLD her!
   brf_prentice: I work the bellows. Mistress Brand says I can use the hammer in seven years.
 
 [npc brf_cheesewife]
@@ -400,6 +420,9 @@ name = Old Wybert
 sprite = char.elder_m
 face = face.folk.elder_m.1
 script:
+  if !taught_fishing
+    run intro_fish
+    end
   brf_angler: I've fished from this bank for forty years. I never catch much. I just like it here.
   brf_angler: Something came down the river last week, from the north. It was big and white, like a bed sheet. It went under the bridge and never came out the other side. I haven't told the sergeant. She has enough to worry about.
 
@@ -446,6 +469,11 @@ name = Wenna
 sprite = char.child_f
 face = face.folk.child_f.3
 script:
+  if !taught_board
+    run intro_board
+    end
+  if pryce_exposed
+    brf_piper: Mabel came home! She was in the toll house all the time. She had her own chair.
   brf_piper: I'm selling ribbons! Red is for luck and blue is for true love. Mam says not to sell the white ones. People are scared of white this year.
 
 # ------------------------------------------------------------------ the fair
@@ -531,6 +559,8 @@ name = Sly Jocelyn
 sprite = char.thief
 face = face.folk.thief.3
 script:
+  if intro_law_seen
+    brf_coper: These are all paid for. I have papers. Would you like to see my papers?
   brf_coper: The finest horses in Caldermark! They're only cheap because the bridge is shut. There's nothing wrong with them.
   brf_coper: That grey one? Perfectly healthy. It always coughs like that.
 
@@ -637,6 +667,8 @@ script:
     xp 100
   elif q.brf_rings == 20
     brf_silas: A garnet ring? Crows took it from my window on Tuesday. Someone pawned it, so I have to get it back. It belongs to the widow next door. If you've found it, talk to her first.
+  elif corwin_joined and !taught_locks
+    run intro_silas_box
   elif !corwin_joined
     brf_silas: This is Quill and Pledge. I lend money on goods, and I buy debts. Ser Corwin's? I sold that to the toll office men two weeks ago. I didn't like them, but they paid.
     shop brf_pawn

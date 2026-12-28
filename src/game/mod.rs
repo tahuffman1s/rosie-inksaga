@@ -11,10 +11,13 @@ mod trace;
 pub mod turn;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_intro;
 mod crime;
 mod craft;
 mod fight;
 pub mod folk;
+mod intro;
 mod jobs;
 mod lock;
 mod pocket;
@@ -88,6 +91,8 @@ pub(crate) enum Mode {
     Pocket(Box<pocket::Pocket>),
     Craft(Box<craft::Craft>),
     Board(Box<jobs::Board>),
+    /// A symbol is traced with somebody looking on.
+    Trace(Box<intro::Practice>),
     /// What happened before, when a save is opened.
     Recap,
     Card { a: String, b: String },
@@ -182,6 +187,8 @@ pub struct Game {
     signs: std::collections::HashMap<String, Rc<Sprite>>,
     /// The talk of the street.
     pub(crate) life: life::Life,
+    /// What was said last: by whom, their face, and the words.
+    said: (String, Option<String>, String),
     /// The buttons at the corner of the view, as they were painted.
     corner: (bool, bool, Option<&'static str>),
 }
@@ -485,6 +492,7 @@ impl Game {
             life: Default::default(),
             tall: false,
             signs: std::collections::HashMap::new(),
+            said: Default::default(),
             corner: (false, false, None),
         };
         g.guide = Rc::new(crate::guide::Guide::new(&g.db));
@@ -514,7 +522,7 @@ impl Game {
     }
     /// Is a walk in progress, or a battle playing itself: does the game want time?
     pub fn wants_tick(&self) -> bool {
-        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save) || f.drawing()) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || matches!(&self.mode, Mode::Deed(m) if m.waits()) || matches!(&self.mode, Mode::Lock(m) if m.waits()) || matches!(&self.mode, Mode::Pocket(m) if m.waits()) || matches!(&self.mode, Mode::Craft(m) if m.waits()) || matches!(&self.mode, Mode::Board(m) if m.waits()) || self.toast.is_some()
+        (self.in_field() && (!self.path.is_empty() || self.onward.is_some())) || matches!(&self.mode, Mode::Fight(f) if f.playing(&self.save) || f.drawing()) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some()) || matches!(&self.mode, Mode::Fish(f) if f.waits()) || matches!(&self.mode, Mode::Deed(m) if m.waits()) || matches!(&self.mode, Mode::Lock(m) if m.waits()) || matches!(&self.mode, Mode::Pocket(m) if m.waits()) || matches!(&self.mode, Mode::Craft(m) if m.waits()) || matches!(&self.mode, Mode::Board(m) if m.waits()) || matches!(self.mode, Mode::Trace(_)) || self.toast.is_some()
     }
     /// How long a step, or a beat of a battle, takes (ms).
     pub fn beat_ms(&self) -> u64 {
@@ -534,7 +542,7 @@ impl Game {
     }
     /// Does a moving finger leave ink (battles, rubbings)?
     pub fn wants_ink(&self) -> bool {
-        self.in_fight() || self.in_field() || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some())
+        self.in_fight() || self.in_field() || matches!(self.mode, Mode::Trace(_)) || matches!(&self.mode, Mode::Menu(m) if m.sheet().is_some())
     }
     /// Is the party at a thin place, waiting for the reader to be turned?
     pub fn at_thin_place(&self) -> bool {
@@ -570,6 +578,7 @@ impl Game {
             Mode::Pocket(_) => "pocket",
             Mode::Craft(_) => "craft",
             Mode::Board(_) => "board",
+            Mode::Trace(_) => "trace",
             Mode::Recap => "recap",
             Mode::Card { .. } => "card",
             Mode::Thin { .. } => "thin",
@@ -639,6 +648,7 @@ impl Game {
     pub fn load_save(&mut self) -> bool {
         let Some(s) = self.read_slot(self.slot) else { return false };
         self.save = s;
+        self.catch_up(true);
         self.dress();
         self.vm = None;
         self.pending.clear();
@@ -729,6 +739,7 @@ impl Game {
         let (x, y) = at.or_else(|| self.map.spot(to)).unwrap_or((self.map.w / 2, self.map.h / 2));
         self.save.x = x;
         self.save.y = y;
+        self.catch_up(false);
         self.page = (x.div_euclid(PAGE_W), y.div_euclid(PAGE_H));
         self.path.clear();
         self.goal = None;
@@ -864,6 +875,7 @@ impl Game {
         let Some((spell, area)) = (match &self.mode {
             Mode::Fight(f) => f.sheet(),
             Mode::Menu(m) => m.sheet_of(),
+            Mode::Trace(p) => Some(p.sheet()),
             _ => None,
         }) else { return };
         let Some(s) = self.db.symbols.get(&spell) else { return };
@@ -998,6 +1010,7 @@ impl Game {
         let style = if name.is_empty() { gfx::STORY_I } else { gfx::STORY };
         let pages = paginate(&mut self.text, &text, &style, width, 7);
         self.talks = self.now_ms + talk_ms(&pages[0]);
+        self.said = (name.clone(), face.clone(), pages.last().cloned().unwrap_or_default());
         self.mode = Mode::Say { name, face, pages, page: 0 };
         self.touch(Dirty::Some);
     }
@@ -1069,7 +1082,7 @@ impl Game {
                 }
             };
             // What was gathered on the way is told before the next thing is shown.
-            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. }));
+            let shows = matches!(stmt, None | Some(Stmt::Say { .. } | Stmt::Choice(_) | Stmt::Battle { .. } | Stmt::Shop(_) | Stmt::Cards(_) | Stmt::Inn(_) | Stmt::Title(..) | Stmt::Ending(_) | Stmt::Name(_) | Stmt::Party | Stmt::Warp { .. } | Stmt::Flip { .. } | Stmt::Trace(_) | Stmt::Pick(_) | Stmt::Craft(_) | Stmt::Board(_)));
             if shows && !self.notes.is_empty() {
                 if let Some(s) = stmt {
                     self.pending.push_front(s);
@@ -1174,6 +1187,20 @@ impl Game {
                 }
                 Stmt::Law(what) => {
                     self.law(&what);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                // The walker of the story has no hands for these.
+                Stmt::Craft(_) | Stmt::Board(_) if self.auto_win => self.save.set("won", 1),
+                Stmt::Trace(spell) => {
+                    self.begin_trace(&spell);
+                    if !self.in_field() {
+                        return;
+                    }
+                }
+                Stmt::Pick(level) => {
+                    self.pick(level);
                     if !self.in_field() {
                         return;
                     }
@@ -1702,7 +1729,7 @@ impl Game {
     /// Is there something to talk about, and somewhere to fish? For the corner of the view.
     fn corner_now(&self) -> (bool, bool, Option<&'static str>) {
         let rested = self.save.steps >= self.save.chat_at + 90 && self.map.kind != "interior";
-        (rested && self.next_chat("road").is_some(), self.fishing_spot().is_some(), self.craft_here().map(|c| c.0))
+        (rested && self.next_chat("road").is_some(), self.save.var("taught_fishing") != 0 && self.fishing_spot().is_some(), self.craft_here().map(|c| c.0))
     }
 
     fn paint_corner(&mut self) {
@@ -2057,6 +2084,7 @@ impl Game {
             Mode::Pocket(_) => pocket::input(self, input, hit),
             Mode::Craft(_) => craft::input(self, input, hit),
             Mode::Board(_) => jobs::input(self, input, hit),
+            Mode::Trace(_) => intro::input(self, input, hit),
             Mode::Fish(_) => fish::input(self, input, hit),
             Mode::Fight(_) => fight::input(self, input, hit),
             Mode::Menu(_) => {
@@ -3330,6 +3358,10 @@ impl Game {
             Mode::Pocket(m) => pocket::paint(self, m),
             Mode::Craft(m) => craft::paint(self, m),
             Mode::Board(m) => jobs::paint(self, m),
+            Mode::Trace(p) => {
+                self.paint_view();
+                intro::paint(self, p);
+            }
             Mode::Fish(f) => {
                 self.paint_view();
                 self.paint_status();

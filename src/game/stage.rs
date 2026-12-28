@@ -468,6 +468,11 @@ impl Stage {
         true
     }
 
+    /// Who would be seen through this (a sheet that is held up) goes.
+    pub fn clear_of(&mut self, r: Rect, now: u64) {
+        self.cast.retain(|a| a.at(now, false).is_none_or(|d| d.area().intersect(&r).is_empty()));
+    }
+
     pub fn quick(&self, now: u64) -> bool {
         self.cast.iter().any(|a| a.quick(now))
     }

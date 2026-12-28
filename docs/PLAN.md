@@ -47,6 +47,7 @@ src/game/book.rs   the books under Quests: monsters, fish, the story so far
 src/game/fish.rs   fishing        src/game/blot.rs   Blot, the card game
 src/game/life.rs   idle people: what they do and say in passing, and what one overhears
 src/symbol.rs      the symbol of each spell, and how well it was traced; src/game/trace.rs draws it
+src/game/intro.rs  things met for the first time: a practice symbol, `taught_*` (data/script/intro.ink)
 src/game/look.rs   a hero of one's own (parts: tools/art/maker.py)
 src/game/tests.rs  tests of all these
 src/guide.rs    where a quest goes on, read out of the scripts

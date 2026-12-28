@@ -17,7 +17,7 @@ pub struct Report {
 }
 
 /// Variables the game itself answers; scripts may read them without setting them.
-pub const BUILTIN_VARS: [&str; 24] = ["hurt", "again", "fish_kinds", "blot_won", "rain", "snowing", "foggy", "outdoors", "gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
+pub const BUILTIN_VARS: [&str; 25] = ["traced", "hurt", "again", "fish_kinds", "blot_won", "rain", "snowing", "foggy", "outdoors", "gold", "level", "moon", "hour", "night", "day", "won", "steps", "fullmoon", "newmoon", "verso", "battery", "party_size", "rand", "bounties", "glyphs"];
 
 struct Ctx<'a> {
     db: &'a Db,
@@ -151,6 +151,12 @@ impl Ctx<'_> {
                         self.err(at, format!("no shop {s:?}"));
                     }
                 }
+                Stmt::Trace(sp) => {
+                    if !self.db.symbols.contains_key(&sp) {
+                        self.err(at, format!("no spell with a symbol {sp:?}"));
+                    }
+                }
+                Stmt::Pick(_) => {}
                 Stmt::Law(_) | Stmt::Craft(_) | Stmt::Board(_) => {}
                 Stmt::Cards(s) => {
                     if !self.db.gamblers.contains_key(&s) {

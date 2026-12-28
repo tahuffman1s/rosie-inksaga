@@ -21,7 +21,7 @@ script:
       set lst_fire_lit
       * Tibb pulls the tarpaulin off the dry birch. You already have a taper in your hand.
       lst_tibb: Go on, then. You're the lamplighter.
-      * You cast Kindle. It was the first glyph you ever learned. Osric taught you to draw it with a stick, in the dust of the village green. The birch catches at once.
+      * You cast Kindle. It was the first symbol you ever learned. Osric taught you to draw it with a stick, in the dust of the village green. The birch catches at once.
       fx light
       * Your friends come in out of the dark, one by one, and sit in their usual places. There is a ham, and a pot of stew from the Last Lamp. Nobody makes a speech.
     lst_tibb: Everyone's here. Talk to them. You may not get another quiet night like this.

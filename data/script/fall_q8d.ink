@@ -31,7 +31,7 @@ script:
     if q.mq08 == 60
       quest mq08 70
     elif q.mq08 < 60
-      * (This is Mari's own letter. She has not told you yet what it opens.)
+      * It is Mari's own letter. When you ask her what it is for, she looks at the seal and does not answer.
 
 [npc vrs_seal]
 name = The Sealed Scribe
@@ -280,6 +280,5 @@ script:
   * You climb up through the tear. The edges are cold and rough, like torn paper. Mari goes through beside you with her eyes shut and Osric's scarf round her neck.
   * Far below you can see a ring of dark lamps. Osric stands among them, holding one up to light your way.
   fx page
-  * (You are back on our side of the world. Turn the reader the right way up.)
-  * Snow is falling. You are in the far north, at the edge of the Pale, the white land where everything has been erased. A little way off you can see the lights of a town. Mari has opened her eyes, and she is looking at the snow.
+  * Up is up again, and down is down. Snow is falling. You are back on our side of the world, in the far north, at the edge of the Pale, the white land where everything has been erased. A little way off you can see the lights of a town. Mari has opened her eyes, and she is looking at the snow.
   flip recto 93,24

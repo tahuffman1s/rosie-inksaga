@@ -344,7 +344,7 @@ script:
   cmp_saffi: (quiet) At home nobody ever told me no, except her. I thought it meant I wasn't good enough. But that's just how she talked to the things she loved.
   take cmp_book_three
   give cmp_mothers_primer
-  * There is one more note on the next page, beside the glyph for Hasten: "S. will like this one. Everyone else, look out."
+  * There is one more note on the next page, beside the symbol for Hasten: "S. will like this one. Everyone else, look out."
   learn saffi hasten
   give seed_wit
   give seed_ink

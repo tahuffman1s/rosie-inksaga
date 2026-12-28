@@ -11,13 +11,14 @@ O = npc hlm_osric if q.mq00 == 80
 X = trigger hlm_chair on q
 C = chest tincture 2 if osric_taken
 K = trigger hlm_cupboard_look
+D = trigger intro_box
 grid:
 #################
 #################
 #################
 #################
-####b.k.h.k.b####
-####.AK......####
+####b.k.h.kxb####
+####.AK....D.####
 ####.........####
 ####...Xmq..C####
 ####....O....####
@@ -170,6 +171,7 @@ B = warp brf_town I on +
 6 = npc brf_bard
 7 = npc brf_maid
 C = warp brf_inn_up A on >
+8 = npc intro_col if !taught_smithing
 grid:
 #################
 #################
@@ -180,7 +182,7 @@ grid:
 ##.......mq3...##
 ##.......2.....##
 ##..qmq...3....##
-##..4........6.##
+##..4......8.6.##
 ##x...........p##
 ########B########
 #################
@@ -245,7 +247,7 @@ kind = interior
 encounters = -
 B = warp brf_town W on +
 1 = npc brf_smith
-2 = npc brf_prentice
+2 = npc brf_prentice if taught_smithing
 grid:
 #################
 #################

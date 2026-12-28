@@ -200,8 +200,8 @@ script:
   if q.vrs_lamps == 10 and !vrs_lamp_1
     * The lamp at the Well-foot is out. It has a good wick and plenty of oil.
     choice
-      "Draw the caret and light it."
-        * You draw a caret, two strokes like a roof. It is the first glyph Osric ever taught you. The lamp lights.
+      "Light it."
+        * You draw Kindle, two strokes like a roof. It is the first symbol Osric ever taught you. The lamp lights.
         * You remember being nine years old, on a ladder on Hollowmere green, with Osric beside you. "Not so hard," he said. "You're not stabbing it."
         set vrs_lamp_1
         add vrs_lamps_lit 1
@@ -292,7 +292,7 @@ script:
 [script vrs_lamps_offer]
 script:
   vrs_osric: While you're in town, I have three lamps out, and I'd like you to light them. One's at the Well-foot, on the road. One's in the south-east corner, by the pond. One's at the south gate.
-  vrs_osric: You know how. Draw a caret. And don't stab it.
+  vrs_osric: You know how. Up, and down. And don't stab it.
   choice
     "I'll do the round."
       quest vrs_lamps 10
@@ -312,8 +312,8 @@ script:
   if q.vrs_lamps == 10 and !vrs_lamp_2
     * The lamp by the pond is out, and cold.
     choice
-      "Draw the caret and light it."
-        * You draw the caret. The lamp lights.
+      "Light it."
+        * Up, and down. The lamp lights.
         * You remember being twelve. You had let the green lamp go out in a storm, and you thought Osric would shout at you. He only said, "Well. Now you know what happens. Light it again."
         set vrs_lamp_2
         add vrs_lamps_lit 1
@@ -324,7 +324,7 @@ script:
   if q.vrs_lamps == 10 and !vrs_lamp_3
     * The lamp at the south gate is out. Beyond it the road runs down to a tall, pale city. Past that, everything is dark.
     choice
-      "Draw the caret and light it."
+      "Light it."
         * The lamp lights at once. It burns higher than the others, and the flame leans south.
         * You remember the last spring morning at home. You had overslept, and Osric had already gone to trim the lamps on the green. It was the last ordinary day.
         set vrs_lamp_3
@@ -419,7 +419,7 @@ script:
     vrs_hesper: ... "Late." After thirty years, and everything I did, he says I'm late for supper.
     vrs_hesper: I don't know what to do now, {wren}. I was the best mage in the Order. Now I'm an old woman who gave away the world.
     choice
-      "Teach. Six hundred people here don't know one glyph, and Vael will come for them again."
+      "Teach. Six hundred people here don't know one symbol, and Vael will come for them again."
         vrs_hesper: Teach. ... I could teach everyone in Lamptown to write a Stet. "Let it stand." It protects whoever writes it. If they all knew it, Vael would have to break them one at a time.
         vrs_hesper: Yes. Yes, I can do that. I was always good at that.
         set vrs_hesper_teaches
@@ -433,7 +433,7 @@ script:
     xp 900
     vrs_hesper: Here, take these. I always keep some in my sleeves. And {wren}, for six weeks I looked at Vael's page, and I never asked who you had lost. I should have. If you ever find out where you came from, come and tell me.
   elif vrs_hesper_teaches
-    vrs_hesper: Forty in the class this morning. I keep telling them, "Not so hard, you're not stabbing it." That's what Osric always says. A Murkin got the glyph right first, and he won't stop talking about it.
+    vrs_hesper: Forty in the class this morning. I keep telling them, "Not so hard, you're not stabbing it." That's what Osric always says. A Murkin got the symbol right first, and he won't stop talking about it.
   else
     vrs_hesper: I went on Tuesday. He burned the supper. He always burns the supper. I ate all of it.
 

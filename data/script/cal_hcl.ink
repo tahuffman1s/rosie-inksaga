@@ -10,6 +10,8 @@ script:
     if party corwin
       corwin: Nine years. They've moved the fish stalls. Everything else looks the same.
     quest mq01 50
+  elif saffi_joined and !intro_purse_seen and !aldric_dead
+    run intro_purse
 
 [npc hcl_gate_serjeant]
 name = Gate-Serjeant Brock
@@ -159,8 +161,9 @@ script:
   join saffi
   set saffi_joined
   rep lamplit 3
+  hcl_saffi: I have Ember and Rime. Storm is next term, so don't ask for lightning.
+  hcl_hesper: Take these vials, {wren}. She casts until her Ink runs out, and then she is surprised.
   give ink_vial 3
-  * (Saffi joins the party. She casts Ember and Rime, and will learn Storm later. Casting costs Ink, and every spell has its own symbol to trace.)
   hcl_hesper: One more thing, {wren}. Do not say the word "Unwritten" at court. Just say you saw what happened.
   hcl_hesper: Someone has been looking for a person like you for a very long time. I do not want them to hear about it.
   quest mq01 60
@@ -238,7 +241,6 @@ script:
   gold 200
   rep lamplit 3
   set chapter 2
-  * (You can now travel anywhere. Thornwald is north-west, by Mosswater. The Deepholds are north-east, by Cinderfoot. Qasreth is south, by Tamar. Find the three Plumes in any order.)
   save
 
 [npc hcl_owl]
@@ -531,8 +533,7 @@ script:
   hcl_aldric: There. I am glad to sign this one.
   give cal_royal_writ
   set has_writ
-  * (You have the Royal Writ. Border posts, toll-gates and closed roads all over Aumeren will open for you.)
-  hcl_rosalind: Show that at any border, and they will let you through. Reach the Plumes before the Redactors do, {wren}. That is what I ask of you.
+  hcl_rosalind: Show that at any border, toll-gate or closed road, and they will let you through. Reach the Plumes before the Redactors do, {wren}. That is what I ask of you.
   hcl_rosalind: I will look after the kingdom while you are gone.
   gold 300
   xp 300
